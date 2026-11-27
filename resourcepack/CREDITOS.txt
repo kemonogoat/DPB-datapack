@@ -1,0 +1,58 @@
+===== DKE_resourcepack_efectos_modelos_v359.zip =====
+DKE resource pack 9 (uso personal, no distribuir)
+
+Dragones (requiere Entity Model Features y Entity Texture Features):
+- "Ender Dragon Reborn" 1.1 por Parrie43 (inspirado en Ice and Fire II): modelo CEM (dragon2.jem), texturas dragon2*, dragon_eyes2, dragon_exploding2 y el huevo de dragon mejorado (modelos/texturas dragon_egg). Se usa en la fase 1 (dragon) y como huevo en todo el juego.
+- "Better Enderdragon": arte de Crydigo, formato del pack por Plummet: texturas dragon3, dragon_eyes3 y dragon_fireball. Se usa en las fases 2 y 3 (modelo vanilla).
+- Dialogo del huevo: dragon vanilla.
+Musica:
+- "HATE - Remastered (ULTRAKILL Fan Track)": pista intro (dke:music.hate_intro) y pista de la fase 1 (dke:music.hate_fase1). Credito a sus autores.
+Todo el credito de los modelos, texturas y musica pertenece a sus autores; este pack solo los reorganiza para uso personal.
+- "CDMusic - Trial of the Insane": pista intro (dke:music.trial_intro, dialogo previo a la fase 2) y pista de la fase 2 en bucle (dke:music.trial_fase). Credito a sus autores.
+
+v12: musica reencuadrada a ticks enteros (ascent 909, intro HATE 207, bucle HATE 1909, intermission 1549, intro final 427, bucle final 4053) + colas de fade-out (hf_*, ff_*).
+
+v13: intermission completa de 1727 ticks (fade-in 1,5 s, fade-out 6 s); resto igual que v12.
+
+===== DKE_resourcepack_musica_SetOfFools_ChaosPrison_v359.zip =====
+DKE resource pack 9 (uso personal, no distribuir)
+
+Dragones (requiere Entity Model Features y Entity Texture Features):
+- "Ender Dragon Reborn" 1.1 por Parrie43 (inspirado en Ice and Fire II): modelo CEM (dragon2.jem), texturas dragon2*, dragon_eyes2, dragon_exploding2 y el huevo de dragon mejorado (modelos/texturas dragon_egg). Se usa en la fase 1 (dragon) y como huevo en todo el juego.
+- "Better Enderdragon": arte de Crydigo, formato del pack por Plummet: texturas dragon3, dragon_eyes3 y dragon_fireball. Se usa en las fases 2 y 3 (modelo vanilla).
+- Dialogo del huevo: dragon vanilla.
+Musica:
+- "HATE - Remastered (ULTRAKILL Fan Track)": pista intro (dke:music.hate_intro) y pista de la fase 1 (dke:music.hate_fase1). Credito a sus autores.
+Todo el credito de los modelos, texturas y musica pertenece a sus autores; este pack solo los reorganiza para uso personal.
+- "CDMusic - Trial of the Insane": pista intro (dke:music.trial_intro, dialogo previo a la fase 2) y pista de la fase 2 en bucle (dke:music.trial_fase). Credito a sus autores.
+
+v12: musica reencuadrada a ticks enteros (ascent 909, intro HATE 207, bucle HATE 1909, intermission 1549, intro final 427, bucle final 4053) + colas de fade-out (hf_*, ff_*).
+
+v13: intermission completa de 1727 ticks (fade-in 1,5 s, fade-out 6 s); resto igual que v12.
+
+v348: clips pf_0..pf_64 (fade-out de p1_pre / Set of Fools) y rf_0..rf_111 (fade-out de raid_theme_45 / Versus), tramos de 3 s con fundido, generados a partir de las pistas originales.
+
+===== ENDER_ATTACKS_README (DKE_resourcepack_efectos_modelos_v359.zip) =====
+ENDER ATTACKS - ADICIONES A ESTE RESOURCE PACK (v267 + ender)
+=================================================================
+Solo se AGREGARON archivos; ningun archivo anterior del pack fue modificado (las entradas originales del zip se copiaron byte a byte).
+
+Archivos nuevos
+  assets/minecraft/models/item/paper.json                       (item base "paper": NO existia en el pack; overrides por custom_model_data)
+  assets/ender_attacks/models/item/trilinear_wall.json          modelo plano de 2 caras 1x1 (centrado, sin sombreado)
+  assets/ender_attacks/models/item/trilinear_ceiling.json
+  assets/ender_attacks/models/item/bilinear_plane.json
+  assets/ender_attacks/textures/item/trilinear_wall.png         1024x704   (paredes del trilinear, 80 x 55 bloques)
+  assets/ender_attacks/textures/item/trilinear_ceiling.png      1024x1024  (techo del trilinear, 80 x 80 bloques)
+  assets/ender_attacks/textures/item/bilinear_plane.png         2048x604   (definida pero SIN USO: el bilinear ya no tiene pared)
+
+Como se activan (los usa el datapack ender_attacks, ataque trilinear)
+  item_display con  item:{id:"minecraft:paper",count:1,components:{"minecraft:custom_model_data":N}}
+    N = 4210101 -> pared del trilinear      N = 4210102 -> techo del trilinear      N = 4210103 -> plano del bilinear (sin uso)
+  El modelo mide 1 x 1 bloque centrado en la entidad; el datapack lo estira con "transformation.scale" (80x55 pared, 80x80 techo) = una sola pieza uniforme, sin mosaico.
+  La translucidez sale del alfa del PNG (tus texturas: RGBA, alfa uniforme 127 de 255, ~50 %). Para cambiar color/opacidad basta sustituir el PNG (mismo nombre).
+
+Notas
+  - Los jugadores necesitan este pack (si no, veran un papel gigante): ponerlo obligatorio en server.properties (require-resource-pack=true).
+  - Las texturas son color plano: si quieres ahorrar memoria de video pueden sustituirse por PNG de 64x64 con el mismo nombre (se estiran igual).
+  - La barra de vida del dragon NO se incluyo (descartada).

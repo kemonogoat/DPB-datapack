@@ -1,0 +1,32 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/diamond"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "custom_model_data": 4210019
+   },
+   "model": "dke:item/rayos/beacon_ray"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4210020
+   },
+   "model": "dke:item/rayos/beacon_ray_2"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4210021
+   },
+   "model": "dke:item/rayos/beacon_ray_3"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4210050
+   },
+   "model": "dke:item/rayos/beacon_black"
+  }
+ ]
+}

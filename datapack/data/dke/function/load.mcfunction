@@ -231,6 +231,10 @@ scoreboard players set $360 dke.p1s 360
 scoreboard players set $L dke.p1s 80
 # v180: musica de la fase 1 (dke:music/p1m_*). Duraciones de las pistas en ticks (bucles)
 scoreboard objectives add dke.pmh dummy
+scoreboard objectives add dke.sbd dummy
+scoreboard objectives add dke.sbl dummy
+# v116: salida del mundo (para relanzar la musica al volver)
+scoreboard objectives add dke.left minecraft.custom:minecraft.leave_game
 scoreboard players set $pml1 dke.compat 2585
 scoreboard players set $pml2 dke.compat 2742
 scoreboard players set $pml4 dke.compat 3481

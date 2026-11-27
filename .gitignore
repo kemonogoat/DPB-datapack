@@ -1,2 +1,4 @@
 dist/
 *.tmp
+backup/
+__pycache__/

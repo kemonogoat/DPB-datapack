@@ -1,5 +1,5 @@
-execute as @a[predicate=dke:dragon_lair] run function dke:music/final_player
-execute as @a[predicate=!dke:dragon_lair,scores={dke.mf=0..}] run function dke:music/final_leave
+execute as @a[predicate=dke:music_zone] run function dke:music/final_player
+execute as @a[predicate=!dke:music_zone,scores={dke.mf=0..}] run function dke:music/final_leave
 execute store success score $m34 dke.compat if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,dke.seq=0}]
 execute if score $m34 dke.compat matches 1 run scoreboard players set $mz dke.compat 0
 execute if score $m34 dke.compat matches 0 run scoreboard players add $mz dke.compat 1

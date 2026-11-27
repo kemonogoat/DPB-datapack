@@ -8,5 +8,5 @@ execute if score $pmn dke.compat matches 9 run function dke:music/rm_adv
 execute if score $pmn dke.compat matches 10 run function dke:music/pf_tick
 execute if score $pmn dke.compat matches 11 run function dke:music/rf_tick
 execute if score $pmn dke.compat matches 12 run function dke:music/rf_wait
-execute as @a[predicate=dke:dragon_lair] run function dke:music/p1m_player
-execute as @a[predicate=!dke:dragon_lair,scores={dke.pmh=0..}] run function dke:music/p1m_leave
+execute as @a[predicate=dke:music_zone] run function dke:music/p1m_player
+execute as @a[predicate=!dke:music_zone,scores={dke.pmh=0..}] run function dke:music/p1m_leave

@@ -6,8 +6,4 @@ execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.
 execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.. run scoreboard players set $pmn dke.compat 8
 execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players reset @a dke.pmh
 execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players set $pmn dke.compat 1
-# v363: seguro: a los 3 ticks de empezar la intro (pmn 5 o 7) se relanza una vez por si el primer playsound se perdio tras los stopsound
-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 3 run stopsound @a * dke:music.raid_intro
-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 3 run stopsound @a * dke:music.raid_intro
-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 3 as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 3 as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
+# v116: quitado el relanzamiento de raid_intro a los 3 ticks (cortaba la intro); rm_set5/7 ya no paran la pista que lanzan

@@ -1,0 +1,40 @@
+{
+ "textures": {
+  "0": "dke:item/ender_blade/galaxy",
+  "particle": "dke:item/ender_blade/galaxy"
+ },
+ "elements": [
+  {
+   "from": [
+    0.0,
+    3.1520958083832333,
+    7.9
+   ],
+   "to": [
+    16.0,
+    12.847904191616767,
+    8.1
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

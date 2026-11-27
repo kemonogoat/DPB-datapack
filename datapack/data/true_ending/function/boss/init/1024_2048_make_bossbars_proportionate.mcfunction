@@ -18,7 +18,7 @@ execute store result bossbar true_ending:extra_health max run scoreboard players
 #bossbar set true_ending:extra_health max 1024
 
 bossbar set true_ending:extra_health visible true
-execute positioned 0 80 0 run bossbar set true_ending:extra_health players @a[distance=..128]
+execute positioned 0 80 0 run bossbar set true_ending:extra_health players
 
 
 

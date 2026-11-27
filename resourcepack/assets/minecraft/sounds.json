@@ -1,0 +1,5 @@
+{
+  "music.end": { "replace": true, "sounds": [] },
+  "music.dragon": { "replace": true, "sounds": [] },
+  "music.credits": { "replace": true, "sounds": [] }
+}

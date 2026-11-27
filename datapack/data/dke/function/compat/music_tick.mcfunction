@@ -4,6 +4,8 @@ execute if score $m2d dke.compat matches 1.. run scoreboard players remove $m2d 
 # v69: musica de la pelea. Estados $mst: 0 nada/ambiente, 1 intro HATE, 2 bucle HATE, 3 secuencia del huevo (intermission + intro final), 4 bucle de la fase final.
 # Cada jugador lleva su propio tick de inicio de pista (dke.mh / dke.mf / dke.ma) para relanzar el bucle justo al acabar y para alinear los fade-out.
 execute store result score $now dke.compat run time query gametime
+# v116: jugadores que vuelven al mundo: relanzar su musica
+execute as @a[scores={dke.left=1..}] run function dke:music/rejoin
 execute store success score $mf dke.compat if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1}]
 execute store success score $md dke.compat if entity @e[type=minecraft:ender_dragon,tag=!trueEnding_mirrordragon]
 # aprende cuantos ticks tarda la animacion hasta que aparece el dragon ($dlen) para lanzar la intro a tiempo la proxima vez

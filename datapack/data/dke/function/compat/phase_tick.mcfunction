@@ -7,6 +7,8 @@ scoreboard players remove @a[scores={dke.f1cd=1..}] dke.f1cd 1
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=trueEnding_dragon_particlechecked,tag=!dke.phase_init,tag=!trueEnding_mirrordragon] run function dke:compat/phase_init
 execute as @e[type=minecraft:ender_dragon,tag=dke.phase_init,tag=!trueEnding_mirrordragon,limit=1] run function dke:compat/phase_dragon
 function dke:compat/bar_keep
+# v116: balas de shulker rectas
+execute if entity @e[type=minecraft:shulker_bullet,tag=dke.sb,limit=1] run function dke:sb/tick
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] run function dke:compat/bar_hide
 function dke:fx/storm_tick
 execute as @e[type=minecraft:marker,tag=dke.chg.q] at @s run function dke:p2/chg_q

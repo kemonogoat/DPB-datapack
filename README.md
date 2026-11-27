@@ -1,8 +1,10 @@
 # alined-ender-dragon
 
-Datapack "better bossfight" del Ender Dragon para **NeoForge 1.21.1** (pack_format 48), exprimiendo al máximo lo vanilla.
+Datapack "better bossfight" del Ender Dragon para **NeoForge 1.21.1** (datapack `pack_format` 48, resourcepack 34), exprimiendo al máximo lo vanilla.
 
-- `datapack/` — código fuente del datapack (estructura estándar: `pack.mcmeta` + `data/`).
-- `build.sh [version]` — genera `dist/DKE_TrueEnding_Ultimate_<version>.zip` y lo instala en el mundo de prueba.
+- `datapack/` — código fuente del datapack (DKE + True Ending + Ender Attacks).
+- `resourcepack/` — **DragonPrimeBattle Resources**: el resourcepack único (música agrupada por fase, efectos, modelos y texturas).
+- `build.sh [version]` — genera `dist/DKE_TrueEnding_Ultimate_<version>.zip` y `dist/DragonPrimeBattle Resources.zip` y los instala en la instancia `dragontest`.
+- `tools/build_resourcepack.py` — reconstruye el resourcepack unificado a partir de los 3 packs DKE antiguos (reglas de rutas) y escribe `resourcepack_path_map.json`.
+- `tools/make_log.py` — genera el LOG legible (`LOG_v116.md`) de cómo cambiaron rutas, archivos y variables.
 - Los `.zip` listos para usar se publican en **Releases** en cada cambio grande.
-- Los resourcepacks (sonidos/texturas) viven en la carpeta `resourcepacks` de la instancia.
