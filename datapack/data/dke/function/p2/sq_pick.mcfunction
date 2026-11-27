@@ -1,7 +1,7 @@
 # Ultimate v91: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global. Forzar: /function dke:force/rain_amethyst
 # Ultimate v89: METEOR BURST (id 28, dke:mb/*, interruptor $p2mb dke.compat, usado $umb dke.sq). Ejecutor: global. Forzar: /function dke:force/meteor_burst
 # modo secuencia: elige 1 de 5 al azar; si ya se uso en esta secuencia, reintenta el tick siguiente. Ejecutor: global.
-execute store result score $pk dke.sq run random value 1..30
+execute store result score $pk dke.sq run random value 1..31
 # v353: nunca el mismo ataque dos veces seguidas (tambien entre rondas)
 execute if score $pk dke.sq = $lastpk dke.sq run return 0
 execute if score $pk dke.sq matches 1 if score $p2grid dke.compat matches 1 unless score $ugd dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function ender_attacks:grid/start
@@ -34,3 +34,5 @@ execute if score $pk dke.sq matches 24 unless score $ufd dke.sq matches 1 as @e[
 execute if score $pk dke.sq matches 25 if score $p2fi dke.compat matches 1 unless score $uff dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:fi/ff_start
 # Ultimate v129: FURIOUS BLAST (id 30, interruptor $p2fbl dke.compat, usado $ufbl dke.sq). Forzar: /function dke:force/furious_blast
 execute if score $pk dke.sq matches 30 if score $p2fbl dke.compat matches 1 unless score $ufbl dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:fbl/start
+# Ultimate v132: SOUL DRILL (id 31, interruptor $p2sd dke.compat, usado $usd dke.sq). Forzar: /function dke:force/soul_drill
+execute if score $pk dke.sq matches 31 if score $p2sd dke.compat matches 1 unless score $usd dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:sd/start

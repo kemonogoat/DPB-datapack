@@ -28,6 +28,7 @@ scoreboard players set $ufvh dke.sq 0
 scoreboard players set $ufvv dke.sq 0
 scoreboard players set $uui dke.sq 0
 scoreboard players set $ufbl dke.sq 0
+scoreboard players set $usd dke.sq 0
 scoreboard players set $usk dke.sq 0
 
 scoreboard players set $ufd dke.sq 0

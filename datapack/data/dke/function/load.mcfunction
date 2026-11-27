@@ -586,6 +586,18 @@ scoreboard players set $fur dke.lzr 0
 execute as @e[type=minecraft:marker,tag=dke.fbl.b] at @s run function dke:fbl/rv
 kill @e[type=minecraft:marker,tag=dke.fbl.z]
 kill @e[type=minecraft:item_display,tag=dke.fbl.m]
+# Ultimate v132: SOUL DRILL: objetivo, constantes, interruptor y limpieza. Forzar: /function dke:force/soul_drill
+scoreboard objectives add dke.sd dummy
+scoreboard players set $3 dke.sd 3
+scoreboard players set $4 dke.sd 4
+scoreboard players set $8 dke.sd 8
+scoreboard players set $p2sd dke.compat 1
+scoreboard players set $usd dke.sq 0
+scoreboard players set $act dke.sd 0
+function dke:sd/clean
+execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s if block ~ ~ ~ minecraft:fire run setblock ~ ~ ~ minecraft:air
+kill @e[type=minecraft:marker,tag=dke.sd.fi]
+tag @e[type=minecraft:ender_dragon,tag=dke.sd.mark] remove dke.sd.mark
 # Ultimate v1 (fix)
 scoreboard players set $p2grid dke.compat 1
 scoreboard players set $p2bl dke.compat 1

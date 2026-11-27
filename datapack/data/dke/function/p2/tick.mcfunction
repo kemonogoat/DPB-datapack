@@ -33,6 +33,9 @@ execute as @e[type=minecraft:item_display,tag=dke.ui.mini] at @s run function dk
 execute as @e[type=minecraft:marker,tag=dke.ui.rift] at @s run function dke:ui/rift_tick
 # Ultimate v127: onda expansiva rosa de UGLY IMPACT. Forzar: /function dke:force/ugly_impact
 execute as @e[type=minecraft:marker,tag=dke.ui.wave] at @s run function dke:ui/wave
+# Ultimate v132: SOUL DRILL. Forzar: /function dke:force/soul_drill
+execute if score $act dke.sd matches 1 run function dke:sd/tick
+execute unless score $act dke.sd matches 1 as @e[type=minecraft:block_display,tag=dke.sd.p] at @s run function dke:sd/p_tick
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1},nbt={Silent:1b}] at @s run function dke:f1/flap
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},nbt={Silent:1b}] at @s run function dke:f1/flap
 # v97: GRAVITY-SHOCK (antes que VIRTUE y BLAST)
