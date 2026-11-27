@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v136 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v137 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v137]
+- ARREGLO SOUL DRILL: sd/orb_fly no cargaba (selector mal escrito en la linea 6), por eso el taladro no aparecia al forzarlo.
 
 [Ultimate v136]
 - SOUL DRILL: solo la punta brilla; se hunde 14 bloques en los 20 s hasta desaparecer (propulsor hasta los 13 s). Nueva apertura: el dragon dispara una esfera al punto del taladro (sd/orb_fly), los bloques llegan desde 24 bloques afuera y se juntan en la esfera (sd/form, form_push), destello y cae.
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v133]
 - SOUL DRILL: taladro x2 (base 13x13, bloques 1,5; giro por fotogramas sd/b/<id>), cae y taladra inclinado a 75 grados desde el lado del dragon, propulsor de particulas moradas en la base (sd/jet). Grietas rectas hacia donde estaba el jugador (no lo persiguen), 1 bloque por tick y alcance 40; rayos de gateway propios con 48 huecos (sd/gw_*). Obsidiana del impacto radio 4.
-
-[Ultimate v132]
-- NUEVO SOUL DRILL (id 31, dke:sd/*, interruptor $p2sd, forzar dke:force/soul_drill): el dragon lanza una piramide invertida de 7 filas (silueta de 78 bloques sueltos de obsidiana; filas alternan giro horario/antihorario), vuela sobre el jugador y cae recto; el suelo se vuelve obsidiana y taladra 20 s sin quitar bloques (sonido de taladro). Grietas de obsidiana hacia el jugador que lanzan fuego; cada 3 bloques un rayo de gateway (20 de dano + quema). Lanza bloques de obsidiana (5 de dano). Fin anticipado: dke:sd/stop (para el QTE).
