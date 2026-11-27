@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v126 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v127 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v127]
+- UGLY IMPACT: la X de espadas es 50% mas grande (modelo 6,75, cruce a 3,9 de alto, hitbox x1,5). Quitadas las particulas amarillas y rojas del impacto (llamas, polvo, grietas del suelo): ahora una ONDA EXPANSIVA ROSA (ui/wave: anillo en el aire y en el suelo, radio 2 a 16 en 8 ticks, hojas de cerezo y sonic boom agudo).
 
 [Ultimate v126]
 - UGLY IMPACT mejorado: las 2 espadas aparecen lejos (20 bloques, estallido rosa/portal) y se acercan GIRANDO con estela rosa hasta cruzarse en X (ui/wait, sw_pop, sw_tick); su hoja ya corta en los ultimos 10 ticks. Aviso de runas moradas en el suelo que parpadea en blanco al final (ui/rp). Al chocar: metralla de 16 espadas diminutas SIN dano (ui/minis, mini, mini_tick) y grieta en el aire blanca/morada que suelta portal del End 3 s (ui/rift, rift_draw, rift_tick). Sonidos vanilla en capas. Quitados ui/wait_1..3 y ui/trail*.
@@ -14,9 +17,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v123]
 - MODO TEST arreglado: tambien bloquea los lanzadores propios de GRAVITY-SHOCK, OMNI-TRIDENT, BLAST, VIRTUE, ENDER BLADE, FURIOUS HYPERCHARGE (p2/sq_done) y Crystal Raid (solo con force, $crf); pone $p2off = 1 (sin ataques de TRU.E, del tipo de dragon, cristales lanzadores ni pilares).
-
-[Ultimate v122]
-- GOLDEN SPEAR: marca dorada en el suelo donde caera, columna de luz al caer y chispas doradas al clavarse (gsp/fall_fx, col).
-- DEATHSTRIKE: el kanji se deshace en ceniza (ds/ash, ash_end), espiral roja doble en el laser (ds/bm_sp), grietas rojas en el suelo (vfx/lng dke.lng.rc).
-- FURIOUS DIVE: estela roja de los dragones espejo, anillos rojos bajo los ojos, explosion central con onda roja (p2/fd_boom_fx), haz de end_gateway en los faros.
-- FURIOUS HYPERCHARGE: aura del mutante, barra de carga sobre el (hc/bar_*), explosion de transicion (hc/go_fx).
