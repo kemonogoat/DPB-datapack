@@ -1,0 +1,40 @@
+{
+  "description": {
+    "text": "Altitude"
+  },
+  "supported_items": "minecraft:elytra",
+  "weight": 2,
+  "max_level": 1,
+  "min_cost": {
+    "base": 25,
+    "per_level_above_first": 25
+  },
+  "max_cost": {
+    "base": 75,
+    "per_level_above_first": 25
+  },
+  "anvil_cost": 4,
+  "slots": [
+    "chest"
+  ],
+  "effects": {
+    "minecraft:tick": [
+      {
+        "effect": {
+          "type": "minecraft:run_function",
+          "function": "dke:enchantments/altitude"
+        },
+        "requirements": {
+          "condition": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "flags": {
+              "is_flying": true
+            },
+            "periodic_tick": 20
+          }
+        }
+      }
+    ]
+  }
+}

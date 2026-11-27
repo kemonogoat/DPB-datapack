@@ -1,0 +1,5 @@
+# Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+# Ultimate v89: el pillager lleva la ballesta cargada con flecha (antes cohete) y sin cohetes en la otra mano. Ejecutor: torre de t20 (posicion del pillager). Forzar: /function dke:force/cp/t20
+# Ultimate v87: pillager SIN IA (NoAI): no se mueve ni dispara solo; pil_tick lo hace mirar al jugador y dispara la ballesta por script (pil_fire). Ballesta cargada solo por estetica
+summon minecraft:pillager ~ ~ ~ {Tags:["dke.f1pil"],NoAI:1b,PersistenceRequired:1b,CanJoinRaid:0b,DeathLootTable:"minecraft:empty",HandItems:[{id:"minecraft:crossbow",count:1,components:{"minecraft:enchantments":{levels:{"minecraft:multishot":1}},"minecraft:charged_projectiles":[{id:"minecraft:arrow",count:1}]}},{}],HandDropChances:[0.0f,0.0f],attributes:[{id:"minecraft:generic.movement_speed",base:0d},{id:"minecraft:generic.knockback_resistance",base:1d},{id:"minecraft:generic.follow_range",base:80d}]}
+particle minecraft:poof ~ ~1 ~ 0.4 0.8 0.4 0.03 20 force @a[distance=..96]

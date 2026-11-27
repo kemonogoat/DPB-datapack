@@ -1,0 +1,16 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": { "dimension": "minecraft:the_end" }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": { "function": "dke:bq/placed" }
+}

@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": {
+        "min": 3,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_block"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:enchanted_golden_apple"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "function": "minecraft:set_count",
+      "count": {
+        "min": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 1.5
+        },
+        "max": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 4.5
+        }
+      },
+      "add": true
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+execute at @e[type=minecraft:marker,tag=dke.f1xcd] positioned ~0 ~ ~0 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air run summon minecraft:evoker_fangs ~ ~ ~ {Warmup:0,Tags:["dke.f1fang"]}

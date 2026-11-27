@@ -1,0 +1,2 @@
+execute positioned over motion_blocking run particle minecraft:witch ~ ~ ~ 1 1 1 0 5 force
+execute positioned ~-1 0 ~-1 as @e[type=!#dke:no_knockback,type=!#dke:end_mobs,dx=3,dy=128,dz=3] at @s run function dke:tick_entities/hazards/thunder/lightning_damage

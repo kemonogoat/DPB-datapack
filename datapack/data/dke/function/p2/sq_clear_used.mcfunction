@@ -1,0 +1,35 @@
+# Ultimate v91: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global. Forzar: automatico
+# Ultimate v89: METEOR BURST (id 28, dke:mb/*, interruptor $p2mb dke.compat, usado $umb dke.sq). Ejecutor: global. Forzar: automatico
+scoreboard players set $ugd dke.sq 0
+scoreboard players set $uebl dke.sq 0
+scoreboard players set $ugs dke.sq 0
+scoreboard players set $uvrt dke.sq 0
+scoreboard players set $ulzr dke.sq 0
+scoreboard players set $uvrh dke.sq 0
+scoreboard players set $ugp dke.sq 0
+scoreboard players set $udv dke.sq 0
+scoreboard players set $usd dke.sq 0
+scoreboard players set $utd dke.sq 0
+scoreboard players set $urp dke.sq 0
+scoreboard players set $utn dke.sq 0
+scoreboard players set $utt dke.sq 0
+scoreboard players set $ugm dke.sq 0
+scoreboard players set $ufi dke.sq 0
+scoreboard players set $uev dke.sq 0
+scoreboard players set $ucr dke.sq 0
+scoreboard players set $ubi dke.sq 0
+scoreboard players set $ucg dke.sq 0
+scoreboard players set $utr dke.sq 0
+scoreboard players set $ufs dke.sq 0
+scoreboard players set $ustw dke.sq 0
+scoreboard players set $umb dke.sq 0
+scoreboard players set $ura dke.sq 0
+scoreboard players set $ufvh dke.sq 0
+scoreboard players set $ufvv dke.sq 0
+scoreboard players set $uui dke.sq 0
+scoreboard players set $usk dke.sq 0
+
+scoreboard players set $ufd dke.sq 0
+
+scoreboard players set $uff dke.sq 0
+scoreboard players set $uhc dke.sq 0

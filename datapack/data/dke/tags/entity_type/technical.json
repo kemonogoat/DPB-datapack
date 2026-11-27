@@ -1,0 +1,9 @@
+{
+  "values": [
+    "minecraft:item",
+    "minecraft:item_display",
+    "minecraft:block_display",
+    "minecraft:marker",
+    "minecraft:area_effect_cloud"
+  ]
+}

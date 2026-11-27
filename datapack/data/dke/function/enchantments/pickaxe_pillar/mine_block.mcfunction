@@ -1,0 +1,2 @@
+execute store success score @s dke.success unless block ~ ~ ~ #dke:unbreakable run loot spawn ~ ~ ~ mine ~ ~ ~ mainhand
+execute if score @s dke.success matches 1.. run function dke:enchantments/pickaxe_pillar/mine_block/effects

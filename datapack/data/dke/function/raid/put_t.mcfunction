@@ -1,0 +1,2 @@
+# macro: id, v, lx, dd, k. Se ejecuta ya en the_end. Punto a dd bloques de un cristal dke.sof al azar, hacia el centro de la isla (fuera del pilar) y lx de lado; suelo = heightmap
+$execute as @e[type=minecraft:end_crystal,tag=dke.sof$(k),limit=1] at @s positioned 0.0 ~ 0.0 facing entity @s feet rotated ~ 0 positioned ^$(lx) ^ ^$(dd) positioned over motion_blocking_no_leaves run function dke:raid/sk {id:"$(id)",v:"$(v)"}

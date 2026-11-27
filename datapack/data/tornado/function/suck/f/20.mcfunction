@@ -1,0 +1,25 @@
+# tornado:suck/f/20   (GENERADO) succion visual, frame 20/120
+particle minecraft:dust{color:[0.45,0.45,0.45],scale:0.8} ~-8.04 ~12.98 ~-3.26 0 0 0 0 1 force
+particle minecraft:dust{color:[0.85,0.85,0.85],scale:0.8} ~1.63 ~6.19 ~-1.87 0 0 0 0 1 force
+particle minecraft:cloud ~1.63 ~6.19 ~-1.87 0.05 0.05 0.05 0.01 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~3.28 ~16.22 ~3.11 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.8,0.8],scale:0.7} ~-1.97 ~11.27 ~-4.04 0 0 0 0 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~7.91 ~25.17 ~0.57 0 0 0 0 1 force
+particle minecraft:dust{color:[0.7,0.7,0.7],scale:0.7} ~-0.36 ~10.06 ~4.3 0 0 0 0 1 force
+particle minecraft:dust{color:[0.7,0.7,0.7],scale:0.7} ~0.09 ~10.1 ~4.31 0 0 0 0 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~3.97 ~10.88 ~-1.73 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.8,0.8],scale:0.7} ~-6.29 ~21.72 ~3.7 0 0 0 0 1 force
+particle minecraft:dust{color:[0.7,0.7,0.7],scale:0.6} ~-2.95 ~4.09 ~2.45 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2.71 ~20.57 ~6.71 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.5,0.85],scale:0.7} ~-1.25 ~20.63 ~7.13 0 0 0 0 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~-4.04 ~28.75 ~-7.25 0 0 0 0 1 force
+particle minecraft:cloud ~6.54 ~28.34 ~3.87 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~6.68 ~28.33 ~3.35 0 0 0 0 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~2.74 ~29.7 ~-7.59 0 0 0 0 1 force
+particle minecraft:cloud ~-5.82 ~29.99 ~7.15 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~-5.11 ~29.96 ~7.82 0 0 0 0 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~8.62 ~30.73 ~-4.12 0 0 0 0 1 force
+particle minecraft:cloud ~-8.34 ~31.29 ~2.59 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~-8.07 ~31.27 ~3.81 0 0 0 0 1 force
+particle minecraft:block{block_state:{Name:"minecraft:stone"}} ~0.17 ~0.2 ~1.49 0.3 0.3 0.3 0.25 2 force
+particle minecraft:large_smoke ~0.17 ~0.2 ~1.49 0.5 0.5 0.5 0.02 1 force

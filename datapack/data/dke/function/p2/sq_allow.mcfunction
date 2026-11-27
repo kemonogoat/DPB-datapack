@@ -1,0 +1,13 @@
+scoreboard players set $alts dke.sq 1
+scoreboard players set $alebl dke.sq 1
+scoreboard players set $algs dke.sq 1
+scoreboard players set $alvrt dke.sq 1
+scoreboard players set $allzr dke.sq 1
+scoreboard players set $algp dke.sq 1
+scoreboard players set $alsd dke.sq 1
+scoreboard players set $alrp dke.sq 1
+scoreboard players set $altd dke.sq 1
+scoreboard players set $altn dke.sq 1
+scoreboard players set $altt dke.sq 1
+scoreboard players set $algm dke.sq 1
+scoreboard players set $alfi dke.sq 1

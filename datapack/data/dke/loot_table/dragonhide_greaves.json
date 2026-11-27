@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_leggings",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:4b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragonhide Greaves",
+                "color": "dark_purple",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "dke:armor_legs",
+                  "attribute": "minecraft:generic.armor",
+                  "amount": 7,
+                  "operation": "add_value",
+                  "slot": "legs"
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:enchantments": {
+                  "levels": {
+                    "dke:deterioration_curse": 1,
+                    "dke:dragonyield": 1,
+                    "dke:dragonhearted": 3,
+                    "minecraft:projectile_protection": 4
+                  },
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_model_data": 4210010
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

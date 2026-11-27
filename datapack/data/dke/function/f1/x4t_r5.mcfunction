@@ -1,0 +1,4 @@
+execute at @e[type=minecraft:marker,tag=dke.f1xct] positioned ~5 ~ ~0 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air run summon minecraft:evoker_fangs ~ ~ ~ {Warmup:0,Tags:["dke.f1fang"]}
+execute at @e[type=minecraft:marker,tag=dke.f1xct] positioned ~-5 ~ ~0 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air run summon minecraft:evoker_fangs ~ ~ ~ {Warmup:0,Tags:["dke.f1fang"]}
+execute at @e[type=minecraft:marker,tag=dke.f1xct] positioned ~0 ~ ~5 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air run summon minecraft:evoker_fangs ~ ~ ~ {Warmup:0,Tags:["dke.f1fang"]}
+execute at @e[type=minecraft:marker,tag=dke.f1xct] positioned ~0 ~ ~-5 positioned over motion_blocking_no_leaves unless block ~ ~-1 ~ minecraft:air run summon minecraft:evoker_fangs ~ ~ ~ {Warmup:0,Tags:["dke.f1fang"]}

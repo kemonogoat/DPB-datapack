@@ -1,0 +1,21 @@
+# pulsos de vision nocturna y latido cada vez mas seguidos y largos justo antes del drop (qt 1976)
+execute if score $qt dke.compat matches 1880 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 6 0 true
+execute if score $qt dke.compat matches 1880 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.60
+execute if score $qt dke.compat matches 1900 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 6 0 true
+execute if score $qt dke.compat matches 1900 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.65
+execute if score $qt dke.compat matches 1916 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 7 0 true
+execute if score $qt dke.compat matches 1916 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.70
+execute if score $qt dke.compat matches 1930 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 8 0 true
+execute if score $qt dke.compat matches 1930 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.75
+execute if score $qt dke.compat matches 1942 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 9 0 true
+execute if score $qt dke.compat matches 1942 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.80
+execute if score $qt dke.compat matches 1952 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 10 0 true
+execute if score $qt dke.compat matches 1952 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.85
+execute if score $qt dke.compat matches 1960 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 12 0 true
+execute if score $qt dke.compat matches 1960 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.90
+execute if score $qt dke.compat matches 1966 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 14 0 true
+execute if score $qt dke.compat matches 1966 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 0.95
+execute if score $qt dke.compat matches 1970 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 18 0 true
+execute if score $qt dke.compat matches 1970 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 1.00
+execute if score $qt dke.compat matches 1973 run effect give @a[predicate=dke:dragon_lair] minecraft:night_vision 40 0 true
+execute if score $qt dke.compat matches 1973 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.heartbeat hostile @s ~ ~ ~ 3 1.05

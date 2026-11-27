@@ -1,0 +1,27 @@
+# tornado:suck/f/33   (GENERADO) succion visual, frame 33/120
+particle minecraft:dust{color:[0.85,0.85,0.85],scale:0.8} ~2.96 ~1.78 ~4.59 0 0 0 0 1 force
+particle minecraft:dust{color:[0.45,0.45,0.45],scale:1.0} ~-5.14 ~12.15 ~3.07 0 0 0 0 1 force
+particle minecraft:ash ~-5.14 ~12.15 ~3.07 0.08 0.08 0.08 0.02 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~1.06 ~15.61 ~-4.4 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.8,0.8],scale:0.7} ~3.23 ~10.55 ~3.12 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.8,0.8],scale:0.7} ~3.64 ~10.59 ~2.64 0 0 0 0 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~0.02 ~25.95 ~-7.93 0 0 0 0 1 force
+particle minecraft:dust{color:[0.7,0.7,0.7],scale:0.7} ~-3.78 ~10.89 ~-2.08 0 0 0 0 1 force
+particle minecraft:dust{color:[0.6,0.6,0.6],scale:0.6} ~-3.73 ~10.26 ~-2.2 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.8,0.8],scale:0.7} ~-0.44 ~21.03 ~-7.29 0 0 0 0 1 force
+particle minecraft:cloud ~-0.65 ~3.37 ~-3.78 0.12 0.12 0.12 0.01 1 force
+particle minecraft:dust{color:[0.7,0.7,0.7],scale:0.6} ~-1.04 ~3.41 ~-3.69 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.5,0.85],scale:0.7} ~6.8 ~20.02 ~-2.48 0 0 0 0 1 force
+particle minecraft:cloud ~5.2 ~28.36 ~-3.94 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~4.94 ~28.37 ~-4.32 0 0 0 0 1 force
+particle minecraft:cloud ~-2.42 ~28.7 ~7.18 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~-1.94 ~28.68 ~7.45 0 0 0 0 1 force
+particle minecraft:cloud ~5.72 ~29.62 ~7.56 0.2 0.2 0.2 0.01 1 force
+particle minecraft:cloud ~-3.54 ~29.92 ~-8.01 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[1.0,0.5,0.85],scale:0.8} ~-3.91 ~29.94 ~-7.73 0 0 0 0 1 force
+particle minecraft:cloud ~-6.78 ~31.22 ~6.01 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~-5.74 ~31.19 ~6.73 0 0 0 0 1 force
+particle minecraft:cloud ~7.07 ~30.77 ~-6.2 0.2 0.2 0.2 0.01 1 force
+particle minecraft:dust{color:[0.75,0.75,0.75],scale:0.8} ~6.3 ~30.8 ~-7.31 0 0 0 0 1 force
+particle minecraft:block{block_state:{Name:"minecraft:andesite"}} ~-0.79 ~0.2 ~2.38 0.3 0.3 0.3 0.25 1 force
+particle minecraft:block{block_state:{Name:"minecraft:gravel"}} ~1.63 ~0.2 ~0.11 0.3 0.3 0.3 0.25 2 force

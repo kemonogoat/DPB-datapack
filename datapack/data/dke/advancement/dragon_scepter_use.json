@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "requirement": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "predicates": {
+            "minecraft:custom_data": {
+              "dke.item": 7
+            }
+          }
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "dke:items/draconic_scepter"
+  }
+}

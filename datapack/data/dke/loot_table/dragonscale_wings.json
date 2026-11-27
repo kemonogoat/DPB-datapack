@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:elytra",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:6b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragonscale Wings",
+                "color": "dark_purple",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "dke:armor_chest",
+                  "attribute": "minecraft:generic.armor",
+                  "amount": 5,
+                  "operation": "add_value",
+                  "slot": "chest"
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:enchantments": {
+                  "levels": {
+                    "dke:deterioration_curse": 1,
+                    "dke:dragonhearted": 3,
+                    "dke:altitude": 1,
+                    "minecraft:unbreaking": 5
+                  },
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_model_data": 4210007
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

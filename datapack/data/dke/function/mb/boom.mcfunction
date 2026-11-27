@@ -1,0 +1,9 @@
+# Ultimate v90: explosion de la magical fire charge: golpe 7 (f1/cph) en un area de 5x5 y la deja cubierta de magic fire (illagerinvasion:magic_fire, mb/fire). Ejecutor: carga lanzada. Forzar: /function dke:force/meteor_burst
+particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:soul_fire_flame ~ ~ ~ 2 0.6 2 0.05 120 force @a[distance=..160]
+particle minecraft:dust{color:[0.6,0.1,0.9],scale:2.0} ~ ~ ~ 2 0.6 2 0 60 force @a[distance=..160]
+playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 2 0.7
+playsound minecraft:item.firecharge.use hostile @a[distance=..64] ~ ~ ~ 2 0.6
+execute positioned ~-2.5 ~-2 ~-2.5 as @a[gamemode=!spectator,dx=4,dy=4,dz=4] run function dke:f1/cph {d:7}
+function dke:mb/fire
+kill @s

@@ -1,0 +1,14 @@
+# FURIOUS SHOT (v282). Ejecutor: dragon. 3 dodges seguidos (0,5 s cada uno, 0,5 s de cooldown entre ellos: ticks 1, 21 y 41). En cada dodge deja 3 shulkers que apuntan al jugador 0,8 s, esperan 0,2 s y disparan UNA vez (mismo disparo que los blaze de Crystal Raid: rayo instantaneo, 20 de dano player_attack)
+execute if score $fsa dke.fs matches 1.. run return 0
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
+tag @s add trueEnding_inattack
+tag @s add dke.fs.mark
+kill @e[type=minecraft:shulker,tag=dke.fs.sh]
+kill @e[type=minecraft:item_display,tag=dke.fs.h]
+scoreboard players set $fsa dke.fs 1
+scoreboard players set $fst dke.fs 0
+# v288: 50 % el ataque entero es de shulkers de FUEGO (0) y 50 % de HIELO (1)
+execute store result score $fsv dke.fs run random value 0..3
+execute if score $fsv dke.fs matches 3 run scoreboard players set $fsv dke.fs 4
+execute if score $fsv dke.fs matches 2 run scoreboard players set $fsv dke.fs 3
+execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 1.2

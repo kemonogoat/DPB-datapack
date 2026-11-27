@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:prismarine_brick_stairs",
+      "required": false
+    }
+  ]
+}

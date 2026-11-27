@@ -1,0 +1,19 @@
+{
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:location_check",
+            "predicate": {
+              "dimension": "minecraft:the_end",
+              "block": { "blocks": "#dke:bed_blocks" }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": { "function": "dke:bed/placed" }
+}

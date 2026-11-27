@@ -1,0 +1,5 @@
+# Ultimate v89: alas 0,5 bloques mas cerca del centro cada una (translation x de +-1,6 a +-1,1). Ejecutor: global/alas de Chimera Blaze. Forzar: /function dke:force/chimera_blaze
+# alas de Chimera (2 item_display con la textura wing.png): una a cada lado
+kill @e[type=minecraft:item_display,tag=dke.cb.wing]
+execute in minecraft:the_end run summon minecraft:item_display 0 70 0 {Tags:["dke.cb.wing","dke.cb.wa"],item:{id:"minecraft:feather",count:1,components:{"minecraft:custom_model_data":4220001}},item_display:"fixed",billboard:"center",teleport_duration:1,view_range:4f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[13.4f,13.4f,13.4f],translation:[-1.1f,0f,0f]}}
+execute in minecraft:the_end run summon minecraft:item_display 0 70 0 {Tags:["dke.cb.wing","dke.cb.wb"],item:{id:"minecraft:feather",count:1,components:{"minecraft:custom_model_data":4220002}},item_display:"fixed",billboard:"center",teleport_duration:1,view_range:4f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[13.4f,13.4f,13.4f],translation:[1.1f,0f,0f]}}

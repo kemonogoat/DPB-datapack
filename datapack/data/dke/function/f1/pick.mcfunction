@@ -1,0 +1,55 @@
+# Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
+# Ultimate v87-v88: BOLSA SIN REPETICIONES de DRAGON (a1..a19, sin el 9). Cada ataque sale UNA sola vez por vuelta; la bolsa solo se rellena cuando ya no queda ningun ataque sin usar que se pueda lanzar ahora.
+# Sorteo directo entre los que quedan (antes: tiradas al azar con reintentos, que a veces rellenaban la bolsa antes de tiempo y repetian ataques).
+execute if score $cqa dke.f1 matches 1.. run return run function dke:f1/cq_a
+scoreboard players set $i dke.f1 0
+function dke:f1/pick_cnt
+# vuelta terminada: se rellena la bolsa (el ultimo ataque sigue sin poder abrir la vuelta nueva)
+execute if score $pn dke.f1 matches 0 run function dke:f1/pick_reset
+execute if score $pn dke.f1 matches 0 run function dke:f1/pick_cnt
+# solo es posible el ultimo ataque: se permite repetirlo
+execute if score $pn dke.f1 matches 0 run scoreboard players set $pl dke.f1 0
+execute if score $pn dke.f1 matches 0 run function dke:f1/pick_cnt
+execute if score $pn dke.f1 matches 0 run return 0
+execute if score $pn dke.f1 matches 1 run scoreboard players set $pk dke.f1 1
+execute if score $pn dke.f1 matches 2.. store result storage dke:f1 bag.n int 1 run scoreboard players get $pn dke.f1
+execute if score $pn dke.f1 matches 2.. run function dke:f1/pick_rnd with storage dke:f1 bag
+# recorre la lista en orden y se queda con el candidato numero k
+execute if score $pk dke.f1 matches 1.. unless score $pu1 dke.f1 matches 1.. unless score $pl dke.f1 matches 1 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 1
+execute if score $pk dke.f1 matches 1.. unless score $pu2 dke.f1 matches 1.. unless score $pl dke.f1 matches 2 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 2
+execute if score $pk dke.f1 matches 1.. unless score $pu3 dke.f1 matches 1.. unless score $pl dke.f1 matches 3 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 3
+execute if score $pk dke.f1 matches 1.. unless score $pu4 dke.f1 matches 1.. unless score $pl dke.f1 matches 4 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 4
+execute if score $pk dke.f1 matches 1.. unless score $pu5 dke.f1 matches 1.. unless score $pl dke.f1 matches 5 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 5
+execute if score $pk dke.f1 matches 1.. unless score $pu6 dke.f1 matches 1.. unless score $pl dke.f1 matches 6 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 6
+execute if score $pk dke.f1 matches 1.. unless score $pu7 dke.f1 matches 1.. unless score $pl dke.f1 matches 7 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 7
+execute if score $pk dke.f1 matches 1.. unless score $pu8 dke.f1 matches 1.. unless score $pl dke.f1 matches 8 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 8
+execute if score $pk dke.f1 matches 1.. unless score $pu10 dke.f1 matches 1.. unless score $pl dke.f1 matches 10 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 10
+execute if score $pk dke.f1 matches 1.. unless score $pu11 dke.f1 matches 1.. unless score $pl dke.f1 matches 11 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 11
+execute if score $pk dke.f1 matches 1.. unless score $pu12 dke.f1 matches 1.. unless score $pl dke.f1 matches 12 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 12
+execute if score $pk dke.f1 matches 1.. unless score $pu13 dke.f1 matches 1.. unless score $pl dke.f1 matches 13 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 13
+execute if score $pk dke.f1 matches 1.. unless score $pu14 dke.f1 matches 1.. unless score $pl dke.f1 matches 14 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 14
+execute if score $pk dke.f1 matches 1.. unless score $pu15 dke.f1 matches 1.. unless score $pl dke.f1 matches 15 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 15
+execute if score $pk dke.f1 matches 1.. unless score $pu16 dke.f1 matches 1.. unless score $pl dke.f1 matches 16 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 16
+execute if score $pk dke.f1 matches 1.. unless score $pu17 dke.f1 matches 1.. unless score $pl dke.f1 matches 17 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 17
+execute if score $pk dke.f1 matches 1.. unless score $pu18 dke.f1 matches 1.. unless score $pl dke.f1 matches 18 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 18
+execute if score $pk dke.f1 matches 1.. unless score $pu19 dke.f1 matches 1.. unless score $pl dke.f1 matches 19 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 19
+scoreboard players operation $pr dke.f1 = $i dke.f1
+execute if score $i dke.f1 matches 1.. run function dke:f1/pick_take

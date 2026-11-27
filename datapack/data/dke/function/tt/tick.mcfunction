@@ -1,0 +1,14 @@
+# cada tick mientras $ta>=1 (desde p2/sched). Disparos en ta=20, 40 y 60 (1 s entre ellos).
+scoreboard players add $ta dke.tt 1
+scoreboard players remove @a[scores={dke.ttc=1..}] dke.ttc 1
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.tt.mark] run return run function dke:tt/end
+execute if score $ta dke.tt matches 2..58 run particle minecraft:end_rod ~ ~ ~ 0 0 0 0 0 force @a[distance=..1]
+execute if score $ta dke.tt matches 20 run function dke:tt/shot
+execute if score $ta dke.tt matches 40 run function dke:tt/shot
+execute if score $ta dke.tt matches 60 run function dke:tt/shot
+scoreboard players operation $m2 dke.tt = $ta dke.tt
+scoreboard players operation $m2 dke.tt %= $2t dke.tt
+execute as @e[type=minecraft:item_display,tag=dke.tt.f] at @s run function dke:tt/fly
+execute as @e[type=minecraft:marker,tag=dke.tt.cb] at @s run function dke:tt/cable
+execute if score $ta dke.tt matches 62.. unless entity @e[type=minecraft:item_display,tag=dke.tt.f] unless entity @e[type=minecraft:marker,tag=dke.tt.cb] run function dke:tt/end
+execute if score $ta dke.tt matches 400.. run function dke:tt/end

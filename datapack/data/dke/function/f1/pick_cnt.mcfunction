@@ -1,0 +1,21 @@
+# Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
+# Ultimate v87-v88: cuenta en $pn los ataques de DRAGON (a1..a19, sin el 9) que aun no salieron en la vuelta, no son el ultimo y son validos ahora
+scoreboard players set $pn dke.f1 0
+execute unless score $pu1 dke.f1 matches 1.. unless score $pl dke.f1 matches 1 run scoreboard players add $pn dke.f1 1
+execute unless score $pu2 dke.f1 matches 1.. unless score $pl dke.f1 matches 2 run scoreboard players add $pn dke.f1 1
+execute unless score $pu3 dke.f1 matches 1.. unless score $pl dke.f1 matches 3 run scoreboard players add $pn dke.f1 1
+execute unless score $pu4 dke.f1 matches 1.. unless score $pl dke.f1 matches 4 run scoreboard players add $pn dke.f1 1
+execute unless score $pu5 dke.f1 matches 1.. unless score $pl dke.f1 matches 5 run scoreboard players add $pn dke.f1 1
+execute unless score $pu6 dke.f1 matches 1.. unless score $pl dke.f1 matches 6 run scoreboard players add $pn dke.f1 1
+execute unless score $pu7 dke.f1 matches 1.. unless score $pl dke.f1 matches 7 run scoreboard players add $pn dke.f1 1
+execute unless score $pu8 dke.f1 matches 1.. unless score $pl dke.f1 matches 8 run scoreboard players add $pn dke.f1 1
+execute unless score $pu10 dke.f1 matches 1.. unless score $pl dke.f1 matches 10 run scoreboard players add $pn dke.f1 1
+execute unless score $pu11 dke.f1 matches 1.. unless score $pl dke.f1 matches 11 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players add $pn dke.f1 1
+execute unless score $pu12 dke.f1 matches 1.. unless score $pl dke.f1 matches 12 run scoreboard players add $pn dke.f1 1
+execute unless score $pu13 dke.f1 matches 1.. unless score $pl dke.f1 matches 13 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players add $pn dke.f1 1
+execute unless score $pu14 dke.f1 matches 1.. unless score $pl dke.f1 matches 14 run scoreboard players add $pn dke.f1 1
+execute unless score $pu15 dke.f1 matches 1.. unless score $pl dke.f1 matches 15 run scoreboard players add $pn dke.f1 1
+execute unless score $pu16 dke.f1 matches 1.. unless score $pl dke.f1 matches 16 run scoreboard players add $pn dke.f1 1
+execute unless score $pu17 dke.f1 matches 1.. unless score $pl dke.f1 matches 17 run scoreboard players add $pn dke.f1 1
+execute unless score $pu18 dke.f1 matches 1.. unless score $pl dke.f1 matches 18 run scoreboard players add $pn dke.f1 1
+execute unless score $pu19 dke.f1 matches 1.. unless score $pl dke.f1 matches 19 run scoreboard players add $pn dke.f1 1

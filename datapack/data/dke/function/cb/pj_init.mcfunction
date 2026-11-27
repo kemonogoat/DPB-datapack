@@ -1,0 +1,9 @@
+# ejecutor: el que dispara, en su posicion. Inicia el proyectil marcado dke.cr.pjn y lo orienta al centro del cuerpo (+0.9) del jugador mas cercano
+scoreboard players set @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpa 0
+scoreboard players set @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpv 0
+scoreboard players set @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpd 0
+scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpu = $cu dke.cr
+scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpk = $hk dke.cr
+execute as @e[type=minecraft:item_display,tag=dke.cr.pjn] at @s facing entity @e[type=minecraft:marker,tag=dke.cr.t,limit=1] feet run tp @s ~ ~ ~ ~ ~
+execute if score $sp dke.cr matches 1 as @e[type=minecraft:item_display,tag=dke.cr.pjn] at @s run function dke:cr/sn_dev
+tag @e[type=minecraft:item_display,tag=dke.cr.pjn] remove dke.cr.pjn

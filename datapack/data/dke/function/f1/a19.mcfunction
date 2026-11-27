@@ -1,0 +1,13 @@
+# v299 Dragon (ejecutor: dragon): marca 6 puntos cerca del jugador mas lejano (2 s) y despues caen 9 flechas (poder 4: damage 4.5) en cada punto, una tanda cada 0,1 s (2 ticks)
+execute if score $t dke.f1 matches 1 run function dke:f1/x6d_init
+execute if score $t dke.f1 matches 1..40 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_mark
+execute if score $t dke.f1 matches 41 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 43 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 45 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 47 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 49 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 51 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 53 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 55 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 57 as @e[type=minecraft:marker,tag=dke.f1xad] at @s run function dke:f1/x6d_drop
+execute if score $t dke.f1 matches 62.. run function dke:f1/x6d_end

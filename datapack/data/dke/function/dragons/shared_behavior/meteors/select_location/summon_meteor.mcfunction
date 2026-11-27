@@ -1,0 +1,2 @@
+data merge entity @s {Tags:[dke.entity,dke.requires_dragon,smithed.entity,smithed.strict],Motion:[0.0d,-0.125d,0.0d],power:[0.0d,-0.125d,0.0d],attributes:[{id:"minecraft:generic.scale",base:4}]}
+data modify entity @s Owner set from entity @n[type=minecraft:ender_dragon,predicate=dke:dragon_lair] UUID

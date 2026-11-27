@@ -1,0 +1,21 @@
+{
+  "description": {
+    "text": "Exhalation"
+  },
+  "exclusive_set": "#minecraft:exclusive_set/bow",
+  "supported_items": "minecraft:crossbow",
+  "weight": 10,
+  "max_level": 1,
+  "min_cost": {
+    "base": 1,
+    "per_level_above_first": 10
+  },
+  "max_cost": {
+    "base": 16,
+    "per_level_above_first": 10
+  },
+  "anvil_cost": 1,
+  "slots": [
+    "hand"
+  ]
+}

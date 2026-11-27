@@ -1,0 +1,38 @@
+# v176: SUBFASE INICIAL de la Chaos Prison (solo 4 cristales). Ejecutor: dragon recien inicializado. Interruptor: /scoreboard players set $p1on dke.compat 0
+# FASE 1 "¿?" (id interno dke.phase=0; Chaos Prison = 2a fase, id 1; Prime = 3a, id 3; Final Roar = 4a, id 4). $p1s = 1 mientras dura; el dragon esta oculto (bajo la isla, como en el dialogo del interludio), invisible, callado y no ataca ni se mueve
+execute unless score $p1on dke.compat matches 1 run return 0
+scoreboard players set $p1s dke.compat 1
+function dke:raid/stop
+tag @s add dke.p1pre
+scoreboard players set @s dke.phase 0
+function dke:compat/phase_apply
+data modify entity @s Invisible set value 1b
+data modify entity @s Silent set value 1b
+data modify entity @s Invulnerable set value 1b
+# se quedan 4 cristales: los mas cercanos a N, E, S y O; los demas se quitan sin explosion
+tag @e[type=minecraft:end_crystal,tag=dke.p1c] remove dke.p1c
+tag @e[type=minecraft:end_crystal,tag=dke.sof0] remove dke.sof0
+tag @e[type=minecraft:end_crystal,tag=dke.sof1] remove dke.sof1
+tag @e[type=minecraft:end_crystal,tag=dke.sof2] remove dke.sof2
+tag @e[type=minecraft:end_crystal,tag=dke.sof3] remove dke.sof3
+execute in minecraft:the_end positioned 0 64 -1000 as @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] run function dke:p1s/tag_c0
+execute in minecraft:the_end positioned 1000 64 0 as @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] run function dke:p1s/tag_c1
+execute in minecraft:the_end positioned 0 64 1000 as @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] run function dke:p1s/tag_c2
+execute in minecraft:the_end positioned -1000 64 0 as @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] run function dke:p1s/tag_c3
+tag @e[type=minecraft:end_crystal,tag=dke.sof] remove dke.sof
+tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
+execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b},tag=!dke.p1c] at @s run function dke:p1s/crystal_off
+# ataques de torre: cooldown fijo de 10 s ($tcv = 200 ticks, tambien durante la raid) y habilidades de los cristales a mitad de velocidad
+scoreboard players set $tcv dke.f1 200
+scoreboard players set $init dke.f1 0
+# punto donde estara el dragon en la Chaos Prison (centro, 12 sobre el suelo): ahi cae la estrella
+kill @e[type=minecraft:marker,tag=dke.p1tgt]
+execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves positioned ~ ~12 ~ run summon minecraft:marker ~ ~ ~ {Tags:["dke.p1s","dke.p1tgt"]}
+# sin los rayos/beacons giratorios del centro (solo en la Chaos Prison)
+kill @e[tag=dke.hazard]
+kill @e[tag=dke.hazard.center]
+scoreboard players reset @a dke.pmh
+scoreboard players set $pmn dke.compat 1
+scoreboard players set $im dke.compat 2
+function dke:p1s/park
+function dke:p1s/gate_start

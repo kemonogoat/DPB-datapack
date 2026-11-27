@@ -1,0 +1,10 @@
+{
+  "values": [
+    "#minecraft:enchantable/armor",
+    "#minecraft:swords",
+    "#minecraft:pickaxes",
+    "minecraft:warped_fungus_on_a_stick",
+    "minecraft:crossbow",
+    "minecraft:elytra"
+  ]
+}

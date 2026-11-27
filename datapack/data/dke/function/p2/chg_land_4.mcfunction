@@ -1,0 +1,5 @@
+# impacto de una charge de radio 4: marcador de fuego (7 s = 140 ticks), fuego, efecto wither y aliento de dragon
+summon minecraft:marker ~ ~ ~ {Tags:["dke.chg.fire","dke.chg.fnew"]}
+scoreboard players set @e[type=minecraft:marker,tag=dke.chg.fnew] dke.cgr 4
+scoreboard players set @e[type=minecraft:marker,tag=dke.chg.fnew] dke.cgt 0
+tag @e[type=minecraft:marker,tag=dke.chg.fnew] remove dke.chg.fnew

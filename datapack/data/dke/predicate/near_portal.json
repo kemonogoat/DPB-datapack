@@ -1,0 +1,19 @@
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "location": {
+      "position": {
+        "x": {
+          "min": -8,
+          "max": 8
+        },
+        "z": {
+          "min": -8,
+          "max": 8
+        }
+      },
+      "dimension": "minecraft:the_end"
+    }
+  }
+}

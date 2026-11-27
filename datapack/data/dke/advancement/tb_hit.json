@@ -1,0 +1,13 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:entity_hurt_player",
+      "conditions": {
+        "damage": {
+          "direct_entity": { "type": "minecraft:arrow", "nbt": "{Tags:[\"dke.f1tbarr\"]}" }
+        }
+      }
+    }
+  },
+  "rewards": { "function": "dke:f1/tb_hit" }
+}

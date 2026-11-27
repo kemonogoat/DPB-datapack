@@ -1,0 +1,48 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:leather_helmet",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:8b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragon Eyes",
+                "color": "dark_purple",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:enchantments": {
+                  "levels": {
+                    "dke:deterioration_curse": 1,
+                    "dke:dragon_lungs": 3,
+                    "dke:dragonsight": 1,
+                    "minecraft:unbreaking": 10
+                  },
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_model_data": 4210008,
+                "minecraft:damage": 0,
+                "minecraft:max_damage": 100,
+                "minecraft:dyed_color": {
+                  "rgb": 6953882,
+                  "show_in_tooltip": false
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

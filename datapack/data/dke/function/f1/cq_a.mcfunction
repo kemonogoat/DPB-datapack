@@ -1,0 +1,25 @@
+# Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/all_a
+# Ultimate v88 PRUEBA: siguiente ataque de la lista de prueba ($cqa = posicion en la lista)
+scoreboard players set $i dke.f1 0
+execute if score $cqa dke.f1 matches 1 run scoreboard players set $i dke.f1 1
+execute if score $cqa dke.f1 matches 2 run scoreboard players set $i dke.f1 2
+execute if score $cqa dke.f1 matches 3 run scoreboard players set $i dke.f1 3
+execute if score $cqa dke.f1 matches 4 run scoreboard players set $i dke.f1 4
+execute if score $cqa dke.f1 matches 5 run scoreboard players set $i dke.f1 5
+execute if score $cqa dke.f1 matches 6 run scoreboard players set $i dke.f1 6
+execute if score $cqa dke.f1 matches 7 run scoreboard players set $i dke.f1 7
+execute if score $cqa dke.f1 matches 8 run scoreboard players set $i dke.f1 8
+execute if score $cqa dke.f1 matches 9 run scoreboard players set $i dke.f1 10
+execute if score $cqa dke.f1 matches 10 run scoreboard players set $i dke.f1 11
+execute if score $cqa dke.f1 matches 11 run scoreboard players set $i dke.f1 12
+execute if score $cqa dke.f1 matches 12 run scoreboard players set $i dke.f1 13
+execute if score $cqa dke.f1 matches 13 run scoreboard players set $i dke.f1 14
+execute if score $cqa dke.f1 matches 14 run scoreboard players set $i dke.f1 15
+execute if score $cqa dke.f1 matches 15 run scoreboard players set $i dke.f1 16
+execute if score $cqa dke.f1 matches 16 run scoreboard players set $i dke.f1 17
+execute if score $cqa dke.f1 matches 17 run scoreboard players set $i dke.f1 18
+execute if score $cqa dke.f1 matches 18 run scoreboard players set $i dke.f1 19
+tellraw @a [{"text":"[Prueba] ","color":"gold"},{"text":"Dragon a","color":"yellow"},{"score":{"name":"$i","objective":"dke.f1"},"color":"yellow"}]
+scoreboard players add $cqa dke.f1 1
+execute if score $cqa dke.f1 matches 19.. run tellraw @a {"text":"[Prueba] Fin de la lista (Dragon a19)","color":"gold"}
+execute if score $cqa dke.f1 matches 19.. run scoreboard players set $cqa dke.f1 0

@@ -1,0 +1,43 @@
+# oleada 5/7 (lista del usuario; los ravager llevan un evoker montado)
+function dke:raid/put {id:"minecraft:ravager",v:"rav"}
+function dke:raid/put {id:"minecraft:ravager",v:"rav"}
+function dke:raid/put {id:"minecraft:ravager",v:"rav"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+function dke:raid/put {id:"illagerinvasion:archivist",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:archivist",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:necromancer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:necromancer",v:"plain"}
+function dke:raid/put {id:"minecraft:illusioner",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:skeleton",v:"sk_dia"}
+function dke:raid/put {id:"minecraft:skeleton",v:"sk_dia"}
+function dke:raid/put {id:"minecraft:skeleton",v:"sk_dia"}
+function dke:raid/put {id:"minecraft:skeleton",v:"sk_dia"}
+function dke:raid/put {id:"illagerinvasion:inquisitor",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:inquisitor",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_zombie",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_zombie",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:provoker",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:provoker",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:provoker",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+# v328: mobs anadidos a peticion
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
+bossbar set dke:raid name {"text":"Set of Fools - Raid: oleada 5/7","color":"red"}

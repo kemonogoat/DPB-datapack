@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "dke:frost_patches/snow",
+        "placement": []
+      },
+      {
+        "feature": "dke:frost_patches/powder_snow",
+        "placement": []
+      },
+      {
+        "feature": "dke:frost_patches/blue_ice",
+        "placement": []
+      }
+    ]
+  }
+}

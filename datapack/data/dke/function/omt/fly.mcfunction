@@ -1,0 +1,8 @@
+# Ejecutor: tridente volando, en su posicion. Velocidad de los ojos de ender de las torres: 2 bloques/tick (40 b/s), en 8 sub-pasos de 0,25 comprobando bloque y jugador en cada uno; se clava en el primer bloque solido. Dano de 10 al primer jugador que toque (y sigue hasta clavarse)
+scoreboard players add @s dke.omt 1
+scoreboard players set $k dke.omt 0
+function dke:omt/fly_step
+execute unless entity @s[tag=dke.omt.f] run return 0
+execute if score @s dke.omt matches 100.. run return run function dke:omt/stick
+execute if entity @s[y=-64,dy=100] run return run function dke:omt/stick
+execute if score $m2 dke.omt matches 0 run function dke:omt/draw

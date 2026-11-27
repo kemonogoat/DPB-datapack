@@ -1,0 +1,12 @@
+$execute rotated ~0 0 positioned ^ ^5 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e0,limit=1] ~ ~ ~
+$execute rotated ~30 0 positioned ^ ^8 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e1,limit=1] ~ ~ ~
+$execute rotated ~60 0 positioned ^ ^11 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e2,limit=1] ~ ~ ~
+$execute rotated ~90 0 positioned ^ ^14 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e3,limit=1] ~ ~ ~
+$execute rotated ~120 0 positioned ^ ^17 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e4,limit=1] ~ ~ ~
+$execute rotated ~150 0 positioned ^ ^20 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e5,limit=1] ~ ~ ~
+$execute rotated ~180 0 positioned ^ ^5 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e6,limit=1] ~ ~ ~
+$execute rotated ~210 0 positioned ^ ^8 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e7,limit=1] ~ ~ ~
+$execute rotated ~240 0 positioned ^ ^11 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e8,limit=1] ~ ~ ~
+$execute rotated ~270 0 positioned ^ ^14 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e9,limit=1] ~ ~ ~
+$execute rotated ~300 0 positioned ^ ^17 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e10,limit=1] ~ ~ ~
+$execute rotated ~330 0 positioned ^ ^20 ^$(r) run tp @e[type=minecraft:item_display,tag=dke.sp.eye,tag=e11,limit=1] ~ ~ ~

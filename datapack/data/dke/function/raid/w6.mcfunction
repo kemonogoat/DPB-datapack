@@ -1,0 +1,42 @@
+# oleada 6/7 (lista del usuario; los ravager llevan un evoker montado)
+function dke:raid/put {id:"mutantmonsters:mutant_skeleton",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_skeleton",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_enderman",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_enderman",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_enderman",v:"plain"}
+function dke:raid/put {id:"minecraft:shulker",v:"plain"}
+function dke:raid/put {id:"minecraft:shulker",v:"plain"}
+function dke:raid/put {id:"minecraft:shulker",v:"plain"}
+function dke:raid/put {id:"minecraft:shulker",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:blaze",v:"plain"}
+function dke:raid/put {id:"minecraft:enderman",v:"plain"}
+function dke:raid/put {id:"minecraft:enderman",v:"plain"}
+function dke:raid/put {id:"minecraft:enderman",v:"plain"}
+function dke:raid/put {id:"minecraft:enderman",v:"plain"}
+function dke:raid/put {id:"minecraft:pillager",v:"pil_cb"}
+function dke:raid/put {id:"minecraft:pillager",v:"pil_cb"}
+function dke:raid/put {id:"minecraft:pillager",v:"pil_cb"}
+function dke:raid/put {id:"mutantmonsters:mutant_zombie",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_zombie",v:"plain"}
+function dke:raid/put {id:"mutantmonsters:mutant_zombie",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:necromancer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:necromancer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:sorcerer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:sorcerer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:sorcerer",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
+# v328: mobs anadidos a peticion
+function dke:raid/put {id:"illagerinvasion:invoker",v:"plain"}
+function dke:raid/put {id:"illagerinvasion:invoker",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
+bossbar set dke:raid name {"text":"Set of Fools - Raid: oleada 6/7","color":"red"}

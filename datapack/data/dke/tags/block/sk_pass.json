@@ -1,0 +1,13 @@
+{
+  "values": [
+    "#minecraft:air",
+    "minecraft:fire",
+    "minecraft:soul_fire",
+    "minecraft:light",
+    "minecraft:structure_void",
+    "minecraft:end_gateway",
+    "minecraft:end_portal",
+    "minecraft:short_grass",
+    "minecraft:tall_grass"
+  ]
+}

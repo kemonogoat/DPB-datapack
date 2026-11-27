@@ -1,0 +1,1 @@
+$summon minecraft:item_display ~ ~ ~ {Tags:["dke.sp.pil"],item:{id:"minecraft:$(it)",count:1,components:{"minecraft:custom_model_data":$(cm)}},billboard:"vertical",brightness:{block:15,sky:15},view_range:8.0f,transformation:{translation:[0f,48.5f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[$(w)f,145f,$(w)f]}}

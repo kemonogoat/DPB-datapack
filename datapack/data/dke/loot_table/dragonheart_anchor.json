@@ -1,0 +1,44 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:polar_bear_spawn_egg",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:9b}"
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:entity_data": {
+                  "id": "minecraft:marker",
+                  "Tags": [
+                    "dke.anchor_marker",
+                    "dke.entity",
+                    "dke.ticking",
+                    "dke.entity.technical",
+                    "smithed.entity",
+                    "smithed.strict"
+                  ]
+                },
+                "minecraft:custom_model_data": 4210015
+              }
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragonheart Anchor",
+                "color": "dark_purple",
+                "italic": false
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

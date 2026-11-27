@@ -1,0 +1,17 @@
+{
+  "criteria": {
+    "hurt": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": { "nbt": "{Tags:[\"dke.cr.sh\"]}" }
+          }
+        ]
+      }
+    }
+  },
+  "rewards": { "function": "dke:cr/pl_hit" }
+}

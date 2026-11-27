@@ -1,0 +1,27 @@
+# ANILLO DE FUEGO MORADO de Set of Fools ($p1s 1..3): pasa por las torres (radio = distancia de la torre este, dke.sof1), 3 bloques de grosor, permanente mientras dure Set of Fools. Los mobs de la raid que estaban dentro no pueden salir.
+execute in minecraft:the_end unless entity @e[type=minecraft:marker,tag=dke.ring] positioned 0 64 0 run summon minecraft:marker ~ ~ ~ {Tags:["dke.ring"]}
+# v65: el anillo esta en el limite donde los mobs de la raid se hacen tp (radio 70, raid/fence)
+scoreboard players set $rR dke.compat 70
+scoreboard players operation $rI dke.compat = $rR dke.compat
+scoreboard players remove $rI dke.compat 2
+scoreboard players operation $rO dke.compat = $rR dke.compat
+scoreboard players add $rO dke.compat 2
+execute store result storage dke:ring R int 1 run scoreboard players get $rR dke.compat
+execute store result storage dke:ring Ri int 1 run scoreboard players get $rI dke.compat
+execute store result storage dke:ring Ro int 1 run scoreboard players get $rO dke.compat
+execute store result entity @e[type=minecraft:marker,tag=dke.ring,limit=1] Rotation[0] float 1 run random value 0..359
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/pts with storage dke:ring
+function dke:ring/guard with storage dke:ring
+# Ultimate v25: relleno vertical (y=55..135, 3 alturas por tick, ciclo de 27 ticks)
+scoreboard players operation #rdy dke.compat = $now dke.compat
+scoreboard players operation #rdy dke.compat %= #27 dke.compat
+scoreboard players operation #rdy dke.compat *= #3 dke.compat
+scoreboard players remove #rdy dke.compat 9
+execute store result storage dke:ring dy int 1 run scoreboard players get #rdy dke.compat
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/slice with storage dke:ring
+scoreboard players add #rdy dke.compat 1
+execute store result storage dke:ring dy int 1 run scoreboard players get #rdy dke.compat
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/slice with storage dke:ring
+scoreboard players add #rdy dke.compat 1
+execute store result storage dke:ring dy int 1 run scoreboard players get #rdy dke.compat
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/slice with storage dke:ring

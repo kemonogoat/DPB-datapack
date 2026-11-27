@@ -1,0 +1,11 @@
+execute store result score $er dke.cb run random value 0..9
+execute if score $er dke.cb matches 0 run function dke:cb/ep_0
+execute if score $er dke.cb matches 1 run function dke:cb/ep_1
+execute if score $er dke.cb matches 2 run function dke:cb/ep_2
+execute if score $er dke.cb matches 3 run function dke:cb/ep_3
+execute if score $er dke.cb matches 4 run function dke:cb/ep_4
+execute if score $er dke.cb matches 5 run function dke:cb/ep_5
+execute if score $er dke.cb matches 6 run function dke:cb/ep_6
+execute if score $er dke.cb matches 7 run function dke:cb/ep_7
+execute if score $er dke.cb matches 8 run function dke:cb/ep_8
+execute if score $er dke.cb matches 9 run function dke:cb/ep_9

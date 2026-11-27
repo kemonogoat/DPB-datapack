@@ -1,0 +1,7 @@
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "nbt": "{custom_particle:{type:\"minecraft:dragon_breath\"}}"
+  }
+}

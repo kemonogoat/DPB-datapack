@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": {
+        "min": 3,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:echo_shard"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:sculk_catalyst"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:reinforced_deepslate"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "function": "minecraft:set_count",
+      "count": {
+        "min": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 1.5
+        },
+        "max": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 4.5
+        }
+      },
+      "add": true
+    }
+  ]
+}

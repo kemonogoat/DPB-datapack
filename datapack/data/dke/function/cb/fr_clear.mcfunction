@@ -1,0 +1,26 @@
+# apaga el magic fire 5x5 alrededor del marcador
+execute positioned ~-2 ~ ~-2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-2 ~ ~-1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-2 ~ ~0 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-2 ~ ~1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-2 ~ ~2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-1 ~ ~-2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-1 ~ ~-1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-1 ~ ~0 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-1 ~ ~1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~-1 ~ ~2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~0 ~ ~-2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~0 ~ ~-1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~0 ~ ~0 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~0 ~ ~1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~0 ~ ~2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~1 ~ ~-2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~1 ~ ~-1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~1 ~ ~0 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~1 ~ ~1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~1 ~ ~2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~2 ~ ~-2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~2 ~ ~-1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~2 ~ ~0 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~2 ~ ~1 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
+execute positioned ~2 ~ ~2 if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air

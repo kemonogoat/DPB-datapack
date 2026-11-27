@@ -1,0 +1,2 @@
+# ender_attacks:trilinear/surf/spawn_w2 (GENERADO) (as marcador) pared tl_w2: UNA entidad en su tamano final (80x55)
+summon minecraft:item_display ~40 ~-15 ~ {Tags:["tl_surf","tl_w2"],item:{id:"minecraft:paper",count:1,components:{"minecraft:custom_model_data":4210101}},brightness:{sky:15,block:15},view_range:4.0f,width:90f,height:60f,transformation:{left_rotation:[0f,0.7071f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],scale:[80f,55f,1f],translation:[0f,27.5f,0f]}}

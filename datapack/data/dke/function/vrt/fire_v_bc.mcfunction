@@ -1,0 +1,6 @@
+# v94: ejecutor posicionado en el suelo bajo la figura. El haz mide 145 y llega de y-24 a y+121, asi toca el suelo y cubre la figura
+summon minecraft:item_display ~ ~ ~ {Tags:["dke.vrv.bc"],item:{id:"minecraft:amethyst_shard",count:1,components:{"minecraft:custom_model_data":4210022}},billboard:"vertical",brightness:{block:15,sky:15},transformation:{translation:[0f,48.5f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,145f,1f],right_rotation:[0f,0f,0f,1f]}}
+# v361: FURIOUS VIRTUE-V: 3 beacons en el mismo lugar
+execute if score $fvv dke.vrt matches 1 run summon minecraft:item_display ~ ~ ~ {Tags:["dke.vrv.bc"],item:{id:"minecraft:amethyst_shard",count:1,components:{"minecraft:custom_model_data":4210022}},billboard:"vertical",brightness:{block:15,sky:15},transformation:{translation:[0f,48.5f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,145f,1f],right_rotation:[0f,0f,0f,1f]}}
+execute if score $fvv dke.vrt matches 1 run summon minecraft:item_display ~ ~ ~ {Tags:["dke.vrv.bc"],item:{id:"minecraft:amethyst_shard",count:1,components:{"minecraft:custom_model_data":4210022}},billboard:"vertical",brightness:{block:15,sky:15},transformation:{translation:[0f,48.5f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,145f,1f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:lightning_bolt ~ ~ ~

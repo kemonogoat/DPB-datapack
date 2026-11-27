@@ -1,0 +1,10 @@
+execute rotated ~-27 ~ run function dke:f1/hc_arrow
+execute rotated ~-21 ~ run function dke:f1/hc_arrow
+execute rotated ~-15 ~ run function dke:f1/hc_arrow
+execute rotated ~-9 ~ run function dke:f1/hc_arrow
+execute rotated ~-3 ~ run function dke:f1/hc_arrow
+execute rotated ~3 ~ run function dke:f1/hc_arrow
+execute rotated ~9 ~ run function dke:f1/hc_arrow
+execute rotated ~15 ~ run function dke:f1/hc_arrow
+execute rotated ~21 ~ run function dke:f1/hc_arrow
+execute rotated ~27 ~ run function dke:f1/hc_arrow

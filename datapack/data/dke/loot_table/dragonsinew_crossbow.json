@@ -1,0 +1,43 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:crossbow",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:2b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragon-Sinew Crossbow",
+                "color": "dark_purple",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:enchantments": {
+                  "levels": {
+                    "dke:deterioration_curse": 1,
+                    "dke:exhalation": 1,
+                    "dke:dragonbane": 4,
+                    "minecraft:piercing": 3
+                  },
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_model_data": 4210006,
+                "minecraft:max_damage": 150
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

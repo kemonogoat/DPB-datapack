@@ -1,0 +1,2 @@
+summon minecraft:item_display ~ ~ ~ {Tags:[dke.entity,dke.hat,dke.hat.portal,dke.ticking,smithed.entity,smithed.strict],item:{id:"minecraft:brick",count:1,components:{"minecraft:custom_model_data":4210021}},transformation:{scale:[4.0f,4.0f,4.0f],left_rotation:[0.0f,0.0f,0.0f,1.0f],right_rotation:[0.0f,0.0f,0.0f,1.0f],translation:[0.0f,-2.0f,-2.75f]},billboard:"center",teleport_duration:1,view_range:0f,brightness:{block:15,sky:15}}
+ride @n[type=minecraft:item_display,tag=dke.hat.portal,distance=..1] mount @s

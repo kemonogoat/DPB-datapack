@@ -1,0 +1,41 @@
+# Termina la secuencia de la estrella: termina la fase 1 "¿?" y empieza la fase 2: Chaos Prison. Ejecutor: dragon. Aparece en el centro (12 sobre el suelo, como en la fase 1 original) y se generan TODOS los cristales a la vez (phase1_start -> seq_regen)
+tag @s remove dke.p1pre
+scoreboard players set @s dke.phase 1
+scoreboard players set @s dke.shield 1
+scoreboard players set @s dke.hp 1024
+scoreboard players set @s dke.intro 210
+scoreboard players set @s dke.phase_t 0
+function dke:compat/phase_apply
+data modify entity @s Invulnerable set value 1b
+scoreboard players set $p1t dke.compat 0
+data modify entity @s Invisible set value 0b
+data modify entity @s Silent set value 0b
+execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves positioned ~ ~12 ~ run tp @s ~ ~ ~
+scoreboard players set $p1s dke.compat 0
+scoreboard players set $tcv dke.f1 20
+# limpia cualquier ataque de torre a medias de la fase ¿? y fuerza reinicio completo (init: $tc=$tcv=20 ticks, bolsas de ataques, torres)
+function dke:f1/off
+scoreboard players set $init dke.f1 0
+scoreboard players set $tc dke.f1 20
+scoreboard players set $p1h dke.compat 0
+scoreboard players set #seen dke.compat 0
+scoreboard players set #cz dke.compat 0
+tag @e[type=minecraft:end_crystal,tag=dke.p1c] remove dke.p1c
+tag @e[type=minecraft:end_crystal,tag=dke.sof] remove dke.sof
+tag @e[type=minecraft:end_crystal,tag=dke.sof0] remove dke.sof0
+tag @e[type=minecraft:end_crystal,tag=dke.sof1] remove dke.sof1
+tag @e[type=minecraft:end_crystal,tag=dke.sof2] remove dke.sof2
+tag @e[type=minecraft:end_crystal,tag=dke.sof3] remove dke.sof3
+function dke:compat/phase1_start
+kill @e[type=minecraft:marker,tag=dke.p1cube]
+summon minecraft:marker ~ ~3 ~ {Tags:["dke.p1s","dke.p1cube"]}
+scoreboard players set $cf dke.p1s 0
+# Ultimate v26: al entrar a la prision se apaga TODO lo de la raid (Set of Fools viejo, Versus y los clips de fade)
+stopsound @a * dke:music.p1_pre
+stopsound @a * dke:music.raid_intro
+stopsound @a * dke:music.raid_theme_45
+stopsound @a * dke:music.raid_theme_final
+stopsound @a * dke:music.raid_end
+tag @a remove dke.pfd
+scoreboard players reset @a dke.pmh
+scoreboard players set $pmn dke.compat 2

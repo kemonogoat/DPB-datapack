@@ -1,0 +1,22 @@
+# disparo instantaneo (rayo) desde la vara en la direccion marcada; la vara desaparece. v266: variante en dke.crv (0 fuego: 3 rondas de 6 = 18 disparos; 1 hielo: 2 rondas de 6 = 12 disparos)
+scoreboard players add @s dke.crn 1
+scoreboard players operation @s dke.crm = @s dke.crn
+scoreboard players operation @s dke.crm %= $6 dke.cr
+scoreboard players operation $cv dke.cr = @s dke.crv
+execute if score @s dke.crv matches 0 if score @s dke.crm matches 1..5 run playsound dke:cr.fire_crystal_shot hostile @a[distance=..80] ~ ~ ~ 1 1
+execute if score @s dke.crv matches 0 if score @s dke.crm matches 0 run playsound dke:cr.fire_crystal_last_shot hostile @a[distance=..80] ~ ~ ~ 1 1
+particle minecraft:flash ~ ~1.2 ~ 0 0 0 0 1 force @a[distance=..64]
+execute if score @s dke.crv matches 0 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run particle minecraft:flame ~ ~ ~ 0.15 0.15 0.15 0.05 20 force @a[distance=..64]
+scoreboard players set $n dke.cr 0
+execute as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:cr/ray
+kill @e[type=minecraft:item_display,tag=dke.cr.h,distance=..4]
+scoreboard players set @s dke.crw 0
+# sin pausa: tras un disparo normal vuelve a crear la vara y a marcar al instante (0,5 s marcando + 0,5 s fija = 1 s)
+execute if score @s dke.crm matches 1..5 run function dke:cr/sh_new
+execute if score @s dke.crm matches 1..5 run scoreboard players set @s dke.crs 3
+# fin de ronda: recarga (estado 5) salvo que fuera el ultimo disparo (estado 6)
+execute if score @s dke.crm matches 0 run scoreboard players set @s dke.crs 5
+execute if score @s dke.crv matches 0 if score @s dke.crn matches 18.. run scoreboard players set @s dke.crs 6
+# v283 SNIPER TOWER: tras el 10.o disparo muere (estado 6)
+execute if entity @s[tag=dke.st] if score @s dke.crn matches 10.. run scoreboard players set @s dke.crs 6
+execute if score @s dke.crs matches 5 run data modify entity @s Invulnerable set value 1b

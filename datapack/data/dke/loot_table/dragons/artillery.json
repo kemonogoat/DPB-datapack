@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:command",
+  "pools": [
+    {
+      "rolls": {
+        "min": 3,
+        "max": 4
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:firework_rocket",
+          "functions": [
+            {
+              "function": "minecraft:set_fireworks",
+              "flight_duration": 3
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:tnt"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_block"
+        }
+      ]
+    }
+  ],
+  "functions": [
+    {
+      "function": "minecraft:set_count",
+      "count": {
+        "min": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 1.5
+        },
+        "max": {
+          "type": "minecraft:score",
+          "target": "this",
+          "score": "dke.difficulty",
+          "scale": 4.5
+        }
+      },
+      "add": true
+    }
+  ]
+}

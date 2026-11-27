@@ -1,0 +1,6 @@
+# v70: Chaos Prison al 50 % de vida (<= 512 de 1024): el dragon se libera (deja de estar fijo en el centro) pero sigue en la fase 1.
+tag @s add dke.freed
+data modify entity @s DragonPhase set value 0
+execute if predicate dke:chance40 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.ender_dragon.growl hostile @s ~ ~ ~ 2.5 0.7
+particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force
+function dke:p1s/free

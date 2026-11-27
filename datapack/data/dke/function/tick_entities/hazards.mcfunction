@@ -1,0 +1,1 @@
+execute if entity @s[tag=dke.hazard.thunder] run function dke:tick_entities/hazards/thunder

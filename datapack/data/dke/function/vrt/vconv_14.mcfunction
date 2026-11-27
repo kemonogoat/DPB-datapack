@@ -1,0 +1,13 @@
+# VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 14/19 de 20). Ejecutor: marcador de la figura.
+particle minecraft:electric_spark ^5.59 ^5.59 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^5.59 ^-5.59 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-5.59 ^5.59 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-5.59 ^-5.59 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^16.70 ^16.70 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^16.70 ^-16.70 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-16.70 ^16.70 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-16.70 ^-16.70 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^11.57 ^11.57 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^11.57 ^-11.57 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-11.57 ^11.57 ^ 0 0 0 0 1 force @a[distance=..128]
+particle minecraft:electric_spark ^-11.57 ^-11.57 ^ 0 0 0 0 1 force @a[distance=..128]

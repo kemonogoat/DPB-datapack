@@ -1,0 +1,21 @@
+# ender_attacks:trilinear/matrix (as marcador) matriz morada densa en las 4 paredes (yaw 0/90/180/270) y el techo (rotated 0 -90); cada trozo solo si hay un jugador a <64 bloques
+execute rotated 0 0 positioned ^-30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_0 with storage ender_attacks:trilinear s0
+execute rotated 0 0 positioned ^-10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_1 with storage ender_attacks:trilinear s0
+execute rotated 0 0 positioned ^10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_2 with storage ender_attacks:trilinear s0
+execute rotated 0 0 positioned ^30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_3 with storage ender_attacks:trilinear s0
+execute rotated 90 0 positioned ^-30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_0 with storage ender_attacks:trilinear s1
+execute rotated 90 0 positioned ^-10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_1 with storage ender_attacks:trilinear s1
+execute rotated 90 0 positioned ^10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_2 with storage ender_attacks:trilinear s1
+execute rotated 90 0 positioned ^30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_3 with storage ender_attacks:trilinear s1
+execute rotated 180 0 positioned ^-30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_0 with storage ender_attacks:trilinear s2
+execute rotated 180 0 positioned ^-10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_1 with storage ender_attacks:trilinear s2
+execute rotated 180 0 positioned ^10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_2 with storage ender_attacks:trilinear s2
+execute rotated 180 0 positioned ^30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_3 with storage ender_attacks:trilinear s2
+execute rotated 270 0 positioned ^-30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_0 with storage ender_attacks:trilinear s3
+execute rotated 270 0 positioned ^-10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_1 with storage ender_attacks:trilinear s3
+execute rotated 270 0 positioned ^10 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_2 with storage ender_attacks:trilinear s3
+execute rotated 270 0 positioned ^30 ^12.5 ^40 if entity @a[distance=..64] positioned ^ ^-27.5 ^ run function ender_attacks:trilinear/mat/call_3 with storage ender_attacks:trilinear s3
+execute positioned ~-30 ~40 ~ if entity @a[distance=..64] positioned ~ ~ ~40 rotated 0 -90 run function ender_attacks:trilinear/matc/call_0 with storage ender_attacks:trilinear s4
+execute positioned ~-10 ~40 ~ if entity @a[distance=..64] positioned ~ ~ ~40 rotated 0 -90 run function ender_attacks:trilinear/matc/call_1 with storage ender_attacks:trilinear s4
+execute positioned ~10 ~40 ~ if entity @a[distance=..64] positioned ~ ~ ~40 rotated 0 -90 run function ender_attacks:trilinear/matc/call_2 with storage ender_attacks:trilinear s4
+execute positioned ~30 ~40 ~ if entity @a[distance=..64] positioned ~ ~ ~40 rotated 0 -90 run function ender_attacks:trilinear/matc/call_3 with storage ender_attacks:trilinear s4

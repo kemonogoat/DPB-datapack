@@ -1,0 +1,54 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:iron_helmet",
+          "functions": [
+            {
+              "function": "minecraft:set_custom_data",
+              "tag": "{dke.item:4b}"
+            },
+            {
+              "function": "minecraft:set_name",
+              "name": {
+                "text": "Dragonhide Helmet",
+                "color": "dark_purple",
+                "italic": false
+              }
+            },
+            {
+              "function": "minecraft:set_attributes",
+              "modifiers": [
+                {
+                  "id": "dke:armor_head",
+                  "attribute": "minecraft:generic.armor",
+                  "amount": 4,
+                  "operation": "add_value",
+                  "slot": "head"
+                }
+              ]
+            },
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:enchantments": {
+                  "levels": {
+                    "dke:deterioration_curse": 1,
+                    "dke:dragonyield": 1,
+                    "dke:dragonhearted": 2,
+                    "minecraft:fire_protection": 4
+                  },
+                  "show_in_tooltip": true
+                },
+                "minecraft:custom_model_data": 4210009
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

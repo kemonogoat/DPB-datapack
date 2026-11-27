@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "dke:pz/g_advance",
+    "dke:pz/g_tick",
+    "dke:pz/g_te",
+    "dke:pz/g_pin",
+    "dke:compat/phase_tick",
+    "dke:pz/g_f1",
+    "dke:pz/g_tornado"
+  ]
+}

@@ -1,0 +1,10 @@
+scoreboard players operation @s dke.pmh = $now dke.compat
+execute if score $pmn dke.compat matches 1 at @s run playsound dke:music.p1_pre music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 2 at @s run playsound dke:music.chaos_prison music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 3 at @s run playsound dke:music.cp_break_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 4 at @s run playsound dke:music.cp_break music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 5 at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 6 at @s run playsound dke:music.raid_theme_45 music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 7 at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 8 at @s run playsound dke:music.raid_theme_final music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 9 at @s run playsound dke:music.raid_end music @s ~ ~ ~ 1 1 1

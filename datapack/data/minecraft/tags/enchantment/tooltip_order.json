@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "dke:exhalation",
+    "dke:altitude",
+    "dke:dragonsight",
+    "dke:dragon_lungs",
+    "dke:voidwalk",
+    "dke:dragonhearted",
+    "dke:dragonyield",
+    "dke:kickback",
+    "dke:clear_skies",
+    "dke:wingspan",
+    "dke:dragonbane",
+    "dke:pillaring",
+    "dke:deterioration_curse"
+  ]
+}
