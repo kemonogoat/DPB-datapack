@@ -577,6 +577,15 @@ scoreboard players set #360 dke.ui 360
 scoreboard players set #4 dke.ui 4
 scoreboard players set $p2ui dke.compat 1
 scoreboard players set $uui dke.sq 0
+# Ultimate v129: FURIOUS BLAST: objetivos, interruptor y limpieza del suelo que quedara de antes. Forzar: /function dke:force/furious_blast
+scoreboard objectives add dke.fbl dummy
+scoreboard objectives add dke.fblc dummy
+scoreboard players set $p2fbl dke.compat 1
+scoreboard players set $ufbl dke.sq 0
+scoreboard players set $fur dke.lzr 0
+execute as @e[type=minecraft:marker,tag=dke.fbl.b] at @s run function dke:fbl/rv
+kill @e[type=minecraft:marker,tag=dke.fbl.z]
+kill @e[type=minecraft:item_display,tag=dke.fbl.m]
 # Ultimate v1 (fix)
 scoreboard players set $p2grid dke.compat 1
 scoreboard players set $p2bl dke.compat 1

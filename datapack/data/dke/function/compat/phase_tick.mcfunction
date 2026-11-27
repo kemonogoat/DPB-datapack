@@ -54,3 +54,8 @@ function dke:tri/cover_tick
 execute if score $bqon dke.bq matches 1 run function dke:bq/tick
 # v58: anula el dano de los beacons del furious dive al dragon
 execute if score $fdrs dke.sq matches 1.. run function dke:p2/fd_rs
+# Ultimate v129: FURIOUS BLAST: suelo de obsidiana, grietas, quemadura y minas voladoras (nunca se pausa, para que el suelo siempre vuelva). Forzar: /function dke:force/furious_blast
+execute as @e[type=minecraft:marker,tag=dke.fbl.b] at @s run function dke:fbl/b_tick
+execute as @e[type=minecraft:marker,tag=dke.fbl.z] at @s run function dke:fbl/z_tick
+execute as @e[type=minecraft:item_display,tag=dke.fbl.m] at @s run function dke:fbl/m_tick
+execute if entity @e[type=minecraft:marker,tag=dke.fbl.b,limit=1] as @a[gamemode=!spectator] at @s run function dke:fbl/pl
