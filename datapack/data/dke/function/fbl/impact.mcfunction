@@ -1,4 +1,4 @@
-# Ultimate v130: impacto de FURIOUS BLAST: suelo agrietado de 8x8 (1 de 4 formas al azar) de obsidiana / llorosa con grietas moradas, y 5 minas (3 veces mas lejos en la ultima explosion). Ejecutor: marcador dke.lzr.zone (en el suelo). Forzar: /function dke:force/furious_blast
+# Ultimate v131: suelo de 12x12 con linea de magic fire. Antes v130: impacto de FURIOUS BLAST: suelo agrietado de 8x8 (1 de 4 formas al azar) de obsidiana / llorosa con grietas moradas, y 5 minas (3 veces mas lejos en la ultima explosion). Ejecutor: marcador dke.lzr.zone (en el suelo). Forzar: /function dke:force/furious_blast
 summon minecraft:marker ~ ~ ~ {Tags:["dke.fbl.z","dke.fbl.zn"]}
 scoreboard players set @e[type=minecraft:marker,tag=dke.fbl.zn] dke.fbl 0
 execute store result score $fv dke.fbl run random value 1..4
