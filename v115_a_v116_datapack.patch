@@ -1,0 +1,878 @@
+diff --git a/datapack/data/dke/function/cb/mus_end.mcfunction b/datapack/data/dke/function/cb/mus_end.mcfunction
+index 9e3010b..d30e7de 100644
+--- a/datapack/data/dke/function/cb/mus_end.mcfunction
++++ b/datapack/data/dke/function/cb/mus_end.mcfunction
+@@ -3,3 +3,4 @@ execute if score $cmm dke.cb matches 1..2 run scoreboard players reset @a dke.mf
+ stopsound @a * dke:music.cb_intro
+ stopsound @a * dke:music.cb_theme
+ scoreboard players set $cmm dke.cb 0
++tag @a remove dke.cbm
+diff --git a/datapack/data/dke/function/cb/mus_intro.mcfunction b/datapack/data/dke/function/cb/mus_intro.mcfunction
+index c886053..8441642 100644
+--- a/datapack/data/dke/function/cb/mus_intro.mcfunction
++++ b/datapack/data/dke/function/cb/mus_intro.mcfunction
+@@ -4,4 +4,4 @@ scoreboard players set $cmt dke.cb 0
+ stopsound @a * dke:music.trial_fase
+ stopsound @a * dke:music.cb_theme
+ scoreboard players reset @a dke.mf
+-execute as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.cb_intro music @s ~ ~ ~ 1 1 1
++execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.cb_intro music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/cb/mus_theme.mcfunction b/datapack/data/dke/function/cb/mus_theme.mcfunction
+index 57c1305..a690dd9 100644
+--- a/datapack/data/dke/function/cb/mus_theme.mcfunction
++++ b/datapack/data/dke/function/cb/mus_theme.mcfunction
+@@ -3,4 +3,5 @@ scoreboard players set $cmm dke.cb 2
+ scoreboard players set $cmt dke.cb 0
+ stopsound @a * dke:music.cb_intro
+ stopsound @a * dke:music.trial_fase
+-execute as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.cb_theme music @s ~ ~ ~ 1 1 1
++execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.cb_theme music @s ~ ~ ~ 1 1 1
++tag @a[predicate=dke:music_zone] add dke.cbm
+diff --git a/datapack/data/dke/function/cb/mus_tick.mcfunction b/datapack/data/dke/function/cb/mus_tick.mcfunction
+index 573df92..255dc5e 100644
+--- a/datapack/data/dke/function/cb/mus_tick.mcfunction
++++ b/datapack/data/dke/function/cb/mus_tick.mcfunction
+@@ -2,3 +2,8 @@
+ scoreboard players add $cmt dke.cb 1
+ execute if score $cmm dke.cb matches 2 if score $cmt dke.cb matches 2482.. run function dke:cb/mus_to_prime
+ execute if score $cmm dke.cb matches 3 if score $cmt dke.cb matches 4053.. run function dke:cb/mus_to_cb
++# v116: el tema de Chimera tambien suena a quien entra en la zona (o vuelve al mundo) con el tema ya en marcha; al salir de la zona se corta
++execute if score $cmm dke.cb matches 2 as @a[predicate=dke:music_zone,tag=!dke.cbm] at @s run playsound dke:music.cb_theme music @s ~ ~ ~ 1 1 1
++execute if score $cmm dke.cb matches 2 run tag @a[predicate=dke:music_zone] add dke.cbm
++execute as @a[predicate=!dke:music_zone,tag=dke.cbm] run stopsound @s * dke:music.cb_theme
++tag @a[predicate=!dke:music_zone,tag=dke.cbm] remove dke.cbm
+diff --git a/datapack/data/dke/function/cb/mus_to_cb.mcfunction b/datapack/data/dke/function/cb/mus_to_cb.mcfunction
+index 40d01a1..e45a0db 100644
+--- a/datapack/data/dke/function/cb/mus_to_cb.mcfunction
++++ b/datapack/data/dke/function/cb/mus_to_cb.mcfunction
+@@ -1,5 +1,6 @@
+ stopsound @a * dke:music.trial_fase
+ scoreboard players set $cmm dke.cb 2
+ scoreboard players set $cmt dke.cb 0
+-execute as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.cb_theme music @s ~ ~ ~ 1 1 1
++execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.cb_theme music @s ~ ~ ~ 1 1 1
+ function dke:cb/fw_chimera
++tag @a[predicate=dke:music_zone] add dke.cbm
+diff --git a/datapack/data/dke/function/cb/mus_to_prime.mcfunction b/datapack/data/dke/function/cb/mus_to_prime.mcfunction
+index 0ac6986..af43bfb 100644
+--- a/datapack/data/dke/function/cb/mus_to_prime.mcfunction
++++ b/datapack/data/dke/function/cb/mus_to_prime.mcfunction
+@@ -1,5 +1,6 @@
+ stopsound @a * dke:music.cb_theme
+ scoreboard players set $cmm dke.cb 3
+ scoreboard players set $cmt dke.cb 0
+-execute as @a[predicate=dke:dragon_lair] run function dke:music/final_start
++execute as @a[predicate=dke:music_zone] run function dke:music/final_start
+ function dke:cb/fw_dragon
++tag @a remove dke.cbm
+diff --git a/datapack/data/dke/function/compat/bar_keep.mcfunction b/datapack/data/dke/function/compat/bar_keep.mcfunction
+index 8982df3..9cdb54a 100644
+--- a/datapack/data/dke/function/compat/bar_keep.mcfunction
++++ b/datapack/data/dke/function/compat/bar_keep.mcfunction
+@@ -1,9 +1,15 @@
+ # Ultimate v89: barras propias (dke:phase, dke:raid) visibles solo si toca. $barm dke.compat: 0 = automatico (por defecto: ocultas hasta que empieza la pelea al disparar al shulker), 1 = siempre visibles, 2 = siempre ocultas. $bars = estado actual (1 visibles). Ejecutor: global, cada tick desde compat/phase_tick. Forzar: /function dke:bars/toggle (o bars/on, bars/off, bars/auto)
++# v116 (barras arriba sin hueco): las barras propias NUNCA sueltan a los jugadores. Antes se vaciaban fuera de la pelea y, al volver a llenarse, el cliente las ponia DEBAJO de la barra invisible del dragon vanilla (rosa transparente) => hueco arriba.
++# Ahora se reparten a todos siempre (llegan al cliente al entrar al mundo, antes que la del dragon) y "ocultar" = rosa + sin nombre. La barra vanilla queda la ultima: su hueco cae debajo y no se ve.
++execute store result score $barsp dke.compat run scoreboard players get $bars dke.compat
+ scoreboard players set $bars dke.compat 0
+ execute if score $barm dke.compat matches 0 unless score $p1w dke.compat matches 1 if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] run scoreboard players set $bars dke.compat 1
+ execute if score $barm dke.compat matches 1 run scoreboard players set $bars dke.compat 1
+-execute if score $bars dke.compat matches 1 run bossbar set dke:phase players @a
+-execute if score $bars dke.compat matches 1 run bossbar set dke:raid players @a
+-execute if score $bars dke.compat matches 0 run bossbar set dke:phase players
+-execute if score $bars dke.compat matches 0 run bossbar set dke:raid players
+-execute if score $bars dke.compat matches 0 run bossbar set true_ending:extra_health players
++bossbar set dke:phase players @a
++bossbar set dke:raid players @a
++# la barra extra de True Ending es rosa (invisible) y solo ocupaba un hueco: no se reparte nunca (su valor se sigue calculando)
++bossbar set true_ending:extra_health players
++execute if score $bars dke.compat matches 0 run function dke:compat/bar_hide
++execute if score $bars dke.compat matches 0 run function dke:compat/raid_bar_hide
++# al pasar de oculto a visible se aplica ya el nombre/color (sin esperar al siguiente segundo)
++execute if score $bars dke.compat matches 1 unless score $barsp dke.compat matches 1 run function dke:compat/bar_reveal
+diff --git a/datapack/data/dke/function/compat/bar_reveal.mcfunction b/datapack/data/dke/function/compat/bar_reveal.mcfunction
+new file mode 100644
+index 0000000..6a3bb89
+--- /dev/null
++++ b/datapack/data/dke/function/compat/bar_reveal.mcfunction
+@@ -0,0 +1,9 @@
++# v116: las barras pasan de ocultas a visibles: nombre, color y estilo al instante. Ejecutor: global (compat/bar_keep)
++execute as @e[type=minecraft:ender_dragon,tag=dke.phase_init,tag=!trueEnding_mirrordragon,limit=1] run function dke:compat/phase_name
++execute as @e[type=minecraft:ender_dragon,tag=dke.phase_init,tag=!trueEnding_mirrordragon,limit=1] run function dke:compat/bar_show
++# raid en curso / Chimera Blaze: restaura su barra (mientras estaba oculta se borraba cada tick)
++execute if score $rd dke.raid matches 1 run bossbar set dke:raid name {"text":"Set of Fools - Raid","color":"red"}
++execute if score $rd dke.raid matches 1 run bossbar set dke:raid color red
++execute if entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run bossbar set dke:raid name {"text":"CHIMERA BLAZE","color":"red","bold":true}
++execute if entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run bossbar set dke:raid color red
++execute if entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run bossbar set dke:raid max 500
+diff --git a/datapack/data/dke/function/compat/music_tick.mcfunction b/datapack/data/dke/function/compat/music_tick.mcfunction
+index 494e985..4dab7c8 100644
+--- a/datapack/data/dke/function/compat/music_tick.mcfunction
++++ b/datapack/data/dke/function/compat/music_tick.mcfunction
+@@ -4,6 +4,8 @@ execute if score $m2d dke.compat matches 1.. run scoreboard players remove $m2d
+ # v69: musica de la pelea. Estados $mst: 0 nada/ambiente, 1 intro HATE, 2 bucle HATE, 3 secuencia del huevo (intermission + intro final), 4 bucle de la fase final.
+ # Cada jugador lleva su propio tick de inicio de pista (dke.mh / dke.mf / dke.ma) para relanzar el bucle justo al acabar y para alinear los fade-out.
+ execute store result score $now dke.compat run time query gametime
++# v116: jugadores que vuelven al mundo: relanzar su musica
++execute as @a[scores={dke.left=1..}] run function dke:music/rejoin
+ execute store success score $mf dke.compat if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1}]
+ execute store success score $md dke.compat if entity @e[type=minecraft:ender_dragon,tag=!trueEnding_mirrordragon]
+ # aprende cuantos ticks tarda la animacion hasta que aparece el dragon ($dlen) para lanzar la intro a tiempo la proxima vez
+diff --git a/datapack/data/dke/function/compat/phase_bar.mcfunction b/datapack/data/dke/function/compat/phase_bar.mcfunction
+index 1b00f8d..bd5e11c 100644
+--- a/datapack/data/dke/function/compat/phase_bar.mcfunction
++++ b/datapack/data/dke/function/compat/phase_bar.mcfunction
+@@ -1,4 +1,4 @@
+ # Como el dragon, cada tick: valor de la barra de color.
+ execute store result bossbar dke:phase value run data get entity @s Health
+ execute if score 20tick trueEnding_clock matches 1 run function dke:compat/phase_name
+-execute if score 20tick trueEnding_clock matches 1 run function dke:compat/bar_show
++execute if score $bars dke.compat matches 1 if score 20tick trueEnding_clock matches 1 run function dke:compat/bar_show
+diff --git a/datapack/data/dke/function/compat/phase_name.mcfunction b/datapack/data/dke/function/compat/phase_name.mcfunction
+index 022600e..23c4c74 100644
+--- a/datapack/data/dke/function/compat/phase_name.mcfunction
++++ b/datapack/data/dke/function/compat/phase_name.mcfunction
+@@ -1,13 +1,13 @@
+ # Ultimate v89: en Set of Fools (fase 0) el nombre va con la fuente invisible dke:blank (antes texto vacio, y la barra vanilla podia mostrar "Ender Dragon"). Ejecutor: dragon. Forzar: automatico cada segundo
+ # Nombre del dragon (la barra vanilla usa el CustomName) y de la barra de color. Se reaplica cada segundo.
+ execute if score @s dke.phase matches 0 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
+-execute if score @s dke.phase matches 0 run bossbar set dke:phase name {"text":"Set of Fools","color":"#D8B4FE"}
++execute if score $bars dke.compat matches 1 if score @s dke.phase matches 0 run bossbar set dke:phase name {"text":"Set of Fools","color":"#D8B4FE"}
+ execute if score @s dke.phase matches 1 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Chaos Prison","color":"#D8B4FE"}'
+-execute if score @s dke.phase matches 1 run bossbar set dke:phase name {"text":"Chaos Prison","color":"#D8B4FE"}
++execute if score $bars dke.compat matches 1 if score @s dke.phase matches 1 run bossbar set dke:phase name {"text":"Chaos Prison","color":"#D8B4FE"}
+ execute if score @s dke.phase matches 3 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Ender Dragon Prime","color":"#8E24FF","bold":true}'
+-execute if score @s dke.phase matches 3 run bossbar set dke:phase name {"text":"Ender Dragon Prime","color":"#8E24FF","bold":true}
++execute if score $bars dke.compat matches 1 if score @s dke.phase matches 3 run bossbar set dke:phase name {"text":"Ender Dragon Prime","color":"#8E24FF","bold":true}
+ execute if score @s dke.phase matches 4 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"The Final Roar","color":"dark_purple","bold":true}'
+-execute if score @s dke.phase matches 4 run bossbar set dke:phase name {"text":"The Final Roar","color":"dark_purple","bold":true}
++execute if score $bars dke.compat matches 1 if score @s dke.phase matches 4 run bossbar set dke:phase name {"text":"The Final Roar","color":"dark_purple","bold":true}
+ 
+ # v199: el dragon lleva su nombre real (el resourcepack/ETF elige modelo y textura por nombre: *Prison, *Prime, *Roar) pero escrito con la fuente invisible dke:blank, asi la barra vanilla (transparente) no muestra texto; el nombre visible es el de la barra propia dke:phase
+ 
+diff --git a/datapack/data/dke/function/compat/phase_tick.mcfunction b/datapack/data/dke/function/compat/phase_tick.mcfunction
+index 1f835fd..6ddcf7d 100644
+--- a/datapack/data/dke/function/compat/phase_tick.mcfunction
++++ b/datapack/data/dke/function/compat/phase_tick.mcfunction
+@@ -7,6 +7,8 @@ scoreboard players remove @a[scores={dke.f1cd=1..}] dke.f1cd 1
+ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=trueEnding_dragon_particlechecked,tag=!dke.phase_init,tag=!trueEnding_mirrordragon] run function dke:compat/phase_init
+ execute as @e[type=minecraft:ender_dragon,tag=dke.phase_init,tag=!trueEnding_mirrordragon,limit=1] run function dke:compat/phase_dragon
+ function dke:compat/bar_keep
++# v116: balas de shulker rectas
++execute if entity @e[type=minecraft:shulker_bullet,tag=dke.sb,limit=1] run function dke:sb/tick
+ execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] run function dke:compat/bar_hide
+ function dke:fx/storm_tick
+ execute as @e[type=minecraft:marker,tag=dke.chg.q] at @s run function dke:p2/chg_q
+diff --git a/datapack/data/dke/function/compat/seq_run.mcfunction b/datapack/data/dke/function/compat/seq_run.mcfunction
+index 46837d7..e7c6062 100644
+--- a/datapack/data/dke/function/compat/seq_run.mcfunction
++++ b/datapack/data/dke/function/compat/seq_run.mcfunction
+@@ -29,7 +29,7 @@ execute if score $qt dke.compat matches 1760 run tellraw @a[predicate=dke:dragon
+ execute if score $qt dke.compat matches 1872 run tellraw @a[predicate=dke:dragon_lair] {"text": "la recompensa de..", "color": "dark_purple", "italic": true}
+ execute if predicate dke:chance40 if score $qt dke.compat matches 72 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.ender_dragon.growl hostile @s ~ ~ ~ 1 0.5
+ # ---- musica: pista intro (Trial of the Insane, 22,04 s = 441 ticks) en qt=1507; su golpe (429 ticks) cae en qt=1936 = "LA MUERTE"; fase 2 en qt=1976 (2 s despues)
+-execute if score $qt dke.compat matches 1549 as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.trial_intro music @s ~ ~ ~ 1 1 1
++execute if score $qt dke.compat matches 1549 as @a[predicate=dke:music_zone] at @s run playsound dke:music.trial_intro music @s ~ ~ ~ 1 1 1
+ # ---- transformaciones: huevo -> endermite -> shulker -> enderman -> dragon
+ execute if score $qt dke.compat matches 72 run function dke:compat/seq_m1
+ execute if score $qt dke.compat matches 344 run function dke:compat/seq_m2
+diff --git a/datapack/data/dke/function/dragons/shared_behavior/attack_generic/summon_shulker_bullets.mcfunction b/datapack/data/dke/function/dragons/shared_behavior/attack_generic/summon_shulker_bullets.mcfunction
+index 3555bcc..4a21c73 100644
+--- a/datapack/data/dke/function/dragons/shared_behavior/attack_generic/summon_shulker_bullets.mcfunction
++++ b/datapack/data/dke/function/dragons/shared_behavior/attack_generic/summon_shulker_bullets.mcfunction
+@@ -1,17 +1,5 @@
++# v116: 12 balas de shulker RECTAS hacia el jugador (dke:sb/*), una cada 4 ticks, desde un racimo a 10 bloques del dragon. Antes: anillo de 13 teledirigidas (pared).
+ playsound entity.shulker.shoot hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 3.5 0.85 1
+-execute rotated ~0 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~30 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~60 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~90 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~120 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~150 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~180 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~210 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~240 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~270 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~300 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~330 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~360 0 run summon shulker_bullet ^ ^ ^10 {Steps:128,Tags:[dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute as @e[tag=dke.bullet] at @s run data modify entity @s Target set from entity @a[limit=1,sort=random,gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] UUID
+-# v9: si no hay jugador al que apuntar, las balas se eliminan (no van rectas sin objetivo)
++function dke:sb/volley {d:10,h:0}
++tag @e[type=minecraft:shulker_bullet,tag=dke.sbn] remove dke.sbn
+ execute unless entity @a[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] run kill @e[type=minecraft:shulker_bullet,tag=dke.bullet]
+diff --git a/datapack/data/dke/function/f1/bullets.mcfunction b/datapack/data/dke/function/f1/bullets.mcfunction
+index a738732..0e0ceec 100644
+--- a/datapack/data/dke/function/f1/bullets.mcfunction
++++ b/datapack/data/dke/function/f1/bullets.mcfunction
+@@ -1,17 +1,7 @@
+ # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+-# 12 balas de shulker en anillo (radio 16, +4 de altura: fuera del hitbox del dragon) hacia jugadores al azar. Sin sonido de disparo.
++# v116: 12 balas de shulker RECTAS hacia el jugador (dke:sb/*), una cada 4 ticks, desde un racimo a 16 bloques y +4 de altura (fuera del hitbox del dragon). Antes: anillo teledirigido (pared).
+ function dke:fx/cp/void
+-execute rotated ~0 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~30 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~60 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~90 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~120 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~150 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~180 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~210 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~240 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~270 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~300 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute rotated ~330 0 run summon shulker_bullet ^ ^4 ^16 {Steps:128,Tags:[dke.fxt,dke.bullet,dke.entity,dke.requires_dragon],Invulnerable:1b}
+-execute as @e[type=minecraft:shulker_bullet,tag=dke.bullet] run data modify entity @s Target set from entity @a[limit=1,sort=random,gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] UUID
++function dke:sb/volley {d:16,h:4}
++tag @e[type=minecraft:shulker_bullet,tag=dke.sbn] add dke.fxt
++tag @e[type=minecraft:shulker_bullet,tag=dke.sbn] remove dke.sbn
+ execute unless entity @a[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] run kill @e[type=minecraft:shulker_bullet,tag=dke.bullet]
+diff --git a/datapack/data/dke/function/load.mcfunction b/datapack/data/dke/function/load.mcfunction
+index 2f43452..e99845a 100644
+--- a/datapack/data/dke/function/load.mcfunction
++++ b/datapack/data/dke/function/load.mcfunction
+@@ -231,6 +231,10 @@ scoreboard players set $360 dke.p1s 360
+ scoreboard players set $L dke.p1s 80
+ # v180: musica de la fase 1 (dke:music/p1m_*). Duraciones de las pistas en ticks (bucles)
+ scoreboard objectives add dke.pmh dummy
++scoreboard objectives add dke.sbd dummy
++scoreboard objectives add dke.sbl dummy
++# v116: salida del mundo (para relanzar la musica al volver)
++scoreboard objectives add dke.left minecraft.custom:minecraft.leave_game
+ scoreboard players set $pml1 dke.compat 2585
+ scoreboard players set $pml2 dke.compat 2742
+ scoreboard players set $pml4 dke.compat 3481
+diff --git a/datapack/data/dke/function/music/clip_ff.mcfunction b/datapack/data/dke/function/music/clip_ff.mcfunction
+new file mode 100644
+index 0000000..62d9a5f
+--- /dev/null
++++ b/datapack/data/dke/function/music/clip_ff.mcfunction
+@@ -0,0 +1,2 @@
++# v116: macro: lanza dke:music.ff_$(n) al jugador
++$playsound dke:music.ff_$(n) music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/music/clip_pf.mcfunction b/datapack/data/dke/function/music/clip_pf.mcfunction
+new file mode 100644
+index 0000000..6a8ff25
+--- /dev/null
++++ b/datapack/data/dke/function/music/clip_pf.mcfunction
+@@ -0,0 +1,2 @@
++# v116: macro: lanza dke:music.pf_$(n) al jugador
++$playsound dke:music.pf_$(n) music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/music/clip_rf.mcfunction b/datapack/data/dke/function/music/clip_rf.mcfunction
+new file mode 100644
+index 0000000..f91d723
+--- /dev/null
++++ b/datapack/data/dke/function/music/clip_rf.mcfunction
+@@ -0,0 +1,2 @@
++# v116: macro: lanza dke:music.rf_$(n) al jugador
++$playsound dke:music.rf_$(n) music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/music/final_fade_go.mcfunction b/datapack/data/dke/function/music/final_fade_go.mcfunction
+index ec0697a..d218b7e 100644
+--- a/datapack/data/dke/function/music/final_fade_go.mcfunction
++++ b/datapack/data/dke/function/music/final_fade_go.mcfunction
+@@ -1,107 +1,8 @@
++# v116 (optimizado): antes 102 lineas "if score ... matches N run playsound ...ff_N"; ahora una macro. Clip ff_N = tramo N (2 s) del bucle final con fade-out de 3 s
+ scoreboard players operation @s dke.mt = $now dke.compat
+ scoreboard players operation @s dke.mt -= @s dke.mf
+ scoreboard players operation @s dke.mt /= $40 dke.compat
+ stopsound @s * dke:music.trial_fase
+-execute if score @s dke.mt matches 0 at @s run playsound dke:music.ff_0 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 1 at @s run playsound dke:music.ff_1 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 2 at @s run playsound dke:music.ff_2 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 3 at @s run playsound dke:music.ff_3 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 4 at @s run playsound dke:music.ff_4 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 5 at @s run playsound dke:music.ff_5 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 6 at @s run playsound dke:music.ff_6 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 7 at @s run playsound dke:music.ff_7 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 8 at @s run playsound dke:music.ff_8 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 9 at @s run playsound dke:music.ff_9 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 10 at @s run playsound dke:music.ff_10 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 11 at @s run playsound dke:music.ff_11 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 12 at @s run playsound dke:music.ff_12 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 13 at @s run playsound dke:music.ff_13 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 14 at @s run playsound dke:music.ff_14 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 15 at @s run playsound dke:music.ff_15 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 16 at @s run playsound dke:music.ff_16 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 17 at @s run playsound dke:music.ff_17 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 18 at @s run playsound dke:music.ff_18 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 19 at @s run playsound dke:music.ff_19 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 20 at @s run playsound dke:music.ff_20 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 21 at @s run playsound dke:music.ff_21 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 22 at @s run playsound dke:music.ff_22 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 23 at @s run playsound dke:music.ff_23 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 24 at @s run playsound dke:music.ff_24 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 25 at @s run playsound dke:music.ff_25 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 26 at @s run playsound dke:music.ff_26 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 27 at @s run playsound dke:music.ff_27 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 28 at @s run playsound dke:music.ff_28 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 29 at @s run playsound dke:music.ff_29 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 30 at @s run playsound dke:music.ff_30 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 31 at @s run playsound dke:music.ff_31 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 32 at @s run playsound dke:music.ff_32 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 33 at @s run playsound dke:music.ff_33 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 34 at @s run playsound dke:music.ff_34 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 35 at @s run playsound dke:music.ff_35 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 36 at @s run playsound dke:music.ff_36 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 37 at @s run playsound dke:music.ff_37 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 38 at @s run playsound dke:music.ff_38 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 39 at @s run playsound dke:music.ff_39 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 40 at @s run playsound dke:music.ff_40 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 41 at @s run playsound dke:music.ff_41 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 42 at @s run playsound dke:music.ff_42 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 43 at @s run playsound dke:music.ff_43 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 44 at @s run playsound dke:music.ff_44 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 45 at @s run playsound dke:music.ff_45 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 46 at @s run playsound dke:music.ff_46 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 47 at @s run playsound dke:music.ff_47 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 48 at @s run playsound dke:music.ff_48 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 49 at @s run playsound dke:music.ff_49 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 50 at @s run playsound dke:music.ff_50 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 51 at @s run playsound dke:music.ff_51 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 52 at @s run playsound dke:music.ff_52 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 53 at @s run playsound dke:music.ff_53 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 54 at @s run playsound dke:music.ff_54 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 55 at @s run playsound dke:music.ff_55 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 56 at @s run playsound dke:music.ff_56 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 57 at @s run playsound dke:music.ff_57 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 58 at @s run playsound dke:music.ff_58 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 59 at @s run playsound dke:music.ff_59 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 60 at @s run playsound dke:music.ff_60 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 61 at @s run playsound dke:music.ff_61 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 62 at @s run playsound dke:music.ff_62 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 63 at @s run playsound dke:music.ff_63 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 64 at @s run playsound dke:music.ff_64 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 65 at @s run playsound dke:music.ff_65 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 66 at @s run playsound dke:music.ff_66 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 67 at @s run playsound dke:music.ff_67 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 68 at @s run playsound dke:music.ff_68 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 69 at @s run playsound dke:music.ff_69 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 70 at @s run playsound dke:music.ff_70 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 71 at @s run playsound dke:music.ff_71 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 72 at @s run playsound dke:music.ff_72 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 73 at @s run playsound dke:music.ff_73 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 74 at @s run playsound dke:music.ff_74 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 75 at @s run playsound dke:music.ff_75 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 76 at @s run playsound dke:music.ff_76 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 77 at @s run playsound dke:music.ff_77 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 78 at @s run playsound dke:music.ff_78 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 79 at @s run playsound dke:music.ff_79 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 80 at @s run playsound dke:music.ff_80 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 81 at @s run playsound dke:music.ff_81 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 82 at @s run playsound dke:music.ff_82 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 83 at @s run playsound dke:music.ff_83 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 84 at @s run playsound dke:music.ff_84 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 85 at @s run playsound dke:music.ff_85 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 86 at @s run playsound dke:music.ff_86 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 87 at @s run playsound dke:music.ff_87 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 88 at @s run playsound dke:music.ff_88 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 89 at @s run playsound dke:music.ff_89 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 90 at @s run playsound dke:music.ff_90 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 91 at @s run playsound dke:music.ff_91 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 92 at @s run playsound dke:music.ff_92 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 93 at @s run playsound dke:music.ff_93 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 94 at @s run playsound dke:music.ff_94 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 95 at @s run playsound dke:music.ff_95 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 96 at @s run playsound dke:music.ff_96 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 97 at @s run playsound dke:music.ff_97 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 98 at @s run playsound dke:music.ff_98 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 99 at @s run playsound dke:music.ff_99 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 100 at @s run playsound dke:music.ff_100 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 101 at @s run playsound dke:music.ff_101 music @s ~ ~ ~ 1 1 1
++execute store result storage dke:music clip.n int 1 run scoreboard players get @s dke.mt
++execute if score @s dke.mt matches 0..101 at @s run function dke:music/clip_ff with storage dke:music clip
+ scoreboard players reset @s dke.mf
+diff --git a/datapack/data/dke/function/music/final_run.mcfunction b/datapack/data/dke/function/music/final_run.mcfunction
+index 0280736..05fe3e8 100644
+--- a/datapack/data/dke/function/music/final_run.mcfunction
++++ b/datapack/data/dke/function/music/final_run.mcfunction
+@@ -1,5 +1,5 @@
+-execute as @a[predicate=dke:dragon_lair] run function dke:music/final_player
+-execute as @a[predicate=!dke:dragon_lair,scores={dke.mf=0..}] run function dke:music/final_leave
++execute as @a[predicate=dke:music_zone] run function dke:music/final_player
++execute as @a[predicate=!dke:music_zone,scores={dke.mf=0..}] run function dke:music/final_leave
+ execute store success score $m34 dke.compat if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,dke.seq=0}]
+ execute if score $m34 dke.compat matches 1 run scoreboard players set $mz dke.compat 0
+ execute if score $m34 dke.compat matches 0 run scoreboard players add $mz dke.compat 1
+diff --git a/datapack/data/dke/function/music/inter_play.mcfunction b/datapack/data/dke/function/music/inter_play.mcfunction
+index a3391fc..57eebcc 100644
+--- a/datapack/data/dke/function/music/inter_play.mcfunction
++++ b/datapack/data/dke/function/music/inter_play.mcfunction
+@@ -1,2 +1,2 @@
+ scoreboard players set $ist dke.compat 0
+-execute as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.inter music @s ~ ~ ~ 1 1 1
++execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.inter music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/music/p1m_tick.mcfunction b/datapack/data/dke/function/music/p1m_tick.mcfunction
+index 9b00bf7..8be253e 100644
+--- a/datapack/data/dke/function/music/p1m_tick.mcfunction
++++ b/datapack/data/dke/function/music/p1m_tick.mcfunction
+@@ -8,5 +8,5 @@ execute if score $pmn dke.compat matches 9 run function dke:music/rm_adv
+ execute if score $pmn dke.compat matches 10 run function dke:music/pf_tick
+ execute if score $pmn dke.compat matches 11 run function dke:music/rf_tick
+ execute if score $pmn dke.compat matches 12 run function dke:music/rf_wait
+-execute as @a[predicate=dke:dragon_lair] run function dke:music/p1m_player
+-execute as @a[predicate=!dke:dragon_lair,scores={dke.pmh=0..}] run function dke:music/p1m_leave
++execute as @a[predicate=dke:music_zone] run function dke:music/p1m_player
++execute as @a[predicate=!dke:music_zone,scores={dke.pmh=0..}] run function dke:music/p1m_leave
+diff --git a/datapack/data/dke/function/music/pf_go.mcfunction b/datapack/data/dke/function/music/pf_go.mcfunction
+index 92834dd..c893a5e 100644
+--- a/datapack/data/dke/function/music/pf_go.mcfunction
++++ b/datapack/data/dke/function/music/pf_go.mcfunction
+@@ -1,66 +1,5 @@
++# v116 (optimizado): antes eran 65 lineas "if score ... matches N run playsound ...pf_N"; ahora una macro. Clip pf_N = tramo N (2 s) de la pista con fade-out de 3 s
+ stopsound @s * dke:music.p1_pre
+-execute if score @s dke.mt matches 0 run playsound dke:music.pf_0 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 1 run playsound dke:music.pf_1 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 2 run playsound dke:music.pf_2 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 3 run playsound dke:music.pf_3 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 4 run playsound dke:music.pf_4 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 5 run playsound dke:music.pf_5 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 6 run playsound dke:music.pf_6 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 7 run playsound dke:music.pf_7 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 8 run playsound dke:music.pf_8 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 9 run playsound dke:music.pf_9 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 10 run playsound dke:music.pf_10 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 11 run playsound dke:music.pf_11 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 12 run playsound dke:music.pf_12 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 13 run playsound dke:music.pf_13 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 14 run playsound dke:music.pf_14 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 15 run playsound dke:music.pf_15 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 16 run playsound dke:music.pf_16 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 17 run playsound dke:music.pf_17 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 18 run playsound dke:music.pf_18 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 19 run playsound dke:music.pf_19 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 20 run playsound dke:music.pf_20 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 21 run playsound dke:music.pf_21 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 22 run playsound dke:music.pf_22 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 23 run playsound dke:music.pf_23 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 24 run playsound dke:music.pf_24 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 25 run playsound dke:music.pf_25 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 26 run playsound dke:music.pf_26 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 27 run playsound dke:music.pf_27 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 28 run playsound dke:music.pf_28 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 29 run playsound dke:music.pf_29 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 30 run playsound dke:music.pf_30 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 31 run playsound dke:music.pf_31 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 32 run playsound dke:music.pf_32 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 33 run playsound dke:music.pf_33 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 34 run playsound dke:music.pf_34 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 35 run playsound dke:music.pf_35 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 36 run playsound dke:music.pf_36 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 37 run playsound dke:music.pf_37 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 38 run playsound dke:music.pf_38 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 39 run playsound dke:music.pf_39 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 40 run playsound dke:music.pf_40 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 41 run playsound dke:music.pf_41 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 42 run playsound dke:music.pf_42 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 43 run playsound dke:music.pf_43 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 44 run playsound dke:music.pf_44 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 45 run playsound dke:music.pf_45 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 46 run playsound dke:music.pf_46 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 47 run playsound dke:music.pf_47 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 48 run playsound dke:music.pf_48 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 49 run playsound dke:music.pf_49 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 50 run playsound dke:music.pf_50 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 51 run playsound dke:music.pf_51 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 52 run playsound dke:music.pf_52 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 53 run playsound dke:music.pf_53 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 54 run playsound dke:music.pf_54 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 55 run playsound dke:music.pf_55 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 56 run playsound dke:music.pf_56 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 57 run playsound dke:music.pf_57 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 58 run playsound dke:music.pf_58 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 59 run playsound dke:music.pf_59 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 60 run playsound dke:music.pf_60 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 61 run playsound dke:music.pf_61 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 62 run playsound dke:music.pf_62 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 63 run playsound dke:music.pf_63 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 64 run playsound dke:music.pf_64 music @s ~ ~ ~ 1 1 1
++execute store result storage dke:music clip.n int 1 run scoreboard players get @s dke.mt
++execute if score @s dke.mt matches 0..64 run function dke:music/clip_pf with storage dke:music clip
++
+diff --git a/datapack/data/dke/function/music/pf_tick.mcfunction b/datapack/data/dke/function/music/pf_tick.mcfunction
+index 20a1aee..319c68c 100644
+--- a/datapack/data/dke/function/music/pf_tick.mcfunction
++++ b/datapack/data/dke/function/music/pf_tick.mcfunction
+@@ -1,6 +1,6 @@
+ # v363: la intro/silencio NO empieza hasta que el clip de fade (3 s) ha terminado ($pfw cuenta ticks desde que el ultimo jugador entro en el fade; antes se llamaba a pf_done en el mismo tick y la intro se montaba encima del fade)
+ scoreboard players add $pmt dke.compat 1
+-execute as @a[predicate=dke:dragon_lair,tag=!dke.pfd] run function dke:music/pf_player
+-execute unless entity @a[predicate=dke:dragon_lair,tag=!dke.pfd] run scoreboard players add $pfw dke.compat 1
++execute as @a[predicate=dke:music_zone,tag=!dke.pfd] run function dke:music/pf_player
++execute unless entity @a[predicate=dke:music_zone,tag=!dke.pfd] run scoreboard players add $pfw dke.compat 1
+ execute if score $pfw dke.compat matches 62.. run function dke:music/pf_done
+ execute if score $pmt dke.compat matches 160.. run function dke:music/pf_done
+diff --git a/datapack/data/dke/function/music/rejoin.mcfunction b/datapack/data/dke/function/music/rejoin.mcfunction
+new file mode 100644
+index 0000000..bf78eca
+--- /dev/null
++++ b/datapack/data/dke/function/music/rejoin.mcfunction
+@@ -0,0 +1,7 @@
++# v116: el jugador acaba de volver a entrar al mundo. Su cliente perdio toda la musica, pero sus marcas de inicio seguian puestas => silencio hasta el siguiente bucle (hasta 4 min).
++# Se borran sus marcas para que p1m/final/ambient le relancen la pista que toque ya. Ejecutor: jugador (compat/music_tick)
++scoreboard players reset @s dke.left
++scoreboard players reset @s dke.pmh
++scoreboard players reset @s dke.mf
++scoreboard players reset @s dke.ma
++tag @s remove dke.cbm
+diff --git a/datapack/data/dke/function/music/rf_go.mcfunction b/datapack/data/dke/function/music/rf_go.mcfunction
+index 5846384..1f4787f 100644
+--- a/datapack/data/dke/function/music/rf_go.mcfunction
++++ b/datapack/data/dke/function/music/rf_go.mcfunction
+@@ -1,115 +1,7 @@
++# v116 (optimizado): antes eran 112 lineas "if score ... matches N run playsound ...rf_N"; ahora una macro. Clip rf_N = tramo N (2 s) de la pista con fade-out de 3 s
+ stopsound @s * dke:music.raid_theme_45
+ stopsound @s * dke:music.raid_theme_final
+ stopsound @s * dke:music.raid_intro
+-execute if score @s dke.mt matches 0 run playsound dke:music.rf_0 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 1 run playsound dke:music.rf_1 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 2 run playsound dke:music.rf_2 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 3 run playsound dke:music.rf_3 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 4 run playsound dke:music.rf_4 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 5 run playsound dke:music.rf_5 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 6 run playsound dke:music.rf_6 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 7 run playsound dke:music.rf_7 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 8 run playsound dke:music.rf_8 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 9 run playsound dke:music.rf_9 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 10 run playsound dke:music.rf_10 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 11 run playsound dke:music.rf_11 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 12 run playsound dke:music.rf_12 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 13 run playsound dke:music.rf_13 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 14 run playsound dke:music.rf_14 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 15 run playsound dke:music.rf_15 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 16 run playsound dke:music.rf_16 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 17 run playsound dke:music.rf_17 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 18 run playsound dke:music.rf_18 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 19 run playsound dke:music.rf_19 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 20 run playsound dke:music.rf_20 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 21 run playsound dke:music.rf_21 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 22 run playsound dke:music.rf_22 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 23 run playsound dke:music.rf_23 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 24 run playsound dke:music.rf_24 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 25 run playsound dke:music.rf_25 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 26 run playsound dke:music.rf_26 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 27 run playsound dke:music.rf_27 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 28 run playsound dke:music.rf_28 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 29 run playsound dke:music.rf_29 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 30 run playsound dke:music.rf_30 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 31 run playsound dke:music.rf_31 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 32 run playsound dke:music.rf_32 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 33 run playsound dke:music.rf_33 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 34 run playsound dke:music.rf_34 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 35 run playsound dke:music.rf_35 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 36 run playsound dke:music.rf_36 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 37 run playsound dke:music.rf_37 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 38 run playsound dke:music.rf_38 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 39 run playsound dke:music.rf_39 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 40 run playsound dke:music.rf_40 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 41 run playsound dke:music.rf_41 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 42 run playsound dke:music.rf_42 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 43 run playsound dke:music.rf_43 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 44 run playsound dke:music.rf_44 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 45 run playsound dke:music.rf_45 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 46 run playsound dke:music.rf_46 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 47 run playsound dke:music.rf_47 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 48 run playsound dke:music.rf_48 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 49 run playsound dke:music.rf_49 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 50 run playsound dke:music.rf_50 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 51 run playsound dke:music.rf_51 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 52 run playsound dke:music.rf_52 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 53 run playsound dke:music.rf_53 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 54 run playsound dke:music.rf_54 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 55 run playsound dke:music.rf_55 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 56 run playsound dke:music.rf_56 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 57 run playsound dke:music.rf_57 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 58 run playsound dke:music.rf_58 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 59 run playsound dke:music.rf_59 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 60 run playsound dke:music.rf_60 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 61 run playsound dke:music.rf_61 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 62 run playsound dke:music.rf_62 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 63 run playsound dke:music.rf_63 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 64 run playsound dke:music.rf_64 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 65 run playsound dke:music.rf_65 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 66 run playsound dke:music.rf_66 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 67 run playsound dke:music.rf_67 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 68 run playsound dke:music.rf_68 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 69 run playsound dke:music.rf_69 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 70 run playsound dke:music.rf_70 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 71 run playsound dke:music.rf_71 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 72 run playsound dke:music.rf_72 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 73 run playsound dke:music.rf_73 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 74 run playsound dke:music.rf_74 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 75 run playsound dke:music.rf_75 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 76 run playsound dke:music.rf_76 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 77 run playsound dke:music.rf_77 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 78 run playsound dke:music.rf_78 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 79 run playsound dke:music.rf_79 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 80 run playsound dke:music.rf_80 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 81 run playsound dke:music.rf_81 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 82 run playsound dke:music.rf_82 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 83 run playsound dke:music.rf_83 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 84 run playsound dke:music.rf_84 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 85 run playsound dke:music.rf_85 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 86 run playsound dke:music.rf_86 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 87 run playsound dke:music.rf_87 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 88 run playsound dke:music.rf_88 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 89 run playsound dke:music.rf_89 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 90 run playsound dke:music.rf_90 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 91 run playsound dke:music.rf_91 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 92 run playsound dke:music.rf_92 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 93 run playsound dke:music.rf_93 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 94 run playsound dke:music.rf_94 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 95 run playsound dke:music.rf_95 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 96 run playsound dke:music.rf_96 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 97 run playsound dke:music.rf_97 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 98 run playsound dke:music.rf_98 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 99 run playsound dke:music.rf_99 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 100 run playsound dke:music.rf_100 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 101 run playsound dke:music.rf_101 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 102 run playsound dke:music.rf_102 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 103 run playsound dke:music.rf_103 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 104 run playsound dke:music.rf_104 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 105 run playsound dke:music.rf_105 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 106 run playsound dke:music.rf_106 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 107 run playsound dke:music.rf_107 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 108 run playsound dke:music.rf_108 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 109 run playsound dke:music.rf_109 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 110 run playsound dke:music.rf_110 music @s ~ ~ ~ 1 1 1
+-execute if score @s dke.mt matches 111 run playsound dke:music.rf_111 music @s ~ ~ ~ 1 1 1
++execute store result storage dke:music clip.n int 1 run scoreboard players get @s dke.mt
++execute if score @s dke.mt matches 0..111 run function dke:music/clip_rf with storage dke:music clip
++
+diff --git a/datapack/data/dke/function/music/rf_tick.mcfunction b/datapack/data/dke/function/music/rf_tick.mcfunction
+index d7fe82c..24cb021 100644
+--- a/datapack/data/dke/function/music/rf_tick.mcfunction
++++ b/datapack/data/dke/function/music/rf_tick.mcfunction
+@@ -1,6 +1,6 @@
+ # v363: la intro/silencio NO empieza hasta que el clip de fade (3 s) ha terminado ($pfw cuenta ticks desde que el ultimo jugador entro en el fade; antes se llamaba a rf_done en el mismo tick y la intro se montaba encima del fade)
+ scoreboard players add $pmt dke.compat 1
+-execute as @a[predicate=dke:dragon_lair,tag=!dke.pfd] run function dke:music/rf_player
+-execute unless entity @a[predicate=dke:dragon_lair,tag=!dke.pfd] run scoreboard players add $pfw dke.compat 1
++execute as @a[predicate=dke:music_zone,tag=!dke.pfd] run function dke:music/rf_player
++execute unless entity @a[predicate=dke:music_zone,tag=!dke.pfd] run scoreboard players add $pfw dke.compat 1
+ execute if score $pfw dke.compat matches 62.. run function dke:music/rf_done
+ execute if score $pmt dke.compat matches 160.. run function dke:music/rf_done
+diff --git a/datapack/data/dke/function/music/rm_adv.mcfunction b/datapack/data/dke/function/music/rm_adv.mcfunction
+index a375930..a000b94 100644
+--- a/datapack/data/dke/function/music/rm_adv.mcfunction
++++ b/datapack/data/dke/function/music/rm_adv.mcfunction
+@@ -6,8 +6,4 @@ execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.
+ execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.. run scoreboard players set $pmn dke.compat 8
+ execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players reset @a dke.pmh
+ execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players set $pmn dke.compat 1
+-# v363: seguro: a los 3 ticks de empezar la intro (pmn 5 o 7) se relanza una vez por si el primer playsound se perdio tras los stopsound
+-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 3 run stopsound @a * dke:music.raid_intro
+-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 3 run stopsound @a * dke:music.raid_intro
+-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 3 as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
+-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 3 as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.raid_intro music @s ~ ~ ~ 1 1 1
++# v116: quitado el relanzamiento de raid_intro a los 3 ticks (cortaba la intro); rm_set5/7 ya no paran la pista que lanzan
+diff --git a/datapack/data/dke/function/music/rm_set5.mcfunction b/datapack/data/dke/function/music/rm_set5.mcfunction
+index c38760b..624808d 100644
+--- a/datapack/data/dke/function/music/rm_set5.mcfunction
++++ b/datapack/data/dke/function/music/rm_set5.mcfunction
+@@ -1,11 +1,11 @@
+ # v330: musica de la raid: intro de la oleada 4. Sustituye a dke:music.p1_pre ($pmn=5); p1m_tick/rm_adv encadenan el tema siguiente.
++# v116: NO se hace stopsound de la pista que se va a lanzar (raid_intro) en el mismo tick: el cliente podia perder el playsound (por eso existia el relanzamiento a los 3 ticks, que daba un tartamudeo).
+ scoreboard players set $pmn dke.compat 5
+ scoreboard players set $pmt dke.compat 0
+ stopsound @a * dke:music.p1_pre
+-stopsound @a * dke:music.raid_intro
+ stopsound @a * dke:music.raid_theme_45
+ stopsound @a * dke:music.raid_theme_final
+ stopsound @a * dke:music.raid_end
+ scoreboard players reset @a dke.pmh
+ # v333: arranque inmediato para los jugadores de la isla (sin esperar al siguiente tick de p1m_player)
+-execute as @a[predicate=dke:dragon_lair] at @s run function dke:music/p1m_start
++execute as @a[predicate=dke:music_zone] at @s run function dke:music/p1m_start
+diff --git a/datapack/data/dke/function/music/rm_set7.mcfunction b/datapack/data/dke/function/music/rm_set7.mcfunction
+index 70d8f69..a93077f 100644
+--- a/datapack/data/dke/function/music/rm_set7.mcfunction
++++ b/datapack/data/dke/function/music/rm_set7.mcfunction
+@@ -1,11 +1,11 @@
+ # v330: musica de la raid: intro de la oleada 6. Sustituye a dke:music.p1_pre ($pmn=7); p1m_tick/rm_adv encadenan el tema siguiente.
++# v116: NO se hace stopsound de la pista que se va a lanzar (raid_intro) en el mismo tick: el cliente podia perder el playsound (por eso existia el relanzamiento a los 3 ticks, que daba un tartamudeo).
+ scoreboard players set $pmn dke.compat 7
+ scoreboard players set $pmt dke.compat 0
+ stopsound @a * dke:music.p1_pre
+-stopsound @a * dke:music.raid_intro
+ stopsound @a * dke:music.raid_theme_45
+ stopsound @a * dke:music.raid_theme_final
+ stopsound @a * dke:music.raid_end
+ scoreboard players reset @a dke.pmh
+ # v333: arranque inmediato para los jugadores de la isla (sin esperar al siguiente tick de p1m_player)
+-execute as @a[predicate=dke:dragon_lair] at @s run function dke:music/p1m_start
++execute as @a[predicate=dke:music_zone] at @s run function dke:music/p1m_start
+diff --git a/datapack/data/dke/function/music/rm_set9.mcfunction b/datapack/data/dke/function/music/rm_set9.mcfunction
+index 628fda6..4eaa964 100644
+--- a/datapack/data/dke/function/music/rm_set9.mcfunction
++++ b/datapack/data/dke/function/music/rm_set9.mcfunction
+@@ -1,11 +1,11 @@
+ # v330: musica de la raid: fin de la raid. Sustituye a dke:music.p1_pre ($pmn=9); p1m_tick/rm_adv encadenan el tema siguiente.
++# v116: NO se hace stopsound de la pista que se va a lanzar (raid_end) en el mismo tick: el cliente podia perder el playsound (por eso existia el relanzamiento a los 3 ticks, que daba un tartamudeo).
+ scoreboard players set $pmn dke.compat 9
+ scoreboard players set $pmt dke.compat 0
+ stopsound @a * dke:music.p1_pre
+ stopsound @a * dke:music.raid_intro
+ stopsound @a * dke:music.raid_theme_45
+ stopsound @a * dke:music.raid_theme_final
+-stopsound @a * dke:music.raid_end
+ scoreboard players reset @a dke.pmh
+ # v333: arranque inmediato para los jugadores de la isla (sin esperar al siguiente tick de p1m_player)
+-execute as @a[predicate=dke:dragon_lair] at @s run function dke:music/p1m_start
++execute as @a[predicate=dke:music_zone] at @s run function dke:music/p1m_start
+diff --git a/datapack/data/dke/function/p1s/sting.mcfunction b/datapack/data/dke/function/p1s/sting.mcfunction
+index a55e4a0..04f45bd 100644
+--- a/datapack/data/dke/function/p1s/sting.mcfunction
++++ b/datapack/data/dke/function/p1s/sting.mcfunction
+@@ -1,3 +1,3 @@
+ # golpe de entrada a la Chaos Prison (dke:music.cp_intro, 1,09 s): empieza 22 ticks antes de romperse la estrella
+ function dke:p1s/orb_glow
+-execute as @a[predicate=dke:dragon_lair] at @s run playsound dke:music.cp_intro music @s ~ ~ ~ 1 1 1
++execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.cp_intro music @s ~ ~ ~ 1 1 1
+diff --git a/datapack/data/dke/function/sb/launch.mcfunction b/datapack/data/dke/function/sb/launch.mcfunction
+new file mode 100644
+index 0000000..bdb804c
+--- /dev/null
++++ b/datapack/data/dke/function/sb/launch.mcfunction
+@@ -0,0 +1,10 @@
++# ejecutor: bala, en su posicion. Elige un jugador al azar y sale en linea recta hacia sus ojos a 0,8 bloques/tick (Motion calculado con un marcador en 0 0 0)
++scoreboard players set @s dke.sbd -1
++tag @r[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] add dke.sbt
++execute unless entity @a[tag=dke.sbt,limit=1] run return run kill @s
++execute unless entity @e[type=minecraft:marker,tag=dke.sbv,limit=1] run summon minecraft:marker 0.0 0.0 0.0 {Tags:["dke.sbv"]}
++execute facing entity @a[tag=dke.sbt,limit=1] eyes positioned 0.0 0.0 0.0 run tp @e[type=minecraft:marker,tag=dke.sbv,limit=1] ^ ^ ^0.8
++data modify entity @s Motion set from entity @e[type=minecraft:marker,tag=dke.sbv,limit=1] Pos
++tag @a[tag=dke.sbt] remove dke.sbt
++playsound minecraft:entity.shulker.shoot hostile @a[distance=..64] ~ ~ ~ 1.5 1.1
++particle minecraft:end_rod ~ ~ ~ 0.1 0.1 0.1 0.03 5 force @a[distance=..64]
+diff --git a/datapack/data/dke/function/sb/ring.mcfunction b/datapack/data/dke/function/sb/ring.mcfunction
+new file mode 100644
+index 0000000..8b5e8d6
+--- /dev/null
++++ b/datapack/data/dke/function/sb/ring.mcfunction
+@@ -0,0 +1,28 @@
++# v116: 12 balas en circulo (radio 2) mirando al jugador; retraso 0,4..44 ticks (dke.sbd). Ejecutor: posicion del racimo (sb/volley)
++scoreboard players set $sbd dke.compat 0
++execute positioned ^2.0 ^0.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^1.73 ^1.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^1.0 ^1.73 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^0.0 ^2.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-1.0 ^1.73 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-1.73 ^1.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-2.0 ^0.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-1.73 ^-1.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-1.0 ^-1.73 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^-0.0 ^-2.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^1.0 ^-1.73 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++execute positioned ^1.73 ^-1.0 ^ run function dke:sb/spawn
++scoreboard players add $sbd dke.compat 4
++particle minecraft:reverse_portal ~ ~ ~ 1.5 1.5 1.5 0.05 40 force @a[distance=..96]
++playsound minecraft:entity.shulker.open hostile @a[distance=..80] ~ ~ ~ 2 0.8
+diff --git a/datapack/data/dke/function/sb/spawn.mcfunction b/datapack/data/dke/function/sb/spawn.mcfunction
+new file mode 100644
+index 0000000..e984a9b
+--- /dev/null
++++ b/datapack/data/dke/function/sb/spawn.mcfunction
+@@ -0,0 +1,5 @@
++# v116: una bala quieta (sin objetivo = sin homing, sin gravedad) que espera $sbd ticks antes de salir recta. Queda con la etiqueta dke.sbn hasta que el que llama la quita.
++summon minecraft:shulker_bullet ~ ~ ~ {NoGravity:1b,Invulnerable:1b,Steps:0,Motion:[0.0d,0.0d,0.0d],Tags:["dke.bullet","dke.entity","dke.requires_dragon","dke.sb","dke.sbn","dke.sbnew"]}
++scoreboard players operation @e[type=minecraft:shulker_bullet,tag=dke.sbnew] dke.sbd = $sbd dke.compat
++scoreboard players set @e[type=minecraft:shulker_bullet,tag=dke.sbnew] dke.sbl 0
++tag @e[type=minecraft:shulker_bullet,tag=dke.sbnew] remove dke.sbnew
+diff --git a/datapack/data/dke/function/sb/step.mcfunction b/datapack/data/dke/function/sb/step.mcfunction
+new file mode 100644
+index 0000000..b152449
+--- /dev/null
++++ b/datapack/data/dke/function/sb/step.mcfunction
+@@ -0,0 +1,5 @@
++# ejecutor: bala dke.sb. dke.sbd = ticks que faltan para salir (-1 = ya en vuelo), dke.sbl = ticks de vida (15 s maximo)
++scoreboard players add @s dke.sbl 1
++execute if score @s dke.sbl matches 300.. run return run kill @s
++execute if score @s dke.sbd matches 1.. run return run scoreboard players remove @s dke.sbd 1
++execute if score @s dke.sbd matches 0 run function dke:sb/launch
+diff --git a/datapack/data/dke/function/sb/tick.mcfunction b/datapack/data/dke/function/sb/tick.mcfunction
+new file mode 100644
+index 0000000..035db4e
+--- /dev/null
++++ b/datapack/data/dke/function/sb/tick.mcfunction
+@@ -0,0 +1,2 @@
++# v116: balas rectas (dke.sb). Ejecutor: global, cada tick desde compat/phase_tick (solo si hay alguna)
++execute as @e[type=minecraft:shulker_bullet,tag=dke.sb] at @s run function dke:sb/step
+diff --git a/datapack/data/dke/function/sb/volley.mcfunction b/datapack/data/dke/function/sb/volley.mcfunction
+new file mode 100644
+index 0000000..4926fca
+--- /dev/null
++++ b/datapack/data/dke/function/sb/volley.mcfunction
+@@ -0,0 +1,4 @@
++# v116 BALAS DE SHULKER RECTAS. Sustituye al anillo de 12 balas teledirigidas (hacian una "pared" y zigzagueaban).
++# Ejecutor: cualquiera, en la posicion de origen (dragon / centro). Macro: d = distancia del racimo al origen, h = altura.
++# Se forma un racimo de 12 balas entre el origen y un jugador al azar (fuera del hitbox del dragon) y se disparan UNA A UNA (cada 4 ticks) en linea recta al jugador.
++$execute facing entity @r[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] feet rotated ~ 0 positioned ^ ^$(h) ^$(d) run function dke:sb/ring
+diff --git a/datapack/data/dke/predicate/music_zone.json b/datapack/data/dke/predicate/music_zone.json
+new file mode 100644
+index 0000000..34bfaec
+--- /dev/null
++++ b/datapack/data/dke/predicate/music_zone.json
+@@ -0,0 +1,13 @@
++{
++  "condition": "minecraft:entity_properties",
++  "entity": "this",
++  "predicate": {
++    "location": {
++      "position": {
++        "x": { "min": -192, "max": 192 },
++        "z": { "min": -192, "max": 192 }
++      },
++      "dimension": "minecraft:the_end"
++    }
++  }
++}
+diff --git a/datapack/data/true_ending/function/boss/a_main.mcfunction b/datapack/data/true_ending/function/boss/a_main.mcfunction
+index e110ff7..0e02d20 100644
+--- a/datapack/data/true_ending/function/boss/a_main.mcfunction
++++ b/datapack/data/true_ending/function/boss/a_main.mcfunction
+@@ -15,7 +15,7 @@ execute if score dragontrail trueEnding_settings matches 1 as @s run particle dr
+ #only if dragon still has extra health
+ execute if score dragonhealth trueEnding_settings matches 1025.. if score @s trueEnding_health_extra matches 1.. run function true_ending:boss/extra_health
+ execute if score @s trueEnding_health_extra matches ..0 run bossbar set true_ending:extra_health players
+-execute if score 20tick trueEnding_clock matches 1 if score @s trueEnding_health_extra matches 1.. positioned 0 80 0 run bossbar set true_ending:extra_health players @a[distance=..180]
++execute if score 20tick trueEnding_clock matches 1 if score @s trueEnding_health_extra matches 1.. positioned 0 80 0 run bossbar set true_ending:extra_health players
+ 
+ 
+ #converts health to a percent
+diff --git a/datapack/data/true_ending/function/boss/init/1024_2048_make_bossbars_proportionate.mcfunction b/datapack/data/true_ending/function/boss/init/1024_2048_make_bossbars_proportionate.mcfunction
+index be3c82c..5d078de 100644
+--- a/datapack/data/true_ending/function/boss/init/1024_2048_make_bossbars_proportionate.mcfunction
++++ b/datapack/data/true_ending/function/boss/init/1024_2048_make_bossbars_proportionate.mcfunction
+@@ -18,7 +18,7 @@ execute store result bossbar true_ending:extra_health max run scoreboard players
+ #bossbar set true_ending:extra_health max 1024
+ 
+ bossbar set true_ending:extra_health visible true
+-execute positioned 0 80 0 run bossbar set true_ending:extra_health players @a[distance=..128]
++execute positioned 0 80 0 run bossbar set true_ending:extra_health players
+ 
+ 
+ 
+diff --git a/datapack/data/true_ending/function/boss/init/2048_above.mcfunction b/datapack/data/true_ending/function/boss/init/2048_above.mcfunction
+index 6e9c176..c6a50e0 100644
+--- a/datapack/data/true_ending/function/boss/init/2048_above.mcfunction
++++ b/datapack/data/true_ending/function/boss/init/2048_above.mcfunction
+@@ -13,7 +13,7 @@ execute store result bossbar true_ending:extra_health max run scoreboard players
+ #bossbar set true_ending:extra_health max 1024
+ 
+ bossbar set true_ending:extra_health visible true
+-execute positioned 0 80 0 run bossbar set true_ending:extra_health players @a[distance=..128]
++execute positioned 0 80 0 run bossbar set true_ending:extra_health players
+ 
+ 
+ 
