@@ -14,6 +14,7 @@ tag @e[type=minecraft:marker,tag=dke.sd.fb] add dke.sd.e
 kill @e[type=minecraft:block_display,tag=dke.sd.b]
 kill @e[type=minecraft:marker,tag=dke.sd.c]
 kill @e[type=minecraft:marker,tag=dke.sd.a]
+kill @e[type=minecraft:marker,tag=dke.sd.s]
 kill @e[type=minecraft:marker,tag=dke.sd.g]
 kill @e[type=minecraft:marker,tag=dke.sd.k]
 kill @e[type=minecraft:marker,tag=dke.sd.pt]

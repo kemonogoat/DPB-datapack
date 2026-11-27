@@ -1,4 +1,4 @@
-# Ultimate v135: piramide con filas etiquetadas dke.sd.l0..l6; la punta y la fila baja brillan moradas. Antes: crea la piramide invertida x2 (7 filas cada 2 bloques, base 13x13, bloques de 1,5) como silueta de bloques sueltos; cada bloque lleva id dke.sdi y gira por fotogramas (sd/b/<id>), filas alternando sentido. Ejecutor: centro dke.sd.c. Forzar: /function dke:force/soul_drill
+# Ultimate v136: solo la punta brilla. Antes v135: piramide con filas etiquetadas dke.sd.l0..l6; la punta y la fila baja brillan moradas. Antes: crea la piramide invertida x2 (7 filas cada 2 bloques, base 13x13, bloques de 1,5) como silueta de bloques sueltos; cada bloque lleva id dke.sdi y gira por fotogramas (sd/b/<id>), filas alternando sentido. Ejecutor: centro dke.sd.c. Forzar: /function dke:force/soul_drill
 summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l0"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 0
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
@@ -227,16 +227,16 @@ tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
 summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l4"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 75
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,Glowing:1b,glow_color_override:10494192,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 76
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,Glowing:1b,glow_color_override:10494192,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 77
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,Glowing:1b,glow_color_override:10494192,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 78
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,Glowing:1b,glow_color_override:10494192,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l5"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
 scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 79
 tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
 summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn","dke.sd.l6"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,Glowing:1b,glow_color_override:10494192,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
