@@ -10,6 +10,7 @@ kill @e[type=minecraft:marker,tag=dke.sd.c]
 kill @e[type=minecraft:marker,tag=dke.sd.a]
 kill @e[type=minecraft:marker,tag=dke.sd.g]
 kill @e[type=minecraft:marker,tag=dke.sd.k]
+kill @e[type=minecraft:marker,tag=dke.sd.pt]
 execute as @e[type=minecraft:ender_dragon,tag=dke.sd.mark] run tag @s remove trueEnding_inattack
 tag @e[type=minecraft:ender_dragon,tag=dke.sd.mark] remove dke.sd.mark
 tag @a remove dke.sd.t

@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v133 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v134 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v134]
+- SOUL DRILL: la mitad de grietas (una cada 4 s como pronto) y cada grieta llega hasta donde estaba el jugador al salir y 15 bloques mas (sd/k_len, marcador dke.sd.pt; tope 80).
 
 [Ultimate v133]
 - SOUL DRILL: taladro x2 (base 13x13, bloques 1,5; giro por fotogramas sd/b/<id>), cae y taladra inclinado a 75 grados desde el lado del dragon, propulsor de particulas moradas en la base (sd/jet). Grietas rectas hacia donde estaba el jugador (no lo persiguen), 1 bloque por tick y alcance 40; rayos de gateway propios con 48 huecos (sd/gw_*). Obsidiana del impacto radio 4.
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v130]
 - FURIOUS BLAST: el suelo ahora es un impacto agrietado de 8x8 (centro irregular y brazos quebrados de obsidiana, 4 formas al azar: fbl/sh_1..4, grietas fbl/ck_N_*). En la ultima explosion las minas vuelan 200% mas lejos (18/27/36 bloques).
-
-[Ultimate v129]
-- NUEVO FURIOUS BLAST (id 30, dke:fbl/*, interruptor $p2fbl, forzar dke:force/furious_blast): BLAST original ($fur dke.lzr=1) y en cada impacto el suelo se vuelve obsidiana/obsidiana llorosa (radio 3,5) con grietas moradas; quemadura de 5 cada 1 s al pisarla; dura 7 s y se encoge rapido de fuera adentro. Cada impacto lanza 5 minas que vuelan y al caer se vuelven minas de Mines Blaze (dke.cr.mn, 30 s, mismo dano).

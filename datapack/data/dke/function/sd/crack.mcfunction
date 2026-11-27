@@ -1,4 +1,9 @@
-# Ultimate v133: la grieta avanza 1 bloque por tick en linea recta hacia donde estaba el jugador al salir (solo un pequeno zigzag de +-8 grados), pone obsidiana; cada 3 bloques nuevos un rayo de gateway (20 de dano + quema). Alcance 40 o fuera del mapa: vuelve al taladro y apunta de nuevo. Ejecutor: global. Forzar: /function dke:force/soul_drill
+# Ultimate v134: mitad de grietas (una cada 80 ticks como pronto) y largo = hasta donde estaba el jugador + 15 bloques (marcador dke.sd.pt). Antes v133: la grieta avanza 1 bloque por tick en linea recta hacia donde estaba el jugador al salir (solo un pequeno zigzag de +-8 grados), pone obsidiana; cada 3 bloques nuevos un rayo de gateway (20 de dano + quema). Alcance 40 o fuera del mapa: vuelve al taladro y apunta de nuevo. Ejecutor: global. Forzar: /function dke:force/soul_drill
+scoreboard players add $kt dke.sd 1
+execute if score $kl dke.sd >= $kmax dke.sd if score $kt dke.sd matches 80.. run return run function dke:sd/k_reset
+execute if score $kl dke.sd >= $kmax dke.sd run return 0
+execute if score $kl dke.sd matches 80.. if score $kt dke.sd matches 80.. run return run function dke:sd/k_reset
+execute if score $kl dke.sd matches 80.. run return 0
 execute store result score $j dke.sd run random value -8..8
 scoreboard players operation $y dke.sd = $ky dke.sd
 scoreboard players operation $y dke.sd += $j dke.sd
@@ -16,4 +21,4 @@ execute if score $ok dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.k,l
 scoreboard players operation $m dke.sd = $kn dke.sd
 scoreboard players operation $m dke.sd %= $3 dke.sd
 execute if score $ok dke.sd matches 1 if score $m dke.sd matches 0 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run function dke:sd/gw
-execute if score $kl dke.sd matches 40.. run function dke:sd/k_reset
+execute if score $kmax dke.sd matches 999 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] if entity @e[type=minecraft:marker,tag=dke.sd.pt,distance=..1.8] run function dke:sd/k_len
