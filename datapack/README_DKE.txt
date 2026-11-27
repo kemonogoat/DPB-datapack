@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v127 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v128 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v128]
+- UGLY IMPACT: onda expansiva rosa mas pequena y suave: 20 fotogramas, radio 0,5 a 10 (= area de aviso) (ui/wave, ui/wf_1..20). Las espadas hacen dano (30, radio 3) durante todo el giro hacia el impacto (t=11..50), no solo al final.
 
 [Ultimate v127]
 - UGLY IMPACT: la X de espadas es 50% mas grande (modelo 6,75, cruce a 3,9 de alto, hitbox x1,5). Quitadas las particulas amarillas y rojas del impacto (llamas, polvo, grietas del suelo): ahora una ONDA EXPANSIVA ROSA (ui/wave: anillo en el aire y en el suelo, radio 2 a 16 en 8 ticks, hojas de cerezo y sonic boom agudo).
@@ -14,6 +17,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v124]
 - ARREGLO: ~30 funciones no cargaban (UGLY IMPACT, TOWERTRIDENT, GHASTMINE, FURIOUS SHOT, SNIPER TOWER, RAIN AMETHYST, REAPER, EVOLVED VORTEX, ABYSSAL CHARGES, HYPERCHARGE, vfx/lng, BLAST fray, FISSION grande, TNT de Chaos Prison): "matches a|b" pasa a una linea por valor; lineas "$" sin variables; dust con scale > 4; entity_effect sin color; escape \u0027.
 - MODO TEST en las 3 fases: Chaos Prison tampoco lanza pasivos ni zonas de peligro (f1/run).
-
-[Ultimate v123]
-- MODO TEST arreglado: tambien bloquea los lanzadores propios de GRAVITY-SHOCK, OMNI-TRIDENT, BLAST, VIRTUE, ENDER BLADE, FURIOUS HYPERCHARGE (p2/sq_done) y Crystal Raid (solo con force, $crf); pone $p2off = 1 (sin ataques de TRU.E, del tipo de dragon, cristales lanzadores ni pilares).
