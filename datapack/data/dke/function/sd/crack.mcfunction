@@ -1,12 +1,9 @@
-# Ultimate v132: avanza la grieta 1 bloque hacia el jugador (zigzag +-30 grados), pone obsidiana; cada 3 bloques nuevos un rayo de gateway (20 de dano + quema). Si llega al jugador, sale del mapa o mide 18, vuelve al taladro. Ejecutor: global. Forzar: /function dke:force/soul_drill
-tag @a remove dke.sd.t
-execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run tag @p[gamemode=!spectator,distance=..64] add dke.sd.t
-execute unless entity @a[tag=dke.sd.t] run return 0
-execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] at @s facing entity @a[tag=dke.sd.t,limit=1] feet run tp @s ~ ~ ~ ~ 0
-execute store result score $y dke.sd run data get entity @e[type=minecraft:marker,tag=dke.sd.k,limit=1] Rotation[0]
-execute store result score $j dke.sd run random value -30..30
+# Ultimate v133: la grieta avanza 1 bloque por tick en linea recta hacia donde estaba el jugador al salir (solo un pequeno zigzag de +-8 grados), pone obsidiana; cada 3 bloques nuevos un rayo de gateway (20 de dano + quema). Alcance 40 o fuera del mapa: vuelve al taladro y apunta de nuevo. Ejecutor: global. Forzar: /function dke:force/soul_drill
+execute store result score $j dke.sd run random value -8..8
+scoreboard players operation $y dke.sd = $ky dke.sd
 scoreboard players operation $y dke.sd += $j dke.sd
 execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] store result entity @s Rotation[0] float 1 run scoreboard players get $y dke.sd
+execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run data modify entity @s Rotation[1] set value 0f
 execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] at @s run tp @s ^ ^ ^1
 execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] at @s positioned over motion_blocking run tp @s ~ ~ ~
 scoreboard players add $kl dke.sd 1
@@ -19,5 +16,4 @@ execute if score $ok dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.k,l
 scoreboard players operation $m dke.sd = $kn dke.sd
 scoreboard players operation $m dke.sd %= $3 dke.sd
 execute if score $ok dke.sd matches 1 if score $m dke.sd matches 0 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run function dke:sd/gw
-execute at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] if entity @a[tag=dke.sd.t,distance=..1.5] run return run function dke:sd/k_reset
-execute if score $kl dke.sd matches 18.. run function dke:sd/k_reset
+execute if score $kl dke.sd matches 40.. run function dke:sd/k_reset

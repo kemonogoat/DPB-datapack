@@ -1,8 +1,8 @@
-# Ultimate v132: taladrado (400 ticks): se hunde 3 bloques, sonido de taladro y bloques rotos, chispas; grieta hacia el jugador cada 4 ticks; lanza bloques cada 8 ticks. Al acabar o con sd/stop (futuro QTE) termina. Ejecutor: global. Forzar: /function dke:force/soul_drill
-execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s run tp @s ~ ~-0.0075 ~
+# Ultimate v133: se hunde a lo largo del eje inclinado; grieta cada tick. Antes v132: taladrado (400 ticks): se hunde 3 bloques, sonido de taladro y bloques rotos, chispas; grieta hacia el jugador cada 4 ticks; lanza bloques cada 8 ticks. Al acabar o con sd/stop (futuro QTE) termina. Ejecutor: global. Forzar: /function dke:force/soul_drill
+execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s run tp @s ^ ^ ^0.008
+function dke:sd/crack
 scoreboard players operation $m dke.sd = $t dke.sd
 scoreboard players operation $m dke.sd %= $4 dke.sd
-execute if score $m dke.sd matches 0 run function dke:sd/crack
 execute if score $m dke.sd matches 1 run function dke:sd/snd
 execute if score $m dke.sd matches 3 run function dke:sd/snd
 scoreboard players operation $m dke.sd = $t dke.sd

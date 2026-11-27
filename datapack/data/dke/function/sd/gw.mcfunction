@@ -1,5 +1,5 @@
-# Ultimate v132: rayo de gateway en la grieta (dvx/gw_start): 20 de dano y quema a quien este en el. Ejecutor: punta de la grieta (en el suelo). Forzar: /function dke:force/soul_drill
-function dke:dvx/gw_start
+# Ultimate v133: usa rayos propios (sd/gw_start, 48 huecos) porque salen muchos. Antes v132: rayo de gateway en la grieta (dvx/gw_start): 20 de dano y quema a quien este en el. Ejecutor: punta de la grieta (en el suelo). Forzar: /function dke:force/soul_drill
+function dke:sd/gw_start
 particle minecraft:flame ~ ~0.5 ~ 0.2 0.2 0.2 0.25 30 force @a[distance=..96]
 particle minecraft:end_rod ~ ~1 ~ 0.1 2 0.1 0.05 20 force @a[distance=..96]
 playsound minecraft:block.end_portal_frame.fill hostile @a[distance=..48] ~ ~ ~ 2 0.6

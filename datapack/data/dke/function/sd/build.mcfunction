@@ -1,79 +1,244 @@
-# Ultimate v132: crea la piramide invertida (7 filas, de 7x7 arriba a la punta abajo) como silueta de bloques sueltos de obsidiana / llorosa; filas pares giran horario (dke.sd.cw), impares antihorario (dke.sd.ccw). Ejecutor: centro dke.sd.c. Forzar: /function dke:force/soul_drill
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.284f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.193f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.102f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.989f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.080f,-0.375f,-3.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,-2.830f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,-1.739f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,-0.648f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,0.443f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,1.534f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.625f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.534f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.443f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.648f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.739f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.830f,-0.375f,2.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,2.080f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,0.989f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,-0.102f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,-1.193f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-3.375f,-0.375f,-2.284f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.875f,-1.375f,-2.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.764f,-1.375f,-2.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.653f,-1.375f,-2.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.458f,-1.375f,-2.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.569f,-1.375f,-2.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.125f,-1.375f,-2.319f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.125f,-1.375f,-1.208f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.125f,-1.375f,-0.097f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.125f,-1.375f,1.014f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[2.125f,-1.375f,2.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.014f,-1.375f,2.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.097f,-1.375f,2.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.208f,-1.375f,2.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.319f,-1.375f,2.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.875f,-1.375f,1.569f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.875f,-1.375f,0.458f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.875f,-1.375f,-0.653f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.875f,-1.375f,-1.764f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.375f,-2.375f,-2.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.308f,-2.375f,-2.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.242f,-2.375f,-2.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.825f,-2.375f,-2.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.625f,-2.375f,-2.108f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.625f,-2.375f,-1.042f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.625f,-2.375f,0.025f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.625f,-2.375f,1.092f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.092f,-2.375f,1.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.025f,-2.375f,1.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.042f,-2.375f,1.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.108f,-2.375f,1.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.375f,-2.375f,0.825f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.375f,-2.375f,-0.242f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-2.375f,-2.375f,-1.308f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.875f,-3.375f,-1.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.784f,-3.375f,-1.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.307f,-3.375f,-1.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.125f,-3.375f,-1.602f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.125f,-3.375f,-0.511f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[1.125f,-3.375f,0.580f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.580f,-3.375f,1.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.511f,-3.375f,1.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.602f,-3.375f,1.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.875f,-3.375f,0.307f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.875f,-3.375f,-0.784f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.375f,-4.375f,-1.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.232f,-4.375f,-1.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.625f,-4.375f,-1.089f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.625f,-4.375f,0.054f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.054f,-4.375f,0.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.089f,-4.375f,0.625f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-1.375f,-4.375f,-0.232f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.875f,-5.375f,-0.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.125f,-5.375f,-0.875f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[0.125f,-5.375f,0.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.ccw"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.875f,-5.375f,0.125f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
-summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.cw"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:4f,transformation:{translation:[-0.375f,-6.375f,-0.375f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+# Ultimate v133: crea la piramide invertida x2 (7 filas cada 2 bloques, base 13x13, bloques de 1,5) como silueta de bloques sueltos; cada bloque lleva id dke.sdi y gira por fotogramas (sd/b/<id>), filas alternando sentido. Ejecutor: centro dke.sd.c. Forzar: /function dke:force/soul_drill
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 0
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 1
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 2
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 3
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 4
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 5
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 6
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 7
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 8
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 9
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 10
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 11
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 12
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 13
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 14
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 15
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 16
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 17
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 18
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 19
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 20
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 21
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 22
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 23
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 24
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 25
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 26
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 27
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 28
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 29
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 30
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 31
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 32
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 33
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 34
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 35
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 36
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 37
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 38
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 39
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 40
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 41
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 42
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 43
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 44
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 45
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 46
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 47
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 48
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 49
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 50
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 51
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 52
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 53
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 54
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 55
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 56
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 57
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 58
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 59
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 60
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 61
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 62
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 63
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 64
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 65
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 66
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 67
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 68
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 69
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 70
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 71
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 72
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 73
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 74
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 75
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 76
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 77
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 78
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 79
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn
+summon minecraft:block_display ~ ~ ~ {Tags:["dke.sd.b","dke.sd.bn"],block_state:{Name:"minecraft:crying_obsidian"},teleport_duration:1,view_range:6f,transformation:{translation:[-0.75f,-0.75f,-0.75f],left_rotation:[0f,0f,0f,1f],scale:[0.01f,0.01f,0.01f],right_rotation:[0f,0f,0f,1f]}}
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.bn] dke.sdi 80
+tag @e[type=minecraft:block_display,tag=dke.sd.bn] remove dke.sd.bn

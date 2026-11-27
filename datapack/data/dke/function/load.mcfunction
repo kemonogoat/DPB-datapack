@@ -591,6 +591,11 @@ scoreboard objectives add dke.sd dummy
 scoreboard players set $3 dke.sd 3
 scoreboard players set $4 dke.sd 4
 scoreboard players set $8 dke.sd 8
+# Ultimate v133: SOUL DRILL x2 inclinado: ids de bloque, constantes y rayos propios. Forzar: /function dke:force/soul_drill
+scoreboard objectives add dke.sdi dummy
+scoreboard players set $48 dke.sd 48
+scoreboard players set $60 dke.sd 60
+execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_end with entity @s data
 scoreboard players set $p2sd dke.compat 1
 scoreboard players set $usd dke.sq 0
 scoreboard players set $act dke.sd 0

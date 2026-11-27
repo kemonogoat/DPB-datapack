@@ -62,3 +62,5 @@ execute if entity @e[type=minecraft:marker,tag=dke.fbl.b,limit=1] as @a[gamemode
 # Ultimate v132: SOUL DRILL: suelo (fuego de las grietas y vuelta a end stone) y fuego del rayo (nunca se pausa). Forzar: /function dke:force/soul_drill
 execute as @e[type=minecraft:marker,tag=dke.sd.fb] at @s run function dke:sd/fb_tick
 execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s run function dke:sd/fi_tick
+# Ultimate v133: rayos de gateway de SOUL DRILL. Forzar: /function dke:force/soul_drill
+execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_tick
