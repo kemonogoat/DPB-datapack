@@ -3,6 +3,13 @@ scoreboard players add $ta dke.tt 1
 scoreboard players remove @a[scores={dke.ttc=1..}] dke.ttc 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.tt.mark] run return run function dke:tt/end
 execute if score $ta dke.tt matches 2..58 run particle minecraft:end_rod ~ ~ ~ 0 0 0 0 0 force @a[distance=..1]
+# Ultimate v119: carga de la torre antes de cada disparo. Forzar: /function dke:force/towertrident
+execute if score $ta dke.tt matches 8 run function dke:tt/pre
+execute if score $ta dke.tt matches 28 run function dke:tt/pre
+execute if score $ta dke.tt matches 48 run function dke:tt/pre
+execute if score $ta dke.tt matches 8..19 run function dke:tt/pre_fx
+execute if score $ta dke.tt matches 28..39 run function dke:tt/pre_fx
+execute if score $ta dke.tt matches 48..59 run function dke:tt/pre_fx
 execute if score $ta dke.tt matches 20 run function dke:tt/shot
 execute if score $ta dke.tt matches 40 run function dke:tt/shot
 execute if score $ta dke.tt matches 60 run function dke:tt/shot

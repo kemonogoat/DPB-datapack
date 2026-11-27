@@ -2,7 +2,9 @@
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
 tag @a remove dke.tt.pt
 tag @r[predicate=dke:dragon_lair,gamemode=!spectator] add dke.tt.pt
-execute store result score $pi dke.tt run random value 0..9
+# Ultimate v119: si tt/pre ya eligio torre (y la cargo) se usa esa. Forzar: /function dke:force/towertrident
+execute unless score $pp dke.tt matches 1 store result score $pi dke.tt run random value 0..9
+scoreboard players set $pp dke.tt 0
 scoreboard players add $id dke.tt 1
 execute if score $pi dke.tt matches 0 positioned 42 320 0 positioned over motion_blocking run function dke:tt/spawn
 execute if score $pi dke.tt matches 1 positioned 34 320 25 positioned over motion_blocking run function dke:tt/spawn

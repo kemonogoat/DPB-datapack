@@ -5,6 +5,9 @@ execute if score $act dke.ui matches 1 run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
 scoreboard players set #360 dke.ui 360
 scoreboard players set #4 dke.ui 4
+# Ultimate v126: constantes del giro de las espadas. Forzar: /function dke:force/ugly_impact
+scoreboard players set #2 dke.ui 2
+scoreboard players set #6 dke.ui 6
 tag @s add trueEnding_inattack
 tag @s add dke.ui.mark
 scoreboard players set $act dke.ui 1

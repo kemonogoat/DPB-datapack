@@ -18,3 +18,5 @@ scoreboard players set $skc dke.sk 0
 scoreboard players set $skm dke.sk 20
 scoreboard players set $skf dke.sk 40
 function dke:sk/mark
+# Ultimate v120: constante 4 para el aviso. Forzar: /function dke:force/shocktrain
+scoreboard players set $4 dke.sk 4

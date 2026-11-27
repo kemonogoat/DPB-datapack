@@ -12,7 +12,12 @@ execute if score $rp dke.sq matches 40 as @e[type=minecraft:marker,tag=dke.rpr.o
 execute if score $rp dke.sq matches 40 run function dke:sfx/sb1
 # Ultimate v115: marca (guadana, anillo, latidos), carga y sonidos del rayo. Ejecutor: global. Forzar: /function dke:force/reaper
 execute if score $rp dke.sq matches 2..40 as @a[tag=dke.rpr.t] at @s run function dke:rpr/mark_fx
-execute if score $rp dke.sq matches 2|14|23|30|35|38 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 2 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 14 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 23 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 30 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 35 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
+execute if score $rp dke.sq matches 38 as @a[tag=dke.rpr.t] at @s run playsound dke:fx.rpr.mark hostile @a[distance=..48] ~ ~ ~ 2.5 1
 execute if score $rp dke.sq matches 28 as @e[type=minecraft:ender_dragon,tag=dke.rpr.mark,limit=1] at @s run playsound dke:fx.rpr.charge hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 1
 execute if score $rp dke.sq matches 28..39 as @e[type=minecraft:ender_dragon,tag=dke.rpr.mark,limit=1] at @s run function dke:rpr/charge
 execute if score $rp dke.sq matches 40 as @e[type=minecraft:ender_dragon,tag=dke.rpr.mark,limit=1] at @s run playsound dke:fx.rpr.beam hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 1

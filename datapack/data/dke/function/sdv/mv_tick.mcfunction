@@ -4,6 +4,8 @@ tp @s ^ ^ ^0.45
 particle minecraft:electric_spark ^ ^0.4 ^-0.6 0.3 0.3 0.3 0.05 1 force @a[distance=..96]
 particle minecraft:end_rod ^ ^0.3 ^-1 0.2 0.2 0.2 0.01 1 force @a[distance=..96]
 scoreboard players add @s dke.hzang 1
+# Ultimate v118: rayo animado. Forzar: /function dke:force/triple_dive (o super_dive)
+function dke:sdv/mv_fx with storage dke:dvx fx
 execute if score @s dke.hzang matches 223.. run return run kill @s
 tag @a remove dke.f1bhit
 execute positioned ~-1.5 -64 ~-1.5 as @a[dx=3,dy=400,dz=3,gamemode=!spectator,limit=1] at @s run function dke:vrt/mv_hit

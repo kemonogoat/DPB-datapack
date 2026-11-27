@@ -8,4 +8,7 @@ execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEn
 execute if score $st dke.cb matches 1.. run return 0
 execute if entity @e[tag=dke.cr.sh,tag=!dke.st] run return 0
 execute if score $crcd dke.cr matches 1.. run scoreboard players remove $crcd dke.cr 1
+# Ultimate v123: MODO TEST: el Crystal Raid solo sale con force/crystal_raid ($crf = 1). Activar: /function dke:test/on
+execute if score $test dke.compat matches 1 unless score $crf dke.cr matches 1 if score $crcd dke.cr matches 0 run scoreboard players set $crcd dke.cr 40
+execute if score $crcd dke.cr matches 0 run scoreboard players set $crf dke.cr 0
 execute if score $crcd dke.cr matches 0 if entity @a[predicate=dke:dragon_lair,gamemode=!spectator] as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] at @s run function dke:cr/fire

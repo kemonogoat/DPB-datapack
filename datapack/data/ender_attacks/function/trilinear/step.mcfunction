@@ -37,4 +37,7 @@ scoreboard players operation #m40 ender_tri %= #40 ender_tri
 execute if score #t ender_tri matches 41.. if score #m40 ender_tri matches 0 run function ender_attacks:trilinear/surf/heal
 execute if score #t ender_tri matches 20.. run function ender_attacks:trilinear/active
 execute if score #t ender_tri = #endtick ender_tri run function ender_attacks:trilinear/end
+# Ultimate v121: efectos visuales extra de la rejilla (dke:grd/trilinear). Forzar: /function dke:force/trilinear_bouncing
+scoreboard players set $-1 dke.sq -1
+function dke:grd/trilinear
 scoreboard players add #t ender_tri 1

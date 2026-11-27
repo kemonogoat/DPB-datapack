@@ -8,3 +8,5 @@ execute if score @s dke.evt matches 220 run function dke:ev/circle
 execute if score @s dke.evt matches 160 run function dke:ev/release
 execute if score @s dke.evt matches 320 run function dke:ev/release
 execute if score @s dke.evt matches 320 run function dke:ev/finish
+# Ultimate v116: espiral, circulo magico, cierre, destello y camino de los brazos. Forzar: /function dke:force/evolved_vortex
+function dke:ev/vfx

@@ -9,6 +9,8 @@ execute if score $hcm dke.hc matches 0 run function dke:hc/focus
 scoreboard players set $hcbz dke.hc 0
 execute if score $hct dke.hc matches ..200 run scoreboard players set $hcbz dke.hc 1
 execute if score $hct dke.hc matches 1200.. run scoreboard players set $hcbz dke.hc 1
+# Ultimate v122: aura y barra de carga. Forzar: /function dke:force/furious_hypercharge
+execute as @e[tag=dke.hce,limit=1] at @s run function dke:hc/aura
 execute if score $hct dke.hc matches 10.. unless entity @e[tag=dke.hce] run return run function dke:hc/saved
 execute if score $hct dke.hc matches 1200.. run function dke:hc/idle
 execute if score $hct dke.hc matches 1200.. if score #run ender_grid matches 1 run scoreboard players set $hci dke.hc 0

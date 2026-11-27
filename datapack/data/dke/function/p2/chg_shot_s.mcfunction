@@ -7,5 +7,9 @@ execute as @e[type=minecraft:item_display,tag=dke.chg.new] at @s facing entity @
 scoreboard players set @e[type=minecraft:item_display,tag=dke.chg.new] dke.cgr 2
 scoreboard players set @e[type=minecraft:item_display,tag=dke.chg.new] dke.cgt 0
 tag @e[type=minecraft:item_display,tag=dke.chg.new] remove dke.chg.new
-kill @e[type=minecraft:marker,tag=dke.chg.tn]
+# Ultimate v118: el punto de impacto queda marcado en el suelo (anillo del radio del fuego). Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
+tag @e[type=minecraft:marker,tag=dke.chg.tn] add dke.chg.w
+scoreboard players set @e[type=minecraft:marker,tag=dke.chg.tn] dke.cgr 2
+scoreboard players set @e[type=minecraft:marker,tag=dke.chg.tn] dke.cgt 0
+tag @e[type=minecraft:marker,tag=dke.chg.tn] remove dke.chg.tn
 playsound minecraft:entity.blaze.shoot hostile @a[distance=..96] ~ ~ ~ 2 1.20

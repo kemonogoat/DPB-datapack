@@ -662,3 +662,5 @@ scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0
 execute as @a run attribute @s minecraft:generic.movement_speed modifier remove dke:f1seal
 execute as @a run attribute @s minecraft:generic.jump_strength modifier remove dke:f1seal
+# Ultimate v117: modo test apagado por defecto. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+execute unless score $test dke.compat matches 0.. run scoreboard players set $test dke.compat 0

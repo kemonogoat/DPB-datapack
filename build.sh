@@ -4,8 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 VER="${1:-dev}"
-DP="DKE_TrueEnding_Ultimate_${VER}.zip"
-RP="DragonPrimeBattle Resources.zip"
+DP="Dragon Prime Battle_${VER}.zip"
+RP="EPB Resources.zip"
 INST="/home/ender/.local/share/PrismLauncher/instances/dragontest/minecraft"
 mkdir -p dist
 rm -f "dist/$DP" "dist/$RP"
@@ -13,7 +13,7 @@ rm -f "dist/$DP" "dist/$RP"
 (cd resourcepack && zip -qr -X "../dist/$RP" .)
 echo "Creados dist/$DP y dist/$RP"
 if [ "${INSTALL:-1}" = "1" ] && [ -d "$INST" ]; then
-  rm -f "$INST/saves/New World/datapacks"/DKE_TrueEnding_Ultimate_*.zip
+  rm -f "$INST/saves/New World/datapacks"/Dragon\ Prime\ Battle_*.zip "$INST/saves/New World/datapacks"/DKE_TrueEnding_Ultimate_*.zip
   cp "dist/$DP" "$INST/saves/New World/datapacks/"
   cp "dist/$RP" "$INST/resourcepacks/"
   echo "Instalados en la instancia (datapack: /reload | resourcepack: F3+T)"

@@ -1,0 +1,17 @@
+# Ultimate v126: metralla: 16 espadas diminutas salen disparadas del cruce como una explosion (SIN dano, solo efecto). Ejecutor: marcador dke.ui.c (rotado como el eje). Forzar: /function dke:force/ugly_impact
+execute positioned ~ ~2.6 ~ rotated ~22.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~67.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~112.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~157.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~202.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~247.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~292.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~337.5 -15 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~0 -55 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~90 -55 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~180 -55 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~270 -55 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~45 20 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~225 20 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~135 -85 run function dke:ui/mini
+execute positioned ~ ~2.6 ~ rotated ~315 5 run function dke:ui/mini

@@ -5,6 +5,11 @@ execute unless entity @e[type=minecraft:ender_dragon,tag=dke.mb.mark] run return
 execute if score $mbt dke.mb matches 1 as @e[type=minecraft:ender_dragon,tag=dke.mb.mark,limit=1] at @s run function dke:mb/init
 execute as @e[type=minecraft:item_display,tag=dke.mbfrag,tag=!dke.mbfl] at @s run function dke:mb/orbit
 execute as @e[type=minecraft:item_display,tag=dke.mbfrag,tag=dke.mbfl] at @s run function dke:mb/fly
+# Ultimate v120: anillo de la orbita cada 4 ticks. Forzar: /function dke:force/meteor_burst
+scoreboard players operation $mq dke.mb = $mbt dke.mb
+scoreboard players set $4 dke.mb 4
+scoreboard players operation $mq dke.mb %= $4 dke.mb
+execute if score $mq dke.mb matches 0 if entity @e[type=minecraft:item_display,tag=dke.mbfrag,tag=!dke.mbfl] as @e[type=minecraft:ender_dragon,tag=dke.mb.mark,limit=1] at @s run function dke:vfx/ar_10 {c:"[0.6,0.1,0.9]",s:1.0}
 execute if score $mbt dke.mb matches 41 run function dke:mb/launch
 execute if score $mbt dke.mb matches 51 run function dke:mb/launch
 execute if score $mbt dke.mb matches 61 run function dke:mb/launch

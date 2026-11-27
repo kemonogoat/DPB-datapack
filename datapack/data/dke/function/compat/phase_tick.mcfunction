@@ -1,3 +1,5 @@
+# Ultimate v117: MODO TEST. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+execute if score $test dke.compat matches 1 run function dke:test/tick
 execute if score $pz dke.compat matches 1.. run function dke:pz/hold
 execute if entity @e[type=minecraft:firework_rocket] run function dke:f1/fw_tick
 # Ultimate v89: limpieza de las flechas de los pillagers de t20
@@ -14,6 +16,10 @@ function dke:fx/storm_tick
 execute as @e[type=minecraft:marker,tag=dke.chg.q] at @s run function dke:p2/chg_q
 execute as @e[type=minecraft:item_display,tag=dke.chg] at @s run function dke:p2/chg_mv
 execute as @e[type=minecraft:marker,tag=dke.chg.fire] at @s run function dke:p2/chg_ft
+# Ultimate v118: marcas de impacto de ABYSSAL CHARGES (id 10). Forzar: ver p2/chg_colors
+execute as @e[type=minecraft:marker,tag=dke.chg.w] at @s run function dke:p2/chg_w
+# Ultimate v120: restos visuales (vfx/lng).
+execute as @e[type=minecraft:marker,tag=dke.lng] at @s run function dke:vfx/lng
 execute as @e[type=minecraft:item_display,tag=dke.sp.bm] at @s run function dke:compat/sp_mv
 execute if score 10tick trueEnding_clock matches 1 as @e[type=minecraft:ender_dragon] run function dke:compat/ender_peace_dragon
 execute if score 10tick trueEnding_clock matches 1 run function dke:compat/mob_team

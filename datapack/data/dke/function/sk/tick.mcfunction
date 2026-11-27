@@ -12,5 +12,9 @@ scoreboard players operation $sk2 dke.sk %= $2 dke.sk
 execute if score $skr dke.sk matches ..5 if score $skc dke.sk matches 1.. if score $skc dke.sk < $skf dke.sk if score $sk2 dke.sk matches 0 run function dke:sk/tele
 # v295: la marca del disparo anterior sigue visible hasta que se dispara el siguiente
 execute if entity @e[type=minecraft:marker,tag=dke.sk.po] if score $sk2 dke.sk matches 0 run function dke:sk/pl
+scoreboard players operation $sk14 dke.sk = $skf dke.sk
+scoreboard players remove $sk14 dke.sk 14
+# Ultimate v120: carga antes de disparar. Forzar: /function dke:force/shocktrain
+execute if score $skr dke.sk matches ..5 if score $skc dke.sk >= $sk14 dke.sk if score $skc dke.sk < $skf dke.sk as @e[type=minecraft:marker,tag=dke.sk.o,limit=1] at @s run function dke:sk/charge
 execute if score $skr dke.sk matches ..5 if score $skc dke.sk = $skf dke.sk run function dke:sk/fire
 execute if score $skr dke.sk matches 6.. if score $skc dke.sk matches 30.. run function dke:sk/end

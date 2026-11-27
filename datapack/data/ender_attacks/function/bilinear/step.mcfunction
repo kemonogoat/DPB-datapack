@@ -17,4 +17,7 @@ execute if score #t ender_bil matches 0..19 if score #m4 ender_bil matches 0 run
 execute if score #t ender_bil matches 20 run function ender_attacks:bilinear/erupt
 execute if score #t ender_bil matches 20.. run function ender_attacks:bilinear/active
 execute if score #t ender_bil = #endtick ender_bil run function ender_attacks:bilinear/end
+# Ultimate v121: efectos visuales extra de la rejilla (dke:grd/bilinear). Forzar: /function dke:force/bilinear_bouncing
+scoreboard players set $-1 dke.sq -1
+function dke:grd/bilinear
 scoreboard players add #t ender_bil 1

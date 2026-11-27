@@ -3,6 +3,10 @@ scoreboard players add @s dke.omt 1
 scoreboard players set $k dke.omt 0
 function dke:omt/fly_step
 execute unless entity @s[tag=dke.omt.f] run return 0
+# Ultimate v121: estela del tridente. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+execute if entity @s[tag=dke.omt.g] run particle minecraft:dust{color:[0.333,0.835,1.0],scale:1.5} ~ ~ ~ 0.1 0.1 0.1 0 2 force @a[distance=..160]
+execute unless entity @s[tag=dke.omt.g] run particle minecraft:dust{color:[1.0,0.85,0.25],scale:1.1} ~ ~ ~ 0.05 0.05 0.05 0 1 force @a[distance=..160]
+execute if score $m2 dke.omt matches 1 run particle minecraft:electric_spark ~ ~ ~ 0.1 0.1 0.1 0.05 1 force @a[distance=..160]
 execute if score @s dke.omt matches 100.. run return run function dke:omt/stick
 execute if entity @s[y=-64,dy=100] run return run function dke:omt/stick
 execute if score $m2 dke.omt matches 0 run function dke:omt/draw

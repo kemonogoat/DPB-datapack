@@ -28,3 +28,5 @@ execute if score $fbig dke.fi matches 1 positioned ~-32 ~-32 ~-37.5 as @a[dx=64,
 # las golden spears desaparecen con la explosion; explosion vistosa extra
 execute if score $fbig dke.fi matches 1 run kill @e[type=minecraft:marker,tag=dke.gsp.f]
 execute if score $fbig dke.fi matches 1 run function dke:fi/boom_big
+# Ultimate v121: destello final. Forzar: /function dke:force/ender_fission (o furious_fission)
+function dke:fi/boom_fx

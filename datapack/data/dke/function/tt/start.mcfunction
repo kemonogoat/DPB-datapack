@@ -7,3 +7,5 @@ kill @e[tag=dke.tt]
 scoreboard players set $ta dke.tt 1
 scoreboard players set $id dke.tt 0
 execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 1.2
+# Ultimate v119: colores. Forzar: /function dke:force/towertrident
+function dke:tt/colors

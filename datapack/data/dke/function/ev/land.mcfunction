@@ -12,4 +12,6 @@ particle minecraft:poof ~ ~ ~ 0.3 0.3 0.3 0.05 10 force @a[distance=..64]
 # rugido de wither
 playsound minecraft:entity.wither.spawn hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 3 1
 # onda expansiva negra (solo visual, radio 20)
+# Ultimate v116: destello, grietas y onda animada. Forzar: /function dke:force/evolved_vortex
+function dke:ev/land_fx with storage dke:ev fx
 function dke:ev/sw_start

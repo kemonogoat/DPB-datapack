@@ -4,6 +4,8 @@ scoreboard players operation $m2 dke.omt = $t dke.omt
 scoreboard players operation $m2 dke.omt %= $2 dke.omt
 scoreboard players operation $m8 dke.omt = $t dke.omt
 scoreboard players operation $m8 dke.omt %= $8 dke.omt
+# Ultimate v121: corona giratoria antes de lanzar. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+execute if score $ph dke.omt matches 1 if score $m2 dke.omt matches 0 run function dke:omt/crown
 execute as @e[type=minecraft:item_display,tag=dke.omt.h] at @s run function dke:omt/aim
 execute as @e[type=minecraft:item_display,tag=dke.omt.f] at @s run function dke:omt/fly
 execute if score $m8 dke.omt matches 0 as @e[type=minecraft:item_display,tag=dke.omt.st] at @s run function dke:omt/draw

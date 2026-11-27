@@ -9,3 +9,5 @@ scoreboard players set $cyc dke.ev 0
 scoreboard players set $vid dke.ev 0
 scoreboard players set $id dke.ev 0
 execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 0.7
+# Ultimate v116: colores de los efectos. Ejecutor: dragon. Forzar: /function dke:force/evolved_vortex
+function dke:ev/colors

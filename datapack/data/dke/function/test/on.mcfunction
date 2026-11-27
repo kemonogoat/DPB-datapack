@@ -1,0 +1,3 @@
+# Ultimate v124: MODO TEST en las 3 fases (Set of Fools, Chaos Prison y Prime). Antes v117: MODO TEST: el dragon y las torres no empiezan ataques solos (ni dodge, ni DEATHSTRIKE/FURIOUS automaticos, ni bolas de TRU.E); los /function dke:force/* siguen funcionando. Ejecutor: cualquiera. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+scoreboard players set $test dke.compat 1
+tellraw @a [{"text":"[DKE] ","color":"dark_purple"},{"text":"Modo test ACTIVADO (Set of Fools, Chaos Prison y Prime): sin ataques automaticos del dragon ni de las torres. Usa /function dke:force/<ataque>.","color":"light_purple"}]

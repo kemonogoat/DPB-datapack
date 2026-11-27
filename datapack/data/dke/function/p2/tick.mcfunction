@@ -19,6 +19,8 @@ scoreboard players set $p2off dke.compat 0
 # v71: durante la intro de Chimera Blaze las torres/cristales y el dragon no atacan
 execute if score $st dke.cb matches 2 run scoreboard players set $p2off dke.compat 1
 execute if score $p2test dke.compat matches 1 if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3}] run scoreboard players set $p2off dke.compat 1
+# Ultimate v123: MODO TEST: $p2off = 1 (sin ataques de TRU.E, del tipo de dragon, cristales lanzadores ni pilares). Activar: /function dke:test/on
+execute if score $test dke.compat matches 1 run scoreboard players set $p2off dke.compat 1
 # v187: planificador de ataques de Prime (cooldown 4 s, secuencias de 3 + 8 s, DEATHSTRIKE por vida)
 execute in minecraft:the_end run function dke:cb/tick
 function dke:p2/sched
@@ -26,6 +28,9 @@ function dke:p2/sched
 function dke:mv/tick
 # v361: UGLY IMPACT
 execute if score $act dke.ui matches 1 run function dke:ui/tick
+# Ultimate v126: metralla y grieta de UGLY IMPACT (siguen vivas tras acabar el ataque). Forzar: /function dke:force/ugly_impact
+execute as @e[type=minecraft:item_display,tag=dke.ui.mini] at @s run function dke:ui/mini_tick
+execute as @e[type=minecraft:marker,tag=dke.ui.rift] at @s run function dke:ui/rift_tick
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1},nbt={Silent:1b}] at @s run function dke:f1/flap
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},nbt={Silent:1b}] at @s run function dke:f1/flap
 # v97: GRAVITY-SHOCK (antes que VIRTUE y BLAST)
