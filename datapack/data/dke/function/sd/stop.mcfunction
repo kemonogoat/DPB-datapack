@@ -1,7 +1,13 @@
 # Ultimate v133: particulas en cada bloque real. Antes v132: termina SOUL DRILL (fin de los 20 s, o desde fuera: futuro QTE). La piramide se deshace y el suelo vuelve a end stone en 6-8 s. Ejecutor: cualquiera. Forzar el fin: /function dke:sd/stop
-execute as @e[type=minecraft:block_display,tag=dke.sd.b] at @s run particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.6 0.6 0.6 0 8 force @a[distance=..96]
+# Ultimate v135: los bloques salen despedidos en espiral hacia fuera y estallan (sd/x_tick); se para el sonido del taladro. Forzar: /function dke:force/soul_drill
+execute as @e[type=minecraft:block_display,tag=dke.sd.b] at @s facing entity @e[type=minecraft:marker,tag=dke.sd.c,limit=1] feet run tp @s ~ ~ ~ ~160 ~-25
+scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.b] dke.sdi 0
+tag @e[type=minecraft:block_display,tag=dke.sd.b] add dke.sd.x
+tag @e[type=minecraft:block_display,tag=dke.sd.x] remove dke.sd.b
+stopsound @a hostile dke:fx.sd.drill
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run particle minecraft:soul_fire_flame ~ ~-3 ~ 1.5 2 1.5 0.05 40 force @a[distance=..128]
-execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:block.glass.break hostile @a[distance=..96] ~ ~ ~ 2 0.5
+execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:block.glass.break hostile @a[distance=..96] ~ ~ ~ 3 0.5
+execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:block.amethyst_block.break hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 1.5 0.8
 execute as @e[type=minecraft:marker,tag=dke.sd.fb,tag=!dke.sd.e] store result score @s dke.sd run random value 120..160
 tag @e[type=minecraft:marker,tag=dke.sd.fb] add dke.sd.e

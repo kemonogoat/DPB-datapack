@@ -64,3 +64,7 @@ execute as @e[type=minecraft:marker,tag=dke.sd.fb] at @s run function dke:sd/fb_
 execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s run function dke:sd/fi_tick
 # Ultimate v133: rayos de gateway de SOUL DRILL. Forzar: /function dke:force/soul_drill
 execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_tick
+# Ultimate v135: SOUL DRILL: temblor, trozos, bloques despedidos del final. Forzar: /function dke:force/soul_drill
+execute as @e[type=minecraft:block_display,tag=dke.sd.q] at @s run function dke:sd/q_tick
+execute as @e[type=minecraft:block_display,tag=dke.sd.ch] run function dke:sd/ch_tick
+execute as @e[type=minecraft:block_display,tag=dke.sd.x] run function dke:sd/x_tick

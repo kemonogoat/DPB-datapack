@@ -16,6 +16,7 @@ execute as @e[type=minecraft:marker,tag=dke.sd.k,limit=1] at @s if entity @s[y=-
 scoreboard players set $ok dke.sd 0
 execute at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] positioned ~ ~-1 ~ align xyz positioned ~0.5 ~0.5 ~0.5 if block ~ ~ ~ minecraft:end_stone run function dke:sd/obk
 execute if score $ok dke.sd matches 1 run scoreboard players add $kn dke.sd 1
+execute at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run function dke:sd/spark
 execute if score $ok dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run particle minecraft:flame ~ ~0.2 ~ 0.3 0.1 0.3 0.05 6 force @a[distance=..96]
 execute if score $ok dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run playsound minecraft:block.basalt.break hostile @a[distance=..32] ~ ~ ~ 1 0.6
 scoreboard players operation $m dke.sd = $kn dke.sd

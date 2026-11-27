@@ -15,6 +15,7 @@ execute rotated ~ 0 positioned ^ ^1 ^-6 run summon minecraft:marker ~ ~ ~ {Tags:
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s facing entity @a[tag=dke.sd.t,limit=1] feet run tp @s ~ ~ ~ ~ 75
 execute at @a[tag=dke.sd.t,limit=1] positioned over motion_blocking rotated as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] positioned ^ ^ ^-31 run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.a"]}
 scoreboard players set $f dke.sd 0
+scoreboard players set $pul dke.sd 0
 scoreboard players set $fa dke.sd 0
 scoreboard players set $fb dke.sd 0
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run function dke:sd/build

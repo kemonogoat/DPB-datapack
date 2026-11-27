@@ -1,3501 +1,3519 @@
 {
- "music.ascent_in": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/00_antes_de_la_pelea/ascent_fade_in",
-    "stream": true
-   }
-  ]
- },
- "music.ascent": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/00_antes_de_la_pelea/ascent_loop",
-    "stream": true
-   }
-  ]
- },
- "music.pf_0": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_00",
-    "stream": true
-   }
-  ]
- },
- "music.pf_1": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_01",
-    "stream": true
-   }
-  ]
- },
- "music.pf_2": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_02",
-    "stream": true
-   }
-  ]
- },
- "music.pf_3": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_03",
-    "stream": true
-   }
-  ]
- },
- "music.pf_4": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_04",
-    "stream": true
-   }
-  ]
- },
- "music.pf_5": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_05",
-    "stream": true
-   }
-  ]
- },
- "music.pf_6": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_06",
-    "stream": true
-   }
-  ]
- },
- "music.pf_7": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_07",
-    "stream": true
-   }
-  ]
- },
- "music.pf_8": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_08",
-    "stream": true
-   }
-  ]
- },
- "music.pf_9": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_09",
-    "stream": true
-   }
-  ]
- },
- "music.pf_10": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_10",
-    "stream": true
-   }
-  ]
- },
- "music.pf_11": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_11",
-    "stream": true
-   }
-  ]
- },
- "music.pf_12": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_12",
-    "stream": true
-   }
-  ]
- },
- "music.pf_13": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_13",
-    "stream": true
-   }
-  ]
- },
- "music.pf_14": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_14",
-    "stream": true
-   }
-  ]
- },
- "music.pf_15": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_15",
-    "stream": true
-   }
-  ]
- },
- "music.pf_16": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_16",
-    "stream": true
-   }
-  ]
- },
- "music.pf_17": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_17",
-    "stream": true
-   }
-  ]
- },
- "music.pf_18": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_18",
-    "stream": true
-   }
-  ]
- },
- "music.pf_19": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_19",
-    "stream": true
-   }
-  ]
- },
- "music.pf_20": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_20",
-    "stream": true
-   }
-  ]
- },
- "music.pf_21": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_21",
-    "stream": true
-   }
-  ]
- },
- "music.pf_22": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_22",
-    "stream": true
-   }
-  ]
- },
- "music.pf_23": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_23",
-    "stream": true
-   }
-  ]
- },
- "music.pf_24": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_24",
-    "stream": true
-   }
-  ]
- },
- "music.pf_25": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_25",
-    "stream": true
-   }
-  ]
- },
- "music.pf_26": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_26",
-    "stream": true
-   }
-  ]
- },
- "music.pf_27": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_27",
-    "stream": true
-   }
-  ]
- },
- "music.pf_28": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_28",
-    "stream": true
-   }
-  ]
- },
- "music.pf_29": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_29",
-    "stream": true
-   }
-  ]
- },
- "music.pf_30": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_30",
-    "stream": true
-   }
-  ]
- },
- "music.pf_31": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_31",
-    "stream": true
-   }
-  ]
- },
- "music.pf_32": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_32",
-    "stream": true
-   }
-  ]
- },
- "music.pf_33": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_33",
-    "stream": true
-   }
-  ]
- },
- "music.pf_34": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_34",
-    "stream": true
-   }
-  ]
- },
- "music.pf_35": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_35",
-    "stream": true
-   }
-  ]
- },
- "music.pf_36": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_36",
-    "stream": true
-   }
-  ]
- },
- "music.pf_37": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_37",
-    "stream": true
-   }
-  ]
- },
- "music.pf_38": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_38",
-    "stream": true
-   }
-  ]
- },
- "music.pf_39": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_39",
-    "stream": true
-   }
-  ]
- },
- "music.pf_40": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_40",
-    "stream": true
-   }
-  ]
- },
- "music.pf_41": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_41",
-    "stream": true
-   }
-  ]
- },
- "music.pf_42": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_42",
-    "stream": true
-   }
-  ]
- },
- "music.pf_43": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_43",
-    "stream": true
-   }
-  ]
- },
- "music.pf_44": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_44",
-    "stream": true
-   }
-  ]
- },
- "music.pf_45": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_45",
-    "stream": true
-   }
-  ]
- },
- "music.pf_46": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_46",
-    "stream": true
-   }
-  ]
- },
- "music.pf_47": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_47",
-    "stream": true
-   }
-  ]
- },
- "music.pf_48": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_48",
-    "stream": true
-   }
-  ]
- },
- "music.pf_49": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_49",
-    "stream": true
-   }
-  ]
- },
- "music.pf_50": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_50",
-    "stream": true
-   }
-  ]
- },
- "music.pf_51": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_51",
-    "stream": true
-   }
-  ]
- },
- "music.pf_52": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_52",
-    "stream": true
-   }
-  ]
- },
- "music.pf_53": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_53",
-    "stream": true
-   }
-  ]
- },
- "music.pf_54": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_54",
-    "stream": true
-   }
-  ]
- },
- "music.pf_55": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_55",
-    "stream": true
-   }
-  ]
- },
- "music.pf_56": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_56",
-    "stream": true
-   }
-  ]
- },
- "music.pf_57": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_57",
-    "stream": true
-   }
-  ]
- },
- "music.pf_58": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_58",
-    "stream": true
-   }
-  ]
- },
- "music.pf_59": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_59",
-    "stream": true
-   }
-  ]
- },
- "music.pf_60": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_60",
-    "stream": true
-   }
-  ]
- },
- "music.pf_61": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_61",
-    "stream": true
-   }
-  ]
- },
- "music.pf_62": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_62",
-    "stream": true
-   }
-  ]
- },
- "music.pf_63": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_63",
-    "stream": true
-   }
-  ]
- },
- "music.pf_64": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_64",
-    "stream": true
-   }
-  ]
- },
- "music.rf_0": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_000",
-    "stream": true
-   }
-  ]
- },
- "music.rf_1": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_001",
-    "stream": true
-   }
-  ]
- },
- "music.rf_2": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_002",
-    "stream": true
-   }
-  ]
- },
- "music.rf_3": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_003",
-    "stream": true
-   }
-  ]
- },
- "music.rf_4": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_004",
-    "stream": true
-   }
-  ]
- },
- "music.rf_5": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_005",
-    "stream": true
-   }
-  ]
- },
- "music.rf_6": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_006",
-    "stream": true
-   }
-  ]
- },
- "music.rf_7": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_007",
-    "stream": true
-   }
-  ]
- },
- "music.rf_8": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_008",
-    "stream": true
-   }
-  ]
- },
- "music.rf_9": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_009",
-    "stream": true
-   }
-  ]
- },
- "music.rf_10": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_010",
-    "stream": true
-   }
-  ]
- },
- "music.rf_11": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_011",
-    "stream": true
-   }
-  ]
- },
- "music.rf_12": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_012",
-    "stream": true
-   }
-  ]
- },
- "music.rf_13": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_013",
-    "stream": true
-   }
-  ]
- },
- "music.rf_14": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_014",
-    "stream": true
-   }
-  ]
- },
- "music.rf_15": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_015",
-    "stream": true
-   }
-  ]
- },
- "music.rf_16": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_016",
-    "stream": true
-   }
-  ]
- },
- "music.rf_17": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_017",
-    "stream": true
-   }
-  ]
- },
- "music.rf_18": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_018",
-    "stream": true
-   }
-  ]
- },
- "music.rf_19": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_019",
-    "stream": true
-   }
-  ]
- },
- "music.rf_20": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_020",
-    "stream": true
-   }
-  ]
- },
- "music.rf_21": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_021",
-    "stream": true
-   }
-  ]
- },
- "music.rf_22": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_022",
-    "stream": true
-   }
-  ]
- },
- "music.rf_23": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_023",
-    "stream": true
-   }
-  ]
- },
- "music.rf_24": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_024",
-    "stream": true
-   }
-  ]
- },
- "music.rf_25": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_025",
-    "stream": true
-   }
-  ]
- },
- "music.rf_26": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_026",
-    "stream": true
-   }
-  ]
- },
- "music.rf_27": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_027",
-    "stream": true
-   }
-  ]
- },
- "music.rf_28": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_028",
-    "stream": true
-   }
-  ]
- },
- "music.rf_29": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_029",
-    "stream": true
-   }
-  ]
- },
- "music.rf_30": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_030",
-    "stream": true
-   }
-  ]
- },
- "music.rf_31": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_031",
-    "stream": true
-   }
-  ]
- },
- "music.rf_32": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_032",
-    "stream": true
-   }
-  ]
- },
- "music.rf_33": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_033",
-    "stream": true
-   }
-  ]
- },
- "music.rf_34": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_034",
-    "stream": true
-   }
-  ]
- },
- "music.rf_35": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_035",
-    "stream": true
-   }
-  ]
- },
- "music.rf_36": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_036",
-    "stream": true
-   }
-  ]
- },
- "music.rf_37": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_037",
-    "stream": true
-   }
-  ]
- },
- "music.rf_38": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_038",
-    "stream": true
-   }
-  ]
- },
- "music.rf_39": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_039",
-    "stream": true
-   }
-  ]
- },
- "music.rf_40": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_040",
-    "stream": true
-   }
-  ]
- },
- "music.rf_41": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_041",
-    "stream": true
-   }
-  ]
- },
- "music.rf_42": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_042",
-    "stream": true
-   }
-  ]
- },
- "music.rf_43": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_043",
-    "stream": true
-   }
-  ]
- },
- "music.rf_44": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_044",
-    "stream": true
-   }
-  ]
- },
- "music.rf_45": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_045",
-    "stream": true
-   }
-  ]
- },
- "music.rf_46": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_046",
-    "stream": true
-   }
-  ]
- },
- "music.rf_47": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_047",
-    "stream": true
-   }
-  ]
- },
- "music.rf_48": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_048",
-    "stream": true
-   }
-  ]
- },
- "music.rf_49": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_049",
-    "stream": true
-   }
-  ]
- },
- "music.rf_50": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_050",
-    "stream": true
-   }
-  ]
- },
- "music.rf_51": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_051",
-    "stream": true
-   }
-  ]
- },
- "music.rf_52": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_052",
-    "stream": true
-   }
-  ]
- },
- "music.rf_53": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_053",
-    "stream": true
-   }
-  ]
- },
- "music.rf_54": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_054",
-    "stream": true
-   }
-  ]
- },
- "music.rf_55": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_055",
-    "stream": true
-   }
-  ]
- },
- "music.rf_56": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_056",
-    "stream": true
-   }
-  ]
- },
- "music.rf_57": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_057",
-    "stream": true
-   }
-  ]
- },
- "music.rf_58": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_058",
-    "stream": true
-   }
-  ]
- },
- "music.rf_59": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_059",
-    "stream": true
-   }
-  ]
- },
- "music.rf_60": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_060",
-    "stream": true
-   }
-  ]
- },
- "music.rf_61": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_061",
-    "stream": true
-   }
-  ]
- },
- "music.rf_62": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_062",
-    "stream": true
-   }
-  ]
- },
- "music.rf_63": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_063",
-    "stream": true
-   }
-  ]
- },
- "music.rf_64": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_064",
-    "stream": true
-   }
-  ]
- },
- "music.rf_65": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_065",
-    "stream": true
-   }
-  ]
- },
- "music.rf_66": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_066",
-    "stream": true
-   }
-  ]
- },
- "music.rf_67": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_067",
-    "stream": true
-   }
-  ]
- },
- "music.rf_68": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_068",
-    "stream": true
-   }
-  ]
- },
- "music.rf_69": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_069",
-    "stream": true
-   }
-  ]
- },
- "music.rf_70": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_070",
-    "stream": true
-   }
-  ]
- },
- "music.rf_71": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_071",
-    "stream": true
-   }
-  ]
- },
- "music.rf_72": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_072",
-    "stream": true
-   }
-  ]
- },
- "music.rf_73": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_073",
-    "stream": true
-   }
-  ]
- },
- "music.rf_74": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_074",
-    "stream": true
-   }
-  ]
- },
- "music.rf_75": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_075",
-    "stream": true
-   }
-  ]
- },
- "music.rf_76": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_076",
-    "stream": true
-   }
-  ]
- },
- "music.rf_77": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_077",
-    "stream": true
-   }
-  ]
- },
- "music.rf_78": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_078",
-    "stream": true
-   }
-  ]
- },
- "music.rf_79": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_079",
-    "stream": true
-   }
-  ]
- },
- "music.rf_80": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_080",
-    "stream": true
-   }
-  ]
- },
- "music.rf_81": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_081",
-    "stream": true
-   }
-  ]
- },
- "music.rf_82": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_082",
-    "stream": true
-   }
-  ]
- },
- "music.rf_83": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_083",
-    "stream": true
-   }
-  ]
- },
- "music.rf_84": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_084",
-    "stream": true
-   }
-  ]
- },
- "music.rf_85": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_085",
-    "stream": true
-   }
-  ]
- },
- "music.rf_86": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_086",
-    "stream": true
-   }
-  ]
- },
- "music.rf_87": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_087",
-    "stream": true
-   }
-  ]
- },
- "music.rf_88": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_088",
-    "stream": true
-   }
-  ]
- },
- "music.rf_89": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_089",
-    "stream": true
-   }
-  ]
- },
- "music.rf_90": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_090",
-    "stream": true
-   }
-  ]
- },
- "music.rf_91": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_091",
-    "stream": true
-   }
-  ]
- },
- "music.rf_92": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_092",
-    "stream": true
-   }
-  ]
- },
- "music.rf_93": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_093",
-    "stream": true
-   }
-  ]
- },
- "music.rf_94": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_094",
-    "stream": true
-   }
-  ]
- },
- "music.rf_95": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_095",
-    "stream": true
-   }
-  ]
- },
- "music.rf_96": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_096",
-    "stream": true
-   }
-  ]
- },
- "music.rf_97": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_097",
-    "stream": true
-   }
-  ]
- },
- "music.rf_98": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_098",
-    "stream": true
-   }
-  ]
- },
- "music.rf_99": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_099",
-    "stream": true
-   }
-  ]
- },
- "music.rf_100": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_100",
-    "stream": true
-   }
-  ]
- },
- "music.rf_101": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_101",
-    "stream": true
-   }
-  ]
- },
- "music.rf_102": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_102",
-    "stream": true
-   }
-  ]
- },
- "music.rf_103": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_103",
-    "stream": true
-   }
-  ]
- },
- "music.rf_104": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_104",
-    "stream": true
-   }
-  ]
- },
- "music.rf_105": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_105",
-    "stream": true
-   }
-  ]
- },
- "music.rf_106": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_106",
-    "stream": true
-   }
-  ]
- },
- "music.rf_107": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_107",
-    "stream": true
-   }
-  ]
- },
- "music.rf_108": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_108",
-    "stream": true
-   }
-  ]
- },
- "music.rf_109": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_109",
-    "stream": true
-   }
-  ]
- },
- "music.rf_110": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_110",
-    "stream": true
-   }
-  ]
- },
- "music.rf_111": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_111",
-    "stream": true
-   }
-  ]
- },
- "music.raid_intro": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/raid_intro",
-    "stream": true
-   }
-  ]
- },
- "music.raid_end": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/raid_outro",
-    "stream": true
-   }
-  ]
- },
- "music.raid_theme_45": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/raid_theme_waves_4_5",
-    "stream": true
-   }
-  ]
- },
- "music.raid_theme_final": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/raid/raid_theme_waves_6_7",
-    "stream": true
-   }
-  ]
- },
- "music.p1_pre": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/01_set_of_fools/sof_theme_loop",
-    "stream": true
-   }
-  ]
- },
- "music.cp_break_intro": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/02_chaos_prison/cp_break_intro",
-    "stream": true
-   }
-  ]
- },
- "music.cp_break": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/02_chaos_prison/cp_break_loop",
-    "stream": true
-   }
-  ]
- },
- "music.cp_intro": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/02_chaos_prison/cp_sting",
-    "stream": true
-   }
-  ]
- },
- "music.chaos_prison": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/02_chaos_prison/cp_theme_loop",
-    "stream": true
-   }
-  ]
- },
- "music.inter": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/03_interludio/intermission",
-    "stream": true
-   }
-  ]
- },
- "music.ff_0": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_000",
-    "stream": true
-   }
-  ]
- },
- "music.ff_1": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_001",
-    "stream": true
-   }
-  ]
- },
- "music.ff_2": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_002",
-    "stream": true
-   }
-  ]
- },
- "music.ff_3": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_003",
-    "stream": true
-   }
-  ]
- },
- "music.ff_4": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_004",
-    "stream": true
-   }
-  ]
- },
- "music.ff_5": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_005",
-    "stream": true
-   }
-  ]
- },
- "music.ff_6": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_006",
-    "stream": true
-   }
-  ]
- },
- "music.ff_7": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_007",
-    "stream": true
-   }
-  ]
- },
- "music.ff_8": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_008",
-    "stream": true
-   }
-  ]
- },
- "music.ff_9": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_009",
-    "stream": true
-   }
-  ]
- },
- "music.ff_10": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_010",
-    "stream": true
-   }
-  ]
- },
- "music.ff_11": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_011",
-    "stream": true
-   }
-  ]
- },
- "music.ff_12": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_012",
-    "stream": true
-   }
-  ]
- },
- "music.ff_13": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_013",
-    "stream": true
-   }
-  ]
- },
- "music.ff_14": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_014",
-    "stream": true
-   }
-  ]
- },
- "music.ff_15": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_015",
-    "stream": true
-   }
-  ]
- },
- "music.ff_16": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_016",
-    "stream": true
-   }
-  ]
- },
- "music.ff_17": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_017",
-    "stream": true
-   }
-  ]
- },
- "music.ff_18": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_018",
-    "stream": true
-   }
-  ]
- },
- "music.ff_19": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_019",
-    "stream": true
-   }
-  ]
- },
- "music.ff_20": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_020",
-    "stream": true
-   }
-  ]
- },
- "music.ff_21": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_021",
-    "stream": true
-   }
-  ]
- },
- "music.ff_22": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_022",
-    "stream": true
-   }
-  ]
- },
- "music.ff_23": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_023",
-    "stream": true
-   }
-  ]
- },
- "music.ff_24": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_024",
-    "stream": true
-   }
-  ]
- },
- "music.ff_25": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_025",
-    "stream": true
-   }
-  ]
- },
- "music.ff_26": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_026",
-    "stream": true
-   }
-  ]
- },
- "music.ff_27": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_027",
-    "stream": true
-   }
-  ]
- },
- "music.ff_28": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_028",
-    "stream": true
-   }
-  ]
- },
- "music.ff_29": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_029",
-    "stream": true
-   }
-  ]
- },
- "music.ff_30": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_030",
-    "stream": true
-   }
-  ]
- },
- "music.ff_31": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_031",
-    "stream": true
-   }
-  ]
- },
- "music.ff_32": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_032",
-    "stream": true
-   }
-  ]
- },
- "music.ff_33": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_033",
-    "stream": true
-   }
-  ]
- },
- "music.ff_34": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_034",
-    "stream": true
-   }
-  ]
- },
- "music.ff_35": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_035",
-    "stream": true
-   }
-  ]
- },
- "music.ff_36": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_036",
-    "stream": true
-   }
-  ]
- },
- "music.ff_37": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_037",
-    "stream": true
-   }
-  ]
- },
- "music.ff_38": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_038",
-    "stream": true
-   }
-  ]
- },
- "music.ff_39": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_039",
-    "stream": true
-   }
-  ]
- },
- "music.ff_40": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_040",
-    "stream": true
-   }
-  ]
- },
- "music.ff_41": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_041",
-    "stream": true
-   }
-  ]
- },
- "music.ff_42": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_042",
-    "stream": true
-   }
-  ]
- },
- "music.ff_43": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_043",
-    "stream": true
-   }
-  ]
- },
- "music.ff_44": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_044",
-    "stream": true
-   }
-  ]
- },
- "music.ff_45": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_045",
-    "stream": true
-   }
-  ]
- },
- "music.ff_46": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_046",
-    "stream": true
-   }
-  ]
- },
- "music.ff_47": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_047",
-    "stream": true
-   }
-  ]
- },
- "music.ff_48": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_048",
-    "stream": true
-   }
-  ]
- },
- "music.ff_49": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_049",
-    "stream": true
-   }
-  ]
- },
- "music.ff_50": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_050",
-    "stream": true
-   }
-  ]
- },
- "music.ff_51": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_051",
-    "stream": true
-   }
-  ]
- },
- "music.ff_52": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_052",
-    "stream": true
-   }
-  ]
- },
- "music.ff_53": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_053",
-    "stream": true
-   }
-  ]
- },
- "music.ff_54": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_054",
-    "stream": true
-   }
-  ]
- },
- "music.ff_55": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_055",
-    "stream": true
-   }
-  ]
- },
- "music.ff_56": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_056",
-    "stream": true
-   }
-  ]
- },
- "music.ff_57": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_057",
-    "stream": true
-   }
-  ]
- },
- "music.ff_58": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_058",
-    "stream": true
-   }
-  ]
- },
- "music.ff_59": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_059",
-    "stream": true
-   }
-  ]
- },
- "music.ff_60": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_060",
-    "stream": true
-   }
-  ]
- },
- "music.ff_61": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_061",
-    "stream": true
-   }
-  ]
- },
- "music.ff_62": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_062",
-    "stream": true
-   }
-  ]
- },
- "music.ff_63": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_063",
-    "stream": true
-   }
-  ]
- },
- "music.ff_64": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_064",
-    "stream": true
-   }
-  ]
- },
- "music.ff_65": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_065",
-    "stream": true
-   }
-  ]
- },
- "music.ff_66": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_066",
-    "stream": true
-   }
-  ]
- },
- "music.ff_67": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_067",
-    "stream": true
-   }
-  ]
- },
- "music.ff_68": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_068",
-    "stream": true
-   }
-  ]
- },
- "music.ff_69": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_069",
-    "stream": true
-   }
-  ]
- },
- "music.ff_70": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_070",
-    "stream": true
-   }
-  ]
- },
- "music.ff_71": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_071",
-    "stream": true
-   }
-  ]
- },
- "music.ff_72": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_072",
-    "stream": true
-   }
-  ]
- },
- "music.ff_73": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_073",
-    "stream": true
-   }
-  ]
- },
- "music.ff_74": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_074",
-    "stream": true
-   }
-  ]
- },
- "music.ff_75": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_075",
-    "stream": true
-   }
-  ]
- },
- "music.ff_76": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_076",
-    "stream": true
-   }
-  ]
- },
- "music.ff_77": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_077",
-    "stream": true
-   }
-  ]
- },
- "music.ff_78": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_078",
-    "stream": true
-   }
-  ]
- },
- "music.ff_79": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_079",
-    "stream": true
-   }
-  ]
- },
- "music.ff_80": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_080",
-    "stream": true
-   }
-  ]
- },
- "music.ff_81": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_081",
-    "stream": true
-   }
-  ]
- },
- "music.ff_82": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_082",
-    "stream": true
-   }
-  ]
- },
- "music.ff_83": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_083",
-    "stream": true
-   }
-  ]
- },
- "music.ff_84": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_084",
-    "stream": true
-   }
-  ]
- },
- "music.ff_85": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_085",
-    "stream": true
-   }
-  ]
- },
- "music.ff_86": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_086",
-    "stream": true
-   }
-  ]
- },
- "music.ff_87": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_087",
-    "stream": true
-   }
-  ]
- },
- "music.ff_88": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_088",
-    "stream": true
-   }
-  ]
- },
- "music.ff_89": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_089",
-    "stream": true
-   }
-  ]
- },
- "music.ff_90": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_090",
-    "stream": true
-   }
-  ]
- },
- "music.ff_91": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_091",
-    "stream": true
-   }
-  ]
- },
- "music.ff_92": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_092",
-    "stream": true
-   }
-  ]
- },
- "music.ff_93": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_093",
-    "stream": true
-   }
-  ]
- },
- "music.ff_94": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_094",
-    "stream": true
-   }
-  ]
- },
- "music.ff_95": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_095",
-    "stream": true
-   }
-  ]
- },
- "music.ff_96": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_096",
-    "stream": true
-   }
-  ]
- },
- "music.ff_97": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_097",
-    "stream": true
-   }
-  ]
- },
- "music.ff_98": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_098",
-    "stream": true
-   }
-  ]
- },
- "music.ff_99": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_099",
-    "stream": true
-   }
-  ]
- },
- "music.ff_100": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_100",
-    "stream": true
-   }
-  ]
- },
- "music.ff_101": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_101",
-    "stream": true
-   }
-  ]
- },
- "music.trial_intro": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/prime_intro",
-    "stream": true
-   }
-  ]
- },
- "music.trial_fase": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/04_ender_dragon_prime/prime_theme_loop",
-    "stream": true
-   }
-  ]
- },
- "music.cb_intro": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/05_chimera_blaze/cb_intro",
-    "stream": true
-   }
-  ]
- },
- "music.cb_theme": {
-  "category": "music",
-  "sounds": [
-   {
-    "name": "dke:music/05_chimera_blaze/cb_theme_loop",
-    "stream": true
-   }
-  ]
- },
- "blast.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/blast/charge_5s",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "blast.explosion": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/blast/explosion_3_2s",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "cr.blast_charging": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/blast_charging",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.blast_shot_1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/blast_shot_1",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.blast_shot_2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/blast_shot_2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.blast_shot_3": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/blast_shot_3",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.blast_shot_4": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/blast_shot_4",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.fire_crystal_charging": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/fire_crystal_charging",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.fire_crystal_last_shot": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/fire_crystal_last_shot",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.fire_crystal_shot": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/fire_crystal_shot",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.ice_crystal_charging": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/ice_crystal_charging",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.ice_crystal_shot": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/ice_crystal_shot",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_charging": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_charging",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_impact_1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_impact_1",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_impact_2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_impact_2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_impact_3": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_impact_3",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_shot_1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_shot_1",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_shot_2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_shot_2",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "cr.sonic_shot_final": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/crystal_raid/sonic_shot_final",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "deathstrike.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/deathstrike/charge_1s",
-    "attenuation_distance": 80
-   }
-  ]
- },
- "deathstrike.laser": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/deathstrike/laser_7s_fadeout",
-    "attenuation_distance": 80
-   }
-  ]
- },
- "dodge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/dodge/dodge",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ebl.axe_impact": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_blade/axe_impact",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ebl.sword1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_blade/sword1",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "ebl.sword2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_blade/sword2",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "ebl.sword3": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_blade/sword3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "ender_fission.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_fission/charge",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ender_fission.charge_rev": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_fission/charge_rev",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ender_fission.explosion": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ender_fission/explosion",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "evolved_vortex.curse_reversed": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/evolved_vortex/curse_reversed_3s",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ghastmine.charge_1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/charge_1",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "ghastmine.charge_2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/charge_2",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "ghastmine.charge_3": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/charge_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "ghastmine.explosion_1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/explosion_1",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "ghastmine.explosion_2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/explosion_2",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "ghastmine.explosion_3": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ghastmine/explosion_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "tower_laser.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/tower_laser/charge_4_6s",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "tower_laser.explosion": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/tower_laser/explosion_1s",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "ui.impact": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/ugly_impact/impact",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "cr.warning": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/attacks/warning/warning",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.blast.hum": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/blast/hum_1",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/blast/hum_2",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/blast/hum_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "fx.blast.impact": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/blast/impact_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/blast/impact_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/blast/impact_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.blast.seal": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/blast/seal_1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "dke:sfx/fx/blast/seal_2",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "dke:sfx/fx/blast/seal_3",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "fx.blast.shot": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/blast/shot_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/blast/shot_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/blast/shot_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.dive.beam": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/beam_1",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/dive/beam_2",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/dive/beam_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "fx.dive.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/charge_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/charge_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/charge_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.dive.fall": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/fall_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/fall_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/fall_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.dive.ignite": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/ignite_1",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "dke:sfx/fx/dive/ignite_2",
-    "attenuation_distance": 24
-   },
-   {
-    "name": "dke:sfx/fx/dive/ignite_3",
-    "attenuation_distance": 24
-   }
-  ]
- },
- "fx.dive.roar": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/roar_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/roar_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/roar_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.dive.slam": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/slam_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/slam_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/dive/slam_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.dive.warn": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/dive/warn_1",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/dive/warn_2",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/dive/warn_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "fx.ebl.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/ebl/charge_1",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "dke:sfx/fx/ebl/charge_2",
-    "attenuation_distance": 64
-   },
-   {
-    "name": "dke:sfx/fx/ebl/charge_3",
-    "attenuation_distance": 64
-   }
-  ]
- },
- "fx.ebl.slam": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/ebl/slam_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/ebl/slam_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/ebl/slam_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.ebl.swing": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/ebl/swing_1",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/ebl/swing_2",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/ebl/swing_3",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "fx.ebl.warn": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/ebl/warn_1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "dke:sfx/fx/ebl/warn_2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "dke:sfx/fx/ebl/warn_3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "fx.gs.eye": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/gs/eye_1",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/gs/eye_2",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/gs/eye_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "fx.gs.land": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/gs/land_1",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/gs/land_2",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/gs/land_3",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "fx.gs.lift": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/gs/lift_1",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "dke:sfx/fx/gs/lift_2",
-    "attenuation_distance": 32
-   },
-   {
-    "name": "dke:sfx/fx/gs/lift_3",
-    "attenuation_distance": 32
-   }
-  ]
- },
- "fx.gs.shock": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/gs/shock_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/gs/shock_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/gs/shock_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.rpr.beam": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/rpr/beam_1",
-    "attenuation_distance": 160
-   },
-   {
-    "name": "dke:sfx/fx/rpr/beam_2",
-    "attenuation_distance": 160
-   },
-   {
-    "name": "dke:sfx/fx/rpr/beam_3",
-    "attenuation_distance": 160
-   }
-  ]
- },
- "fx.rpr.charge": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/rpr/charge_1",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/rpr/charge_2",
-    "attenuation_distance": 128
-   },
-   {
-    "name": "dke:sfx/fx/rpr/charge_3",
-    "attenuation_distance": 128
-   }
-  ]
- },
- "fx.rpr.mark": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/rpr/mark_1",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/rpr/mark_2",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/rpr/mark_3",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "fx.rpr.reap": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/rpr/reap_1",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/rpr/reap_2",
-    "attenuation_distance": 96
-   },
-   {
-    "name": "dke:sfx/fx/rpr/reap_3",
-    "attenuation_distance": 96
-   }
-  ]
- },
- "fx.rpr.slash": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/fx/rpr/slash_1",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/rpr/slash_2",
-    "attenuation_distance": 48
-   },
-   {
-    "name": "dke:sfx/fx/rpr/slash_3",
-    "attenuation_distance": 48
-   }
-  ]
- },
- "omt.electric": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/omt/electric1",
-    "attenuation_distance": 16
-   },
-   {
-    "name": "dke:sfx/omt/electric2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "omt.electric1": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/omt/electric1",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "omt.electric2": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/omt/electric2",
-    "attenuation_distance": 16
-   }
-  ]
- },
- "soul.broken_soul": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/soul/broken_soul",
-    "attenuation_distance": 160
-   }
-  ]
- },
- "soul.final_broken_soul": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/soul/final_broken_soul",
-    "attenuation_distance": 160
-   }
-  ]
- },
- "soul.glow_soul": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "dke:sfx/soul/glow_soul",
-    "attenuation_distance": 160
-   }
-  ]
- },
- "cb.tp": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "minecraft:entity.enderman.teleport",
-    "type": "event"
-   }
-  ]
- },
- "cb.laugh": {
-  "category": "hostile",
-  "sounds": [
-   {
-    "name": "minecraft:entity.witch.ambient",
-    "type": "event"
-   }
-  ]
- }
+  "music.ascent_in": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/00_antes_de_la_pelea/ascent_fade_in",
+        "stream": true
+      }
+    ]
+  },
+  "music.ascent": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/00_antes_de_la_pelea/ascent_loop",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_00",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_01",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_02",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_3": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_03",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_4": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_04",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_5": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_05",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_6": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_06",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_7": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_07",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_8": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_08",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_9": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_09",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_10": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_10",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_11": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_11",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_12": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_12",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_13": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_13",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_14": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_14",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_15": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_15",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_16": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_16",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_17": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_17",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_18": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_18",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_19": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_19",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_20": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_20",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_21": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_21",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_22": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_22",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_23": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_23",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_24": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_24",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_25": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_25",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_26": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_26",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_27": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_27",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_28": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_28",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_29": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_29",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_30": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_30",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_31": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_31",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_32": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_32",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_33": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_33",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_34": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_34",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_35": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_35",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_36": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_36",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_37": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_37",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_38": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_38",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_39": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_39",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_40": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_40",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_41": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_41",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_42": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_42",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_43": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_43",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_44": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_44",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_45": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_45",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_46": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_46",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_47": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_47",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_48": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_48",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_49": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_49",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_50": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_50",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_51": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_51",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_52": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_52",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_53": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_53",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_54": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_54",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_55": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_55",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_56": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_56",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_57": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_57",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_58": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_58",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_59": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_59",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_60": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_60",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_61": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_61",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_62": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_62",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_63": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_63",
+        "stream": true
+      }
+    ]
+  },
+  "music.pf_64": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_64",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_000",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_001",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_002",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_3": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_003",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_4": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_004",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_5": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_005",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_6": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_006",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_7": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_007",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_8": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_008",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_9": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_009",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_10": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_010",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_11": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_011",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_12": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_012",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_13": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_013",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_14": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_014",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_15": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_015",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_16": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_016",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_17": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_017",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_18": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_018",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_19": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_019",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_20": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_020",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_21": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_021",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_22": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_022",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_23": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_023",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_24": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_024",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_25": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_025",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_26": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_026",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_27": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_027",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_28": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_028",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_29": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_029",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_30": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_030",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_31": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_031",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_32": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_032",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_33": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_033",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_34": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_034",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_35": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_035",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_36": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_036",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_37": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_037",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_38": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_038",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_39": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_039",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_40": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_040",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_41": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_041",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_42": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_042",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_43": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_043",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_44": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_044",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_45": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_045",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_46": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_046",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_47": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_047",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_48": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_048",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_49": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_049",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_50": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_050",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_51": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_051",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_52": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_052",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_53": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_053",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_54": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_054",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_55": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_055",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_56": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_056",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_57": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_057",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_58": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_058",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_59": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_059",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_60": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_060",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_61": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_061",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_62": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_062",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_63": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_063",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_64": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_064",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_65": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_065",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_66": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_066",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_67": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_067",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_68": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_068",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_69": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_069",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_70": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_070",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_71": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_071",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_72": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_072",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_73": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_073",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_74": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_074",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_75": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_075",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_76": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_076",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_77": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_077",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_78": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_078",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_79": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_079",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_80": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_080",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_81": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_081",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_82": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_082",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_83": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_083",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_84": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_084",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_85": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_085",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_86": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_086",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_87": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_087",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_88": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_088",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_89": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_089",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_90": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_090",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_91": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_091",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_92": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_092",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_93": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_093",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_94": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_094",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_95": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_095",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_96": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_096",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_97": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_097",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_98": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_098",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_99": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_099",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_100": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_100",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_101": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_101",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_102": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_102",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_103": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_103",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_104": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_104",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_105": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_105",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_106": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_106",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_107": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_107",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_108": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_108",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_109": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_109",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_110": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_110",
+        "stream": true
+      }
+    ]
+  },
+  "music.rf_111": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/fade_out/raid_theme_fade_111",
+        "stream": true
+      }
+    ]
+  },
+  "music.raid_intro": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/raid_intro",
+        "stream": true
+      }
+    ]
+  },
+  "music.raid_end": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/raid_outro",
+        "stream": true
+      }
+    ]
+  },
+  "music.raid_theme_45": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/raid_theme_waves_4_5",
+        "stream": true
+      }
+    ]
+  },
+  "music.raid_theme_final": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/raid/raid_theme_waves_6_7",
+        "stream": true
+      }
+    ]
+  },
+  "music.p1_pre": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/sof_theme_loop",
+        "stream": true
+      }
+    ]
+  },
+  "music.cp_break_intro": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/02_chaos_prison/cp_break_intro",
+        "stream": true
+      }
+    ]
+  },
+  "music.cp_break": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/02_chaos_prison/cp_break_loop",
+        "stream": true
+      }
+    ]
+  },
+  "music.cp_intro": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/02_chaos_prison/cp_sting",
+        "stream": true
+      }
+    ]
+  },
+  "music.chaos_prison": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/02_chaos_prison/cp_theme_loop",
+        "stream": true
+      }
+    ]
+  },
+  "music.inter": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/03_interludio/intermission",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_0": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_000",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_001",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_002",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_3": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_003",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_4": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_004",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_5": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_005",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_6": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_006",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_7": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_007",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_8": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_008",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_9": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_009",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_10": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_010",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_11": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_011",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_12": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_012",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_13": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_013",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_14": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_014",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_15": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_015",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_16": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_016",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_17": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_017",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_18": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_018",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_19": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_019",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_20": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_020",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_21": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_021",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_22": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_022",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_23": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_023",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_24": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_024",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_25": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_025",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_26": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_026",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_27": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_027",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_28": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_028",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_29": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_029",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_30": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_030",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_31": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_031",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_32": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_032",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_33": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_033",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_34": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_034",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_35": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_035",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_36": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_036",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_37": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_037",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_38": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_038",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_39": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_039",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_40": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_040",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_41": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_041",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_42": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_042",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_43": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_043",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_44": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_044",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_45": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_045",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_46": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_046",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_47": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_047",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_48": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_048",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_49": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_049",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_50": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_050",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_51": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_051",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_52": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_052",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_53": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_053",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_54": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_054",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_55": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_055",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_56": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_056",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_57": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_057",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_58": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_058",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_59": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_059",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_60": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_060",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_61": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_061",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_62": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_062",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_63": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_063",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_64": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_064",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_65": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_065",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_66": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_066",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_67": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_067",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_68": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_068",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_69": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_069",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_70": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_070",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_71": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_071",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_72": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_072",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_73": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_073",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_74": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_074",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_75": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_075",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_76": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_076",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_77": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_077",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_78": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_078",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_79": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_079",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_80": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_080",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_81": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_081",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_82": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_082",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_83": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_083",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_84": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_084",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_85": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_085",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_86": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_086",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_87": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_087",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_88": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_088",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_89": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_089",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_90": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_090",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_91": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_091",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_92": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_092",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_93": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_093",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_94": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_094",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_95": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_095",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_96": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_096",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_97": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_097",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_98": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_098",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_99": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_099",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_100": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_100",
+        "stream": true
+      }
+    ]
+  },
+  "music.ff_101": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_101",
+        "stream": true
+      }
+    ]
+  },
+  "music.trial_intro": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/prime_intro",
+        "stream": true
+      }
+    ]
+  },
+  "music.trial_fase": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/04_ender_dragon_prime/prime_theme_loop",
+        "stream": true
+      }
+    ]
+  },
+  "music.cb_intro": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/05_chimera_blaze/cb_intro",
+        "stream": true
+      }
+    ]
+  },
+  "music.cb_theme": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/05_chimera_blaze/cb_theme_loop",
+        "stream": true
+      }
+    ]
+  },
+  "blast.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/blast/charge_5s",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "blast.explosion": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/blast/explosion_3_2s",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "cr.blast_charging": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/blast_charging",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.blast_shot_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/blast_shot_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.blast_shot_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/blast_shot_2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.blast_shot_3": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/blast_shot_3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.blast_shot_4": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/blast_shot_4",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.fire_crystal_charging": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/fire_crystal_charging",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.fire_crystal_last_shot": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/fire_crystal_last_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.fire_crystal_shot": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/fire_crystal_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.ice_crystal_charging": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/ice_crystal_charging",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.ice_crystal_shot": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/ice_crystal_shot",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_charging": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_charging",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_impact_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_impact_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_impact_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_impact_2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_impact_3": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_impact_3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_shot_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_shot_1",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_shot_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_shot_2",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "cr.sonic_shot_final": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/crystal_raid/sonic_shot_final",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "deathstrike.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/deathstrike/charge_1s",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "deathstrike.laser": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/deathstrike/laser_7s_fadeout",
+        "attenuation_distance": 80
+      }
+    ]
+  },
+  "dodge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/dodge/dodge",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ebl.axe_impact": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_blade/axe_impact",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ebl.sword1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_blade/sword1",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ebl.sword2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_blade/sword2",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ebl.sword3": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_blade/sword3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "ender_fission.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_fission/charge",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ender_fission.charge_rev": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_fission/charge_rev",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ender_fission.explosion": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ender_fission/explosion",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "evolved_vortex.curse_reversed": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/evolved_vortex/curse_reversed_3s",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ghastmine.charge_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/charge_1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ghastmine.charge_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/charge_2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ghastmine.charge_3": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/charge_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ghastmine.explosion_1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/explosion_1",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ghastmine.explosion_2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/explosion_2",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "ghastmine.explosion_3": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ghastmine/explosion_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "tower_laser.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/tower_laser/charge_4_6s",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "tower_laser.explosion": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/tower_laser/explosion_1s",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "ui.impact": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/ugly_impact/impact",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "cr.warning": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/attacks/warning/warning",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.blast.hum": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/blast/hum_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/blast/hum_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/blast/hum_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.blast.impact": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/blast/impact_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/blast/impact_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/blast/impact_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.blast.seal": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/blast/seal_1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "dke:sfx/fx/blast/seal_2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "dke:sfx/fx/blast/seal_3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fx.blast.shot": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/blast/shot_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/blast/shot_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/blast/shot_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.dive.beam": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/beam_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/dive/beam_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/dive/beam_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.dive.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/charge_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/charge_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/charge_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.dive.fall": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/fall_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/fall_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/fall_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.dive.ignite": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/ignite_1",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "dke:sfx/fx/dive/ignite_2",
+        "attenuation_distance": 24
+      },
+      {
+        "name": "dke:sfx/fx/dive/ignite_3",
+        "attenuation_distance": 24
+      }
+    ]
+  },
+  "fx.dive.roar": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/roar_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/roar_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/roar_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.dive.slam": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/slam_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/slam_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/dive/slam_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.dive.warn": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/dive/warn_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/dive/warn_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/dive/warn_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.ebl.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/ebl/charge_1",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "dke:sfx/fx/ebl/charge_2",
+        "attenuation_distance": 64
+      },
+      {
+        "name": "dke:sfx/fx/ebl/charge_3",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fx.ebl.slam": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/ebl/slam_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/ebl/slam_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/ebl/slam_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.ebl.swing": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/ebl/swing_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/ebl/swing_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/ebl/swing_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "fx.ebl.warn": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/ebl/warn_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "dke:sfx/fx/ebl/warn_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "dke:sfx/fx/ebl/warn_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "fx.gs.eye": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/gs/eye_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/gs/eye_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/gs/eye_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.gs.land": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/gs/land_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/gs/land_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/gs/land_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "fx.gs.lift": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/gs/lift_1",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "dke:sfx/fx/gs/lift_2",
+        "attenuation_distance": 32
+      },
+      {
+        "name": "dke:sfx/fx/gs/lift_3",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "fx.gs.shock": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/gs/shock_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/gs/shock_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/gs/shock_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.rpr.beam": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/rpr/beam_1",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "dke:sfx/fx/rpr/beam_2",
+        "attenuation_distance": 160
+      },
+      {
+        "name": "dke:sfx/fx/rpr/beam_3",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "fx.rpr.charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/rpr/charge_1",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/rpr/charge_2",
+        "attenuation_distance": 128
+      },
+      {
+        "name": "dke:sfx/fx/rpr/charge_3",
+        "attenuation_distance": 128
+      }
+    ]
+  },
+  "fx.rpr.mark": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/rpr/mark_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/rpr/mark_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/rpr/mark_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "fx.rpr.reap": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/rpr/reap_1",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/rpr/reap_2",
+        "attenuation_distance": 96
+      },
+      {
+        "name": "dke:sfx/fx/rpr/reap_3",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.rpr.slash": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/rpr/slash_1",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/rpr/slash_2",
+        "attenuation_distance": 48
+      },
+      {
+        "name": "dke:sfx/fx/rpr/slash_3",
+        "attenuation_distance": 48
+      }
+    ]
+  },
+  "omt.electric": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/omt/electric1",
+        "attenuation_distance": 16
+      },
+      {
+        "name": "dke:sfx/omt/electric2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "omt.electric1": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/omt/electric1",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "omt.electric2": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/omt/electric2",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "soul.broken_soul": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/soul/broken_soul",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "soul.final_broken_soul": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/soul/final_broken_soul",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "soul.glow_soul": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/soul/glow_soul",
+        "attenuation_distance": 160
+      }
+    ]
+  },
+  "cb.tp": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.enderman.teleport",
+        "type": "event"
+      }
+    ]
+  },
+  "cb.laugh": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "minecraft:entity.witch.ambient",
+        "type": "event"
+      }
+    ]
+  },
+  "fx.sd.drill": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/sd/drill",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "fx.sd.pulse": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/sd/pulse",
+        "attenuation_distance": 96
+      }
+    ]
+  }
 }

@@ -595,6 +595,13 @@ scoreboard players set $8 dke.sd 8
 scoreboard objectives add dke.sdi dummy
 scoreboard players set $48 dke.sd 48
 scoreboard players set $60 dke.sd 60
+# Ultimate v135: constantes de SOUL DRILL visual. Forzar: /function dke:force/soul_drill
+scoreboard players set $6 dke.sd 6
+scoreboard players set $10 dke.sd 10
+scoreboard players set $12 dke.sd 12
+scoreboard players set $18 dke.sd 18
+scoreboard players set $40 dke.sd 40
+scoreboard players set $pul dke.sd 0
 execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_end with entity @s data
 scoreboard players set $p2sd dke.compat 1
 scoreboard players set $usd dke.sq 0

@@ -8,6 +8,8 @@ execute if score $ph dke.sd matches 2 run function dke:sd/fall
 execute if score $ph dke.sd matches 3 run function dke:sd/drill
 execute if score $ph dke.sd matches 1..2 run scoreboard players add $f dke.sd 1
 execute if score $ph dke.sd matches 3 run scoreboard players add $f dke.sd 3
+# Ultimate v135: pulso: gira el doble de rapido. Forzar: /function dke:force/soul_drill
+execute if score $ph dke.sd matches 3 if score $pul dke.sd matches 1.. run scoreboard players add $f dke.sd 3
 scoreboard players operation $f dke.sd %= $60 dke.sd
 scoreboard players operation $fa dke.sd = $f dke.sd
 scoreboard players set $fb dke.sd 60

@@ -2,6 +2,9 @@
 execute as @e[type=minecraft:marker,tag=dke.sd.fb] at @s run function dke:sd/rv
 kill @e[type=minecraft:block_display,tag=dke.sd.b]
 kill @e[type=minecraft:block_display,tag=dke.sd.p]
+kill @e[type=minecraft:block_display,tag=dke.sd.x]
+kill @e[type=minecraft:block_display,tag=dke.sd.q]
+kill @e[type=minecraft:block_display,tag=dke.sd.ch]
 kill @e[type=minecraft:marker,tag=dke.sd.c]
 kill @e[type=minecraft:marker,tag=dke.sd.a]
 kill @e[type=minecraft:marker,tag=dke.sd.g]
