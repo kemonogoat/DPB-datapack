@@ -1,3 +1,4 @@
+# Ultimate v145: espada bloqueada: su marcador (dke.ebl.m1/m2/m3) no hace tajo, estela ni dano; en su lugar ebl/blk_l / blk_r (animacion de bloqueo). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v143: QTE de bloqueo (espadas 49/69/89, hacha 149) y hacha bloqueada que sube, cae y se puede lanzar (x_start). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v107: avisos sonoros antes de los 3 tajos. Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v106: ENDER BLADE mejorado: anillo de aviso que se cierra (ring_*), estela por fotogramas (tr_*), carga (axe_chg) e impacto (slam_fx) del hacha, sonidos fx.ebl.* (warn, swing, charge, slam). Ejecutor: global. Forzar: /function dke:force/ender_blade
@@ -94,44 +95,47 @@ execute if score $t dke.ebl matches 100 as @a[tag=dke.ebl.t,gamemode=!spectator]
 execute if score $t dke.ebl matches 80 run tag @e[tag=dke.eb.hit] remove dke.eb.hit
 execute if score $t dke.ebl matches 100 run tag @e[tag=dke.eb.hit] remove dke.eb.hit
 # Ultimate v106: estela del tajo por fotogramas (cada tick): barrido con punta brillante y luego se apaga
-execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_0 with storage dke:ebl fx
-execute if score $t dke.ebl matches 61 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_1 with storage dke:ebl fx
-execute if score $t dke.ebl matches 62 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_2 with storage dke:ebl fx
-execute if score $t dke.ebl matches 63 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_3 with storage dke:ebl fx
-execute if score $t dke.ebl matches 64 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_4 with storage dke:ebl fx
-execute if score $t dke.ebl matches 65 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_5 with storage dke:ebl fx
-execute if score $t dke.ebl matches 66 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_6 with storage dke:ebl fx
-execute if score $t dke.ebl matches 67 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_7 with storage dke:ebl fx
-execute if score $t dke.ebl matches 68 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_8 with storage dke:ebl fx
-execute if score $t dke.ebl matches 69 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_9 with storage dke:ebl fx
-execute if score $t dke.ebl matches 60..69 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/hit_l
-execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/sword_l
+execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_0 with storage dke:ebl fx
+execute if score $t dke.ebl matches 61 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_1 with storage dke:ebl fx
+execute if score $t dke.ebl matches 62 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_2 with storage dke:ebl fx
+execute if score $t dke.ebl matches 63 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_3 with storage dke:ebl fx
+execute if score $t dke.ebl matches 64 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_4 with storage dke:ebl fx
+execute if score $t dke.ebl matches 65 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_5 with storage dke:ebl fx
+execute if score $t dke.ebl matches 66 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_6 with storage dke:ebl fx
+execute if score $t dke.ebl matches 67 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_7 with storage dke:ebl fx
+execute if score $t dke.ebl matches 68 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_8 with storage dke:ebl fx
+execute if score $t dke.ebl matches 69 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_9 with storage dke:ebl fx
+execute if score $t dke.ebl matches 60..69 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s run function dke:ebl/hit_l
+execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/sword_l
+execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/blk_l
 # Ultimate v106: estela del tajo por fotogramas (cada tick): barrido con punta brillante y luego se apaga
-execute if score $t dke.ebl matches 80 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_0 with storage dke:ebl fx
-execute if score $t dke.ebl matches 81 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_1 with storage dke:ebl fx
-execute if score $t dke.ebl matches 82 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_2 with storage dke:ebl fx
-execute if score $t dke.ebl matches 83 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_3 with storage dke:ebl fx
-execute if score $t dke.ebl matches 84 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_4 with storage dke:ebl fx
-execute if score $t dke.ebl matches 85 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_5 with storage dke:ebl fx
-execute if score $t dke.ebl matches 86 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_6 with storage dke:ebl fx
-execute if score $t dke.ebl matches 87 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_7 with storage dke:ebl fx
-execute if score $t dke.ebl matches 88 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_8 with storage dke:ebl fx
-execute if score $t dke.ebl matches 89 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_9 with storage dke:ebl fx
-execute if score $t dke.ebl matches 80..89 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/hit_r
-execute if score $t dke.ebl matches 80 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/sword_r
+execute if score $t dke.ebl matches 80 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_0 with storage dke:ebl fx
+execute if score $t dke.ebl matches 81 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_1 with storage dke:ebl fx
+execute if score $t dke.ebl matches 82 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_2 with storage dke:ebl fx
+execute if score $t dke.ebl matches 83 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_3 with storage dke:ebl fx
+execute if score $t dke.ebl matches 84 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_4 with storage dke:ebl fx
+execute if score $t dke.ebl matches 85 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_5 with storage dke:ebl fx
+execute if score $t dke.ebl matches 86 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_6 with storage dke:ebl fx
+execute if score $t dke.ebl matches 87 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_7 with storage dke:ebl fx
+execute if score $t dke.ebl matches 88 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_8 with storage dke:ebl fx
+execute if score $t dke.ebl matches 89 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/tr_r_9 with storage dke:ebl fx
+execute if score $t dke.ebl matches 80..89 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s run function dke:ebl/hit_r
+execute if score $t dke.ebl matches 80 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/sword_r
+execute if score $t dke.ebl matches 80 as @e[type=minecraft:marker,tag=dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/blk_r
 # Ultimate v106: estela del tajo por fotogramas (cada tick): barrido con punta brillante y luego se apaga
-execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_0 with storage dke:ebl fx
-execute if score $t dke.ebl matches 101 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_1 with storage dke:ebl fx
-execute if score $t dke.ebl matches 102 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_2 with storage dke:ebl fx
-execute if score $t dke.ebl matches 103 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_3 with storage dke:ebl fx
-execute if score $t dke.ebl matches 104 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_4 with storage dke:ebl fx
-execute if score $t dke.ebl matches 105 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_5 with storage dke:ebl fx
-execute if score $t dke.ebl matches 106 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_6 with storage dke:ebl fx
-execute if score $t dke.ebl matches 107 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_7 with storage dke:ebl fx
-execute if score $t dke.ebl matches 108 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_8 with storage dke:ebl fx
-execute if score $t dke.ebl matches 109 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_9 with storage dke:ebl fx
-execute if score $t dke.ebl matches 100..109 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/hit_l
-execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned ~ ~1 ~ run function dke:ebl/sword_l
+execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_0 with storage dke:ebl fx
+execute if score $t dke.ebl matches 101 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_1 with storage dke:ebl fx
+execute if score $t dke.ebl matches 102 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_2 with storage dke:ebl fx
+execute if score $t dke.ebl matches 103 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_3 with storage dke:ebl fx
+execute if score $t dke.ebl matches 104 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_4 with storage dke:ebl fx
+execute if score $t dke.ebl matches 105 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_5 with storage dke:ebl fx
+execute if score $t dke.ebl matches 106 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_6 with storage dke:ebl fx
+execute if score $t dke.ebl matches 107 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_7 with storage dke:ebl fx
+execute if score $t dke.ebl matches 108 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_8 with storage dke:ebl fx
+execute if score $t dke.ebl matches 109 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_9 with storage dke:ebl fx
+execute if score $t dke.ebl matches 100..109 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s run function dke:ebl/hit_l
+execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/sword_l
+execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.m3] at @s positioned ~ ~1 ~ run function dke:ebl/blk_l
 # v125 HACHA: 120 aparece levantada y FIJA en el sitio del jugador en ese instante (0,5 s despues de que desaparezca el 3.er tajo) con el warden cargando el sonic boom; 160 impacta (2 s despues; creeper cargado + onda TE que sigue el relieve + trueno) y se dibuja SOLO 160-163 la hacha clavada con estela; 164-290 frame final (hacha sin estela + grietas); fin 301. (v123: 140/190/331)
 execute if score $t dke.ebl matches 120 run function dke:ebl/follow
 execute if score $t dke.ebl matches 120 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_warn

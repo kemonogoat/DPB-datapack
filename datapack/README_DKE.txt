@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v144 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v145 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v145]
+- ENDER BLADE: espada bloqueada = ya no corta (sin estela ni dano); aparece girada, entra, choca con chispas, rebota y tiembla (ebl/blk_l, blk_r, sb_one). Hacha de canto que gira de punta a mango como para clavarse; lanzada va a 6 bloques por tick (antes 1,8) en 3 tramos con comprobacion de golpe (ebl/x_step) y gira una vuelta cada 4 ticks.
 
 [Ultimate v144]
 - Arreglo QTE de ENDER BLADE: no aparecia porque reaction_choice exige 2 teclas; ahora es tipo observation (solo clic izquierdo, 0,5 s). Cambio en qte/ebl_setup.
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v141]
 - QTE de la espada: el pulsar rapido es con la W (antes E) y la tecla suelta es clic izquierdo o clic derecho al azar (antes W/A/S/D/espacio). Mismos tiempos (W 1,5 s + clic 1 s + W 1,5 s). Cambio en qte/setup.
-
-[Ultimate v140]
-- QTE de la espada en cadena: pulsar E 1,5 s (6) -> pausa de 6 ticks con aviso (sonido y la espada brilla) -> una tecla al azar (W/A/S/D/espacio) 1 sola vez en 1 s -> pulsar E 1,5 s (6). Mismo total de E que antes (12 en 3 s). Fallar cualquier parte = fallo (reintento a los 2 s). Nuevas: qte/sword_a_ok, sword_k_ok, sword_glow, stage_tick; QTE del mod dke_sword_a / _k / _b (qte/setup).

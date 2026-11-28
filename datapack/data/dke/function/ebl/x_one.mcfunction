@@ -1,11 +1,12 @@
+# Ultimate v145: el hacha va de canto (right_rotation 90 grados en Y) y gira de punta a mango en el plano del vuelo; lanzada gira 90 grados por tick (ebl/x_fly). Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade
 # Ultimate v143: un hacha voladora: giro (4 pasos de 90 grados cada 2 ticks), sube 16 ticks (6 bloques), cae hasta el suelo; en el tick 26 sale el QTE de lanzar al dueno (ebl/x_q). Clavada (dke.ebx.st): no hace dano y desaparece. Lanzada (dke.ebx.th): ebl/x_fly. Ejecutor: hacha dke.ebx, en su posicion. Forzar: /function dke:ebl/x_tick
 scoreboard players add @s dke.ebx 1
 scoreboard players operation $m dke.ebx = @s dke.ebx
 scoreboard players operation $m dke.ebx %= $8 dke.ebx
-execute unless entity @s[tag=dke.ebx.st] if score $m dke.ebx matches 0 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:0f,axis:[1f,0f,0f]},right_rotation:[0f,0f,0f,1f],scale:[4f,4f,4f],translation:[0f,0f,0f]}}
-execute unless entity @s[tag=dke.ebx.st] if score $m dke.ebx matches 2 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:1.5708f,axis:[1f,0f,0f]},right_rotation:[0f,0f,0f,1f],scale:[4f,4f,4f],translation:[0f,0f,0f]}}
-execute unless entity @s[tag=dke.ebx.st] if score $m dke.ebx matches 4 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:3.1416f,axis:[1f,0f,0f]},right_rotation:[0f,0f,0f,1f],scale:[4f,4f,4f],translation:[0f,0f,0f]}}
-execute unless entity @s[tag=dke.ebx.st] if score $m dke.ebx matches 6 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:4.7124f,axis:[1f,0f,0f]},right_rotation:[0f,0f,0f,1f],scale:[4f,4f,4f],translation:[0f,0f,0f]}}
+execute unless entity @s[tag=dke.ebx.st] unless entity @s[tag=dke.ebx.th] if score $m dke.ebx matches 0 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:0f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[4f,4f,4f],translation:[0f,0f,0f]}}
+execute unless entity @s[tag=dke.ebx.st] unless entity @s[tag=dke.ebx.th] if score $m dke.ebx matches 2 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:1.5708f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[4f,4f,4f],translation:[0f,0f,0f]}}
+execute unless entity @s[tag=dke.ebx.st] unless entity @s[tag=dke.ebx.th] if score $m dke.ebx matches 4 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:3.1416f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[4f,4f,4f],translation:[0f,0f,0f]}}
+execute unless entity @s[tag=dke.ebx.st] unless entity @s[tag=dke.ebx.th] if score $m dke.ebx matches 6 run data merge entity @s {start_interpolation:0,interpolation_duration:2,transformation:{left_rotation:{angle:4.7124f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[4f,4f,4f],translation:[0f,0f,0f]}}
 execute if entity @s[tag=dke.ebx.th] run return run function dke:ebl/x_fly
 execute if score @s dke.ebx matches 26 run function dke:ebl/x_q
 execute if entity @s[tag=dke.ebx.st] run return run function dke:ebl/x_stuck
