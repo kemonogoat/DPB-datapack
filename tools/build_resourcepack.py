@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unifica los resourcepacks DKE (efectos_modelos + musica x2) en "DragonPrimeBattle Resources".
+"""Unifica los resourcepacks DKE (efectos_modelos + musica x2) en "DPB-resources".
 
 Uso:
   python3 -I tools/build_resourcepack.py <out_dir> <map_json> <pack1.zip> [pack2.zip ...]
@@ -12,7 +12,7 @@ original y salen en el mapa como "sin_regla" (asi nunca se pierde nada).
 """
 import json, os, re, shutil, struct, sys, zipfile, zlib, hashlib
 
-PACK_NAME = "DragonPrimeBattle Resources"
+PACK_NAME = "DPB-resources"
 PACK_FORMAT = 34  # 1.21 - 1.21.1
 
 # ---------------------------------------------------------------- reglas de musica
@@ -244,7 +244,7 @@ def main():
         parts.append(f"===== ENDER_ATTACKS_README ({pk}) =====\n" + data.decode("utf-8", "replace").strip())
     put("CREDITOS.txt", ("\n\n".join(parts) + "\n").encode())
     put("pack.mcmeta", json.dumps({"pack": {"pack_format": PACK_FORMAT,
-        "description": [{"text": "DragonPrimeBattle Resources", "color": "#8E24FF", "bold": True},
+        "description": [{"text": "DPB-resources", "color": "#8E24FF", "bold": True},
                         {"text": "\nDKE: musica por fases, efectos, modelos y texturas", "color": "gray"}]}},
         indent=1, ensure_ascii=False).encode())
 
