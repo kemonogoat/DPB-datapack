@@ -1,3 +1,4 @@
+# Ultimate v148: sin QTE durante el ataque (tajos y hacha normales); el QTE empieza con el hacha clavada (ebl/q_axe). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v145: espada bloqueada: su marcador (dke.ebl.m1/m2/m3) no hace tajo, estela ni dano; en su lugar ebl/blk_l / blk_r (animacion de bloqueo). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v143: QTE de bloqueo (espadas 49/69/89, hacha 149) y hacha bloqueada que sube, cae y se puede lanzar (x_start). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v107: avisos sonoros antes de los 3 tajos. Ejecutor: global. Forzar: /function dke:force/ender_blade
@@ -9,10 +10,6 @@ execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEn
 scoreboard players operation $m dke.ebl = $t dke.ebl
 scoreboard players operation $m dke.ebl %= $2 dke.ebl
 # Ultimate v143: QTE de clic izquierdo 0,5 s antes de cada tajo (49/69/89) y, con las 3 espadas bloqueadas, del hacha (149). Interruptor $qte dke.compat (1 si, 0 no). Bloqueo: tags dke.ebl.b1/b2/b3 + chispas en 60/80/100.
-execute if score $t dke.ebl matches 49 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
-execute if score $t dke.ebl matches 69 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
-execute if score $t dke.ebl matches 89 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
-execute if score $t dke.ebl matches 149 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator,scores={dke.eblq=3..}] run function dke:qte/play {id:"dke_ebl_a"}
 execute if score $t dke.ebl matches 60 as @a[tag=dke.ebl.t,tag=dke.ebl.b1] at @s run function dke:ebl/parry_fx
 execute if score $t dke.ebl matches 80 as @a[tag=dke.ebl.t,tag=dke.ebl.b2] at @s run function dke:ebl/parry_fx
 execute if score $t dke.ebl matches 100 as @a[tag=dke.ebl.t,tag=dke.ebl.b3] at @s run function dke:ebl/parry_fx

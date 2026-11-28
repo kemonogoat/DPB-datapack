@@ -470,6 +470,9 @@ scoreboard objectives add dke.eblL dummy
 # Ultimate v143: QTE de ENDER BLADE: dke.eblq bloqueos de espada por jugador, dke.ebx hachas voladoras; $qte dke.compat 1 = QTE activos (0 = no)
 scoreboard objectives add dke.eblq dummy
 scoreboard objectives add dke.ebx dummy
+# Ultimate v148: dke.ebqi = enlace jugador-hacha del QTE, dke.ebqt = espera para reintentar la W
+scoreboard objectives add dke.ebqi dummy
+scoreboard objectives add dke.ebqt dummy
 execute unless score $qte dke.compat matches 0..1 run scoreboard players set $qte dke.compat 1
 
 # v235: raid de illagers de la fase 1 "Set of Fools"

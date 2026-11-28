@@ -12,6 +12,6 @@ tag @a remove dke.ebl.b2
 tag @a remove dke.ebl.b3
 tag @a remove dke.ebl.ow
 scoreboard players reset @a dke.eblq
-kill @e[type=minecraft:item_display,tag=dke.ebx]
+# Ultimate v148: las hachas del QTE (dke.ebx) ya no se borran aqui: viven despues del ataque. Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
 scoreboard players reset @a dke.ebl
 kill @e[type=minecraft:creeper,tag=dke.ebl.cre]

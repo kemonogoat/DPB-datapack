@@ -5,7 +5,7 @@ tag @a remove dke.ebl.t
 kill @e[type=minecraft:marker,tag=dke.ebl.c]
 kill @e[type=minecraft:item_display,tag=dke.ebl.d,tag=!dke.ebl.bed]
 # Ultimate v143: borra hachas voladoras viejas y crea los QTE del mod (sin el mod solo falla la macro). Ejecutor: dragon. Forzar: /function dke:force/ender_blade
-kill @e[type=minecraft:item_display,tag=dke.ebx]
+# Ultimate v148: las hachas del QTE (dke.ebx) ya no se borran aqui: viven despues del ataque. Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
 function dke:qte/ebl_setup {id:"dke_ebl"}
 scoreboard players set $n dke.ebl 0
 execute as @a[predicate=dke:dragon_lair,gamemode=!spectator] at @s run function dke:ebl/mk
