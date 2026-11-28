@@ -9,5 +9,6 @@ execute as @e[type=minecraft:end_crystal,tag=dke.p1c] run data modify entity @s 
 title @a[predicate=dke:dragon_lair] times 10 70 20
 title @a[predicate=dke:dragon_lair] subtitle {"text":"Destruye los cristales","color":"light_purple"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID SUPERADA","color":"gold","bold":true}
-function dke:music/rf_begin
+# Ultimate v154: outro de Set of Fools (corte directo) / ejecutor: servidor / forzar: function dke:force/raid_skip
+function dke:music/rm_set9
 effect give @a[predicate=dke:dragon_lair] minecraft:darkness 8 0 true

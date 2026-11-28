@@ -1,9 +1,6 @@
-# v330: avance de la musica de la raid (cada tick con $pmn 5, 7 o 9). 5 = intro (8 s) -> 6 tema oleadas 4-5 | 7 = intro (8 s) -> 8 tema final (oleadas 6-7) | 9 = raid_end (14 s) -> 1 vuelve la musica de la fase (p1_pre). Al cambiar de pista se borra dke.pmh para que cada jugador arranque la nueva.
+# Ultimate v154: avance de la musica de la raid (cada tick con $pmn 5 o 9). 5 = intro de la oleada $rmw ($pmli ticks) -> 6 su tema en bucle | 9 = outro (169 ticks) -> 1 vuelve p1_pre. Al cambiar de pista se borra dke.pmh para que cada jugador arranque la nueva / ejecutor: servidor (p1m_tick) / forzar: function dke:music/rm_set
 scoreboard players add $pmt dke.compat 1
-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 160.. run scoreboard players reset @a dke.pmh
-execute if score $pmn dke.compat matches 5 if score $pmt dke.compat matches 160.. run scoreboard players set $pmn dke.compat 6
-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.. run scoreboard players reset @a dke.pmh
-execute if score $pmn dke.compat matches 7 if score $pmt dke.compat matches 160.. run scoreboard players set $pmn dke.compat 8
-execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players reset @a dke.pmh
-execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 280.. run scoreboard players set $pmn dke.compat 1
-# v116: quitado el relanzamiento de raid_intro a los 3 ticks (cortaba la intro); rm_set5/7 ya no paran la pista que lanzan
+execute if score $pmn dke.compat matches 5 if score $pmt dke.compat >= $pmli dke.compat run scoreboard players reset @a dke.pmh
+execute if score $pmn dke.compat matches 5 if score $pmt dke.compat >= $pmli dke.compat run scoreboard players set $pmn dke.compat 6
+execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 169.. run scoreboard players reset @a dke.pmh
+execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 169.. run scoreboard players set $pmn dke.compat 1

@@ -1,11 +1,16 @@
-# v330: musica de la raid: fin de la raid. Sustituye a dke:music.p1_pre ($pmn=9); p1m_tick/rm_adv encadenan el tema siguiente.
-# v116: NO se hace stopsound de la pista que se va a lanzar (raid_end) en el mismo tick: el cliente podia perder el playsound (por eso existia el relanzamiento a los 3 ticks, que daba un tartamudeo).
+# Ultimate v154: fin de la raid: corte directo a dke:music.sof_outro ($pmn 9, una vez, 169 ticks); rm_adv vuelve luego a p1_pre / ejecutor: servidor (raid/victory) / forzar: function dke:music/rm_set9
 scoreboard players set $pmn dke.compat 9
 scoreboard players set $pmt dke.compat 0
 stopsound @a * dke:music.p1_pre
-stopsound @a * dke:music.raid_intro
-stopsound @a * dke:music.raid_theme_45
-stopsound @a * dke:music.raid_theme_final
+stopsound @a * dke:music.sof_w3_intro
+stopsound @a * dke:music.sof_w4_intro
+stopsound @a * dke:music.sof_w5_intro
+stopsound @a * dke:music.sof_w6_intro
+stopsound @a * dke:music.sof_w7_intro
+stopsound @a * dke:music.sof_w3
+stopsound @a * dke:music.sof_w4
+stopsound @a * dke:music.sof_w5
+stopsound @a * dke:music.sof_w6
+stopsound @a * dke:music.sof_w7
 scoreboard players reset @a dke.pmh
-# v333: arranque inmediato para los jugadores de la isla (sin esperar al siguiente tick de p1m_player)
 execute as @a[predicate=dke:music_zone] at @s run function dke:music/p1m_start

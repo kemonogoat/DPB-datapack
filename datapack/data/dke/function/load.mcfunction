@@ -542,9 +542,17 @@ scoreboard players set $pext dke.sk 0
 scoreboard players set $skm dke.sk 20
 scoreboard players set $skf dke.sk 40
 
-# v330: musica de la raid (duracion de los temas en ticks: 4-5 = 223,997 s, final = 256 s)
-scoreboard players set $pml6 dke.compat 4480
-scoreboard players set $pml8 dke.compat 5120
+# Ultimate v154: musica de la raid: duracion en ticks de la intro ($pmiN) y del tema en bucle ($pmtN) de las oleadas 3-7
+scoreboard players set $pmi3 dke.compat 1287
+scoreboard players set $pmt3 dke.compat 1275
+scoreboard players set $pmi4 dke.compat 640
+scoreboard players set $pmt4 dke.compat 1281
+scoreboard players set $pmi5 dke.compat 320
+scoreboard players set $pmt5 dke.compat 641
+scoreboard players set $pmi6 dke.compat 320
+scoreboard players set $pmt6 dke.compat 640
+scoreboard players set $pmi7 dke.compat 321
+scoreboard players set $pmt7 dke.compat 1281
 # v347: ENDER GRID / BILINEAR BOUNCING / TRILINEAR BOUNCING ahora son los de ender_attacks (se crean sus marcadores al lanzarlos). Se inicializan aqui
 function dke:grid/init
 function dke:bilinear/init

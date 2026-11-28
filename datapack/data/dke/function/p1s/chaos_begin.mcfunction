@@ -32,10 +32,8 @@ summon minecraft:marker ~ ~3 ~ {Tags:["dke.p1s","dke.p1cube"]}
 scoreboard players set $cf dke.p1s 0
 # Ultimate v26: al entrar a la prision se apaga TODO lo de la raid (Set of Fools viejo, Versus y los clips de fade)
 stopsound @a * dke:music.p1_pre
-stopsound @a * dke:music.raid_intro
-stopsound @a * dke:music.raid_theme_45
-stopsound @a * dke:music.raid_theme_final
-stopsound @a * dke:music.raid_end
+# Ultimate v154: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
+execute as @a run function dke:music/rm_stop
 tag @a remove dke.pfd
 scoreboard players reset @a dke.pmh
 scoreboard players set $pmn dke.compat 2
