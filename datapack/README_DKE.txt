@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v141 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v142 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v142]
+- QTE de la espada: las partes de pulsar W ya no tienen limite de tiempo real: si se acaba el 1,5 s, esa parte vuelve a empezar sola sin castigo (qte/sword_w_retry, sonido grave). Solo se puede fallar el clic izquierdo/derecho. qte/clear corta los reintentos.
 
 [Ultimate v141]
 - QTE de la espada: el pulsar rapido es con la W (antes E) y la tecla suelta es clic izquierdo o clic derecho al azar (antes W/A/S/D/espacio). Mismos tiempos (W 1,5 s + clic 1 s + W 1,5 s). Cambio en qte/setup.
@@ -15,6 +18,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Encendido al entrar al End: el datapack no hace nada hasta que un jugador entra por primera vez al End (dke:gate/tick, $on dke.gate; a mano: dke:gate/on / gate/off). Modo reposo: tras 60 s sin pelea, los efectos sobrantes de los ataques corren 1 vez por segundo.
 - Optimizacion: limit=1 en 1494 comprobaciones "if/unless entity"; f1/tick busca el dragon 1 vez por tick.
 - Arreglos: tag dke:unstable ya carga (sin bloques de versiones nuevas); SOUL DRILL usa $usdr (compartia $usd con SUPER DIVE); borrada true_ending:other/kill_dragon_play_music (sin uso, sonido inexistente).
-
-[Ultimate v137]
-- ARREGLO SOUL DRILL: sd/orb_fly no cargaba (selector mal escrito en la linea 6), por eso el taladro no aparecia al forzarlo.
