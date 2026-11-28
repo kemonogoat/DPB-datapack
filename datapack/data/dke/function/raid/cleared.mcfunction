@@ -8,8 +8,8 @@ execute if score $rw dke.raid matches 7.. run return run function dke:raid/victo
 # Ultimate v157: descanso indefinido: aparece el shulker en el centro; la oleada siguiente empieza al golpearlo o dispararle (fb_tick/fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
 scoreboard players set $rt dke.raid -2
 function dke:raid/fb_spawn
-# Ultimate v158: al acabar la oleada 2 suena la intro de la oleada 3 durante el descanso / ejecutor: servidor / forzar: function dke:raid/cleared
-execute if score $rw dke.raid matches 2 run function dke:music/rm_rest
+# Ultimate v159: en cada descanso (tras las oleadas 2-6) suena en bucle la intro de la oleada siguiente / ejecutor: servidor / forzar: function dke:raid/cleared
+function dke:music/rm_rest
 # v362: descansos largos para que suenen las intros: 3->4 = fade de Set of Fools (max 5 s) + intro de 8 s; 5->6 = intro de 8 s
 # v362: oscuridad solo durante el descanso; el efecto se desvanece justo despues de empezar la siguiente oleada
 effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:darkness 3 0 true
