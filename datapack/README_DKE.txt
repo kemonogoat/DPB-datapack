@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v150 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v151 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v151]
+- ENDER BLADE: castigo del hacha. Desde el clic derecho hay 4 s para sacarla (la W se reintenta dentro de ese tiempo; el hacha sigue clavada 7 s esperando el clic). Si no se saca a tiempo, solo a quien hizo clic: pierde la inmunidad, aparece la espada y corta sin poder esquivar ni bloquear (15 de dano) y lo empuja lejos; el hacha desaparece. Nuevas: ebl/q_wtime, q_pen; objetivo dke.ebqw.
 
 [Ultimate v150]
 - ENDER BLADE: el hacha clavada tiene encima el texto "CLICK DERECHO!" (parpadea rojo/blanco con el brillo) y el QTE de la W empieza con clic derecho en el hacha (antes al acercarse). Nuevas: ebl/q_click, q_rm; texto dke.ebq.txt e interaccion dke.ebq.int enlazados por dke.ebqi.
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v147]
 - ENDER BLADE: el impacto del hacha en el suelo hace un VOLCAN: trozos de end stone/obsidiana/purpur/magma salen disparados ~10 bloques hacia arriba y caen, con lava, llamas de alma, aliento de dragon y humo durante 1 s ($t 160..180, ebl/vol).
-
-[Ultimate v146]
-- ENDER BLADE: la espada bloqueada ya no tiembla: tras el choque sale expulsada unos 5 bloques hacia fuera girando en arco y se clava en el suelo con la punta hacia abajo; 2 s despues se deshace (ebl/sb_fly, sb_land, sb_stuck).
