@@ -4,5 +4,5 @@ scoreboard players add @s dke.cooldown 1
 execute if predicate dke:chance/50 run particle glow ~ ~ ~ 0.2 0.2 0.2 0 1 force @a[distance=..96]
 particle portal ~ ~ ~ 0.1 0.1 0.1 0.01 1 force @a[distance=..96]
 tp @s ^ ^ ^1
-execute if entity @a[distance=..3,gamemode=!spectator,gamemode=!creative] run return run function dke:f1/eye_hit
+execute if entity @a[distance=..3,gamemode=!spectator,gamemode=!creative,limit=1] run return run function dke:f1/eye_hit
 execute if score @s dke.cooldown matches 80.. run kill @s

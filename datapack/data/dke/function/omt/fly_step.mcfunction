@@ -2,5 +2,5 @@
 scoreboard players add $k dke.omt 1
 execute at @s run tp @s ^ ^ ^0.325
 execute at @s unless block ~ ~ ~ #dke:omt_pass run function dke:omt/stick
-execute if entity @s[tag=dke.omt.f] at @s unless entity @s[tag=dke.omt.hit] if entity @a[gamemode=!spectator,distance=..1.2] run function dke:omt/hurt
+execute if entity @s[tag=dke.omt.f] at @s unless entity @s[tag=dke.omt.hit] if entity @a[gamemode=!spectator,distance=..1.2,limit=1] run function dke:omt/hurt
 execute if entity @s[tag=dke.omt.f] if score $k dke.omt matches ..7 run function dke:omt/fly_step

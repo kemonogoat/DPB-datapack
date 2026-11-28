@@ -3,7 +3,7 @@
 # Ahora se reparten a todos siempre (llegan al cliente al entrar al mundo, antes que la del dragon) y "ocultar" = rosa + sin nombre. La barra vanilla queda la ultima: su hueco cae debajo y no se ve.
 execute store result score $barsp dke.compat run scoreboard players get $bars dke.compat
 scoreboard players set $bars dke.compat 0
-execute if score $barm dke.compat matches 0 unless score $p1w dke.compat matches 1 if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] run scoreboard players set $bars dke.compat 1
+execute if score $barm dke.compat matches 0 unless score $p1w dke.compat matches 1 if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] run scoreboard players set $bars dke.compat 1
 execute if score $barm dke.compat matches 1 run scoreboard players set $bars dke.compat 1
 bossbar set dke:phase players @a
 bossbar set dke:raid players @a

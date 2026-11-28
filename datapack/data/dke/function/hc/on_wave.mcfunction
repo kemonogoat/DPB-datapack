@@ -1,4 +1,4 @@
-# hook de ender_attacks:grid/wave_start (ya elegidos #variant, #o1, #o2): marca cuadros con flash alrededor de cada jugador; al caer la cuadricula, quien este dentro recibe una GOLDEN SPEAR al instante
+# hook de dke:grid/wave_start (ya elegidos #variant, #o1, #o2): marca cuadros con flash alrededor de cada jugador; al caer la cuadricula, quien este dentro recibe una GOLDEN SPEAR al instante
 execute unless score $hcb dke.hc matches 2 run return 0
 kill @e[type=minecraft:marker,tag=dke.egf]
 kill @e[type=minecraft:marker,tag=dke.gsp.h]

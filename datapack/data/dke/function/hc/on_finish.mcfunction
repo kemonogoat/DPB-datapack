@@ -1,4 +1,4 @@
-# hook de ender_attacks:grid/finished (cayo la ultima cuadricula): dive final
+# hook de dke:grid/finished (cayo la ultima cuadricula): dive final
 execute unless score $hcb dke.hc matches 2 run return 0
 scoreboard players set $hcb dke.hc 3
 scoreboard players set $hcff dke.hc 0

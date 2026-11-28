@@ -1,5 +1,5 @@
 # st=3: combate
-execute unless entity @e[type=minecraft:blaze,tag=dke.cb.boss] run return run function dke:cb/end
+execute unless entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run return run function dke:cb/end
 function dke:cb/dragon
 function dke:cb/tgt
 function dke:cb/imm

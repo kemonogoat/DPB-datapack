@@ -19,10 +19,10 @@ execute if score @s dke.difficulty matches 5 store result score @s dke.ability_3
 execute if score @s dke.difficulty matches 6.. store result score @s dke.ability_1 run random value 1..7
 execute if score @s dke.difficulty matches 6.. store result score @s dke.ability_2 run random value 2..8
 execute if score @s dke.difficulty matches 6.. store result score @s dke.ability_3 run random value 5..10
-execute if score @s dke.type matches 101 if predicate dke:chance/20 unless entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/10k] run function dke:crystals/regenerate/set_type/10k_chance
-execute if entity @s[predicate=dke:end_crystal/portal] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/portal,distance=2..] run function dke:crystals/regenerate/set_type/unique_portal
-execute if entity @s[predicate=dke:end_crystal/cursed] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/cursed,distance=2..] run function dke:crystals/regenerate/set_type/unique_cursed
-execute if entity @s[predicate=dke:end_crystal/item_drop] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/item_drop,distance=2..] run function dke:crystals/regenerate/set_type/unique_item_drop
+execute if score @s dke.type matches 101 if predicate dke:chance/20 unless entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/10k,limit=1] run function dke:crystals/regenerate/set_type/10k_chance
+execute if entity @s[predicate=dke:end_crystal/portal] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/portal,distance=2..,limit=1] run function dke:crystals/regenerate/set_type/unique_portal
+execute if entity @s[predicate=dke:end_crystal/cursed] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/cursed,distance=2..,limit=1] run function dke:crystals/regenerate/set_type/unique_cursed
+execute if entity @s[predicate=dke:end_crystal/item_drop] if entity @e[type=minecraft:end_crystal,predicate=dke:end_crystal/item_drop,distance=2..,limit=1] run function dke:crystals/regenerate/set_type/unique_item_drop
 execute if score @s dke.ability_1 matches 1 if score @s dke.ability_1 = @s dke.ability_2 run scoreboard players add @s dke.ability_2 1
 execute if score @s dke.ability_1 matches 1 if score @s dke.ability_1 = @s dke.ability_3 run scoreboard players add @s dke.ability_3 2
 execute if score @s dke.ability_1 matches 2.. if score @s dke.ability_1 = @s dke.ability_2 run scoreboard players remove @s dke.ability_2 1

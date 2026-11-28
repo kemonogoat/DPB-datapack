@@ -2,8 +2,8 @@
 # Ultimate v106: ENDER BLADE mejorado: anillo de aviso que se cierra (ring_*), estela por fotogramas (tr_*), carga (axe_chg) e impacto (slam_fx) del hacha, sonidos fx.ebl.* (warn, swing, charge, slam). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Global, cada tick con $act=1. $t = tick del ataque: 1..60 marca en el suelo; avisos en 36/44/52 (0,4 s entre si); tajo 1 (IZQ) 60..69; tajo 2 (DER) 80..89; tajo 3 (IZQ) 100..109 (v125: 0,5 s de espera entre tajos); hacha 120 (aparece) / 160 (impacto, 2 s despues) / fin 301 (v123: sin tajos verticales).
 scoreboard players add $t dke.ebl 1
-execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c] run return run function dke:ebl/end
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] run return run function dke:ebl/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c,limit=1] run return run function dke:ebl/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run return run function dke:ebl/end
 scoreboard players operation $m dke.ebl = $t dke.ebl
 scoreboard players operation $m dke.ebl %= $2 dke.ebl
 # 1. marca en el suelo 3 s (cada 2 ticks)

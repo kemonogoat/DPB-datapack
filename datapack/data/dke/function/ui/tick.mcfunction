@@ -1,9 +1,9 @@
 # Ultimate v126: espadas que llegan girando desde lejos (ui/sw_tick), aviso de runas con parpadeo blanco en t=40..50, sonido de carga en t=40. Ejecutor: global (p2/tick). Forzar: /function dke:force/ugly_impact
 # UGLY IMPACT: cada tick mientras $act dke.ui = 1 (llamado desde p2/tick). Cada repeticion dura 60 ticks: 1-49 espadas esperando con el area marcada, 50 choque instantaneo (explosion + estela + hitbox), 60 siguiente repeticion
 scoreboard players add $t dke.ui 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ui.mark] run return run function dke:ui/end
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return run function dke:ui/end
-execute unless entity @e[type=minecraft:marker,tag=dke.ui.c] run return run function dke:ui/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ui.mark,limit=1] run return run function dke:ui/end
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return run function dke:ui/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ui.c,limit=1] run return run function dke:ui/end
 scoreboard players operation $q dke.ui = $t dke.ui
 scoreboard players operation $q dke.ui %= #4 dke.ui
 execute if score $t dke.ui matches 1..50 if score $q dke.ui matches 1 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run function dke:ui/ring

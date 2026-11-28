@@ -13,8 +13,8 @@ scoreboard players set $hcd dke.hc 20
 scoreboard players set $hcff dke.hc 0
 scoreboard players set $hcdv dke.hc 0
 scoreboard players set $hcg dke.hc 1
-function ender_attacks:grid/init
+function dke:grid/init
 scoreboard players operation $hcw dke.hc = #waves ender_grid
 scoreboard players set #waves ender_grid 30
 scoreboard players set #hc ender_grid 1
-function ender_attacks:grid/start
+function dke:grid/start

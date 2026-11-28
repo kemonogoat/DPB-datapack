@@ -1,0 +1,2 @@
+# dke:trilinear/surf/spawn_c0 (GENERADO) (as marcador) techo tl_c0: UNA entidad en su tamano final (80x80)
+summon minecraft:item_display ~ ~40 ~ {Tags:["tl_surf","tl_c0"],item:{id:"minecraft:paper",count:1,components:{"minecraft:custom_model_data":4210102}},brightness:{sky:15,block:15},view_range:4.0f,width:90f,height:4f,transformation:{left_rotation:[0.7071f,0f,0f,0.7071f],right_rotation:[0f,0f,0f,1f],scale:[80f,80f,1f],translation:[0f,0f,0f]}}

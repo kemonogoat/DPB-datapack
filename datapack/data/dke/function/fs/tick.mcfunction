@@ -1,6 +1,6 @@
 # FURIOUS SHOT en curso ($fsa >= 1), llamado cada tick desde p2/sched
 scoreboard players add $fst dke.fs 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.fs.mark] run return run function dke:fs/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.fs.mark,limit=1] run return run function dke:fs/end
 execute if score $fst dke.fs matches 1 as @e[type=minecraft:ender_dragon,tag=dke.fs.mark,limit=1] at @s run function dke:fs/dodge
 execute if score $fst dke.fs matches 21 as @e[type=minecraft:ender_dragon,tag=dke.fs.mark,limit=1] at @s run function dke:fs/dodge
 execute if score $fst dke.fs matches 41 as @e[type=minecraft:ender_dragon,tag=dke.fs.mark,limit=1] at @s run function dke:fs/dodge

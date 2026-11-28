@@ -68,7 +68,7 @@ execute unless score $p2dive dke.compat matches 0 unless score $m1 dke.sq matche
 execute unless score $p2off dke.compat matches 1 if score 1min trueEnding_clock matches 1 if entity @p[distance=..128,gamemode=!spectator,gamemode=!creative] if entity @s[tag=!trueEnding_inattack,predicate=!true_ending:condition/dragonphase_perched,tag=trueEnding_halfhealth] if predicate true_ending:chance/20_percent run scoreboard players set @s trueEnding_bosstime 20
 
 #laser
-execute unless score $p2off dke.compat matches 1 if score 20tick trueEnding_clock matches 1 unless entity @e[distance=..128,type=area_effect_cloud,tag=trueEnding_dragonbreath_quarter] if score @s[tag=!trueEnding_inattack] trueEnding_health_percent matches ..333 if predicate true_ending:chance/20_percent run scoreboard players set @s trueEnding_bosstime 2001
+execute unless score $p2off dke.compat matches 1 if score 20tick trueEnding_clock matches 1 unless entity @e[distance=..128,type=area_effect_cloud,tag=trueEnding_dragonbreath_quarter,limit=1] if score @s[tag=!trueEnding_inattack] trueEnding_health_percent matches ..333 if predicate true_ending:chance/20_percent run scoreboard players set @s trueEnding_bosstime 2001
 
 # v9 Fase 1 (Tower Prison): ataques de TRU.E sin depender de la vida (el dragon esta protegido) y SIN dive/triple dive.
 

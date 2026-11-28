@@ -1,5 +1,5 @@
 # ANILLO DE FUEGO MORADO de Set of Fools ($p1s 1..3): pasa por las torres (radio = distancia de la torre este, dke.sof1), 3 bloques de grosor, permanente mientras dure Set of Fools. Los mobs de la raid que estaban dentro no pueden salir.
-execute in minecraft:the_end unless entity @e[type=minecraft:marker,tag=dke.ring] positioned 0 64 0 run summon minecraft:marker ~ ~ ~ {Tags:["dke.ring"]}
+execute in minecraft:the_end unless entity @e[type=minecraft:marker,tag=dke.ring,limit=1] positioned 0 64 0 run summon minecraft:marker ~ ~ ~ {Tags:["dke.ring"]}
 # v65: el anillo esta en el limite donde los mobs de la raid se hacen tp (radio 70, raid/fence)
 scoreboard players set $rR dke.compat 70
 scoreboard players operation $rI dke.compat = $rR dke.compat

@@ -3,7 +3,7 @@ execute unless score $dgt dke.dg matches 0.. run scoreboard players set $dgt dke
 execute unless score $dgc dke.dg matches 0.. run scoreboard players set $dgc dke.dg 0
 execute unless score $dgi dke.dg matches 1.. run scoreboard players set $dgi dke.dg 200
 execute if score $p2dg dke.compat matches 0 run return 0
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] run return 0
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run return 0
 # bloqueos: deathstrike (kanji o ataque) y fission
 scoreboard players set $dgb dke.dg 0
 execute if score $act dke.ds matches 1 run scoreboard players set $dgb dke.dg 1

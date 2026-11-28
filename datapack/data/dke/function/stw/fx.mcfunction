@@ -13,5 +13,5 @@ scoreboard players set $3 dke.stw 3
 scoreboard players operation $sq dke.stw %= $3 dke.stw
 scoreboard players operation $sp dke.stw = @s dke.crp
 execute if score $sq dke.stw matches 0 as @a[gamemode=!spectator,predicate=dke:dragon_lair] if score @s dke.pid = $sp dke.stw run tag @s add dke.stw.tg
-execute if score $sq dke.stw matches 0 if entity @a[tag=dke.stw.tg] positioned ~ ~1.2 ~ facing entity @a[tag=dke.stw.tg,limit=1] eyes positioned ^ ^ ^1.5 run function dke:vfx/sight with storage dke:stw fx
+execute if score $sq dke.stw matches 0 if entity @a[tag=dke.stw.tg,limit=1] positioned ~ ~1.2 ~ facing entity @a[tag=dke.stw.tg,limit=1] eyes positioned ^ ^ ^1.5 run function dke:vfx/sight with storage dke:stw fx
 tag @a remove dke.stw.tg

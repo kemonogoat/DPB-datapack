@@ -74,11 +74,6 @@
     "tripwire",
     "tripwire_hook",
     "bubble_column",
-    "short_grass",
-    "leaf_litter",
-    "pale_moss_carpet",
-    "pale_hanging_moss",
-    "bush",
-    "firefly_bush"
+    "short_grass"
   ]
 }

@@ -2,7 +2,7 @@
 scoreboard players operation $rid dke.ra = @s dke.rai
 tag @s add dke.ra.me
 execute as @e[type=minecraft:marker,tag=dke.ra.c] if score @s dke.rai = $rid dke.ra at @s run tag @s add dke.ra.dst
-execute at @s if entity @e[type=minecraft:marker,tag=dke.ra.dst,distance=..3.2] run tag @s add dke.ra.done
+execute at @s if entity @e[type=minecraft:marker,tag=dke.ra.dst,distance=..3.2,limit=1] run tag @s add dke.ra.done
 execute at @s unless entity @s[tag=dke.ra.done] facing entity @e[type=minecraft:marker,tag=dke.ra.dst,limit=1] feet run tp @s ^ ^ ^3
 tag @e[type=minecraft:marker,tag=dke.ra.dst] remove dke.ra.dst
 tag @s remove dke.ra.me

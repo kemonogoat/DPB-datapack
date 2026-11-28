@@ -2,7 +2,7 @@
 execute if score $act dke.sd matches 1 run return 0
 tag @a remove dke.sd.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.sd.t
-execute unless entity @a[tag=dke.sd.t] run return 0
+execute unless entity @a[tag=dke.sd.t,limit=1] run return 0
 function dke:sd/clean
 tag @s add trueEnding_inattack
 tag @s add dke.sd.mark

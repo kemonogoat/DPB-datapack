@@ -5,7 +5,7 @@ execute as @a[predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator] 
 execute if score $$dke.global dke.edk matches 0 as @a[predicate=dke:dragon_lair,gamemode=!survival,gamemode=!adventure] run function dke:dragons/set_difficulty/player_difficulty
 scoreboard players operation $$dke.global dke.edk /= @s dke.temp
 scoreboard players operation @s dke.edk = $$dke.global dke.edk
-execute if entity @a[predicate=dke:dragon_lair,predicate=dke:bad_omen] run scoreboard players set $$dke.global dke.ominous 1
+execute if entity @a[predicate=dke:dragon_lair,predicate=dke:bad_omen,limit=1] run scoreboard players set $$dke.global dke.ominous 1
 effect clear @a[predicate=dke:dragon_lair] bad_omen
 scoreboard players operation @s dke.ominous = $$dke.global dke.ominous
 execute if predicate dke:scores/edk_easy run scoreboard players set @s dke.difficulty 1

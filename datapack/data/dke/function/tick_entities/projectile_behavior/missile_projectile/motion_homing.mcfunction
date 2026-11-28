@@ -1,2 +1,2 @@
 execute facing entity @a[predicate=dke:flying,predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator] feet run tp @s ^ ^ ^0.8 ~ ~
-execute unless entity @a[predicate=dke:flying,predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator] facing entity @p[predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator] feet run tp @s ^ ^ ^0.8 ~ ~
+execute unless entity @a[predicate=dke:flying,predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator,limit=1] facing entity @p[predicate=dke:dragon_lair,gamemode=!creative,gamemode=!spectator] feet run tp @s ^ ^ ^0.8 ~ ~

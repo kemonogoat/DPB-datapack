@@ -8,8 +8,8 @@ execute as @a[scores={dke.vrt=1..}] run scoreboard players remove @s dke.vrt 1
 # v89: ojos del laser (autonomos)
 execute as @e[type=minecraft:item_display,tag=dke.vrt.eye] at @s run function dke:vrt/eye_tick
 # v92: los beacons de la fase 1 (bm_p de VIRTUE-V) se mueven tambien con el dragon de fase 2 (en la fase 1 los mueve f1/run); dke.hzx = espera de 1 s entre explosiones por jugador
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] as @e[type=minecraft:item_display,tag=dke.f1bm] at @s run function dke:f1/bm_tick
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] run scoreboard players remove @a[scores={dke.hzx=1..}] dke.hzx 1
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] as @e[type=minecraft:item_display,tag=dke.f1bm] at @s run function dke:f1/bm_tick
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run scoreboard players remove @a[scores={dke.hzx=1..}] dke.hzx 1
 # v95: beacon lanzado de VIRTUE-V, independiente de f1/bm_tick
 execute as @e[type=minecraft:item_display,tag=dke.vrv.mv] at @s run function dke:vrt/mv_tick
-execute unless entity @e[type=minecraft:ender_dragon] run kill @e[type=minecraft:item_display,tag=dke.vrv.mv]
+execute unless entity @e[type=minecraft:ender_dragon,limit=1] run kill @e[type=minecraft:item_display,tag=dke.vrv.mv]

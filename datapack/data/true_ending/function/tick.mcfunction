@@ -17,8 +17,8 @@ scoreboard players add 5tick trueEnding_clock 1
 
 
 #ambience
-execute if score ambience trueEnding_settings matches 1 in the_end positioned 0 80 0 if entity @p[distance=..128] unless entity @e[type=ender_dragon,distance=..256] run function true_ending:ambience/a_main_no_dragon
-execute in the_end positioned 0 80 0 if entity @p[distance=..128] if entity @e[type=ender_dragon,distance=..256] run function true_ending:ambience/a_main
+execute if score ambience trueEnding_settings matches 1 in the_end positioned 0 80 0 if entity @p[distance=..128] unless entity @e[type=ender_dragon,distance=..256,limit=1] run function true_ending:ambience/a_main_no_dragon
+execute in the_end positioned 0 80 0 if entity @p[distance=..128] if entity @e[type=ender_dragon,distance=..256,limit=1] run function true_ending:ambience/a_main
 
 #dragon
 execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,tag=!trueEnding_dragon_noAI] unless score @s dke.phase matches 0 if data entity @s DragonPhase at @s run function true_ending:boss/a_main

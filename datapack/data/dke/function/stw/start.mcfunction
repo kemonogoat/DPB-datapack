@@ -1,6 +1,6 @@
 # SNIPER TOWER (v283). Ejecutor: dragon. Una torre (de las 10 del End, al azar) genera un BLAZE (fuego) o BREEZE (hielo) al 50 %, con la misma mecanica de disparo y recarga que los de Crystal Raid, pero tras 10 disparos seguidos muere. El ataque dura mientras exista (stw/tick)
 execute if score $sta dke.stw matches 1.. run return 0
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 tag @s add trueEnding_inattack
 tag @s add dke.stw.mark
 kill @e[tag=dke.st]

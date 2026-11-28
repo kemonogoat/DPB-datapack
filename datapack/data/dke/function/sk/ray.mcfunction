@@ -12,7 +12,7 @@ execute if score $mode dke.sk matches 0 run function dke:sk/ray_fx
 execute if score $mode dke.sk matches 1 run function dke:sk/beam_fx
 execute if score $mode dke.sk matches 1 positioned ~ ~-0.9 ~ as @a[distance=..1.15,gamemode=!spectator,tag=!dke.sk.hit] run function dke:sk/hit
 # sobrepaso del lugar marcado
-execute if score $past dke.sk matches 0 if entity @e[type=minecraft:marker,tag=dke.sk.rm,distance=..0.75] run scoreboard players set $past dke.sk 1
+execute if score $past dke.sk matches 0 if entity @e[type=minecraft:marker,tag=dke.sk.rm,distance=..0.75,limit=1] run scoreboard players set $past dke.sk 1
 execute if score $past dke.sk matches 1 run scoreboard players add $sx dke.sk 1
 execute if score $sx dke.sk >= $ext dke.sk run return run summon minecraft:marker ~ ~ ~ {Tags:["dke.sk.e"]}
 execute if score $sn dke.sk matches 800.. run return run summon minecraft:marker ~ ~ ~ {Tags:["dke.sk.e"]}

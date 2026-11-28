@@ -2,7 +2,7 @@
 # Ultimate v97: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: global. Forzar: /function dke:force/cp/a<N> o t<N>
 scoreboard players add $tt dke.f1 1
-execute unless entity @e[type=minecraft:end_crystal,tag=dke.f1tower] run return run function dke:f1/tower_end
+execute unless entity @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] run return run function dke:f1/tower_end
 execute if score $tt dke.f1 matches 1 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:fx/cp/t_start
 execute if score $ta dke.f1 matches 1 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t1
 execute if score $ta dke.f1 matches 2 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t2

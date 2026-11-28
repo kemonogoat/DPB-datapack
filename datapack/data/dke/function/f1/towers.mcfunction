@@ -5,7 +5,7 @@ execute if score $ta dke.f1 matches 1.. run return run function dke:f1/tower_tic
 execute if score $test dke.compat matches 1 run return 0
 execute if score $tc dke.f1 matches 1.. run scoreboard players remove $tc dke.f1 1
 execute if score $tc dke.f1 matches 1.. run return 0
-execute unless entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run return 0
+execute unless entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair,limit=1] run return 0
 # v61: orden aleatorio (bolsa) entre los ataques de torre validos (1,2,3,4,7,8,10,12-23)
 function dke:f1/tpick
 tag @e[type=minecraft:end_crystal,tag=dke.f1tower] remove dke.f1tower

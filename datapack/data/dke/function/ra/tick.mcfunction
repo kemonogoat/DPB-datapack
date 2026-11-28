@@ -2,8 +2,8 @@
 scoreboard players add $rat dke.ra 1
 scoreboard players operation $ra4 dke.ra = $rat dke.ra
 scoreboard players operation $ra4 dke.ra %= $4 dke.ra
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ra.mark] run return run function dke:ra/end
-execute unless entity @e[type=minecraft:marker,tag=dke.ra.c] run return run function dke:ra/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ra.mark,limit=1] run return run function dke:ra/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ra.c,limit=1] run return run function dke:ra/end
 execute if score $rat dke.ra matches 2 as @e[type=minecraft:block_display,tag=dke.ra.p] run function dke:ra/pfly
 # Ultimate v120: estela de cristal y zona de impacto marcada. Forzar: /function dke:force/rain_amethyst
 execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.tr] run function dke:ra/trail

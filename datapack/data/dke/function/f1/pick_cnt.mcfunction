@@ -10,9 +10,9 @@ execute unless score $pu6 dke.f1 matches 1.. unless score $pl dke.f1 matches 6 r
 execute unless score $pu7 dke.f1 matches 1.. unless score $pl dke.f1 matches 7 run scoreboard players add $pn dke.f1 1
 execute unless score $pu8 dke.f1 matches 1.. unless score $pl dke.f1 matches 8 run scoreboard players add $pn dke.f1 1
 execute unless score $pu10 dke.f1 matches 1.. unless score $pl dke.f1 matches 10 run scoreboard players add $pn dke.f1 1
-execute unless score $pu11 dke.f1 matches 1.. unless score $pl dke.f1 matches 11 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players add $pn dke.f1 1
+execute unless score $pu11 dke.f1 matches 1.. unless score $pl dke.f1 matches 11 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair,limit=1] run scoreboard players add $pn dke.f1 1
 execute unless score $pu12 dke.f1 matches 1.. unless score $pl dke.f1 matches 12 run scoreboard players add $pn dke.f1 1
-execute unless score $pu13 dke.f1 matches 1.. unless score $pl dke.f1 matches 13 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run scoreboard players add $pn dke.f1 1
+execute unless score $pu13 dke.f1 matches 1.. unless score $pl dke.f1 matches 13 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair,limit=1] run scoreboard players add $pn dke.f1 1
 execute unless score $pu14 dke.f1 matches 1.. unless score $pl dke.f1 matches 14 run scoreboard players add $pn dke.f1 1
 execute unless score $pu15 dke.f1 matches 1.. unless score $pl dke.f1 matches 15 run scoreboard players add $pn dke.f1 1
 execute unless score $pu16 dke.f1 matches 1.. unless score $pl dke.f1 matches 16 run scoreboard players add $pn dke.f1 1

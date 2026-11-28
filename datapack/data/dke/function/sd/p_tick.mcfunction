@@ -134,6 +134,6 @@ execute if score $pm dke.sd matches 16 run data merge entity @s {start_interpola
 particle minecraft:large_smoke ~ ~ ~ 0.05 0.05 0.05 0 1 force @a[distance=..64]
 particle minecraft:smoke ~ ~ ~ 0.1 0.1 0.1 0.01 2 force @a[distance=..64]
 execute as @a[distance=..1.1,gamemode=!spectator] run damage @s 5 minecraft:falling_block
-execute if entity @a[distance=..1.1,gamemode=!spectator] run return run function dke:sd/p_break
+execute if entity @a[distance=..1.1,gamemode=!spectator,limit=1] run return run function dke:sd/p_break
 execute if score @s dke.sd matches 4.. unless block ~ ~-0.3 ~ #minecraft:air run return run function dke:sd/p_break
 execute if entity @s[y=-64,dy=64] run kill @s

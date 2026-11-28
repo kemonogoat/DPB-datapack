@@ -1,5 +1,5 @@
 # fin / cancelacion de FURIOUS HYPERCHARGE (tambien desde sq_reset)
-execute if score $hcb dke.hc matches 2 run function ender_attacks:grid/stop
+execute if score $hcb dke.hc matches 2 run function dke:grid/stop
 scoreboard players set $hca dke.hc 0
 scoreboard players set $hcbz dke.hc 0
 tag @a remove dke.hct

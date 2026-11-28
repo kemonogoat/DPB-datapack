@@ -1,0 +1,20 @@
+# Ultimate v138: unica entrada del tick. El datapack esta APAGADO hasta que un jugador entra por primera vez al End ($on dke.gate = 1, se guarda en el mundo).
+# Despues calcula el modo reposo: $idl dke.gate = ticks sin pelea (sin dragon, sin Set of Fools, sin respawn, sin pausa); con $idl > 1200 (60 s), $run dke.gate = 1 solo 1 tick por segundo (los efectos sobrantes de los ataques van a 1/20).
+# Ejecutor: servidor. Forzar: /function dke:gate/on (encender) | dke:gate/off (apagar para probar la deteccion)
+execute unless score $on dke.gate matches 1 in minecraft:the_end if entity @a[distance=0..,limit=1] run scoreboard players set $on dke.gate 1
+execute unless score $on dke.gate matches 1 run return 0
+scoreboard players add $idl dke.gate 1
+execute if entity @e[type=minecraft:ender_dragon,limit=1] run scoreboard players set $idl dke.gate 0
+execute if score $p1s dke.compat matches 1.. run scoreboard players set $idl dke.gate 0
+execute if score $pz dke.compat matches 1.. run scoreboard players set $idl dke.gate 0
+execute if score respawn_ender_dragon trueEnding_storage matches 0.. run scoreboard players set $idl dke.gate 0
+execute if score $idl dke.gate matches 1202.. run scoreboard players set $idl dke.gate 1201
+scoreboard players set $run dke.gate 1
+execute if score $idl dke.gate matches 1201.. unless score 20tick trueEnding_clock matches 1 run scoreboard players set $run dke.gate 0
+function dke:pz/g_advance
+function dke:pz/g_tick
+function dke:pz/g_te
+function dke:pz/g_pin
+function dke:compat/phase_tick
+function dke:pz/g_f1
+function dke:pz/g_tornado

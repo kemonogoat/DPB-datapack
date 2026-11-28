@@ -10,6 +10,6 @@ execute if score @s dke.difficulty matches 3 run scoreboard players set @s dke.c
 execute if score @s dke.difficulty matches 4.. run scoreboard players set @s dke.count 3
 execute unless score $dke.f1 dke.compat matches 1 unless score $seq dke.compat matches 1 unless score $p1s dke.compat matches 1 unless score $p3 dke.compat matches 1 if score @s dke.state <= @s dke.count if score @s dke.time matches 5..14 unless score $dke.regen_cd dke.compat matches 1.. if predicate dke:chance/1 run function dke:crystals/regenerate
 execute unless score $dke.f1 dke.compat matches 1 unless score $seq dke.compat matches 1 unless score $p1s dke.compat matches 1 unless score $p3 dke.compat matches 1 if score @s dke.state <= @s dke.count if score @s dke.time matches 15.. unless score $dke.regen_cd dke.compat matches 1.. run function dke:crystals/regenerate
-execute if entity @e[predicate=dke:end_crystal/cursed,distance=..2] run tag @s add dke.cursed_aura
+execute if entity @e[predicate=dke:end_crystal/cursed,distance=..2,limit=1] run tag @s add dke.cursed_aura
 # v41: el cristal brilla (glow) en lugar de los ladrillos-sombrero (ahora invisibles)
 execute if entity @s[predicate=dke:dragon_lair] run data modify entity @s Glowing set value 1b

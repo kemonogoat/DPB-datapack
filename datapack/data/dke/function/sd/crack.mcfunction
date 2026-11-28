@@ -22,4 +22,4 @@ execute if score $ok dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.k,l
 scoreboard players operation $m dke.sd = $kn dke.sd
 scoreboard players operation $m dke.sd %= $3 dke.sd
 execute if score $ok dke.sd matches 1 if score $m dke.sd matches 0 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] run function dke:sd/gw
-execute if score $kmax dke.sd matches 999 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] if entity @e[type=minecraft:marker,tag=dke.sd.pt,distance=..1.8] run function dke:sd/k_len
+execute if score $kmax dke.sd matches 999 at @e[type=minecraft:marker,tag=dke.sd.k,limit=1] if entity @e[type=minecraft:marker,tag=dke.sd.pt,distance=..1.8,limit=1] run function dke:sd/k_len

@@ -1,0 +1,21 @@
+# dke:bilinear/matrix (as marcador) matriz morada densa; cada trozo solo si hay un jugador a <64 bloques (frame por macro: storage s0 / s1; el plano B con desfase +23)
+execute rotated 0 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_0 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_1 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_2 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_3 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_4 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_5 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_6 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_7 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_8 with storage dke:bilinear s0
+execute rotated 0 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_9 with storage dke:bilinear s0
+execute rotated 90 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_0 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_1 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_2 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_3 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_4 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_5 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_6 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_7 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_8 with storage dke:bilinear s1
+execute rotated 90 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/mat/call_9 with storage dke:bilinear s1

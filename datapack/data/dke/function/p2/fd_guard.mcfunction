@@ -2,4 +2,4 @@
 execute if score $fdrs dke.sq matches 1.. run return run scoreboard players set $fdrs dke.sq 5
 execute store result score $fdhp dke.sq run data get entity @s Health 10
 scoreboard players set $fdrs dke.sq 5
-execute if entity @a[gamemode=!spectator,predicate=dke:dragon_lair] positioned over motion_blocking facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] feet rotated ~ 0 run function dke:vrt/launch_go_f
+execute if entity @a[gamemode=!spectator,predicate=dke:dragon_lair,limit=1] positioned over motion_blocking facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] feet rotated ~ 0 run function dke:vrt/launch_go_f

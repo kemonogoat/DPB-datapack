@@ -6,7 +6,7 @@ kill @e[type=minecraft:marker,tag=dke.ebl.c]
 kill @e[type=minecraft:item_display,tag=dke.ebl.d,tag=!dke.ebl.bed]
 scoreboard players set $n dke.ebl 0
 execute as @a[predicate=dke:dragon_lair,gamemode=!spectator] at @s run function dke:ebl/mk
-execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c] run return 0
+execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c,limit=1] run return 0
 tag @s add trueEnding_inattack
 tag @s add dke.ebl.mark
 # Ultimate v106: colores del ataque (cambiar aqui [r,g,b]): rc anillo de aviso, s0 estela, s1 estela apagada, hc punta/chispas, ac anillo del hacha

@@ -1,5 +1,5 @@
 # elige torre al azar (los 10 pilares de la isla) y un jugador al azar; la torre dispara. Ejecutor: global.
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 tag @a remove dke.tt.pt
 tag @r[predicate=dke:dragon_lair,gamemode=!spectator] add dke.tt.pt
 # Ultimate v119: si tt/pre ya eligio torre (y la cargo) se usa esa. Forzar: /function dke:force/towertrident

@@ -1,0 +1,25 @@
+# dke:bilinear/border_all (as marcador) rectangulo completo de ambos planos de golpe (emergencia del tick 20)
+execute rotated 0 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h0
+execute rotated 0 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h1
+execute rotated 0 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h2
+execute rotated 0 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h3
+execute rotated 0 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h4
+execute rotated 0 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h5
+execute rotated 0 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h6
+execute rotated 0 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h7
+execute rotated 0 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h8
+execute rotated 0 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h9
+execute rotated 0 0 positioned ^-100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v0
+execute rotated 0 0 positioned ^100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v1
+execute rotated 90 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h0
+execute rotated 90 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h1
+execute rotated 90 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h2
+execute rotated 90 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h3
+execute rotated 90 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h4
+execute rotated 90 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h5
+execute rotated 90 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h6
+execute rotated 90 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h7
+execute rotated 90 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h8
+execute rotated 90 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h9
+execute rotated 90 0 positioned ^-100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v0
+execute rotated 90 0 positioned ^100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v1

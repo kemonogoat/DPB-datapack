@@ -1,0 +1,21 @@
+# dke:bilinear/telegraph (as marcador) linea de aviso a ras de suelo, solo donde hay jugadores a <64 bloques
+execute rotated 0 0 positioned ^-90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b0
+execute rotated 0 0 positioned ^-70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b1
+execute rotated 0 0 positioned ^-50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b2
+execute rotated 0 0 positioned ^-30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b3
+execute rotated 0 0 positioned ^-10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b4
+execute rotated 0 0 positioned ^10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b5
+execute rotated 0 0 positioned ^30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b6
+execute rotated 0 0 positioned ^50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b7
+execute rotated 0 0 positioned ^70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b8
+execute rotated 0 0 positioned ^90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b9
+execute rotated 90 0 positioned ^-90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b0
+execute rotated 90 0 positioned ^-70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b1
+execute rotated 90 0 positioned ^-50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b2
+execute rotated 90 0 positioned ^-30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b3
+execute rotated 90 0 positioned ^-10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b4
+execute rotated 90 0 positioned ^10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b5
+execute rotated 90 0 positioned ^30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b6
+execute rotated 90 0 positioned ^50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b7
+execute rotated 90 0 positioned ^70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b8
+execute rotated 90 0 positioned ^90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b9

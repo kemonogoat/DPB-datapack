@@ -3,4 +3,4 @@ execute as @e[type=minecraft:marker,tag=dke.sd.s,limit=1] at @s facing entity @e
 execute at @e[type=minecraft:marker,tag=dke.sd.s,limit=1] run function dke:sd/orb
 execute at @e[type=minecraft:marker,tag=dke.sd.s,limit=1] run particle minecraft:soul_fire_flame ~ ~ ~ 0.2 0.2 0.2 0.01 3 force @a[distance=..128]
 execute if score $t dke.sd matches 60.. run return run function dke:sd/form_go
-execute at @e[type=minecraft:marker,tag=dke.sd.s,limit=1] if entity @e[type=minecraft:marker,tag=dke.sd.c,distance=..2.1] run function dke:sd/form_go
+execute at @e[type=minecraft:marker,tag=dke.sd.s,limit=1] if entity @e[type=minecraft:marker,tag=dke.sd.c,distance=..2.1,limit=1] run function dke:sd/form_go

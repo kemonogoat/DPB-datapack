@@ -9,4 +9,4 @@ execute if score @s dke.vw matches 1..105 run tp @s ^ ^ ^1
 execute if entity @s[tag=dke.hwg] if score @s dke.vw matches 1..105 at @s positioned over motion_blocking_no_leaves run tp @s ~ ~0.2 ~
 execute if score @s dke.vw matches 105.. run particle poof
 execute if score @s dke.vw matches 105.. run kill @s
-execute unless entity @e[type=ender_dragon] run kill @s
+execute unless entity @e[type=ender_dragon,limit=1] run kill @s

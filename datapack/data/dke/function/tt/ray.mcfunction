@@ -6,5 +6,5 @@ scoreboard players operation $cq dke.tt = $n dke.tt
 scoreboard players operation $cq dke.tt %= $12 dke.tt
 execute if score $cq dke.tt = $cp dke.tt run function dke:tt/pulse with storage dke:tt fx
 execute as @a[gamemode=!spectator,distance=..1.3] unless score @s dke.ttc matches 1.. run function dke:tt/zap
-execute if entity @e[type=minecraft:marker,tag=dke.tt.s,distance=..1.3] run return 0
+execute if entity @e[type=minecraft:marker,tag=dke.tt.s,distance=..1.3,limit=1] run return 0
 execute unless score $n dke.tt matches 220.. positioned ^ ^ ^1 run function dke:tt/ray

@@ -1,5 +1,5 @@
 # /function dke:force/monologue : salta directo al monologo (secuencia del huevo/dialogo, despues Prime). Limpia raid, prision, barras y musica de antes.
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] run return run tellraw @s {"text":"[DKE] No hay dragon: espera a que aparezca.","color":"red"}
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] run return run tellraw @s {"text":"[DKE] No hay dragon: espera a que aparezca.","color":"red"}
 function dke:force/raid_skip
 function dke:raid/stop
 kill @e[type=minecraft:shulker,tag=dke.gsh]

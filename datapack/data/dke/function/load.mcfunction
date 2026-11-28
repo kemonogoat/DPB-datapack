@@ -45,6 +45,8 @@ scoreboard objectives add dke.z dummy
 scoreboard objectives add dke.w_stick used:warped_fungus_on_a_stick
 scoreboard objectives add dke.pickaxe minecraft.used:minecraft.diamond_pickaxe
 scoreboard objectives add dke.compat dummy
+# Ultimate v138: encendido al entrar al End y modo reposo (dke:gate/tick)
+scoreboard objectives add dke.gate dummy
 scoreboard objectives add dke.phase dummy
 scoreboard objectives add dke.lift dummy
 scoreboard objectives add dke.shield dummy
@@ -526,9 +528,9 @@ scoreboard players set $skf dke.sk 40
 scoreboard players set $pml6 dke.compat 4480
 scoreboard players set $pml8 dke.compat 5120
 # v347: ENDER GRID / BILINEAR BOUNCING / TRILINEAR BOUNCING ahora son los de ender_attacks (se crean sus marcadores al lanzarlos). Se inicializan aqui
-function ender_attacks:grid/init
-function ender_attacks:bilinear/init
-function ender_attacks:trilinear/init
+function dke:grid/init
+function dke:bilinear/init
+function dke:trilinear/init
 # v347: limpieza de restos de las versiones antiguas (DRAGON SMITE y bouncing de DKE) en mundos que ya las tenian
 kill @e[type=minecraft:marker,tag=dke.ts.g]
 kill @e[type=minecraft:marker,tag=dke.ts.top]
@@ -605,6 +607,7 @@ scoreboard players set $pul dke.sd 0
 execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_end with entity @s data
 scoreboard players set $p2sd dke.compat 1
 scoreboard players set $usd dke.sq 0
+scoreboard players set $usdr dke.sq 0
 scoreboard players set $act dke.sd 0
 function dke:sd/clean
 execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s if block ~ ~ ~ minecraft:fire run setblock ~ ~ ~ minecraft:air

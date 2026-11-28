@@ -2,7 +2,7 @@
 execute unless entity @s[tag=dke.dvw] run playsound dke:fx.dive.warn hostile @a[predicate=dke:dragon_lair] ~ ~-100 ~ 5 1.1
 execute unless entity @s[tag=dke.dvw] run playsound dke:fx.dive.fall hostile @a[predicate=dke:dragon_lair] ~ ~-60 ~ 5 0.95
 # Ultimate v118: cada senuelo con su color (dke.dvd1 / dke.dvd2) y estela fantasma. Forzar: /function dke:force/triple_dive (o super_dive)
-execute unless entity @s[tag=dke.dvw] unless entity @e[type=minecraft:ender_dragon,tag=dke.dvd1] run tag @s add dke.dvd1
+execute unless entity @s[tag=dke.dvw] unless entity @e[type=minecraft:ender_dragon,tag=dke.dvd1,limit=1] run tag @s add dke.dvd1
 execute unless entity @s[tag=dke.dvw] unless entity @s[tag=dke.dvd1] run tag @s add dke.dvd2
 tag @s add dke.dvw
 execute if entity @s[tag=dke.dvd1] run function dke:dvx/ghost with storage dke:dvx fxd1

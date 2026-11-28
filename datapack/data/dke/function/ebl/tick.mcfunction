@@ -8,7 +8,7 @@ execute if score $act dke.ebl matches 1 run function dke:ebl/run
 execute if score $act dke.ebl matches 1 if score $t dke.ebl matches 340.. run function dke:ebl/end
 # v124 autocuracion: sin ataque propio activo, marca/inattack/marcadores huerfanos de ENDER BLADE se limpian (si no, el dragon queda con trueEnding_inattack y no vuelve a lanzar nada)
 execute if score $act dke.ebl matches 0 as @e[type=minecraft:ender_dragon,tag=dke.ebl.mark] run function dke:ebl/unmark
-execute if score $act dke.ebl matches 0 if entity @e[type=minecraft:marker,tag=dke.ebl.c] run kill @e[type=minecraft:marker,tag=dke.ebl.c]
+execute if score $act dke.ebl matches 0 if entity @e[type=minecraft:marker,tag=dke.ebl.c,limit=1] run kill @e[type=minecraft:marker,tag=dke.ebl.c]
 # v124: dragon de fase 2 quieto (219..220) con trueEnding_inattack y NINGUN ataque propio activo = etiqueta huerfana (TRU.E la quita siempre antes de llegar a 219): se limpia
 execute if score $p2test dke.compat matches 1 unless score $act dke.ebl matches 1 unless score $act dke.gs matches 1 unless score $act dke.vrt matches 1 unless score $act dke.lzr matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0,trueEnding_bosstime=219..220}] run tag @s remove trueEnding_inattack
 # Ultimate v123: MODO TEST: no se lanza solo (los force/* siguen). Activar: /function dke:test/on

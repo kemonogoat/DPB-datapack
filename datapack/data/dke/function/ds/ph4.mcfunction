@@ -13,5 +13,5 @@ scoreboard players set $n dke.ds 0
 execute at @n[type=minecraft:marker,tag=dke.ds.top] positioned ~ ~-1 ~ if entity @n[type=minecraft:marker,tag=dke.ds.hb,tag=!dke.ds.done] facing entity @n[type=minecraft:marker,tag=dke.ds.hb,tag=!dke.ds.done] feet run function dke:ds/bm_b
 # 5: los 2 lasers en el centro a la vez (cooldown $mt)
 execute if score $mt dke.ds matches 1.. run scoreboard players remove $mt dke.ds 1
-execute if score $mt dke.ds matches 0 at @n[type=minecraft:marker,tag=dke.ds.top] positioned -3 -64 -3 if entity @e[type=minecraft:marker,tag=dke.ds.ha,tag=!dke.ds.done,dx=5,dy=400,dz=5] if entity @e[type=minecraft:marker,tag=dke.ds.hb,tag=!dke.ds.done,dx=5,dy=400,dz=5] run function dke:ds/meet
-execute unless entity @e[type=minecraft:marker,tag=dke.ds.hd,tag=!dke.ds.done] run function dke:ds/round_end
+execute if score $mt dke.ds matches 0 at @n[type=minecraft:marker,tag=dke.ds.top] positioned -3 -64 -3 if entity @e[type=minecraft:marker,tag=dke.ds.ha,tag=!dke.ds.done,dx=5,dy=400,dz=5,limit=1] if entity @e[type=minecraft:marker,tag=dke.ds.hb,tag=!dke.ds.done,dx=5,dy=400,dz=5,limit=1] run function dke:ds/meet
+execute unless entity @e[type=minecraft:marker,tag=dke.ds.hd,tag=!dke.ds.done,limit=1] run function dke:ds/round_end

@@ -16,7 +16,7 @@ execute if score $md dke.compat matches 0 run scoreboard players add $mdz dke.co
 execute if score $mf dke.compat matches 1 run scoreboard players set $mfz dke.compat 0
 execute if score $mf dke.compat matches 0 run scoreboard players add $mfz dke.compat 1
 # 1) animacion de aparicion (opcional, $intro_at): cristales del portal con rayo y aun sin dragon
-execute if score $md dke.compat matches 0 if score $im dke.compat matches 0 if score $mdone dke.compat matches 0 in minecraft:the_end positioned 0 63 0 if entity @e[type=minecraft:end_crystal,distance=..8,nbt={BeamTarget:{}}] run function dke:compat/music_anim_begin
+execute if score $md dke.compat matches 0 if score $im dke.compat matches 0 if score $mdone dke.compat matches 0 in minecraft:the_end positioned 0 63 0 if entity @e[type=minecraft:end_crystal,distance=..8,nbt={BeamTarget:{}},limit=1] run function dke:compat/music_anim_begin
 execute if score $im dke.compat matches 1.. if score $seen dke.compat matches 0 run scoreboard players add $it dke.compat 1
 # v85: sin intro HATE (se quita music_intro_play)
 execute if score $im dke.compat matches 1.. if score $seen dke.compat matches 0 if score $it dke.compat matches 1500.. run function dke:compat/music_reset

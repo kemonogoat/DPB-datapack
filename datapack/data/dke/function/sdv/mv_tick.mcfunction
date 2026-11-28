@@ -9,5 +9,5 @@ function dke:sdv/mv_fx with storage dke:dvx fx
 execute if score @s dke.hzang matches 223.. run return run kill @s
 tag @a remove dke.f1bhit
 execute positioned ~-1.5 -64 ~-1.5 as @a[dx=3,dy=400,dz=3,gamemode=!spectator,limit=1] at @s run function dke:vrt/mv_hit
-execute if entity @a[tag=dke.f1bhit] run kill @s
+execute if entity @a[tag=dke.f1bhit,limit=1] run kill @s
 tag @a remove dke.f1bhit

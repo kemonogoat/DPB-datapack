@@ -2,7 +2,7 @@
 tag @s add dke.ls.b
 # v58: sube lentamente
 tp @s ~ ~0.015 ~
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return run function dke:cr/ls_end
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return run function dke:cr/ls_end
 execute if score @s dke.crs matches 0 run function dke:cr/ls_init
 execute if score @s dke.crs matches 1 run function dke:cr/ls_acc
 execute if score @s dke.crs matches 2 run function dke:cr/ls_vul

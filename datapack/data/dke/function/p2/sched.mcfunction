@@ -23,11 +23,11 @@ execute if score $ska dke.sk matches 1.. run function dke:sk/tick
 execute if score $mba dke.mb matches 1.. run function dke:mb/tick
 execute if score $raa dke.ra matches 1.. run function dke:ra/tick
 scoreboard players set $p3 dke.compat 0
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3}] run scoreboard players set $p3 dke.compat 1
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] run scoreboard players set $p3 dke.compat 1
 execute if score $pause dke.cb matches 1 run return 0
 # v316: FINAL ROAR (dke.phase=4, primeros 100 s = dke.phase_t 0..1999): $fr=1 -> mismo planificador, un ataque tras otro con 1 s de cooldown
 scoreboard players set $fr dke.compat 0
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=4,dke.phase_t=..1999}] run scoreboard players set $fr dke.compat 1
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=4,dke.phase_t=..1999},limit=1] run scoreboard players set $fr dke.compat 1
 execute unless score $fr dke.compat matches 1 run scoreboard players set $frp dke.sq 0
 execute if score $fr dke.compat matches 1 unless score $frp dke.sq matches 1 run function dke:p2/sq_reset
 execute if score $fr dke.compat matches 1 unless score $frp dke.sq matches 1 run scoreboard players set $gap dke.sq 0
@@ -53,7 +53,7 @@ execute if score $p3 dke.compat matches 1 run function dke:f1/prime_towers
 execute if score $sd dke.sq matches 1.. run function dke:sdv/tick
 execute if score $rp dke.sq matches 1.. run function dke:rpr/tick
 execute as @e[type=minecraft:ender_dragon,tag=dke.sdv,scores={trueEnding_bosstime=1001..1040}] at @s run function dke:sdv/charge
-execute unless entity @e[type=minecraft:ender_dragon,scores={trueEnding_bosstime=900..1999}] run tag @e[type=minecraft:ender_dragon,tag=dke.sdv] remove dke.sdv
+execute unless entity @e[type=minecraft:ender_dragon,scores={trueEnding_bosstime=900..1999},limit=1] run tag @e[type=minecraft:ender_dragon,tag=dke.sdv] remove dke.sdv
 # v188: ataque GOLDEN SPEAR en curso
 execute if score $ga dke.sq matches 1.. run function dke:gsp/atk_tick
 execute if score $tsd dke.sq matches 1.. run function dke:p2/dsd_tick
@@ -84,7 +84,7 @@ execute if score $gta dke.gm matches 1.. run scoreboard players set $busy dke.sq
 execute if score $fa dke.fi matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $va dke.ev matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score #run ender_bil matches 1 run scoreboard players set $busy dke.sq 1
-execute if entity @e[type=minecraft:marker,tag=dke.chg.q] run scoreboard players set $busy dke.sq 1
+execute if entity @e[type=minecraft:marker,tag=dke.chg.q,limit=1] run scoreboard players set $busy dke.sq 1
 execute if score #run ender_tri matches 1 run scoreboard players set $busy dke.sq 1
 execute if score $fsa dke.fs matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $sta dke.stw matches 1.. run scoreboard players set $busy dke.sq 1
@@ -97,9 +97,9 @@ execute if score $rp dke.sq matches 1.. run scoreboard players set $busy dke.sq 
 execute if score $tsd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $fd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $hcbz dke.hc matches 1 run scoreboard players set $busy dke.sq 1
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999}] run scoreboard players set $busy dke.sq 1
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999}] run scoreboard players set $dvb dke.sq 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999}] run scoreboard players set $dvb dke.sq 0
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $busy dke.sq 1
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 1
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 0
 # modo: 1 = sin cristales
 execute store success score $m1 dke.sq unless entity @e[type=minecraft:end_crystal,tag=!dke.f1lc,predicate=dke:dragon_lair]
 execute if score $fr dke.compat matches 1 run scoreboard players set $m1 dke.sq 1
@@ -113,9 +113,9 @@ execute if score $act dke.vrt matches 1 unless score $act dke.ds matches 1 if sc
 execute if score $act dke.vrt matches 1 unless score $act dke.ds matches 1 if score $fvv dke.vrt matches 1 run scoreboard players set $ufvv dke.sq 1
 execute if score $act dke.ui matches 1 run scoreboard players set $uui dke.sq 1
 execute if score $ga dke.sq matches 1.. run scoreboard players set $ugp dke.sq 1
-execute if score $dvb dke.sq matches 1 unless entity @e[type=minecraft:ender_dragon,tag=dke.sdv] unless entity @e[type=minecraft:ender_dragon,tag=trueEnding_inattack_doubledive] run scoreboard players set $udv dke.sq 1
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.sdv] run scoreboard players set $usd dke.sq 1
-execute if entity @e[type=minecraft:ender_dragon,tag=trueEnding_inattack_doubledive] run scoreboard players set $utd dke.sq 1
+execute if score $dvb dke.sq matches 1 unless entity @e[type=minecraft:ender_dragon,tag=dke.sdv,limit=1] unless entity @e[type=minecraft:ender_dragon,tag=trueEnding_inattack_doubledive,limit=1] run scoreboard players set $udv dke.sq 1
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.sdv,limit=1] run scoreboard players set $usd dke.sq 1
+execute if entity @e[type=minecraft:ender_dragon,tag=trueEnding_inattack_doubledive,limit=1] run scoreboard players set $utd dke.sq 1
 execute if score $rp dke.sq matches 1.. run scoreboard players set $urp dke.sq 1
 execute if score $tn dke.sq matches 1.. run scoreboard players set $utn dke.sq 1
 execute if score $ta dke.tt matches 1.. run scoreboard players set $utt dke.sq 1
@@ -124,7 +124,7 @@ execute if score $fa dke.fi matches 1.. unless score $ffn dke.fi matches 1..3 ru
 execute if score $ffn dke.fi matches 1..3 run scoreboard players set $uff dke.sq 1
 execute if score $va dke.ev matches 1.. run scoreboard players set $uev dke.sq 1
 execute if score #run ender_bil matches 1 run scoreboard players set $ubi dke.sq 1
-execute if entity @e[type=minecraft:marker,tag=dke.chg.q] run scoreboard players set $ucg dke.sq 1
+execute if entity @e[type=minecraft:marker,tag=dke.chg.q,limit=1] run scoreboard players set $ucg dke.sq 1
 execute if score #run ender_tri matches 1 run scoreboard players set $utr dke.sq 1
 execute if score $sd dke.sq matches 1.. run scoreboard players set $usd dke.sq 1
 execute if score $fsa dke.fs matches 1.. run scoreboard players set $ufs dke.sq 1
@@ -138,7 +138,7 @@ execute if score $hca dke.hc matches 1.. run scoreboard players set $uhc dke.sq 
 execute if score $act dke.lzr matches 1 unless score $fur dke.lzr matches 1 run scoreboard players set $ulzr dke.sq 1
 execute if score $act dke.lzr matches 1 if score $fur dke.lzr matches 1 run scoreboard players set $ufbl dke.sq 1
 # Ultimate v132: SOUL DRILL usado. Forzar: /function dke:force/soul_drill
-execute if score $act dke.sd matches 1 run scoreboard players set $usd dke.sq 1
+execute if score $act dke.sd matches 1 run scoreboard players set $usdr dke.sq 1
 scoreboard players set $un dke.sq 0
 scoreboard players operation $un dke.sq += $ugd dke.sq
 scoreboard players operation $un dke.sq += $uebl dke.sq
@@ -166,7 +166,7 @@ scoreboard players operation $un dke.sq += $ufvh dke.sq
 scoreboard players operation $un dke.sq += $ufvv dke.sq
 scoreboard players operation $un dke.sq += $uui dke.sq
 scoreboard players operation $un dke.sq += $ufbl dke.sq
-scoreboard players operation $un dke.sq += $usd dke.sq
+scoreboard players operation $un dke.sq += $usdr dke.sq
 scoreboard players operation $un dke.sq += $usk dke.sq
 scoreboard players operation $un dke.sq += $umb dke.sq
 scoreboard players operation $un dke.sq += $ura dke.sq
@@ -243,7 +243,7 @@ scoreboard players operation $pu dke.sq += $ufvh dke.sq
 scoreboard players operation $pu dke.sq += $ufvv dke.sq
 scoreboard players operation $pu dke.sq += $uui dke.sq
 scoreboard players operation $pu dke.sq += $ufbl dke.sq
-scoreboard players operation $pu dke.sq += $usd dke.sq
+scoreboard players operation $pu dke.sq += $usdr dke.sq
 scoreboard players operation $pu dke.sq += $usk dke.sq
 scoreboard players operation $pu dke.sq += $umb dke.sq
 scoreboard players operation $pu dke.sq += $ura dke.sq

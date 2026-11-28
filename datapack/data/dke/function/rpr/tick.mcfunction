@@ -1,7 +1,7 @@
 # cada tick mientras $rp>=1 (desde p2/sched). rp 1..20: marca (1 s, lock de posicion en 14); 20..25: laser (sin dano) con comprobacion de impacto; tras un impacto, 5 tajos cada 8 ticks.
 scoreboard players add $rp dke.sq 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.rpr.mark] run return run function dke:rpr/end
-execute unless entity @a[tag=dke.rpr.t,gamemode=!spectator] run return run function dke:rpr/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.rpr.mark,limit=1] run return run function dke:rpr/end
+execute unless entity @a[tag=dke.rpr.t,gamemode=!spectator,limit=1] run return run function dke:rpr/end
 execute if score $rp dke.sq matches 2..40 if score 2tick trueEnding_clock matches 1 as @a[tag=dke.rpr.t] at @s run function dke:rpr/mark
 execute if score $rp dke.sq matches 20 as @a[tag=dke.rpr.t,limit=1] at @s run summon minecraft:marker ~ ~1 ~ {Tags:["dke.rpr.lk"]}
 # v193: 1 s (20 ticks) entre el bloqueo de posicion (20) y el disparo (40): linea de aviso fina desde el dragon + aro en el punto bloqueado, para poder esquivar

@@ -14,5 +14,5 @@ particle electric_spark ~ ~ ~ .3 .3 .3 0 1 force @a[distance=..128]
 
 execute if score @s trueEnding_count matches 200.. run kill @s
 
-execute if score @s trueEnding_count matches 10.. positioned ~ ~-1 ~ if entity @e[distance=..1.4,type=!#true_ending:misc,type=!ender_dragon] run function true_ending:boss/ultra_fireball_hit
+execute if score @s trueEnding_count matches 10.. positioned ~ ~-1 ~ if entity @e[distance=..1.4,type=!#true_ending:misc,type=!ender_dragon,limit=1] run function true_ending:boss/ultra_fireball_hit
 execute unless block ~ ~ ~ #true_ending:permeable run function true_ending:boss/ultra_fireball_hit

@@ -1,4 +1,4 @@
-# hook de ender_attacks:grid/wave_land (una cuadricula acaba de caer)
+# hook de dke:grid/wave_land (una cuadricula acaba de caer)
 execute unless score $hcb dke.hc matches 2 run return 0
 # v41: cuadros con flash: golden spear instantanea a quien este dentro al caer
 execute as @e[type=minecraft:marker,tag=dke.egf] at @s run function dke:hc/cell_chk

@@ -8,6 +8,6 @@ particle minecraft:dragon_breath ~ ~ ~ 0.1 0.1 0.1 0.01 1 force @a[distance=..11
 function dke:p2/chg_trail with storage dke:chg fx
 scoreboard players add @s dke.cgt 1
 execute if score @s dke.cgt matches 240.. run return run kill @s
-execute if entity @a[distance=..1.6,gamemode=!spectator] run return run function dke:p2/chg_hit
+execute if entity @a[distance=..1.6,gamemode=!spectator,limit=1] run return run function dke:p2/chg_hit
 execute unless block ~ ~ ~ minecraft:air run return run function dke:p2/chg_hit
 execute unless block ~ ~-0.5 ~ minecraft:air run return run function dke:p2/chg_hit

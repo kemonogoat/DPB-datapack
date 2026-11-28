@@ -13,8 +13,8 @@ execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.rp] at @s run s
 $execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.rp,limit=1] at @s run function dke:raid/sk {id:"$(id)",v:"$(v)"}
 kill @e[type=minecraft:marker,tag=dke.rp]
 # nivel 1: desplazamiento fijo desde el cristal
-execute if score $ok dke.raid matches 0 in minecraft:the_end if entity @e[type=minecraft:end_crystal,tag=dke.sof] run function dke:raid/put_t with storage dke:raid j
-execute if score $ok dke.raid matches 0 in minecraft:the_end if entity @e[type=minecraft:end_crystal,tag=dke.sof] run function dke:raid/put_t2 with storage dke:raid j
+execute if score $ok dke.raid matches 0 in minecraft:the_end if entity @e[type=minecraft:end_crystal,tag=dke.sof,limit=1] run function dke:raid/put_t with storage dke:raid j
+execute if score $ok dke.raid matches 0 in minecraft:the_end if entity @e[type=minecraft:end_crystal,tag=dke.sof,limit=1] run function dke:raid/put_t2 with storage dke:raid j
 execute if score $ok dke.raid matches 0 run function dke:raid/put_fb
 execute if score $ok dke.raid matches 0 run function dke:raid/put_f with storage dke:raid j
 execute if score $ok dke.raid matches 0 run function dke:raid/put_p with storage dke:raid j

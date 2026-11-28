@@ -6,7 +6,7 @@ scoreboard players remove @a[scores={dke.omx=1..}] dke.omx 1
 execute if score $act dke.omt matches 1 run function dke:omt/run
 execute if score $act dke.omt matches 1 if score $t dke.omt matches 8000.. run function dke:omt/end
 execute if score $act dke.omt matches 0 as @e[type=minecraft:ender_dragon,tag=dke.omt.mark] run function dke:omt/unmark
-execute if score $act dke.omt matches 0 if entity @e[tag=dke.omt] run kill @e[tag=dke.omt]
+execute if score $act dke.omt matches 0 if entity @e[tag=dke.omt,limit=1] run kill @e[tag=dke.omt]
 
 # v187: se lanza SIEMPRE que acabe su cooldown ($ocd), sin importar que otro ataque este haciendo el dragon (no usa tirada ni ventana de bosstime)
 # Ultimate v123: MODO TEST: no se lanza solo (los force/* siguen). Activar: /function dke:test/on
