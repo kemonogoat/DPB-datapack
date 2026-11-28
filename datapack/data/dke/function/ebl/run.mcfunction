@@ -92,6 +92,8 @@ execute if score $t dke.ebl matches 100 as @a[tag=dke.ebl.t,gamemode=!spectator]
 execute if score $t dke.ebl matches 80 run tag @e[tag=dke.eb.hit] remove dke.eb.hit
 execute if score $t dke.ebl matches 100 run tag @e[tag=dke.eb.hit] remove dke.eb.hit
 # Ultimate v106: estela del tajo por fotogramas (cada tick): barrido con punta brillante y luego se apaga
+# Ultimate v152: espadas que crecen girando antes de cada tajo (ebl/sg_run)
+execute if score $t dke.ebl matches 50..99 run function dke:ebl/sg_run
 execute if score $t dke.ebl matches 60 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_0 with storage dke:ebl fx
 execute if score $t dke.ebl matches 61 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_1 with storage dke:ebl fx
 execute if score $t dke.ebl matches 62 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/tr_l_2 with storage dke:ebl fx
@@ -136,7 +138,9 @@ execute if score $t dke.ebl matches 100 as @e[type=minecraft:marker,tag=dke.ebl.
 # v125 HACHA: 120 aparece levantada y FIJA en el sitio del jugador en ese instante (0,5 s despues de que desaparezca el 3.er tajo) con el warden cargando el sonic boom; 160 impacta (2 s despues; creeper cargado + onda TE que sigue el relieve + trueno) y se dibuja SOLO 160-163 la hacha clavada con estela; 164-290 frame final (hacha sin estela + grietas); fin 301. (v123: 140/190/331)
 execute if score $t dke.ebl matches 120 run function dke:ebl/follow
 execute if score $t dke.ebl matches 120 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_warn
+# Ultimate v152: el dragon lanza el hacha (axe_a) y vuela en arco girando hasta caer en 160 (ebl/ath_one)
 execute if score $t dke.ebl matches 120 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_a
+execute if score $t dke.ebl matches 121..159 as @e[type=minecraft:item_display,tag=dke.ebl.ath] run function dke:ebl/ath_one
 # Ultimate v106: carga del hacha: color del anillo -> ac, anillo que se cierra bajo el hacha + particulas que convergen
 execute if score $t dke.ebl matches 120 run data modify storage dke:ebl fx.rc set from storage dke:ebl fx.ac
 execute if score $t dke.ebl matches 121..159 if score $m dke.ebl matches 1 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_chg

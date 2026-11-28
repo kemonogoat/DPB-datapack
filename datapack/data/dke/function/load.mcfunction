@@ -475,6 +475,10 @@ scoreboard objectives add dke.ebqi dummy
 scoreboard objectives add dke.ebqt dummy
 # Ultimate v151: dke.ebqw = ticks que le quedan al jugador para sacar el hacha (4 s desde el clic derecho)
 scoreboard objectives add dke.ebqw dummy
+# Ultimate v152: dke.ebsx/sy/sz = punto de salida (x1000) del hacha lanzada por el dragon
+scoreboard objectives add dke.ebsx dummy
+scoreboard objectives add dke.ebsy dummy
+scoreboard objectives add dke.ebsz dummy
 execute unless score $qte dke.compat matches 0..1 run scoreboard players set $qte dke.compat 1
 
 # v235: raid de illagers de la fase 1 "Set of Fools"
