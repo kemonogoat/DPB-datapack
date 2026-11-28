@@ -4,11 +4,11 @@ execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fil
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 scoreboard players set $rd dke.raid 1
 scoreboard players set $rw dke.raid 0
-# Ultimate v155: la 1a oleada tambien espera a que disparen a la bola de fuego / ejecutor: servidor / forzar: function dke:force/raid
-scoreboard players set $rt dke.raid -2
+# Ultimate v157: la 1a oleada empieza sola a los 100 ticks (sin shulker de descanso) / ejecutor: servidor / forzar: function dke:force/raid
+scoreboard players set $rt dke.raid 100
 scoreboard players set $rq dke.raid 0
 data modify storage dke:raid q set value []
-function dke:raid/fb_spawn
+function dke:raid/fb_kill
 scoreboard players set $ra dke.raid 0
 scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen

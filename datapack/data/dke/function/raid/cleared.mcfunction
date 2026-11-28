@@ -5,7 +5,7 @@ execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] subtitle {"text":"superada","color":"gray"}
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] title [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7","color":"gold"}]
 execute if score $rw dke.raid matches 7.. run return run function dke:raid/victory
-# Ultimate v155: descanso indefinido: aparece la bola de fuego en el centro; la oleada siguiente empieza al dispararle (fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
+# Ultimate v157: descanso indefinido: aparece el shulker en el centro; la oleada siguiente empieza al golpearlo o dispararle (fb_tick/fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
 scoreboard players set $rt dke.raid -2
 function dke:raid/fb_spawn
 # v362: descansos largos para que suenen las intros: 3->4 = fade de Set of Fools (max 5 s) + intro de 8 s; 5->6 = intro de 8 s

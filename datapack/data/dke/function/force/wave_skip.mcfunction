@@ -1,4 +1,4 @@
-# Ultimate v156: SALTA la oleada actual de Set of Fools. Oleada en curso: quita sus mobs (sin botin) y la cola -> descanso con bola de fuego (o victoria en la 7). En un descanso: empieza ya la siguiente. En la oleada 7 (o con la raid superada) ademas rompe los 4 cristales -> outro, perlas, portal e intro de la Chaos Prison / ejecutor: jugador / forzar: /function dke:force/wave_skip
+# Ultimate v157: SALTA la oleada actual de Set of Fools. Oleada en curso: quita sus mobs (sin botin) y la cola -> descanso con shulker (o victoria en la 7). En un descanso: empieza ya la siguiente. En la oleada 7 (o con la raid superada) ademas rompe los 4 cristales -> outro, perlas, portal e intro de la Chaos Prison / ejecutor: jugador / forzar: /function dke:force/wave_skip
 execute unless score $p1s dke.compat matches 1 run return run tellraw @s {"text":"Solo funciona durante Set of Fools (antes de romper los cristales).","color":"red"}
 execute if score $rd dke.raid matches 2 run return run function dke:force/ws_crystals
 execute unless score $rd dke.raid matches 1 run return run tellraw @s {"text":"La raid de Set of Fools aun no ha empezado.","color":"red"}
