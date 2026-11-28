@@ -166,6 +166,8 @@ execute if score $t dke.ebl matches 159 as @e[type=minecraft:marker,tag=dke.ebl.
 execute if score $t dke.ebl matches 150 run effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:jump_boost 5 1 true
 execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/axe_hit
 execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.cb] at @s run function dke:ebl/x_start
+# Ultimate v147: volcan de particulas en el impacto del hacha (no en la bloqueada)
+execute if score $t dke.ebl matches 160..180 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/vol
 execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/slam_fx
 execute if score $t dke.ebl matches 160..163 if score $m dke.ebl matches 0 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/axe_b
 # frame final cada 4 ticks (t%4=2 -> $mc=t%20 en 2,6,10,14,18)
