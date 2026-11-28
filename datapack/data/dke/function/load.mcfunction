@@ -467,6 +467,10 @@ scoreboard objectives add dke.bdt dummy
 
 # v230: armas 3D de ENDER BLADE (vida util de los item_display)
 scoreboard objectives add dke.eblL dummy
+# Ultimate v143: QTE de ENDER BLADE: dke.eblq bloqueos de espada por jugador, dke.ebx hachas voladoras; $qte dke.compat 1 = QTE activos (0 = no)
+scoreboard objectives add dke.eblq dummy
+scoreboard objectives add dke.ebx dummy
+execute unless score $qte dke.compat matches 0..1 run scoreboard players set $qte dke.compat 1
 
 # v235: raid de illagers de la fase 1 "Set of Fools"
 scoreboard objectives add dke.raid dummy

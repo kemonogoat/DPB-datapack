@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v142 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v143 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v143]
+- ENDER BLADE con QTE (mod qte_engine, el jugador se puede mover): 0,5 s antes de cada tajo sale clic izquierdo (0,5 s); si aciertas, ese tajo no te hace dano y salen chispas + sonido de bloqueo (provisional vanilla; PENDIENTE sonido custom dke:fx.ebl.parry en EPB Resources). Con las 3 espadas bloqueadas sale el QTE del hacha (clic izquierdo 0,5 s): el hacha no golpea, sube 6 bloques girando y cae; justo antes de caer, otro clic izquierdo la lanza hacia donde miras y si pasa cerca del dragon le quita 40 HP. Si fallas, cae y se clava sin dano ni explosion. Interruptor $qte dke.compat (1/0). Nuevas: qte/ebl_setup, ebl/q_*, parry_fx, x_*.
 
 [Ultimate v142]
 - QTE de la espada: las partes de pulsar W ya no tienen limite de tiempo real: si se acaba el 1,5 s, esa parte vuelve a empezar sola sin castigo (qte/sword_w_retry, sonido grave). Solo se puede fallar el clic izquierdo/derecho. qte/clear corta los reintentos.
@@ -12,9 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v139]
 - PRUEBA QTE (mod qte_engine): /function dke:qte/test_sword. Una espada de diamante cae 4 bloques delante, se clava en el suelo (temblor, polvo, sonido). Clic derecho en ella: QTE "mash" de la tecla E (12 pulsaciones en 3 s). Exito: sale del suelo y la recibes; fallo: sigue clavada y puedes reintentar a los 2 s. Funciones dke:qte/* (los comandos qte van en macros: sin el mod el datapack carga igual). Borrar: /function dke:qte/clear.
-
-[Ultimate v138]
-- ender_attacks juntado dentro de dke: ENDER GRID, BILINEAR y TRILINEAR BOUNCING ahora son dke:grid/*, dke:bilinear/*, dke:trilinear/* (ganchos sustituidos por llamadas directas a dke:hc/on_*; carpeta ender_attacks borrada).
-- Encendido al entrar al End: el datapack no hace nada hasta que un jugador entra por primera vez al End (dke:gate/tick, $on dke.gate; a mano: dke:gate/on / gate/off). Modo reposo: tras 60 s sin pelea, los efectos sobrantes de los ataques corren 1 vez por segundo.
-- Optimizacion: limit=1 en 1494 comprobaciones "if/unless entity"; f1/tick busca el dragon 1 vez por tick.
-- Arreglos: tag dke:unstable ya carga (sin bloques de versiones nuevas); SOUL DRILL usa $usdr (compartia $usd con SUPER DIVE); borrada true_ending:other/kill_dragon_play_music (sin uso, sonido inexistente).

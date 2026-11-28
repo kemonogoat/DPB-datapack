@@ -1,0 +1,4 @@
+# Ultimate v143: el hacha lanzada no dio al dragon: se rompe en el aire. Ejecutor: hacha dke.ebx.th. Forzar: /function dke:ebl/x_break como el hacha
+particle minecraft:reverse_portal ~ ~ ~ 0.6 0.6 0.6 0.1 30 force @a[distance=..96]
+playsound minecraft:item.shield.break hostile @a[distance=..48] ~ ~ ~ 1.5 0.7
+kill @s

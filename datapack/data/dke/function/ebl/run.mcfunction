@@ -1,3 +1,4 @@
+# Ultimate v143: QTE de bloqueo (espadas 49/69/89, hacha 149) y hacha bloqueada que sube, cae y se puede lanzar (x_start). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v107: avisos sonoros antes de los 3 tajos. Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v106: ENDER BLADE mejorado: anillo de aviso que se cierra (ring_*), estela por fotogramas (tr_*), carga (axe_chg) e impacto (slam_fx) del hacha, sonidos fx.ebl.* (warn, swing, charge, slam). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Global, cada tick con $act=1. $t = tick del ataque: 1..60 marca en el suelo; avisos en 36/44/52 (0,4 s entre si); tajo 1 (IZQ) 60..69; tajo 2 (DER) 80..89; tajo 3 (IZQ) 100..109 (v125: 0,5 s de espera entre tajos); hacha 120 (aparece) / 160 (impacto, 2 s despues) / fin 301 (v123: sin tajos verticales).
@@ -6,6 +7,14 @@ execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c,limit=1] run return
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run return run function dke:ebl/end
 scoreboard players operation $m dke.ebl = $t dke.ebl
 scoreboard players operation $m dke.ebl %= $2 dke.ebl
+# Ultimate v143: QTE de clic izquierdo 0,5 s antes de cada tajo (49/69/89) y, con las 3 espadas bloqueadas, del hacha (149). Interruptor $qte dke.compat (1 si, 0 no). Bloqueo: tags dke.ebl.b1/b2/b3 + chispas en 60/80/100.
+execute if score $t dke.ebl matches 49 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
+execute if score $t dke.ebl matches 69 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
+execute if score $t dke.ebl matches 89 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator] run function dke:qte/play {id:"dke_ebl_s"}
+execute if score $t dke.ebl matches 149 if score $qte dke.compat matches 1 as @a[tag=dke.ebl.t,gamemode=!spectator,scores={dke.eblq=3..}] run function dke:qte/play {id:"dke_ebl_a"}
+execute if score $t dke.ebl matches 60 as @a[tag=dke.ebl.t,tag=dke.ebl.b1] at @s run function dke:ebl/parry_fx
+execute if score $t dke.ebl matches 80 as @a[tag=dke.ebl.t,tag=dke.ebl.b2] at @s run function dke:ebl/parry_fx
+execute if score $t dke.ebl matches 100 as @a[tag=dke.ebl.t,tag=dke.ebl.b3] at @s run function dke:ebl/parry_fx
 # 1. marca en el suelo 3 s (cada 2 ticks)
 # Ultimate v106: anillo de aviso que gira y se cierra hacia el jugador hasta el tajo (dke:ebl/ring_0..19)
 execute if score $t dke.ebl matches 1 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned over motion_blocking run function dke:ebl/ring_0 with storage dke:ebl fx
@@ -151,60 +160,61 @@ execute if score $t dke.ebl matches 155 as @e[type=minecraft:marker,tag=dke.ebl.
 execute if score $t dke.ebl matches 157 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned over motion_blocking run function dke:ebl/ring_18 with storage dke:ebl fx
 execute if score $t dke.ebl matches 159 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s positioned over motion_blocking run function dke:ebl/ring_19 with storage dke:ebl fx
 execute if score $t dke.ebl matches 150 run effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:jump_boost 5 1 true
-execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_hit
-execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/slam_fx
-execute if score $t dke.ebl matches 160..163 if score $m dke.ebl matches 0 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/axe_b
+execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/axe_hit
+execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.cb] at @s run function dke:ebl/x_start
+execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/slam_fx
+execute if score $t dke.ebl matches 160..163 if score $m dke.ebl matches 0 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/axe_b
 # frame final cada 4 ticks (t%4=2 -> $mc=t%20 en 2,6,10,14,18)
 execute if score $t dke.ebl matches 164..290 run scoreboard players operation $mc dke.vrt = $t dke.ebl
 execute if score $t dke.ebl matches 164..290 run scoreboard players operation $mc dke.vrt %= $20 dke.vrt
-execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 2 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/frame3
-execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 6 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/frame3
-execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 10 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/frame3
-execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 14 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/frame3
-execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 18 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run function dke:ebl/frame3
+execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 2 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/frame3
+execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 6 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/frame3
+execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 10 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/frame3
+execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 14 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/frame3
+execute if score $t dke.ebl matches 164..290 if score $mc dke.vrt matches 18 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run function dke:ebl/frame3
 # particulas convergentes de VIRTUE (anillos que se cierran, ciclo 20 ticks) en el impacto durante 7 s (190-330) y flash cada 0,33 s
 execute if score $t dke.ebl matches 160..300 run scoreboard players operation $mc dke.vrt = $t dke.ebl
 execute if score $t dke.ebl matches 160..300 run scoreboard players operation $mc dke.vrt %= $20 dke.vrt
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_0
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_1
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 2 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_2
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 3 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_3
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 4 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_4
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 5 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_5
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 6 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_6
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 7 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_7
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 8 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_8
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 9 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_9
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 10 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_10
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 11 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_11
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 12 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_12
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 13 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_13
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 14 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_14
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 15 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_15
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 16 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_16
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 17 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_17
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 18 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_18
-execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 19 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_19
-execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 167 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 173 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 180 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 187 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 193 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 200 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 207 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 213 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 220 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 227 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 233 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 240 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 247 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 253 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 260 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 267 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 273 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 280 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 287 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 293 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
-execute if score $t dke.ebl matches 300 as @e[type=minecraft:marker,tag=dke.ebl.c] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_0
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_1
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 2 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_2
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 3 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_3
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 4 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_4
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 5 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_5
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 6 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_6
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 7 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_7
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 8 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_8
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 9 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_9
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 10 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_10
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 11 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_11
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 12 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_12
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 13 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_13
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 14 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_14
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 15 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_15
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 16 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_16
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 17 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_17
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 18 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_18
+execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 19 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_19
+execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 167 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 173 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 180 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 187 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 193 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 200 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 207 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 213 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 220 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 227 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 233 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 240 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 247 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 253 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 260 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 267 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 273 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 280 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 287 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 293 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
+execute if score $t dke.ebl matches 300 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
 execute if score $t dke.ebl matches 301.. run function dke:ebl/end

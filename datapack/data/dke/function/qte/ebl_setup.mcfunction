@@ -1,0 +1,7 @@
+# Ultimate v143: crea los 3 QTE de ENDER BLADE (clic izquierdo 0,5 s, el jugador se puede mover): _s bloquear espada, _a bloquear hacha, _t lanzar hacha. Macro (sin el mod solo falla esta funcion). Ejecutor: cualquiera (lo llama ebl/start). Forzar: /function dke:qte/ebl_setup {id:"dke_ebl"}
+$qte remove $(id)_s
+$qte remove $(id)_a
+$qte remove $(id)_t
+$qte create $(id)_s reaction_choice "mouse.left" 0.5 "execute at @s run function dke:ebl/q_s_ok" "execute at @s run function dke:ebl/q_fail" false false
+$qte create $(id)_a reaction_choice "mouse.left" 0.5 "execute at @s run function dke:ebl/q_a_ok" "execute at @s run function dke:ebl/q_fail" false false
+$qte create $(id)_t reaction_choice "mouse.left" 0.5 "execute at @s run function dke:ebl/q_t_ok" "execute at @s run function dke:ebl/q_fail" false false

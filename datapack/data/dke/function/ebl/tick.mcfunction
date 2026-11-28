@@ -1,5 +1,7 @@
 # ENDER BLADE (v124). Llamada cada tick desde dke:p2/tick. Interruptor: $p2ebl dke.compat (1 = activo). Espera inicial $ecd, luego $epm milesimas por tick con el dragon quieto (bosstime 219..220).
 execute if entity @e[type=minecraft:item_display,tag=dke.ebl.d,limit=1] run function dke:ebl/dtick
+# Ultimate v143: hachas voladoras del QTE (dke.ebx). Ejecutor: global. Forzar: /function dke:force/ender_blade
+execute if entity @e[type=minecraft:item_display,tag=dke.ebx,limit=1] run function dke:ebl/x_tick
 execute unless score $ecd dke.ebl matches 0.. run scoreboard players set $ecd dke.ebl 200
 execute unless score $act dke.ebl matches 0..1 run scoreboard players set $act dke.ebl 0
 execute if score $act dke.ebl matches 0 if score $ecd dke.ebl matches 1.. run scoreboard players remove $ecd dke.ebl 1
