@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v157 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v158 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v158]
+- Set of Fools: la intro de la oleada 3 ya no suena al empezar la oleada 3: suena en bucle en el descanso tras la oleada 2 (con el shulker) hasta que se le golpea; la oleada 3 empieza directo con su tema (music/rm_rest, rm_len, $pmn 7). El shulker del descanso acepta cualquier golpe de un jugador, cuerpo a cuerpo o a distancia (advancement dke:raid_fb_hit sin filtro de dano).
 
 [Ultimate v157]
 - Set of Fools: el descanso entre oleadas usa un shulker brillante en el centro (como el del inicio, "Siguiente oleada") en vez de la bola de fuego de ghast: acepta flechas (advancement dke:raid_fb_hit) y golpes cuerpo a cuerpo (fb_tick, jugador a 7 bloques o menos). La 1a oleada vuelve a empezar sola a los 5 s. Nueva: raid/fb_go; cambiadas fb_spawn, fb_tick, fb_hit, fb_kill, start.
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v154]
 - Set of Fools: musica nueva de la raid. El tema de Set of Fools (p1_pre) suena solo en las oleadas 1-2; al empezar cada oleada 3-7 hay corte directo a su intro y luego su tema en bucle (dke:music.sof_wN_intro / sof_wN); al ganar la raid suena el outro (dke:music.sof_outro) y vuelve p1_pre. Borrada del todo la musica vieja de la raid (raid_intro, temas 4-5 y 6-7, raid_outro y los 112 clips de fade rf_N). Nuevas: music/rm_set, rm_stop; cambiadas rm_adv, rm_set9, p1m_*, raid/next, cleared, victory.
-
-[Ultimate v153]
-- ENDER BLADE: el hacha queda clavada con la misma orientacion con que la lanzo el dragon (copia el giro del hacha lanzada; ebl/axe_s, axe_hit). El hacha clavada ahora esta en C (q_axe, q_pen, q_w_ok sin desfase).

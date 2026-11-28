@@ -15,3 +15,10 @@ execute if score $pmn dke.compat matches 6 if score $rmw dke.compat matches 5 at
 execute if score $pmn dke.compat matches 6 if score $rmw dke.compat matches 6 at @s run playsound dke:music.sof_w6 music @s ~ ~ ~ 1 1 1
 execute if score $pmn dke.compat matches 6 if score $rmw dke.compat matches 7 at @s run playsound dke:music.sof_w7 music @s ~ ~ ~ 1 1 1
 execute if score $pmn dke.compat matches 9 at @s run playsound dke:music.sof_outro music @s ~ ~ ~ 1 1 1
+
+# Ultimate v158: $pmn 7 = intro de la oleada $rmw en bucle durante el descanso
+execute if score $pmn dke.compat matches 7 if score $rmw dke.compat matches 3 at @s run playsound dke:music.sof_w3_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 7 if score $rmw dke.compat matches 4 at @s run playsound dke:music.sof_w4_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 7 if score $rmw dke.compat matches 5 at @s run playsound dke:music.sof_w5_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 7 if score $rmw dke.compat matches 6 at @s run playsound dke:music.sof_w6_intro music @s ~ ~ ~ 1 1 1
+execute if score $pmn dke.compat matches 7 if score $rmw dke.compat matches 7 at @s run playsound dke:music.sof_w7_intro music @s ~ ~ ~ 1 1 1

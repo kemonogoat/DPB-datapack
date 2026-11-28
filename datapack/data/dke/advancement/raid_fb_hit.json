@@ -3,7 +3,6 @@
     "hit": {
       "trigger": "minecraft:player_hurt_entity",
       "conditions": {
-        "damage": { "type": { "tags": [ { "id": "minecraft:is_projectile", "expected": true } ] } },
         "entity": [ { "condition": "minecraft:entity_properties", "entity": "this", "predicate": { "nbt": "{Tags:[\"dke.rfb\"]}" } } ]
       }
     }

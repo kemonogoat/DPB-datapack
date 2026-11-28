@@ -6,3 +6,5 @@ execute if score $pmn dke.compat matches 1 if score @s dke.mt >= $pml1 dke.compa
 execute if score $pmn dke.compat matches 2 if score @s dke.mt >= $pml2 dke.compat run function dke:music/p1m_start
 execute if score $pmn dke.compat matches 4 if score @s dke.mt >= $pml4 dke.compat run function dke:music/p1m_start
 execute if score $pmn dke.compat matches 6 if score @s dke.mt >= $pmlt dke.compat run function dke:music/p1m_start
+# Ultimate v158: $pmn 7 = la intro del descanso se repite en bucle
+execute if score $pmn dke.compat matches 7 if score @s dke.mt >= $pmli dke.compat run function dke:music/p1m_start
