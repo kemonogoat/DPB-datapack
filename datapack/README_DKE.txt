@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v149 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v150 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v150]
+- ENDER BLADE: el hacha clavada tiene encima el texto "CLICK DERECHO!" (parpadea rojo/blanco con el brillo) y el QTE de la W empieza con clic derecho en el hacha (antes al acercarse). Nuevas: ebl/q_click, q_rm; texto dke.ebq.txt e interaccion dke.ebq.int enlazados por dke.ebqi.
 
 [Ultimate v149]
 - ENDER BLADE: el brillo del hacha clavada alterna rojo/negro cada 4 ticks (antes cada 10), para que se note mas (ebl/q_axe).
@@ -12,6 +15,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v146]
 - ENDER BLADE: la espada bloqueada ya no tiembla: tras el choque sale expulsada unos 5 bloques hacia fuera girando en arco y se clava en el suelo con la punta hacia abajo; 2 s despues se deshace (ebl/sb_fly, sb_land, sb_stuck).
-
-[Ultimate v145]
-- ENDER BLADE: espada bloqueada = ya no corta (sin estela ni dano); aparece girada, entra, choca con chispas, rebota y tiembla (ebl/blk_l, blk_r, sb_one). Hacha de canto que gira de punta a mango como para clavarse; lanzada va a 6 bloques por tick (antes 1,8) en 3 tramos con comprobacion de golpe (ebl/x_step) y gira una vuelta cada 4 ticks.

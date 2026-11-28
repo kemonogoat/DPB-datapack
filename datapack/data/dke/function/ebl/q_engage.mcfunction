@@ -1,7 +1,9 @@
+# Ultimate v150: el jugador toma el id del hacha (ya lo tiene desde que aparece) y se borran el texto y la interaccion. Ejecutor: jugador que hizo clic derecho (el hacha lleva dke.ebq.cur). Forzar: /function dke:force/ender_blade y clic derecho al hacha
 # Ultimate v148: el jugador empieza el QTE del hacha: enlace por dke.ebqi, inmune (resistencia 5, oculta) hasta fallar o terminar, y QTE de pulsar W (dke_ebl_w). Ejecutor: jugador cerca del hacha (el hacha lleva dke.ebq.cur). Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
-scoreboard players add $qn dke.ebqi 1
-scoreboard players operation @s dke.ebqi = $qn dke.ebqi
-scoreboard players operation @e[type=minecraft:item_display,tag=dke.ebq.cur] dke.ebqi = $qn dke.ebqi
+scoreboard players operation @s dke.ebqi = @e[type=minecraft:item_display,tag=dke.ebq.cur,limit=1] dke.ebqi
+scoreboard players operation $k dke.ebx = @s dke.ebqi
+execute as @e[tag=dke.ebq.txt] if score @s dke.ebqi = $k dke.ebx run kill @s
+execute as @e[tag=dke.ebq.int] if score @s dke.ebqi = $k dke.ebx run kill @s
 tag @e[type=minecraft:item_display,tag=dke.ebq.cur] add dke.ebq.on
 tag @s add dke.ebq.p
 tag @s remove dke.ebq.b
