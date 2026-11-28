@@ -1,3 +1,4 @@
+# Ultimate v153: el hacha clavada ya esta en C (sin desfase -3,75 -4,74). Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
 # Ultimate v151: castigo por no sacar el hacha en 4 s: fin del QTE (sin inmunidad), aparece la espada y corta sin poder esquivar ni bloquear (15 de dano siempre) y empuja lejos del hacha (cargas de viento); el hacha desaparece. Solo a quien hizo clic. Ejecutor: jugador del QTE, en su posicion. Forzar: /scoreboard players set @s dke.ebqw 1 durante la W
 scoreboard players operation $k dke.ebx = @s dke.ebqi
 execute as @e[type=minecraft:item_display,tag=dke.ebq] if score @s dke.ebqi = $k dke.ebx run tag @s add dke.ebx.cur
@@ -11,5 +12,5 @@ execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] run damage @s 15.0 minecraft:mob_attack
 execute facing entity @e[type=minecraft:item_display,tag=dke.ebx.cur,limit=1] feet rotated ~ 0 positioned ^ ^0.3 ^0.7 run summon minecraft:wind_charge ~ ~ ~ {Motion:[0.0,-1.0,0.0]}
 execute facing entity @e[type=minecraft:item_display,tag=dke.ebx.cur,limit=1] feet rotated ~ 0 positioned ^ ^0.1 ^0.5 run summon minecraft:wind_charge ~ ~ ~ {Motion:[0.0,-1.0,0.0]}
-execute as @e[type=minecraft:item_display,tag=dke.ebx.cur] at @s positioned ~-3.75 ~-4.74 ~ run particle minecraft:smoke ~ ~1 ~ 0.6 0.8 0.6 0.02 30 force @a[distance=..64]
+execute as @e[type=minecraft:item_display,tag=dke.ebx.cur] at @s run particle minecraft:smoke ~ ~1 ~ 0.6 0.8 0.6 0.02 30 force @a[distance=..64]
 execute as @e[type=minecraft:item_display,tag=dke.ebx.cur] run function dke:ebl/q_rm
