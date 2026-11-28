@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v139 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v140 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v140]
+- QTE de la espada en cadena: pulsar E 1,5 s (6) -> pausa de 6 ticks con aviso (sonido y la espada brilla) -> una tecla al azar (W/A/S/D/espacio) 1 sola vez en 1 s -> pulsar E 1,5 s (6). Mismo total de E que antes (12 en 3 s). Fallar cualquier parte = fallo (reintento a los 2 s). Nuevas: qte/sword_a_ok, sword_k_ok, sword_glow, stage_tick; QTE del mod dke_sword_a / _k / _b (qte/setup).
 
 [Ultimate v139]
 - PRUEBA QTE (mod qte_engine): /function dke:qte/test_sword. Una espada de diamante cae 4 bloques delante, se clava en el suelo (temblor, polvo, sonido). Clic derecho en ella: QTE "mash" de la tecla E (12 pulsaciones en 3 s). Exito: sale del suelo y la recibes; fallo: sigue clavada y puedes reintentar a los 2 s. Funciones dke:qte/* (los comandos qte van en macros: sin el mod el datapack carga igual). Borrar: /function dke:qte/clear.
@@ -15,6 +18,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v136]
 - SOUL DRILL: solo la punta brilla; se hunde 14 bloques en los 20 s hasta desaparecer (propulsor hasta los 13 s). Nueva apertura: el dragon dispara una esfera al punto del taladro (sd/orb_fly), los bloques llegan desde 24 bloques afuera y se juntan en la esfera (sd/form, form_push), destello y cae.
-
-[Ultimate v135]
-- SOUL DRILL visual: punta y fila baja brillan y la piramide se calienta (pasa a llorosa fila a fila, sd/heat); espiral y silbido al caer (sd/sp_*); anillo giratorio en la punta y temblor de trozos de end stone (sd/rg_*, quake); chispa delante de la grieta y grieta que se oscurece (sd/spark); anillo de fuego de alma y onda en cada rayo (sd/gw_ring); bloques lanzados giran con humo y dejan un trozo (sd/ch_tick); pulso de potencia cada 3 s (sd/pulse); final con bloques despedidos en espiral (sd/x_tick); sonidos propios dke:fx.sd.drill y fx.sd.pulse.
