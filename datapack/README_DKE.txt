@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v138 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v139 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v139]
+- PRUEBA QTE (mod qte_engine): /function dke:qte/test_sword. Una espada de diamante cae 4 bloques delante, se clava en el suelo (temblor, polvo, sonido). Clic derecho en ella: QTE "mash" de la tecla E (12 pulsaciones en 3 s). Exito: sale del suelo y la recibes; fallo: sigue clavada y puedes reintentar a los 2 s. Funciones dke:qte/* (los comandos qte van en macros: sin el mod el datapack carga igual). Borrar: /function dke:qte/clear.
 
 [Ultimate v138]
 - ender_attacks juntado dentro de dke: ENDER GRID, BILINEAR y TRILINEAR BOUNCING ahora son dke:grid/*, dke:bilinear/*, dke:trilinear/* (ganchos sustituidos por llamadas directas a dke:hc/on_*; carpeta ender_attacks borrada).
@@ -15,6 +18,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v135]
 - SOUL DRILL visual: punta y fila baja brillan y la piramide se calienta (pasa a llorosa fila a fila, sd/heat); espiral y silbido al caer (sd/sp_*); anillo giratorio en la punta y temblor de trozos de end stone (sd/rg_*, quake); chispa delante de la grieta y grieta que se oscurece (sd/spark); anillo de fuego de alma y onda en cada rayo (sd/gw_ring); bloques lanzados giran con humo y dejan un trozo (sd/ch_tick); pulso de potencia cada 3 s (sd/pulse); final con bloques despedidos en espiral (sd/x_tick); sonidos propios dke:fx.sd.drill y fx.sd.pulse.
-
-[Ultimate v134]
-- SOUL DRILL: la mitad de grietas (una cada 4 s como pronto) y cada grieta llega hasta donde estaba el jugador al salir y 15 bloques mas (sd/k_len, marcador dke.sd.pt; tope 80).

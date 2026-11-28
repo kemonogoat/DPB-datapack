@@ -47,6 +47,9 @@ scoreboard objectives add dke.pickaxe minecraft.used:minecraft.diamond_pickaxe
 scoreboard objectives add dke.compat dummy
 # Ultimate v138: encendido al entrar al End y modo reposo (dke:gate/tick)
 scoreboard objectives add dke.gate dummy
+# Ultimate v139: prueba de QTE de la espada (dke:qte/*)
+scoreboard objectives add dke.qs dummy
+scoreboard objectives add dke.qscd dummy
 scoreboard objectives add dke.phase dummy
 scoreboard objectives add dke.lift dummy
 scoreboard objectives add dke.shield dummy
