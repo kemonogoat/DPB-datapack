@@ -11,6 +11,8 @@ scoreboard players set $pc dke.raid 3
 execute if score $f dke.raid matches 0 run scoreboard players set $pa dke.raid 1
 execute if score $f dke.raid matches ..1 run scoreboard players set $pb dke.raid 2
 execute if score $f dke.raid matches 3 run scoreboard players set $pc dke.raid 2
+# Ultimate v155: la oleada llena la cola (raid/put) y q_tick saca 1 mob cada 10 ticks / ejecutor: servidor / forzar: function dke:raid/next
+data modify storage dke:raid q set value []
 execute if score $rw dke.raid matches 1 run function dke:raid/w1
 execute if score $rw dke.raid matches 2 run function dke:raid/w2
 execute if score $rw dke.raid matches 3 run function dke:raid/w3
@@ -18,7 +20,9 @@ execute if score $rw dke.raid matches 4 run function dke:raid/w4
 execute if score $rw dke.raid matches 5 run function dke:raid/w5
 execute if score $rw dke.raid matches 6 run function dke:raid/w6
 execute if score $rw dke.raid matches 7 run function dke:raid/w7
-execute store result score $rtot dke.raid if entity @e[tag=dke.raider]
+execute store result score $rq dke.raid run data get storage dke:raid q
+scoreboard players operation $rtot dke.raid = $rq dke.raid
+scoreboard players set $rsp dke.raid 1
 scoreboard players operation $ra dke.raid = $rtot dke.raid
 tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7: ","color":"gold"},{"score":{"name":"$rtot","objective":"dke.raid"}},{"text":" enemigos en las 4 torres","color":"gray"}]
 execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
@@ -27,6 +31,5 @@ execute if score $f dke.raid matches 1 run title @a[predicate=dke:dragon_lair] a
 execute if score $f dke.raid matches 2 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: ESTE","color":"red"}
 execute if score $f dke.raid matches 3 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: OESTE","color":"red"}
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1.2
-scoreboard players set $tgc dke.raid 10
 # Ultimate v154: desde la oleada 3 cada oleada tiene su intro + tema (corte directo; p1_pre suena solo en las oleadas 1-2) / ejecutor: servidor / forzar: function dke:raid/next
 function dke:music/rm_set

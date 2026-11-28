@@ -22,8 +22,9 @@ execute in minecraft:the_end positioned -1000 64 0 as @n[type=minecraft:end_crys
 tag @e[type=minecraft:end_crystal,tag=dke.sof] remove dke.sof
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b},tag=!dke.p1c] at @s run function dke:p1s/crystal_off
-# ataques de torre: cooldown fijo de 10 s ($tcv = 200 ticks, tambien durante la raid) y habilidades de los cristales a mitad de velocidad
-scoreboard players set $tcv dke.f1 200
+# Ultimate v155: ataques de torre: cooldown fijo de 17 s ($tcv = 340 ticks, tambien durante la raid) / ejecutor: dragon / forzar: function dke:p1s/begin
+# (antes 10 s) y habilidades de los cristales a mitad de velocidad
+scoreboard players set $tcv dke.f1 340
 scoreboard players set $init dke.f1 0
 # punto donde estara el dragon en la Chaos Prison (centro, 12 sobre el suelo): ahi cae la estrella
 kill @e[type=minecraft:marker,tag=dke.p1tgt]

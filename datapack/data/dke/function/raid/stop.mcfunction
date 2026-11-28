@@ -10,3 +10,9 @@ tag @a remove dke.rsv
 execute as @e[tag=dke.raider] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[tag=dke.raider]
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
+
+# Ultimate v155: tambien quita la cola, los rayos de aparicion y la bola de fuego / ejecutor: servidor / forzar: function dke:raid/stop
+data modify storage dke:raid q set value []
+scoreboard players set $rq dke.raid 0
+kill @e[type=minecraft:marker,tag=dke.rsb]
+function dke:raid/fb_kill

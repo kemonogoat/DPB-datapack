@@ -5,14 +5,12 @@ execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] subtitle {"text":"superada","color":"gray"}
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] title [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7","color":"gold"}]
 execute if score $rw dke.raid matches 7.. run return run function dke:raid/victory
-scoreboard players set $rt dke.raid 40
+# Ultimate v155: descanso indefinido: aparece la bola de fuego en el centro; la oleada siguiente empieza al dispararle (fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
+scoreboard players set $rt dke.raid -2
+function dke:raid/fb_spawn
 # v362: descansos largos para que suenen las intros: 3->4 = fade de Set of Fools (max 5 s) + intro de 8 s; 5->6 = intro de 8 s
-execute if score $rw dke.raid matches 3 run scoreboard players set $rt dke.raid 280
-execute if score $rw dke.raid matches 5 run scoreboard players set $rt dke.raid 280
 # v362: oscuridad solo durante el descanso; el efecto se desvanece justo despues de empezar la siguiente oleada
-execute if score $rw dke.raid matches 3 run effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:darkness 15 0 true
-execute if score $rw dke.raid matches 5 run effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:darkness 15 0 true
-execute unless score $rw dke.raid matches 3 unless score $rw dke.raid matches 5 run effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:darkness 3 0 true
+effect give @a[predicate=dke:dragon_lair,gamemode=!spectator] minecraft:darkness 3 0 true
 # Ultimate v154: la musica ya no cambia al acabar una oleada (corte directo al empezar la siguiente, raid/next -> music/rm_set) / ejecutor: servidor / forzar: function dke:raid/cleared
 # Ultimate v1: descanso de 2 s; al acabar la oleada 3 la musica de Set of Fools se apaga con fade y entra Versus (el cambio 5->6 ya no corta nada)
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.player.levelup player @s ~ ~ ~ 0.5 1.5

@@ -4,9 +4,14 @@ function dke:raid/fence
 execute if score $rt dke.raid matches 1.. run scoreboard players remove $rt dke.raid 1
 # v330: la intro (8 s) empieza 8 s antes de la oleada 4 y de la 6
 execute if score $rt dke.raid matches 0 run function dke:raid/next
-execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 run function dke:raid/cleared
+# Ultimate v155: cola de aparicion (q_tick), descanso con bola de fuego ($rt -2, fb_tick) y la oleada solo acaba sin mobs vivos NI en la cola / ejecutor: servidor / forzar: function dke:raid/run
+execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 1.. run function dke:raid/q_tick
+execute if score $rt dke.raid matches -2 run function dke:raid/fb_tick
+execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 if score $rq dke.raid matches 0 run function dke:raid/cleared
 # v332: reparto de objetivos cada 10 s y 0,5 s despues de salir cada oleada
 execute if score $tgc dke.raid matches 1.. run scoreboard players remove $tgc dke.raid 1
 execute if score $tgc dke.raid matches 0 if score $rt dke.raid matches -1 run function dke:raid/target
 function dke:raid/rules
-execute store result bossbar dke:raid value run scoreboard players get $ra dke.raid
+scoreboard players operation #bv dke.raid = $ra dke.raid
+scoreboard players operation #bv dke.raid += $rq dke.raid
+execute store result bossbar dke:raid value run scoreboard players get #bv dke.raid

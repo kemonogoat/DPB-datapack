@@ -4,11 +4,16 @@ execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fil
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 scoreboard players set $rd dke.raid 1
 scoreboard players set $rw dke.raid 0
-scoreboard players set $rt dke.raid 100
+# Ultimate v155: la 1a oleada tambien espera a que disparen a la bola de fuego / ejecutor: servidor / forzar: function dke:force/raid
+scoreboard players set $rt dke.raid -2
+scoreboard players set $rq dke.raid 0
+data modify storage dke:raid q set value []
+function dke:raid/fb_spawn
 scoreboard players set $ra dke.raid 0
 scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen
-scoreboard players set $tcv dke.f1 200
+# Ultimate v155: ataques de torre en Set of Fools cada 17 s
+scoreboard players set $tcv dke.f1 340
 bossbar set dke:raid name {"text":"Set of Fools - Raid","color":"red"}
 bossbar set dke:raid color red
 bossbar set dke:raid style progress

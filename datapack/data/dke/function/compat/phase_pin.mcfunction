@@ -8,8 +8,9 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirror
 execute if score $p1on dke.compat matches 1 in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=!dke.started,tag=!trueEnding_mirrordragon,x=0,y=0,z=0,distance=..400] unless data entity @s CustomName run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
 # v177: fase 1 "¿?" (id 0): el dragon real queda oculto bajo la isla (como en el dialogo del interludio), quieto, invulnerable y con la vida al maximo
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s DragonPhase set value 10
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] in minecraft:the_end run tp @s 0 -50 0
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0},tag=!dke.seqhide] run data modify entity @s Invisible set value 1b
+# Ultimate v155: el dragon que baja por el portal (dke.p1dsc, p1s/s4) no se esconde / ejecutor: servidor / forzar: automatico
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0},tag=!dke.p1dsc] in minecraft:the_end run tp @s 0 -50 0
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0},tag=!dke.seqhide,tag=!dke.p1dsc] run data modify entity @s Invisible set value 1b
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s Silent set value 1b
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s Invulnerable set value 1b

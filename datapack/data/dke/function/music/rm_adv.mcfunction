@@ -3,4 +3,5 @@ scoreboard players add $pmt dke.compat 1
 execute if score $pmn dke.compat matches 5 if score $pmt dke.compat >= $pmli dke.compat run scoreboard players reset @a dke.pmh
 execute if score $pmn dke.compat matches 5 if score $pmt dke.compat >= $pmli dke.compat run scoreboard players set $pmn dke.compat 6
 execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 169.. run scoreboard players reset @a dke.pmh
-execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 169.. run scoreboard players set $pmn dke.compat 1
+# Ultimate v155: tras el outro, silencio hasta la Chaos Prison ($pmn 0)
+execute if score $pmn dke.compat matches 9 if score $pmt dke.compat matches 169.. run scoreboard players set $pmn dke.compat 0

@@ -227,6 +227,22 @@ scoreboard players set $2 dke.compat 2
 function dke:p1s/reset
 # v178: secuencia de la estrella (dke:p1s/*). $L = duracion de la caida de la estrella en ticks
 scoreboard objectives add dke.p1s dummy
+# Ultimate v155: perlas de ender al centro (inicio/final x100, tick, angulo) y rayos de aparicion de la raid / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.rsx dummy
+scoreboard objectives add dke.rsy dummy
+scoreboard objectives add dke.rsz dummy
+scoreboard objectives add dke.rex dummy
+scoreboard objectives add dke.rey dummy
+scoreboard objectives add dke.rez dummy
+scoreboard objectives add dke.rpt dummy
+scoreboard objectives add dke.rpa dummy
+scoreboard players set $5 dke.p1s 5
+scoreboard players set $9 dke.p1s 9
+scoreboard players set $10 dke.p1s 10
+scoreboard players set $30 dke.p1s 30
+scoreboard players set $60 dke.p1s 60
+scoreboard players set $720 dke.p1s 720
+execute unless score $rq dke.raid matches 0.. run scoreboard players set $rq dke.raid 0
 # Ultimate v95: constantes de la animacion de la liberacion (p1s/free_fx). Ejecutor: global. Forzar: /reload
 scoreboard players set $6 dke.p1s 6
 scoreboard players set $8 dke.p1s 8
