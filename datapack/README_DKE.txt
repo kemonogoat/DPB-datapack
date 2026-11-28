@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v140 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v141 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v141]
+- QTE de la espada: el pulsar rapido es con la W (antes E) y la tecla suelta es clic izquierdo o clic derecho al azar (antes W/A/S/D/espacio). Mismos tiempos (W 1,5 s + clic 1 s + W 1,5 s). Cambio en qte/setup.
 
 [Ultimate v140]
 - QTE de la espada en cadena: pulsar E 1,5 s (6) -> pausa de 6 ticks con aviso (sonido y la espada brilla) -> una tecla al azar (W/A/S/D/espacio) 1 sola vez en 1 s -> pulsar E 1,5 s (6). Mismo total de E que antes (12 en 3 s). Fallar cualquier parte = fallo (reintento a los 2 s). Nuevas: qte/sword_a_ok, sword_k_ok, sword_glow, stage_tick; QTE del mod dke_sword_a / _k / _b (qte/setup).
@@ -15,6 +18,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v137]
 - ARREGLO SOUL DRILL: sd/orb_fly no cargaba (selector mal escrito en la linea 6), por eso el taladro no aparecia al forzarlo.
-
-[Ultimate v136]
-- SOUL DRILL: solo la punta brilla; se hunde 14 bloques en los 20 s hasta desaparecer (propulsor hasta los 13 s). Nueva apertura: el dragon dispara una esfera al punto del taladro (sd/orb_fly), los bloques llegan desde 24 bloques afuera y se juntan en la esfera (sd/form, form_push), destello y cae.
