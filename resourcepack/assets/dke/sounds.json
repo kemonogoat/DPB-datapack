@@ -606,7 +606,7 @@
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/sof_theme_loop",
+        "name": "dke:music/01_set_of_fools/welcome",
         "stream": true
       }
     ]
@@ -2472,92 +2472,47 @@
       }
     ]
   },
-  "music.sof_w3_intro": {
+  "music.sof_r13": {
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/raid/w3_intro",
+        "name": "dke:music/01_set_of_fools/raid/r13_theme",
         "stream": true
       }
     ]
   },
-  "music.sof_w3": {
+  "music.sof_r46_intro": {
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/raid/w3_theme",
+        "name": "dke:music/01_set_of_fools/raid/r46_intro",
         "stream": true
       }
     ]
   },
-  "music.sof_w4_intro": {
+  "music.sof_r45": {
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/raid/w4_intro",
+        "name": "dke:music/01_set_of_fools/raid/r45_theme",
         "stream": true
       }
     ]
   },
-  "music.sof_w4": {
+  "music.sof_brk": {
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/raid/w4_theme",
+        "name": "dke:music/01_set_of_fools/raid/break",
         "stream": true
       }
     ]
   },
-  "music.sof_w5_intro": {
+  "music.sof_r67": {
     "category": "music",
     "sounds": [
       {
-        "name": "dke:music/01_set_of_fools/raid/w5_intro",
-        "stream": true
-      }
-    ]
-  },
-  "music.sof_w5": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/01_set_of_fools/raid/w5_theme",
-        "stream": true
-      }
-    ]
-  },
-  "music.sof_w6_intro": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/01_set_of_fools/raid/w6_intro",
-        "stream": true
-      }
-    ]
-  },
-  "music.sof_w6": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/01_set_of_fools/raid/w6_theme",
-        "stream": true
-      }
-    ]
-  },
-  "music.sof_w7_intro": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/01_set_of_fools/raid/w7_intro",
-        "stream": true
-      }
-    ]
-  },
-  "music.sof_w7": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/01_set_of_fools/raid/w7_theme",
+        "name": "dke:music/01_set_of_fools/raid/r67_theme",
         "stream": true
       }
     ]

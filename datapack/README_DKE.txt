@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v159 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v160 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v160]
+- Set of Fools, musica nueva: welcome sustituye al tema de Set of Fools (antes de la raid). Oleadas 1-3: raid 1-3 theme (tambien en sus descansos). Oleada 4: intro 4-6 + 4-5 raid theme; la 5 empieza sin descanso al acabar la 4. Descanso tras la 5: break before final waves. Oleada 6: intro 4-6 + finals raids theme; la 7 sin descanso; sigue con las torres. Al destruirlas: outro nuevo (raid end) y silencio. music/rm_go, rm_keep nuevas; rm_set, rm_rest, rm_len, rm_set9, rm_stop, p1m_start cambiadas. Borrados los temas/intros v154 de las oleadas 3-7.
+- Intro de la Chaos Prison rehecha: sin perlas. Ojo de ender en el centro (p1s/eye_*): hay que golpearlo o dispararle (interaccion + shulker invisible, advancement dke:p1s_eye_hit). Aparecen un warden (torre este) y un wither (torre oeste) que flotan; se les sacan el fragmento de eco y la estrella (p1s/mb_*, ex_*), que hacen una espiral larga (unas 7 vueltas, de 30 a 1,5 bloques) alrededor del ojo mientras sube y crece (sp_*); se funden, el ojo se rompe y se abre el gateway (to_s4, s4). Sonidos warden.listening/roar y wither.ambient mantenidos.
 
 [Ultimate v159]
 - Set of Fools: en cada descanso (tras las oleadas 2-6, con el shulker) suena en bucle la intro de la oleada siguiente y se corta al empezar la oleada, que entra directo con su tema (music/rm_rest generico, rm_set siempre al tema). Oleadas 1-2 siguen con el tema de Set of Fools.
@@ -12,6 +16,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v156]
 - Nuevo comando /function dke:force/wave_skip: salta la oleada actual de Set of Fools (quita sus mobs sin botin y la cola; en un descanso empieza ya la siguiente). En la oleada 7, o con la raid superada, ademas rompe los 4 cristales: outro, perlas, portal e intro de la Chaos Prison. Nuevas: force/ws_rest, ws_last, ws_crystals.
-
-[Ultimate v155]
-- Set of Fools, oleadas: los mobs salen de 1 en 1 cada 0,5 s (cola raid/put -> q_tick -> put_now); cada uno con rayo de particulas que cae del cielo y sonido vanilla en capas (sp_fx, sp_tick, sp_hit). Descansos (tambien antes de la oleada 1): bola de fuego de ghast en el centro; al dispararle empieza la siguiente oleada, si no, espera indefinida (fb_*, advancement dke:raid_fb_hit). Tras la oleada 7 los 4 cristales brillan en blanco y la barra los cuenta; sigue el tema de la oleada 7. Al romperlos: outro + cada torre lanza una perla de ender (sprite 2D girando, p1s/pl_*) que flota en el centro y explota con el ojo; se abre un portal morado y el dragon baja por el hasta empezar la Chaos Prison (p1s/s4, gw_*, dsc_*). Torres de Set of Fools cada 17 s ($tcv 340).

@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [ { "condition": "minecraft:entity_properties", "entity": "this", "predicate": { "nbt": "{Tags:[\"dke.p1eh\"]}" } } ]
+      }
+    }
+  },
+  "rewards": { "function": "dke:p1s/eye_hit" }
+}

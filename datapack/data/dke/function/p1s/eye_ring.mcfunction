@@ -1,0 +1,15 @@
+# Ultimate v160: anillo morado alrededor del ojo y pulso sonoro / ejecutor: ojo dke.p1star / forzar: automatico (eye_fx)
+execute rotated 0 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 30 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 60 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 90 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 120 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 150 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 180 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 210 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 240 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 270 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 300 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+execute rotated 330 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:1.8} ^ ^ ^3 0 0 0 0 1 force @a[distance=..200]
+particle minecraft:reverse_portal ~ ~ ~ 0.2 0.2 0.2 0.8 30 force @a[distance=..200]
+playsound minecraft:block.beacon.ambient hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.6 0.3

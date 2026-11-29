@@ -31,5 +31,5 @@ execute if score $f dke.raid matches 1 run title @a[predicate=dke:dragon_lair] a
 execute if score $f dke.raid matches 2 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: ESTE","color":"red"}
 execute if score $f dke.raid matches 3 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: OESTE","color":"red"}
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1.2
-# Ultimate v154: desde la oleada 3 cada oleada tiene su intro + tema (corte directo; p1_pre suena solo en las oleadas 1-2) / ejecutor: servidor / forzar: function dke:raid/next
+# Ultimate v160: musica de la oleada (music/rm_set: tema 1-3; intro 4-6 + tema 4-5 en la 4; intro 4-6 + finals en la 6) / ejecutor: servidor / forzar: function dke:raid/next
 function dke:music/rm_set

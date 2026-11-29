@@ -5,10 +5,13 @@ execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] subtitle {"text":"superada","color":"gray"}
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] title [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7","color":"gold"}]
 execute if score $rw dke.raid matches 7.. run return run function dke:raid/victory
+# Ultimate v160: sin descanso tras las oleadas 4 y 6: la 5 y la 7 empiezan en el tick siguiente ($rt 1); la musica sigue sin cortarse / ejecutor: servidor (raid/run) / forzar: function dke:raid/cleared
+execute if score $rw dke.raid matches 4 run return run scoreboard players set $rt dke.raid 1
+execute if score $rw dke.raid matches 6 run return run scoreboard players set $rt dke.raid 1
 # Ultimate v157: descanso indefinido: aparece el shulker en el centro; la oleada siguiente empieza al golpearlo o dispararle (fb_tick/fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
 scoreboard players set $rt dke.raid -2
 function dke:raid/fb_spawn
-# Ultimate v159: en cada descanso (tras las oleadas 2-6) suena en bucle la intro de la oleada siguiente / ejecutor: servidor / forzar: function dke:raid/cleared
+# Ultimate v160: descansos tras las oleadas 1, 2, 3 (sigue el tema 1-3) y 5 (break before final waves, music/rm_rest) / ejecutor: servidor / forzar: function dke:raid/cleared
 function dke:music/rm_rest
 # v362: descansos largos para que suenen las intros: 3->4 = fade de Set of Fools (max 5 s) + intro de 8 s; 5->6 = intro de 8 s
 # v362: oscuridad solo durante el descanso; el efecto se desvanece justo despues de empezar la siguiente oleada

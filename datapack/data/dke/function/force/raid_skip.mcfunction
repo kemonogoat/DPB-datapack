@@ -4,5 +4,5 @@ scoreboard players set $rw dke.raid 7
 execute as @e[tag=dke.raider] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[tag=dke.raider]
 function dke:raid/victory
-# Ultimate v155: al saltar la raid suena la musica de la oleada 7 (intro + tema) hasta romper los cristales / ejecutor: jugador / forzar: function dke:force/raid_skip
+# Ultimate v155: al saltar la raid suena la musica de la oleada 7 (Ultimate v160: tema finals) hasta romper los cristales / ejecutor: jugador / forzar: function dke:force/raid_skip
 function dke:music/rm_set

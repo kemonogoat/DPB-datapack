@@ -1,12 +1,7 @@
-# Ultimate v154: para toda la musica de la raid de Set of Fools (intros y temas de las oleadas 3-7 y outro) / ejecutor: jugador (@s) / forzar: execute as @a run function dke:music/rm_stop
-stopsound @s * dke:music.sof_w3_intro
-stopsound @s * dke:music.sof_w4_intro
-stopsound @s * dke:music.sof_w5_intro
-stopsound @s * dke:music.sof_w6_intro
-stopsound @s * dke:music.sof_w7_intro
-stopsound @s * dke:music.sof_w3
-stopsound @s * dke:music.sof_w4
-stopsound @s * dke:music.sof_w5
-stopsound @s * dke:music.sof_w6
-stopsound @s * dke:music.sof_w7
+# Ultimate v160: para toda la musica de la raid de Set of Fools (intro 4-6, temas 1-3/4-5/finals, break y outro) / ejecutor: jugador (@s) / forzar: execute as @a run function dke:music/rm_stop
+stopsound @s * dke:music.sof_r46_intro
+stopsound @s * dke:music.sof_r13
+stopsound @s * dke:music.sof_r45
+stopsound @s * dke:music.sof_brk
+stopsound @s * dke:music.sof_r67
 stopsound @s * dke:music.sof_outro
