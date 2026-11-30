@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v161 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v162 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v162]
+- Musica ambiente del End (fuera de la pelea): welcome sustituye a ascent (borrados ascent y ascent_in del resourcepack). Al empezar la pelea welcome sigue sin cortarse ni reiniciarse (el ambiente pasa su inicio a la musica de Set of Fools) y suena hasta que empieza la oleada 1, donde entra el tema 1-3. Cambiadas: music/amb_start, amb_in, amb_player, amb_leave, ambient_off, p1s/begin, compat/phase_clean_soft.
 
 [Ultimate v161]
 - Arreglo: el tema de las oleadas 1-3 (y break before final waves) no sonaba: music/rm_go paraba con stopsound el mismo tema que lanzaba en ese tick. Ahora solo para los demas.
@@ -13,6 +16,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v158]
 - Set of Fools: la intro de la oleada 3 ya no suena al empezar la oleada 3: suena en bucle en el descanso tras la oleada 2 (con el shulker) hasta que se le golpea; la oleada 3 empieza directo con su tema (music/rm_rest, rm_len, $pmn 7). El shulker del descanso acepta cualquier golpe de un jugador, cuerpo a cuerpo o a distancia (advancement dke:raid_fb_hit sin filtro de dano).
-
-[Ultimate v157]
-- Set of Fools: el descanso entre oleadas usa un shulker brillante en el centro (como el del inicio, "Siguiente oleada") en vez de la bola de fuego de ghast: acepta flechas (advancement dke:raid_fb_hit) y golpes cuerpo a cuerpo (fb_tick, jugador a 7 bloques o menos). La 1a oleada vuelve a empezar sola a los 5 s. Nueva: raid/fb_go; cambiadas fb_spawn, fb_tick, fb_hit, fb_kill, start.

@@ -1,22 +1,4 @@
 {
-  "music.ascent_in": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/00_antes_de_la_pelea/ascent_fade_in",
-        "stream": true
-      }
-    ]
-  },
-  "music.ascent": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "dke:music/00_antes_de_la_pelea/ascent_loop",
-        "stream": true
-      }
-    ]
-  },
   "music.pf_0": {
     "category": "music",
     "sounds": [

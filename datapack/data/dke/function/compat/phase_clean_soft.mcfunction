@@ -14,8 +14,6 @@ kill @e[type=minecraft:marker,tag=dke.chg.fire]
 tag @a remove dke.pfd
 # Ultimate v154: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
 execute as @a run function dke:music/rm_stop
-stopsound @a * dke:music.ascent
-stopsound @a * dke:music.ascent_in
 stopsound @a * dke:music.inter
 stopsound @a * dke:music.trial_intro
 stopsound @a * dke:music.trial_fase
