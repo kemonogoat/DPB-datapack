@@ -1,0 +1,178 @@
+# Proyecto Dragon Prime Battle: datapack del Ender Dragon (antes DKE + True Ending + Ender Attacks "Ultimate")
+
+## Reglas del usuario (siempre)
+- **Respuestas cortas.**
+- **Antes de escribir código de más de 2 puntos:** decir qué se entendió y esperar confirmación.
+- **Log:** después de cada cambio, actualizar `README_DKE.txt` dejando solo los **últimos 5 cambios**. Subir la versión ("Ultimate vNN") en `pack.mcmeta` y en el README.
+- **Comentarios:** cada función nueva o cambiada lleva `# Ultimate vNN: qué hace / ejecutor / cómo forzarla`.
+- **Al terminar:** contar solo lo que se hizo.
+- **Ataques nuevos:** no poner avisos en la barra de acción (actionbar/hotbar) salvo que se pida.
+- **GitHub (proyecto compartido):** cada avance se sube a `kemonogoat/DPB-datapack` con el datapack (`datapack/`) y el resourcepack (`resourcepack/` = EPB Resources). Clon de trabajo en el scratchpad; `gh` está en `~/.local/bin/gh` (cuenta Alined-henaid). Rama + pull request contra `main` (no hacer merge).
+- **Siempre comprobar GitHub:** al empezar y antes de cada push, `git fetch` y mirar si `origin/main` o la rama `ultimate-v126` tienen commits nuevos del otro colaborador.
+- **Nueva conversacion:** si aun no se ha hecho en esa conversacion, analizar el datapack (estructura, version, analizador `an.py`/`val.py`) antes de cambiar nada.
+- **Antes de terminar una conversacion:** subir siempre la version actual a GitHub.
+- **Releases:** con cada version subida, `INSTALL=0 bash build.sh vNNN` en el clon y `gh release create vNNN dist/DPB-datapack.zip dist/DPB-resources.zip --target ultimate-v126`: siempre el datapack junto con sus resourcepacks. Descripcion: nombre del autor de la(s) version(es) (autor de los commits, ahora Alined-henaid) y lo que se hizo en cada version desde la release anterior. Luego borrar la release anterior (`gh release delete <v> --yes --cleanup-tag`): solo queda la ultima.
+
+## PRIMERA VEZ: instalación (hacer esto antes de cualquier otra cosa)
+1. **Buscar la instancia de Minecraft 1.21.1 con NeoForge.**
+   - Carpetas típicas:
+     - Linux: `~/.minecraft`, `~/.local/share/PrismLauncher/instances/*/minecraft`, `~/.var/app/*/data/*/instances/*` y `~/.local/share/ModrinthApp/profiles/*`.
+     - Windows: `%APPDATA%\.minecraft`, `%APPDATA%\PrismLauncher\instances\*\minecraft`, `%APPDATA%\ModrinthApp\profiles\*` y CurseForge `~\curseforge\minecraft\Instances\*`.
+   - Una instancia es válida si tiene `mods/` con un mod de **Illager Invasion** y otro de **Mutant Monsters**.
+   - Si hay varias, preguntar al usuario.
+2. **Listar los mundos** de `saves/` y **preguntar en cuál** se instala.
+3. **Guardar las rutas** confirmadas en la sección "Rutas" de este archivo (abajo).
+4. **Instalar desde `paquetes/`** (descomprimido, para poder editarlo):
+   - `DKE_TrueEnding_Ultimate_v88.zip` → `<mundo>/datapacks/DKE_TrueEnding_Ultimate/`. Antes, quitar o renombrar a `.bak` cualquier versión anterior de DKE que esté en `datapacks/`.
+   - Los 3 resourcepacks → `<instancia>/resourcepacks/<nombre sin .zip>/`. Primero sacar las versiones anteriores a `resourcepacks/_old/`.
+   - `qte_engine-0.4.22.jar` → `<instancia>/mods/`.
+5. **Activar git** en la carpeta del datapack: `git init`, `.gitignore` vacío y un primer commit "Ultimate v88 (base)".
+   - Hacer un commit por cada versión: así se puede volver atrás.
+6. **Pedirle al usuario que pruebe:** abrir el mundo, ejecutar `/reload`, activar los resourcepacks en Opciones, y `/function dke:force/cp/all_t`.
+
+## Rutas (se rellena en el paso 3)
+- Instancia: `/home/alined/.local/share/PrismLauncher/instances/ender prime/minecraft`
+- Mundo: `/home/alined/.local/share/PrismLauncher/instances/ender prime/minecraft/saves/ender dragon test`
+- Datapack (carpeta de trabajo): `/home/alined/.local/share/PrismLauncher/instances/ender prime/minecraft/saves/ender dragon test/datapacks/Dragon Prime Battle`
+- Resourcepack: `EPB Resources` (unico; los 3 DKE v359 viejos estan en `resourcepacks/_old/`)
+- Resourcepacks: `/home/alined/.local/share/PrismLauncher/instances/ender prime/minecraft/resourcepacks`
+- Mods: `/home/alined/.local/share/PrismLauncher/instances/ender prime/minecraft/mods`
+
+## Qué es cada cosa
+- **Datapack** (pack_format 48, MC 1.21.1 NeoForge). Namespaces: `dke` (principal; desde v138 incluye ENDER GRID / BILINEAR / TRILINEAR BOUNCING en `dke:grid|bilinear|trilinear/*`, antes `ender_attacks`), `true_ending` (TRU.E), `tornado`.
+- **Mods necesarios:** Illager Invasion (`illagerinvasion:*`), Mutant Monsters y, opcionalmente, `qte_engine`. Texturas del dragón por nombre con OptiFine CEM / ETF.
+- **Resourcepack `EPB Resources`** (Ender Prime Battle, pack_format 34): junta los 3 DKE v359 (v125). Mismas IDs de sonido y `custom_model_data`; rutas nuevas:
+  - musica en `assets/dke/sounds/music/00_antes_de_la_pelea`, `01_set_of_fools`, `02_chaos_prison`, `03_interludio`, `04_ender_dragon_prime`, `05_chimera_blaze` (fades en `fade_out/`);
+  - efectos con prefijo `sfx/` (ej. `dke:sfx/fx/blast/...`); modelos de `dke_ebl`/`dke_rayo`/`dke_wings`/`ender_attacks` pasan a `dke:item/<grupo>/`.
+  - Sonido nuevo: `.ogg` en `assets/dke/sounds/sfx/...` y su evento en `assets/dke/sounds.json`.
+  - Los 340 eventos `dke:*` que usa el datapack existen.
+  - 11 valores de `custom_model_data` del DKE original no tienen modelo (se ven como el ítem vanilla).
+
+## Flujo de la pelea (`dke.phase`)
+- **Inicio:** hay un shulker brillante en el centro; disparándole empieza la pelea (`p1s/gate_*`).
+- **0 "¿?" / Set of Fools:**
+  - el dragón está oculto a y=-50;
+  - los 4 cristales lanzan ataques de torre;
+  - hay un anillo de fuego morado y una raid de 7 oleadas;
+  - después hay que romper los cristales (`p1s/s1`). Aparece un ojo de ender en el centro que hay que golpear o disparar (`p1s/s2`); luego warden y wither, espiral del fragmento y la estrella (`p1s/s3`), gateway y bajada del dragón (`p1s/s4`) y `chaos_begin`.
+- **1 Chaos Prison (1024 HP):**
+  - el dragón está fijo en el centro, a 12 bloques del suelo, dentro de un cubo de partículas;
+  - es invulnerable mientras queden cristales;
+  - a 512 HP se libera (tag `dke.freed`) y hay una pausa global de 71 ticks (`pz/*`);
+  - a 60 HP empieza la secuencia del huevo y el monólogo (`compat/seq_run`).
+- **3 Ender Dragon Prime (1024 HP):**
+  - planificador `p2/sched` + `p2/sq_pick` (bolsa de `$pk dke.sq` en 1..31, interruptores `$p2xxx dke.compat`, usados `$uxxx dke.sq`, permisos `p2/sq_allow`);
+  - FURIOUS al romper un cristal, DEATHSTRIKE al 66 % y al 33 %;
+  - las torres usan el mismo sistema que Chaos Prison (`f1/prime_towers` → `f1/towers`).
+- **4 The Final Roar:** al perder el tótem, 100 s invulnerable con ataques en cadena; luego se posa, se carga y muere solo (`compat/final_death`).
+
+## Sistemas clave
+- **Encendido (v138):** el unico tick es `dke:gate/tick`: apagado hasta que un jugador entra al End (`$on dke.gate`, a mano `dke:gate/on`/`off`). Modo reposo: `$idl dke.gate` > 1200 ticks sin dragon/Set of Fools/respawn -> `$run dke.gate`=1 solo 1 tick/s; los bucles de efectos sobrantes de `compat/phase_tick` y `p2/tick` llevan `if score $run dke.gate matches 1`.
+- **Tick:** `pz/g_*` filtra los ticks (pausa global si `$pz dke.compat ≥ 1`). `compat/phase_tick` **nunca se pausa** y coordina todo. `compat/phase_pin` va después de TRU.E y fuerza invulnerabilidad, posición y `DragonPhase`.
+- **Chaos Prison** (`dke:f1/*`, ejecutor: dragón):
+  - ciclo `f1/cycle`: `$a` es el ataque, `$t` el tick y `$c` la espera;
+  - despachador `f1/atk_tick`; cada ataque termina con `f1/atk_end`;
+  - lista sin repeticiones `f1/pick` (+ `pick_cnt`, `pick_rnd`, `pick_take`, `pick_reset`). Ids: 1–19 sin el 9.
+- **Torres** (ejecutor: cristal con `dke.f1tower`):
+  - `f1/towers` usa `$ta` (ataque), `$tt` (tick) y `$tc` (espera); despachador `f1/tower_tick`; cada ataque termina con `f1/tower_end`;
+  - lista `f1/tpick`. t1–t31 válidos; t17 solo en Set of Fools; t21, t24–t31 nunca en Set of Fools. t31 (cristal láser, `f1/lc_*`) usa el láser de TRU.E (`true_ending:boss/laser/init`); su cristal lleva `dke.f1lc` y no cuenta como torre.
+- **Golpe de los ataques nuevos:** `dke:f1/cph {d:N}` (magia, enfriamiento de 1 s, objetivo `dke.f1cd`).
+- **Rayo de cristal:** el formato 1.21.1 es `beam_target:[I;x,y,z]`, y **no se puede borrar**. Para "apagarlo" se usa `f1/beam_park` (apunta al propio cristal); para apuntarlo, `f1/beam_to`.
+- **Pillager de ballesta (t20):** sin IA, dispara flechas Power 2 por script cada `$pfr dke.f1` ticks.
+- **Barras de vida:** `$barm dke.compat` 0 auto / 1 on / 2 off (`dke:bars/toggle`, `on`, `off`, `auto`).
+
+## Comandos de prueba
+- **Modo test (v117):** `/function dke:test/on` / `test/off` / `test/toggle`: sin ataques automaticos del dragon ni de las torres; los `force/*` siguen.
+- **Chaos Prison:**
+  - `/function dke:force/cp/a<N>` (dragón) y `/function dke:force/cp/t<N>` (torres);
+  - `dke:force/cp/all_a` y `dke:force/cp/all_t` lanzan todos en orden;
+  - `dke:force/cp/stop` detiene la prueba.
+- **Prime:** `dke:p2/skip` salta a Prime. METEOR BURST (`dke:mb/*`, id 28, magical fire charges que dejan magic fire 5x5): `dke:force/meteor_burst`. RAIN AMETHYST (`dke:ra/*`, id 29): `dke:force/rain_amethyst`. También `dke:force/<ataque>` (por ejemplo `furious_virtue_v`, `deathstrike`), `dke:force/raid_skip` y `dke:force/wave_skip` (v156: salta la oleada/descanso actual de Set of Fools; en la 7 o con la raid superada rompe los cristales).
+
+## Trampas conocidas (1.21.1)
+- **`anchored eyes`:** se aplica a **cada** `^` posterior, también dentro de funciones llamadas. Hay que volver a `anchored feet` antes de avanzar en un rayo.
+- **`tp`** sobre un proyectil anula su velocidad vertical: primero `tp` (rotación) y luego `Motion`.
+- **Macros:** las líneas con `$(x)` empiezan por `$`. `random value a..b` exige a < b.
+- **Partículas:** `dust{color:[r,g,b],scale:s}`, `block{block_state:"..."}`.
+- **Atributos:** `attribute @s minecraft:generic.<attr> modifier add <id> <valor> add_multiplied_total`.
+- **Sonidos:** los eventos nuevos se añaden en `EPB Resources/assets/dke/sounds.json`, con el `.ogg` en `assets/dke/sounds/sfx/...`.
+- **Musica:** usar `predicate=dke:music_zone` (±192), no `dragon_lair`; nunca `stopsound X` + `playsound X` en el mismo tick.
+
+## Estado actual (para seguir en otra conversacion)
+- Ultima version: **Ultimate v161** (todo en el PR #1, rama `ultimate-v126` de `kemonogoat/DPB-datapack`; clon de trabajo en el scratchpad `repo/`, si se borro volver a clonar).
+- Desde v138 la rama incluye `main` (renombrado del otro colaborador): en GitHub los packs se llaman **DPB-datapack** / **DPB-resources** (`build.sh` crea `DPB-datapack.zip` y `DPB-resources.zip`). Las carpetas locales siguen siendo `Dragon Prime Battle` y `EPB Resources`. Antes de cada push, `git fetch` y juntar `origin/main` si tiene commits nuevos.
+- Al publicar: `rsync` del datapack a `datapack/` y, si cambian sonidos o modelos, de `EPB Resources` a `resourcepack/`; commit como Alined-henaid y push a la misma rama.
+- **SOUL DRILL** (`dke:sd/*`, id 31 en `p2/sq_pick`, `$p2sd dke.compat`, `$usdr dke.sq` (v138; `$usd` es de SUPER DIVE), forzar `dke:force/soul_drill`):
+  - fases `$ph dke.sd`: 1 esfera vuela de la boca (`sd/orb_fly`) -> 4 los 81 bloques llegan de 24 bloques y se juntan (`sd/form`, `form_push`, 24 ticks) -> 2 cae a 75 grados (`sd/fall`) -> 3 taladra 400 ticks y se hunde hasta desaparecer (`sd/drill`);
+  - marcadores: `dke.sd.c` centro (rotado: `^z` = eje hacia la punta, punta en `^ ^ ^12.9`), `dke.sd.s` esfera, `dke.sd.g` suelo, `dke.sd.k` punta de grieta, `dke.sd.pt` jugador, `dke.sd.gw` rayos, `dke.sd.fb` bloques de suelo;
+  - bloques `dke.sd.b` con capas `dke.sd.l0..l6` (solo la punta `l6` brilla), giro por fotogramas `$f/$fa/$fb` + `sd/b/<id>`;
+  - extras v135: `heat`, `sp_*`, `rg_*`, `quake`/`q_tick`, `spark`, `gw_ring`, `ch_tick`, `pulse`, final `x_tick`; sonidos propios `dke:fx.sd.drill` y `dke:fx.sd.pulse`;
+  - `sd/stop` es el gancho para el futuro QTE que quitara el taladro antes de tiempo.
+- Validador: `an.py`/`val.py` ya no existen; hay uno simple en `scratchpad/s/val.py` (si se borro, rehacerlo: referencias `function`, lineas con `$(` sin `$`, JSON). Sus avisos en `bilinear|trilinear/mat*`, `raid/sk`, `qte/sword_w_retry`, `free_fx_*`, `clip_*` son falsos positivos. Si el juego no carga una funcion, mirar `logs/latest.log` ("Failed to load function"); el estado de los scores se puede leer de `saves/<mundo>/data/scoreboard.dat` (lector `scratchpad/s/nbt.py`).
+- Siguiente paso: llevar el QTE a SOUL DRILL (`sd/stop`); sonido custom `dke:fx.ebl.parry`; opcional: espada del castigo (`ebl/q_pen`) que crezca girando; preguntar si borrar `LOG_v116.md`, `LOG_ARREGLOS_v116.md` y `v115_a_v116_datapack.patch` del repo. Release actual en GitHub: v161 (unica).
+- **Resumen de la conversacion v160-v161 (Set of Fools, 28-11-2026):**
+  - Musica (archivos fuente en la carpeta del escritorio `efectos de sonido`): `EPB Resources/assets/dke/sounds/music/01_set_of_fools/welcome.ogg` (evento `dke:music.p1_pre`, 6851 ticks) y `raid/r13_theme` (`sof_r13`, 1610), `r46_intro` (`sof_r46_intro`, 160), `r45_theme` (`sof_r45`, 4480), `break` (`sof_brk`, 668), `r67_theme` (`sof_r67`, 5120), `sof_outro` (raid end, 942). Los temas v154 de las oleadas 3-7 estan borrados. `fade_out/` (fade del tema viejo, `pf_*`) queda sin uso.
+  - Flujo: welcome antes de la raid ($pmn 1) -> oleadas 1-3 y sus descansos = tema 1-3 -> oleada 4 = intro 4-6 + tema 4-5 -> la 5 sin descanso -> descanso tras la 5 = break -> oleada 6 = intro 4-6 + finals -> la 7 sin descanso, sigue con las torres -> al destruirlas outro y silencio (welcome no vuelve).
+  - Codigo: `music/rm_set` (desde `raid/next`), `rm_keep {t}`, `rm_go {t,i}` (pista `$rmw` 1 tema 1-3, 2 tema 4-5, 3 break, 4 finals; i=1 intro: `$pmn` 5 -> `rm_adv` -> 6), `rm_rest` (solo tras la 5), `rm_len`, `rm_set9` (outro, `$pmn` 9), `rm_stop`. Sin descanso tras las oleadas 4 y 6 en `raid/cleared` ($rt 1). Regla: `rm_go` nunca hace stopsound del tema que lanza.
+  - Intro de la Chaos Prison: `raid/victory` guarda las torres este/oeste (`dke.ptw1`/`dke.ptw3`) -> `p1s/to_s2` outro + ojo (`eye_spawn`, `eye_at`: display `dke.p1star`, shulker invisible `dke.p1eh`, interaccion `dke.p1ei`, texto `dke.p1et`, advancement `dke:p1s_eye_hit`) -> `eye_go` -> `s3` 380 ticks: warden `dke.p1wd` y wither `dke.p1wt` flotan (`mb_spawn`, `mb_rise`, `mb_fx`, `mb_gone`), se les saca el fragmento (`ex_warden`, t40) y la estrella (`ex_wither`, t50) (`ex_go`, `ex_tp`, `ex_fx`), espiral de 30 a 1,5 bloques y ~7 vueltas (`sp_init`, `sp_one`, `sp_step`, `sp_move`, `sp_tp`; scores `dke.sxa`/`dke.sxh`), el ojo sube y crece (`eye_up`, `eye_fx`, `eye_ring`), `sting` t358, `orb_merge` t378, `to_s4` t380 (gateway, `s4`). Perlas (`pl_*`) y la caida vieja del ojo (`orb_*`, `to_s3`) borradas. El wither muestra su barra de jefe unos segundos (vanilla).
+  - v161 (sin probar): arreglado el tema 1-3, que no sonaba (stopsound del mismo tema en el tick). Todo v160/v161 sin probar en el juego: preguntar al usuario como va.
+  - Comando de prueba: `/function dke:force/wave_skip` (salta oleada o descanso; en la 7 rompe los cristales).
+- **Sonido custom pendiente:** `dke:fx.ebl.parry` (bloqueo de espadas) -> `.ogg` en `EPB Resources/assets/dke/sounds/sfx/fx/ebl/` + evento en `sounds.json`; luego cambiar `ebl/parry_fx` (ahora sonidos vanilla).
+
+## Pendiente
+- Ver `SPEC_Prime_ataques_y_QTE.md`: ataques nuevos de Prime (Tiempo detenido, Parry, Punto débil, Eco, Mirada, Fractura, Intercambio) y la integración del mod QTE.
+- El minijefe Chimera Blaze (`dke:cb/*`) está sin terminar: no tocarlo salvo que lo pidan.
+- Ataques nuevos de Chaos Prison: quitados en v89 para rehacerlos.
+- v100–v105: BLAST mejorado (terminado, estilo de referencia para el resto de Prime) (una figura por ronda: `lzr/f_tri_0..19`, `f_sq_0..19`, `f_hex_0..39`, `breath`, `collapse`, `fray`, `impact`; sonidos `dke:fx.blast.*` en `assets/dke/sounds/fx/blast/`, hechos con ffmpeg a partir de sonidos vanilla del índice 17 de Prism y del resourcepack).
+- v161 sin probar en el juego: arreglo: `music/rm_go` ya no hace stopsound del tema que lanza (el tema 1-3 no sonaba).
+- v160 sin probar en el juego (salvo el tema 1-3, que fallaba): musica nueva de Set of Fools (pistas en `EPB Resources/.../01_set_of_fools/welcome.ogg` y `raid/r13_theme|r46_intro|r45_theme|break|r67_theme|sof_outro.ogg`; eventos `dke:music.p1_pre` (= welcome), `sof_r13`, `sof_r46_intro`, `sof_r45`, `sof_brk`, `sof_r67`, `sof_outro`). Pistas `$rmw` 1 tema 1-3, 2 tema 4-5, 3 break, 4 finals; `music/rm_go {t,i}` (i=1 intro 4-6 160 ticks, `$pmn` 5 -> 6), `rm_keep {t}`; descansos solo tras 1, 2, 3 y 5 (4->5 y 6->7 sin descanso, `raid/cleared`); outro 942 ticks y silencio. Intro de la Chaos Prison: `p1s/to_s2` -> ojo golpeable (`eye_*`, shulker invisible `dke.p1eh` + interaccion `dke.p1ei`, advancement `dke:p1s_eye_hit`) -> `s3` 380 ticks: warden `dke.p1wd` (torre este `dke.ptw1`) y wither `dke.p1wt` (oeste `dke.ptw3`) (`mb_*`), extraccion (`ex_*`), espiral (`sp_*`, scores `dke.sxa`/`dke.sxh`), `to_s4` gateway. Perlas borradas. Validador simple en `scratchpad/s/val.py` (`an.py`/`val.py` ya no existen).
+- v159 (reemplazado por v160): en cada descanso (tras oleadas 2-6) suena en bucle la intro de la oleada siguiente (`music/rm_rest`, `$pmn` 7, `$rmw`=$rw+1); al empezar la oleada `rm_set` corta directo a su tema ($pmn 6). `$pmn` 5 (intro al empezar) ya no se usa.
+- v158 sin probar en el juego: intro de la oleada 3 en bucle en el descanso tras la oleada 2 (`music/rm_rest`, `$pmn` 7, `rm_len`); oleada 3 empieza con su tema ($pmn 6 directo en `rm_set`); oleadas 4-7 siguen con intro al empezar. Advancement `dke:raid_fb_hit` sin filtro de dano (cuerpo a cuerpo y distancia).
+- v157 sin probar en el juego: descansos de la raid con shulker `dke.rfb` (como el del inicio; flechas por `dke:raid_fb_hit`, cuerpo a cuerpo por vida en `fb_tick` con jugador a <=7; `raid/fb_go`), sustituye a la bola de fuego de v155 (que fallaba); la 1a oleada empieza sola ($rt 100).
+- v156 sin probar en el juego: `dke:force/wave_skip` (+ `ws_rest`, `ws_last`, `ws_crystals`).
+- v155 sin probar en el juego: oleadas de Set of Fools: cola `storage dke:raid q` (`raid/put` encola, `q_tick` saca 1 cada 10 ticks a `put_now`, `$rq` pendientes); rayo + sonido `raid/sp_fx|sp_tick|sp_hit` (marcador `dke.rsb`); descanso `$rt -2` con bola de fuego (`raid/fb_*`, slime invisible `dke.rfb` + display `dke.rfbd`, advancement `dke:raid_fb_hit`); tras la oleada 7 cristales con glow y barra (`raid/victory`, `raid/tick`), marcadores de torre `dke.rpl`; `p1s/to_s2` outro + perlas (`p1s/pl_*`, `dke.rpe`); `to_s4` explotan y portal `dke.p1gw`; etapa `$p1s 4` (`p1s/s4`, `gw_fx`, `dsc_start`, `dsc_end`; tag `dke.p1dsc` excluido en `phase_pin`). Torres de Set of Fools `$tcv` 340.
+- v154 sin probar en el juego: musica nueva de la raid de Set of Fools: `p1_pre` solo oleadas 1-2; oleadas 3-7 intro + tema en bucle (`music/rm_set` desde `raid/next`, `$pmn` 5 intro / 6 tema, oleada en `$rmw`, duraciones `$pmiN`/`$pmtN`), outro `rm_set9` al ganar; parar con `music/rm_stop`. Borrados `rf_*`, `rm_set5/7` y los clips `rf_N`. El fade `pf_*` de `p1_pre` queda sin uso. Mas adelante el usuario pedira cambios grandes en Set of Fools (agilizar descansos/intros).
+- v153 probado y bien en el juego: hacha clavada con el giro del lanzamiento; el hacha clavada esta en C (translation en el modelo).
+- v152 probado y bien en el juego: ENDER BLADE: espadas que crecen girando (`ebl/sg_*`, tambien el tajo sorpresa `x_sgt`) y hacha lanzada por el dragon en arco (`ebl/axe_a`, `axe_t`, `ath_one`).
+- v151 probado y bien en el juego: castigo del hacha: 4 s desde el clic para sacarla (`dke.ebqw`, `ebl/q_wtime`); si no, `ebl/q_pen` (tajo imbloqueable 15 + empujon, solo a quien hizo clic).
+- v150 probado y bien en el juego: texto "CLICK DERECHO!" sobre el hacha clavada (`dke.ebq.txt`) e inicio del QTE con clic derecho (`dke.ebq.int`, `ebl/q_click`, `q_rm`).
+- v149 probado y bien en el juego: glow del hacha clavada cada 4 ticks.
+- v148 probado y bien en el juego: QTE de ENDER BLADE rehecho: sin QTE en el ataque; hacha clavada `dke.ebq` (glow negro/rojo, `ebl/q_axe`) -> acercarse -> mash W 3 s (`dke_ebl_w`, reintento `q_w_retry`) con inmunidad (resistencia 5, `q_done` la quita) -> hacha voladora con tajo sorpresa (`x_sq` tick 8, `x_slash` tick 18; fallo `x_cut`: dano 15 + cargas de viento, `dke.ebx.nt`) -> lanzar (`x_q`). Enlace jugador-hacha `dke.ebqi`; jugador `dke.ebq.p` / `dke.ebq.b`.
+- v147 sin probar en el juego: volcan de particulas en el impacto del hacha de ENDER BLADE (`ebl/vol`, $t 160..180; particulas `item` con count 0 = velocidad exacta y gravedad).
+- v146 sin probar en el juego: espada bloqueada expulsada girando y clavada (`ebl/sb_fly`, `sb_land`, `sb_stuck`).
+- v145 sin probar en el juego: ENDER BLADE: espada bloqueada animada (`ebl/blk_l|r`, `sb_one`; marcadores `dke.ebl.m1..m3` sin tajo), hacha de canto (right_rotation 90 en Y) y lanzada a 6 bloques/tick (`ebl/x_step`, 3 tramos).
+- v143 (+ arreglo v144 `observation`) probado: el QTE funciona: ENDER BLADE con QTE (`observation "mouse.left"` 0,5 s; v144: `reaction_choice` exige 2 teclas, `exclusive_input` false = se puede mover): espadas en $t 49/69/89 (tags `dke.ebl.b1..b3`, cuenta `dke.eblq`), hacha en 149 si 3 bloqueos (`dke.ebl.cb` en el marcador) -> hacha voladora `dke.ebx` (`ebl/x_*`: sube/cae, QTE de lanzar en su tick 26, 40 HP con `x_dmg`; fallo = se clava sin dano). QTE del mod `dke_ebl_s/_a/_t` creados en `ebl/start` (`qte/ebl_setup`). Interruptor `$qte dke.compat`.
+- v142 sin probar en el juego: QTE espada: las partes de W reintentan solas al agotar el tiempo (`qte/sword_w_retry {p:3|4}`, `qss` 3/4 en `stage_tick`); solo falla el clic. El mod ata pulsaciones a duracion (max(5, s*4)), por eso no se puede quitar el tiempo de verdad.
+- v141 sin probar en el juego: QTE espada: mash con W y tecla suelta `mouse.left,mouse.right` (solo `qte/setup`).
+- v140 sin probar en el juego: QTE de la espada en cadena: `dke_sword_a` (mash E 1,5 s) -> pausa 6 ticks + brillo (`sword_glow`) -> `dke_sword_k` (`reaction_choice` W/A/S/D/espacio, 1 s) -> `dke_sword_b` (mash E 1,5 s). Estado por jugador `dke.qss` (parte) y `dke.qst` (espera, `qte/stage_tick`). **Regla:** no anadir tiempo de mash salvo que se pida.
+- v139 probado y bien en el juego: PRUEBA QTE `dke:qte/test_sword` (espada cae y se clava; clic derecho -> mash E 12 en 3 s; `qte/setup`, `qte/play` son macros para que cargue sin el mod; tick desde `gate/tick`). Mod: resultado se ejecuta con origen del servidor + entidad jugador en el Overworld (usar `execute at @s`); TIMEOUT ejecuta el comando de fallo; mash pide max(5, s*4) pulsaciones.
+- v138 sin probar en el juego: ender_attacks juntado en dke, encendido al entrar al End + modo reposo, limit=1, tag `dke:unstable` arreglado, `$usdr`.
+- v137 sin probar en el juego: SOUL DRILL: arreglo de carga de `sd/orb_fly` (v136 no aparecia).
+- v136 sin probar en el juego: SOUL DRILL: esfera + formacion, se hunde hasta desaparecer, glow solo en la punta.
+- v135 sin probar en el juego: SOUL DRILL visual completo (calor, espiral, anillo, chispa, pulso, final, sonidos `fx.sd.*`).
+- v134 sin probar en el juego: SOUL DRILL: mitad de grietas, largo = jugador + 15.
+- v133 sin probar en el juego: SOUL DRILL x2 a 75 grados con propulsor; grietas rectas, rapidas, alcance 40.
+- v132 sin probar en el juego: NUEVO SOUL DRILL (`sd/*`, id 31); `sd/stop` listo para el futuro QTE.
+- v131 sin probar en el juego: Minas con fuego circular (`cr/mn_fire_c`); FURIOUS BLAST 12x12 con grieta de magic fire.
+- v130 sin probar en el juego: FURIOUS BLAST: suelo agrietado 8x8 (`fbl/sh_*`) y minas x3 en la ultima explosion.
+- v129 sin probar en el juego: NUEVO FURIOUS BLAST (`fbl/*`, id 30): suelo de obsidiana que quema, grietas moradas y minas de Mines Blaze.
+- v128 sin probar en el juego: UGLY IMPACT: onda de 20 fotogramas hasta radio 10 (`ui/wf_*`) y dano de las espadas durante todo el giro.
+- v127 sin probar en el juego: UGLY IMPACT: X 50% mas grande y onda expansiva rosa (`ui/wave`).
+- v126 sin probar en el juego: UGLY IMPACT mejorado (espadas girando con estela rosa, metralla sin dano, grieta en el aire: `ui/sw_tick`, `minis`, `rift*`).
+- v125 sin probar en el juego: nombre Dragon Prime Battle + EPB Resources; arreglos v116 juntados (barras, balas de shulker rectas, musica).
+- v124 sin probar en el juego: arreglo de carga de funciones y modo test en Set of Fools / Chaos Prison / Prime.
+- v123 sin probar en el juego: modo test ampliado (lanzadores propios, Crystal Raid con `$crf`, `$p2off`).
+- v122 sin probar en el juego: GOLDEN SPEAR (`gsp/fall_fx`), DEATHSTRIKE (`ds/ash*`, `bm_sp`), FURIOUS DIVE (`p2/fd_fx`, `fd_boom_fx`), HYPERCHARGE (`hc/aura`, `bar_*`, `go_fx`).
+- v121 sin probar en el juego: `fi/fx`, `boom_fx`; BILINEAR/TRILINEAR (`dke:grd/*`); OMNI-TRIDENT (`omt/crown_*`, `fly`, `stick`).
+- v120 sin probar en el juego: `vfx/lng`; SHOCKTRAIN (`sk/ray_fx`, `beam_fx`, `charge`), UGLY IMPACT (`ui/close`, `xfx`), METEOR BURST (`mb/*`), RAIN AMETHYST (`ra/trail`, `land`).
+- v119 sin probar en el juego: TOWERTRIDENT (`tt/pre_fx`, `pulse`, `stick_fx`), GHASTMINE (`gm/fx`, `zone`), FURIOUS SHOT (`fs/shot_fx`), SNIPER TOWER (`stw/fx`, `cnt_*`).
+- v118 sin probar en el juego: libreria `dke:vfx/*`; TRIPLE/SUPER DIVE (`dvx/ghost`, `ring_seld`, `sdv/mv_fx`); ABYSSAL CHARGES id 10 (`p2/chg_*`).
+- v116 sin probar en el juego: EVOLVED VORTEX visual (`ev/vfx`, `hx_*`, `mc_*`, `cl_*`, `path`, `*_fx`).
+- v115 sin probar en el juego: REAPER mejorado (`rpr/mark_fx`, `scy_*`, `charge`, `ray_fx`, `trail`, `reap`; sonidos `dke:fx.rpr.*`).
+- v113 sin probar en el juego: GRAVITY-SHOCK mejorado (`gsh/fx_impact`, `lift_fx`, `rock*`, `eye_*`; sonidos `dke:fx.gs.*`).
+- v108 sin probar en el juego: DIVE COMBO mejorado (`dke:dvx/*`, sonidos `dke:fx.dive.*`; bloques de end stone que ponen magic fire).
+- v106 sin probar en el juego: ENDER BLADE mejorado (`ebl/ring_*`, `tr_*`, `axe_chg`, `slam_fx`; sonidos `dke:fx.ebl.*` en `assets/dke/sounds/fx/ebl/`).
+- v99 sin probar en el juego: mejora visual/sonora de Chaos Prison (`dke:fx/cp/*`, solo vanilla; Prime irá por partes con sonidos custom). Respaldo v98 en `~/Desktop/DKE_respaldo_v98`.
+- v97 sin probar en el juego: t31 CRISTAL LASER.
+- v91 sin probar en el juego: RAIN AMETHYST.
+- v89 sin probar en el juego: METEOR BURST, flechas de t20, explosión de calaveras, nombre en Set of Fools y música al saltar el diálogo.
