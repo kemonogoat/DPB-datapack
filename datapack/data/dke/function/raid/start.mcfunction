@@ -6,6 +6,8 @@ scoreboard players set $rd dke.raid 1
 scoreboard players set $rw dke.raid 0
 # Ultimate v173: la oleada 1 empieza sola a los 100 ticks (el unico descanso previo es el ojo de la entrada) / ejecutor: servidor / forzar: function dke:force/raid
 scoreboard players set $rt dke.raid 100
+# Ultimate v175: cristales de torre dentro de una jaula de obsidiana hasta liberar al wither / ejecutor: servidor / forzar: function dke:raid/cg_on
+function dke:raid/cg_on
 scoreboard players set $rq dke.raid 0
 data modify storage dke:raid q set value []
 function dke:raid/fb_kill

@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v174 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v175 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v175]
+- Warden de la raid arreglado: ya ataca (antes se le cambiaban datos cada segundo y perdia al objetivo; ahora enfado y espera de excavar cada 50 s, raid/bw_anger). Al acabar los mobs de la oleada 5 baja al suelo junto al pincho y se libera (raid/bs_free).
+- Ghasts y blazes de la raid: 200 de vida (raid/lift) y disparan el doble: bola de fuego extra por script (ghast cada 60 ticks, blaze rafaga de 3 cada 100) hacia el jugador mas cercano a 64 bloques (raid/hs_*).
+- Cristales de las torres de Set of Fools dentro de una jaula de obsidiana desde el inicio de la raid; al liberarse el wither (oleada 7) se quita y los cristales se pueden romper (raid/cg_on, cg_off, $cv dke.raid).
 
 [Ultimate v174]
 - El warden de la raid ya no se mete bajo tierra para desaparecer (raid/bw_anger renueva dig_cooldown cada segundo).
@@ -23,7 +28,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v171]
 - Los shulkers brillantes de Set of Fools pasan a ser el OJO DE ENDER del final (ojo flotante con glow, texto encima; vale golpe o flecha): el del inicio de la pelea (p1s/gate_*) y el de los descansos de la raid (raid/fb_*). Nueva dke:eyeh/make {tg, txt} (ojo + shulker invisible + interaccion + texto); el cuerpo a cuerpo se detecta tambien por la interaccion (attack).
-
-[Ultimate v170]
-- Raices de la isla mas grandes: 60 raices de 10..22 bloques, gruesas (2x2) en los primeros 5..8 bloques (isl/roots, rt_go, rt_seg). Para verlas: /function dke:isl/reset.
-- Aparicion de mobs de la raid: destello flash donde empieza la linea de particulas (raid/sp_fx) y el mob brilla en blanco 1 s cuando cae el rayo y explotan las particulas (raid/sp_hit).

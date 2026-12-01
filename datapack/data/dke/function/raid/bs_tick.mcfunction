@@ -4,4 +4,6 @@ execute as @e[type=minecraft:marker,tag=dke.rbmt] unless entity @e[type=minecraf
 execute as @e[type=minecraft:warden,tag=dke.rbw] at @s run tp @e[type=minecraft:marker,tag=dke.rbmw] ~ ~ ~
 execute as @e[type=minecraft:wither,tag=dke.rbt] at @s run tp @e[type=minecraft:marker,tag=dke.rbmt] ~ ~ ~
 execute as @e[type=minecraft:item_display,tag=dke.rbr] at @s run function dke:raid/bs_rtick
-execute if score 20tick trueEnding_clock matches 1 as @e[type=minecraft:warden,tag=dke.rbw,tag=!dke.rbf] at @s run function dke:raid/bw_anger
+# Ultimate v175: enfado y espera de excavar solo cada 50 s (cambiar datos del warden le reinicia el cerebro y perdia al objetivo: no atacaba) / ejecutor: servidor / forzar: automatico
+execute as @e[type=minecraft:warden,tag=dke.rbw,tag=!dke.rbf] run scoreboard players add @s dke.rfs 1
+execute as @e[type=minecraft:warden,tag=dke.rbw,tag=!dke.rbf,scores={dke.rfs=1000..}] at @s run function dke:raid/bw_anger

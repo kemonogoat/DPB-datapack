@@ -5,6 +5,8 @@ gamemode survival @a[gamemode=adventure,predicate=dke:dragon_lair]
 tag @a remove dke.rsv
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
 execute as @e[type=minecraft:end_crystal,tag=dke.p1c] run data modify entity @s Invulnerable set value 0b
+# Ultimate v175: por si se salto la raid: quita la jaula de obsidiana / ejecutor: servidor / forzar: function dke:raid/victory
+execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off
 title @a[predicate=dke:dragon_lair] times 10 70 20
 title @a[predicate=dke:dragon_lair] subtitle {"text":"Destruye los cristales","color":"light_purple"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID SUPERADA","color":"gold","bold":true}

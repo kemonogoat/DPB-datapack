@@ -19,3 +19,5 @@ kill @e[type=minecraft:marker,tag=dke.rsb]
 kill @e[type=minecraft:marker,tag=dke.rso]
 function dke:raid/bs_kill
 function dke:raid/fb_kill
+# Ultimate v175: si la raid se corta, se quita la jaula de obsidiana / ejecutor: servidor / forzar: function dke:raid/stop
+execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off

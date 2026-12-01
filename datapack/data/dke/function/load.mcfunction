@@ -753,3 +753,6 @@ scoreboard objectives remove dke.sbh
 scoreboard players set #m1 dke.isl -1
 scoreboard players set #20 dke.raid 20
 scoreboard players set #2 dke.compat 2
+
+# Ultimate v175: reloj de disparos extra de ghasts/blazes y del enfado del warden de la raid / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.rfs dummy
