@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v168 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v169 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v169]
+- ISLA JARDIN: 12 postes de luz de parque (muro de piedra negra, poste de roble oscuro, 2 faroles colgando y uno arriba) y 10 bancos (2 escaleras de roble + letreros a los lados) dentro de los pilares (isl/deco_new, lp_build, bn0..bn3; marcadores dke.isl.dc). Se quitan en Chaos Prison (deco_clear) y vuelven con el pasto (deco_build).
+- Raices colgantes de roble y roble oscuro bajo el borde de la isla, nada sobre la superficie (isl/roots, rt_*). 25 % menos hierba y flores (isl/g_top).
+- Mod BEI DPB 3.1.2-dpb5: llegada al End en (180, 110, 0), por encima de los cristales; la plataforma es 4 bloques mas ancha, larga y alta (11x26x11); el pasillo baja con escaleras hasta la isla. El puente y la plataforma viejos se quitan solos.
+- Todo sale con /function dke:isl/reset y en la primera entrada al End.
 
 [Ultimate v168]
 - REINICIO DE LA ISLA unido: /function dke:isl/reset hace /end_island reset (mod BEI DPB: pilares, pincho, portal; reinicia la pelea) y despues la isla jardin completa (isl/bei_reset).
@@ -19,6 +25,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v165]
 - PROTECCION DE CAIDA (isl/fall_save, fall_tp): el jugador que cae de la isla (y < 10 en el End, a menos de 300 bloques del centro) vuelve a un punto al azar de la isla central (radio 15-45), 10 bloques sobre el suelo, y recibe el dano de caida normal. Activa hasta que muere el dragon ($fpo dke.isl 1 en ender_dragon_death); se reactiva al empezar cada pelea (p1s/begin).
 - Mod YUNG's Better End Island DPB edition 3.1.2-dpb2: llegada al End en (180, 56, 0), fuera de la isla, con puente de ladrillo de end stone de 3 de ancho hasta la isla (muros y end rods); sin spawn natural de endermans ni mutant endermans en la isla central (InControl ya no hace falta).
-
-[Ultimate v164]
-- Arreglo ISLA JARDIN: el pasto no aparecia. El anillo no giraba (el marcador se giraba relativo a una rotacion fija: 1 columna por anillo); ahora gira con rotated en el contexto (isl/ring, ring_go). El barrido final se atascaba (tp sin at @s sacaba el marcador de la isla); ahora va sin marcador (isl/sweep_start, sweep, sw_rows, sw_row nueva, sw_z). $init dke.isl pasa a 2: la isla jardin se crea otra vez sola en los mundos donde v163 fallo. isl/cull ya no se salta si hay un dragon fuera de la pelea.
