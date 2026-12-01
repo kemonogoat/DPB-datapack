@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v175 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v176 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v176]
+- ISLA JARDIN: cerezos (un tercio de los arboles, isl/tr_loop). En una isla ya hecha: /function dke:isl/cherry (20 intentos mas) o /function dke:isl/reset.
+- Mod BEI DPB 3.1.2-dpb7: los withers del datapack (raid de Set of Fools y la intro de la Chaos Prison) no muestran barra de vida; los demas son vanilla.
 
 [Ultimate v175]
 - Warden de la raid arreglado: ya ataca (antes se le cambiaban datos cada segundo y perdia al objetivo; ahora enfado y espera de excavar cada 50 s, raid/bw_anger). Al acabar los mobs de la oleada 5 baja al suelo junto al pincho y se libera (raid/bs_free).
@@ -25,6 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Raid: sin descanso tras las oleadas 1, 2, 3, 4 y 6; descanso con ojo antes de la oleada 1 y tras la 5 (break).
 - Aparicion de mobs: la punta del pincho central lanza una particula hasta donde empieza el rayo, y el rayo cae al llegar (raid/so_*).
 - Oleada 5: WARDEN quieto en el pincho (glow cian oscuro); se libera al morir el resto, con lentitud II y sonic boom al 50 %. Oleada 7: WITHER quieto encima del pincho (500 HP, velocidad I, glow negro); se libera igual. Al morir sueltan su fragmento de eco / estrella, que sube levitando (raid/bs_*, bw_*).
-
-[Ultimate v171]
-- Los shulkers brillantes de Set of Fools pasan a ser el OJO DE ENDER del final (ojo flotante con glow, texto encima; vale golpe o flecha): el del inicio de la pelea (p1s/gate_*) y el de los descansos de la raid (raid/fb_*). Nueva dke:eyeh/make {tg, txt} (ojo + shulker invisible + interaccion + texto); el cuerpo a cuerpo se detecta tambien por la interaccion (attack).
