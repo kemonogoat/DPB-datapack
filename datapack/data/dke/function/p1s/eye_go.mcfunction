@@ -20,6 +20,5 @@ scoreboard players operation #ty dke.p1s -= #ey dke.p1s
 scoreboard players set #k dke.p1s 230
 scoreboard players operation #ty dke.p1s /= #k dke.p1s
 execute store result storage dke:p1s ey.d double 0.01 run scoreboard players get #ty dke.p1s
-# torres de los lados (este y oeste); si faltan sus marcas, se ponen a 40 bloques
-execute unless entity @e[type=minecraft:marker,tag=dke.ptw1,limit=1] at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~40 ~10 ~ {Tags:["dke.p1s","dke.ptw","dke.ptw1"]}
-execute unless entity @e[type=minecraft:marker,tag=dke.ptw3,limit=1] at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~-40 ~10 ~ {Tags:["dke.p1s","dke.ptw","dke.ptw3"]}
+# Ultimate v179: las reliquias de la raid (fragmento de eco y estrella) pasan a la animacion; si falta alguna se crea en el cielo / ejecutor: cualquiera / forzar: function dke:p1s/eye_go
+function dke:p1s/rl_take

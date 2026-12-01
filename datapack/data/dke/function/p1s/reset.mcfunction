@@ -20,3 +20,6 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.p1pre] run data modify entity 
 tag @e[type=minecraft:ender_dragon,tag=dke.p1pre] remove dke.p1pre
 # Ultimate v155: quita la marca de bajada por el portal / ejecutor: servidor / forzar: function dke:p1s/reset
 tag @e[type=minecraft:ender_dragon] remove dke.p1dsc
+
+# Ultimate v179: quita las reliquias de la raid (fragmento/estrella) / ejecutor: servidor / forzar: function dke:p1s/reset
+kill @e[type=minecraft:item_display,tag=dke.rbr]
