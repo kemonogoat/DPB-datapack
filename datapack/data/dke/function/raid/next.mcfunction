@@ -30,7 +30,6 @@ execute if entity @e[tag=dke.rboss,limit=1] run scoreboard players add $rtot dke
 scoreboard players set $rsp dke.raid 1
 scoreboard players set $ra dke.raid 0
 tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7: ","color":"gold"},{"score":{"name":"$rtot","objective":"dke.raid"}},{"text":" enemigos en las 4 torres","color":"gray"}]
-execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
 execute if score $f dke.raid matches 0 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: NORTE","color":"red"}
 execute if score $f dke.raid matches 1 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: SUR","color":"red"}
 execute if score $f dke.raid matches 2 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: ESTE","color":"red"}

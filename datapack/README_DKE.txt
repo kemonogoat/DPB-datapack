@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v173 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v174 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v174]
+- El warden de la raid ya no se mete bajo tierra para desaparecer (raid/bw_anger renueva dig_cooldown cada segundo).
+- Sin barra de vida de las oleadas (dke:raid oculta en la raid y al final de Set of Fools).
+- Una sola barra en Set of Fools: cuenta las torres activas (cristales, 4) y baja al destruirlas (compat/phase_bar, phase_apply).
+- Estanques y rio: el agua pasa a cristal tintado azul en vez de lana azul claro (isl/sof, isl/rv_l; tags isl_soil/isl_rvok/isl_rvclr).
 
 [Ultimate v173]
 - Barra de la raid arreglada: ya no se queda a la mitad (raid/next contaba el total dos veces); el warden/wither cuenta en el total.
@@ -21,9 +27,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v170]
 - Raices de la isla mas grandes: 60 raices de 10..22 bloques, gruesas (2x2) en los primeros 5..8 bloques (isl/roots, rt_go, rt_seg). Para verlas: /function dke:isl/reset.
 - Aparicion de mobs de la raid: destello flash donde empieza la linea de particulas (raid/sp_fx) y el mob brilla en blanco 1 s cuando cae el rayo y explotan las particulas (raid/sp_hit).
-
-[Ultimate v169]
-- ISLA JARDIN: 12 postes de luz de parque (muro de piedra negra, poste de roble oscuro, 2 faroles colgando y uno arriba) y 10 bancos (2 escaleras de roble + letreros a los lados) dentro de los pilares (isl/deco_new, lp_build, bn0..bn3; marcadores dke.isl.dc). Se quitan en Chaos Prison (deco_clear) y vuelven con el pasto (deco_build).
-- Raices colgantes de roble y roble oscuro bajo el borde de la isla, nada sobre la superficie (isl/roots, rt_*). 25 % menos hierba y flores (isl/g_top).
-- Mod BEI DPB 3.1.2-dpb5: llegada al End en (180, 110, 0), por encima de los cristales; la plataforma es 4 bloques mas ancha, larga y alta (11x26x11); el pasillo baja con escaleras hasta la isla. El puente y la plataforma viejos se quitan solos.
-- Todo sale con /function dke:isl/reset y en la primera entrada al End.

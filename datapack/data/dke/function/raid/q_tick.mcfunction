@@ -12,4 +12,3 @@ scoreboard players set $tgc dke.raid 1
 execute store result score #al dke.raid if entity @e[tag=dke.raider]
 scoreboard players operation #al dke.raid += $rq dke.raid
 scoreboard players operation $rtot dke.raid > #al dke.raid
-execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid

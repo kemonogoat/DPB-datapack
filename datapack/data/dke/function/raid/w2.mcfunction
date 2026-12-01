@@ -35,4 +35,4 @@ function dke:raid/put {id:"minecraft:pillager",v:"plain"}
 function dke:raid/put {id:"minecraft:pillager",v:"plain"}
 function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
 function dke:raid/put {id:"illagerinvasion:alchemist",v:"plain"}
-bossbar set dke:raid name {"text":"Set of Fools - Raid: oleada 2/7","color":"red"}
+# Ultimate v174: sin barra de la raid (nombre quitado) / ejecutor: servidor / forzar: function dke:raid/next

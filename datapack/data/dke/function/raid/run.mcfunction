@@ -19,4 +19,3 @@ scoreboard players operation #bv dke.raid += $rq dke.raid
 # Ultimate v173: el warden/wither cuenta en la barra (el maximo ya no se toca aqui: duplicaba el total y la barra se quedaba a la mitad) / ejecutor: servidor / forzar: automatico
 execute store result score #bb dke.raid if entity @e[tag=dke.rboss]
 scoreboard players operation #bv dke.raid += #bb dke.raid
-execute store result bossbar dke:raid value run scoreboard players get #bv dke.raid

@@ -14,11 +14,8 @@ scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen
 # Ultimate v155: ataques de torre en Set of Fools cada 17 s
 scoreboard players set $tcv dke.f1 340
-bossbar set dke:raid name {"text":"Set of Fools - Raid","color":"red"}
-bossbar set dke:raid color red
-bossbar set dke:raid style progress
-bossbar set dke:raid max 1
-bossbar set dke:raid value 0
+# Ultimate v174: sin barra de la raid (oculta: rosa y sin nombre); la de Set of Fools cuenta las torres / ejecutor: servidor / forzar: function dke:compat/raid_bar_hide
+function dke:compat/raid_bar_hide
 title @a[predicate=dke:dragon_lair] times 10 70 20
 title @a[predicate=dke:dragon_lair] subtitle {"text":"7 oleadas","color":"gray"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID","color":"dark_red","bold":true}

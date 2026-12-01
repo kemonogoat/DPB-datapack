@@ -20,7 +20,5 @@ kill @e[type=minecraft:marker,tag=dke.ptw]
 execute as @e[type=minecraft:end_crystal,tag=dke.sof1] at @s run summon minecraft:marker ~ ~1 ~ {Tags:["dke.p1s","dke.ptw","dke.ptw1"]}
 execute as @e[type=minecraft:end_crystal,tag=dke.sof3] at @s run summon minecraft:marker ~ ~1 ~ {Tags:["dke.p1s","dke.ptw","dke.ptw3"]}
 execute store result score $rtot dke.raid if entity @e[type=minecraft:end_crystal,tag=dke.p1c]
-bossbar set dke:raid name {"text":"Set of Fools - Destruye los cristales","color":"white"}
-bossbar set dke:raid color white
-execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
-execute store result bossbar dke:raid value run scoreboard players get $rtot dke.raid
+# Ultimate v174: sin barra de la raid (oculta: rosa y sin nombre); la de Set of Fools cuenta las torres / ejecutor: servidor / forzar: function dke:compat/raid_bar_hide
+function dke:compat/raid_bar_hide
