@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v167 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v168 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v168]
+- REINICIO DE LA ISLA unido: /function dke:isl/reset hace /end_island reset (mod BEI DPB: pilares, pincho, portal; reinicia la pelea) y despues la isla jardin completa (isl/bei_reset).
+- La primera vez que se entra al End se crea sola la isla modificada completa (isl/init -> isl/reset; $init dke.isl 4). En mundos de v167 o antes se hace una vez mas al entrar.
 
 [Ultimate v167]
 - ISLA JARDIN: el cambio de suelo va en su propio tick (dke:isl/run en el tag minecraft:tick), 1 anillo por tick y 3 filas de barrido: antes se pasaba del limite de comandos del tick principal y la isla quedaba a medias.
@@ -18,7 +22,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v164]
 - Arreglo ISLA JARDIN: el pasto no aparecia. El anillo no giraba (el marcador se giraba relativo a una rotacion fija: 1 columna por anillo); ahora gira con rotated en el contexto (isl/ring, ring_go). El barrido final se atascaba (tp sin at @s sacaba el marcador de la isla); ahora va sin marcador (isl/sweep_start, sweep, sw_rows, sw_row nueva, sw_z). $init dke.isl pasa a 2: la isla jardin se crea otra vez sola en los mundos donde v163 fallo. isl/cull ya no se salta si hay un dragon fuera de la pelea.
-
-[Ultimate v163]
-- ISLA JARDIN (dke:isl/*): la primera vez que se enciende el datapack, la isla central (radio ~139) se cubre de pasto con 2 capas de tierra, hierba corta, flores de todo tipo (pequenas y altas) y glowstone a ras del suelo al azar (zonas claras y oscuras). Estanque 9x7 con nenufares y 4 ranas en (26,18); arboles de roble y abeto (normales y grandes) mas alla de los pilares; vacas, cerdos, conejos y ovejas. Sin endermans/mutant endermans naturales en la isla mientras no hay dragon (isl/cull).
-- Set of Fools (p1s/begin -> isl/sof): los animales desaparecen y el agua del estanque pasa a lana azul claro. Chaos Prison (chaos_begin -> isl/barren): pasto, tierra, flores, glowstone y lana desaparecen desde el centro y queda end stone. Al morir el dragon (ender_dragon_death, 200 ticks) vuelven pasto, flores y estanque (isl/green), sin animales. Forzar: dke:isl/garden | green | barren | sof.
