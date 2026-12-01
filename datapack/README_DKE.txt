@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v177 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v178 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v178]
+- Invocacion de cristales: la espiral del centro es una GALAXIA de dust de colores (nucleo blanco-amarillo, rosa, morado, azul y cian en el borde) con polvo de estrellas disperso (sm/arm_p, spiral, on, end).
 
 [Ultimate v177]
 - Animacion de invocacion de los cristales (mod BEI DPB 3.1.2-dpb8 llama a dke:sm/next, sm/on, sm/end en cada pilar):
@@ -22,10 +25,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Sin barra de vida de las oleadas (dke:raid oculta en la raid y al final de Set of Fools).
 - Una sola barra en Set of Fools: cuenta las torres activas (cristales, 4) y baja al destruirlas (compat/phase_bar, phase_apply).
 - Estanques y rio: el agua pasa a cristal tintado azul en vez de lana azul claro (isl/sof, isl/rv_l; tags isl_soil/isl_rvok/isl_rvclr).
-
-[Ultimate v173]
-- Barra de la raid arreglada: ya no se queda a la mitad (raid/next contaba el total dos veces); el warden/wither cuenta en el total.
-- Raid: la oleada 1 empieza sola a los 100 ticks (sin el ojo extra); descansos con ojo solo tras la 3 (paso a la 4) y tras la 5 (paso a la 6).
-- RIO: al empezar Set of Fools el agua pasa a lana azul claro como los estanques (isl/rv_l, modo 3); la cascada al vacio se seca sola. Vuelve a ser agua con el pasto.
-- Mod BEI DPB 3.1.2-dpb6: el sonic boom hace 50 % de dano SOLO del warden de la raid (tag dke.rbw); los demas wardens son vanilla. Quitado el arreglo del datapack (raid/bw_hit, bw_heal, advancement raid_sboom).
-- Particulas moradas de TRU.E (rayas que suben del suelo y las de los cristales) solo con el dragon en Chaos Prison, Prime y Final Roar (true_ending:ambience/a_main, a_main_no_dragon).

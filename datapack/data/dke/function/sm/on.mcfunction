@@ -5,4 +5,4 @@ tag @e[type=minecraft:marker,tag=dke.smlast] remove dke.smlast
 $execute in minecraft:the_end run summon minecraft:marker $(x).5 $(y) $(z).5 {Tags:["dke.sm","dke.sma","dke.smlast"]}
 execute in minecraft:the_end run kill @e[type=minecraft:marker,tag=dke.smt]
 scoreboard players add $sma dke.sm 1
-execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.smc] at @s run particle minecraft:end_rod ~ ~ ~ 1 0.3 1 0.2 30 force
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.smc] at @s run particle minecraft:dust{color:[1.0,0.9,1.0],scale:1.5} ~ ~ ~ 2 0.3 2 0 40 force

@@ -99,7 +99,7 @@
 - **Musica:** usar `predicate=dke:music_zone` (±192), no `dragon_lair`; nunca `stopsound X` + `playsound X` en el mismo tick.
 
 ## Estado actual (para seguir en otra conversacion)
-- Ultima version: **Ultimate v177** (todo en el PR #1, rama `ultimate-v126` de `kemonogoat/DPB-datapack`; clon de trabajo en el scratchpad `repo/`, si se borro volver a clonar).
+- Ultima version: **Ultimate v178** (todo en el PR #1, rama `ultimate-v126` de `kemonogoat/DPB-datapack`; clon de trabajo en el scratchpad `repo/`, si se borro volver a clonar).
 - Desde v138 la rama incluye `main` (renombrado del otro colaborador): en GitHub los packs se llaman **DPB-datapack** / **DPB-resources** (`build.sh` crea `DPB-datapack.zip` y `DPB-resources.zip`). Las carpetas locales siguen siendo `Dragon Prime Battle` y `EPB Resources`. Antes de cada push, `git fetch` y juntar `origin/main` si tiene commits nuevos.
 - Al publicar: `rsync` del datapack a `datapack/` y, si cambian sonidos o modelos, de `EPB Resources` a `resourcepack/`; commit como Alined-henaid y push a la misma rama.
 - **SOUL DRILL** (`dke:sd/*`, id 31 en `p2/sq_pick`, `$p2sd dke.compat`, `$usdr dke.sq` (v138; `$usd` es de SUPER DIVE), forzar `dke:force/soul_drill`):
@@ -109,7 +109,7 @@
   - extras v135: `heat`, `sp_*`, `rg_*`, `quake`/`q_tick`, `spark`, `gw_ring`, `ch_tick`, `pulse`, final `x_tick`; sonidos propios `dke:fx.sd.drill` y `dke:fx.sd.pulse`;
   - `sd/stop` es el gancho para el futuro QTE que quitara el taladro antes de tiempo.
 - Validador: `an.py`/`val.py` ya no existen; hay uno simple en `scratchpad/s/val.py` (si se borro, rehacerlo: referencias `function`, lineas con `$(` sin `$`, JSON). Sus avisos en `bilinear|trilinear/mat*`, `raid/sk`, `qte/sword_w_retry`, `free_fx_*`, `clip_*` son falsos positivos. Si el juego no carga una funcion, mirar `logs/latest.log` ("Failed to load function"); el estado de los scores se puede leer de `saves/<mundo>/data/scoreboard.dat` (lector `scratchpad/s/nbt.py`).
-- Siguiente paso: llevar el QTE a SOUL DRILL (`sd/stop`); sonido custom `dke:fx.ebl.parry`; opcional: espada del castigo (`ebl/q_pen`) que crezca girando; preguntar si borrar `LOG_v116.md`, `LOG_ARREGLOS_v116.md` y `v115_a_v116_datapack.patch` del repo. Release actual en GitHub: v177 (unica). CLAUDE.md tambien esta en la raiz del repo.
+- Siguiente paso: llevar el QTE a SOUL DRILL (`sd/stop`); sonido custom `dke:fx.ebl.parry`; opcional: espada del castigo (`ebl/q_pen`) que crezca girando; preguntar si borrar `LOG_v116.md`, `LOG_ARREGLOS_v116.md` y `v115_a_v116_datapack.patch` del repo. Release actual en GitHub: v178 (unica). CLAUDE.md tambien esta en la raiz del repo.
 - **Resumen de la conversacion v160-v161 (Set of Fools, 28-11-2026):**
   - Musica (archivos fuente en la carpeta del escritorio `efectos de sonido`): `EPB Resources/assets/dke/sounds/music/01_set_of_fools/welcome.ogg` (evento `dke:music.p1_pre`, 6851 ticks) y `raid/r13_theme` (`sof_r13`, 1610), `r46_intro` (`sof_r46_intro`, 160), `r45_theme` (`sof_r45`, 4480), `break` (`sof_brk`, 668), `r67_theme` (`sof_r67`, 5120), `sof_outro` (raid end, 942). Los temas v154 de las oleadas 3-7 estan borrados. `fade_out/` (fade del tema viejo, `pf_*`) queda sin uso.
   - Flujo: welcome antes de la raid ($pmn 1) -> oleadas 1-3 y sus descansos = tema 1-3 -> oleada 4 = intro 4-6 + tema 4-5 -> la 5 sin descanso -> descanso tras la 5 = break -> oleada 6 = intro 4-6 + finals -> la 7 sin descanso, sigue con las torres -> al destruirlas outro y silencio (welcome no vuelve).
@@ -121,6 +121,7 @@
 - **Sonido custom pendiente:** `dke:fx.ebl.parry` (bloqueo de espadas) -> `.ogg` en `EPB Resources/assets/dke/sounds/sfx/fx/ebl/` + evento en `sounds.json`; luego cambiar `ebl/parry_fx` (ahora sonidos vanilla).
 
 ## Pendiente
+- v178 sin probar: espiral de la invocacion = galaxia de dust de colores (`sm/arm_p`, `spiral`).
 - v177 sin probar: animacion de invocacion de cristales: el mod BEI 3.1.2-dpb8 (`world/DPBHooks`, instalado) llama a `dke:sm/next {i,n,x,y,z}`, `sm/on {i,x,y,z}`, `sm/end`; perla del centro (`sm/pearl`, `p_tick`), linea de la torre activa a la siguiente (`sm/line`, `ln`), espiral con un brazo por torre activa (`sm/spiral`, `sp_loop`, `arm`, `arm_p`); tick desde `gate/tick` con `$sm dke.sm`.
 - v176 sin probar: cerezos en la isla (`isl/tr_loop` #f 4..5, `isl/cherry` -> `ch_go`, `ch_loop`). Mod BEI 3.1.2-dpb7 (instalado, dpb6 en `mods/_old/`): `mixin/WitherBossMixin` oculta la barra de los withers con tag `dke.rbt`/`dke.p1wt`. dpb6: sonic boom 50 % del warden `dke.rbw`.
 - v175 sin probar: warden de la raid ataca (no tocar sus datos cada segundo: reinicia el cerebro; `bw_anger` cada 50 s con `dke.rfs`), baja al suelo al liberarse; ghasts/blazes 200 HP + disparo extra (`raid/hs_*`); jaula de obsidiana en los cristales (`raid/cg_on` en `raid/start`, `cg_off` al liberar el wither / victory / stop; `$cv dke.raid`).
