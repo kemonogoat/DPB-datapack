@@ -8,6 +8,11 @@ execute if score $rd dke.raid matches 2 if entity @a[tag=dke.rsv,limit=1] run ga
 execute if score $rd dke.raid matches 2 run tag @a remove dke.rsv
 
 # Ultimate v155: rayos de aparicion; con la raid superada ($rd 2) los cristales siguen brillando y la barra cuenta los que quedan / ejecutor: servidor / forzar: function dke:raid/tick
+# Ultimate v172: particulas del pincho hacia los rayos (so_mv) / ejecutor: servidor / forzar: automatico
+execute as @e[type=minecraft:marker,tag=dke.rso] at @s run function dke:raid/so_mv with entity @s data
 execute as @e[type=minecraft:marker,tag=dke.rsb] at @s run function dke:raid/sp_tick
 execute if score $rd dke.raid matches 2 store result bossbar dke:raid value if entity @e[type=minecraft:end_crystal,tag=dke.p1c]
 execute if score $rd dke.raid matches 2 if score 20tick trueEnding_clock matches 1 as @e[type=minecraft:end_crystal,tag=dke.p1c] run data modify entity @s Glowing set value 1b
+
+# Ultimate v172: warden/wither de las oleadas 5 y 7 (seguimiento, reliquias, sonic boom al 50 %) / ejecutor: servidor / forzar: automatico
+function dke:raid/bs_tick

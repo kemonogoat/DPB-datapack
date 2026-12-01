@@ -6,7 +6,8 @@ execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] title [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7","color":"gold"}]
 execute if score $rw dke.raid matches 7.. run return run function dke:raid/victory
 # Ultimate v160: sin descanso tras las oleadas 4 y 6: la 5 y la 7 empiezan en el tick siguiente ($rt 1); la musica sigue sin cortarse / ejecutor: servidor (raid/run) / forzar: function dke:raid/cleared
-execute if score $rw dke.raid matches 4 run return run scoreboard players set $rt dke.raid 1
+# Ultimate v172: sin descanso tras las oleadas 1, 2, 3, 4 y 6 (la siguiente empieza en el tick siguiente); solo queda el descanso tras la 5 (break) / ejecutor: servidor (raid/run) / forzar: function dke:raid/cleared
+execute if score $rw dke.raid matches 1..4 run return run scoreboard players set $rt dke.raid 1
 execute if score $rw dke.raid matches 6 run return run scoreboard players set $rt dke.raid 1
 # Ultimate v157: descanso indefinido: aparece el shulker en el centro; la oleada siguiente empieza al golpearlo o dispararle (fb_tick/fb_hit) / ejecutor: servidor / forzar: function dke:raid/cleared
 scoreboard players set $rt dke.raid -2

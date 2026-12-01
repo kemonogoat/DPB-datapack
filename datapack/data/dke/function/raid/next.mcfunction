@@ -20,6 +20,9 @@ execute if score $rw dke.raid matches 4 run function dke:raid/w4
 execute if score $rw dke.raid matches 5 run function dke:raid/w5
 execute if score $rw dke.raid matches 6 run function dke:raid/w6
 execute if score $rw dke.raid matches 7 run function dke:raid/w7
+# Ultimate v172: oleada 5 con warden quieto en el pincho; oleada 7 con wither quieto encima del pincho (se liberan al morir el resto, bs_free) / ejecutor: servidor / forzar: function dke:raid/next
+execute if score $rw dke.raid matches 5 run function dke:raid/bs_warden
+execute if score $rw dke.raid matches 7 run function dke:raid/bs_wither
 execute store result score $rq dke.raid run data get storage dke:raid q
 scoreboard players operation $rtot dke.raid = $rq dke.raid
 scoreboard players set $rsp dke.raid 1

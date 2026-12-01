@@ -8,6 +8,8 @@ data modify storage dke:raid q set value []
 scoreboard players set $rq dke.raid 0
 execute as @e[tag=dke.raider] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[tag=dke.raider]
+# Ultimate v172: tambien el warden/wither de la oleada (sin reliquia) / ejecutor: jugador / forzar: /function dke:force/wave_skip
+function dke:raid/bs_kill
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
 tellraw @s [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7 saltada","color":"gold"}]
 execute if score $rw dke.raid matches 7.. run function dke:force/ws_last

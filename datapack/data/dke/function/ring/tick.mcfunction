@@ -11,6 +11,11 @@ execute store result storage dke:ring Ri int 1 run scoreboard players get $rI dk
 execute store result storage dke:ring Ro int 1 run scoreboard players get $rO dke.compat
 execute store result entity @e[type=minecraft:marker,tag=dke.ring,limit=1] Rotation[0] float 1 run random value 0..359
 execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/pts with storage dke:ring
+# Ultimate v172: VIENTO: 2 rafagas nuevas cada 2 ticks y avance de las que hay (ring/wind, wg) / ejecutor: servidor / forzar: Set of Fools ($p1s 1..3)
+scoreboard players operation #wp dke.compat = $now dke.compat
+scoreboard players operation #wp dke.compat %= #2 dke.compat
+execute if score #wp dke.compat matches 0 in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] at @s run function dke:ring/wind with storage dke:ring
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.rwg] at @s run function dke:ring/wg
 function dke:ring/guard with storage dke:ring
 # Ultimate v25: relleno vertical (y=55..135, 3 alturas por tick, ciclo de 27 ticks)
 scoreboard players operation #rdy dke.compat = $now dke.compat

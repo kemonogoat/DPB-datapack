@@ -742,3 +742,13 @@ execute as @a run attribute @s minecraft:generic.movement_speed modifier remove 
 execute as @a run attribute @s minecraft:generic.jump_strength modifier remove dke:f1seal
 # Ultimate v117: modo test apagado por defecto. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
 execute unless score $test dke.compat matches 0.. run scoreboard players set $test dke.compat 0
+# Ultimate v172: warden (glow cian oscuro) y wither (glow negro) de las oleadas 5 y 7; dano recibido (dke.dmt, decimas) y curacion del sonic boom (dke.sbh) / ejecutor: servidor / forzar: /reload
+team add dke_rbw
+team modify dke_rbw color dark_aqua
+team add dke_rbt
+team modify dke_rbt color black
+scoreboard objectives add dke.dmt minecraft.custom:minecraft.damage_taken
+scoreboard objectives add dke.sbh dummy
+scoreboard players set #m1 dke.isl -1
+scoreboard players set #20 dke.raid 20
+scoreboard players set #2 dke.compat 2

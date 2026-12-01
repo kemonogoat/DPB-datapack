@@ -15,4 +15,7 @@ kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
 data modify storage dke:raid q set value []
 scoreboard players set $rq dke.raid 0
 kill @e[type=minecraft:marker,tag=dke.rsb]
+# Ultimate v172: tambien particulas del pincho, warden/wither de la raid y sus reliquias / ejecutor: servidor / forzar: function dke:raid/stop
+kill @e[type=minecraft:marker,tag=dke.rso]
+function dke:raid/bs_kill
 function dke:raid/fb_kill
