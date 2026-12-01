@@ -40,5 +40,7 @@ scoreboard players set $pmn dke.compat 1
 scoreboard players set $im dke.compat 2
 # Ultimate v163: desaparecen los animales y el estanque pasa a lana azul claro
 function dke:isl/sof
+# Ultimate v165: se reactiva la proteccion de caida en cada pelea
+scoreboard players set $fpo dke.isl 0
 function dke:p1s/park
 function dke:p1s/gate_start

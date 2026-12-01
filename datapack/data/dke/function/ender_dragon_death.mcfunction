@@ -2,6 +2,8 @@
 schedule function dke:compat/final_broken_play 200t replace
 # Ultimate v163: al terminar la animacion de muerte vuelven el pasto, las flores y el estanque (sin animales)
 schedule function dke:isl/green 200t replace
+# Ultimate v165: al morir el dragon se apaga la proteccion de caida (vuelve con la siguiente pelea)
+scoreboard players set $fpo dke.isl 1
 function dke:compat/perch_lower
 scoreboard players set $$dke.global dke.alive 0
 kill @e[tag=dke.requires_dragon]

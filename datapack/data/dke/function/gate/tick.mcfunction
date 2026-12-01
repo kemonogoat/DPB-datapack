@@ -8,6 +8,8 @@ execute unless score $on dke.gate matches 1 run return 0
 # Ultimate v163: ISLA JARDIN: la primera vez que se enciende, la isla se cubre de pasto; cada tick avanza el cambio de suelo si hay uno en marcha
 execute unless score $init dke.isl matches 2 run function dke:isl/init
 execute if score $st dke.isl matches 1.. run function dke:isl/tick
+# Ultimate v165: PROTECCION DE CAIDA: el jugador que cae de la isla vuelve a la isla central (hasta que muere el dragon)
+execute unless score $fpo dke.isl matches 1 in minecraft:the_end as @a[x=-300,y=-200,z=-300,dx=600,dy=210,dz=600,gamemode=!spectator] at @s run function dke:isl/fall_save
 scoreboard players add $idl dke.gate 1
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run scoreboard players set $idl dke.gate 0
 execute if score $p1s dke.compat matches 1.. run scoreboard players set $idl dke.gate 0
