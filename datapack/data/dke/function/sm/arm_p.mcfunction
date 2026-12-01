@@ -1,0 +1,25 @@
+# Ultimate v177: INVOCACION DE CRISTALES: puntos de un brazo de la espiral / ejecutor: marcador dke.smc (girado) / forzar: automatico
+execute rotated ~0 0 run particle minecraft:end_rod ^ ^ ^1 0 0 0 0 1 force
+execute rotated ~8 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^1.5 0 0 0 0 1 force
+execute rotated ~16 0 run particle minecraft:end_rod ^ ^ ^2 0 0 0 0 1 force
+execute rotated ~24 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^2.5 0 0 0 0 1 force
+execute rotated ~32 0 run particle minecraft:end_rod ^ ^ ^3 0 0 0 0 1 force
+execute rotated ~40 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^3.5 0 0 0 0 1 force
+execute rotated ~48 0 run particle minecraft:end_rod ^ ^ ^4 0 0 0 0 1 force
+execute rotated ~56 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^4.5 0 0 0 0 1 force
+execute rotated ~64 0 run particle minecraft:end_rod ^ ^ ^5 0 0 0 0 1 force
+execute rotated ~72 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^5.5 0 0 0 0 1 force
+execute rotated ~80 0 run particle minecraft:end_rod ^ ^ ^6 0 0 0 0 1 force
+execute rotated ~88 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^6.5 0 0 0 0 1 force
+execute rotated ~96 0 run particle minecraft:end_rod ^ ^ ^7 0 0 0 0 1 force
+execute rotated ~104 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^7.5 0 0 0 0 1 force
+execute rotated ~112 0 run particle minecraft:end_rod ^ ^ ^8 0 0 0 0 1 force
+execute rotated ~120 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^8.5 0 0 0 0 1 force
+execute rotated ~128 0 run particle minecraft:end_rod ^ ^ ^9 0 0 0 0 1 force
+execute rotated ~136 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^9.5 0 0 0 0 1 force
+execute rotated ~144 0 run particle minecraft:end_rod ^ ^ ^10 0 0 0 0 1 force
+execute rotated ~152 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^10.5 0 0 0 0 1 force
+execute rotated ~160 0 run particle minecraft:end_rod ^ ^ ^11 0 0 0 0 1 force
+execute rotated ~168 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^11.5 0 0 0 0 1 force
+execute rotated ~176 0 run particle minecraft:end_rod ^ ^ ^12 0 0 0 0 1 force
+execute rotated ~184 0 run particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.0} ^ ^ ^12.5 0 0 0 0 1 force

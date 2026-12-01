@@ -1,5 +1,12 @@
-Dragon Prime Battle - Ultimate v176 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v177 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v177]
+- Animacion de invocacion de los cristales (mod BEI DPB 3.1.2-dpb8 llama a dke:sm/next, sm/on, sm/end en cada pilar):
+  - el centro dispara una perla de ender con estela de end rod hacia cada cristal que va a aparecer (sm/pearl, p_tick, p_hit);
+  - la ultima torre activa traza una linea de particulas hasta la siguiente (sm/line, ln);
+  - espiral en el centro con un brazo por torre activa, solo durante la animacion (sm/spiral, arm).
+  Probar: invocar al dragon con los 4 cristales del portal (o /end_island reset y volver a invocar).
 
 [Ultimate v176]
 - ISLA JARDIN: cerezos (un tercio de los arboles, isl/tr_loop). En una isla ya hecha: /function dke:isl/cherry (20 intentos mas) o /function dke:isl/reset.
@@ -22,10 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
 - RIO: al empezar Set of Fools el agua pasa a lana azul claro como los estanques (isl/rv_l, modo 3); la cascada al vacio se seca sola. Vuelve a ser agua con el pasto.
 - Mod BEI DPB 3.1.2-dpb6: el sonic boom hace 50 % de dano SOLO del warden de la raid (tag dke.rbw); los demas wardens son vanilla. Quitado el arreglo del datapack (raid/bw_hit, bw_heal, advancement raid_sboom).
 - Particulas moradas de TRU.E (rayas que suben del suelo y las de los cristales) solo con el dragon en Chaos Prison, Prime y Final Roar (true_ending:ambience/a_main, a_main_no_dragon).
-
-[Ultimate v172]
-- RIO en la isla jardin: 3 bloques de ancho, cruza toda la isla en una direccion al azar (sin pasar por el pincho, los estanques ni la llegada del puente) y el agua cae al vacio por los dos extremos (isl/rv_*). Se quita en Chaos Prison y vuelve con el pasto. En un mundo ya hecho: /function dke:isl/river_new (o /function dke:isl/reset).
-- Set of Fools: las particulas moradas que subian del anillo se cambian por VIENTO: rafagas blancas que giran alrededor del anillo y acaban en un remolino (ring/wind, wg).
-- Raid: sin descanso tras las oleadas 1, 2, 3, 4 y 6; descanso con ojo antes de la oleada 1 y tras la 5 (break).
-- Aparicion de mobs: la punta del pincho central lanza una particula hasta donde empieza el rayo, y el rayo cae al llegar (raid/so_*).
-- Oleada 5: WARDEN quieto en el pincho (glow cian oscuro); se libera al morir el resto, con lentitud II y sonic boom al 50 %. Oleada 7: WITHER quieto encima del pincho (500 HP, velocidad I, glow negro); se libera igual. Al morir sueltan su fragmento de eco / estrella, que sube levitando (raid/bs_*, bw_*).

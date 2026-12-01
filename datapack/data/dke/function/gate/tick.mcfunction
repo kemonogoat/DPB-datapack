@@ -5,6 +5,8 @@ execute unless score $on dke.gate matches 1 in minecraft:the_end if entity @a[di
 # Ultimate v139: espada de prueba del QTE (dke:qte/test_sword); corre aunque el datapack este apagado
 execute if entity @e[type=minecraft:item_display,tag=dke.qs,limit=1] run function dke:qte/sword_tick
 execute unless score $on dke.gate matches 1 run return 0
+# Ultimate v177: animacion de invocacion de cristales del mod BEI DPB (dke:sm/*) / ejecutor: servidor / forzar: function dke:sm/next {i:0,n:4,x:64,y:90,z:0}
+execute if score $sm dke.sm matches 1 run function dke:sm/tick
 # Ultimate v168: ISLA JARDIN: la primera vez que se entra al End se crea la isla modificada completa (isl/init -> isl/reset; el cambio de suelo corre aparte en dke:isl/run)
 execute unless score $init dke.isl matches 4 run function dke:isl/init
 # Ultimate v165: PROTECCION DE CAIDA: el jugador que cae de la isla vuelve a la isla central (hasta que muere el dragon)
