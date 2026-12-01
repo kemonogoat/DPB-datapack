@@ -1,5 +1,3 @@
-# Ultimate v157: descanso entre oleadas: shulker brillante en el centro (como el del inicio, dke.rfb); al golpearlo o dispararle empieza la siguiente oleada (fb_tick detecta cualquier dano; advancement dke:raid_fb_hit para el proyectil) / ejecutor: servidor (raid/cleared) / forzar: function dke:raid/fb_spawn
+# Ultimate v171: descanso entre oleadas: OJO DE ENDER golpeable en el centro (eyeh/make, antes shulker, tag dke.rfb); al golpearlo o dispararle empieza la siguiente oleada (fb_tick: vida y interaccion; advancement dke:raid_fb_hit) / ejecutor: servidor (raid/cleared) / forzar: function dke:raid/fb_spawn
 function dke:raid/fb_kill
-execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves run summon minecraft:shulker ~ ~ ~ {Tags:["dke.rfb"],NoAI:1b,Silent:1b,Glowing:1b,PersistenceRequired:1b,Peek:100b,AttachFace:0b,Color:10b,Health:1000.0f,attributes:[{id:"minecraft:generic.max_health",base:1000.0d}],DeathLootTable:"minecraft:empty",CustomName:'{"text":"Siguiente oleada","color":"light_purple"}',CustomNameVisible:1b}
-execute as @e[type=minecraft:shulker,tag=dke.rfb] at @s run particle minecraft:end_rod ~ ~0.5 ~ 0.3 0.5 0.3 0.05 20 force @a[distance=..160]
-execute as @e[type=minecraft:shulker,tag=dke.rfb] at @s run playsound minecraft:entity.shulker.teleport hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 3 0.8 0.2
+execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves run function dke:eyeh/make {tg:"dke.rfb",txt:"Golpea o dispara al ojo: siguiente oleada"}

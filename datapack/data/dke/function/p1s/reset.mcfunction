@@ -1,9 +1,10 @@
+# Ultimate v171: tambien quita el ojo del inicio (kill @e[tag=dke.gsh])
 # Fin de la subfase (nueva pelea, secuencia del huevo o dragon desaparecido)
 # si el dragon se quedo en la fase 1 "¿?" (recarga, interruptor apagado...), pasa a la Chaos Prison normal
 execute as @e[type=minecraft:ender_dragon,scores={dke.phase=0}] run function dke:p1s/fix
 scoreboard players set $p1s dke.compat 0
 scoreboard players set $p1w dke.compat 0
-kill @e[type=minecraft:shulker,tag=dke.gsh]
+kill @e[tag=dke.gsh]
 function dke:raid/stop
 function dke:music/p1m_stop
 kill @e[tag=dke.p1s]

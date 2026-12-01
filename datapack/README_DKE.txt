@@ -1,5 +1,8 @@
-Dragon Prime Battle - Ultimate v170 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v171 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v171]
+- Los shulkers brillantes de Set of Fools pasan a ser el OJO DE ENDER del final (ojo flotante con glow, texto encima; vale golpe o flecha): el del inicio de la pelea (p1s/gate_*) y el de los descansos de la raid (raid/fb_*). Nueva dke:eyeh/make {tg, txt} (ojo + shulker invisible + interaccion + texto); el cuerpo a cuerpo se detecta tambien por la interaccion (attack).
 
 [Ultimate v170]
 - Raices de la isla mas grandes: 60 raices de 10..22 bloques, gruesas (2x2) en los primeros 5..8 bloques (isl/roots, rt_go, rt_seg). Para verlas: /function dke:isl/reset.
@@ -19,9 +22,3 @@ LOG DE CAMBIOS (ultimos 5)
 - ISLA JARDIN: el cambio de suelo va en su propio tick (dke:isl/run en el tag minecraft:tick), 1 anillo por tick y 3 filas de barrido: antes se pasaba del limite de comandos del tick principal y la isla quedaba a medias.
 - REINICIO DE LA ISLA: /function dke:isl/reset (unos 9 s). Quita animales, arboles, plantas, pasto, tierra, glowstone y lana, y crea la isla jardin completa: pasto, flores de 1 bloque, glowstone, 2 estanques con ranas, arboles y animales con gallinas (isl/rs_col, $rs dke.isl).
 - Mod BEI DPB 3.1.2-dpb4: al poner o limpiar pilares y la torre (/end_island reset, respawn del dragon) ya no borra pasto, tierra, flores, glowstone, lana, agua ni arboles, y la explosion de cada pilar ya no rompe bloques. Esto era lo que seguia rompiendo el suelo del centro y de las torres.
-
-[Ultimate v166]
-- ISLA JARDIN: solo plantas de 1 bloque (sin girasol, lila, rosal, peonia ni hierba alta; las que habia se quitan, tag dke:isl_tall); 5 gallinas; segundo estanque en (-30, -22) (isl/pond, marcadores dke.isl.p1/p2; ambos pasan a lana en Set of Fools). En mundos de v164 se aplica solo una vez ($init dke.isl 3, isl/up166: gallinas y ranas sin repetir los demas animales).
-- El dragon ya no rompe el pasto, la tierra, el glowstone, la lana, las flores, el agua ni los arboles (tag minecraft:dragon_immune): eso era lo que se rompia en el centro y junto a las torres al empezar Set of Fools.
-- MODO AVENTURA: el jugador en supervivencia pasa a aventura la primera vez que esta en el End (isl/adv, tag dke.adv).
-- Mod BEI DPB 3.1.2-dpb3: sin el anillo alto de ladrillo de las torres (queda el de la base). Hacer /end_island reset.
