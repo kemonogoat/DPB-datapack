@@ -1,4 +1,4 @@
-# Ultimate v164: ISLA JARDIN: un anillo de radio $r/2: N = 4*$r puntos (~0,8 bloques entre puntos), paso 360/N grados (v164: el giro va en el contexto con rotated, antes el marcador no giraba y solo hacia 1 columna por anillo) / ejecutor: servidor / forzar: function dke:isl/green
+# Ultimate v167: ISLA JARDIN: un anillo de radio $r/2: N = 4*$r puntos (~0,8 bloques entre puntos), paso 360/N grados (v164: el giro va en el contexto con rotated, antes el marcador no giraba y solo hacia 1 columna por anillo) / ejecutor: servidor / forzar: function dke:isl/green
 scoreboard players add $r dke.isl 1
 execute store result storage dke:isl g.r double 0.5 run scoreboard players get $r dke.isl
 scoreboard players operation #n dke.isl = $r dke.isl

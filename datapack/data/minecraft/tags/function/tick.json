@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "dke:gate/tick"
+    "dke:gate/tick",
+    "dke:isl/run"
   ]
 }

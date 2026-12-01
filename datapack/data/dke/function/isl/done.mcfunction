@@ -1,4 +1,4 @@
-# Ultimate v166: ISLA JARDIN: fin del cambio: guarda el estado ($gr 1 pasto / 0 end stone), estanques (lana -> agua al volver el pasto) y, si $first = 1, arboles, ranas y animales; si $up = 1 (mundo de v164) gallinas y ranas del estanque nuevo / ejecutor: servidor / forzar: function dke:isl/done
+# Ultimate v167: ISLA JARDIN: fin del cambio: guarda el estado ($gr 1 pasto / 0 end stone), estanques (lana -> agua al volver el pasto) y, si $first = 1, arboles, ranas y animales; si $up = 1 (mundo de v164) gallinas y ranas del estanque nuevo / ejecutor: servidor / forzar: function dke:isl/done (v167: termina tambien el reinicio, $rs 0)
 scoreboard players set $st dke.isl 0
 execute in minecraft:the_end run kill @e[type=minecraft:marker,tag=dke.isl.sw]
 execute in minecraft:the_end run kill @e[type=minecraft:marker,tag=dke.isl.lc]
@@ -9,5 +9,6 @@ execute if score $md dke.isl matches 1 if score $first dke.isl matches 1 run fun
 execute if score $md dke.isl matches 1 if score $first dke.isl matches 1 run function dke:isl/animals
 execute if score $md dke.isl matches 1 if score $up dke.isl matches 1 run function dke:isl/up166
 scoreboard players set $first dke.isl 0
+scoreboard players set $rs dke.isl 0
 execute in minecraft:the_end run forceload remove -144 -144 -1 143
 execute in minecraft:the_end run forceload remove 0 -144 143 143
