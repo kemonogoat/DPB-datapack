@@ -4,13 +4,11 @@ execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fil
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 scoreboard players set $rd dke.raid 1
 scoreboard players set $rw dke.raid 0
-# Ultimate v157: (v172: ya no empieza sola: descanso con ojo, abajo)
+# Ultimate v173: la oleada 1 empieza sola a los 100 ticks (el unico descanso previo es el ojo de la entrada) / ejecutor: servidor / forzar: function dke:force/raid
+scoreboard players set $rt dke.raid 100
 scoreboard players set $rq dke.raid 0
 data modify storage dke:raid q set value []
 function dke:raid/fb_kill
-# Ultimate v172: antes de la oleada 1 hay descanso activo: ojo de ender en el centro; al golpearlo o dispararle empieza la oleada 1 (sigue welcome) / ejecutor: servidor / forzar: function dke:force/raid
-scoreboard players set $rt dke.raid -2
-function dke:raid/fb_spawn
 scoreboard players set $ra dke.raid 0
 scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen

@@ -16,9 +16,7 @@ execute if score $tgc dke.raid matches 0 if score $rt dke.raid matches -1 run fu
 function dke:raid/rules
 scoreboard players operation #bv dke.raid = $ra dke.raid
 scoreboard players operation #bv dke.raid += $rq dke.raid
-# Ultimate v172: el warden/wither cuenta en la barra / ejecutor: servidor / forzar: automatico
+# Ultimate v173: el warden/wither cuenta en la barra (el maximo ya no se toca aqui: duplicaba el total y la barra se quedaba a la mitad) / ejecutor: servidor / forzar: automatico
 execute store result score #bb dke.raid if entity @e[tag=dke.rboss]
 scoreboard players operation #bv dke.raid += #bb dke.raid
-scoreboard players operation $rtot dke.raid > #bv dke.raid
-execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
 execute store result bossbar dke:raid value run scoreboard players get #bv dke.raid

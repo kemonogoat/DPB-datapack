@@ -24,9 +24,11 @@ execute if score $rw dke.raid matches 7 run function dke:raid/w7
 execute if score $rw dke.raid matches 5 run function dke:raid/bs_warden
 execute if score $rw dke.raid matches 7 run function dke:raid/bs_wither
 execute store result score $rq dke.raid run data get storage dke:raid q
+# Ultimate v173: barra: total = cola + jefe (oleadas 5 y 7); $ra empieza en 0 (antes = total y la barra arrancaba al doble -> a la mitad) / ejecutor: servidor / forzar: function dke:raid/next
 scoreboard players operation $rtot dke.raid = $rq dke.raid
+execute if entity @e[tag=dke.rboss,limit=1] run scoreboard players add $rtot dke.raid 1
 scoreboard players set $rsp dke.raid 1
-scoreboard players operation $ra dke.raid = $rtot dke.raid
+scoreboard players set $ra dke.raid 0
 tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7: ","color":"gold"},{"score":{"name":"$rtot","objective":"dke.raid"}},{"text":" enemigos en las 4 torres","color":"gray"}]
 execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
 execute if score $f dke.raid matches 0 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: NORTE","color":"red"}

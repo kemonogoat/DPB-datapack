@@ -1,2 +1,3 @@
 
-execute if predicate true_ending:chance/2_percent run function true_ending:ambience/dragon_entity_summon_small_spread
+# Ultimate v173: particulas moradas (rayas de dragon_breath que suben y las de los cristales) sin dragon no salen; solo con el dragon en Chaos Prison, Prime o Final Roar (dke.phase 1..4); nada en Set of Fools ni fuera de la pelea / ejecutor: servidor (true_ending:tick) / forzar: automatico
+# execute if predicate true_ending:chance/2_percent run function true_ending:ambience/dragon_entity_summon_small_spread
