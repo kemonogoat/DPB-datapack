@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v165 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v166 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v166]
+- ISLA JARDIN: solo plantas de 1 bloque (sin girasol, lila, rosal, peonia ni hierba alta; las que habia se quitan, tag dke:isl_tall); 5 gallinas; segundo estanque en (-30, -22) (isl/pond, marcadores dke.isl.p1/p2; ambos pasan a lana en Set of Fools). En mundos de v164 se aplica solo una vez ($init dke.isl 3, isl/up166: gallinas y ranas sin repetir los demas animales).
+- El dragon ya no rompe el pasto, la tierra, el glowstone, la lana, las flores, el agua ni los arboles (tag minecraft:dragon_immune): eso era lo que se rompia en el centro y junto a las torres al empezar Set of Fools.
+- MODO AVENTURA: el jugador en supervivencia pasa a aventura la primera vez que esta en el End (isl/adv, tag dke.adv).
+- Mod BEI DPB 3.1.2-dpb3: sin el anillo alto de ladrillo de las torres (queda el de la base). Hacer /end_island reset.
 
 [Ultimate v165]
 - PROTECCION DE CAIDA (isl/fall_save, fall_tp): el jugador que cae de la isla (y < 10 en el End, a menos de 300 bloques del centro) vuelve a un punto al azar de la isla central (radio 15-45), 10 bloques sobre el suelo, y recibe el dano de caida normal. Activa hasta que muere el dragon ($fpo dke.isl 1 en ender_dragon_death); se reactiva al empezar cada pelea (p1s/begin).
@@ -14,6 +20,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v162]
 - Musica ambiente del End (fuera de la pelea): welcome sustituye a ascent (borrados ascent y ascent_in del resourcepack). Al empezar la pelea welcome sigue sin cortarse ni reiniciarse (el ambiente pasa su inicio a la musica de Set of Fools) y suena hasta que empieza la oleada 1, donde entra el tema 1-3. Cambiadas: music/amb_start, amb_in, amb_player, amb_leave, ambient_off, p1s/begin, compat/phase_clean_soft.
-
-[Ultimate v161]
-- Arreglo: el tema de las oleadas 1-3 (y break before final waves) no sonaba: music/rm_go paraba con stopsound el mismo tema que lanzaba en ese tick. Ahora solo para los demas.

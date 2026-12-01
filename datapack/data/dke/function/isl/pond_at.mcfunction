@@ -1,4 +1,4 @@
-# Ultimate v163: ISLA JARDIN: construye el estanque (ejecutado en el aire sobre el suelo del centro del estanque) / ejecutor: servidor / forzar: function dke:isl/pond
+# Ultimate v166: ISLA JARDIN: construye un estanque (ejecutado en el aire sobre el suelo del centro del estanque); marcador dke.isl.pd + dke.isl.new / ejecutor: servidor / forzar: function dke:isl/pond
 fill ~-5 ~ ~-4 ~5 ~4 ~4 minecraft:air
 fill ~-5 ~-4 ~-4 ~5 ~-1 ~4 minecraft:dirt
 fill ~-5 ~-1 ~-4 ~5 ~-1 ~4 minecraft:grass_block
@@ -17,4 +17,4 @@ setblock ~3 ~ ~-2 minecraft:lily_pad
 setblock ~-3 ~ ~2 minecraft:lily_pad
 setblock ~-6 ~ ~ minecraft:short_grass
 setblock ~6 ~ ~1 minecraft:short_grass
-summon minecraft:marker ~ ~-1 ~ {Tags:["dke.isl.pd"]}
+summon minecraft:marker ~ ~-1 ~ {Tags:["dke.isl.pd","dke.isl.new"]}
