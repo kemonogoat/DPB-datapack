@@ -5,6 +5,9 @@ execute unless score $on dke.gate matches 1 in minecraft:the_end if entity @a[di
 # Ultimate v139: espada de prueba del QTE (dke:qte/test_sword); corre aunque el datapack este apagado
 execute if entity @e[type=minecraft:item_display,tag=dke.qs,limit=1] run function dke:qte/sword_tick
 execute unless score $on dke.gate matches 1 run return 0
+# Ultimate v163: ISLA JARDIN: la primera vez que se enciende, la isla se cubre de pasto; cada tick avanza el cambio de suelo si hay uno en marcha
+execute unless score $init dke.isl matches 1 run function dke:isl/init
+execute if score $st dke.isl matches 1.. run function dke:isl/tick
 scoreboard players add $idl dke.gate 1
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run scoreboard players set $idl dke.gate 0
 execute if score $p1s dke.compat matches 1.. run scoreboard players set $idl dke.gate 0

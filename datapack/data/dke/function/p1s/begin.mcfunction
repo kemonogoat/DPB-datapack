@@ -38,5 +38,7 @@ execute as @a[scores={dke.ma=0..}] run scoreboard players operation @s dke.pmh =
 scoreboard players reset @a dke.ma
 scoreboard players set $pmn dke.compat 1
 scoreboard players set $im dke.compat 2
+# Ultimate v163: desaparecen los animales y el estanque pasa a lana azul claro
+function dke:isl/sof
 function dke:p1s/park
 function dke:p1s/gate_start

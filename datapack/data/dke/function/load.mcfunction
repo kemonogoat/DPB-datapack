@@ -13,6 +13,9 @@ scoreboard players set $uhc dke.sq 0
 team add dke_hc
 team modify dke_hc color dark_purple
 scoreboard objectives add dke.raid dummy
+# Ultimate v163: ISLA JARDIN (dke:isl/*)
+scoreboard objectives add dke.isl dummy
+scoreboard players set #4 dke.isl 4
 schedule function dke:tick_1s 1s replace
 scoreboard objectives add dke.time dummy
 scoreboard objectives add dke.time.sound dummy

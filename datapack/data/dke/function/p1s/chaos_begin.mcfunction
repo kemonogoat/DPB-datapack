@@ -37,3 +37,6 @@ execute as @a run function dke:music/rm_stop
 tag @a remove dke.pfd
 scoreboard players reset @a dke.pmh
 scoreboard players set $pmn dke.compat 2
+
+# Ultimate v163: el pasto y la tierra desaparecen poco a poco y queda end stone
+function dke:isl/barren

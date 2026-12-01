@@ -1,0 +1,5 @@
+# Ultimate v163: ISLA JARDIN: 5 vacas, 5 cerdos, 6 conejos y 5 ovejas al azar dentro de los pilares (radio 14..56) y 4 ranas en el estanque; tag dke.isl.an / ejecutor: servidor / forzar: function dke:isl/animals
+scoreboard players set #i dke.isl 21
+function dke:isl/an_loop
+execute in minecraft:the_end as @e[type=minecraft:sheep,tag=dke.isl.an] run function dke:isl/sheep_col
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.isl.pd,limit=1] at @s run function dke:isl/frogs

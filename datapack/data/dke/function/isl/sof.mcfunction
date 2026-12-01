@@ -1,0 +1,5 @@
+# Ultimate v163: ISLA JARDIN: empieza Set of Fools: desaparecen los animales de la isla (humo) y el agua del estanque pasa a lana azul claro / ejecutor: servidor (p1s/begin) / forzar: function dke:isl/sof
+execute in minecraft:the_end as @e[type=#dke:isl_animals,x=0,y=60,z=0,distance=..160] at @s run function dke:isl/an_out
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.isl.pd] at @s run fill ~-5 ~ ~-4 ~5 ~1 ~4 minecraft:air replace minecraft:lily_pad
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.isl.pd] at @s run fill ~-5 ~-3 ~-4 ~5 ~1 ~4 minecraft:light_blue_wool replace minecraft:water
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.isl.pd] at @s run particle minecraft:block{block_state:"minecraft:light_blue_wool"} ~ ~1 ~ 3 0.3 2 0 120 force
