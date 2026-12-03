@@ -33,6 +33,8 @@ execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEn
 function dke:compat/music_tick
 function dke:p1s/tick
 function dke:p1s/cube_tick
+# Ultimate v189: gateway del inicio de Chaos Prison (sale al terminar la intro, p1s/cpi_end) / ejecutor: servidor / forzar: function dke:p1s/cpi_end
+execute if entity @e[type=minecraft:marker,tag=dke.p1gw,limit=1] run function dke:p1s/gw_tick
 function dke:music/p1m_tick
 function dke:compat/intro_tick
 function dke:compat/talk_tick

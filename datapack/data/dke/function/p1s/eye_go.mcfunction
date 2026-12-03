@@ -1,4 +1,4 @@
-# Ultimate v160: el ojo recibe el golpe: se quita su hitbox y empieza la animacion (etapa 3, p1s/s3, 380 ticks) / ejecutor: cualquiera / forzar: function dke:p1s/eye_go (con el ojo esperando)
+# Ultimate v189: el ojo recibe el golpe: se quita su hitbox y empieza la intro de Chaos Prison (etapa 3, p1s/s3, 211 ticks) / ejecutor: cualquiera / forzar: function dke:p1s/eye_go (con el ojo esperando) o dke:force/cp_intro
 execute unless score $p1s dke.compat matches 2 run return 0
 scoreboard players set $p1s dke.compat 3
 scoreboard players set $p1i dke.p1s 0
@@ -12,13 +12,5 @@ execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run part
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run particle minecraft:end_rod ~ ~ ~ 0.2 0.2 0.2 0.3 40 force @a[distance=..200]
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run playsound minecraft:block.end_portal_frame.fill hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 8 0.5 0.5
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run playsound minecraft:entity.ender_eye.death hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.5 0.4
-# subida del ojo (ticks 82-311) hasta 2 bloques sobre el punto del dragon: paso en centesimas
-execute store result score #ey dke.p1s run data get entity @e[type=minecraft:item_display,tag=dke.p1star,limit=1] Pos[1] 100
-execute store result score #ty dke.p1s run data get entity @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] Pos[1] 100
-scoreboard players add #ty dke.p1s 200
-scoreboard players operation #ty dke.p1s -= #ey dke.p1s
-scoreboard players set #k dke.p1s 230
-scoreboard players operation #ty dke.p1s /= #k dke.p1s
-execute store result storage dke:p1s ey.d double 0.01 run scoreboard players get #ty dke.p1s
 # Ultimate v179: las reliquias de la raid (fragmento de eco y estrella) pasan a la animacion; si falta alguna se crea en el cielo / ejecutor: cualquiera / forzar: function dke:p1s/eye_go
 function dke:p1s/rl_take

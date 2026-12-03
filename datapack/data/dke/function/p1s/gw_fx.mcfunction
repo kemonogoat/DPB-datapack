@@ -1,4 +1,4 @@
-# Ultimate v155: macro: dibuja el portal (anillo de radio r que gira, remolino y rayo hacia el suelo) / ejecutor: marcador dke.p1gw / forzar: automatico (s4)
+# Ultimate v189: macro: dibuja el gateway (anillo de radio r que gira, remolino y rayo hacia el suelo) / ejecutor: marcador dke.p1gw / forzar: automatico (gw_tick)
 $execute rotated ~0 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:2.6} ^ ^ ^$(r) 0 0 0 0 1 force @a[distance=..200]
 $execute rotated ~20 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:2.6} ^ ^ ^$(r) 0 0 0 0 1 force @a[distance=..200]
 $execute rotated ~40 0 run particle minecraft:dust{color:[0.62,0.12,0.95],scale:2.6} ^ ^ ^$(r) 0 0 0 0 1 force @a[distance=..200]

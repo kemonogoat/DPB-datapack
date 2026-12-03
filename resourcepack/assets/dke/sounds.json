@@ -611,6 +611,15 @@
       }
     ]
   },
+  "music.cp_intro_theme": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/02_chaos_prison/cp_intro_theme",
+        "stream": true
+      }
+    ]
+  },
   "music.cp_intro": {
     "category": "music",
     "sounds": [

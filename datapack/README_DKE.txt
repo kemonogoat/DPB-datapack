@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v188 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v189 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v189]
+- INTRO NUEVA de Chaos Prison (p1s/s3, 211 ticks desde el golpe al ojo): la estrella y el eco caen del cielo y orbitan en horizontal; figura vertical de particulas (p1s/cf/p0..p9, generada con kit/tools/gen_cpf.py) con 8 trims con glow (spire, wild, tide, rib, ward, flow, silence, eye);
+  el ojo sube y baja lento al centro; llave de prueba (arriba) y llave ominosa (abajo) con flash van al ojo (key_*); los trims van al ojo (tr_*) y luego la estrella y el eco (orb_go).
+  Tema nuevo dke:music.cp_intro_theme (02_chaos_prison/cp_intro_theme.ogg, fade in) durante la orbita; al chocar suena cp_intro y empieza Chaos Prison con el gateway (cpi_end, gw_tick). Borrados sting, orb_merge, orb_glow, s4, to_s4, eye_up, dsc_end.
+  Probar: F3+T y /function dke:force/cp_intro (romper cristales y lanzar la intro)
 
 [Ultimate v188]
 - Invocacion: el huevo es ahora el bloque de huevo de dragon (block_display 2,5x, centrado, glow morado; si/eye_on y el resto de si/* buscan block_display).
@@ -16,7 +22,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v185]
 - Musica de la raid otra vez con la barra de Musica: volumen 1 en vez de 10000 (music/p1m_start, force/test_r13).
-
-[Ultimate v184]
-- Parte 2 del intro theme con fade out de 2 s. En ese silencio aparecen el dragon y los cristales (si/finish en t 549, una explosion) y al acabar la parte 2 empiezan a la vez la oleada 1 y el tema 1-3 ($rt 24 en si/sof -> raid/next -> music/rm_set), ya separados del tick en que aparece el dragon.
-  Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).
