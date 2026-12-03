@@ -35,6 +35,8 @@ function dke:p1s/tick
 function dke:p1s/cube_tick
 # Ultimate v189: gateway del inicio de Chaos Prison (sale al terminar la intro, p1s/cpi_end) / ejecutor: servidor / forzar: function dke:p1s/cpi_end
 execute if entity @e[type=minecraft:marker,tag=dke.p1gw,limit=1] run function dke:p1s/gw_tick
+# Ultimate v191: explosion de particulas al empezar Chaos Prison (p1s/cpi_end) / ejecutor: servidor / forzar: function dke:p1s/cpi_end
+execute if entity @e[type=minecraft:marker,tag=dke.cpx,limit=1] run function dke:p1s/cpx_tick
 function dke:music/p1m_tick
 function dke:compat/intro_tick
 function dke:compat/talk_tick

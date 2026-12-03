@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v190 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v191 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v191]
+- Intro de Chaos Prison: la estrella, el eco y el ojo tiemblan cada vez mas fuerte antes de chocar (p1s/cpi_shake + shk, ticks 211-232).
+- Figura un 25 % mas grande (hexagono de radio 15, centro 1 bloque mas alto; trims y llaves mas grandes, llaves a +-21).
+- Al empezar Chaos Prison, explosion de particulas que se alejan: rafagas (p1s/cpx_burst) y anillos que crecen 25 ticks (cpx_tick, cpx_ring; marcador dke.cpx).
+  Probar: /function dke:force/cp_intro
 
 [Ultimate v190]
 - Intro de Chaos Prison: vuelve la pausa antes de Chaos Prison: al acabar el tema la estrella y el eco se quedan quietos junto al ojo con glow y suena el golpe cp_intro (p1s/cpi_pause, tick 211); 22 ticks despues chocan (orb_go 231, cpi_end 233).
@@ -20,7 +26,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v187]
 - Invocacion: el ojo de ender del centro ahora es un huevo de dragon con glow morado (si/eye_on). Se sigue golpeando/disparando igual para saltar la intro.
   Probar: /function dke:force/summon_intro
-
-[Ultimate v186]
-- Invocacion: nueva pista de la parte 1 del intro theme (intro_p1.ogg, 16,5 s en vez de 16,3 s). Tiempos de la intro sin cambios.
-  Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).

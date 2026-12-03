@@ -1,6 +1,6 @@
-# Ultimate v189: inicio de la intro de Chaos Prison: marcador dke.cpc (centro de la figura, 14 sobre el pincho, mirando al jugador mas cercano); el ojo sube por encima del centro y la estrella y el eco caen a la orbita (rl_fall) / ejecutor: servidor (s3 tick 1) / forzar: automatico
+# Ultimate v191: inicio de la intro de Chaos Prison: marcador dke.cpc (centro de la figura, 15 sobre el pincho para que la figura de radio 15 no lo toque, mirando al jugador mas cercano); el ojo sube por encima del centro y la estrella y el eco caen a la orbita (rl_fall) / ejecutor: servidor (s3 tick 1) / forzar: automatico
 kill @e[type=minecraft:marker,tag=dke.cpc]
-execute at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~ ~2 ~ {Tags:["dke.p1s","dke.cpc"]}
+execute at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~ ~3 ~ {Tags:["dke.p1s","dke.cpc"]}
 execute unless entity @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @e[type=minecraft:item_display,tag=dke.p1star,limit=1] run summon minecraft:marker ~ ~12 ~ {Tags:["dke.p1s","dke.cpc"]}
 execute as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s facing entity @p[gamemode=!spectator] feet run tp @s ~ ~ ~ ~ 0
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] run data modify entity @s teleport_duration set value 39

@@ -1,6 +1,11 @@
-# Ultimate v190: la estrella y el eco chocan en el ojo (el golpe cp_intro ya sono en la pausa, cpi_pause): explosion, se borra la intro y empieza Chaos Prison al instante; el gateway se abre en el centro al empezar (gw_tick) / ejecutor: servidor (s3 tick 233) / forzar: automatico
+# Ultimate v191: + explosion de particulas (cpx_burst, cpx_tick). Ultimate v190: la estrella y el eco chocan en el ojo (el golpe cp_intro ya sono en la pausa, cpi_pause): explosion, se borra la intro y empieza Chaos Prison al instante; el gateway se abre en el centro al empezar (gw_tick) / ejecutor: servidor (s3 tick 233) / forzar: automatico
 execute as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s run function dke:p1s/star_break
 kill @e[type=minecraft:marker,tag=dke.p1gw]
+# Ultimate v191: explosion de particulas que se alejan del centro (rafaga ahora + anillos que crecen en cpx_tick)
+kill @e[type=minecraft:marker,tag=dke.cpx]
+execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.p1s","dke.cpx"]}
+scoreboard players set $cxt dke.p1s 0
+execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run function dke:p1s/cpx_burst
 execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.p1s","dke.p1gw"]}
 execute unless entity @e[type=minecraft:marker,tag=dke.p1gw] at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~ ~2 ~ {Tags:["dke.p1s","dke.p1gw"]}
 scoreboard players set $gwt dke.p1s 0
