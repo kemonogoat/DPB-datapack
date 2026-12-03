@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v185 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v186 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v186]
+- Invocacion: nueva pista de la parte 1 del intro theme (intro_p1.ogg, 16,5 s en vez de 16,3 s). Tiempos de la intro sin cambios.
+  Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).
 
 [Ultimate v185]
 - Musica de la raid otra vez con la barra de Musica: volumen 1 en vez de 10000 (music/p1m_start, force/test_r13).
@@ -17,10 +21,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Al empezar Set of Fools suena UNA sola explosion (si/finish; si/cr_fx solo particulas, si/skip sin sonido; mod BEI 3.1.2-dpb10: dpb_summon sin explosiones).
 - Tema 1-3 de la raid: ya no se lanza welcome un tick antes (si/sof); los temas de la raid usan volumen 10000 para no apagarse al alejarse (music/p1m_start).
   Probar: /function dke:force/summon_intro (reiniciar el juego por el mod dpb10).
-
-[Ultimate v181]
-- Invocacion: parte 1 del intro theme con fade out de 2 s; espiral con 8 brazos y estelas mas largas (sp/*); chispas de end rod en el bloom (fig/b_*);
-  dragon un poco mas alto y alas mucho mas anchas (fig/*); el ojo y el dragon suben mas (~24 bloques antes del disparo);
-  al explotar, onda expansiva enorme en el aire (anillos blanco/dorado/morado/naranja con destellos, radio 108: si/sw, sw_go, sw/w0..w31).
-- La raid empieza nada mas acabar la parte 2, sin espera ni titulos (si/sof, raid/start).
-  Probar: /function dke:force/summon_intro
