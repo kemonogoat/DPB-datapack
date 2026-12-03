@@ -18,6 +18,8 @@ effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad
 scoreboard players set $tcv dke.f1 340
 # Ultimate v174: sin barra de la raid (oculta: rosa y sin nombre); la de Set of Fools cuenta las torres / ejecutor: servidor / forzar: function dke:compat/raid_bar_hide
 function dke:compat/raid_bar_hide
+# Ultimate v181: sin titulo RAID si la pelea viene de la invocacion nueva ($go dke.si 1, si/sof) / ejecutor: servidor / forzar: function dke:force/raid
+execute if score $go dke.si matches 1 run return 0
 title @a[predicate=dke:dragon_lair] times 10 70 20
 title @a[predicate=dke:dragon_lair] subtitle {"text":"7 oleadas","color":"gray"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID","color":"dark_red","bold":true}

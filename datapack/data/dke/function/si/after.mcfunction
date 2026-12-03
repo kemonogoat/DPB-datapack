@@ -1,4 +1,4 @@
-# Ultimate v180: tras la explosion caen chispas moradas y amarillas (t 342-440) / ejecutor: servidor (si/run) / forzar: automatico
+# Ultimate v181: tras la explosion caen chispas moradas y amarillas (t 342-440) / ejecutor: servidor (si/run) / forzar: automatico
 scoreboard players operation #m dke.si = $t dke.si
 scoreboard players operation #m dke.si %= #4 dke.si
 execute unless score #m dke.si matches 0 run return 0

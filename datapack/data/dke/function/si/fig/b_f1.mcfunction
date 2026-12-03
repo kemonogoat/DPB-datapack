@@ -1,4 +1,4 @@
-# Ultimate v180: figura de particulas bloom (parpadeo 1) de la invocacion (generada por scratchpad/s/gen_si.py) / ejecutor: jugador que la ve, posicion del ojo mirando al jugador / forzar: automatico (si/view)
+# Ultimate v181: figura de particulas bloom (parpadeo 1) de la invocacion (generada por kit/tools/gen_si.py) / ejecutor: jugador que la ve, posicion del ojo mirando al jugador / forzar: automatico (si/view)
 particle minecraft:dust{color:[0.95,1.0,0.38],scale:1.1} ^9.39 ^0 ^ 0 0 0 0 1 force @s
 particle minecraft:dust{color:[0.95,1.0,0.38],scale:1.1} ^9.76 ^0.08 ^ 0 0 0 0 1 force @s
 particle minecraft:dust{color:[0.95,1.0,0.38],scale:1.1} ^10.13 ^0.16 ^ 0 0 0 0 1 force @s
@@ -521,3 +521,31 @@ particle minecraft:dust{color:[0.35,0.85,0.8],scale:0.7} ^0.33 ^-1.87 ^ 0 0 0 0 
 particle minecraft:dust{color:[0.35,0.85,0.8],scale:0.7} ^0.95 ^-1.65 ^ 0 0 0 0 1 force @s
 particle minecraft:dust{color:[0.35,0.85,0.8],scale:0.7} ^1.46 ^-1.22 ^ 0 0 0 0 1 force @s
 particle minecraft:dust{color:[0.35,0.85,0.8],scale:0.7} ^1.79 ^-0.65 ^ 0 0 0 0 1 force @s
+particle minecraft:end_rod ^0.64 ^5.34 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^0.23 ^3.17 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-0.49 ^4.58 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-15.31 ^1.21 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-11.1 ^-3.96 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-9.89 ^2.9 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^7.75 ^-0.27 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-0.71 ^4.7 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^12.81 ^-1.62 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-9.75 ^3.66 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^0.95 ^-4.97 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^4.66 ^2.8 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^16.57 ^-0.49 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-7.35 ^-1.63 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^8.51 ^-1.03 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^8.73 ^-1.35 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-9.92 ^3.6 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-8.43 ^-0.93 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^12.2 ^-0.26 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^1.14 ^-4.71 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-15.13 ^2.26 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^16.04 ^-0.11 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-16.1 ^-1.38 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-5.84 ^5.31 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^4.44 ^-2.41 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-16.52 ^-1.02 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-10.53 ^2.31 ^ 0 0 0 0.03 1 force @s
+particle minecraft:end_rod ^-2.05 ^-5.22 ^ 0 0 0 0.03 1 force @s

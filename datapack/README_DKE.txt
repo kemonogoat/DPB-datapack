@@ -1,5 +1,12 @@
-Dragon Prime Battle - Ultimate v180 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v181 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v181]
+- Invocacion: parte 1 del intro theme con fade out de 2 s; espiral con 8 brazos y estelas mas largas (sp/*); chispas de end rod en el bloom (fig/b_*);
+  dragon un poco mas alto y alas mucho mas anchas (fig/*); el ojo y el dragon suben mas (~24 bloques antes del disparo);
+  al explotar, onda expansiva enorme en el aire (anillos blanco/dorado/morado/naranja con destellos, radio 108: si/sw, sw_go, sw/w0..w31).
+- La raid empieza nada mas acabar la parte 2, sin espera ni titulos (si/sof, raid/start).
+  Probar: /function dke:force/summon_intro
 
 [Ultimate v180]
 - INVOCACION NUEVA del dragon (sustituye la animacion del mod BEI y dke:sm/*):
@@ -25,7 +32,3 @@ LOG DE CAMBIOS (ultimos 5)
   - la ultima torre activa traza una linea de particulas hasta la siguiente (sm/line, ln);
   - espiral en el centro con un brazo por torre activa, solo durante la animacion (sm/spiral, arm).
   Probar: invocar al dragon con los 4 cristales del portal (o /end_island reset y volver a invocar).
-
-[Ultimate v176]
-- ISLA JARDIN: cerezos (un tercio de los arboles, isl/tr_loop). En una isla ya hecha: /function dke:isl/cherry (20 intentos mas) o /function dke:isl/reset.
-- Mod BEI DPB 3.1.2-dpb7: los withers del datapack (raid de Set of Fools y la intro de la Chaos Prison) no muestran barra de vida; los demas son vanilla.

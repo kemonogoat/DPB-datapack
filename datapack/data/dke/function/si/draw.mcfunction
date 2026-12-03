@@ -1,4 +1,4 @@
-# Ultimate v180: cada 2 ticks elige el fotograma (prefijo p + numero n en storage dke:si) y lo dibuja mirando a cada jugador / ejecutor: servidor (si/run) / forzar: automatico
+# Ultimate v181: cada 2 ticks elige el fotograma (prefijo p + numero n en storage dke:si) y lo dibuja mirando a cada jugador / ejecutor: servidor (si/run) / forzar: automatico
 scoreboard players operation #m dke.si = $t dke.si
 scoreboard players operation #m dke.si %= #2 dke.si
 execute if score #m dke.si matches 1 run return 0

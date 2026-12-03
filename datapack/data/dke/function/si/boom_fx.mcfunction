@@ -1,4 +1,4 @@
-# Ultimate v180: efectos de la explosion del cielo / ejecutor: punto de la explosion / forzar: execute positioned ~ ~10 ~ run function dke:si/boom_fx
+# Ultimate v181: efectos de la explosion del cielo / ejecutor: punto de la explosion / forzar: execute positioned ~ ~10 ~ run function dke:si/boom_fx
 particle minecraft:explosion_emitter ~ ~ ~ 2 2 2 0 6 force
 particle minecraft:flash ~ ~ ~ 0 0 0 0 1 force
 particle minecraft:dust{color:[1.0,0.3,0.95],scale:2.5} ~ ~ ~ 10 5 10 0 250 force

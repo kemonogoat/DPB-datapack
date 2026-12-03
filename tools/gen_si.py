@@ -2,7 +2,7 @@
 import math, random, os, sys
 OUT = sys.argv[1]  # .../data/dke/function/si
 random.seed(180)
-V = "Ultimate v180"
+V = "Ultimate v181"
 
 def frac(x): return x - math.floor(x)
 def spike(x, sharp=2.2):
@@ -23,6 +23,15 @@ def resample(pts, step, closed=False):
 
 def fc(v): return ("%.2f" % v).rstrip("0") + ("0" if ("%.2f" % v).rstrip("0").endswith(".") else "")
 def f2(v): return ("%.2f" % v).rstrip('0').rstrip('.') if abs(v) > 0.004 else "0"
+
+def erod(n, seed, g=1.0):
+    """v181: chispas de end_rod sobre las llamas del bloom"""
+    rnd = random.Random(seed); out = []
+    for _ in range(n):
+        a = rnd.uniform(0, 2*math.pi); k = rnd.choice((8.6, 13.2, 15.4)) * rnd.uniform(0.9, 1.12)
+        x, y = k*math.cos(a)*g, k*0.34*math.sin(a)*g
+        out.append("particle minecraft:end_rod ^%s ^%s ^ 0 0 0 0.03 1 force @s" % (f2(x), f2(y)))
+    return out
 
 def pline(p):
     x, y, (r, g, b), s = p
@@ -77,6 +86,13 @@ VEINS = [[(2.8,1.8),(6,2.6),(9,2.2),(12.5,2.9),(15.5,1.4)], [(9,2.2),(11,0.8),(1
          [(3,0.2),(6.5,0.6),(9.5,-0.6),(12.5,-1.0)], [(6.5,0.6),(8,-1.6)], [(3.2,-1.6),(5.5,-2.0),(7.5,-3.0)],
          [(12.5,2.9),(14.5,3.6)]]
 MARKS = [(11.5,-3.2,1.1,0.35,-35), (6.0,-3.4,0.9,0.3,-40)]
+# v181: alas mucho mas anchas (WX) y figura un poco mas alta (HY)
+WX = 1.65; HY = 1.12
+def wxx(x): return 2.3 + (x-2.3)*WX if x > 2.3 else x
+def wxp(poly): return [(wxx(x), y) for x, y in poly]
+LEAD = wxp(LEAD); TRAIL = wxp(TRAIL); VEINS = [wxp(v) for v in VEINS]
+MARKS = [(wxx(cx), cy, a*1.4, b, ang*0.75) for cx, cy, a, b, ang in MARKS] + [(wxx(15.0), -2.0, 1.4, 0.32, -25)]
+WT = wxx(17)
 
 def wing_poly():
     return LEAD + TRAIL[1:]
@@ -106,7 +122,7 @@ def dragon_base():
         (x0, y0), (x1, y1) = edge[i-1], edge[i+1]
         nx, ny = (y1-y0), -(x1-x0); d = math.hypot(nx, ny) or 1
         nx, ny = nx/d, ny/d
-        if ny < 0 and edge[i][0] < 17: nx, ny = -nx, -ny
+        if ny < 0 and edge[i][0] < WT: nx, ny = -nx, -ny
         o = 0.7 + 1.1*spike(i/22.0, 3)
         fl.append((edge[i][0]+nx*o, edge[i][1]+ny*o))
     flr = resample(fl, 0.4)
@@ -129,8 +145,8 @@ def dragon_base():
     rnd = random.Random(5)
     wp = wing_poly(); bp = [(2.4,3.4)] + BODY[:-1] + [(0,-7.4),(-0.5,-7.8)] + [(-x, y) for x, y in reversed(BODY[:-1])] + [(-2.4,3.4)]
     hp = HEAD + list(reversed(mirror(HEAD)))[1:]
-    for _ in range(900):
-        x, y = rnd.uniform(0, 19), rnd.uniform(-7, 6)
+    for _ in range(1500):
+        x, y = rnd.uniform(0, wxx(19.2)), rnd.uniform(-7, 6)
         if inside((x, y), wp) and rnd.random() < 0.55:
             pts.append((x, y, FILL, 1.7, 1)); pts.append((-x, y, FILL, 1.7, 1))
     for _ in range(160):
@@ -147,10 +163,10 @@ def dragon(s=1.0, flap=0.0, stretch=1.0):
             ax = abs(x); sg = 1 if x >= 0 else -1
             nx = sg*(2.3 + (ax-2.3)*s)
             ny = 3.4 + (y-3.4)*(0.55 + 0.45*min(s, 1.0)) + (1-min(s, 1.0))*1.5
-            ww = max(0.0, (ax-2.3)/17.0) ** 1.5
+            ww = max(0.0, (ax-2.3)/(17.0*WX)) ** 1.5
             ny += flap*ww
             x, y = nx, ny
-        out.append((x*SC, y*SC*stretch, col, sc))
+        out.append((x*SC, y*SC*stretch*HY, col, sc))
     return out
 
 def drop_fill(pts, keep):
@@ -160,14 +176,14 @@ def drop_fill(pts, keep):
 fdir = os.path.join(OUT, "fig")
 os.makedirs(fdir, exist_ok=True)
 for f in os.listdir(fdir): os.remove(os.path.join(fdir, f))
-H = "# %s: figura de particulas %%s de la invocacion (generada por scratchpad/s/gen_si.py) / ejecutor: jugador que la ve, posicion del ojo mirando al jugador / forzar: automatico (si/view)" % V
+H = "# %s: figura de particulas %%s de la invocacion (generada por kit/tools/gen_si.py) / ejecutor: jugador que la ve, posicion del ojo mirando al jugador / forzar: automatico (si/view)" % V
 # bloom crece
 for i, g in enumerate((0.25, 0.5, 0.75, 1.0)):
-    write(os.path.join(fdir, "b_g%d.mcfunction" % (i+1)), H % ("bloom (crece %d)" % (i+1)), [pline(p) for p in bloom(0.0, g)])
+    write(os.path.join(fdir, "b_g%d.mcfunction" % (i+1)), H % ("bloom (crece %d)" % (i+1)), [pline(p) for p in bloom(0.0, g)] + erod(int(28*g), 40+i, g))
 for f in range(4):
-    write(os.path.join(fdir, "b_f%d.mcfunction" % f), H % ("bloom (parpadeo %d)" % f), [pline(p) for p in bloom(f*0.25)])
+    write(os.path.join(fdir, "b_f%d.mcfunction" % f), H % ("bloom (parpadeo %d)" % f), [pline(p) for p in bloom(f*0.25)] + erod(28, 50+f))
 # transicion bloom -> dragon con alas plegadas
-src = bloom(0.0); tgt = drop_fill(dragon(0.45), 0.5)
+src = bloom(0.0); tgt = drop_fill(dragon(0.45), 0.3)
 def ang(x, y): return math.atan2(y*2.6, x)
 srcang = [(ang(p[0], p[1]), p) for p in src]
 rnd = random.Random(3); used = set(); pairs = []
@@ -189,11 +205,11 @@ for m in range(1, 9):
     write(os.path.join(fdir, "m%d.mcfunction" % m), H % ("transicion %d/8" % m), lines)
 # alas se estiran (impacto)
 for i, s in enumerate((0.6, 0.85, 1.08, 1.16, 1.07, 1.0)):
-    write(os.path.join(fdir, "s%d.mcfunction" % (i+1)), H % ("alas se estiran %d" % (i+1)), [pline(p) for p in drop_fill(dragon(s), 0.6)])
+    write(os.path.join(fdir, "s%d.mcfunction" % (i+1)), H % ("alas se estiran %d" % (i+1)), [pline(p) for p in drop_fill(dragon(s), 0.3)])
 # reposo con aleteo suave
 for i in range(6):
     fl = 1.3*math.sin(2*math.pi*i/6)
-    write(os.path.join(fdir, "i%d.mcfunction" % i), H % ("aleteo %d" % i), [pline(p) for p in drop_fill(dragon(1.0, fl), 0.7)])
+    write(os.path.join(fdir, "i%d.mcfunction" % i), H % ("aleteo %d" % i), [pline(p) for p in drop_fill(dragon(1.0, fl), 0.35)])
 # subida rapida (estirada + estela)
 up = drop_fill(dragon(0.9, -1.5, 1.25), 0.4)
 trail = []
@@ -205,18 +221,61 @@ write(os.path.join(fdir, "up.mcfunction"), H % "subida al cielo", [pline(p) for 
 # ---------------- ESPIRAL (0..41) ----------------
 sdir = os.path.join(OUT, "sp"); os.makedirs(sdir, exist_ok=True)
 for f in os.listdir(sdir): os.remove(os.path.join(sdir, f))
-COLS = [(1, 1, 1), (0.8, 0.6, 1.0), (1.0, 0.45, 0.95), (1.0, 0.95, 0.6)]
+COLS = [(1, 1, 1), (0.8, 0.6, 1.0), (1.0, 0.45, 0.95), (1.0, 0.95, 0.6), (0.7, 0.85, 1.0), (1.0, 0.7, 1.0), (0.9, 0.5, 1.0), (1.0, 1.0, 0.8)]
 for t in range(42):
     uh = t/41.0; lines = []
-    for arm in range(4):
-        for j in range(12):
-            u = uh - j*0.016
+    for arm in range(8):
+        ro = 1.0 if arm % 2 == 0 else 0.82
+        for j in range(18):
+            u = uh - j*0.012
             if u < 0: break
-            r = 26*(1-u)**1.3 + 0.6
-            th = arm*math.pi/2 + u*4*math.pi
+            r = 26*ro*(1-u)**1.3 + 0.6
+            th = arm*math.pi/4 + u*4*math.pi
             x, z, y = r*math.cos(th), r*math.sin(th), -20 + 24*u
-            c = COLS[arm]; sc = 1.7 - j*0.09
+            c = COLS[arm]; sc = 1.7 - j*0.07
             lines.append("particle minecraft:dust{color:[%s,%s,%s],scale:%s} ~%s ~%s ~%s 0 0 0 0 1 force" % (fc(c[0]), fc(c[1]), fc(c[2]), fc(sc), f2(x), f2(y), f2(z)))
-            if j == 0: lines.append("particle minecraft:end_rod ~%s ~%s ~%s 0 0 0 0 1 force" % (f2(x), f2(y), f2(z)))
-    write(os.path.join(sdir, "t%d.mcfunction" % t), "# %s: espiral de la invocacion, tick %d (generada por scratchpad/s/gen_si.py) / ejecutor: marcador dke.si.c sobre el pincho / forzar: automatico (si/run)" % (V, t), lines)
+            if j in (0, 6): lines.append("particle minecraft:end_rod ~%s ~%s ~%s 0 0 0 0 1 force" % (f2(x), f2(y), f2(z)))
+            if j == 3: lines.append("particle minecraft:reverse_portal ~%s ~%s ~%s 0.3 0.3 0.3 0.05 2 force" % (f2(x), f2(y), f2(z)))
+    write(os.path.join(sdir, "t%d.mcfunction" % t), "# %s: espiral de la invocacion, tick %d (generada por kit/tools/gen_si.py) / ejecutor: marcador dke.si.c sobre el pincho / forzar: automatico (si/run)" % (V, t), lines)
 print("ok", len(DB), len(pairs))
+
+# ---------------- ONDA EXPANSIVA (v181) ----------------
+wdir = os.path.join(OUT, "sw"); os.makedirs(wdir, exist_ok=True)
+for f in os.listdir(wdir): os.remove(os.path.join(wdir, f))
+NW = 32; RMAX = 108.0
+GOLD = (1.0, 0.82, 0.35); WHITE = (1.0, 0.97, 0.85); ORNG = (1.0, 0.5, 0.15)
+rnd = random.Random(81)
+def dl(c, sc, x, y, z):
+    return "particle minecraft:dust{color:[%s,%s,%s],scale:%s} ~%s ~%s ~%s 0 0 0 0 1 force" % (fc(c[0]), fc(c[1]), fc(c[2]), fc(sc), f2(x), f2(y), f2(z))
+flares = [rnd.uniform(0, 2*math.pi) for _ in range(5)]
+for w in range(NW):
+    k = (w+1)/NW; e = 1 - (1-k)**2.4; r = RMAX*e
+    fade = 1.0 if k < 0.7 else max(0.25, 1 - (k-0.7)/0.3*0.75)
+    lines = []
+    for ring, (rr, col, sc, step, gap) in enumerate(((1.0, WHITE, 3.2, 1.3, None), (0.955, GOLD, 2.4, 1.5, None), (1.06, MAG, 2.0, 2.2, 1.7), (0.9, ORNG, 1.6, 2.6, 0.4))):
+        R = max(1.0, r*rr); n = max(12, int(2*math.pi*R/step))
+        for i in range(n):
+            a = 2*math.pi*i/n + ring*0.21
+            if gap is not None and math.sin(3*a + gap + k*4) > 0.55: continue
+            y = 0.6*math.sin(5*a + ring) * min(1.0, R/30)
+            lines.append(dl(col, sc*fade, R*math.cos(a), y, R*math.sin(a)))
+    # destellos sobre el anillo (como la referencia)
+    for j, fa in enumerate(flares):
+        a = fa + k*0.6
+        x, z = r*math.cos(a), r*math.sin(a)
+        if w % 3 == j % 3: lines.append("particle minecraft:flash ~%s ~0.5 ~%s 0 0 0 0 1 force" % (f2(x), f2(z)))
+        lines.append("particle minecraft:end_rod ~%s ~0.5 ~%s 1.2 0.3 1.2 0.08 6 force" % (f2(x), f2(z)))
+        lines.append(dl(WHITE, 4.0*fade, x, 0.5, z))
+    # chispas sueltas alrededor
+    for _ in range(int(40*fade)):
+        a = rnd.uniform(0, 2*math.pi); rr = r*rnd.uniform(0.75, 1.15)
+        lines.append("particle minecraft:end_rod ~%s ~%s ~%s 0 0 0 0.01 1 force" % (f2(rr*math.cos(a)), f2(rnd.uniform(-2, 2)), f2(rr*math.sin(a))))
+    # rayos que salen disparados del centro (primeros fotogramas)
+    if w < 4:
+        for j in range(36):
+            a = 2*math.pi*j/36 + w*0.09 + rnd.uniform(-0.05, 0.05)
+            sp = rnd.uniform(2.5, 4.5)
+            lines.append("particle minecraft:end_rod ~ ~ ~ %s %s %s %s 0 force" % (f2(math.cos(a)), f2(rnd.uniform(-0.25, 0.25)), f2(math.sin(a)), f2(sp)))
+            lines.append("particle minecraft:firework ~ ~ ~ %s %s %s %s 0 force" % (f2(math.cos(a+0.05)), f2(rnd.uniform(-0.2, 0.2)), f2(math.sin(a+0.05)), f2(sp*0.8)))
+    write(os.path.join(wdir, "w%d.mcfunction" % w), "# %s: onda expansiva en el aire, fotograma %d de %d (radio %.0f; generada por kit/tools/gen_si.py) / ejecutor: punto de la explosion (marcador dke.si.x) / forzar: automatico (si/sw)" % (V, w, NW, r), lines)
+print("onda", NW)

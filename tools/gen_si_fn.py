@@ -1,7 +1,7 @@
 # Escribe las funciones de logica de dke:si/* (Ultimate v180). Uso: python3 gen_si_fn.py <data/dke/function>
 import os, sys
 os.chdir(sys.argv[1])
-V = "# Ultimate v180: "
+V = "# Ultimate v181: "
 F = {}
 F["si/tick"] = V + """INVOCACION NUEVA (sustituye la del mod BEI): perlas de ender en el borde del portal y animacion sincronizada con el intro theme / ejecutor: servidor (gate/tick) / forzar: function dke:force/summon_intro (animacion) | dke:force/summon_pearls (perlas)
 execute if score $si dke.si matches 1 run scoreboard players set $idl dke.gate 0
@@ -59,7 +59,7 @@ execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run functio
 execute if score $t dke.si matches ..41 store result storage dke:si t int 1 run scoreboard players get $t dke.si
 execute if score $t dke.si matches ..41 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run function dke:si/sp_go with storage dke:si
 execute if score $t dke.si matches 42 run function dke:si/eye_on
-execute if score $t dke.si matches 43..326 as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/e_mv {d:0.046}
+execute if score $t dke.si matches 43..326 as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/e_mv {d:0.085}
 execute if score $t dke.si matches 278 run function dke:si/wing_fx
 execute if score $t dke.si matches 327 run function dke:si/p2
 execute if score $t dke.si matches 327..340 run function dke:si/up_mv
@@ -67,6 +67,7 @@ execute if score $t dke.si matches 42..340 run function dke:si/hit_chk
 execute unless score $si dke.si matches 1 run return 0
 execute if score $t dke.si matches 42..340 run function dke:si/draw
 execute if score $t dke.si matches 341 run function dke:si/boom
+execute if score $t dke.si matches 341..372 run function dke:si/sw
 execute if score $t dke.si matches 342..440 run function dke:si/after
 execute if score $t dke.si matches 533..572 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run particle minecraft:reverse_portal ~ ~2 ~ 1.5 3 1.5 0.6 25 force
 execute if score $t dke.si matches 573.. run return run function dke:si/finish
@@ -139,6 +140,16 @@ particle minecraft:end_rod ~ ~ ~ 0 0 0 0.6 150 force
 particle minecraft:reverse_portal ~ ~ ~ 3 3 3 2 300 force
 playsound minecraft:entity.generic.explode hostile @a ~ ~ ~ 12 0.6 0.6
 playsound minecraft:entity.firework_rocket.large_blast hostile @a ~ ~ ~ 12 0.7 0.6"""
+F["si/sw"] = V + """onda expansiva en el aire tras la explosion: fotograma $t-341 de 32 (si/sw/w0..w31, radio hasta 108) / ejecutor: servidor (si/run, t 341-372) / forzar: automatico
+scoreboard players operation #w dke.si = $t dke.si
+scoreboard players remove #w dke.si 341
+execute store result storage dke:si w int 1 run scoreboard players get #w dke.si
+execute if score #w dke.si matches 0 as @e[type=minecraft:marker,tag=dke.si.x] at @s run playsound minecraft:entity.lightning_bolt.thunder hostile @a ~ ~ ~ 20 0.6 1
+execute if score #w dke.si matches 0 as @e[type=minecraft:marker,tag=dke.si.x] at @s run playsound minecraft:entity.warden.sonic_boom hostile @a ~ ~ ~ 20 0.5 1
+execute if score #w dke.si matches 4 as @a[predicate=dke:music_zone] at @s run playsound minecraft:entity.generic.explode hostile @s ~ ~ ~ 1 0.5 1
+execute as @e[type=minecraft:marker,tag=dke.si.x] at @s run function dke:si/sw_go with storage dke:si"""
+F["si/sw_go"] = V + """macro w: dibuja el fotograma w de la onda expansiva / ejecutor: marcador dke.si.x / forzar: execute positioned ~ ~20 ~ run function dke:si/sw_go {w:0}
+$function dke:si/sw/w$(w)"""
 F["si/after"] = V + """tras la explosion caen chispas moradas y amarillas (t 342-440) / ejecutor: servidor (si/run) / forzar: automatico
 scoreboard players operation #m dke.si = $t dke.si
 scoreboard players operation #m dke.si %= #4 dke.si
@@ -181,11 +192,11 @@ scoreboard players set $si dke.si 0
 scoreboard players set $go dke.si 0
 stopsound @a music dke:music.si_p1
 stopsound @a music dke:music.si_p2"""
-F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
-scoreboard players set $go dke.si 0
+F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
 scoreboard players set $p1w dke.compat 0
-title @a[predicate=dke:dragon_lair] times 10 50 20
-title @a[predicate=dke:dragon_lair] title {"text":"Set of Fools","color":"dark_purple","bold":true}"""
+function dke:raid/start
+scoreboard players set $rt dke.raid 1
+scoreboard players set $go dke.si 0"""
 F["force/summon_intro"] = V + """PRUEBA: lanza la animacion de invocacion sin recoger las perlas (solo sin dragon) / ejecutor: cualquiera / forzar: function dke:force/summon_intro
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run tellraw @s {"text":"Hay un dragon: no se puede invocar.","color":"red"}
 function dke:si/start"""
