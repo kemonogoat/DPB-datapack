@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v191 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v192 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v192]
+- Intro de Chaos Prison: las llaves aparecen con flash (tick 100), bajan 2 bloques lentamente con un remolino de particulas a su alrededor (101-149, p1s/key_down, key_sw), luego se juntan en el ojo (150-169, key_go) y desaparecen (170, key_end).
+  Probar: /function dke:force/cp_intro
 
 [Ultimate v191]
 - Intro de Chaos Prison: la estrella, el eco y el ojo tiemblan cada vez mas fuerte antes de chocar (p1s/cpi_shake + shk, ticks 211-232).
@@ -22,7 +26,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Invocacion: el huevo es ahora el bloque de huevo de dragon (block_display 2,5x, centrado, glow morado; si/eye_on y el resto de si/* buscan block_display).
 - Parte 1 del intro theme con fade out de 2 s (intro_p1.ogg).
   Probar: F3+T y /function dke:force/summon_intro
-
-[Ultimate v187]
-- Invocacion: el ojo de ender del centro ahora es un huevo de dragon con glow morado (si/eye_on). Se sigue golpeando/disparando igual para saltar la intro.
-  Probar: /function dke:force/summon_intro
