@@ -1,4 +1,4 @@
-# Ultimate v183: onda expansiva en el aire tras la explosion: fotograma $t-341 de 32 (si/sw/w0..w31, radio hasta 108) / ejecutor: servidor (si/run, t 341-372) / forzar: automatico
+# Ultimate v184: onda expansiva en el aire tras la explosion: fotograma $t-341 de 32 (si/sw/w0..w31, radio hasta 108) / ejecutor: servidor (si/run, t 341-372) / forzar: automatico
 scoreboard players operation #w dke.si = $t dke.si
 scoreboard players remove #w dke.si 341
 execute store result storage dke:si w int 1 run scoreboard players get #w dke.si

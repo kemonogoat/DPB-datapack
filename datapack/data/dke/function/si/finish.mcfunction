@@ -1,9 +1,7 @@
-# Ultimate v183: final: el mod crea el dragon y los pilares con cristales (/end_island dpb_summon); quedan solo los 4 cristales N/E/S/O, que aparecen con una explosion; $go hace que p1s/begin empiece la raid sin el ojo / ejecutor: servidor / forzar: function dke:si/finish
+# Ultimate v184: final: el mod crea el dragon y los pilares con cristales (/end_island dpb_summon); quedan solo los 4 cristales N/E/S/O, que aparecen con una explosion; $go hace que p1s/begin empiece la raid sin el ojo / ejecutor: servidor / forzar: function dke:si/finish
 function dke:si/kill
 scoreboard players set $si dke.si 0
 scoreboard players set $t dke.si 0
-stopsound @a music dke:music.si_p1
-stopsound @a music dke:music.si_p2
 scoreboard players set $go dke.si 1
 function dke:si/cmd {c:"end_island dpb_summon"}
 tag @e[type=minecraft:end_crystal] remove dke.si.k

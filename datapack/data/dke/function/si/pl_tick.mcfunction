@@ -1,4 +1,4 @@
-# Ultimate v183: cada perla: gira, sube y baja, brilla; si un jugador esta a 2 bloques desaparece / ejecutor: perla dke.si.pl / forzar: automatico
+# Ultimate v184: cada perla: gira, sube y baja, brilla; si un jugador esta a 2 bloques desaparece / ejecutor: perla dke.si.pl / forzar: automatico
 execute if entity @a[distance=..2.5,gamemode=!spectator,limit=1] run return run function dke:si/pl_take
 tp @s ~ ~ ~ ~5 ~
 execute store result score #b dke.si run time query gametime

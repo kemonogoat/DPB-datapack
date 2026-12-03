@@ -1,4 +1,4 @@
-# Ultimate v183: empieza la animacion de invocacion: intro theme parte 1 (327 ticks) y espiral hacia el centro / ejecutor: servidor / forzar: function dke:force/summon_intro
+# Ultimate v184: empieza la animacion de invocacion: intro theme parte 1 (327 ticks) y espiral hacia el centro / ejecutor: servidor / forzar: function dke:force/summon_intro
 function dke:si/kill
 scoreboard players set $si dke.si 1
 scoreboard players set $t dke.si 0

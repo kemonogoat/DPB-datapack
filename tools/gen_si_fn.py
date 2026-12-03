@@ -1,7 +1,7 @@
 # Escribe las funciones de logica de dke:si/* (Ultimate v180). Uso: python3 gen_si_fn.py <data/dke/function>
 import os, sys
 os.chdir(sys.argv[1])
-V = "# Ultimate v183: "
+V = "# Ultimate v184: "
 F = {}
 F["si/tick"] = V + """INVOCACION NUEVA (sustituye la del mod BEI): perlas de ender en el borde del portal y animacion sincronizada con el intro theme / ejecutor: servidor (gate/tick) / forzar: function dke:force/summon_intro (animacion) | dke:force/summon_pearls (perlas)
 execute if score $si dke.si matches 1 run scoreboard players set $idl dke.gate 0
@@ -54,7 +54,7 @@ stopsound @a music dke:music.p1_pre
 scoreboard players reset @a dke.ma
 execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.si_p1 music @s ~ ~ ~ 1 1 1
 execute in minecraft:the_end positioned 0.5 0 0.5 positioned over motion_blocking_no_leaves run summon minecraft:marker ~ ~ ~ {Tags:["dke.si","dke.si.c"]}"""
-F["si/run"] = V + """cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 573 cristales + raid. Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
+F["si/run"] = V + """cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 549 dragon y cristales (en el fade out de la parte 2) | 573 raid + tema 1-3 (v184). Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run function dke:si/abort
 execute if score $t dke.si matches ..41 store result storage dke:si t int 1 run scoreboard players get $t dke.si
 execute if score $t dke.si matches ..41 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run function dke:si/sp_go with storage dke:si
@@ -69,8 +69,8 @@ execute if score $t dke.si matches 42..340 run function dke:si/draw
 execute if score $t dke.si matches 341 run function dke:si/boom
 execute if score $t dke.si matches 341..372 run function dke:si/sw
 execute if score $t dke.si matches 342..440 run function dke:si/after
-execute if score $t dke.si matches 533..572 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run particle minecraft:reverse_portal ~ ~2 ~ 1.5 3 1.5 0.6 25 force
-execute if score $t dke.si matches 573.. run return run function dke:si/finish
+execute if score $t dke.si matches 525..548 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run particle minecraft:reverse_portal ~ ~2 ~ 1.5 3 1.5 0.6 25 force
+execute if score $t dke.si matches 549.. run return run function dke:si/finish
 scoreboard players add $t dke.si 1"""
 F["si/sp_go"] = V + """macro t: dibuja el fotograma t de la espiral / ejecutor: marcador dke.si.c / forzar: automatico (si/run)
 $function dke:si/sp/t$(t)"""
@@ -161,13 +161,13 @@ F["si/skip"] = V + """alguien golpeo o disparo al ojo: se salta la animacion y e
 execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run kill @e[type=#dke:projectile,distance=..4]
 execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run particle minecraft:explosion_emitter ~ ~ ~ 2 2 2 0 4 force
 execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run particle minecraft:end_rod ~ ~ ~ 0 0 0 0.6 120 force
+stopsound @a music dke:music.si_p1
+stopsound @a music dke:music.si_p2
 function dke:si/finish"""
 F["si/finish"] = V + """final: el mod crea el dragon y los pilares con cristales (/end_island dpb_summon); quedan solo los 4 cristales N/E/S/O, que aparecen con una explosion; $go hace que p1s/begin empiece la raid sin el ojo / ejecutor: servidor / forzar: function dke:si/finish
 function dke:si/kill
 scoreboard players set $si dke.si 0
 scoreboard players set $t dke.si 0
-stopsound @a music dke:music.si_p1
-stopsound @a music dke:music.si_p2
 scoreboard players set $go dke.si 1
 function dke:si/cmd {c:"end_island dpb_summon"}
 tag @e[type=minecraft:end_crystal] remove dke.si.k
@@ -193,14 +193,13 @@ scoreboard players set $si dke.si 0
 scoreboard players set $go dke.si 0
 stopsound @a music dke:music.si_p1
 stopsound @a music dke:music.si_p2"""
-F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): v183: el tema 1-3 empieza aqui mismo (music/rm_go), raid/next lo mantiene; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
+F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): v184: el dragon aparece durante el fade out de la parte 2 y la oleada 1 + tema 1-3 (raid/next -> music/rm_set) empiezan 24 ticks despues, al acabar la parte 2, separados del tick del dragon; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
 scoreboard players set $p1w dke.compat 0
 scoreboard players set $pmn dke.compat 0
 stopsound @a * dke:music.p1_pre
 scoreboard players reset @a dke.pmh
 function dke:raid/start
-function dke:music/rm_go {t:1,i:0}
-scoreboard players set $rt dke.raid 1
+scoreboard players set $rt dke.raid 24
 scoreboard players set $go dke.si 0"""
 F["force/summon_intro"] = V + """PRUEBA: lanza la animacion de invocacion sin recoger las perlas (solo sin dragon) / ejecutor: cualquiera / forzar: function dke:force/summon_intro
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run tellraw @s {"text":"Hay un dragon: no se puede invocar.","color":"red"}

@@ -1,4 +1,4 @@
-# Ultimate v183: cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 573 cristales + raid. Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
+# Ultimate v184: cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 549 dragon y cristales (en el fade out de la parte 2) | 573 raid + tema 1-3 (v184). Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run function dke:si/abort
 execute if score $t dke.si matches ..41 store result storage dke:si t int 1 run scoreboard players get $t dke.si
 execute if score $t dke.si matches ..41 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run function dke:si/sp_go with storage dke:si
@@ -13,6 +13,6 @@ execute if score $t dke.si matches 42..340 run function dke:si/draw
 execute if score $t dke.si matches 341 run function dke:si/boom
 execute if score $t dke.si matches 341..372 run function dke:si/sw
 execute if score $t dke.si matches 342..440 run function dke:si/after
-execute if score $t dke.si matches 533..572 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run particle minecraft:reverse_portal ~ ~2 ~ 1.5 3 1.5 0.6 25 force
-execute if score $t dke.si matches 573.. run return run function dke:si/finish
+execute if score $t dke.si matches 525..548 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run particle minecraft:reverse_portal ~ ~2 ~ 1.5 3 1.5 0.6 25 force
+execute if score $t dke.si matches 549.. run return run function dke:si/finish
 scoreboard players add $t dke.si 1

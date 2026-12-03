@@ -1,2 +1,2 @@
-# Ultimate v183: macro p,n: dibuja la figura si/fig/<p><n> en el ojo mirando al jugador (solo la ve el) / ejecutor: jugador / forzar: automatico (si/draw)
+# Ultimate v184: macro p,n: dibuja la figura si/fig/<p><n> en el ojo mirando al jugador (solo la ve el) / ejecutor: jugador / forzar: automatico (si/draw)
 $execute at @e[type=minecraft:item_display,tag=dke.si.e,limit=1] facing entity @s eyes run function dke:si/fig/$(p)$(n)

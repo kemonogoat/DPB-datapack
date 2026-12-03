@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v183 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v184 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v184]
+- Parte 2 del intro theme con fade out de 2 s. En ese silencio aparecen el dragon y los cristales (si/finish en t 549, una explosion) y al acabar la parte 2 empiezan a la vez la oleada 1 y el tema 1-3 ($rt 24 en si/sof -> raid/next -> music/rm_set), ya separados del tick en que aparece el dragon.
+  Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).
 
 [Ultimate v183]
 - Tema 1-3 de la raid: empieza en el mismo instante en que empieza la raid tras la invocacion (si/sof -> music/rm_go); music/p1m_start marca el inicio del jugador despues del playsound (si el tick se corta, se reintenta).
@@ -25,10 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
   - golpear o disparar al ojo salta la animacion.
 - Mod BEI DPB 3.1.2-dpb9: sin cristales de invocacion ni respawn con cristales ni campana; /end_island dpb_summon crea pilares, cristales y dragon al instante.
   Probar: acercarse a las 4 perlas, o /function dke:force/summon_intro (perlas: dke:force/summon_pearls).
-
-[Ultimate v179]
-- Intro de Chaos Prison rehecha:
-  - sin warden ni wither (borrados p1s/mb_*, ex_*, dsc_start, listen, roar);
-  - el fragmento de eco y la estrella de la raid se quedan flotando en el cielo (raid/bs_rtick); al golpear el ojo caen (p1s/rl_take, rl_fall, rl_fx) y orbitan el ojo en espiral;
-  - al fundirse los 3 se abre un gateway en el medio y el dragon sale de ahi: empieza la Chaos Prison sin la bajada (p1s/to_s4, s4, dsc_end).
-  Probar: /function dke:force/wave_skip hasta romper los cristales y golpear el ojo.

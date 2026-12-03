@@ -1,4 +1,4 @@
-# Ultimate v183: macro a,d,m,o: numero de fotograma = ((t - a) / d) % m + o (devuelve el valor) / ejecutor: servidor (si/draw) / forzar: automatico
+# Ultimate v184: macro a,d,m,o: numero de fotograma = ((t - a) / d) % m + o (devuelve el valor) / ejecutor: servidor (si/draw) / forzar: automatico
 scoreboard players operation #f dke.si = $t dke.si
 $scoreboard players remove #f dke.si $(a)
 $scoreboard players set #d dke.si $(d)
