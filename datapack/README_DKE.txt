@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v187 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v188 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v188]
+- Invocacion: el huevo es ahora el bloque de huevo de dragon (block_display 2,5x, centrado, glow morado; si/eye_on y el resto de si/* buscan block_display).
+- Parte 1 del intro theme con fade out de 2 s (intro_p1.ogg).
+  Probar: F3+T y /function dke:force/summon_intro
 
 [Ultimate v187]
 - Invocacion: el ojo de ender del centro ahora es un huevo de dragon con glow morado (si/eye_on). Se sigue golpeando/disparando igual para saltar la intro.
@@ -15,7 +20,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v184]
 - Parte 2 del intro theme con fade out de 2 s. En ese silencio aparecen el dragon y los cristales (si/finish en t 549, una explosion) y al acabar la parte 2 empiezan a la vez la oleada 1 y el tema 1-3 ($rt 24 en si/sof -> raid/next -> music/rm_set), ya separados del tick en que aparece el dragon.
   Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).
-
-[Ultimate v183]
-- Tema 1-3 de la raid: empieza en el mismo instante en que empieza la raid tras la invocacion (si/sof -> music/rm_go); music/p1m_start marca el inicio del jugador despues del playsound (si el tick se corta, se reintenta).
-- Prueba: /function dke:force/test_r13 (hace sonar el tema 1-3 solo a ti).
