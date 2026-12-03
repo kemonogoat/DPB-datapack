@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v186 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v187 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v187]
+- Invocacion: el ojo de ender del centro ahora es un huevo de dragon con glow morado (si/eye_on). Se sigue golpeando/disparando igual para saltar la intro.
+  Probar: /function dke:force/summon_intro
 
 [Ultimate v186]
 - Invocacion: nueva pista de la parte 1 del intro theme (intro_p1.ogg, 16,5 s en vez de 16,3 s). Tiempos de la intro sin cambios.
@@ -15,9 +19,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v183]
 - Tema 1-3 de la raid: empieza en el mismo instante en que empieza la raid tras la invocacion (si/sof -> music/rm_go); music/p1m_start marca el inicio del jugador despues del playsound (si el tick se corta, se reintenta).
 - Prueba: /function dke:force/test_r13 (hace sonar el tema 1-3 solo a ti).
-
-[Ultimate v182]
-- Invocacion: parte 1 del intro theme sin fade out; parte 2 con fade in de 1,5 s.
-- Al empezar Set of Fools suena UNA sola explosion (si/finish; si/cr_fx solo particulas, si/skip sin sonido; mod BEI 3.1.2-dpb10: dpb_summon sin explosiones).
-- Tema 1-3 de la raid: ya no se lanza welcome un tick antes (si/sof); los temas de la raid usan volumen 10000 para no apagarse al alejarse (music/p1m_start).
-  Probar: /function dke:force/summon_intro (reiniciar el juego por el mod dpb10).
