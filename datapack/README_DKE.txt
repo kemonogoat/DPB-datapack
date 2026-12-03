@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v189 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v190 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v190]
+- Intro de Chaos Prison: vuelve la pausa antes de Chaos Prison: al acabar el tema la estrella y el eco se quedan quietos junto al ojo con glow y suena el golpe cp_intro (p1s/cpi_pause, tick 211); 22 ticks despues chocan (orb_go 231, cpi_end 233).
+- Figura el doble de grande (hexagono de radio 12; trims y llaves mas grandes; p1s/cf/* regenerado con kit/tools/gen_cpf.py).
+  Probar: /function dke:force/cp_intro
 
 [Ultimate v189]
 - INTRO NUEVA de Chaos Prison (p1s/s3, 211 ticks desde el golpe al ojo): la estrella y el eco caen del cielo y orbitan en horizontal; figura vertical de particulas (p1s/cf/p0..p9, generada con kit/tools/gen_cpf.py) con 8 trims con glow (spire, wild, tide, rib, ward, flow, silence, eye);
@@ -19,6 +24,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v186]
 - Invocacion: nueva pista de la parte 1 del intro theme (intro_p1.ogg, 16,5 s en vez de 16,3 s). Tiempos de la intro sin cambios.
   Probar: /function dke:force/summon_intro (F3+T por el audio nuevo).
-
-[Ultimate v185]
-- Musica de la raid otra vez con la barra de Musica: volumen 1 en vez de 10000 (music/p1m_start, force/test_r13).

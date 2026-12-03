@@ -1,4 +1,4 @@
-# Ultimate v189: el ojo recibe el golpe: se quita su hitbox y empieza la intro de Chaos Prison (etapa 3, p1s/s3, 211 ticks) / ejecutor: cualquiera / forzar: function dke:p1s/eye_go (con el ojo esperando) o dke:force/cp_intro
+# Ultimate v190: el ojo recibe el golpe: se quita su hitbox y empieza la intro de Chaos Prison (etapa 3, p1s/s3, 233 ticks) / ejecutor: cualquiera / forzar: function dke:p1s/eye_go (con el ojo esperando) o dke:force/cp_intro
 execute unless score $p1s dke.compat matches 2 run return 0
 scoreboard players set $p1s dke.compat 3
 scoreboard players set $p1i dke.p1s 0

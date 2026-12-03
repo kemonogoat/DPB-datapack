@@ -1,6 +1,5 @@
-# Ultimate v189: la estrella y el eco chocan en el ojo: golpe de siempre (dke:music.cp_intro), explosion, se borra la intro y empieza Chaos Prison al instante; el gateway se abre en el centro al empezar (gw_tick) / ejecutor: servidor (s3 tick 211) / forzar: automatico
+# Ultimate v190: la estrella y el eco chocan en el ojo (el golpe cp_intro ya sono en la pausa, cpi_pause): explosion, se borra la intro y empieza Chaos Prison al instante; el gateway se abre en el centro al empezar (gw_tick) / ejecutor: servidor (s3 tick 233) / forzar: automatico
 execute as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s run function dke:p1s/star_break
-execute as @a[predicate=dke:music_zone] at @s run playsound dke:music.cp_intro music @s ~ ~ ~ 1 1 1
 kill @e[type=minecraft:marker,tag=dke.p1gw]
 execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.p1s","dke.p1gw"]}
 execute unless entity @e[type=minecraft:marker,tag=dke.p1gw] at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:marker ~ ~2 ~ {Tags:["dke.p1s","dke.p1gw"]}

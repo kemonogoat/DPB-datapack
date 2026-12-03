@@ -1,4 +1,4 @@
-# Ultimate v189: dibuja la figura vertical cada 3 ticks; las partes aparecen de una en una (p0 en el tick 20, p9 en el 38) / ejecutor: marcador dke.cpc (rotado hacia el jugador) / forzar: automatico (s3 20-210)
+# Ultimate v190: dibuja la figura vertical (x2) cada 3 ticks; las partes aparecen de una en una (p0 en el tick 20, p9 en el 38) / ejecutor: marcador dke.cpc (rotado hacia el jugador) / forzar: automatico (s3 20-232)
 scoreboard players operation #m dke.p1s = $p1i dke.p1s
 scoreboard players set #c dke.p1s 3
 scoreboard players operation #m dke.p1s %= #c dke.p1s
