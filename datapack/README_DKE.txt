@@ -1,5 +1,13 @@
-Dragon Prime Battle - Ultimate v179 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v180 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v180]
+- INVOCACION NUEVA del dragon (sustituye la animacion del mod BEI y dke:sm/*):
+  - 4 perlas de ender planas flotan en el borde del portal; al acercarse a 2 bloques desaparecen con el sonido del ojo de ender (si/pl_*);
+  - con las 4: intro theme parte 1 (dke:music.si_p1): espiral hacia el centro (0-2,10 s), ojo de ender que sube con bloom amarillo y morado (2,10 s), se transforma en la silueta del dragon que abre las alas (13 s), al acabar sube al cielo y explota; parte 2 (dke:music.si_p2) y al terminar aparecen los 4 cristales con explosion y empieza la raid sin el ojo del inicio (si/run, draw, fig/*, sp/*, finish, sof);
+  - golpear o disparar al ojo salta la animacion.
+- Mod BEI DPB 3.1.2-dpb9: sin cristales de invocacion ni respawn con cristales ni campana; /end_island dpb_summon crea pilares, cristales y dragon al instante.
+  Probar: acercarse a las 4 perlas, o /function dke:force/summon_intro (perlas: dke:force/summon_pearls).
 
 [Ultimate v179]
 - Intro de Chaos Prison rehecha:
@@ -21,8 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v176]
 - ISLA JARDIN: cerezos (un tercio de los arboles, isl/tr_loop). En una isla ya hecha: /function dke:isl/cherry (20 intentos mas) o /function dke:isl/reset.
 - Mod BEI DPB 3.1.2-dpb7: los withers del datapack (raid de Set of Fools y la intro de la Chaos Prison) no muestran barra de vida; los demas son vanilla.
-
-[Ultimate v175]
-- Warden de la raid arreglado: ya ataca (antes se le cambiaban datos cada segundo y perdia al objetivo; ahora enfado y espera de excavar cada 50 s, raid/bw_anger). Al acabar los mobs de la oleada 5 baja al suelo junto al pincho y se libera (raid/bs_free).
-- Ghasts y blazes de la raid: 200 de vida (raid/lift) y disparan el doble: bola de fuego extra por script (ghast cada 60 ticks, blaze rafaga de 3 cada 100) hacia el jugador mas cercano a 64 bloques (raid/hs_*).
-- Cristales de las torres de Set of Fools dentro de una jaula de obsidiana desde el inicio de la raid; al liberarse el wither (oleada 7) se quita y los cristales se pueden romper (raid/cg_on, cg_off, $cv dke.raid).

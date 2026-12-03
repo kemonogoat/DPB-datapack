@@ -1,0 +1,25 @@
+# Ultimate v180: espiral de la invocacion, tick 3 (generada por scratchpad/s/gen_si.py) / ejecutor: marcador dke.si.c sobre el pincho / forzar: automatico (si/run)
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.7} ~14.64 ~-18.24 ~19.21 0 0 0 0 1 force
+particle minecraft:end_rod ~14.64 ~-18.24 ~19.21 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.61} ~18.58 ~-18.63 ~16.25 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.52} ~21.92 ~-19.01 ~12.47 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.43} ~24.47 ~-19.4 ~8.01 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.34} ~26.12 ~-19.78 ~3.02 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.7} ~-19.21 ~-18.24 ~14.64 0 0 0 0 1 force
+particle minecraft:end_rod ~-19.21 ~-18.24 ~14.64 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.61} ~-16.25 ~-18.63 ~18.58 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.52} ~-12.47 ~-19.01 ~21.92 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.43} ~-8.01 ~-19.4 ~24.47 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.34} ~-3.02 ~-19.78 ~26.12 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.7} ~-14.64 ~-18.24 ~-19.21 0 0 0 0 1 force
+particle minecraft:end_rod ~-14.64 ~-18.24 ~-19.21 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.61} ~-18.58 ~-18.63 ~-16.25 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.52} ~-21.92 ~-19.01 ~-12.47 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.43} ~-24.47 ~-19.4 ~-8.01 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.34} ~-26.12 ~-19.78 ~-3.02 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.7} ~19.21 ~-18.24 ~-14.64 0 0 0 0 1 force
+particle minecraft:end_rod ~19.21 ~-18.24 ~-14.64 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.61} ~16.25 ~-18.63 ~-18.58 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.52} ~12.47 ~-19.01 ~-21.92 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.43} ~8.01 ~-19.4 ~-24.47 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.34} ~3.02 ~-19.78 ~-26.12 0 0 0 0 1 force

@@ -757,7 +757,10 @@ scoreboard players set #2 dke.compat 2
 # Ultimate v175: reloj de disparos extra de ghasts/blazes y del enfado del warden de la raid / ejecutor: servidor / forzar: /reload
 scoreboard objectives add dke.rfs dummy
 
-# Ultimate v177: animacion de invocacion de cristales (dke:sm/*) / ejecutor: servidor / forzar: /reload
-scoreboard objectives add dke.sm dummy
-scoreboard players set #4 dke.sm 4
-scoreboard players set #360 dke.sm 360
+# Ultimate v180: invocacion nueva: perlas + animacion (dke:si/*; sustituye a dke:sm/*) / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.si dummy
+scoreboard players set #2 dke.si 2
+scoreboard players set #4 dke.si 4
+scoreboard players set #40 dke.si 40
+scoreboard players add $si dke.si 0
+scoreboard players add $go dke.si 0

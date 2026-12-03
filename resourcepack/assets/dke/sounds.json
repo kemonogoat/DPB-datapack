@@ -2507,5 +2507,23 @@
         "stream": true
       }
     ]
+  },
+  "music.si_p1": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/intro/intro_p1",
+        "stream": true
+      }
+    ]
+  },
+  "music.si_p2": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/01_set_of_fools/intro/intro_p2",
+        "stream": true
+      }
+    ]
   }
 }

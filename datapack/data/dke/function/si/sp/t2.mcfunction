@@ -1,0 +1,21 @@
+# Ultimate v180: espiral de la invocacion, tick 2 (generada por scratchpad/s/gen_si.py) / ejecutor: marcador dke.si.c sobre el pincho / forzar: automatico (si/run)
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.7} ~20.42 ~-18.83 ~14.36 0 0 0 0 1 force
+particle minecraft:end_rod ~20.42 ~-18.83 ~14.36 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.61} ~23.36 ~-19.21 ~10.21 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.52} ~25.46 ~-19.6 ~5.45 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.43} ~26.57 ~-19.98 ~0.26 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.7} ~-14.36 ~-18.83 ~20.42 0 0 0 0 1 force
+particle minecraft:end_rod ~-14.36 ~-18.83 ~20.42 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.61} ~-10.21 ~-19.21 ~23.36 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.52} ~-5.45 ~-19.6 ~25.46 0 0 0 0 1 force
+particle minecraft:dust{color:[0.8,0.6,1.0],scale:1.43} ~-0.26 ~-19.98 ~26.57 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.7} ~-20.42 ~-18.83 ~-14.36 0 0 0 0 1 force
+particle minecraft:end_rod ~-20.42 ~-18.83 ~-14.36 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.61} ~-23.36 ~-19.21 ~-10.21 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.52} ~-25.46 ~-19.6 ~-5.45 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.45,0.95],scale:1.43} ~-26.57 ~-19.98 ~-0.26 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.7} ~14.36 ~-18.83 ~-20.42 0 0 0 0 1 force
+particle minecraft:end_rod ~14.36 ~-18.83 ~-20.42 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.61} ~10.21 ~-19.21 ~-23.36 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.52} ~5.45 ~-19.6 ~-25.46 0 0 0 0 1 force
+particle minecraft:dust{color:[1.0,0.95,0.6],scale:1.43} ~0.26 ~-19.98 ~-26.57 0 0 0 0 1 force
