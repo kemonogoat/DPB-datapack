@@ -1,4 +1,4 @@
-# Ultimate v181: subida rapida del ojo y el dragon (t 327-340, cada vez mas rapido) / ejecutor: servidor (si/run) / forzar: automatico
+# Ultimate v182: subida rapida del ojo y el dragon (t 327-340, cada vez mas rapido) / ejecutor: servidor (si/run) / forzar: automatico
 execute if score $t dke.si matches 327 as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/e_mv {d:0.4}
 execute if score $t dke.si matches 328 as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/e_mv {d:0.6}
 execute if score $t dke.si matches 329 as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/e_mv {d:0.9}

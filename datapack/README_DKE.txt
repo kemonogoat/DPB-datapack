@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v181 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v182 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v182]
+- Invocacion: parte 1 del intro theme sin fade out; parte 2 con fade in de 1,5 s.
+- Al empezar Set of Fools suena UNA sola explosion (si/finish; si/cr_fx solo particulas, si/skip sin sonido; mod BEI 3.1.2-dpb10: dpb_summon sin explosiones).
+- Tema 1-3 de la raid: ya no se lanza welcome un tick antes (si/sof); los temas de la raid usan volumen 10000 para no apagarse al alejarse (music/p1m_start).
+  Probar: /function dke:force/summon_intro (reiniciar el juego por el mod dpb10).
 
 [Ultimate v181]
 - Invocacion: parte 1 del intro theme con fade out de 2 s; espiral con 8 brazos y estelas mas largas (sp/*); chispas de end rod en el bloom (fig/b_*);
@@ -25,10 +31,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v178]
 - Invocacion de cristales: la espiral del centro es una GALAXIA de dust de colores (nucleo blanco-amarillo, rosa, morado, azul y cian en el borde) con polvo de estrellas disperso (sm/arm_p, spiral, on, end).
-
-[Ultimate v177]
-- Animacion de invocacion de los cristales (mod BEI DPB 3.1.2-dpb8 llama a dke:sm/next, sm/on, sm/end en cada pilar):
-  - el centro dispara una perla de ender con estela de end rod hacia cada cristal que va a aparecer (sm/pearl, p_tick, p_hit);
-  - la ultima torre activa traza una linea de particulas hasta la siguiente (sm/line, ln);
-  - espiral en el centro con un brazo por torre activa, solo durante la animacion (sm/spiral, arm).
-  Probar: invocar al dragon con los 4 cristales del portal (o /end_island reset y volver a invocar).

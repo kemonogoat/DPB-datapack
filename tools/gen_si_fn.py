@@ -1,7 +1,7 @@
 # Escribe las funciones de logica de dke:si/* (Ultimate v180). Uso: python3 gen_si_fn.py <data/dke/function>
 import os, sys
 os.chdir(sys.argv[1])
-V = "# Ultimate v181: "
+V = "# Ultimate v182: "
 F = {}
 F["si/tick"] = V + """INVOCACION NUEVA (sustituye la del mod BEI): perlas de ender en el borde del portal y animacion sincronizada con el intro theme / ejecutor: servidor (gate/tick) / forzar: function dke:force/summon_intro (animacion) | dke:force/summon_pearls (perlas)
 execute if score $si dke.si matches 1 run scoreboard players set $idl dke.gate 0
@@ -159,7 +159,8 @@ execute as @e[type=minecraft:marker,tag=dke.si.x] at @s run particle minecraft:f
 execute as @e[type=minecraft:marker,tag=dke.si.x] at @s run particle minecraft:end_rod ~ ~ ~ 10 3 10 0.02 4 force"""
 F["si/skip"] = V + """alguien golpeo o disparo al ojo: se salta la animacion y empieza la raid / ejecutor: servidor (si/hit_chk) / forzar: function dke:si/skip
 execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run kill @e[type=#dke:projectile,distance=..4]
-execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run function dke:si/boom_fx
+execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run particle minecraft:explosion_emitter ~ ~ ~ 2 2 2 0 4 force
+execute as @e[type=minecraft:item_display,tag=dke.si.e] at @s run particle minecraft:end_rod ~ ~ ~ 0 0 0 0.6 120 force
 function dke:si/finish"""
 F["si/finish"] = V + """final: el mod crea el dragon y los pilares con cristales (/end_island dpb_summon); quedan solo los 4 cristales N/E/S/O, que aparecen con una explosion; $go hace que p1s/begin empiece la raid sin el ojo / ejecutor: servidor / forzar: function dke:si/finish
 function dke:si/kill
@@ -176,12 +177,12 @@ execute in minecraft:the_end positioned 0 64 1000 run tag @n[type=minecraft:end_
 execute in minecraft:the_end positioned -1000 64 0 run tag @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] add dke.si.k
 execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b},tag=!dke.si.k] run kill @s
 execute as @e[type=minecraft:end_crystal,tag=dke.si.k] at @s run function dke:si/cr_fx
+execute as @a[predicate=dke:music_zone] at @s run playsound minecraft:entity.generic.explode hostile @s ~ ~ ~ 1 0.7 1
 tag @e[type=minecraft:end_crystal] remove dke.si.k"""
-F["si/cr_fx"] = V + """explosion de aparicion de cada cristal (sin romper bloques) / ejecutor: cristal / forzar: execute as @n[type=end_crystal] at @s run function dke:si/cr_fx
+F["si/cr_fx"] = V + """explosion de aparicion de cada cristal, solo particulas (v182: el sonido es uno solo, en si/finish) / ejecutor: cristal / forzar: execute as @n[type=end_crystal] at @s run function dke:si/cr_fx
 particle minecraft:explosion_emitter ~ ~1 ~ 0 0 0 0 1 force
 particle minecraft:flash ~ ~1 ~ 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,0.3,0.95],scale:2.0} ~ ~1 ~ 2 2 2 0 60 force
-playsound minecraft:entity.generic.explode hostile @a ~ ~ ~ 16 0.8 0.5"""
+particle minecraft:dust{color:[1.0,0.3,0.95],scale:2.0} ~ ~1 ~ 2 2 2 0 60 force"""
 F["si/cmd"] = V + """macro c: ejecuta un comando del mod (si el mod falta la funcion carga igual) / ejecutor: servidor / forzar: function dke:si/cmd {c:"end_island dpb_summon"}
 $$(c)"""
 F["si/kill"] = V + """borra todo lo de la invocacion (perlas, marcadores, ojo, interaccion) / ejecutor: cualquiera / forzar: function dke:si/kill
@@ -192,8 +193,11 @@ scoreboard players set $si dke.si 0
 scoreboard players set $go dke.si 0
 stopsound @a music dke:music.si_p1
 stopsound @a music dke:music.si_p2"""
-F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
+F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): el tema 1-3 entra limpio en raid/next; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
 scoreboard players set $p1w dke.compat 0
+scoreboard players set $pmn dke.compat 0
+stopsound @a * dke:music.p1_pre
+scoreboard players reset @a dke.pmh
 function dke:raid/start
 scoreboard players set $rt dke.raid 1
 scoreboard players set $go dke.si 0"""
