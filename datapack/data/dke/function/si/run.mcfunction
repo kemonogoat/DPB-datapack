@@ -1,4 +1,4 @@
-# Ultimate v182: cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 573 cristales + raid. Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
+# Ultimate v183: cada tick de la animacion ($t): 0-41 espiral | 42 ojo | 42-259 bloom | 260-275 bloom -> dragon | 276-287 alas | 288-326 aleteo | 327 parte 2, sube | 341 explosion | 573 cristales + raid. Golpear o disparar al ojo (42-340) lo salta / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run function dke:si/abort
 execute if score $t dke.si matches ..41 store result storage dke:si t int 1 run scoreboard players get $t dke.si
 execute if score $t dke.si matches ..41 as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run function dke:si/sp_go with storage dke:si

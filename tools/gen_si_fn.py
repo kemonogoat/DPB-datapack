@@ -1,7 +1,7 @@
 # Escribe las funciones de logica de dke:si/* (Ultimate v180). Uso: python3 gen_si_fn.py <data/dke/function>
 import os, sys
 os.chdir(sys.argv[1])
-V = "# Ultimate v182: "
+V = "# Ultimate v183: "
 F = {}
 F["si/tick"] = V + """INVOCACION NUEVA (sustituye la del mod BEI): perlas de ender en el borde del portal y animacion sincronizada con el intro theme / ejecutor: servidor (gate/tick) / forzar: function dke:force/summon_intro (animacion) | dke:force/summon_pearls (perlas)
 execute if score $si dke.si matches 1 run scoreboard players set $idl dke.gate 0
@@ -193,12 +193,13 @@ scoreboard players set $si dke.si 0
 scoreboard players set $go dke.si 0
 stopsound @a music dke:music.si_p1
 stopsound @a music dke:music.si_p2"""
-F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): el tema 1-3 entra limpio en raid/next; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
+F["si/sof"] = V + """la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): v183: el tema 1-3 empieza aqui mismo (music/rm_go), raid/next lo mantiene; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
 scoreboard players set $p1w dke.compat 0
 scoreboard players set $pmn dke.compat 0
 stopsound @a * dke:music.p1_pre
 scoreboard players reset @a dke.pmh
 function dke:raid/start
+function dke:music/rm_go {t:1,i:0}
 scoreboard players set $rt dke.raid 1
 scoreboard players set $go dke.si 0"""
 F["force/summon_intro"] = V + """PRUEBA: lanza la animacion de invocacion sin recoger las perlas (solo sin dragon) / ejecutor: cualquiera / forzar: function dke:force/summon_intro

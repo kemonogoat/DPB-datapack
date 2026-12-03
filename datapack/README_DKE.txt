@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v182 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v183 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v183]
+- Tema 1-3 de la raid: empieza en el mismo instante en que empieza la raid tras la invocacion (si/sof -> music/rm_go); music/p1m_start marca el inicio del jugador despues del playsound (si el tick se corta, se reintenta).
+- Prueba: /function dke:force/test_r13 (hace sonar el tema 1-3 solo a ti).
 
 [Ultimate v182]
 - Invocacion: parte 1 del intro theme sin fade out; parte 2 con fade in de 1,5 s.
@@ -28,6 +32,3 @@ LOG DE CAMBIOS (ultimos 5)
   - el fragmento de eco y la estrella de la raid se quedan flotando en el cielo (raid/bs_rtick); al golpear el ojo caen (p1s/rl_take, rl_fall, rl_fx) y orbitan el ojo en espiral;
   - al fundirse los 3 se abre un gateway en el medio y el dragon sale de ahi: empieza la Chaos Prison sin la bajada (p1s/to_s4, s4, dsc_end).
   Probar: /function dke:force/wave_skip hasta romper los cristales y golpear el ojo.
-
-[Ultimate v178]
-- Invocacion de cristales: la espiral del centro es una GALAXIA de dust de colores (nucleo blanco-amarillo, rosa, morado, azul y cian en el borde) con polvo de estrellas disperso (sm/arm_p, spiral, on, end).
