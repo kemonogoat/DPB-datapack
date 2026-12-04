@@ -1,3 +1,4 @@
+# Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: /function dke:force/cp/all_a
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/all_a
 # Ultimate v88 PRUEBA: siguiente ataque de la lista de prueba ($cqa = posicion en la lista)
 scoreboard players set $i dke.f1 0
@@ -19,7 +20,13 @@ execute if score $cqa dke.f1 matches 15 run scoreboard players set $i dke.f1 16
 execute if score $cqa dke.f1 matches 16 run scoreboard players set $i dke.f1 17
 execute if score $cqa dke.f1 matches 17 run scoreboard players set $i dke.f1 18
 execute if score $cqa dke.f1 matches 18 run scoreboard players set $i dke.f1 19
+execute if score $cqa dke.f1 matches 19 run scoreboard players set $i dke.f1 20
+execute if score $cqa dke.f1 matches 20 run scoreboard players set $i dke.f1 21
+execute if score $cqa dke.f1 matches 21 run scoreboard players set $i dke.f1 22
+execute if score $cqa dke.f1 matches 22 run scoreboard players set $i dke.f1 23
+execute if score $cqa dke.f1 matches 23 run scoreboard players set $i dke.f1 24
+execute if score $cqa dke.f1 matches 24 run scoreboard players set $i dke.f1 25
 tellraw @a [{"text":"[Prueba] ","color":"gold"},{"text":"Dragon a","color":"yellow"},{"score":{"name":"$i","objective":"dke.f1"},"color":"yellow"}]
 scoreboard players add $cqa dke.f1 1
-execute if score $cqa dke.f1 matches 19.. run tellraw @a {"text":"[Prueba] Fin de la lista (Dragon a19)","color":"gold"}
-execute if score $cqa dke.f1 matches 19.. run scoreboard players set $cqa dke.f1 0
+execute if score $cqa dke.f1 matches 25.. run tellraw @a {"text":"[Prueba] Fin de la lista (Dragon a25)","color":"gold"}
+execute if score $cqa dke.f1 matches 25.. run scoreboard players set $cqa dke.f1 0

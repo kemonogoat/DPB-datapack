@@ -1,0 +1,7 @@
+# Ultimate v198: a20: una bala de shulker con objetivo = jugador al azar y dueno = dragon (no le pega al dragon) / ejecutor: dragon, posicion de la bala / forzar: /function dke:force/cp/a20
+summon minecraft:shulker_bullet ~ ~ ~ {Tags:["dke.cpn","dke.cpnsb","dke.cpnn"]}
+data modify entity @e[type=minecraft:shulker_bullet,tag=dke.cpnn,limit=1] Owner set from entity @s UUID
+data modify entity @e[type=minecraft:shulker_bullet,tag=dke.cpnn,limit=1] Target set from entity @r[gamemode=!spectator,gamemode=!creative,predicate=dke:dragon_lair] UUID
+tag @e[type=minecraft:shulker_bullet,tag=dke.cpnn] remove dke.cpnn
+particle minecraft:end_rod ~ ~ ~ 0.3 0.3 0.3 0.08 12 force @a[distance=..96]
+particle minecraft:dust{color:[0.9,0.85,1.0],scale:1.4} ~ ~ ~ 0.4 0.4 0.4 0 8 force @a[distance=..96]

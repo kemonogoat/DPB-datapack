@@ -1,3 +1,4 @@
+# Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Al apagar Chaos Prison se borra todo lo de a20-a25, tambien las balas de shulker. Ejecutor: global. Forzar: /function dke:force/cp/stop
 # Ultimate v97: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: global. Forzar: /function dke:force/cp/a<N> o t<N>
 scoreboard players set $dke.f1 dke.compat 0
@@ -42,3 +43,4 @@ kill @e[type=minecraft:arrow,tag=dke.f1tbarr]
 # Ultimate v88
 scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0
+kill @e[tag=dke.cpn]

@@ -1,5 +1,16 @@
-Dragon Prime Battle - Ultimate v197 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v198 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v198]
+- Chaos Prison: 6 ataques nuevos del dragon en la bolsa (dke:cpn/*, ids a20-a25):
+  a20 SHULKERS: 6 balas de shulker vanilla en anillo alrededor del dragon.
+  a21 LLUVIA DE FLECHAS: 20 flechas Poder 5 con dispersion hacia el jugador.
+  a22 ESPADAS DEL SUELO: 20 veces se marca el suelo bajo cada jugador y 1 s despues sale una espada (dano 10).
+  a23 LASER: el laser de TRU.E de la torre t31, disparado por el dragon en recto y barriendo 140 grados de lado a lado.
+  a24 HUEVO DE CREEPER: al caer sale un creeper que tira 5 TNT encendidas al jugador y desaparece.
+  a25 BEBE JINETE: zombie bebe con creeper cargado encima que explota a los 10 s.
+  Ninguna explosion rompe bloques (TNT dke.fxt con la explosion falsa de v196; creepers con ExplosionRadius 0 y explosion falsa).
+  Probar: /function dke:force/cp/a20 ... a25, o todos en orden con /function dke:force/cp/all_a
 
 [Ultimate v197]
 - Arreglo: en Chaos Prison y Prime solo aparecian/atacaban 4 cristales. si/finish quitaba los 6 cristales extra en el mismo tick en que el mod los creaba y no quedaba guardada la posicion de esos pilares (marcadores dke.crystal). Ahora si/mk_pos guarda las 10 posiciones antes de quitarlos, y seq_regen / f1/init regeneran y activan los 10.
@@ -21,8 +32,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v194]
 - Invocacion: la figura de alas + ojo ya no gira hacia cada jugador: orientacion fija mirando al este (hacia la llegada al End), centrada en el huevo (si/view).
   Probar: /function dke:force/summon_intro
-
-[Ultimate v193]
-- Invocacion: figura nueva del dibujo capturas/nuevo.png (alas negras con borde en picos, venas magenta y ojo verde azulado en el centro) en vez del dragon: transicion, estirado, aleteo y subida (si/fig/m*, s*, i*, up; generada con kit/tools/gen_si.py).
-- Sonido nuevo dke:fx.earthquake (EPB Resources sfx/fx/quake/earthquake.ogg): suena cuando el suelo empieza a volverse end stone en Chaos Prison (isl/barren) y, mas agudo (pitch 1.4, cada 160 ticks), mientras SOUL DRILL taladra (sd/drill; sd/stop lo corta).
-  Probar: /function dke:force/summon_intro y /function dke:force/soul_drill

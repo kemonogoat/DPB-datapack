@@ -1,3 +1,4 @@
+# Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: /function dke:force/cp/a<N>
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/a<N> o t<N>
 scoreboard players add $t dke.f1 1
@@ -21,3 +22,9 @@ execute if score $a dke.f1 matches 16 run function dke:f1/a16
 execute if score $a dke.f1 matches 17 run function dke:f1/a17
 execute if score $a dke.f1 matches 18 run function dke:f1/a18
 execute if score $a dke.f1 matches 19 run function dke:f1/a19
+execute if score $a dke.f1 matches 20 run function dke:cpn/a20
+execute if score $a dke.f1 matches 21 run function dke:cpn/a21
+execute if score $a dke.f1 matches 22 run function dke:cpn/a22
+execute if score $a dke.f1 matches 23 run function dke:cpn/a23
+execute if score $a dke.f1 matches 24 run function dke:cpn/a24
+execute if score $a dke.f1 matches 25 run function dke:cpn/a25
