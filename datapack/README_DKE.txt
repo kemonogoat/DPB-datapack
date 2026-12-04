@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v193 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v194 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v194]
+- Invocacion: la figura de alas + ojo ya no gira hacia cada jugador: orientacion fija mirando al este (hacia la llegada al End), centrada en el huevo (si/view).
+  Probar: /function dke:force/summon_intro
 
 [Ultimate v193]
 - Invocacion: figura nueva del dibujo capturas/nuevo.png (alas negras con borde en picos, venas magenta y ojo verde azulado en el centro) en vez del dragon: transicion, estirado, aleteo y subida (si/fig/m*, s*, i*, up; generada con kit/tools/gen_si.py).
@@ -20,9 +24,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Intro de Chaos Prison: vuelve la pausa antes de Chaos Prison: al acabar el tema la estrella y el eco se quedan quietos junto al ojo con glow y suena el golpe cp_intro (p1s/cpi_pause, tick 211); 22 ticks despues chocan (orb_go 231, cpi_end 233).
 - Figura el doble de grande (hexagono de radio 12; trims y llaves mas grandes; p1s/cf/* regenerado con kit/tools/gen_cpf.py).
   Probar: /function dke:force/cp_intro
-
-[Ultimate v189]
-- INTRO NUEVA de Chaos Prison (p1s/s3, 211 ticks desde el golpe al ojo): la estrella y el eco caen del cielo y orbitan en horizontal; figura vertical de particulas (p1s/cf/p0..p9, generada con kit/tools/gen_cpf.py) con 8 trims con glow (spire, wild, tide, rib, ward, flow, silence, eye);
-  el ojo sube y baja lento al centro; llave de prueba (arriba) y llave ominosa (abajo) con flash van al ojo (key_*); los trims van al ojo (tr_*) y luego la estrella y el eco (orb_go).
-  Tema nuevo dke:music.cp_intro_theme (02_chaos_prison/cp_intro_theme.ogg, fade in) durante la orbita; al chocar suena cp_intro y empieza Chaos Prison con el gateway (cpi_end, gw_tick). Borrados sting, orb_merge, orb_glow, s4, to_s4, eye_up, dsc_end.
-  Probar: F3+T y /function dke:force/cp_intro (romper cristales y lanzar la intro)
