@@ -6,3 +6,7 @@ particle minecraft:block{block_state:"minecraft:amethyst_block"} ~ ~0.5 ~ 1.5 0.
 particle minecraft:end_rod ~ ~1 ~ 0.5 1 0.5 0.1 30 force @a[distance=..160]
 playsound minecraft:block.amethyst_cluster.place hostile @a[distance=..96] ~ ~ ~ 3 0.5
 playsound minecraft:block.amethyst_block.break hostile @a[distance=..96] ~ ~ ~ 3 0.6
+# Ultimate v120: estallido de fragmentos y brillo que dura 5 s (dke.lng.gl). Forzar: /function dke:force/rain_amethyst
+function dke:vfx/burst {r:3,c:"[0.75,0.35,1.0]"}
+particle minecraft:item{item:"minecraft:amethyst_shard"} ~ ~1 ~ 0.4 0.4 0.4 0.35 40 force @a[distance=..160]
+summon minecraft:marker ~ ~ ~ {Tags:["dke.lng","dke.lng.gl"]}

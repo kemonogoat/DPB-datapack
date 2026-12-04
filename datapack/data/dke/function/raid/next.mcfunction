@@ -11,6 +11,8 @@ scoreboard players set $pc dke.raid 3
 execute if score $f dke.raid matches 0 run scoreboard players set $pa dke.raid 1
 execute if score $f dke.raid matches ..1 run scoreboard players set $pb dke.raid 2
 execute if score $f dke.raid matches 3 run scoreboard players set $pc dke.raid 2
+# Ultimate v155: la oleada llena la cola (raid/put) y q_tick saca 1 mob cada 10 ticks / ejecutor: servidor / forzar: function dke:raid/next
+data modify storage dke:raid q set value []
 execute if score $rw dke.raid matches 1 run function dke:raid/w1
 execute if score $rw dke.raid matches 2 run function dke:raid/w2
 execute if score $rw dke.raid matches 3 run function dke:raid/w3
@@ -18,13 +20,20 @@ execute if score $rw dke.raid matches 4 run function dke:raid/w4
 execute if score $rw dke.raid matches 5 run function dke:raid/w5
 execute if score $rw dke.raid matches 6 run function dke:raid/w6
 execute if score $rw dke.raid matches 7 run function dke:raid/w7
-execute store result score $rtot dke.raid if entity @e[tag=dke.raider]
-scoreboard players operation $ra dke.raid = $rtot dke.raid
+# Ultimate v172: oleada 5 con warden quieto en el pincho; oleada 7 con wither quieto encima del pincho (se liberan al morir el resto, bs_free) / ejecutor: servidor / forzar: function dke:raid/next
+execute if score $rw dke.raid matches 5 run function dke:raid/bs_warden
+execute if score $rw dke.raid matches 7 run function dke:raid/bs_wither
+execute store result score $rq dke.raid run data get storage dke:raid q
+# Ultimate v173: barra: total = cola + jefe (oleadas 5 y 7); $ra empieza en 0 (antes = total y la barra arrancaba al doble -> a la mitad) / ejecutor: servidor / forzar: function dke:raid/next
+scoreboard players operation $rtot dke.raid = $rq dke.raid
+execute if entity @e[tag=dke.rboss,limit=1] run scoreboard players add $rtot dke.raid 1
+scoreboard players set $rsp dke.raid 1
+scoreboard players set $ra dke.raid 0
 tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7: ","color":"gold"},{"score":{"name":"$rtot","objective":"dke.raid"}},{"text":" enemigos en las 4 torres","color":"gray"}]
-execute store result bossbar dke:raid max run scoreboard players get $rtot dke.raid
 execute if score $f dke.raid matches 0 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: NORTE","color":"red"}
 execute if score $f dke.raid matches 1 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: SUR","color":"red"}
 execute if score $f dke.raid matches 2 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: ESTE","color":"red"}
 execute if score $f dke.raid matches 3 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: OESTE","color":"red"}
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1.2
-scoreboard players set $tgc dke.raid 10
+# Ultimate v160: musica de la oleada (music/rm_set: tema 1-3; intro 4-6 + tema 4-5 en la 4; intro 4-6 + finals en la 6) / ejecutor: servidor / forzar: function dke:raid/next
+function dke:music/rm_set

@@ -1,3 +1,3 @@
-# forzar BILINEAR BOUNCING (ender_attacks:bilinear, v347)
+# forzar BILINEAR BOUNCING (dke:bilinear, v347)
 scoreboard players set $gap dke.sq 0
-function ender_attacks:bilinear/start
+function dke:bilinear/start

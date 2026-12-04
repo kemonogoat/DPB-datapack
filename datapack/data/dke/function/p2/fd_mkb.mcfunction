@@ -7,3 +7,5 @@ scoreboard players set @e[type=minecraft:marker,tag=dke.fdarm.new] dke.hzang 0
 tag @e[type=minecraft:item_display,tag=dke.fdb.new] remove dke.fdb.new
 tag @e[type=minecraft:marker,tag=dke.fdarm.new] remove dke.fdarm.new
 playsound minecraft:block.beacon.activate hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 1.2
+# Ultimate v122: haz de end_gateway en cada faro. Forzar: /function dke:force/furious_dive
+function dke:dvx/gw_start

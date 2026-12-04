@@ -1,7 +1,7 @@
 # ENDER FISSION (v195). Ejecutor: dragon. TP hacia un jugador, queda quieto 5 s con un cubo de 30x30x30 marcado y explota (100 de dano a quien siga dentro, sin explosion real).
 # v338: con $ffn=3 (3a fision de FURIOUS FISSION) el cubo es de 60x60x60 y la carga dura 10 s ($fb = tick de la explosion, $fbig = 1)
 execute if score $fa dke.fi matches 1.. run return 0
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 scoreboard players set $100 dke.fi 100
 scoreboard players set $20 dke.fi 20
 scoreboard players set $fb dke.fi 100

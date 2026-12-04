@@ -1,6 +1,6 @@
 scoreboard players add $t dke.ds 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ds.mark,scores={dke.phase=3}] run return run function dke:ds/end
-execute unless entity @e[type=minecraft:marker,tag=dke.ds.top] run return run function dke:ds/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ds.mark,scores={dke.phase=3},limit=1] run return run function dke:ds/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ds.top,limit=1] run return run function dke:ds/end
 execute as @e[type=minecraft:ender_dragon,tag=dke.ds.mark,limit=1] at @n[type=minecraft:marker,tag=dke.ds.top] run function dke:ds/hold
 execute if score $sg dke.ds matches 1.. run function dke:ds/sg_tick
 # fase 1: ir al centro

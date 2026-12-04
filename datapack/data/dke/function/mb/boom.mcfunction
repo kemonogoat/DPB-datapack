@@ -5,5 +5,9 @@ particle minecraft:dust{color:[0.6,0.1,0.9],scale:2.0} ~ ~ ~ 2 0.6 2 0 60 force 
 playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 2 0.7
 playsound minecraft:item.firecharge.use hostile @a[distance=..64] ~ ~ ~ 2 0.6
 execute positioned ~-2.5 ~-2 ~-2.5 as @a[gamemode=!spectator,dx=4,dy=4,dz=4] run function dke:f1/cph {d:7}
+# Ultimate v120: crater con brasas (dke.lng.em) y estallido. Forzar: /function dke:force/meteor_burst
+function dke:vfx/burst {r:3,c:"[0.6,0.1,0.9]"}
+execute positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.lng","dke.lng.em"]}
+execute positioned over motion_blocking run kill @e[type=minecraft:marker,tag=dke.lng.mk,distance=..6,limit=1,sort=nearest]
 function dke:mb/fire
 kill @s

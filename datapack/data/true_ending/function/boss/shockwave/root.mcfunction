@@ -12,4 +12,4 @@ execute unless score @s trueEnding_count matches 40.. if predicate true_ending:c
 execute unless score @s trueEnding_count matches 40.. if predicate true_ending:chance/50_percent at @s run tp @s ~ ~-.2 ~
 
 
-execute unless entity @e[distance=..256,type=ender_dragon] run kill @s
+execute unless entity @e[distance=..256,type=ender_dragon,limit=1] run kill @s

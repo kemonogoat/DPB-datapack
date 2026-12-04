@@ -4,4 +4,5 @@
 execute unless score $cd dke.lzr matches 0.. run scoreboard players set $cd dke.lzr 0
 execute if score $cd dke.lzr matches 1.. run scoreboard players remove $cd dke.lzr 1
 execute if score $act dke.lzr matches 1 run function dke:lzr/run
-execute if score $p2laser dke.compat matches 1 if score $allzr dke.sq matches 1 unless score $seq dke.compat matches 1 unless score $act dke.ds matches 1 unless score $act dke.ebl matches 1 unless score $act dke.gs matches 1 if score $act dke.lzr matches 0 if score $cd dke.lzr matches 0 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0,trueEnding_bosstime=219..220},limit=1] at @s run function dke:lzr/start
+# Ultimate v123: MODO TEST: no se lanza solo (los force/* siguen). Activar: /function dke:test/on
+execute unless score $test dke.compat matches 1 if score $p2laser dke.compat matches 1 if score $allzr dke.sq matches 1 unless score $seq dke.compat matches 1 unless score $act dke.ds matches 1 unless score $act dke.ebl matches 1 unless score $act dke.gs matches 1 if score $act dke.lzr matches 0 if score $cd dke.lzr matches 0 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0,trueEnding_bosstime=219..220},limit=1] at @s run function dke:lzr/start

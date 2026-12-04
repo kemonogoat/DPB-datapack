@@ -1,4 +1,5 @@
 # ejecutor: marcador del centro (0,64,0) con rotacion aleatoria cada tick; R = radio de las torres (macro). 36 radios a 10 grados, cada uno con un desfase fijo de -1,5 a 1,5 (anillo de 3 bloques de grosor, bordes irregulares)
+# Ultimate v172: sin el dragon_breath morado del centro (ahora viento, ring/wind) / ejecutor: marcador dke.ring / forzar: Set of Fools
 $execute rotated ~0 0 positioned ^ ^ ^$(R) positioned ^ ^ ^-1.5 positioned over motion_blocking_no_leaves run function dke:ring/p
 $execute rotated ~10 0 positioned ^ ^ ^$(R) positioned ^ ^ ^0.9 positioned over motion_blocking_no_leaves run function dke:ring/p
 $execute rotated ~20 0 positioned ^ ^ ^$(R) positioned ^ ^ ^-0.3 positioned over motion_blocking_no_leaves run function dke:ring/p

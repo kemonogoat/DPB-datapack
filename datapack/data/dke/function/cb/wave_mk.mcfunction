@@ -1,7 +1,7 @@
 # ejecutor: Chimera. Crea la onda en la posicion del objetivo; empieza cuando la linea de fangs (1,5 bloques/tick) llega
 kill @e[type=minecraft:marker,tag=dke.cb.wvn]
 execute as @a[gamemode=!spectator] if score @s dke.pid = $tp dke.cb at @s run summon minecraft:marker ~ ~ ~ {Tags:["dke.cb.wv","dke.cb.wvn"]}
-execute unless entity @e[type=minecraft:marker,tag=dke.cb.wvn] run return 0
+execute unless entity @e[type=minecraft:marker,tag=dke.cb.wvn,limit=1] run return 0
 execute store result score $bx dke.cb run data get entity @s Pos[0] 1
 execute store result score $bz dke.cb run data get entity @s Pos[2] 1
 execute store result score $wx dke.cb run data get entity @e[type=minecraft:marker,tag=dke.cb.wvn,limit=1] Pos[0] 1

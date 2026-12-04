@@ -1,11 +1,13 @@
 # v321: FURIOUS DIVE, cada tick mientras $fd>=1 (desde p2/sched). $fd = ticks desde el inicio; $fdb = ticks desde la explosion central (0 = aun no).
 execute unless score $fd dke.sq matches 1.. run return 0
 scoreboard players add $fd dke.sq 1
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] run return run function dke:p2/fd_end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run return run function dke:p2/fd_end
 execute if score $fd dke.sq matches 1100.. run return run function dke:p2/fd_end
 # v323: el aviso es un ojo de ender (dke.fdeye) en el suelo bajo cada dive, sin particulas ni glow; se retira cuando el senuelo desaparece
-execute as @e[type=minecraft:item_display,tag=dke.fdeye] at @s positioned ~-2 -64 ~-2 unless entity @e[type=minecraft:ender_dragon,tag=dke.fd,dx=4,dy=400,dz=4] run kill @s
+execute as @e[type=minecraft:item_display,tag=dke.fdeye] at @s positioned ~-2 -64 ~-2 unless entity @e[type=minecraft:ender_dragon,tag=dke.fd,dx=4,dy=400,dz=4,limit=1] run kill @s
 # 9 dives, uno cada 2 s (40 ticks): t=2,42,...,322
+# Ultimate v122: efectos rojos. Forzar: /function dke:force/furious_dive
+function dke:p2/fd_fx
 execute if score $fd dke.sq matches 2 run function dke:p2/fd_d0
 execute if score $fd dke.sq matches 42 run function dke:p2/fd_d1
 execute if score $fd dke.sq matches 82 run function dke:p2/fd_d2

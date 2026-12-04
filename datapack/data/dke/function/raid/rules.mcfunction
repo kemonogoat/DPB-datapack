@@ -15,9 +15,12 @@ execute as @e[type=illagerinvasion:invoker,tag=!dke.nm] run tag @s add dke.nm
 execute as @e[type=minecraft:experience_orb,tag=!dke.x3,predicate=dke:dragon_lair] at @s run function dke:raid/x3
 # 7. con 6 o menos mobs vivos: Glow
 # v353: el unico brillo de los objetivos es el efecto Glowing (como el de la flecha espectral: 10 s), renovado cada segundo mientras queden 6 o menos
-execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 1..6 if score 20tick trueEnding_clock matches 1 run effect give @e[tag=dke.raider] minecraft:glowing 10 0 true
+# Ultimate v155: el brillo solo cuando ya salieron todos los mobs de la cola ($rq 0) / ejecutor: servidor / forzar: function dke:raid/rules
+execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 0 if score $ra dke.raid matches 1..6 if score 20tick trueEnding_clock matches 1 run effect give @e[tag=dke.raider] minecraft:glowing 10 0 true
 # v332: ghasts y blazes 30 bloques por encima del suelo al aparecer (una vez; cubre tambien los respaldos de aparicion)
 execute as @e[type=#dke:raid_high,tag=dke.raider,tag=!dke.highd] at @s run function dke:raid/lift
+# Ultimate v175: ghasts y blazes disparan el doble: disparo extra por script entre los suyos (hs_tick) / ejecutor: servidor / forzar: automatico
+execute as @e[type=#dke:raid_high,tag=dke.raider,tag=dke.highd] at @s run function dke:raid/hs_tick
 # v333: partes del cuerpo (mutantmonsters:body_part) de los esqueletos mutantes: se eliminan al tocar el suelo
 execute as @e[type=mutantmonsters:body_part,nbt={OnGround:1b},predicate=dke:dragon_lair] run kill @s
 # v335: red de seguridad: cualquier zombie/piglin bebe de la raid pasa a adulto

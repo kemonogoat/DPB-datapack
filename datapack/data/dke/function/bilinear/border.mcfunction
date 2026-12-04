@@ -1,0 +1,25 @@
+# dke:bilinear/border (as marcador) borde end_rod: cada trozo se redibuja cada 30 ticks (escalonado; el end_rod dura ~3 s) si hay un jugador a <64 bloques
+execute if score #m ender_bil matches 0 rotated 0 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h0
+execute if score #m ender_bil matches 3 rotated 0 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h1
+execute if score #m ender_bil matches 6 rotated 0 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h2
+execute if score #m ender_bil matches 9 rotated 0 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h3
+execute if score #m ender_bil matches 12 rotated 0 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h4
+execute if score #m ender_bil matches 15 rotated 0 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h5
+execute if score #m ender_bil matches 18 rotated 0 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h6
+execute if score #m ender_bil matches 21 rotated 0 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h7
+execute if score #m ender_bil matches 24 rotated 0 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h8
+execute if score #m ender_bil matches 27 rotated 0 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h9
+execute if score #m ender_bil matches 7 rotated 0 0 positioned ^-100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v0
+execute if score #m ender_bil matches 12 rotated 0 0 positioned ^100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v1
+execute if score #m ender_bil matches 15 rotated 90 0 positioned ^-90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h0
+execute if score #m ender_bil matches 18 rotated 90 0 positioned ^-70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h1
+execute if score #m ender_bil matches 21 rotated 90 0 positioned ^-50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h2
+execute if score #m ender_bil matches 24 rotated 90 0 positioned ^-30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h3
+execute if score #m ender_bil matches 27 rotated 90 0 positioned ^-10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h4
+execute if score #m ender_bil matches 0 rotated 90 0 positioned ^10 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h5
+execute if score #m ender_bil matches 3 rotated 90 0 positioned ^30 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h6
+execute if score #m ender_bil matches 6 rotated 90 0 positioned ^50 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h7
+execute if score #m ender_bil matches 9 rotated 90 0 positioned ^70 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h8
+execute if score #m ender_bil matches 12 rotated 90 0 positioned ^90 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/h9
+execute if score #m ender_bil matches 22 rotated 90 0 positioned ^-100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v0
+execute if score #m ender_bil matches 27 rotated 90 0 positioned ^100 ^14.5 ^ if entity @a[distance=..64,limit=1] positioned ^ ^-29.5 ^ run function dke:bilinear/border/v1

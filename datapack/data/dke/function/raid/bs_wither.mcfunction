@@ -1,0 +1,2 @@
+# Ultimate v172: WITHER de la oleada 7: aparece quieto encima del pincho central, invulnerable y sin IA, 500 de vida, glow negro (equipo dke_rbt); se libera al morir el resto de la oleada (bs_free) / ejecutor: servidor (raid/next en la oleada 7) / forzar: function dke:raid/bs_wither
+execute in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves positioned ~ ~1 ~ run function dke:raid/bs_t_at

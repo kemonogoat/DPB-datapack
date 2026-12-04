@@ -1,2 +1,3 @@
-# shulker abierto (las flechas rebotan si esta cerrado), sin IA, con glow, 1000 de vida que se restaura cada tick (cuerpo a cuerpo no hace nada; solo cuenta el proyectil, via advancement dke:p1s_gate_hit)
-execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves run summon minecraft:shulker ~ ~ ~ {Tags:["dke.gsh"],NoAI:1b,Silent:1b,Glowing:1b,PersistenceRequired:1b,Peek:100b,AttachFace:0b,Color:10b,Health:1000.0f,attributes:[{id:"minecraft:generic.max_health",base:1000.0d}],DeathLootTable:"minecraft:empty",CustomName:'{"text":"Dispara aqui","color":"light_purple"}',CustomNameVisible:1b}
+# Ultimate v171: inicio de la pelea: OJO DE ENDER golpeable en el centro (eyeh/make, antes shulker): vale golpe o flecha (vida del shulker invisible dke.gsh, advancement dke:p1s_gate_hit, interaccion en gate_tick) / ejecutor: servidor / forzar: function dke:p1s/gate_start
+kill @e[tag=dke.gsh]
+execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves run function dke:eyeh/make {tg:"dke.gsh",txt:"Golpea o dispara al ojo para comenzar"}

@@ -14,4 +14,4 @@ execute rotated ~120 15 run function dke:compat/egg_ray
 scoreboard players set $l dke.f1 0
 execute rotated ~240 -10 run function dke:compat/egg_ray
 execute if block ~ ~-0.7 ~ minecraft:bedrock run function dke:compat/egg_land
-execute unless entity @e[type=minecraft:block_display,tag=dke.egg,distance=..2] run kill @s
+execute unless entity @e[type=minecraft:block_display,tag=dke.egg,distance=..2,limit=1] run kill @s

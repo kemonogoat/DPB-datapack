@@ -1,6 +1,6 @@
 # v34: FURIOUS HYPERCHARGE. Ejecutor: dragon. Fase 1: enderman mutante con glow morado; si no muere en 60 s (1200 ticks) arranca la secuencia (5 ender grid + los 8 ataques en cadena + furious fission + dive final)
 execute if score $hca dke.hc matches 1.. run return 0
-execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator] run return 0
+execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 scoreboard players set $hca dke.hc 1
 scoreboard players set $hcb dke.hc 1
 scoreboard players set $hct dke.hc 0

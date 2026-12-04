@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:grass_block",
+    "minecraft:dirt",
+    "minecraft:glowstone",
+    "minecraft:light_blue_wool",
+    "#minecraft:small_flowers",
+    "minecraft:pink_petals",
+    "minecraft:short_grass",
+    "minecraft:lily_pad",
+    "minecraft:water",
+    "minecraft:oak_log",
+    "minecraft:spruce_log",
+    "minecraft:oak_leaves",
+    "minecraft:spruce_leaves",
+    "minecraft:polished_blackstone_wall",
+    "minecraft:dark_oak_fence",
+    "minecraft:lantern",
+    "minecraft:oak_stairs",
+    "minecraft:oak_wall_sign",
+    "minecraft:dark_oak_log",
+    "minecraft:hanging_roots"
+  ]
+}

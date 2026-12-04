@@ -1,4 +1,4 @@
-# Nueva pelea / carga: se para todo lo de la pelea (el ambiente ascent se gestiona solo)
+# Nueva pelea / carga: se para todo lo de la pelea (el ambiente welcome se gestiona solo; Ultimate v162)
 stopsound @a * dke:music.inter
 stopsound @a * dke:music.trial_intro
 stopsound @a * dke:music.trial_fase

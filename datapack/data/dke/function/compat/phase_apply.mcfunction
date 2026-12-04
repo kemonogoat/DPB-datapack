@@ -8,7 +8,8 @@ scoreboard players operation @s dke.lph = @s dke.phase
 execute if score @s dke.phase matches 0 run attribute @s minecraft:generic.max_health base set 1024
 execute if score @s dke.phase matches 0 run data modify entity @s Health set value 1024.0f
 execute if score @s dke.phase matches 0 run scoreboard players set dragonhealth trueEnding_settings 1024
-execute if score @s dke.phase matches 0 run bossbar set dke:phase max 1024
+# Ultimate v174: en Set of Fools la barra cuenta las torres activas (cristales dke.p1c, maximo 4; compat/phase_bar) / ejecutor: dragon / forzar: automatico
+execute if score @s dke.phase matches 0 run bossbar set dke:phase max 4
 execute if score @s dke.phase matches 0 run bossbar set dke:phase color white
 execute if score @s dke.phase matches 0 run bossbar set dke:phase style progress
 execute if score @s dke.phase matches 1 run attribute @s minecraft:generic.max_health base set 1024

@@ -4,8 +4,8 @@
 # Ultimate v100: BLAST mejorado: sello giratorio que se acumula y se cierra, aliento del dragon por color de ronda, estela del laser e impacto con onda (sonidos nuevos dke:fx.blast.*). Ejecutor: global. Forzar: /function dke:force/blast
 # Global, cada tick mientras $act=1. $t = tick del ataque: 1..10 hexagono, 11..20 cuadrado, 21..30 rombo, 31..40 circulo, 41 laser, 42 fin
 scoreboard players add $t dke.lzr 1
-execute unless entity @e[type=minecraft:marker,tag=dke.lzr.zone] run return run function dke:lzr/end
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4}] run return run function dke:lzr/end
+execute unless entity @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] run return run function dke:lzr/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run return run function dke:lzr/end
 # v200: progreso 1..20 de las figuras para la animacion de la esfera (rondas 1-2: 20 ticks; ronda 3: 40 ticks -> $t/2)
 scoreboard players operation $bp dke.lzr = $t dke.lzr
 execute if score $rep dke.lzr matches 3 run scoreboard players add $bp dke.lzr 1

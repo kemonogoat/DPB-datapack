@@ -7,7 +7,7 @@ scoreboard players add $n dke.ui 1
 tag @r[predicate=dke:dragon_lair,gamemode=!spectator] add dke.ui.tg
 execute as @a[tag=dke.ui.tg,limit=1] at @s positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.ui.c"]}
 tag @a remove dke.ui.tg
-execute unless entity @e[type=minecraft:marker,tag=dke.ui.c] run return run function dke:ui/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ui.c,limit=1] run return run function dke:ui/end
 execute store result score $yaw dke.ui run random value 0..359
 scoreboard players operation $yaw2 dke.ui = $yaw dke.ui
 scoreboard players add $yaw2 dke.ui 180

@@ -13,8 +13,8 @@ rm -f "dist/$DP" "dist/$RP"
 (cd resourcepack && zip -qr -X "../dist/$RP" .)
 echo "Creados dist/$DP y dist/$RP"
 if [ "${INSTALL:-1}" = "1" ] && [ -d "$INST" ]; then
-  rm -f "$INST/saves/New World/datapacks"/DKE_TrueEnding_Ultimate_*.zip "$INST/saves/New World/datapacks/$DP"
-  rm -f "$INST/resourcepacks/DragonPrimeBattle Resources.zip"
+  rm -f "$INST/saves/New World/datapacks"/DKE_TrueEnding_Ultimate_*.zip "$INST/saves/New World/datapacks"/Dragon\ Prime\ Battle_*.zip "$INST/saves/New World/datapacks/$DP"
+  rm -f "$INST/resourcepacks/DragonPrimeBattle Resources.zip" "$INST/resourcepacks/EPB Resources.zip"
   cp "dist/$DP" "$INST/saves/New World/datapacks/"
   cp "dist/$RP" "$INST/resourcepacks/"
   echo "Instalados en la instancia (datapack: /reload | resourcepack: F3+T)"

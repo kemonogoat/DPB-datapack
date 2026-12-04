@@ -1,0 +1,20 @@
+# dke:bilinear/ball/col_a4_b8 (GENERADO) colision a4 vs b8 (cross); R = 6 bloques
+scoreboard players operation #ax ender_bil = #a4x ender_bil
+execute if score #ax ender_bil matches ..-1 run scoreboard players operation #ax ender_bil *= #m1 ender_bil
+scoreboard players operation #bx ender_bil = #b8x ender_bil
+execute if score #bx ender_bil matches ..-1 run scoreboard players operation #bx ender_bil *= #m1 ender_bil
+scoreboard players operation #cy ender_bil = #a4y ender_bil
+scoreboard players operation #cy ender_bil -= #b8y ender_bil
+scoreboard players operation #ay ender_bil = #cy ender_bil
+execute if score #ay ender_bil matches ..-1 run scoreboard players operation #ay ender_bil *= #m1 ender_bil
+execute unless score #ax ender_bil matches ..599 run return 0
+execute unless score #bx ender_bil matches ..599 run return 0
+execute unless score #ay ender_bil matches ..599 run return 0
+scoreboard players operation #ty ender_bil = #a4dy ender_bil
+scoreboard players operation #ty ender_bil -= #b8dy ender_bil
+scoreboard players operation #ty ender_bil *= #cy ender_bil
+execute if score #ty ender_bil matches ..-1 run scoreboard players operation #sw ender_bil = #a4dy ender_bil
+execute if score #ty ender_bil matches ..-1 run scoreboard players operation #a4dy ender_bil = #b8dy ender_bil
+execute if score #ty ender_bil matches ..-1 run scoreboard players operation #b8dy ender_bil = #sw ender_bil
+execute if score #ty ender_bil matches ..-1 run scoreboard players set #a4b ender_bil 2
+execute if score #ty ender_bil matches ..-1 run scoreboard players set #b8b ender_bil 2

@@ -9,6 +9,10 @@ scoreboard players operation $zp dke.tt = @s dke.ttf
 scoreboard players operation $zp dke.tt %= $2t dke.tt
 execute store success score $zp dke.tt if score $zp dke.tt matches 0
 execute if score @s dke.ttf matches 60 run function dke:tt/elec_k
+# Ultimate v119: fase del pulso que viaja por el cable. Forzar: /function dke:force/towertrident
+scoreboard players operation $cp dke.tt = @s dke.ttf
+scoreboard players set $12 dke.tt 12
+scoreboard players operation $cp dke.tt %= $12 dke.tt
 scoreboard players set $n dke.tt 0
 execute if score $pr dke.tt matches 1 run function dke:tt/ray
 execute unless score $pr dke.tt matches 1 if score $zp dke.tt matches 1 run function dke:tt/ray

@@ -4,4 +4,4 @@ function dke:fx/cp/void
 function dke:sb/volley {d:16,h:4}
 tag @e[type=minecraft:shulker_bullet,tag=dke.sbn] add dke.fxt
 tag @e[type=minecraft:shulker_bullet,tag=dke.sbn] remove dke.sbn
-execute unless entity @a[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair] run kill @e[type=minecraft:shulker_bullet,tag=dke.bullet]
+execute unless entity @a[gamemode=!creative,gamemode=!spectator,predicate=dke:dragon_lair,limit=1] run kill @e[type=minecraft:shulker_bullet,tag=dke.bullet]

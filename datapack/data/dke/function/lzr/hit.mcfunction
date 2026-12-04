@@ -7,3 +7,5 @@ execute unless score $rep dke.lzr matches 3 as @e[type=minecraft:marker,tag=dke.
 execute as @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] at @s run particle end_rod ~ ~1 ~ 0 0 0 .2 2 force @a[distance=..256]
 execute as @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] at @s run particle end_rod ~ ~1 ~ 0 0 0 .4 2 force @a[distance=..256]
 execute as @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] at @s run function dke:lzr/impact
+# Ultimate v129: FURIOUS BLAST: suelo de obsidiana y minas en cada impacto. Forzar: /function dke:force/furious_blast
+execute if score $fur dke.lzr matches 1 as @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] at @s run function dke:fbl/impact

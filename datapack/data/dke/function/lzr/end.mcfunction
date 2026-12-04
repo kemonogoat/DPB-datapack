@@ -8,4 +8,6 @@ tag @e[type=minecraft:ender_dragon,tag=dke.lzr.mark] remove dke.lzr.mark
 scoreboard players set $act dke.lzr 0
 scoreboard players set $t dke.lzr 0
 scoreboard players set $rep dke.lzr 0
+# Ultimate v129: fin de FURIOUS BLAST (el suelo y las minas siguen solos). Forzar: /function dke:force/furious_blast
+scoreboard players set $fur dke.lzr 0
 scoreboard players set $cd dke.lzr 20

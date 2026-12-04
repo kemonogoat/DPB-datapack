@@ -33,4 +33,6 @@ execute if score @s dke.gmi matches 2 if score @s dke.gm matches 246 run functio
 execute if score @s dke.gmi matches 3 if score @s dke.gm matches 247 run function dke:gm/ch3
 execute if score @s dke.gmi matches 1..3 if score @s dke.gm matches 340 run function dke:gm/ex
 # 665: muere
+# Ultimate v119: aura que late y zona de peligro. Forzar: /function dke:force/ghastmine
+function dke:gm/fx
 execute if score @s dke.gm matches 665.. run function dke:gm/die

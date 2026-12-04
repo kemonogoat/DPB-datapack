@@ -3,7 +3,7 @@
 # v72: el ataque se repite 3 veces seguidas ($rep 1..3); cada ronda elige zona nueva. Rondas 1 y 2: creeper SIN cargar y sin fuego; ronda 3: creeper cargado + magic_fire.
 execute if score $act dke.lzr matches 1 run return 0
 function dke:lzr/zone
-execute unless entity @e[type=minecraft:marker,tag=dke.lzr.zone] run return 0
+execute unless entity @e[type=minecraft:marker,tag=dke.lzr.zone,limit=1] run return 0
 tag @s add trueEnding_inattack
 tag @s add dke.lzr.mark
 scoreboard players set $act dke.lzr 1

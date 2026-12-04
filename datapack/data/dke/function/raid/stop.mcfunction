@@ -10,3 +10,14 @@ tag @a remove dke.rsv
 execute as @e[tag=dke.raider] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[tag=dke.raider]
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
+
+# Ultimate v155: tambien quita la cola, los rayos de aparicion y la bola de fuego / ejecutor: servidor / forzar: function dke:raid/stop
+data modify storage dke:raid q set value []
+scoreboard players set $rq dke.raid 0
+kill @e[type=minecraft:marker,tag=dke.rsb]
+# Ultimate v172: tambien particulas del pincho, warden/wither de la raid y sus reliquias / ejecutor: servidor / forzar: function dke:raid/stop
+kill @e[type=minecraft:marker,tag=dke.rso]
+function dke:raid/bs_kill
+function dke:raid/fb_kill
+# Ultimate v175: si la raid se corta, se quita la jaula de obsidiana / ejecutor: servidor / forzar: function dke:raid/stop
+execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off

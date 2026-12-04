@@ -22,7 +22,7 @@ particle minecraft:witch ~ ~ ~ 0 0 0 1.2 75 force @a[distance=..170]
 particle minecraft:end_rod ~ ~ ~ 0 0 0 1.2 75 force @a[distance=..170]
 particle minecraft:squid_ink ~ ~ ~ 0 0 0 1.2 45 force @a[distance=..170]
 particle minecraft:end_rod ~ ~ ~ 0.8 30 0.8 0.15 500 force @a[distance=..170]
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:6} ~ ~ ~ 5 5 5 0 120 force @a[distance=..170]
+particle minecraft:dust{color:[1.0,1.0,1.0],scale:4} ~ ~ ~ 5 5 5 0 120 force @a[distance=..170]
 particle minecraft:sonic_boom ~ ~ ~ 0 0 0 0 1 force @a[distance=..170]
 particle minecraft:sonic_boom ~ ~8 ~ 0 0 0 0 1 force @a[distance=..170]
 particle minecraft:sonic_boom ~ ~-8 ~ 0 0 0 0 1 force @a[distance=..170]
@@ -33,3 +33,6 @@ particle minecraft:flash ~0 ~ ~36.95 3 10 3 0 10 force @a[distance=..170]
 particle minecraft:flash ~-32 ~ ~18.48 3 10 3 0 10 force @a[distance=..170]
 particle minecraft:flash ~-32 ~ ~-18.48 3 10 3 0 10 force @a[distance=..170]
 function dke:fi/sn_start
+# Ultimate v121: destello final. Forzar: /function dke:force/ender_fission (o furious_fission)
+function dke:fi/boom_fx
+function dke:vfx/ar_16 {c:"[1.0,1.0,1.0]",s:2.5}

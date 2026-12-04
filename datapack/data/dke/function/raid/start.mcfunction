@@ -4,16 +4,22 @@ execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fil
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 scoreboard players set $rd dke.raid 1
 scoreboard players set $rw dke.raid 0
+# Ultimate v173: la oleada 1 empieza sola a los 100 ticks (el unico descanso previo es el ojo de la entrada) / ejecutor: servidor / forzar: function dke:force/raid
 scoreboard players set $rt dke.raid 100
+# Ultimate v175: cristales de torre dentro de una jaula de obsidiana hasta liberar al wither / ejecutor: servidor / forzar: function dke:raid/cg_on
+function dke:raid/cg_on
+scoreboard players set $rq dke.raid 0
+data modify storage dke:raid q set value []
+function dke:raid/fb_kill
 scoreboard players set $ra dke.raid 0
 scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen
-scoreboard players set $tcv dke.f1 200
-bossbar set dke:raid name {"text":"Set of Fools - Raid","color":"red"}
-bossbar set dke:raid color red
-bossbar set dke:raid style progress
-bossbar set dke:raid max 1
-bossbar set dke:raid value 0
+# Ultimate v155: ataques de torre en Set of Fools cada 17 s
+scoreboard players set $tcv dke.f1 340
+# Ultimate v174: sin barra de la raid (oculta: rosa y sin nombre); la de Set of Fools cuenta las torres / ejecutor: servidor / forzar: function dke:compat/raid_bar_hide
+function dke:compat/raid_bar_hide
+# Ultimate v181: sin titulo RAID si la pelea viene de la invocacion nueva ($go dke.si 1, si/sof) / ejecutor: servidor / forzar: function dke:force/raid
+execute if score $go dke.si matches 1 run return 0
 title @a[predicate=dke:dragon_lair] times 10 70 20
 title @a[predicate=dke:dragon_lair] subtitle {"text":"7 oleadas","color":"gray"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID","color":"dark_red","bold":true}

@@ -14,4 +14,4 @@ particle minecraft:poof ~ ~6 ~ 1 1 1 0.05 30 force @a[distance=..96]
 title @a[predicate=dke:dragon_lair] actionbar {"text":"HYPERCHARGE INCOMING - DESTROY THE GHAST","color":"white"}
 # v41: si no hay ninguna torre activa, se regenera una (y esa torre ataca con el abanico de sonic booms hasta el fin de la hiper carga)
 tag @e[type=minecraft:end_crystal] remove dke.f1hc
-execute unless entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] run function dke:f1/a13_regen
+execute unless entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair,limit=1] run function dke:f1/a13_regen

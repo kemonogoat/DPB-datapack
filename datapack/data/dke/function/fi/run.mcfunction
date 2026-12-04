@@ -30,3 +30,6 @@ execute if score $fbig dke.fi matches 1 as @e[type=minecraft:marker,tag=dke.ffw]
 scoreboard players operation $fw dke.fi = $fa dke.fi
 scoreboard players operation $fw dke.fi -= $fb dke.fi
 execute if score $fbig dke.fi matches 1 if score $fw dke.fi matches 1..14 run function dke:fi/wave
+# Ultimate v121: cuenta atras visual. Forzar: /function dke:force/ender_fission (o furious_fission)
+scoreboard players set $14 dke.fi 14
+execute if score $fx dke.fi matches 1..99 run function dke:fi/fx

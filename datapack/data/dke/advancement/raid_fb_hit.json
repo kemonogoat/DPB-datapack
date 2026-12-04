@@ -1,0 +1,11 @@
+{
+  "criteria": {
+    "hit": {
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": [ { "condition": "minecraft:entity_properties", "entity": "this", "predicate": { "nbt": "{Tags:[\"dke.rfb\"]}" } } ]
+      }
+    }
+  },
+  "rewards": { "function": "dke:raid/fb_hit" }
+}

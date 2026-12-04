@@ -40,4 +40,4 @@ function dke:raid/put {id:"minecraft:zombie",v:"zom_neth"}
 function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
 function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
 function dke:raid/put {id:"minecraft:wither_skeleton",v:"wsk_neth"}
-bossbar set dke:raid name {"text":"Set of Fools - Raid: oleada 5/7","color":"red"}
+# Ultimate v174: sin barra de la raid (nombre quitado) / ejecutor: servidor / forzar: function dke:raid/next

@@ -1,5 +1,7 @@
 # Cae al instante hasta el suelo y se clava (punta 1,6 bajo la superficie, ligeramente inclinada)
 tag @s remove dke.gsp.w
+# Ultimate v122: rastro de luz e impacto dorado. Forzar: /function dke:force/golden_spear
+execute unless entity @s[tag=dke.gsp.q] run function dke:gsp/fall_fx
 tag @s add dke.gsp.s
 execute positioned over motion_blocking run tp @s ~ ~-1.6 ~
 data modify entity @s Rotation[1] set value -80.0f

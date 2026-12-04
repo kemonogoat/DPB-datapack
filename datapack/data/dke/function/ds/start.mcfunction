@@ -11,7 +11,7 @@ scoreboard players set $y0 dke.ds -64
 execute as @e[type=minecraft:marker,tag=dke.ds.s] store result score @s dke.ds run data get entity @s Pos[1]
 execute as @e[type=minecraft:marker,tag=dke.ds.s] run scoreboard players operation $y0 dke.ds > @s dke.ds
 execute as @e[type=minecraft:marker,tag=dke.ds.s] if score @s dke.ds = $y0 dke.ds run tag @s add dke.ds.hi
-execute unless entity @e[type=minecraft:marker,tag=dke.ds.hi] run return run kill @e[type=minecraft:marker,tag=dke.ds]
+execute unless entity @e[type=minecraft:marker,tag=dke.ds.hi,limit=1] run return run kill @e[type=minecraft:marker,tag=dke.ds]
 function dke:gsp/clear
 # 8 torres: la mas cercana a cada punto del compas (1=N 2=NE 3=E 4=SE 5=S 6=SO 7=O 8=NO). gp = suelo, cp = cima (cristal)
 execute store result storage dke:ds g.y int 1 run scoreboard players get $y0 dke.ds
@@ -37,7 +37,7 @@ function dke:gsp/clear
 # marcador fijo del dragon (centro, 12 sobre el suelo)
 execute at @n[type=minecraft:marker,tag=dke.ds.hi] run summon minecraft:marker 0 ~22 0 {Tags:["dke.ds","dke.ds.top"]}
 # torres extra (las 2 que no tocan los 8 puntos del compas): marcador ex en la cima, solo se marcan (aviso)
-execute as @e[type=minecraft:marker,tag=dke.crystal] at @s unless entity @e[type=minecraft:marker,tag=dke.ds.cp,distance=..2] run summon minecraft:marker ~ ~ ~ {Tags:["dke.ds","dke.ds.ex"]}
+execute as @e[type=minecraft:marker,tag=dke.crystal] at @s unless entity @e[type=minecraft:marker,tag=dke.ds.cp,distance=..2,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.ds","dke.ds.ex"]}
 kill @e[type=minecraft:marker,tag=dke.ds.s]
 # recorridos (1=N ... 8=NO). Par 1 (este-oeste): imagen 1 y imagen 2 al reves. Par 2 (norte-sur): imagen 3 e imagen 4 al reves
 execute store result score $pair dke.ds run random value 1..3

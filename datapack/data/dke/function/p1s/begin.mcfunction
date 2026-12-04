@@ -22,8 +22,9 @@ execute in minecraft:the_end positioned -1000 64 0 as @n[type=minecraft:end_crys
 tag @e[type=minecraft:end_crystal,tag=dke.sof] remove dke.sof
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b},tag=!dke.p1c] at @s run function dke:p1s/crystal_off
-# ataques de torre: cooldown fijo de 10 s ($tcv = 200 ticks, tambien durante la raid) y habilidades de los cristales a mitad de velocidad
-scoreboard players set $tcv dke.f1 200
+# Ultimate v155: ataques de torre: cooldown fijo de 17 s ($tcv = 340 ticks, tambien durante la raid) / ejecutor: dragon / forzar: function dke:p1s/begin
+# (antes 10 s) y habilidades de los cristales a mitad de velocidad
+scoreboard players set $tcv dke.f1 340
 scoreboard players set $init dke.f1 0
 # punto donde estara el dragon en la Chaos Prison (centro, 12 sobre el suelo): ahi cae la estrella
 kill @e[type=minecraft:marker,tag=dke.p1tgt]
@@ -31,8 +32,17 @@ execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over m
 # sin los rayos/beacons giratorios del centro (solo en la Chaos Prison)
 kill @e[tag=dke.hazard]
 kill @e[tag=dke.hazard.center]
+# Ultimate v162: welcome sigue sin cortarse: quien ya lo oia de ambiente conserva su inicio (dke.ma -> dke.pmh) / ejecutor: dragon / forzar: function dke:p1s/begin
 scoreboard players reset @a dke.pmh
+execute as @a[scores={dke.ma=0..}] run scoreboard players operation @s dke.pmh = @s dke.ma
+scoreboard players reset @a dke.ma
 scoreboard players set $pmn dke.compat 1
 scoreboard players set $im dke.compat 2
+# Ultimate v163: desaparecen los animales y el estanque pasa a lana azul claro
+function dke:isl/sof
+# Ultimate v165: se reactiva la proteccion de caida en cada pelea
+scoreboard players set $fpo dke.isl 0
 function dke:p1s/park
+# Ultimate v180: si la pelea viene de la invocacion nueva (perlas + animacion) no hay ojo del inicio: la raid empieza ya (si/sof) / ejecutor: dragon / forzar: function dke:p1s/begin
+execute if score $go dke.si matches 1 run return run function dke:si/sof
 function dke:p1s/gate_start

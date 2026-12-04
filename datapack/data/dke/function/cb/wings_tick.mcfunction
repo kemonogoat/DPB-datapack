@@ -1,6 +1,6 @@
 # alas (billboard: siempre miran al jugador): salen del mismo punto de la espalda, una hacia cada lado de la pantalla, y aletean (periodo 23 ticks = 2 aleteos, ~75% mas rapido que antes)
-execute unless entity @e[type=minecraft:blaze,tag=dke.cb.boss] run kill @e[type=minecraft:item_display,tag=dke.cb.wing]
-execute unless entity @e[type=minecraft:blaze,tag=dke.cb.clone] run kill @e[type=minecraft:item_display,tag=dke.cb.cwing]
+execute unless entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run kill @e[type=minecraft:item_display,tag=dke.cb.wing]
+execute unless entity @e[type=minecraft:blaze,tag=dke.cb.clone,limit=1] run kill @e[type=minecraft:item_display,tag=dke.cb.cwing]
 execute as @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] at @s positioned ^ ^2.1 ^-0.75 run tp @e[type=minecraft:item_display,tag=dke.cb.wing] ~ ~ ~
 execute as @e[type=minecraft:blaze,tag=dke.cb.clone,limit=1] at @s positioned ^ ^2.1 ^-0.75 run tp @e[type=minecraft:item_display,tag=dke.cb.cwing] ~ ~ ~
 scoreboard players add $wc dke.cb 1

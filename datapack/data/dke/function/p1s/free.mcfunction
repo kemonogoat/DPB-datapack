@@ -1,11 +1,7 @@
 # Llamado desde compat/phase_free: el dragon se libera de la Chaos Prison (misma fase). Suena la intro de la liberacion y despues su bucle
-# el cubo se rompe
-execute as @e[type=minecraft:marker,tag=dke.p1cube] at @s run function dke:p1s/cube_break
-kill @e[type=minecraft:marker,tag=dke.p1cube]
-# v45: sonido de cristal rompiendose (capas) para todos los jugadores de la arena
-execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:block.glass.break master @s ~ ~ ~ 4 0.7
-execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:block.glass.break master @s ~ ~ ~ 4 1.1
-execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:block.amethyst_cluster.break master @s ~ ~ ~ 4 0.8
+# Ultimate v195: si estan las llaves de la prision, el cubo se rompe con su corte (p1s/pk_free -> pk_seq tick 45); si no, como antes (cube_off) / ejecutor: dragon / forzar: function dke:force/free_dragon
+execute if entity @e[type=minecraft:marker,tag=dke.pkm,limit=1] run function dke:p1s/pk_free
+execute unless entity @e[type=minecraft:marker,tag=dke.pkm,limit=1] run function dke:p1s/cube_off
 execute unless score $p1on dke.compat matches 1 run return 0
 execute unless score $pmn dke.compat matches 2 run return 0
 stopsound @a * dke:music.chaos_prison

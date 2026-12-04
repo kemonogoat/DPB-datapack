@@ -1,6 +1,6 @@
 # ejecutor: dragon. Se desplaza 5x su movimiento actual extra (+500 %, velocidad total 6x). Se calcula con scores y un marcador (sin macros).
 scoreboard players remove $dgt dke.dg 1
-execute unless entity @e[type=minecraft:marker,tag=dke.dg.m] run summon minecraft:marker ~ ~ ~ {Tags:["dke.dg.m"]}
+execute unless entity @e[type=minecraft:marker,tag=dke.dg.m,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.dg.m"]}
 execute store result score $x dke.dg run data get entity @s Pos[0] 1000
 execute store result score $y dke.dg run data get entity @s Pos[1] 1000
 execute store result score $z dke.dg run data get entity @s Pos[2] 1000

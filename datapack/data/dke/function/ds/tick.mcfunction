@@ -6,6 +6,6 @@ execute if score $act dke.ds matches 1 run function dke:ds/run
 # v202: DEATHSTRIKE dura 1 minuto (1200 ticks desde ds/start; $rmax=99 para que repita pasadas hasta entonces); si no ha terminado antes se corta aqui (ds/end limpia). Antes: dura 40 + 160 + 40 + $rmax pasadas (aviso 200 + disparo ~250 + 20 de pausa cada una)
 execute if score $act dke.ds matches 1 if score $t dke.ds matches 1200.. run function dke:ds/end
 execute if score $act dke.ds matches 0 as @e[type=minecraft:ender_dragon,tag=dke.ds.mark] run function dke:ds/unmark
-execute if score $act dke.ds matches 0 if entity @e[type=minecraft:marker,tag=dke.ds] run kill @e[type=minecraft:marker,tag=dke.ds]
+execute if score $act dke.ds matches 0 if entity @e[type=minecraft:marker,tag=dke.ds,limit=1] run kill @e[type=minecraft:marker,tag=dke.ds]
 
 # v187: ya no hay tirada: lo arranca p2/sched al bajar la vida de Prime a 66 % y a 33 % (una sola vez cada umbral)

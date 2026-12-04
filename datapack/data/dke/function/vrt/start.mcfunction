@@ -2,7 +2,7 @@
 execute if score $act dke.vrt matches 1 run return 0
 tag @a remove dke.vrt.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.vrt.t
-execute unless entity @a[tag=dke.vrt.t] run return 0
+execute unless entity @a[tag=dke.vrt.t,limit=1] run return 0
 kill @e[type=minecraft:marker,tag=dke.vrt.fig]
 tag @e[type=minecraft:ender_dragon,tag=dke.vrt.d] remove dke.vrt.d
 tag @s add dke.vrt.d

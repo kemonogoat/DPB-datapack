@@ -1,5 +1,5 @@
 # cada tick mientras $gta>=1 (desde p2/sched)
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.gm.mark] run return run function dke:gm/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.gm.mark,limit=1] run return run function dke:gm/end
 execute if score $gta dke.gm matches 1 run scoreboard players set $gi dke.gm 1
 execute if score $gta dke.gm matches 61 run scoreboard players set $gi dke.gm 2
 execute if score $gta dke.gm matches 121 run scoreboard players set $gi dke.gm 3

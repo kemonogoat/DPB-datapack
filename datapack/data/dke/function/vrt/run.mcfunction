@@ -3,10 +3,10 @@ scoreboard players add $ai dke.vrt 1
 scoreboard players set $t dke.vrt 0
 execute if score $ai dke.vrt matches 21.. run scoreboard players operation $t dke.vrt = $ai dke.vrt
 execute if score $ai dke.vrt matches 21.. run scoreboard players remove $t dke.vrt 20
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.vrt.d,scores={dke.phase=3..4}] run return run function dke:vrt/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.vrt.d,scores={dke.phase=3..4},limit=1] run return run function dke:vrt/end
 execute if score $ai dke.vrt matches 1 if score $v dke.vrt matches 0 run function dke:vrt/mk_fig
 execute if score $ai dke.vrt matches 1 if score $v dke.vrt matches 1 run function dke:vrt/mk_fig_v
-execute if score $ai dke.vrt matches 1.. unless entity @e[type=minecraft:marker,tag=dke.vrt.fig] run return run function dke:vrt/end
+execute if score $ai dke.vrt matches 1.. unless entity @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] run return run function dke:vrt/end
 scoreboard players operation $aj dke.vrt = $ai dke.vrt
 scoreboard players remove $aj dke.vrt 1
 # v289 FURIOUS VIRTUE-H: telegrafia (circulos y linea blancos) durante la aparicion

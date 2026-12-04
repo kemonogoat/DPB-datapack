@@ -1,0 +1,13 @@
+# Ultimate v119: contador de disparos: 0 encendidos de 12 (anillo sobre el blaze/breeze). Ejecutor: blaze/breeze de SNIPER TOWER. Forzar: /function dke:force/sniper_tower
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~0.00 ~2.6 ~1.80 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~0.90 ~2.6 ~1.56 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~1.56 ~2.6 ~0.90 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~1.80 ~2.6 ~0.00 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~1.56 ~2.6 ~-0.90 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~0.90 ~2.6 ~-1.56 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~0.00 ~2.6 ~-1.80 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~-0.90 ~2.6 ~-1.56 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~-1.56 ~2.6 ~-0.90 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~-1.80 ~2.6 ~-0.00 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~-1.56 ~2.6 ~0.90 0 0 0 0 1 force @a[distance=..160]
+particle minecraft:dust{color:[0.15,0.15,0.15],scale:0.8} ~-0.90 ~2.6 ~1.56 0 0 0 0 1 force @a[distance=..160]

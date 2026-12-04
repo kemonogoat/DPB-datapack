@@ -4,7 +4,5 @@ stopsound @s * dke:music.cp_intro
 stopsound @s * dke:music.cp_break_intro
 stopsound @s * dke:music.cp_break
 scoreboard players reset @s dke.pmh
-stopsound @s * dke:music.raid_intro
-stopsound @s * dke:music.raid_theme_45
-stopsound @s * dke:music.raid_theme_final
-stopsound @s * dke:music.raid_end
+# Ultimate v154: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
+function dke:music/rm_stop

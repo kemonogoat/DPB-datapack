@@ -1,0 +1,11 @@
+# Ultimate v118: LIBRERIA: anillo de radio 1 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:1,c:"[r,g,b]",s:1.2}.
+$execute positioned ~0.00 ~ ~1.00 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~0.59 ~ ~0.81 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~0.95 ~ ~0.31 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~0.95 ~ ~-0.31 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~0.59 ~ ~-0.81 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~0.00 ~ ~-1.00 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~-0.59 ~ ~-0.81 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~-0.95 ~ ~-0.31 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~-0.95 ~ ~0.31 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]
+$execute positioned ~-0.59 ~ ~0.81 positioned over motion_blocking run particle minecraft:dust{color:$(c),scale:$(s)} ~ ~0.15 ~ 0 0 0 0 1 force @a[distance=..128]

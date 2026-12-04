@@ -11,3 +11,5 @@ execute as @e[type=minecraft:marker,tag=dke.tt.new] at @s run tp @s ~ ~ ~ facing
 scoreboard players set @e[type=minecraft:marker,tag=dke.tt.new] dke.ttf 140
 tag @e[type=minecraft:marker,tag=dke.tt.new] remove dke.tt.new
 playsound dke:omt.electric hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2 1
+# Ultimate v119: chispas y grietas. Forzar: /function dke:force/towertrident
+execute positioned over motion_blocking run function dke:tt/stick_fx with storage dke:tt fx

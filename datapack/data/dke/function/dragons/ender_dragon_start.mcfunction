@@ -18,7 +18,7 @@ execute if entity @s[tag=dke.type.wight] run data modify entity @s Silent set va
 scoreboard players operation $$dke.global dke.type = @s dke.type
 tag @e[type=minecraft:end_crystal,predicate=dke:dragon_lair] add dke.end_crystal
 execute if score @s dke.edk matches 4.. as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,tag=!smithed.entity,tag=!smithed.strict] at @s run function dke:crystals/regenerate/set_type
-execute as @e[tag=dke.crystal] at @s if entity @e[predicate=dke:end_crystal/cursed,distance=..2] run tag @s add dke.cursed_aura
+execute as @e[tag=dke.crystal] at @s if entity @e[predicate=dke:end_crystal/cursed,distance=..2,limit=1] run tag @s add dke.cursed_aura
 scoreboard players set @s dke.phase 1
 function dke:compat/perch_raise
 scoreboard players set $dke.regen_cd dke.compat 0

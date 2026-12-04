@@ -22,9 +22,9 @@ execute if entity @s[tag=dke.snj] run particle minecraft:dragon_breath ~ ~ ~ 0.3
 execute if entity @s[tag=dke.sns] if score @s dke.fi matches 6 run particle minecraft:witch ~ ~ ~ 0 0 0 0.05 1 force @a[distance=..170]
 execute if entity @s[tag=dke.sns,tag=dke.snc3] if score @s dke.fi matches 30 run particle minecraft:flash ~ ~ ~ 0 0 0 0 1 force @a[distance=..170]
 # nucleo: bola de fuego que crece, cambia de blanco a naranja, destellos y explosiones vanilla (solo textura) en pulsos
-execute if entity @s[tag=dke.snk] if score @s dke.fi matches ..10 run particle minecraft:dust_color_transition{from_color:[1.0,1.0,1.0],to_color:[1.0,0.6,0.1],scale:7} ~ ~ ~ 3 3 3 0 40 force @a[distance=..170]
-execute if entity @s[tag=dke.snk] if score @s dke.fi matches 11..25 run particle minecraft:dust_color_transition{from_color:[1.0,0.8,0.2],to_color:[0.8,0.2,0.1],scale:7} ~ ~ ~ 6 6 6 0 50 force @a[distance=..170]
-execute if entity @s[tag=dke.snk] if score @s dke.fi matches 26..46 run particle minecraft:dust_color_transition{from_color:[0.8,0.3,1.0],to_color:[0.2,0.4,1.0],scale:6} ~ ~ ~ 9 9 9 0 50 force @a[distance=..170]
+execute if entity @s[tag=dke.snk] if score @s dke.fi matches ..10 run particle minecraft:dust_color_transition{from_color:[1.0,1.0,1.0],to_color:[1.0,0.6,0.1],scale:4} ~ ~ ~ 3 3 3 0 40 force @a[distance=..170]
+execute if entity @s[tag=dke.snk] if score @s dke.fi matches 11..25 run particle minecraft:dust_color_transition{from_color:[1.0,0.8,0.2],to_color:[0.8,0.2,0.1],scale:4} ~ ~ ~ 6 6 6 0 50 force @a[distance=..170]
+execute if entity @s[tag=dke.snk] if score @s dke.fi matches 26..46 run particle minecraft:dust_color_transition{from_color:[0.8,0.3,1.0],to_color:[0.2,0.4,1.0],scale:4} ~ ~ ~ 9 9 9 0 50 force @a[distance=..170]
 execute if entity @s[tag=dke.snk] if score @s dke.fi matches 1 run particle minecraft:flash ~ ~ ~ 4 4 4 0 25 force @a[distance=..170]
 execute if entity @s[tag=dke.snk] if score @s dke.fi matches 6 run particle minecraft:flash ~ ~ ~ 8 8 8 0 15 force @a[distance=..170]
 execute if entity @s[tag=dke.snk] if score @s dke.fi matches 8 run playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 0.5

@@ -75,15 +75,17 @@ scoreboard players set $ucg dke.sq 0
 scoreboard players set $utr dke.sq 0
 function dke:cr/reset
 kill @e[type=minecraft:marker,tag=dke.chg.q]
-function ender_attacks:grid/stop
-function ender_attacks:bilinear/stop
-function ender_attacks:trilinear/stop
+function dke:grid/stop
+function dke:bilinear/stop
+function dke:trilinear/stop
 scoreboard players set $ufs dke.sq 0
 function dke:fs/end
 scoreboard players set $ustw dke.sq 0
 scoreboard players set $ufvh dke.sq 0
 scoreboard players set $ufvv dke.sq 0
 scoreboard players set $uui dke.sq 0
+scoreboard players set $ufbl dke.sq 0
+scoreboard players set $usdr dke.sq 0
 scoreboard players set $sqn dke.sq 0
 function dke:ui/stop
 scoreboard players set $usk dke.sq 0

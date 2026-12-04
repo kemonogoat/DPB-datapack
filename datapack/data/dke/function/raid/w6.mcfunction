@@ -39,4 +39,4 @@ function dke:raid/put {id:"illagerinvasion:invoker",v:"plain"}
 function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
 function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
 function dke:raid/put {id:"minecraft:vindicator",v:"plain"}
-bossbar set dke:raid name {"text":"Set of Fools - Raid: oleada 6/7","color":"red"}
+# Ultimate v174: sin barra de la raid (nombre quitado) / ejecutor: servidor / forzar: function dke:raid/next

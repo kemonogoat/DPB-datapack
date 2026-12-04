@@ -9,7 +9,7 @@ particle dragon_breath ~ ~ ~ 0 0 0 0.8 3 normal @a[distance=..128]
 particle dragon_breath ~ ~ ~ 0 0 0 0.4 3 force @a[distance=..128]
 particle large_smoke ~ ~ ~ 0 0 0 0.2 5 force @a[distance=..128]
 
-execute at @s align y unless entity @e[type=area_effect_cloud,tag=trueEnding_dragonbreath,distance=..3] run summon area_effect_cloud ~ ~.2 ~ {potion_duration_scale:0.25,Particle:{type:"block",block_state:{Name:"minecraft:air"}},ReapplicationDelay:20,Radius:4f,RadiusPerTick:0f,Duration:1200,potion_contents:{custom_effects:[{id:"minecraft:instant_damage",amplifier:0,duration:1}]},Tags:["trueEnding_dragonbreath","trueEnding_dragonbreath_temp"]}
+execute at @s align y unless entity @e[type=area_effect_cloud,tag=trueEnding_dragonbreath,distance=..3,limit=1] run summon area_effect_cloud ~ ~.2 ~ {potion_duration_scale:0.25,Particle:{type:"block",block_state:{Name:"minecraft:air"}},ReapplicationDelay:20,Radius:4f,RadiusPerTick:0f,Duration:1200,potion_contents:{custom_effects:[{id:"minecraft:instant_damage",amplifier:0,duration:1}]},Tags:["trueEnding_dragonbreath","trueEnding_dragonbreath_temp"]}
 
 
 

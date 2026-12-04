@@ -13,6 +13,9 @@ scoreboard players set $uhc dke.sq 0
 team add dke_hc
 team modify dke_hc color dark_purple
 scoreboard objectives add dke.raid dummy
+# Ultimate v163: ISLA JARDIN (dke:isl/*)
+scoreboard objectives add dke.isl dummy
+scoreboard players set #4 dke.isl 4
 schedule function dke:tick_1s 1s replace
 scoreboard objectives add dke.time dummy
 scoreboard objectives add dke.time.sound dummy
@@ -45,6 +48,13 @@ scoreboard objectives add dke.z dummy
 scoreboard objectives add dke.w_stick used:warped_fungus_on_a_stick
 scoreboard objectives add dke.pickaxe minecraft.used:minecraft.diamond_pickaxe
 scoreboard objectives add dke.compat dummy
+# Ultimate v138: encendido al entrar al End y modo reposo (dke:gate/tick)
+scoreboard objectives add dke.gate dummy
+# Ultimate v139: prueba de QTE de la espada (dke:qte/*)
+scoreboard objectives add dke.qs dummy
+scoreboard objectives add dke.qscd dummy
+scoreboard objectives add dke.qss dummy
+scoreboard objectives add dke.qst dummy
 scoreboard objectives add dke.phase dummy
 scoreboard objectives add dke.lift dummy
 scoreboard objectives add dke.shield dummy
@@ -62,6 +72,9 @@ scoreboard players set $100 dke.f1 100
 scoreboard players set $700 dke.f1 700
 scoreboard players set $36000 dke.f1 36000
 scoreboard objectives add dke.hzx dummy
+# Ultimate v195: id rayo-brazo y radio (decimas) de los rayos de Chaos Prison mientras se abren (hazards/arm_grow)
+scoreboard objectives add dke.hzid dummy
+scoreboard objectives add dke.hzr dummy
 scoreboard players set $10 dke.f1 10
 scoreboard objectives add dke.seq dummy
 scoreboard objectives add dke.seqshow dummy
@@ -220,6 +233,29 @@ scoreboard players set $2 dke.compat 2
 function dke:p1s/reset
 # v178: secuencia de la estrella (dke:p1s/*). $L = duracion de la caida de la estrella en ticks
 scoreboard objectives add dke.p1s dummy
+# Ultimate v155: perlas de ender al centro (inicio/final x100, tick, angulo) y rayos de aparicion de la raid / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.rsx dummy
+scoreboard objectives add dke.rsy dummy
+scoreboard objectives add dke.rsz dummy
+scoreboard objectives add dke.rex dummy
+scoreboard objectives add dke.rey dummy
+scoreboard objectives add dke.rez dummy
+scoreboard objectives add dke.rpt dummy
+scoreboard objectives add dke.rpa dummy
+# Ultimate v160: espiral del fragmento y la estrella (angulo dke.sxa, altura dke.sxh) y constantes / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.sxa dummy
+scoreboard objectives add dke.sxh dummy
+scoreboard players set $m1 dke.p1s -1
+scoreboard players set $2 dke.p1s 2
+scoreboard players set $20 dke.p1s 20
+scoreboard players set $360 dke.p1s 360
+scoreboard players set $5 dke.p1s 5
+scoreboard players set $9 dke.p1s 9
+scoreboard players set $10 dke.p1s 10
+scoreboard players set $30 dke.p1s 30
+scoreboard players set $60 dke.p1s 60
+scoreboard players set $720 dke.p1s 720
+execute unless score $rq dke.raid matches 0.. run scoreboard players set $rq dke.raid 0
 # Ultimate v95: constantes de la animacion de la liberacion (p1s/free_fx). Ejecutor: global. Forzar: /reload
 scoreboard players set $6 dke.p1s 6
 scoreboard players set $8 dke.p1s 8
@@ -235,7 +271,8 @@ scoreboard objectives add dke.sbd dummy
 scoreboard objectives add dke.sbl dummy
 # v116: salida del mundo (para relanzar la musica al volver)
 scoreboard objectives add dke.left minecraft.custom:minecraft.leave_game
-scoreboard players set $pml1 dke.compat 2585
+# Ultimate v160: welcome (342,57 s)
+scoreboard players set $pml1 dke.compat 6851
 scoreboard players set $pml2 dke.compat 2742
 scoreboard players set $pml4 dke.compat 3481
 scoreboard players set $pmn dke.compat 0
@@ -460,6 +497,19 @@ scoreboard objectives add dke.bdt dummy
 
 # v230: armas 3D de ENDER BLADE (vida util de los item_display)
 scoreboard objectives add dke.eblL dummy
+# Ultimate v143: QTE de ENDER BLADE: dke.eblq bloqueos de espada por jugador, dke.ebx hachas voladoras; $qte dke.compat 1 = QTE activos (0 = no)
+scoreboard objectives add dke.eblq dummy
+scoreboard objectives add dke.ebx dummy
+# Ultimate v148: dke.ebqi = enlace jugador-hacha del QTE, dke.ebqt = espera para reintentar la W
+scoreboard objectives add dke.ebqi dummy
+scoreboard objectives add dke.ebqt dummy
+# Ultimate v151: dke.ebqw = ticks que le quedan al jugador para sacar el hacha (4 s desde el clic derecho)
+scoreboard objectives add dke.ebqw dummy
+# Ultimate v152: dke.ebsx/sy/sz = punto de salida (x1000) del hacha lanzada por el dragon
+scoreboard objectives add dke.ebsx dummy
+scoreboard objectives add dke.ebsy dummy
+scoreboard objectives add dke.ebsz dummy
+execute unless score $qte dke.compat matches 0..1 run scoreboard players set $qte dke.compat 1
 
 # v235: raid de illagers de la fase 1 "Set of Fools"
 scoreboard objectives add dke.raid dummy
@@ -522,13 +572,10 @@ scoreboard players set $pext dke.sk 0
 scoreboard players set $skm dke.sk 20
 scoreboard players set $skf dke.sk 40
 
-# v330: musica de la raid (duracion de los temas en ticks: 4-5 = 223,997 s, final = 256 s)
-scoreboard players set $pml6 dke.compat 4480
-scoreboard players set $pml8 dke.compat 5120
 # v347: ENDER GRID / BILINEAR BOUNCING / TRILINEAR BOUNCING ahora son los de ender_attacks (se crean sus marcadores al lanzarlos). Se inicializan aqui
-function ender_attacks:grid/init
-function ender_attacks:bilinear/init
-function ender_attacks:trilinear/init
+function dke:grid/init
+function dke:bilinear/init
+function dke:trilinear/init
 # v347: limpieza de restos de las versiones antiguas (DRAGON SMITE y bouncing de DKE) en mundos que ya las tenian
 kill @e[type=minecraft:marker,tag=dke.ts.g]
 kill @e[type=minecraft:marker,tag=dke.ts.top]
@@ -577,6 +624,42 @@ scoreboard players set #360 dke.ui 360
 scoreboard players set #4 dke.ui 4
 scoreboard players set $p2ui dke.compat 1
 scoreboard players set $uui dke.sq 0
+# Ultimate v129: FURIOUS BLAST: objetivos, interruptor y limpieza del suelo que quedara de antes. Forzar: /function dke:force/furious_blast
+scoreboard objectives add dke.fbl dummy
+scoreboard objectives add dke.fblc dummy
+scoreboard players set $p2fbl dke.compat 1
+scoreboard players set $ufbl dke.sq 0
+scoreboard players set $fur dke.lzr 0
+execute as @e[type=minecraft:marker,tag=dke.fbl.b] at @s run function dke:fbl/rv
+kill @e[type=minecraft:marker,tag=dke.fbl.z]
+kill @e[type=minecraft:item_display,tag=dke.fbl.m]
+# Ultimate v132: SOUL DRILL: objetivo, constantes, interruptor y limpieza. Forzar: /function dke:force/soul_drill
+scoreboard objectives add dke.sd dummy
+scoreboard players set $3 dke.sd 3
+scoreboard players set $4 dke.sd 4
+scoreboard players set $8 dke.sd 8
+# Ultimate v133: SOUL DRILL x2 inclinado: ids de bloque, constantes y rayos propios. Forzar: /function dke:force/soul_drill
+scoreboard objectives add dke.sdi dummy
+scoreboard players set $48 dke.sd 48
+scoreboard players set $60 dke.sd 60
+# Ultimate v135: constantes de SOUL DRILL visual. Forzar: /function dke:force/soul_drill
+scoreboard players set $6 dke.sd 6
+scoreboard players set $10 dke.sd 10
+scoreboard players set $12 dke.sd 12
+scoreboard players set $18 dke.sd 18
+scoreboard players set $40 dke.sd 40
+# Ultimate v193: constante del bucle del terremoto de SOUL DRILL (sd/drill)
+scoreboard players set $160 dke.sd 160
+scoreboard players set $pul dke.sd 0
+execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_end with entity @s data
+scoreboard players set $p2sd dke.compat 1
+scoreboard players set $usd dke.sq 0
+scoreboard players set $usdr dke.sq 0
+scoreboard players set $act dke.sd 0
+function dke:sd/clean
+execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s if block ~ ~ ~ minecraft:fire run setblock ~ ~ ~ minecraft:air
+kill @e[type=minecraft:marker,tag=dke.sd.fi]
+tag @e[type=minecraft:ender_dragon,tag=dke.sd.mark] remove dke.sd.mark
 # Ultimate v1 (fix)
 scoreboard players set $p2grid dke.compat 1
 scoreboard players set $p2bl dke.compat 1
@@ -662,3 +745,27 @@ scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0
 execute as @a run attribute @s minecraft:generic.movement_speed modifier remove dke:f1seal
 execute as @a run attribute @s minecraft:generic.jump_strength modifier remove dke:f1seal
+# Ultimate v117: modo test apagado por defecto. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+execute unless score $test dke.compat matches 0.. run scoreboard players set $test dke.compat 0
+# Ultimate v172: warden (glow cian oscuro) y wither (glow negro) de las oleadas 5 y 7 / ejecutor: servidor / forzar: /reload
+team add dke_rbw
+team modify dke_rbw color dark_aqua
+team add dke_rbt
+team modify dke_rbt color black
+# Ultimate v173: sin dke.dmt/dke.sbh (sonic boom al 50 % en el mod BEI DPB, solo el warden con tag dke.rbw)
+scoreboard objectives remove dke.dmt
+scoreboard objectives remove dke.sbh
+scoreboard players set #m1 dke.isl -1
+scoreboard players set #20 dke.raid 20
+scoreboard players set #2 dke.compat 2
+
+# Ultimate v175: reloj de disparos extra de ghasts/blazes y del enfado del warden de la raid / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.rfs dummy
+
+# Ultimate v180: invocacion nueva: perlas + animacion (dke:si/*; sustituye a dke:sm/*) / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.si dummy
+scoreboard players set #2 dke.si 2
+scoreboard players set #4 dke.si 4
+scoreboard players set #40 dke.si 40
+scoreboard players add $si dke.si 0
+scoreboard players add $go dke.si 0

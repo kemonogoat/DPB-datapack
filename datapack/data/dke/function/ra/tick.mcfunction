@@ -2,9 +2,15 @@
 scoreboard players add $rat dke.ra 1
 scoreboard players operation $ra4 dke.ra = $rat dke.ra
 scoreboard players operation $ra4 dke.ra %= $4 dke.ra
-execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ra.mark] run return run function dke:ra/end
-execute unless entity @e[type=minecraft:marker,tag=dke.ra.c] run return run function dke:ra/end
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ra.mark,limit=1] run return run function dke:ra/end
+execute unless entity @e[type=minecraft:marker,tag=dke.ra.c,limit=1] run return run function dke:ra/end
 execute if score $rat dke.ra matches 2 as @e[type=minecraft:block_display,tag=dke.ra.p] run function dke:ra/pfly
+# Ultimate v120: estela de cristal y zona de impacto marcada. Forzar: /function dke:force/rain_amethyst
+execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.tr] run function dke:ra/trail
+execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 0 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[0.75,0.35,1.0]",s:1.3}
+execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 2 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[0.75,0.35,1.0]",s:1.3}
+execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.2} ~ ~0.2 ~ 0 0 0 0 1 force @a[distance=..160]
+execute if score $rat dke.ra matches 22 run kill @e[type=minecraft:marker,tag=dke.ra.tr]
 execute if score $rat dke.ra matches 22 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:ra/land
 # avisos (cada 4 ticks): ola 1 circulo r5; olas 2 y 3 dos circulos
 execute if score $rat dke.ra matches 22..61 if score $ra4 dke.ra matches 0 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:ra/circle {r:5,n:40,s:9}

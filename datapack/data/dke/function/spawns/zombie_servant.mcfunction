@@ -1,4 +1,4 @@
 summon husk ~ ~ ~ {Tags: [dke.mob, dke.mob.zombie_servant, dke.entity, dke.requires_dragon], CustomName:'{"text":"Zombie Servant"}', attributes: [{id:"minecraft:generic.max_health", base: 18.0d}, {id:"minecraft:generic.knockback_resistance", base: 0.8d}, {id:"minecraft:generic.attack_damage", base: 5.0d}, {id:"minecraft:generic.follow_range", base: 150.0d}, {id:"minecraft:generic.movement_speed", base: 0.3d}], Health: 18.0f, DeathLootTable: "dke:empty"}
-particle minecraft:entity_effect ~ ~0.2 ~ 0.051 0.647 0.298 1 0 normal
+particle minecraft:entity_effect{color:[0.051,0.647,0.298,1.0]} ~ ~0.2 ~ 0 0 0 1 1 normal
 particle spore_blossom_air ~ ~0.2 ~ 0.1 0.3 0.1 0.01 10 normal
 playsound block.respawn_anchor.set_spawn hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1.4 1

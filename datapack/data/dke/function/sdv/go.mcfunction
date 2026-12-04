@@ -11,3 +11,5 @@ particle minecraft:flash ~ ~1 ~ 0 0 0 0 1 force @a[distance=..128]
 particle minecraft:electric_spark ~ ~1 ~ 0.8 1 0.8 0.5 20 force @a[distance=..128]
 particle minecraft:end_rod ~ ~1 ~ 0.3 0.5 0.3 0.2 10 force @a[distance=..128]
 playsound dke:fx.dive.beam hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 1
+# Ultimate v118: rayo de gateway al lanzar cada beacon. Forzar: /function dke:force/triple_dive (o super_dive)
+function dke:dvx/gw_start
