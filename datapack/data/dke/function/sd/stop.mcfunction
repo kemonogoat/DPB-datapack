@@ -5,6 +5,8 @@ scoreboard players set @e[type=minecraft:block_display,tag=dke.sd.b] dke.sdi 0
 tag @e[type=minecraft:block_display,tag=dke.sd.b] add dke.sd.x
 tag @e[type=minecraft:block_display,tag=dke.sd.x] remove dke.sd.b
 stopsound @a hostile dke:fx.sd.drill
+# Ultimate v193: corta tambien el terremoto agudo del taladro / ejecutor: cualquiera / forzar: /function dke:sd/stop
+stopsound @a hostile dke:fx.earthquake
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run particle minecraft:soul_fire_flame ~ ~-3 ~ 1.5 2 1.5 0.05 40 force @a[distance=..128]
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:block.glass.break hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:block.amethyst_block.break hostile @a[distance=..96] ~ ~ ~ 3 0.5

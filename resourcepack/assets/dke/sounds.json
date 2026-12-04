@@ -2534,5 +2534,14 @@
         "stream": true
       }
     ]
+  },
+  "fx.earthquake": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/quake/earthquake",
+        "attenuation_distance": 128
+      }
+    ]
   }
 }

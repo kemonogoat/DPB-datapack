@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v192 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v193 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v193]
+- Invocacion: figura nueva del dibujo capturas/nuevo.png (alas negras con borde en picos, venas magenta y ojo verde azulado en el centro) en vez del dragon: transicion, estirado, aleteo y subida (si/fig/m*, s*, i*, up; generada con kit/tools/gen_si.py).
+- Sonido nuevo dke:fx.earthquake (EPB Resources sfx/fx/quake/earthquake.ogg): suena cuando el suelo empieza a volverse end stone en Chaos Prison (isl/barren) y, mas agudo (pitch 1.4, cada 160 ticks), mientras SOUL DRILL taladra (sd/drill; sd/stop lo corta).
+  Probar: /function dke:force/summon_intro y /function dke:force/soul_drill
 
 [Ultimate v192]
 - Intro de Chaos Prison: las llaves aparecen con flash (tick 100), bajan 2 bloques lentamente con un remolino de particulas a su alrededor (101-149, p1s/key_down, key_sw), luego se juntan en el ojo (150-169, key_go) y desaparecen (170, key_end).
@@ -21,8 +26,3 @@ LOG DE CAMBIOS (ultimos 5)
   el ojo sube y baja lento al centro; llave de prueba (arriba) y llave ominosa (abajo) con flash van al ojo (key_*); los trims van al ojo (tr_*) y luego la estrella y el eco (orb_go).
   Tema nuevo dke:music.cp_intro_theme (02_chaos_prison/cp_intro_theme.ogg, fade in) durante la orbita; al chocar suena cp_intro y empieza Chaos Prison con el gateway (cpi_end, gw_tick). Borrados sting, orb_merge, orb_glow, s4, to_s4, eye_up, dsc_end.
   Probar: F3+T y /function dke:force/cp_intro (romper cristales y lanzar la intro)
-
-[Ultimate v188]
-- Invocacion: el huevo es ahora el bloque de huevo de dragon (block_display 2,5x, centrado, glow morado; si/eye_on y el resto de si/* buscan block_display).
-- Parte 1 del intro theme con fade out de 2 s (intro_p1.ogg).
-  Probar: F3+T y /function dke:force/summon_intro

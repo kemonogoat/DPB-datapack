@@ -645,6 +645,8 @@ scoreboard players set $10 dke.sd 10
 scoreboard players set $12 dke.sd 12
 scoreboard players set $18 dke.sd 18
 scoreboard players set $40 dke.sd 40
+# Ultimate v193: constante del bucle del terremoto de SOUL DRILL (sd/drill)
+scoreboard players set $160 dke.sd 160
 scoreboard players set $pul dke.sd 0
 execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_end with entity @s data
 scoreboard players set $p2sd dke.compat 1

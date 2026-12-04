@@ -37,3 +37,7 @@ execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run particle minecraft
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run particle minecraft:soul ~ ~0.6 ~ 1 0.3 1 0.02 1 force @a[distance=..96]
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run particle minecraft:crit ~ ~0.4 ~ 0.6 0.1 0.6 0.4 3 force @a[distance=..96]
 execute if score $t dke.sd matches 400.. run function dke:sd/stop
+# Ultimate v193: terremoto agudo (dke:fx.earthquake, pitch 1.4, 11 s a 1.4 = ~8 s) en bucle mientras taladra / ejecutor: global / forzar: /function dke:force/soul_drill
+scoreboard players operation $m dke.sd = $t dke.sd
+scoreboard players operation $m dke.sd %= $160 dke.sd
+execute if score $m dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run playsound dke:fx.earthquake hostile @a[distance=..96] ~ ~ ~ 1 1.4
