@@ -2,9 +2,20 @@
 # Ultimate v91: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global. Forzar: /function dke:force/rain_amethyst
 # Ultimate v89: METEOR BURST (id 28, dke:mb/*, interruptor $p2mb dke.compat, usado $umb dke.sq). Ejecutor: global. Forzar: /function dke:force/meteor_burst
 # modo secuencia: elige 1 de 5 al azar; si ya se uso en esta secuencia, reintenta el tick siguiente. Ejecutor: global.
-execute store result score $pk dke.sq run random value 1..31
-# v353: nunca el mismo ataque dos veces seguidas (tambien entre rondas)
-execute if score $pk dke.sq = $lastpk dke.sq run return 0
+# Ultimate v199: SORTEO DIRECTO entre los ataques de la lista que quedan (activos y sin usar), sin repetir el ultimo ($lastpk) salvo que sea el unico; antes: numero al azar 1..31 cada tick con reintentos. El ataque se marca como usado al lanzarlo (p2/sq_mark)
+execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] run return 0
+scoreboard players set $sqx dke.sq 0
+function dke:p2/sq_cnt
+execute if score $sqa dke.sq matches 0 run function dke:p2/sq_clear_used
+execute if score $sqa dke.sq matches 0 run function dke:p2/sq_cnt
+execute if score $sqa dke.sq matches 0 run return 0
+execute if score $sqa dke.sq matches 2.. run scoreboard players operation $sqx dke.sq = $lastpk dke.sq
+execute if score $sqa dke.sq matches 2.. run function dke:p2/sq_cnt
+scoreboard players set $sqk dke.sq 1
+execute if score $sqa dke.sq matches 2.. store result storage dke:sq r.n int 1 run scoreboard players get $sqa dke.sq
+execute if score $sqa dke.sq matches 2.. run function dke:p2/sq_rnd with storage dke:sq r
+function dke:p2/sq_walk
+execute if score $pk dke.sq matches 0 run return 0
 execute if score $pk dke.sq matches 1 if score $p2grid dke.compat matches 1 unless score $ugd dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:grid/start
 execute if score $pk dke.sq matches 2 if score $p2ebl dke.compat matches 1 unless score $uebl dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:ebl/start
 execute if score $pk dke.sq matches 3 if score $p2gs dke.compat matches 1 unless score $ugs dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:gsh/start
@@ -37,3 +48,5 @@ execute if score $pk dke.sq matches 25 if score $p2fi dke.compat matches 1 unles
 execute if score $pk dke.sq matches 30 if score $p2fbl dke.compat matches 1 unless score $ufbl dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:fbl/start
 # Ultimate v132: SOUL DRILL (id 31, interruptor $p2sd dke.compat, usado $usdr dke.sq). Forzar: /function dke:force/soul_drill
 execute if score $pk dke.sq matches 31 if score $p2sd dke.compat matches 1 unless score $usdr dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:sd/start
+# Ultimate v199: el ataque elegido queda usado
+function dke:p2/sq_mark

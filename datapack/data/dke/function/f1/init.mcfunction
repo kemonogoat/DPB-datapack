@@ -40,6 +40,14 @@ scoreboard players set $pu16 dke.f1 0
 scoreboard players set $pu17 dke.f1 0
 scoreboard players set $pu18 dke.f1 0
 scoreboard players set $pu19 dke.f1 0
+# Ultimate v199: tambien se reinician a20-a25 y la espera de a11/a13
+scoreboard players set $pu20 dke.f1 0
+scoreboard players set $pu21 dke.f1 0
+scoreboard players set $pu22 dke.f1 0
+scoreboard players set $pu23 dke.f1 0
+scoreboard players set $pu24 dke.f1 0
+scoreboard players set $pu25 dke.f1 0
+scoreboard players set $wbig dke.f1 0
 scoreboard players set $qu1 dke.f1 0
 scoreboard players set $qu2 dke.f1 0
 scoreboard players set $qu3 dke.f1 0

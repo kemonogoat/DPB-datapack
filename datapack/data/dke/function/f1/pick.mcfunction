@@ -1,10 +1,15 @@
+# Ultimate v199: la bolsa del dragon (a1-a25) no se rellena mientras falten a11/a13 que solo esperan a las torres (f1/pick_wait). Ejecutor: dragon. Forzar: automatico en Chaos Prison
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: automatico
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
 # Ultimate v87-v88: BOLSA SIN REPETICIONES de DRAGON (a1..a19, sin el 9). Cada ataque sale UNA sola vez por vuelta; la bolsa solo se rellena cuando ya no queda ningun ataque sin usar que se pueda lanzar ahora.
 # Sorteo directo entre los que quedan (antes: tiradas al azar con reintentos, que a veces rellenaban la bolsa antes de tiempo y repetian ataques).
 execute if score $cqa dke.f1 matches 1.. run return run function dke:f1/cq_a
 scoreboard players set $i dke.f1 0
+scoreboard players set $wbig dke.f1 0
 function dke:f1/pick_cnt
+# Ultimate v199: si solo quedan a11/a13 sin usar y una torre esta atacando, se espera (las torres no empiezan otro ataque, $wbig) en vez de rellenar la bolsa sin ellos
+execute if score $pn dke.f1 matches 0 run function dke:f1/pick_wait
+execute if score $pn dke.f1 matches 0 if score $wbig dke.f1 matches 1 run return 0
 # vuelta terminada: se rellena la bolsa (el ultimo ataque sigue sin poder abrir la vuelta nueva)
 execute if score $pn dke.f1 matches 0 run function dke:f1/pick_reset
 execute if score $pn dke.f1 matches 0 run function dke:f1/pick_cnt

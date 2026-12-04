@@ -44,3 +44,5 @@ kill @e[type=minecraft:arrow,tag=dke.f1tbarr]
 scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0
 kill @e[tag=dke.cpn]
+# Ultimate v199: sin espera de a11/a13 al apagar Chaos Prison
+scoreboard players set $wbig dke.f1 0

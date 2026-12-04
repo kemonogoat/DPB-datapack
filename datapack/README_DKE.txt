@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v198 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v199 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v199]
+- Ciclo de ataques: cada lista ejecuta TODOS sus ataques antes de rellenarse.
+  Chaos Prison: si solo faltan a11/a13 y una torre esta atacando, el dragon espera y las torres no empiezan otro ataque (f1/pick_wait, $wbig); f1/init reinicia tambien a20-a25.
+  Prime: sorteo directo entre los ataques que quedan (p2/sq_cnt, sq_walk, sq_rnd), marcados como usados al lanzarse (sq_mark); la lista ya no se acorta con los cristales rotos ni se borra a los 20 s; se reinicia solo al completarse (sq_end_chk). FURIOUS HYPERCHARGE (cada 2 listas) sale menos seguido.
+  Probar: pelear en Chaos Prison / Prime y ver que salen todos los ataques antes de repetir.
 
 [Ultimate v198]
 - Chaos Prison: 6 ataques nuevos del dragon en la bolsa (dke:cpn/*, ids a20-a25):
@@ -28,7 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Llaves de la prision: la trial key (naranja) y la ominosa (celeste) orbitan al dragon dentro del cubo (p1s/pk_tick, pk_spawn). Al liberarse (512 HP) se ponen arriba a los lados del dragon y cortan en X hacia el (pk_free, pk_seq, pk/s1..s10 generados con kit/tools/gen_pk.py); el corte rompe el cubo (pk_cut -> cube_off).
 - Intro de Chaos Prison: la estrella de 4 puntas del centro de la figura es ahora solo una X (p1s/cf/p4, gen_cpf.py).
   Probar: /function dke:force/cp_intro, y en Chaos Prison /function dke:force/free_dragon
-
-[Ultimate v194]
-- Invocacion: la figura de alas + ojo ya no gira hacia cada jugador: orientacion fija mirando al este (hacia la llegada al End), centrada en el huevo (si/view).
-  Probar: /function dke:force/summon_intro

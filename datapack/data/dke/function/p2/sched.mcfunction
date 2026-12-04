@@ -1,3 +1,4 @@
+# Ultimate v199: lista de ataques de Prime completa (sorteo directo p2/sq_pick, fin de lista p2/sq_end_chk). Ejecutor: global. Forzar: /function dke:p2/skip
 # Ultimate v97: el cristal del laser de t31 (dke.f1lc) no cuenta como cristal/torre. Ejecutor: global. Forzar: /function dke:force/cp/t31
 # Ultimate v91: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global (cada tick desde p2/tick). Forzar: /function dke:force/rain_amethyst
 # Ultimate v89: METEOR BURST (id 28, dke:mb/*, interruptor $p2mb dke.compat, usado $umb dke.sq). Ejecutor: global (cada tick desde p2/tick). Forzar: /function dke:force/meteor_burst
@@ -249,19 +250,9 @@ scoreboard players operation $pu dke.sq += $umb dke.sq
 scoreboard players operation $pu dke.sq += $ura dke.sq
 scoreboard players operation $pu dke.sq += $ufd dke.sq
 scoreboard players operation $pu dke.sq += $uff dke.sq
-# seguro anti-atasco: si pasan 20 s sin lanzar nada (un ataque de la lista que no puede salir) se reinicia la lista
-execute if score $busy dke.sq matches 1 run scoreboard players set $stall dke.sq 0
-execute if score $busy dke.sq matches 0 if score $gap dke.sq matches 0 if score $m1 dke.sq matches 1 run scoreboard players add $stall dke.sq 1
-execute if score $stall dke.sq matches 400.. run function dke:p2/sq_clear_used
-execute if score $stall dke.sq matches 400.. run scoreboard players set $stall dke.sq 0
-# v59: con cada cristal roto la lista se acorta: $lim = $ntot * (cristales vivos (max 10) + 10) / 20 (10 vivos = completa, 0 vivos = la mitad). Asi el FURIOUS HYPERCHARGE (cada 2 listas) sale antes
-scoreboard players operation $lim dke.sq = $cc dke.sq
-execute if score $lim dke.sq matches 11.. run scoreboard players set $lim dke.sq 10
-scoreboard players operation $lim dke.sq += $c10 dke.cr
-scoreboard players operation $lim dke.sq *= $ntot dke.sq
-scoreboard players operation $lim dke.sq /= $c20 dke.cr
-execute if score $lim dke.sq matches ..0 run scoreboard players set $lim dke.sq 1
-execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 unless score $fr dke.compat matches 1 if score $pu dke.sq >= $lim dke.sq run function dke:p2/sq_done
+# Ultimate v199: quitado el seguro anti-atasco de 20 s que borraba la lista a medias (ya no hace falta: los ataques se marcan al lanzarse)
+# Ultimate v199: la lista ya NO se acorta con los cristales rotos ($lim quitado): se reinicia solo cuando han salido todos sus ataques (p2/sq_end_chk)
+execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 unless score $fr dke.compat matches 1 run function dke:p2/sq_end_chk
 scoreboard players operation $pb dke.sq = $busy dke.sq
 # v355: (quitado) la lista ya no se borra cuando hay cristales: persiste hasta completarse
 execute if score $fr dke.compat matches 1 if score $busy dke.sq matches 0 run function dke:p2/sq_clear_used
