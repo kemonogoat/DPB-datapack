@@ -13,6 +13,9 @@ execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraf
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 1.5 0.8
 execute as @e[type=minecraft:marker,tag=dke.sd.fb,tag=!dke.sd.e] store result score @s dke.sd run random value 120..160
 tag @e[type=minecraft:marker,tag=dke.sd.fb] add dke.sd.e
+# Ultimate v200: FURIOUS DRILL: queda el volcan de obsidiana donde termino el taladro (fdr/vol_start) / ejecutor: cualquiera / forzar: /function dke:force/furious_drill
+execute if score $fur dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run function dke:fdr/vol_start
+scoreboard players set $fur dke.sd 0
 kill @e[type=minecraft:block_display,tag=dke.sd.b]
 kill @e[type=minecraft:marker,tag=dke.sd.c]
 kill @e[type=minecraft:marker,tag=dke.sd.a]

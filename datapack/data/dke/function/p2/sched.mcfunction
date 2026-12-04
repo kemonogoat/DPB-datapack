@@ -139,7 +139,9 @@ execute if score $hca dke.hc matches 1.. run scoreboard players set $uhc dke.sq 
 execute if score $act dke.lzr matches 1 unless score $fur dke.lzr matches 1 run scoreboard players set $ulzr dke.sq 1
 execute if score $act dke.lzr matches 1 if score $fur dke.lzr matches 1 run scoreboard players set $ufbl dke.sq 1
 # Ultimate v132: SOUL DRILL usado. Forzar: /function dke:force/soul_drill
-execute if score $act dke.sd matches 1 run scoreboard players set $usdr dke.sq 1
+# Ultimate v200: SOUL DRILL o FURIOUS DRILL segun $fur dke.sd / forzar: /function dke:force/furious_drill
+execute if score $act dke.sd matches 1 unless score $fur dke.sd matches 1 run scoreboard players set $usdr dke.sq 1
+execute if score $act dke.sd matches 1 if score $fur dke.sd matches 1 run scoreboard players set $ufdr dke.sq 1
 scoreboard players set $un dke.sq 0
 scoreboard players operation $un dke.sq += $ugd dke.sq
 scoreboard players operation $un dke.sq += $uebl dke.sq
@@ -168,6 +170,7 @@ scoreboard players operation $un dke.sq += $ufvv dke.sq
 scoreboard players operation $un dke.sq += $uui dke.sq
 scoreboard players operation $un dke.sq += $ufbl dke.sq
 scoreboard players operation $un dke.sq += $usdr dke.sq
+scoreboard players operation $un dke.sq += $ufdr dke.sq
 scoreboard players operation $un dke.sq += $usk dke.sq
 scoreboard players operation $un dke.sq += $umb dke.sq
 scoreboard players operation $un dke.sq += $ura dke.sq
@@ -217,6 +220,7 @@ execute if score $p2fvv dke.compat matches 1 run scoreboard players add $ntot dk
 execute if score $p2ui dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2fbl dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2sd dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
+execute if score $p2fdr dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2sk dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2mb dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2ra dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
@@ -245,6 +249,7 @@ scoreboard players operation $pu dke.sq += $ufvv dke.sq
 scoreboard players operation $pu dke.sq += $uui dke.sq
 scoreboard players operation $pu dke.sq += $ufbl dke.sq
 scoreboard players operation $pu dke.sq += $usdr dke.sq
+scoreboard players operation $pu dke.sq += $ufdr dke.sq
 scoreboard players operation $pu dke.sq += $usk dke.sq
 scoreboard players operation $pu dke.sq += $umb dke.sq
 scoreboard players operation $pu dke.sq += $ura dke.sq

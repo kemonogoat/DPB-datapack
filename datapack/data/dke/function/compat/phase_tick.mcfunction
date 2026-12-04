@@ -79,3 +79,6 @@ execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_
 execute as @e[type=minecraft:block_display,tag=dke.sd.q] at @s run function dke:sd/q_tick
 execute as @e[type=minecraft:block_display,tag=dke.sd.ch] run function dke:sd/ch_tick
 execute as @e[type=minecraft:block_display,tag=dke.sd.x] run function dke:sd/x_tick
+# Ultimate v200: FURIOUS DRILL: volcan y sus cargas magicas (nunca se pausa) / forzar: /function dke:force/furious_drill
+execute as @e[type=minecraft:marker,tag=dke.fdr.v] at @s run function dke:fdr/vol_tick
+execute as @e[type=minecraft:item_display,tag=dke.fdr.mc] at @s run function dke:fdr/mc_tick

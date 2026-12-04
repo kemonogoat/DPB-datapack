@@ -29,3 +29,5 @@ execute if score $p2mb dke.compat matches 1 unless score $umb dke.sq matches 1 u
 execute if score $p2ra dke.compat matches 1 unless score $ura dke.sq matches 1 unless score $sqx dke.sq matches 29 run scoreboard players add $sqa dke.sq 1
 execute if score $p2fbl dke.compat matches 1 unless score $ufbl dke.sq matches 1 unless score $sqx dke.sq matches 30 run scoreboard players add $sqa dke.sq 1
 execute if score $p2sd dke.compat matches 1 unless score $usdr dke.sq matches 1 unless score $sqx dke.sq matches 31 run scoreboard players add $sqa dke.sq 1
+# Ultimate v200: FURIOUS DRILL (id 32) / forzar: /function dke:force/furious_drill
+execute if score $p2fdr dke.compat matches 1 unless score $ufdr dke.sq matches 1 unless score $sqx dke.sq matches 32 run scoreboard players add $sqa dke.sq 1

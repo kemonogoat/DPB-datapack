@@ -2,6 +2,8 @@
 # Ultimate v136: se hunde 14 bloques a lo largo del eje en los 20 s hasta desaparecer bajo el suelo. Forzar: /function dke:force/soul_drill
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s run tp @s ^ ^ ^0.035
 function dke:sd/crack
+# Ultimate v200: FURIOUS DRILL: la grieta avanza 2 bloques por tick / forzar: /function dke:force/furious_drill
+execute if score $fur dke.sd matches 1 run function dke:sd/crack
 # Ultimate v135: calor, anillo giratorio en la punta, temblor, sonido de taladro propio en bucle (dke:fx.sd.drill) y pulso de potencia cada 3 s. Forzar: /function dke:force/soul_drill
 function dke:sd/heat
 scoreboard players operation $m dke.sd = $fb dke.sd

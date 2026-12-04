@@ -29,6 +29,8 @@ scoreboard players set $ufvv dke.sq 0
 scoreboard players set $uui dke.sq 0
 scoreboard players set $ufbl dke.sq 0
 scoreboard players set $usdr dke.sq 0
+# Ultimate v200: FURIOUS DRILL / forzar: /function dke:force/furious_drill
+scoreboard players set $ufdr dke.sq 0
 scoreboard players set $usk dke.sq 0
 
 scoreboard players set $ufd dke.sq 0

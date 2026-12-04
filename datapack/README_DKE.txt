@@ -1,5 +1,13 @@
-Dragon Prime Battle - Ultimate v199 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v200 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v200]
+- SOUL DRILL: la obsidiana de las grietas ya no lanza llamas ni lava (queda el brillo morado) (sd/fb_tick).
+- NUEVO FURIOUS DRILL (Prime, id 32, dke:fdr/*, interruptor $p2fdr dke.compat, usado $ufdr dke.sq): SOUL DRILL con $fur dke.sd 1.
+  Grietas al doble de velocidad y seguidas (15 ticks entre grietas; rayo cada 5 bloques).
+  Cada 3 grietas: explosion de creeper cargado en el taladro (fdr/boom, sin romper bloques) y salto en arco hasta el jugador (fdr/jump, jump_tick, $ph 5) que se vuelve a clavar; 2 saltos, tras 3 grietas en el 3er sitio termina.
+  Al terminar queda un volcan de obsidiana 5x4 con crater de magma (fdr/vol_*): cada 3 s una carga magica que sube, apunta a un jugador y explota en 4x4 con magic fire (fdr/mc_*); a los 20 s se desmorona y sus bloques se quitan.
+  Probar: /function dke:force/furious_drill
 
 [Ultimate v199]
 - Ciclo de ataques: cada lista ejecuta TODOS sus ataques antes de rellenarse.
@@ -27,10 +35,3 @@ LOG DE CAMBIOS (ultimos 5)
 - La TNT de los ataques de Chaos Prison/Prime ya no rompe bloques: a 2 ticks de explotar se quita y hace una explosion falsa con dano por distancia (f1/tnt_chk, tnt_boom, desde compat/phase_tick).
 - Jaula de obsidiana de la raid: se quita cada segundo alrededor de todos los cristales con el dragon en Chaos Prison/Prime/Final Roar (raid/cg_clear desde tick_1s); wave_skip en la oleada 7 tambien la quita (force/ws_crystals).
   Probar: /function dke:force/cp/all_a (TNT) y entrar en Chaos Prison (cristales sin obsidiana)
-
-[Ultimate v195]
-- Chaos Prison: los 12 rayos (beacons) que orbitan la isla nacen en el centro y se abren en ~3 s hasta su orbita, ya girando y sin dano mientras se abren (hazards/arm_grow, arm_tp; ids dke.hzid, radio dke.hzr).
-- Rastro de los rayos: fuego (flame + algo de soul_fire_flame) en vez de witch (hazards/thunder).
-- Llaves de la prision: la trial key (naranja) y la ominosa (celeste) orbitan al dragon dentro del cubo (p1s/pk_tick, pk_spawn). Al liberarse (512 HP) se ponen arriba a los lados del dragon y cortan en X hacia el (pk_free, pk_seq, pk/s1..s10 generados con kit/tools/gen_pk.py); el corte rompe el cubo (pk_cut -> cube_off).
-- Intro de Chaos Prison: la estrella de 4 puntas del centro de la figura es ahora solo una X (p1s/cf/p4, gen_cpf.py).
-  Probar: /function dke:force/cp_intro, y en Chaos Prison /function dke:force/free_dragon

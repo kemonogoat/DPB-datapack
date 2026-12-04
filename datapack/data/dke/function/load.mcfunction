@@ -655,6 +655,18 @@ execute as @e[type=minecraft:marker,tag=dke.sd.gw] at @s run function dke:sd/gw_
 scoreboard players set $p2sd dke.compat 1
 scoreboard players set $usd dke.sq 0
 scoreboard players set $usdr dke.sq 0
+# Ultimate v200: FURIOUS DRILL (id 32): interruptor, usado, constantes del salto y limpieza del volcan / forzar: /function dke:force/furious_drill
+scoreboard players set $p2fdr dke.compat 1
+scoreboard players set $ufdr dke.sq 0
+scoreboard players set $fur dke.sd 0
+scoreboard players set $5 dke.sd 5
+scoreboard players set $24 dke.sd 24
+scoreboard players set $576 dke.sd 576
+scoreboard players set $3200 dke.sd 3200
+execute as @e[type=minecraft:marker,tag=dke.fdr.vb] at @s run function dke:fdr/vb_rv
+kill @e[type=minecraft:marker,tag=dke.fdr.v]
+kill @e[type=minecraft:item_display,tag=dke.fdr.mc]
+kill @e[type=minecraft:marker,tag=dke.sd.j]
 scoreboard players set $act dke.sd 0
 function dke:sd/clean
 execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s if block ~ ~ ~ minecraft:fire run setblock ~ ~ ~ minecraft:air

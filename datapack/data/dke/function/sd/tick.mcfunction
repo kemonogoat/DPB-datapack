@@ -6,6 +6,9 @@ execute if score $ph dke.sd matches 1 run function dke:sd/orb_fly
 execute if score $ph dke.sd matches 4 run function dke:sd/form
 execute if score $ph dke.sd matches 2 run function dke:sd/fall
 execute if score $ph dke.sd matches 3 run function dke:sd/drill
+# Ultimate v200: $ph 5 = salto de FURIOUS DRILL hacia el jugador (fdr/jump_tick) / ejecutor: global / forzar: /function dke:force/furious_drill
+execute if score $ph dke.sd matches 5 run function dke:fdr/jump_tick
+execute if score $ph dke.sd matches 5 run scoreboard players add $f dke.sd 2
 execute if score $ph dke.sd matches 2 run scoreboard players add $f dke.sd 1
 execute if score $ph dke.sd matches 4 run scoreboard players add $f dke.sd 2
 execute if score $ph dke.sd matches 3 run scoreboard players add $f dke.sd 3

@@ -28,3 +28,5 @@ execute if score $pk dke.sq matches 28 run scoreboard players set $umb dke.sq 1
 execute if score $pk dke.sq matches 29 run scoreboard players set $ura dke.sq 1
 execute if score $pk dke.sq matches 30 run scoreboard players set $ufbl dke.sq 1
 execute if score $pk dke.sq matches 31 run scoreboard players set $usdr dke.sq 1
+# Ultimate v200: FURIOUS DRILL / forzar: /function dke:force/furious_drill
+execute if score $pk dke.sq matches 32 run scoreboard players set $ufdr dke.sq 1

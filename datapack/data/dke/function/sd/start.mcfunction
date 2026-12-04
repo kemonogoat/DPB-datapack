@@ -1,5 +1,7 @@
 # Ultimate v136: el dragon dispara una esfera (dke.sd.s) al punto donde se formara el taladro (dke.sd.c ya esta alli). Antes v133: taladro x2 inclinado a 75 grados (viene del lado del dragon). Antes v132: SOUL DRILL (id 31): el dragon lanza un taladro-piramide de obsidiana (filas que giran alternando sentido) que vuela sobre el jugador, cae recto, taladra 20 s haciendo grietas hacia el jugador (fuego, gateway cada 3 bloques: 20 de dano + quema) y lanza bloques (5 de dano). Ejecutor: dragon. Forzar: /function dke:force/soul_drill
 execute if score $act dke.sd matches 1 run return 0
+# Ultimate v200: SOUL DRILL normal: sin modo FURIOUS DRILL ($fur dke.sd) / ejecutor: dragon / forzar: /function dke:force/soul_drill
+scoreboard players set $fur dke.sd 0
 tag @a remove dke.sd.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.sd.t
 execute unless entity @a[tag=dke.sd.t,limit=1] run return 0
