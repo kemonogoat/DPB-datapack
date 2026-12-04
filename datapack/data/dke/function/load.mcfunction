@@ -72,6 +72,9 @@ scoreboard players set $100 dke.f1 100
 scoreboard players set $700 dke.f1 700
 scoreboard players set $36000 dke.f1 36000
 scoreboard objectives add dke.hzx dummy
+# Ultimate v195: id rayo-brazo y radio (decimas) de los rayos de Chaos Prison mientras se abren (hazards/arm_grow)
+scoreboard objectives add dke.hzid dummy
+scoreboard objectives add dke.hzr dummy
 scoreboard players set $10 dke.f1 10
 scoreboard objectives add dke.seq dummy
 scoreboard objectives add dke.seqshow dummy
