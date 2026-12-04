@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v195 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v196 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v196]
+- Datapack movido al mundo "ender dragon test 2".
+- La TNT de los ataques de Chaos Prison/Prime ya no rompe bloques: a 2 ticks de explotar se quita y hace una explosion falsa con dano por distancia (f1/tnt_chk, tnt_boom, desde compat/phase_tick).
+- Jaula de obsidiana de la raid: se quita cada segundo alrededor de todos los cristales con el dragon en Chaos Prison/Prime/Final Roar (raid/cg_clear desde tick_1s); wave_skip en la oleada 7 tambien la quita (force/ws_crystals).
+  Probar: /function dke:force/cp/all_a (TNT) y entrar en Chaos Prison (cristales sin obsidiana)
 
 [Ultimate v195]
 - Chaos Prison: los 12 rayos (beacons) que orbitan la isla nacen en el centro y se abren en ~3 s hasta su orbita, ya girando y sin dano mientras se abren (hazards/arm_grow, arm_tp; ids dke.hzid, radio dke.hzr).
@@ -19,10 +25,4 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v192]
 - Intro de Chaos Prison: las llaves aparecen con flash (tick 100), bajan 2 bloques lentamente con un remolino de particulas a su alrededor (101-149, p1s/key_down, key_sw), luego se juntan en el ojo (150-169, key_go) y desaparecen (170, key_end).
-  Probar: /function dke:force/cp_intro
-
-[Ultimate v191]
-- Intro de Chaos Prison: la estrella, el eco y el ojo tiemblan cada vez mas fuerte antes de chocar (p1s/cpi_shake + shk, ticks 211-232).
-- Figura un 25 % mas grande (hexagono de radio 15, centro 1 bloque mas alto; trims y llaves mas grandes, llaves a +-21).
-- Al empezar Chaos Prison, explosion de particulas que se alejan: rafagas (p1s/cpx_burst) y anillos que crecen 25 ticks (cpx_tick, cpx_ring; marcador dke.cpx).
   Probar: /function dke:force/cp_intro

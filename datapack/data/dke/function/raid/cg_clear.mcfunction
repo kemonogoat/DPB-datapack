@@ -1,0 +1,2 @@
+# Ultimate v196: quita la obsidiana de la jaula de la raid (3x3x3 sobre el cristal, el pilar no se toca) alrededor de TODOS los cristales del End; antes se quedaba en Chaos Prison y Prime cuando cg_off no llegaba a correr / ejecutor: servidor (tick_1s, solo con el dragon en Chaos Prison/Prime/Final Roar) / forzar: function dke:raid/cg_clear
+execute in minecraft:the_end as @e[type=minecraft:end_crystal] at @s if loaded ~ ~ ~ run fill ~-1 ~ ~-1 ~1 ~2 ~1 minecraft:air replace minecraft:obsidian

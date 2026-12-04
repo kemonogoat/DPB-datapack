@@ -2,6 +2,8 @@
 # Ultimate v117: MODO TEST. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
 execute if score $test dke.compat matches 1 run function dke:test/tick
 execute if score $pz dke.compat matches 1.. run function dke:pz/hold
+# Ultimate v196: TNT de los ataques sin romper bloques (f1/tnt_chk; aqui porque phase_tick nunca se pausa) / ejecutor: servidor / forzar: /function dke:force/cp/all_a
+execute as @e[type=minecraft:tnt,tag=dke.fxt] at @s run function dke:f1/tnt_chk
 execute if score $run dke.gate matches 1 if entity @e[type=minecraft:firework_rocket,limit=1] run function dke:f1/fw_tick
 # Ultimate v89: limpieza de las flechas de los pillagers de t20
 execute if score $run dke.gate matches 1 if entity @e[type=minecraft:arrow,tag=dke.f1ar,limit=1] run function dke:f1/ar_tick
