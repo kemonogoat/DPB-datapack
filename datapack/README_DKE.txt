@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v205 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v206 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v206]
+- OBSIDIAN DISK un 25 % mas grande: 8.75 bloques (choque con la torre, dano y chispas ajustados).
+- FURIOUS DRILL: el volcan lanza las cargas magicas con fisica de parabola, como las minas de FURIOUS BLAST: suben y caen con gravedad (0.06 por tick, maximo 1.2) calculadas para caer sobre un jugador al azar (fdr/mc_aim, mc_sim, mc_tick; marcadores de puntuacion dke.fmx/fmy/fmz/fmvx/fmvy/fmvz).
+  Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
 
 [Ultimate v205]
 - OBSIDIAN SLASH se llama ahora OBSIDIAN DISK (probar: /function dke:force/obsidian_disk; funciones siguen en dke:osl/*).
@@ -29,8 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
   Marca una linea roja hacia la torre mas lejana (zigzag); si un jugador la cruza, el disco la recorre y corta esa torre otros 30 s. Quien este en su camino recibe 40 de dano (player_attack).
   3 torres en total; sin cruce en 30 s, o tras la 3a, desaparece.
   Probar: /function dke:force/obsidian_disk
-
-[Ultimate v201]
-- SOUL DRILL y FURIOUS DRILL: los rayos de las grietas de obsidiana ya no sueltan particulas de soul fire (quitado sd/gw_ring).
-- FURIOUS DRILL: tras las 3 grietas espera 4 s antes del salto del taladro (sin grietas nuevas; fdr/jw_tick, $jw dke.sd).
-  Probar: /function dke:force/furious_drill y /function dke:force/soul_drill

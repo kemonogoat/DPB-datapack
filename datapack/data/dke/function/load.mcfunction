@@ -790,3 +790,10 @@ scoreboard players set #4 dke.si 4
 scoreboard players set #40 dke.si 40
 scoreboard players add $si dke.si 0
 scoreboard players add $go dke.si 0
+# Ultimate v206: posicion y velocidad (centesimas) de las cargas del volcan de FURIOUS DRILL (fdr/mc_tick) / forzar: /function dke:force/furious_drill
+scoreboard objectives add dke.fmx dummy
+scoreboard objectives add dke.fmy dummy
+scoreboard objectives add dke.fmz dummy
+scoreboard objectives add dke.fmvx dummy
+scoreboard objectives add dke.fmvy dummy
+scoreboard objectives add dke.fmvz dummy
