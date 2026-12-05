@@ -84,3 +84,7 @@ execute as @e[type=minecraft:marker,tag=dke.fdr.v] at @s run function dke:fdr/vo
 execute as @e[type=minecraft:item_display,tag=dke.fdr.mc] at @s run function dke:fdr/mc_tick
 # Ultimate v202: OBSIDIAN DISK: el disco sigue solo tras la invocacion (nunca se pausa) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $ph dke.osl matches 1.. run function dke:osl/tick
+# Ultimate v207: FURIOUS DISK: tick del ataque, bloques de magma en vuelo y agujeros de lava que se regeneran / forzar: /function dke:force/furious_disk
+execute if score $ph dke.fdk matches 1.. run function dke:fdk/tick
+execute as @e[type=minecraft:block_display,tag=dke.fdk.m] at @s run function dke:fdk/m_tick
+execute as @e[type=minecraft:marker,tag=dke.fdk.rb] at @s run function dke:fdk/rb_tick

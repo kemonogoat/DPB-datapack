@@ -797,3 +797,12 @@ scoreboard objectives add dke.fmz dummy
 scoreboard objectives add dke.fmvx dummy
 scoreboard objectives add dke.fmvy dummy
 scoreboard objectives add dke.fmvz dummy
+# Ultimate v207: FURIOUS DISK (id 34, interruptor $p2fdk dke.compat, usado $ufdk dke.sq) / forzar: /function dke:force/furious_disk
+scoreboard objectives add dke.fdk dummy
+scoreboard players set $p2fdk dke.compat 1
+scoreboard players set $ufdk dke.sq 0
+scoreboard players set $2 dke.fdk 2
+scoreboard players set $3 dke.fdk 3
+scoreboard players set $4 dke.fdk 4
+scoreboard players set $6 dke.fdk 6
+function dke:fdk/clean

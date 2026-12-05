@@ -33,6 +33,8 @@ scoreboard players set $usdr dke.sq 0
 scoreboard players set $ufdr dke.sq 0
 # Ultimate v202: OBSIDIAN DISK (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 scoreboard players set $uosl dke.sq 0
+# Ultimate v207: FURIOUS DISK (id 34, interruptor $p2fdk dke.compat, usado $ufdk dke.sq) / ejecutor: global / forzar: /function dke:force/furious_disk
+scoreboard players set $ufdk dke.sq 0
 scoreboard players set $usk dke.sq 0
 
 scoreboard players set $ufd dke.sq 0

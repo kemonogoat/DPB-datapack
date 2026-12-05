@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v206 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v207 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v207]
+- OBSIDIAN DISK: +20 % de velocidad (10.8 / 21.6 bloques/s) y +10 % de tamano (9.6 bloques).
+- NUEVO FURIOUS DISK (dke:fdk/*, id 34 en Prime, $p2fdk dke.compat): 3 discos, uno en cada punta del triangulo de torres; si alguien cruza una de las 3 lineas se mueven los 3 a la torre siguiente (nunca 2 en la misma), 3 saltos, dano 40. Al terminar (o a los 30 s sin cruce) estallan en bloques de magma que caen en parabola: quitan el bloque del suelo y dejan lava; el bloque vuelve a los 20 s (guardado en y=2 de su columna, fdk/m_hole, rb_tick).
+  Probar: /function dke:force/furious_disk y /function dke:force/obsidian_disk
 
 [Ultimate v206]
 - OBSIDIAN DISK un 25 % mas grande: 8.75 bloques (choque con la torre, dano y chispas ajustados).
@@ -26,11 +31,3 @@ LOG DE CAMBIOS (ultimos 5)
   Tras clavarse, la primera grieta sale a los 3 s ($kw dke.sd).
   El salto va a un punto al azar de la isla, a 15-55 bloques del centro, sin pilares/pincho/agua (fdr/rt_pick, rt_try).
   Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
-
-[Ultimate v202]
-- NUEVO OBSIDIAN DISK (Prime, id 33, dke:osl/*, interruptor $p2osl dke.compat, usado $uosl dke.sq).
-  El dragon invoca un disco de obsidiana giratorio de 7 bloques a 1 bloque del suelo (30 ticks; despues su ataque termina y el disco sigue solo).
-  El disco va a 3 bloques/s a la torre mas cercana al jugador y la corta 30 s (sin romper bloques).
-  Marca una linea roja hacia la torre mas lejana (zigzag); si un jugador la cruza, el disco la recorre y corta esa torre otros 30 s. Quien este en su camino recibe 40 de dano (player_attack).
-  3 torres en total; sin cruce en 30 s, o tras la 3a, desaparece.
-  Probar: /function dke:force/obsidian_disk

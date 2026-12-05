@@ -32,3 +32,5 @@ execute if score $pk dke.sq matches 31 run scoreboard players set $usdr dke.sq 1
 execute if score $pk dke.sq matches 32 run scoreboard players set $ufdr dke.sq 1
 # Ultimate v202: OBSIDIAN DISK (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $pk dke.sq matches 33 run scoreboard players set $uosl dke.sq 1
+# Ultimate v207: FURIOUS DISK (id 34, interruptor $p2fdk dke.compat, usado $ufdk dke.sq) / ejecutor: global / forzar: /function dke:force/furious_disk
+execute if score $pk dke.sq matches 34 run scoreboard players set $ufdk dke.sq 1
