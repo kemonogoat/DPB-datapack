@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v207 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v208 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v208]
+- FURIOUS DISK: las lineas solo aparecen cuando los 3 discos estan cortando su torre a la vez; el disco que llega antes ya corta (chispas y sierra) mientras espera a los otros (fdk/wait_cut).
+  Probar: /function dke:force/furious_disk
 
 [Ultimate v207]
 - OBSIDIAN DISK: +20 % de velocidad (10.8 / 21.6 bloques/s) y +10 % de tamano (9.6 bloques).
@@ -19,15 +23,4 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v204]
 - OBSIDIAN DISK el triple de rapido: 9 bloques/s el primer viaje y 18 bloques/s entre torres (osl/p_mv).
 - FURIOUS DRILL: al acabar las 3 grietas guarda donde esta el jugador (marca roja en el suelo, fdr/rt_mark) y 3 s despues salta alli (antes punto al azar tras 4 s).
-  Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
-
-[Ultimate v203]
-- OBSIDIAN DISK:
-  El disco son 2 cuadrados de 7x7 (obsidiana + obsidiana llorosa girada 45 grados).
-  Sigue la altura del suelo (1 bloque por encima; si el suelo cambia mas de 3 bloques, como en el pincho o el vacio, mantiene la altura) (osl/mv, osl/gnd).
-  La linea sigue el suelo y llega hasta la pared de la otra torre (osl/ln_next).
-  Entre torres va a 6 bloques/s (el primer viaje sigue a 3).
-- FURIOUS DRILL:
-  Tras clavarse, la primera grieta sale a los 3 s ($kw dke.sd).
-  El salto va a un punto al azar de la isla, a 15-55 bloques del centro, sin pilares/pincho/agua (fdr/rt_pick, rt_try).
   Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
