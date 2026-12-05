@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v200 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v201 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v201]
+- SOUL DRILL y FURIOUS DRILL: los rayos de las grietas de obsidiana ya no sueltan particulas de soul fire (quitado sd/gw_ring).
+- FURIOUS DRILL: tras las 3 grietas espera 4 s antes del salto del taladro (sin grietas nuevas; fdr/jw_tick, $jw dke.sd).
+  Probar: /function dke:force/furious_drill y /function dke:force/soul_drill
 
 [Ultimate v200]
 - SOUL DRILL: la obsidiana de las grietas ya no lanza llamas ni lava (queda el brillo morado) (sd/fb_tick).
@@ -29,9 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v197]
 - Arreglo: en Chaos Prison y Prime solo aparecian/atacaban 4 cristales. si/finish quitaba los 6 cristales extra en el mismo tick en que el mod los creaba y no quedaba guardada la posicion de esos pilares (marcadores dke.crystal). Ahora si/mk_pos guarda las 10 posiciones antes de quitarlos, y seq_regen / f1/init regeneran y activan los 10.
   Probar: rehacer la invocacion (/function dke:force/summon_intro) y llegar a Chaos Prison: deben salir 10 cristales.
-
-[Ultimate v196]
-- Datapack movido al mundo "ender dragon test 2".
-- La TNT de los ataques de Chaos Prison/Prime ya no rompe bloques: a 2 ticks de explotar se quita y hace una explosion falsa con dano por distancia (f1/tnt_chk, tnt_boom, desde compat/phase_tick).
-- Jaula de obsidiana de la raid: se quita cada segundo alrededor de todos los cristales con el dragon en Chaos Prison/Prime/Final Roar (raid/cg_clear desde tick_1s); wave_skip en la oleada 7 tambien la quita (force/ws_crystals).
-  Probar: /function dke:force/cp/all_a (TNT) y entrar en Chaos Prison (cristales sin obsidiana)

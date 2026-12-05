@@ -2,6 +2,8 @@
 execute if score $act dke.sd matches 1 run return 0
 # Ultimate v200: SOUL DRILL normal: sin modo FURIOUS DRILL ($fur dke.sd) / ejecutor: dragon / forzar: /function dke:force/soul_drill
 scoreboard players set $fur dke.sd 0
+# Ultimate v201: sin espera de salto pendiente / ejecutor: dragon / forzar: /function dke:force/soul_drill
+scoreboard players set $jw dke.sd 0
 tag @a remove dke.sd.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.sd.t
 execute unless entity @a[tag=dke.sd.t,limit=1] run return 0

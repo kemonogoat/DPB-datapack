@@ -1,6 +1,8 @@
 # Ultimate v134: mitad de grietas (una cada 80 ticks como pronto) y largo = hasta donde estaba el jugador + 15 bloques (marcador dke.sd.pt). Antes v133: la grieta avanza 1 bloque por tick en linea recta hacia donde estaba el jugador al salir (solo un pequeno zigzag de +-8 grados), pone obsidiana; cada 3 bloques nuevos un rayo de gateway (20 de dano + quema). Alcance 40 o fuera del mapa: vuelve al taladro y apunta de nuevo. Ejecutor: global. Forzar: /function dke:force/soul_drill
 # Ultimate v200: solo con el taladro clavado ($ph 3; tras un salto de FURIOUS DRILL no sigue); en FURIOUS DRILL la siguiente grieta sale a los 15 ticks y cada grieta acabada pasa por sd/k_end / ejecutor: global / forzar: /function dke:force/furious_drill
 execute unless score $ph dke.sd matches 3 run return 0
+# Ultimate v201: sin grietas nuevas durante la espera de 4 s antes del salto de FURIOUS DRILL ($jw dke.sd) / ejecutor: global / forzar: /function dke:force/furious_drill
+execute if score $jw dke.sd matches 1.. run return 0
 scoreboard players add $kt dke.sd 1
 execute if score $fur dke.sd matches 1 if score $kl dke.sd >= $kmax dke.sd if score $kt dke.sd matches 30.. run return run function dke:sd/k_end
 execute if score $fur dke.sd matches 1 if score $kl dke.sd matches 80.. if score $kt dke.sd matches 30.. run return run function dke:sd/k_end

@@ -1,4 +1,6 @@
 # Ultimate v200: explosion de creeper cargado en el taladro (fdr/boom) y el taladro salta en arco (24 ticks) hasta encima del jugador mas cercano, apuntandolo a 75 grados; luego cae (sd/to_fall) y se clava otra vez (sd/impact) / ejecutor: global / forzar: /function dke:force/furious_drill
+# Ultimate v201: borra la espera $jw / ejecutor: global / forzar: /function dke:force/furious_drill
+scoreboard players set $jw dke.sd 0
 scoreboard players add $jn dke.sd 1
 scoreboard players set $kc dke.sd 0
 tag @a remove dke.sd.t
