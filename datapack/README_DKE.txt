@@ -1,5 +1,13 @@
-Dragon Prime Battle - Ultimate v201 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v202 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v202]
+- NUEVO OBSIDIAN SLASH (Prime, id 33, dke:osl/*, interruptor $p2osl dke.compat, usado $uosl dke.sq).
+  El dragon invoca un disco de obsidiana giratorio de 7 bloques a 1 bloque del suelo (30 ticks; despues su ataque termina y el disco sigue solo).
+  El disco va a 3 bloques/s a la torre mas cercana al jugador y la corta 30 s (sin romper bloques).
+  Marca una linea roja hacia la torre mas lejana (zigzag); si un jugador la cruza, el disco la recorre y corta esa torre otros 30 s. Quien este en su camino recibe 40 de dano (player_attack).
+  3 torres en total; sin cruce en 30 s, o tras la 3a, desaparece.
+  Probar: /function dke:force/obsidian_slash
 
 [Ultimate v201]
 - SOUL DRILL y FURIOUS DRILL: los rayos de las grietas de obsidiana ya no sueltan particulas de soul fire (quitado sd/gw_ring).
@@ -30,7 +38,3 @@ LOG DE CAMBIOS (ultimos 5)
   a25 BEBE JINETE: zombie bebe con creeper cargado encima que explota a los 10 s.
   Ninguna explosion rompe bloques (TNT dke.fxt con la explosion falsa de v196; creepers con ExplosionRadius 0 y explosion falsa).
   Probar: /function dke:force/cp/a20 ... a25, o todos en orden con /function dke:force/cp/all_a
-
-[Ultimate v197]
-- Arreglo: en Chaos Prison y Prime solo aparecian/atacaban 4 cristales. si/finish quitaba los 6 cristales extra en el mismo tick en que el mod los creaba y no quedaba guardada la posicion de esos pilares (marcadores dke.crystal). Ahora si/mk_pos guarda las 10 posiciones antes de quitarlos, y seq_regen / f1/init regeneran y activan los 10.
-  Probar: rehacer la invocacion (/function dke:force/summon_intro) y llegar a Chaos Prison: deben salir 10 cristales.

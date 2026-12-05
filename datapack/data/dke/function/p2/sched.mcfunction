@@ -98,6 +98,8 @@ execute if score $rp dke.sq matches 1.. run scoreboard players set $busy dke.sq 
 execute if score $tsd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $fd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $hcbz dke.hc matches 1 run scoreboard players set $busy dke.sq 1
+# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) (ocupado solo los 30 ticks de la invocacion) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+execute if score $osa dke.osl matches 1.. run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 0
@@ -142,6 +144,8 @@ execute if score $act dke.lzr matches 1 if score $fur dke.lzr matches 1 run scor
 # Ultimate v200: SOUL DRILL o FURIOUS DRILL segun $fur dke.sd / forzar: /function dke:force/furious_drill
 execute if score $act dke.sd matches 1 unless score $fur dke.sd matches 1 run scoreboard players set $usdr dke.sq 1
 execute if score $act dke.sd matches 1 if score $fur dke.sd matches 1 run scoreboard players set $ufdr dke.sq 1
+# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+execute if score $osa dke.osl matches 1.. run scoreboard players set $uosl dke.sq 1
 scoreboard players set $un dke.sq 0
 scoreboard players operation $un dke.sq += $ugd dke.sq
 scoreboard players operation $un dke.sq += $uebl dke.sq
@@ -171,6 +175,7 @@ scoreboard players operation $un dke.sq += $uui dke.sq
 scoreboard players operation $un dke.sq += $ufbl dke.sq
 scoreboard players operation $un dke.sq += $usdr dke.sq
 scoreboard players operation $un dke.sq += $ufdr dke.sq
+scoreboard players operation $un dke.sq += $uosl dke.sq
 scoreboard players operation $un dke.sq += $usk dke.sq
 scoreboard players operation $un dke.sq += $umb dke.sq
 scoreboard players operation $un dke.sq += $ura dke.sq
@@ -221,6 +226,7 @@ execute if score $p2ui dke.compat matches 1 run scoreboard players add $ntot dke
 execute if score $p2fbl dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2sd dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2fdr dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
+execute if score $p2osl dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2sk dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2mb dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2ra dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
@@ -250,6 +256,7 @@ scoreboard players operation $pu dke.sq += $uui dke.sq
 scoreboard players operation $pu dke.sq += $ufbl dke.sq
 scoreboard players operation $pu dke.sq += $usdr dke.sq
 scoreboard players operation $pu dke.sq += $ufdr dke.sq
+scoreboard players operation $pu dke.sq += $uosl dke.sq
 scoreboard players operation $pu dke.sq += $usk dke.sq
 scoreboard players operation $pu dke.sq += $umb dke.sq
 scoreboard players operation $pu dke.sq += $ura dke.sq

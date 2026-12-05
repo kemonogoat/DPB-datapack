@@ -1,0 +1,6 @@
+# Ultimate v202: corte de la torre (600 ticks = 30 s): chispas y sonido de sierra en el punto de contacto; con linea ($ln 1) la dibuja y mira si un jugador la cruza (osl/ln, desde t20); al acabar sin cruce desaparece / ejecutor: global / forzar: /function dke:force/obsidian_slash
+execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.ax,limit=1] feet positioned ^ ^ ^3.5 run function dke:osl/cut_fx
+scoreboard players operation $m dke.osl = $t dke.osl
+scoreboard players operation $m dke.osl %= $2 dke.osl
+execute if score $ln dke.osl matches 1 if score $m dke.osl matches 0 at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.e2,limit=1] feet run function dke:osl/ln_go
+execute if score $ph dke.osl matches 3 if score $t dke.osl matches 600.. run function dke:osl/vanish

@@ -50,5 +50,7 @@ execute if score $pk dke.sq matches 30 if score $p2fbl dke.compat matches 1 unle
 execute if score $pk dke.sq matches 31 if score $p2sd dke.compat matches 1 unless score $usdr dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:sd/start
 # Ultimate v200: FURIOUS DRILL (id 32, interruptor $p2fdr dke.compat, usado $ufdr dke.sq) / ejecutor: dragon / forzar: /function dke:force/furious_drill
 execute if score $pk dke.sq matches 32 if score $p2fdr dke.compat matches 1 unless score $ufdr dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:fdr/start
+# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+execute if score $pk dke.sq matches 33 if score $p2osl dke.compat matches 1 unless score $uosl dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:osl/start
 # Ultimate v199: el ataque elegido queda usado
 function dke:p2/sq_mark

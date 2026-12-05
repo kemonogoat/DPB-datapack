@@ -667,6 +667,15 @@ execute as @e[type=minecraft:marker,tag=dke.fdr.vb] at @s run function dke:fdr/v
 kill @e[type=minecraft:marker,tag=dke.fdr.v]
 kill @e[type=minecraft:item_display,tag=dke.fdr.mc]
 kill @e[type=minecraft:marker,tag=dke.sd.j]
+# Ultimate v202: OBSIDIAN SLASH (id 33): marcador, interruptor, usado, constantes y limpieza del disco / forzar: /function dke:force/obsidian_slash
+scoreboard objectives add dke.osl dummy
+scoreboard players set $p2osl dke.compat 1
+scoreboard players set $uosl dke.sq 0
+scoreboard players set $2 dke.osl 2
+scoreboard players set $4 dke.osl 4
+scoreboard players set $5 dke.osl 5
+scoreboard players set $6 dke.osl 6
+function dke:osl/clean
 scoreboard players set $act dke.sd 0
 function dke:sd/clean
 execute as @e[type=minecraft:marker,tag=dke.sd.fi] at @s if block ~ ~ ~ minecraft:fire run setblock ~ ~ ~ minecraft:air

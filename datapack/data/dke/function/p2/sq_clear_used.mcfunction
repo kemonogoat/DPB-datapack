@@ -31,6 +31,8 @@ scoreboard players set $ufbl dke.sq 0
 scoreboard players set $usdr dke.sq 0
 # Ultimate v200: FURIOUS DRILL / forzar: /function dke:force/furious_drill
 scoreboard players set $ufdr dke.sq 0
+# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+scoreboard players set $uosl dke.sq 0
 scoreboard players set $usk dke.sq 0
 
 scoreboard players set $ufd dke.sq 0
