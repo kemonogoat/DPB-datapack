@@ -98,7 +98,7 @@ execute if score $rp dke.sq matches 1.. run scoreboard players set $busy dke.sq 
 execute if score $tsd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $fd dke.sq matches 1.. run scoreboard players set $busy dke.sq 1
 execute if score $hcbz dke.hc matches 1 run scoreboard players set $busy dke.sq 1
-# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) (ocupado solo los 30 ticks de la invocacion) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v202: OBSIDIAN DISK (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) (ocupado solo los 30 ticks de la invocacion) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $osa dke.osl matches 1.. run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 1
@@ -144,7 +144,7 @@ execute if score $act dke.lzr matches 1 if score $fur dke.lzr matches 1 run scor
 # Ultimate v200: SOUL DRILL o FURIOUS DRILL segun $fur dke.sd / forzar: /function dke:force/furious_drill
 execute if score $act dke.sd matches 1 unless score $fur dke.sd matches 1 run scoreboard players set $usdr dke.sq 1
 execute if score $act dke.sd matches 1 if score $fur dke.sd matches 1 run scoreboard players set $ufdr dke.sq 1
-# Ultimate v202: OBSIDIAN SLASH (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v202: OBSIDIAN DISK (id 33, interruptor $p2osl dke.compat, usado $uosl dke.sq) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $osa dke.osl matches 1.. run scoreboard players set $uosl dke.sq 1
 scoreboard players set $un dke.sq 0
 scoreboard players operation $un dke.sq += $ugd dke.sq

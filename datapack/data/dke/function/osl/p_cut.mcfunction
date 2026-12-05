@@ -1,5 +1,5 @@
-# Ultimate v203: la linea sale del suelo bajo el disco en horizontal hacia la otra torre / ejecutor: global / forzar: /function dke:force/obsidian_slash
-# Ultimate v202: corte de la torre (600 ticks = 30 s): chispas y sonido de sierra en el punto de contacto; con linea ($ln 1) la dibuja y mira si un jugador la cruza (osl/ln, desde t20); al acabar sin cruce desaparece / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v203: la linea sale del suelo bajo el disco en horizontal hacia la otra torre / ejecutor: global / forzar: /function dke:force/obsidian_disk
+# Ultimate v202: corte de la torre (600 ticks = 30 s): chispas y sonido de sierra en el punto de contacto; con linea ($ln 1) la dibuja y mira si un jugador la cruza (osl/ln, desde t20); al acabar sin cruce desaparece / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.ax,limit=1] feet rotated ~ 0 positioned ^ ^ ^3.5 run function dke:osl/cut_fx
 scoreboard players operation $m dke.osl = $t dke.osl
 scoreboard players operation $m dke.osl %= $2 dke.osl

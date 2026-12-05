@@ -1,8 +1,10 @@
-# Ultimate v202: el disco se clava en la torre: cuenta la parada ($n, maximo 3) y corta 30 s ($ph 3); si quedan paradas marca una linea hacia la torre mas lejana (osl/next) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v202: el disco se clava en la torre: cuenta la parada ($n, maximo 3) y corta 30 s ($ph 3); si quedan paradas marca una linea hacia la torre mas lejana (osl/next) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 tag @e[type=minecraft:marker,tag=dke.crystal] remove dke.osl.cur
 tag @e[type=minecraft:marker,tag=dke.osl.nx] add dke.osl.cur
 tag @e[type=minecraft:marker,tag=dke.crystal] remove dke.osl.nx
 scoreboard players add $n dke.osl 1
+# Ultimate v205: la primera torre es la punta A del triangulo (dke.osl.a); 4 paradas A-B-C-A / ejecutor: global / forzar: /function dke:force/obsidian_disk
+execute if score $n dke.osl matches 1 run tag @e[type=minecraft:marker,tag=dke.osl.cur,limit=1] add dke.osl.a
 scoreboard players set $ph dke.osl 3
 scoreboard players set $t dke.osl 0
 scoreboard players set $ln dke.osl 0
@@ -10,4 +12,4 @@ tag @a remove dke.osl.hit
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:block.anvil.land hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.ax,limit=1] feet rotated ~ 0 positioned ^ ^ ^3.5 run particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.5 0.5 0.5 0.4 80 force @a[distance=..128]
-execute if score $n dke.osl matches ..2 run function dke:osl/next
+execute if score $n dke.osl matches ..3 run function dke:osl/next

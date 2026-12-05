@@ -82,5 +82,5 @@ execute as @e[type=minecraft:block_display,tag=dke.sd.x] run function dke:sd/x_t
 # Ultimate v200: FURIOUS DRILL: volcan y sus cargas magicas (nunca se pausa) / forzar: /function dke:force/furious_drill
 execute as @e[type=minecraft:marker,tag=dke.fdr.v] at @s run function dke:fdr/vol_tick
 execute as @e[type=minecraft:item_display,tag=dke.fdr.mc] at @s run function dke:fdr/mc_tick
-# Ultimate v202: OBSIDIAN SLASH: el disco sigue solo tras la invocacion (nunca se pausa) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v202: OBSIDIAN DISK: el disco sigue solo tras la invocacion (nunca se pausa) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $ph dke.osl matches 1.. run function dke:osl/tick

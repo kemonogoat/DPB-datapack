@@ -1,4 +1,4 @@
-# Ultimate v203: el disco sale hacia la torre marcada (dke.osl.ax2 pasa a dke.osl.ax): 3 bloques/s al principio, 6 bloques/s entre torres ($n >= 1) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v203: el disco sale hacia la torre marcada (dke.osl.ax2 pasa a dke.osl.ax): 3 bloques/s al principio, 6 bloques/s entre torres ($n >= 1) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 kill @e[type=minecraft:marker,tag=dke.osl.ax]
 tag @e[type=minecraft:marker,tag=dke.osl.ax2] add dke.osl.ax
 tag @e[type=minecraft:marker,tag=dke.osl.ax] remove dke.osl.ax2

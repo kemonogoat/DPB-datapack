@@ -1,5 +1,5 @@
-# Ultimate v203: viaje: 1 paso de 0.15 (3 bloques/s) o 2 pasos entre torres (6 bloques/s, $n >= 1) con osl/mv; dano 40 a quien este en su camino (osl/hit) / ejecutor: global / forzar: /function dke:force/obsidian_slash
-# Ultimate v204: el triple de rapido: 3 pasos de 0.15 (9 bloques/s) en el primer viaje y 6 pasos entre torres (18 bloques/s, $n >= 1) / ejecutor: global / forzar: /function dke:force/obsidian_slash
+# Ultimate v203: viaje: 1 paso de 0.15 (3 bloques/s) o 2 pasos entre torres (6 bloques/s, $n >= 1) con osl/mv; dano 40 a quien este en su camino (osl/hit) / ejecutor: global / forzar: /function dke:force/obsidian_disk
+# Ultimate v204: el triple de rapido: 3 pasos de 0.15 (9 bloques/s) en el primer viaje y 6 pasos entre torres (18 bloques/s, $n >= 1) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute as @e[type=minecraft:marker,tag=dke.osl.c,limit=1] at @s run function dke:osl/mv
 execute as @e[type=minecraft:marker,tag=dke.osl.c,limit=1] at @s run function dke:osl/mv
 execute as @e[type=minecraft:marker,tag=dke.osl.c,limit=1] at @s run function dke:osl/mv

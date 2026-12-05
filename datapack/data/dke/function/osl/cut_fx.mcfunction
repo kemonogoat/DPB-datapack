@@ -1,4 +1,4 @@
-# Ultimate v202: chispas, trozos de obsidiana y sonido de sierra donde el disco corta la torre / ejecutor: punto de contacto / forzar: /function dke:force/obsidian_slash
+# Ultimate v202: chispas, trozos de obsidiana y sonido de sierra donde el disco corta la torre / ejecutor: punto de contacto / forzar: /function dke:force/obsidian_disk
 particle minecraft:electric_spark ~ ~ ~ 0.2 0.3 0.2 0.5 6 force @a[distance=..96]
 particle minecraft:crit ~ ~ ~ 0.2 0.2 0.2 0.6 4 force @a[distance=..96]
 particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.3 0.3 0.3 0.3 4 force @a[distance=..96]
