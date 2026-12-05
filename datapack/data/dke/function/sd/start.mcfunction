@@ -5,6 +5,8 @@ scoreboard players set $fur dke.sd 0
 # Ultimate v201: sin espera de salto pendiente / ejecutor: dragon / forzar: /function dke:force/soul_drill
 scoreboard players set $jw dke.sd 0
 scoreboard players set $kw dke.sd 0
+# Ultimate v204: quita la posicion guardada del salto / forzar: /function dke:force/furious_drill
+kill @e[type=minecraft:marker,tag=dke.fdr.rt]
 tag @a remove dke.sd.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.sd.t
 execute unless entity @a[tag=dke.sd.t,limit=1] run return 0

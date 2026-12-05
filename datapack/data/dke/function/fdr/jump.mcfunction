@@ -19,9 +19,9 @@ execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result sco
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jy0 dke.sd run data get entity @s Pos[1] 100
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jz0 dke.sd run data get entity @s Pos[2] 100
 # Ultimate v203: el taladro salta a un punto al azar de la isla (fdr/rt_pick, marcador dke.fdr.rt, 15-55 bloques del centro); si no encuentra uno valido, al jugador como antes / ejecutor: global / forzar: /function dke:force/furious_drill
-kill @e[type=minecraft:marker,tag=dke.fdr.rt]
+# Ultimate v204: salta a la posicion guardada del jugador (dke.fdr.rt de fdr/rt_mark); solo si falta, punto al azar (fdr/rt_pick) / ejecutor: global / forzar: /function dke:force/furious_drill
 scoreboard players set $rtn dke.sd 0
-function dke:fdr/rt_pick
+execute unless entity @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] run function dke:fdr/rt_pick
 execute unless entity @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] at @a[tag=dke.sd.t,limit=1] positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.fdr.rt"]}
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s facing entity @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] feet run tp @s ~ ~ ~ ~ 75
 execute at @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] rotated as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] positioned ^ ^ ^-26 run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.j"]}

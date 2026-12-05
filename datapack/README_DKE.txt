@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v203 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v204 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v204]
+- OBSIDIAN SLASH el triple de rapido: 9 bloques/s el primer viaje y 18 bloques/s entre torres (osl/p_mv).
+- FURIOUS DRILL: al acabar las 3 grietas guarda donde esta el jugador (marca roja en el suelo, fdr/rt_mark) y 3 s despues salta alli (antes punto al azar tras 4 s).
+  Probar: /function dke:force/obsidian_slash y /function dke:force/furious_drill
 
 [Ultimate v203]
 - OBSIDIAN SLASH:
@@ -32,9 +37,3 @@ LOG DE CAMBIOS (ultimos 5)
   Cada 3 grietas: explosion de creeper cargado en el taladro (fdr/boom, sin romper bloques) y salto en arco hasta el jugador (fdr/jump, jump_tick, $ph 5) que se vuelve a clavar; 2 saltos, tras 3 grietas en el 3er sitio termina.
   Al terminar queda un volcan de obsidiana 5x4 con crater de magma (fdr/vol_*): cada 3 s una carga magica que sube, apunta a un jugador y explota en 4x4 con magic fire (fdr/mc_*); a los 20 s se desmorona y sus bloques se quitan.
   Probar: /function dke:force/furious_drill
-
-[Ultimate v199]
-- Ciclo de ataques: cada lista ejecuta TODOS sus ataques antes de rellenarse.
-  Chaos Prison: si solo faltan a11/a13 y una torre esta atacando, el dragon espera y las torres no empiezan otro ataque (f1/pick_wait, $wbig); f1/init reinicia tambien a20-a25.
-  Prime: sorteo directo entre los ataques que quedan (p2/sq_cnt, sq_walk, sq_rnd), marcados como usados al lanzarse (sq_mark); la lista ya no se acorta con los cristales rotos ni se borra a los 20 s; se reinicia solo al completarse (sq_end_chk). FURIOUS HYPERCHARGE (cada 2 listas) sale menos seguido.
-  Probar: pelear en Chaos Prison / Prime y ver que salen todos los ataques antes de repetir.
