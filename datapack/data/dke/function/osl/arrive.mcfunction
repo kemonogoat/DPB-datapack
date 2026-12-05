@@ -9,5 +9,5 @@ scoreboard players set $ln dke.osl 0
 tag @a remove dke.osl.hit
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:block.anvil.land hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:entity.zombie.attack_iron_door hostile @a[distance=..96] ~ ~ ~ 3 0.5
-execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.ax,limit=1] feet positioned ^ ^ ^3.5 run particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.5 0.5 0.5 0.4 80 force @a[distance=..128]
+execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] facing entity @e[type=minecraft:marker,tag=dke.osl.ax,limit=1] feet rotated ~ 0 positioned ^ ^ ^3.5 run particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.5 0.5 0.5 0.4 80 force @a[distance=..128]
 execute if score $n dke.osl matches ..2 run function dke:osl/next

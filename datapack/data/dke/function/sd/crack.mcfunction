@@ -3,6 +3,8 @@
 execute unless score $ph dke.sd matches 3 run return 0
 # Ultimate v201: sin grietas nuevas durante la espera de 4 s antes del salto de FURIOUS DRILL ($jw dke.sd) / ejecutor: global / forzar: /function dke:force/furious_drill
 execute if score $jw dke.sd matches 1.. run return 0
+# Ultimate v203: sin grieta durante la espera inicial de 3 s de FURIOUS DRILL ($kw) / ejecutor: global / forzar: /function dke:force/furious_drill
+execute if score $kw dke.sd matches 1.. run return 0
 scoreboard players add $kt dke.sd 1
 execute if score $fur dke.sd matches 1 if score $kl dke.sd >= $kmax dke.sd if score $kt dke.sd matches 30.. run return run function dke:sd/k_end
 execute if score $fur dke.sd matches 1 if score $kl dke.sd matches 80.. if score $kt dke.sd matches 30.. run return run function dke:sd/k_end

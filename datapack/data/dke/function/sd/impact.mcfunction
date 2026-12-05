@@ -1,6 +1,8 @@
 # Ultimate v133: impacto en diagonal: el end stone bajo la punta (radio 4) se vuelve obsidiana, estallido y marcadores dke.sd.g / dke.sd.k; el dragon queda libre. Ejecutor: global. Forzar: /function dke:force/soul_drill
 scoreboard players set $ok dke.sd 1
 scoreboard players set $ph dke.sd 3
+# Ultimate v203: FURIOUS DRILL: la primera grieta tras clavarse sale a los 3 s ($kw dke.sd 60, cuenta en sd/drill) / ejecutor: global / forzar: /function dke:force/furious_drill
+execute if score $fur dke.sd matches 1 run scoreboard players set $kw dke.sd 60
 scoreboard players set $t dke.sd 0
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] rotated as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] positioned ^ ^ ^12.9 positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.g"]}
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.k"]}

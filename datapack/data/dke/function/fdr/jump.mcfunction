@@ -18,8 +18,14 @@ scoreboard players set $kmax dke.sd 999
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jx0 dke.sd run data get entity @s Pos[0] 100
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jy0 dke.sd run data get entity @s Pos[1] 100
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jz0 dke.sd run data get entity @s Pos[2] 100
-execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s facing entity @a[tag=dke.sd.t,limit=1] feet run tp @s ~ ~ ~ ~ 75
-execute at @a[tag=dke.sd.t,limit=1] positioned over motion_blocking rotated as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] positioned ^ ^ ^-26 run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.j"]}
+# Ultimate v203: el taladro salta a un punto al azar de la isla (fdr/rt_pick, marcador dke.fdr.rt, 15-55 bloques del centro); si no encuentra uno valido, al jugador como antes / ejecutor: global / forzar: /function dke:force/furious_drill
+kill @e[type=minecraft:marker,tag=dke.fdr.rt]
+scoreboard players set $rtn dke.sd 0
+function dke:fdr/rt_pick
+execute unless entity @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] at @a[tag=dke.sd.t,limit=1] positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.fdr.rt"]}
+execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s facing entity @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] feet run tp @s ~ ~ ~ ~ 75
+execute at @e[type=minecraft:marker,tag=dke.fdr.rt,limit=1] rotated as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] positioned ^ ^ ^-26 run summon minecraft:marker ~ ~ ~ {Tags:["dke.sd.j"]}
+kill @e[type=minecraft:marker,tag=dke.fdr.rt]
 execute store result score $jx1 dke.sd run data get entity @e[type=minecraft:marker,tag=dke.sd.j,limit=1] Pos[0] 100
 execute store result score $jy1 dke.sd run data get entity @e[type=minecraft:marker,tag=dke.sd.j,limit=1] Pos[1] 100
 execute store result score $jz1 dke.sd run data get entity @e[type=minecraft:marker,tag=dke.sd.j,limit=1] Pos[2] 100

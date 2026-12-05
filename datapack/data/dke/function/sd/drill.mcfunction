@@ -1,6 +1,9 @@
 # Ultimate v133: se hunde a lo largo del eje inclinado; grieta cada tick. Antes v132: taladrado (400 ticks): se hunde 3 bloques, sonido de taladro y bloques rotos, chispas; grieta hacia el jugador cada 4 ticks; lanza bloques cada 8 ticks. Al acabar o con sd/stop (futuro QTE) termina. Ejecutor: global. Forzar: /function dke:force/soul_drill
 # Ultimate v136: se hunde 14 bloques a lo largo del eje en los 20 s hasta desaparecer bajo el suelo. Forzar: /function dke:force/soul_drill
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s run tp @s ^ ^ ^0.035
+# Ultimate v203: FURIOUS DRILL: espera de 3 s antes de la primera grieta ($kw); al acabar apunta la grieta al jugador (sd/k_reset) / ejecutor: global / forzar: /function dke:force/furious_drill
+execute if score $kw dke.sd matches 1 run function dke:sd/k_reset
+execute if score $kw dke.sd matches 1.. run scoreboard players remove $kw dke.sd 1
 function dke:sd/crack
 # Ultimate v201: FURIOUS DRILL: espera de 4 s antes del salto (fdr/jw_tick) / ejecutor: global / forzar: /function dke:force/furious_drill
 execute if score $jw dke.sd matches 1.. run function dke:fdr/jw_tick

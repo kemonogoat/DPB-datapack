@@ -1,5 +1,16 @@
-Dragon Prime Battle - Ultimate v202 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v203 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v203]
+- OBSIDIAN SLASH:
+  El disco son 2 cuadrados de 7x7 (obsidiana + obsidiana llorosa girada 45 grados).
+  Sigue la altura del suelo (1 bloque por encima; si el suelo cambia mas de 3 bloques, como en el pincho o el vacio, mantiene la altura) (osl/mv, osl/gnd).
+  La linea sigue el suelo y llega hasta la pared de la otra torre (osl/ln_next).
+  Entre torres va a 6 bloques/s (el primer viaje sigue a 3).
+- FURIOUS DRILL:
+  Tras clavarse, la primera grieta sale a los 3 s ($kw dke.sd).
+  El salto va a un punto al azar de la isla, a 15-55 bloques del centro, sin pilares/pincho/agua (fdr/rt_pick, rt_try).
+  Probar: /function dke:force/obsidian_slash y /function dke:force/furious_drill
 
 [Ultimate v202]
 - NUEVO OBSIDIAN SLASH (Prime, id 33, dke:osl/*, interruptor $p2osl dke.compat, usado $uosl dke.sq).
@@ -27,14 +38,3 @@ LOG DE CAMBIOS (ultimos 5)
   Chaos Prison: si solo faltan a11/a13 y una torre esta atacando, el dragon espera y las torres no empiezan otro ataque (f1/pick_wait, $wbig); f1/init reinicia tambien a20-a25.
   Prime: sorteo directo entre los ataques que quedan (p2/sq_cnt, sq_walk, sq_rnd), marcados como usados al lanzarse (sq_mark); la lista ya no se acorta con los cristales rotos ni se borra a los 20 s; se reinicia solo al completarse (sq_end_chk). FURIOUS HYPERCHARGE (cada 2 listas) sale menos seguido.
   Probar: pelear en Chaos Prison / Prime y ver que salen todos los ataques antes de repetir.
-
-[Ultimate v198]
-- Chaos Prison: 6 ataques nuevos del dragon en la bolsa (dke:cpn/*, ids a20-a25):
-  a20 SHULKERS: 6 balas de shulker vanilla en anillo alrededor del dragon.
-  a21 LLUVIA DE FLECHAS: 20 flechas Poder 5 con dispersion hacia el jugador.
-  a22 ESPADAS DEL SUELO: 20 veces se marca el suelo bajo cada jugador y 1 s despues sale una espada (dano 10).
-  a23 LASER: el laser de TRU.E de la torre t31, disparado por el dragon en recto y barriendo 140 grados de lado a lado.
-  a24 HUEVO DE CREEPER: al caer sale un creeper que tira 5 TNT encendidas al jugador y desaparece.
-  a25 BEBE JINETE: zombie bebe con creeper cargado encima que explota a los 10 s.
-  Ninguna explosion rompe bloques (TNT dke.fxt con la explosion falsa de v196; creepers con ExplosionRadius 0 y explosion falsa).
-  Probar: /function dke:force/cp/a20 ... a25, o todos en orden con /function dke:force/cp/all_a
