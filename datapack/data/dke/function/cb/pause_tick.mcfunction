@@ -1,6 +1,5 @@
-# pausa del 25 %: $pt = ticks. warden sorprendido, 3 lasers de redstone (2 pequenos y 1 grande, con el sonido de xp nivel 5); solo el 3.o cura al dragon al 50 %; risa + mensaje y se reanuda todo
+# Ultimate v217: (Chimera quieta = mod DPB AI hover, sin Motion). Antes: pausa del 25 %: $pt = ticks. warden sorprendido, 3 lasers de redstone (2 pequenos y 1 grande, con el sonido de xp nivel 5); solo el 3.o cura al dragon al 50 %; risa + mensaje y se reanuda todo
 scoreboard players add $pt dke.cb 1
-data modify entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] Motion set value [0.0d,0.0d,0.0d]
 execute if score $pt dke.cb matches 1 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.warden.agitated master @s ~ ~ ~ 2 1
 execute if score $pt dke.cb matches 1 run title @a[predicate=dke:dragon_lair] actionbar {"text":"...","color":"dark_red"}
 execute if score $pt dke.cb matches 30 run scoreboard players set $ls dke.cb 1

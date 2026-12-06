@@ -1,3 +1,4 @@
+# Ultimate v217: preparacion de los ataques al empezar el combate (la posicion ya no se usa: la mueve el mod DPB AI) y velocidad normal al mod. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
 # posicion (centesimas de bloque) y direcciones aleatorias; velocidades por eje como las cremas: X 100 %, Z 80 %, Y 65 % de 0,35 bloques/tick
 scoreboard players set $bi dke.cb 1
 execute as @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] store result score $bpx dke.cb run data get entity @s Pos[0] 100
@@ -28,3 +29,4 @@ scoreboard players set $alv dke.cb -1
 scoreboard players set $vm dke.cb 100
 scoreboard players set $vsw dke.cb 0
 scoreboard players set $vlast dke.cb 100
+function dke:cb/ai_spd

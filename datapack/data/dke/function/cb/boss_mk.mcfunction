@@ -1,3 +1,4 @@
+# Ultimate v217: crea Chimera Blaze; el mod DPB AI la baja despacio en la intro (goto 0 75.4 0 a 0.041/tick). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
 summon minecraft:blaze 0 92 0 {NoAI:1b,NoGravity:1b,Silent:1b,PersistenceRequired:1b,Health:500f,attributes:[{id:"minecraft:generic.max_health",base:500},{id:"minecraft:generic.scale",base:2}],Tags:["dke.cb.boss","dke.cb.sh"]}
 scoreboard players set @e[type=minecraft:blaze,tag=dke.cb.boss] dke.crph 0
 scoreboard players set @e[type=minecraft:blaze,tag=dke.cb.boss] dke.cba 0
@@ -9,3 +10,4 @@ bossbar set dke:raid style progress
 bossbar set dke:raid max 500
 bossbar set dke:raid value 500
 function dke:cb/wings_mk
+function dke:cb/ai {c:"goto 0 75.4 0 0.041"}
