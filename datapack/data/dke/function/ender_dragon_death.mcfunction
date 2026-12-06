@@ -18,3 +18,5 @@ execute as @p run function dke:ender_dragon_death/ender_dragon_loot
 tag @e[type=minecraft:enderman,predicate=dke:dragon_lair,tag=dke.entity] remove dke.entity
 function dke:bq/end
 function dke:cb/reset
+# Ultimate v210: limpieza de la regeneracion del terreno (zonas pendientes ya, copia borrada) / ejecutor: servidor / forzar: /function dke:rg/clean
+function dke:rg/clean

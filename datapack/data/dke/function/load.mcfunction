@@ -62,6 +62,9 @@ scoreboard objectives add dke.phase_t dummy
 function dke:compat/bar_init
 team add dke.dragonkin
 scoreboard objectives add dke.f1 dummy
+# Ultimate v210: regeneracion del terreno (dke:rg/*) / ejecutor: servidor / forzar: /reload
+scoreboard objectives add dke.rg dummy
+scoreboard objectives add dke.rgid dummy
 scoreboard objectives add dke.f1b dummy
 scoreboard players set $20 dke.f1 20
 scoreboard players set $8 dke.f1 8

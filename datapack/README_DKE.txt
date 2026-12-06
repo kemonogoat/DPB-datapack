@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v209 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v210 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v210]
+- REGENERACION DEL TERRENO en Chaos Prison y Prime (dke:rg/*): al empezar (tras la isla yerma) se copia la arena (x/z -96..95, y 40..127) a x 416..607 del End. Si explota un cristal del End (radio 8) o una TNT real (radio 6), los bloques rotos vuelven 20 s despues desde la copia. Al morir el dragon, al empezar Set of Fools o al desinstalar se regenera lo pendiente y se borra la copia (dke:rg/clean).
+  Probar: /function dke:p2/skip (o empezar Chaos Prison), esperar 2-3 s y /function dke:force/regen_tnt
 
 [Ultimate v209]
 - Arreglo: fdr/boom (FURIOUS DRILL), cpn/jk_boom (a25 bebe jinete) y f1/tnt_boom (TNT) no cargaban: 'damage @a[...]' solo acepta un objetivo. Ahora 'execute as @a[...] run damage @s'.
@@ -18,8 +22,3 @@ LOG DE CAMBIOS (ultimos 5)
 - OBSIDIAN DISK un 25 % mas grande: 8.75 bloques (choque con la torre, dano y chispas ajustados).
 - FURIOUS DRILL: el volcan lanza las cargas magicas con fisica de parabola, como las minas de FURIOUS BLAST: suben y caen con gravedad (0.06 por tick, maximo 1.2) calculadas para caer sobre un jugador al azar (fdr/mc_aim, mc_sim, mc_tick; marcadores de puntuacion dke.fmx/fmy/fmz/fmvx/fmvy/fmvz).
   Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
-
-[Ultimate v205]
-- OBSIDIAN SLASH se llama ahora OBSIDIAN DISK (probar: /function dke:force/obsidian_disk; funciones siguen en dke:osl/*).
-- Invocacion: el disco nace donde vuela el dragon y baja recto al suelo (osl/p_sum, marcador dke.osl.ds); luego va a la torre mas cercana al jugador.
-- TRIANGULO: la primera torre es la punta A (dke.osl.a); las siguientes son las mas cercanas a 120 y 240 grados de A alrededor del centro, y vuelve a A (A-B-C-A, 4 paradas; osl/next). Cada salto sigue necesitando cruzar la linea en 30 s.

@@ -1,4 +1,9 @@
 execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair] run data modify entity @s Invulnerable set value 0b
+# Ultimate v210: desinstalar: regenera las zonas pendientes, quita la carga forzada de la copia y sus marcadores (los bloques de la copia quedan en x 416..607) / ejecutor: servidor / forzar: /function dke:uninstall
+function dke:rg/clean
+execute in minecraft:the_end run forceload remove 416 -96 607 95
+scoreboard objectives remove dke.rg
+scoreboard objectives remove dke.rgid
 scoreboard players reset $$dke.global
 scoreboard players reset $$dke.total
 execute as @e run function dke:reset_scores
