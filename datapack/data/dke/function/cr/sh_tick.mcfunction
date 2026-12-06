@@ -1,3 +1,4 @@
+# Ultimate v234: ice breeze: nevada debajo (cr/ib_snow) / ejecutor: blaze o breeze de Crystal Raid / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # ejecutor: shulker morado, en su posicion (v257, rework). Maquina de estados por shulker (dke.crs, ticks de la fase en dke.crw, disparos hechos en dke.crn). Cualquier dano lo destruye salvo los 3 s iniciales (Invulnerable).
 # 0 = 3 s inicial: invulnerable, amatista en mano que sigue al jugador (sin disparar); al acabar pasa a 1
 # 1 = espera 0,5 s con la amatista fija (ultima marca) y dispara -> 2 (o 5 si fue el 5.o disparo de la ronda, 6 si fue el 10.o)
@@ -5,6 +6,7 @@
 # 5 = recarga de 5 s entre rondas (el sonido de carga empieza 1,8 s antes de acabar) -> crea amatista y pasa a 3;  6 = tras el ultimo disparo espera 2 s y desaparece
 # v58: inmunidad a todo menos jugadores
 function dke:cr/imm
+execute if score @s dke.crv matches 1 run function dke:cr/ib_snow
 execute if score @s dke.crv matches 11 run return run function dke:cb/hb_tick
 # v368: BLAST (3) y SONIC (4) llevan su propio ciclo
 execute if score @s dke.crv matches 3 run return run function dke:cr/bl_tick

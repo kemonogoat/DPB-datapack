@@ -1,5 +1,13 @@
-Dragon Prime Battle - Ultimate v233 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v234 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v234]
+- Blazes sin el humo vanilla (lo quita el mod, en el cliente).
+- FIRE BLAZE: aura de fuego ovalada y animada (sin pixelar) mientras recarga (5 s).
+- SONIC BREEZE: proyectil = bola cian pixelada + linea blanca + ondas sculk que se desvanecen; disparo e impacto = estrella cian de puntas + ondas + rayitas.
+- ICE BREEZE: nevada suave (bolitas redondas sin pixelar) que cae debajo de el; la nieve de la estela tambien es suave.
+- Mod DPB AI 3.1.0 (todos lo instalan; quitar el 3.0.0).
+  Probar: /function dke:force/crystal_raid_mob_v {v:0}, {v:4} y {v:1}
 
 [Ultimate v233]
 - BLAZE BLAST: cola de la gota el doble de larga; 6 ondas cuadradas en la explosion (antes 3).
@@ -24,11 +32,4 @@ LOG DE CAMBIOS (ultimos 5)
 - BLAZE BLAST (proyectil): gota y humo de la estela pixelados (mas estilo vanilla); humo mas grande.
 - FIRE BLAZE: al impactar sale tambien una explosion 2D pixelada (estrella amarilla de 8 puntas con rayitas), fija de cara al blaze.
 - Mod DPB AI 2.7.0 (todos lo instalan; quitar el 2.6.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3} y {v:0}
-
-[Ultimate v229]
-- BLAZE BLAST: el proyectil es una sola textura de gota (cabeza redonda naranja/amarilla/blanca con punto oscuro y cola afilada), alineada con el movimiento; de frente se ve la cabeza redonda. Humo negro opaco (estela y explosion).
-- Explosion de BLAST: las 3 ondas son circulos de linea fina; las llamitas del suelo son 3D (3 planos cruzados como el fuego vanilla).
-- FIRE BLAZE: el impacto se abre mas (de frente se ve como una estrella de rayos) y sale 1 bloque delante del pecho.
-- Mod DPB AI 2.6.0 (todos lo instalan; quitar el 2.5.0).
   Probar: /function dke:force/crystal_raid_mob_v {v:3} y {v:0}
