@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v234 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v235 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v235]
+- LIFE STEAL: cada robo de vida hace 1 de dano al jugador (player_attack); la particula es un corazon pixelado con un orbe rojo dentro que deja una estela de corazones que se apagan.
+- FIRE BLAZE: el aura de fuego sigue desde la recarga hasta que deja de disparar (se apaga tras el ultimo disparo).
+- Mod DPB AI 3.2.0 (texturas ls_heart, ls_orb; todos lo instalan; quitar el 3.1.0).
+  Probar: /function dke:force/crystal_raid_mob_v {v:7} y {v:0}
 
 [Ultimate v234]
 - Blazes sin el humo vanilla (lo quita el mod, en el cliente).
@@ -26,10 +32,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Explosion de BLAST mas pixelada: destellos de disco pixelado, ondas hechas de cuadraditos, bolitas cuadradas, chispas en cadena de cuadraditos y llamitas de 16 px.
 - Mod DPB AI 2.8.0 (todos lo instalan; quitar el 2.7.0). Solo cambia el mod (datapack igual que v230).
   Probar: /function dke:force/crystal_raid_mob_v {v:3}
-
-[Ultimate v230]
-- BLAZE BLAST (explosion): llamitas mas pequenas, humo negro mas grande y pixelado, el doble de rayitas y mas lejos, brasas pixeladas que suben, caen y rebotan en el suelo.
-- BLAZE BLAST (proyectil): gota y humo de la estela pixelados (mas estilo vanilla); humo mas grande.
-- FIRE BLAZE: al impactar sale tambien una explosion 2D pixelada (estrella amarilla de 8 puntas con rayitas), fija de cara al blaze.
-- Mod DPB AI 2.7.0 (todos lo instalan; quitar el 2.6.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3} y {v:0}
