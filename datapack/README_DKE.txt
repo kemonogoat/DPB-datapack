@@ -1,5 +1,12 @@
-Dragon Prime Battle - Ultimate v229 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v230 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v230]
+- BLAZE BLAST (explosion): llamitas mas pequenas, humo negro mas grande y pixelado, el doble de rayitas y mas lejos, brasas pixeladas que suben, caen y rebotan en el suelo.
+- BLAZE BLAST (proyectil): gota y humo de la estela pixelados (mas estilo vanilla); humo mas grande.
+- FIRE BLAZE: al impactar sale tambien una explosion 2D pixelada (estrella amarilla de 8 puntas con rayitas), fija de cara al blaze.
+- Mod DPB AI 2.7.0 (todos lo instalan; quitar el 2.6.0).
+  Probar: /function dke:force/crystal_raid_mob_v {v:3} y {v:0}
 
 [Ultimate v229]
 - BLAZE BLAST: el proyectil es una sola textura de gota (cabeza redonda naranja/amarilla/blanca con punto oscuro y cola afilada), alineada con el movimiento; de frente se ve la cabeza redonda. Humo negro opaco (estela y explosion).
@@ -26,8 +33,3 @@ LOG DE CAMBIOS (ultimos 5)
 - ICE BREEZE: al disparar tiene los mismos efectos que el fire blaze pero en azul (onda expansiva, casquillo que rebota, chispas).
 - Mod DPB AI 2.3.0 (todos lo instalan; quitar el 2.2.0): /dpbvfx sprite ... modo dir / dir_alpha (plano fijo perpendicular al giro del ejecutor); texturas impact, snowflake, shockwave_ice.
   Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
-
-[Ultimate v225]
-- FIRE BLAZE (Crystal Raid): cada disparo saca una onda expansiva animada (anillo naranja con destellos y chispas, textura propia) en la vara y suelta un casquillo amarillo que sale despedido, cae, rebota en el suelo y desaparece.
-- Mod DPB AI 2.2.0 (todos lo instalan; quitar el 2.1.0): /dpbvfx shells <pos> <color> <cantidad> <velocidad> <vida>; textura shockwave (8 fotogramas) para /dpbvfx sprite.
-  Probar: /function dke:force/crystal_raid_mob_v {v:0}
