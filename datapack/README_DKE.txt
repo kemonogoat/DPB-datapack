@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v218 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v219 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v219]
+- CHIMERA BLAZE: el modelo baja 2.5 bloques para que las alas y los ataques salgan del cuerpo.
+  Probar: /function dke:force/chimera_blaze
 
 [Ultimate v218]
 - CHIMERA BLAZE x3: escala 6 (hitbox incluida, ~11 bloques), blaze invisible con el modelo nuevo (wildfire de kit/texturas: cuerpo + 4 escudos que giran; EPB Resources, feather 4220003/4220004). El brillo de color de los ataques pasa al modelo. Alas x3 con aleteo amplio (sube casi vertical, baja de golpe, se recoloca) y cada golpe empuja el cuerpo hacia arriba. Mod DPB AI 1.1.0 (comando impulse); quitar el jar 1.0.0.
@@ -15,8 +19,4 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v215]
 - EYE DASH: los 2 ojos que suelta la rueda rota salen mas separados (0.7 por tick, unos 14 bloques a cada lado). Quitada la ruta de particulas del suelo (queda la marca roja sobre el jugador).
-  Probar: /function dke:force/eye_dash
-
-[Ultimate v214]
-- EYE DASH: rueda de 4 bloques de ancho (las hijas 3 y 1). Al chocar, la rueda se rompe y suelta 2 ojos de ender hacia los lados; cada ojo rebota y forma su rueda (75 % y luego 25 %) con la misma animacion de los 4 cuadrados, y despues carga y marca.
   Probar: /function dke:force/eye_dash
