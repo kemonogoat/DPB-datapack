@@ -1,7 +1,9 @@
+# Ultimate v216: EYE DASH normal: $fur dke.edh 0 (FURIOUS EYE DASH lo pone a 1 en edh/fstart) / ejecutor: dragon / forzar: /function dke:force/furious_eye_dash
 # Ultimate v212: apunta tambien a jugadores en creativo (el dano sigue sin afectarles) / ejecutor: igual que abajo / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH (Prime, id 35): el dragon suelta un ojo de ender plano que cae con gravedad y rebota; el dragon queda ocupado 30 ticks ($eha) / ejecutor: dragon / forzar: /function dke:force/eye_dash
 function dke:edh/clean
 function dke:edh/k
+scoreboard players set $fur dke.edh 0
 scoreboard players set $on dke.edh 1
 scoreboard players set $eha dke.edh 30
 summon minecraft:item_display ~ ~-1 ~ {Tags:["dke.edh.e"],item:{id:"minecraft:ender_eye",count:1},teleport_duration:1,view_range:8f,brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[1.6f,1.6f,1.6f],right_rotation:[0f,0f,0f,1f]}}

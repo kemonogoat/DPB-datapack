@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v215 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v216 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v216]
+- NUEVO FURIOUS EYE DASH (Prime, id 36): como EYE DASH pero con obsidiana llorosa. Al rodar deja un rastro de magma de 1 bloque (20 s); al pisarlo sale una columna de fuego al cielo (20 de dano + ceguera + veneno, 1 s de espera por jugador). Choques: 1o explosion de creeper, 2o de creeper cargado (frena, salta 10 bloques, rebota y vuelve a cargar); 3o mini volcan con 3 cargas magicas y se rompe. No se divide.
+  Probar: /function dke:force/furious_eye_dash
 
 [Ultimate v215]
 - EYE DASH: los 2 ojos que suelta la rueda rota salen mas separados (0.7 por tick, unos 14 bloques a cada lado). Quitada la ruta de particulas del suelo (queda la marca roja sobre el jugador).
@@ -16,7 +20,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v212]
 - EYE DASH arreglado: ya no desaparece al forzarlo fuera de Prime (solo se limpia si no hay dragon). El ojo se lanza hacia el jugador mas cercano en parabola y cae bajo el (edh/e_sim); tras cada rebote frena mas (35 %) para quedarse cerca. Apunta y marca tambien a jugadores en creativo (el dano no les afecta).
   Probar: /function dke:force/eye_dash
-
-[Ultimate v211]
-- NUEVO EYE DASH (Prime, id 35, dke:edh/*): el dragon suelta un ojo de ender plano que cae y rebota 2 veces; al pararse junta 4 cuadrados de obsidiana (5x5, 3 de ancho, en vertical) en una rueda. Suena spindash charging y la rueda gira cada vez mas rapido: 2 s marca al jugador (ruta roja), luego la ruta queda fija (morada) y al acabar el sonido sale a 20 bloques/s (spindash shot). Atraviesa torres; sin suelo cae al vacio. Si choca: 30 de dano y se parte en 2 ruedas al 75 % (20), que se parten en 2 al 25 % (10): hasta 7 ruedas, todas cargan y marcan igual.
-  Sonidos nuevos en EPB Resources: dke:fx.edh.charge, dke:fx.edh.shot. Probar: /function dke:force/eye_dash

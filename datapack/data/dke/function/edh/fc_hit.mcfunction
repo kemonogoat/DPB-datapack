@@ -1,0 +1,7 @@
+# Ultimate v216: FURIOUS EYE DASH: mismo dano que el disparo de fuego (cr/hit_ray): 20 + ceguera 0.5 s + veneno I 2 s; espera de 1 s (dke.edhc 20) / ejecutor: jugador alcanzado / forzar: /function dke:force/furious_eye_dash
+scoreboard players set @s dke.edhc 20
+damage @s 20 minecraft:player_attack
+effect give @s minecraft:blindness 1 0 true
+effect give @s minecraft:poison 2 0 true
+playsound minecraft:entity.generic.extinguish_fire hostile @a[distance=..48] ~ ~1 ~ 1 1
+particle minecraft:flame ~ ~1 ~ 0.3 0.5 0.3 0.05 20 force @a[distance=..64]

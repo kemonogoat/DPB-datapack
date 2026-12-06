@@ -811,6 +811,10 @@ scoreboard objectives add dke.edhl dummy
 scoreboard objectives add dke.edhi dummy
 scoreboard objectives add dke.edhk dummy
 scoreboard objectives add dke.edho dummy
+# Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq, espera del magma dke.edhc) / forzar: /function dke:force/furious_eye_dash
+scoreboard objectives add dke.edhc dummy
+scoreboard players set $p2fedh dke.compat 1
+scoreboard players set $ufedh dke.sq 0
 scoreboard players set $p2edh dke.compat 1
 scoreboard players set $uedh dke.sq 0
 function dke:edh/k

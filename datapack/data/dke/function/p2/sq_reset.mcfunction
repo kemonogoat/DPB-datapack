@@ -94,6 +94,8 @@ scoreboard players set $uosl dke.sq 0
 scoreboard players set $ufdk dke.sq 0
 # Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: global / forzar: /function dke:force/eye_dash
 scoreboard players set $uedh dke.sq 0
+# Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq) / ejecutor: global / forzar: /function dke:force/furious_eye_dash
+scoreboard players set $ufedh dke.sq 0
 scoreboard players set $sqn dke.sq 0
 function dke:ui/stop
 scoreboard players set $usk dke.sq 0

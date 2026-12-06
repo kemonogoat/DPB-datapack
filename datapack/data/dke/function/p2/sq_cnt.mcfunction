@@ -37,3 +37,5 @@ execute if score $p2osl dke.compat matches 1 unless score $uosl dke.sq matches 1
 execute if score $p2fdk dke.compat matches 1 unless score $ufdk dke.sq matches 1 unless score $sqx dke.sq matches 34 run scoreboard players add $sqa dke.sq 1
 # Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: global / forzar: /function dke:force/eye_dash
 execute if score $p2edh dke.compat matches 1 unless score $uedh dke.sq matches 1 unless score $sqx dke.sq matches 35 run scoreboard players add $sqa dke.sq 1
+# Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq) / ejecutor: global / forzar: /function dke:force/furious_eye_dash
+execute if score $p2fedh dke.compat matches 1 unless score $ufedh dke.sq matches 1 unless score $sqx dke.sq matches 36 run scoreboard players add $sqa dke.sq 1

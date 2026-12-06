@@ -56,5 +56,7 @@ execute if score $pk dke.sq matches 33 if score $p2osl dke.compat matches 1 unle
 execute if score $pk dke.sq matches 34 if score $p2fdk dke.compat matches 1 unless score $ufdk dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:fdk/start
 # Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: global / forzar: /function dke:force/eye_dash
 execute if score $pk dke.sq matches 35 if score $p2edh dke.compat matches 1 unless score $uedh dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:edh/start
+# Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq) / ejecutor: global / forzar: /function dke:force/furious_eye_dash
+execute if score $pk dke.sq matches 36 if score $p2fedh dke.compat matches 1 unless score $ufedh dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:edh/fstart
 # Ultimate v199: el ataque elegido queda usado
 function dke:p2/sq_mark

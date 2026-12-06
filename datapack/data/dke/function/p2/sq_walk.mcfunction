@@ -70,3 +70,6 @@ execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scorebo
 # Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: global / forzar: /function dke:force/eye_dash
 execute if score $sqk dke.sq matches 1.. if score $p2edh dke.compat matches 1 unless score $uedh dke.sq matches 1 unless score $sqx dke.sq matches 35 run scoreboard players remove $sqk dke.sq 1
 execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 35
+# Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq) / ejecutor: global / forzar: /function dke:force/furious_eye_dash
+execute if score $sqk dke.sq matches 1.. if score $p2fedh dke.compat matches 1 unless score $ufedh dke.sq matches 1 unless score $sqx dke.sq matches 36 run scoreboard players remove $sqk dke.sq 1
+execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 36
