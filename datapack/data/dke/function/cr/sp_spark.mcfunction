@@ -1,48 +1,5 @@
-particle minecraft:electric_spark ~-2 ~0.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1 ~0.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0 ~0.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1 ~0.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~0.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1.5 ~0.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-0.5 ~0.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0.5 ~0.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1.5 ~0.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~0.8 ~-1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~0.8 ~-0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~0.8 ~0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~0.8 ~1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~0.8 ~-1 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~0.8 ~0 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~0.8 ~1 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~1.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1 ~1.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0 ~1.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1 ~1.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~1.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1.5 ~1.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-0.5 ~1.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0.5 ~1.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1.5 ~1.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~1.8 ~-1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~1.8 ~-0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~1.8 ~0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~1.8 ~1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~1.8 ~-1 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~1.8 ~0 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~1.8 ~1 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~2.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1 ~2.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0 ~2.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1 ~2.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~2.8 ~-2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-1.5 ~2.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-0.5 ~2.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~0.5 ~2.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~1.5 ~2.8 ~2 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~2.8 ~-1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~2.8 ~-0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~2.8 ~0.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~-2 ~2.8 ~1.5 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~2.8 ~-1 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~2.8 ~0 0.1 0.1 0.1 0.05 1 force
-particle minecraft:electric_spark ~2 ~2.8 ~1 0.1 0.1 0.1 0.05 1 force
+# Ultimate v221: chispas amarillas del mod en las 4 esquinas de la jaula (cada 8 ticks) / ejecutor: marcador de la jaula / forzar: breeze SPARK de Crystal Raid
+function dke:dv/c {c:"sparks ~-2 ~1.8 ~-2 fff27a 5 0.3 8"}
+function dke:dv/c {c:"sparks ~2 ~1.8 ~-2 fff27a 5 0.3 8"}
+function dke:dv/c {c:"sparks ~2 ~1.8 ~2 fff27a 5 0.3 8"}
+function dke:dv/c {c:"sparks ~-2 ~1.8 ~2 fff27a 5 0.3 8"}

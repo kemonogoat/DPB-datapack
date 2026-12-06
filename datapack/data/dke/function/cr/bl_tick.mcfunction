@@ -1,3 +1,4 @@
+# Ultimate v221: carga de la explosion con destellos y chispas del mod cada 4 ticks; ejecutor: blaze BLAST / forzar: Crystal Raid o Chimera
 # v30 BLAST (blaze, crv 3): 503 ticks = recarga 1 (con explosion) + 5 rafagas x 5 cargas + recarga 2 + 5 rafagas x 5 cargas. Ejecutor: el blaze. Contador propio dke.crw (se incrementa al final del tick).
 function dke:cr/sh_track
 # invulnerable (vida restaurada cada tick, tambien para creativos) en las recargas: 0-110 (hasta 2 ticks tras la explosion) y 251-358
@@ -8,7 +9,10 @@ execute if score @s dke.crw matches 0 run function dke:cr/sh_new
 execute if score @s dke.crw matches 0 run data modify entity @s Glowing set value 1b
 execute if score @s dke.crw matches 0 run data modify entity @s Invulnerable set value 1b
 execute if score @s dke.crw matches 0 run playsound dke:cr.blast_charging hostile @a[distance=..80] ~ ~ ~ 2 1
-execute if score @s dke.crw matches 80..106 run particle minecraft:flame ~ ~0.9 ~ 0.5 0.6 0.5 0.03 3 force
+scoreboard players operation $blk dke.cr = @s dke.crw
+scoreboard players operation $blk dke.cr %= $4 dke.cr
+execute if score @s dke.crw matches 80..106 if score $blk dke.cr matches 0 run function dke:dv/c {c:"flash ~ ~0.9 ~ ff7a1a 3.5 6"}
+execute if score @s dke.crw matches 80..106 if score $blk dke.cr matches 0 run function dke:dv/c {c:"sparks ~ ~0.9 ~ ffa020 4 0.2 10"}
 execute if score @s dke.crw matches 107 run function dke:cr/bl_boom
 execute if score @s dke.crw matches 108 run data modify entity @s Glowing set value 0b
 execute if score @s dke.crw matches 110 run data modify entity @s Invulnerable set value 0b

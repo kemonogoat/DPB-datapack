@@ -1,7 +1,9 @@
+# Ultimate v221: laser con rayo del mod hasta el pecho (beamto), destello y chispas; ejecutor: jugador objetivo / forzar: Crystal Raid o Chimera
 # ejecutor: jugador objetivo con >= 5 cargas (posicion de contexto = breeze). Laser: dano acumulado (2 hp por carga, 20 hp a 10 cargas) que ignora armadura, y la carga se reinicia
 scoreboard players set $bgn dke.cr 0
 execute at @s run function dke:cr/body
-execute positioned ~ ~1.3 ~ facing entity @e[type=minecraft:marker,tag=dke.cr.t,limit=1] feet run function dke:cr/bg_beam
+execute positioned ~ ~1.3 ~ run function dke:dv/c {c:"beamto ~ ~ ~ @e[type=minecraft:marker,tag=dke.cr.t,limit=1] ffffff 0.9 12"}
+execute at @s run function dke:dv/c {c:"flash ~ ~1 ~ ffffff 3 8"}
 execute if score @s dke.cgc matches 5.. if score @s dke.cgc matches ..5 run damage @s 10 dke:guardian_hit
 execute if score @s dke.cgc matches 6.. if score @s dke.cgc matches ..6 run damage @s 12 dke:guardian_hit
 execute if score @s dke.cgc matches 7.. if score @s dke.cgc matches ..7 run damage @s 14 dke:guardian_hit
@@ -15,6 +17,6 @@ execute at @s run playsound dke:blast.explosion ambient @a[distance=..160] ~ ~ ~
 execute at @s run playsound dke:blast.explosion player @a[distance=..160] ~ ~ ~ 4 1
 execute at @s run playsound dke:blast.explosion voice @a[distance=..160] ~ ~ ~ 4 1
 schedule function dke:cr/bg_f1 12t append
-particle minecraft:electric_spark ~ ~1 ~ 0.3 0.5 0.3 0.3 20 force @a[distance=..64]
+execute at @s run function dke:dv/c {c:"sparks ~ ~1 ~ e8f4ff 18 0.4 14"}
 scoreboard players set @s dke.cgc 0
 kill @e[type=minecraft:marker,tag=dke.cr.t]

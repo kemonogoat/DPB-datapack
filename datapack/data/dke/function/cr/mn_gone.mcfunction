@@ -1,2 +1,3 @@
-particle minecraft:poof ~ ~0.2 ~ 0.4 0.1 0.4 0.02 8 force
+# Ultimate v221: humo del mod; ejecutor: mina / forzar: Crystal Raid o Chimera
+function dke:dv/c {c:"smoke ~ ~0.2 ~ 5a5a5a 1 6 25"}
 kill @s

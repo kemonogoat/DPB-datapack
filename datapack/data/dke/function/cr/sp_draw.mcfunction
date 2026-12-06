@@ -1,97 +1,13 @@
-# lineas de cable (blancas) de la jaula en 3 alturas, ejecutor: marcador de la jaula
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~0.8 ~1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~0.8 ~1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~1.8 ~1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~1.8 ~1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~-2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1.5 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-1 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-0.5 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~0.5 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~1.5 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~2 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~-2 ~2.8 ~1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~-1.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~-1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~-0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~0 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~0.5 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~1 0 0 0 0 1 force
-particle minecraft:dust{color:[1.0,1.0,1.0],scale:0.7} ~2 ~2.8 ~1.5 0 0 0 0 1 force
+# Ultimate v221: jaula de cables con rayos finos del mod (4 lados x 3 alturas, vida 3 = se redibuja cada 2 ticks) / ejecutor: marcador de la jaula / forzar: breeze SPARK de Crystal Raid
+function dke:dv/c {c:"beam ~-2 ~0.8 ~-2 ~2 ~0.8 ~-2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~0.8 ~-2 ~2 ~0.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~0.8 ~2 ~-2 ~0.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~-2 ~0.8 ~2 ~-2 ~0.8 ~-2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~-2 ~1.8 ~-2 ~2 ~1.8 ~-2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~1.8 ~-2 ~2 ~1.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~1.8 ~2 ~-2 ~1.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~-2 ~1.8 ~2 ~-2 ~1.8 ~-2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~-2 ~2.8 ~-2 ~2 ~2.8 ~-2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~2.8 ~-2 ~2 ~2.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~2 ~2.8 ~2 ~-2 ~2.8 ~2 fff6c8 0.12 3"}
+function dke:dv/c {c:"beam ~-2 ~2.8 ~2 ~-2 ~2.8 ~-2 fff6c8 0.12 3"}

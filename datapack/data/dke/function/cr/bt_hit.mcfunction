@@ -1,5 +1,7 @@
+# Ultimate v221: chispas y destello del mod; ejecutor: jugador / forzar: Crystal Raid o Chimera
 # ejecutor: jugador alcanzado por una carga igneo, en su posicion. +20 de carga (5 impactos seguidos = 100 = explosion) y temporizador 40; al llegar a 100 explota (sin el daño del impacto)
-particle minecraft:falling_lava ~ ~1 ~ 0.3 0.5 0.3 0 15 force
+function dke:dv/c {c:"sparks ~ ~1 ~ ff6a10 16 0.4 16"}
+function dke:dv/c {c:"flash ~ ~1 ~ ff7a1a 2.5 7"}
 scoreboard players add @s dke.cbc 20
 scoreboard players set @s dke.cbt 40
 # v42: sonido de creeper cargando en cada impacto; si hay varios seguidos se corta el anterior y vuelve a empezar
