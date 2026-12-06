@@ -1,3 +1,4 @@
+# Ultimate v226: impacto propio del mod (sprite modo dir: fijo, de cara al tirador, 1,2 bloques delante del jugador hacia el disparo; solo se ve mirando al disparo): fuego = impact amarillo, hielo = copo snowflake azul / ejecutor: jugador (giro = direccion del disparo) / forzar: /function dke:force/crystal_raid_mob_v {v:0|1}
 # Ultimate v221: impacto con chispas y destello del mod; ejecutor: jugador / forzar: Crystal Raid o Chimera
 # ejecutor: jugador alcanzado por el disparo del shulker ($cv: 0 fuego, 1 hielo)
 # fuego: 20 de dano (player_attack) + ceguera 0,5 s + Veneno I 2 s + sonido de entidad en llamas apagada con agua
@@ -7,10 +8,12 @@ execute if score $cv dke.cr matches 0 run effect give @s minecraft:poison 2 0 tr
 execute if score $cv dke.cr matches 0 run scoreboard players set @s dke.crb 10
 execute if score $cv dke.cr matches 0 run playsound minecraft:entity.generic.extinguish_fire hostile @a[distance=..48] ~ ~1 ~ 1 1
 execute if score $cv dke.cr matches 0 run function dke:dv/c {c:"sparks ~ ~1 ~ ffa020 18 0.45 18"}
-execute if score $cv dke.cr matches 0 run function dke:dv/c {c:"flash ~ ~1 ~ ff8a1a 2.5 7"}
+execute if score $cv dke.cr matches 0 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"flash ~ ~ ~ ff8a1a 2.5 7"}
+execute if score $cv dke.cr matches 0 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"sprite ~ ~ ~ impact ffd23a 8 1.6 3.4 10 dir"}
 # hielo (por bala): 4 de dano (player_attack) + Hambre III 2 s (sin ceguera) + cristal rompiendose a bajo volumen
 execute if score $cv dke.cr matches 1 run damage @s 4 minecraft:player_attack
 execute if score $cv dke.cr matches 1 run effect give @s minecraft:hunger 2 2 true
 execute if score $cv dke.cr matches 1 run playsound minecraft:block.glass.break hostile @a[distance=..48] ~ ~1 ~ 0.35 1
 execute if score $cv dke.cr matches 1 run function dke:dv/c {c:"sparks ~ ~1 ~ dff4ff 18 0.4 18"}
-execute if score $cv dke.cr matches 1 run function dke:dv/c {c:"flash ~ ~1 ~ 8fd8ff 2.2 7"}
+execute if score $cv dke.cr matches 1 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"flash ~ ~ ~ 8fd8ff 2.2 7"}
+execute if score $cv dke.cr matches 1 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"sprite ~ ~ ~ snowflake 4aa8ff 8 1.2 3 14 dir"}

@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v225 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v226 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v226]
+- FIRE BLAZE: al dar al jugador sale un impacto propio (punta con rayos amarillos que se abren hacia atras). ICE BREEZE: al dar sale un copo de nieve azul. Los impactos quedan fijos de cara al blaze, delante del jugador: solo se ven si miras hacia el disparo (no se pegan a la camara).
+- ICE BREEZE: al disparar tiene los mismos efectos que el fire blaze pero en azul (onda expansiva, casquillo que rebota, chispas).
+- Mod DPB AI 2.3.0 (todos lo instalan; quitar el 2.2.0): /dpbvfx sprite ... modo dir / dir_alpha (plano fijo perpendicular al giro del ejecutor); texturas impact, snowflake, shockwave_ice.
+  Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
 
 [Ultimate v225]
 - FIRE BLAZE (Crystal Raid): cada disparo saca una onda expansiva animada (anillo naranja con destellos y chispas, textura propia) en la vara y suelta un casquillo amarillo que sale despedido, cae, rebota en el suelo y desaparece.
@@ -18,9 +24,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v222]
 - NUEVO comando para reiniciar el End: borra Chimera Blaze (tambien si se quedo quieta e inmortal), todos los blazes/breezes de Crystal Raid y sus restos, y reinicia la isla (pilares, pincho, isla jardin; quita el dragon).
   Probar: /function dke:force/end_reset
-
-[Ultimate v221]
-- CRYSTAL RAID (todos los blazes/breezes): sin particulas vanilla; efectos del mod DPB AI: rayos de fuego/hielo de un trazo, estelas en las cargas de BLAST, fragmentos SONIC y tridente SPARK, jaula de cables con rayos finos, laser blanco del guardian, orbe rojo del robo de vida, explosiones (aparicion, muerte, BLAST, minas, necro) con destello, anillo, humo y chispas. Dano y cadencia igual.
-- CHIMERA: la linea de aviso del disparo es un rayo fino del mod.
-- Mod DPB AI 2.1.0 (todos lo instalan; quitar el 2.0.0): /dpbvfx beamto <desde> <entidad> ... y /dpbvfx sprite <pos> <textura> <color> <fotogramas> <tam_ini> <tam_fin> <vida> <face|flat|face_alpha|flat_alpha> (imagen propia animada en assets/dpb_ai/textures/vfx/<textura>.png, fotogramas en tira vertical; vale desde el resourcepack). Los rayos ya no ponen destellos solos.
-  Probar: Crystal Raid en Set of Fools o /function dke:force/chimera_blaze

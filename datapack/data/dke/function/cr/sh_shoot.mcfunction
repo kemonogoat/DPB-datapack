@@ -1,3 +1,4 @@
+# Ultimate v226: hielo con los mismos efectos que el fuego en azul (shockwave_ice, casquillo azul, chispas); ejecutor: blaze/breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # Ultimate v225: fuego: onda expansiva propia (sprite shockwave, 10 ticks) en la vara + 1 casquillo amarillo que cae y rebota (shells); hielo: destello; chispas del mod en la vara; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
 # disparo instantaneo (rayo) desde la vara en la direccion marcada; la vara desaparece. v266: variante en dke.crv (0 fuego: 3 rondas de 6 = 18 disparos; 1 hielo: 2 rondas de 6 = 12 disparos)
 scoreboard players add @s dke.crn 1
@@ -9,7 +10,9 @@ execute if score @s dke.crv matches 0 if score @s dke.crm matches 0 run playsoun
 execute if score @s dke.crv matches 0 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:dv/c {c:"sprite ~ ~ ~ shockwave ffffff 8 1.2 4 10 face"}
 execute if score @s dke.crv matches 0 run function dke:dv/c {c:"shells ~ ~1.2 ~ ffd23a 1 0.22 40"}
 execute if score @s dke.crv matches 0 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:dv/c {c:"sparks ~ ~ ~ ffa020 10 0.3 10"}
-execute if score @s dke.crv matches 1 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:dv/c {c:"flash ~ ~ ~ 8fd8ff 3 6"}
+execute if score @s dke.crv matches 1 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:dv/c {c:"sprite ~ ~ ~ shockwave_ice ffffff 8 1.2 4 10 face"}
+execute if score @s dke.crv matches 1 run function dke:dv/c {c:"shells ~ ~1.2 ~ 8fd8ff 1 0.22 40"}
+execute if score @s dke.crv matches 1 as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:dv/c {c:"sparks ~ ~ ~ 9fdcff 10 0.3 10"}
 scoreboard players set $n dke.cr 0
 execute as @n[type=minecraft:item_display,tag=dke.cr.h,distance=..4] at @s run function dke:cr/ray
 kill @e[type=minecraft:item_display,tag=dke.cr.h,distance=..4]
