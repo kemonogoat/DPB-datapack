@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": "minecraft:the_end",
+  "entity_types": ["minecraft:enderman"]
+}
