@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v227 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v228 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v228]
+- BLAZE BLAST: cada disparo saca un fogonazo 3D de arma en el blaze; el proyectil ya no es una carga ignea: es una bola de fuego por capas (naranja, amarillo, blanco, punto oscuro) con cola de fuego, humo negro y rayitas finas en la estela.
+- La explosion en el jugador (5 impactos) ya no usa un creeper: destello blanco, 3 ondas que se abren (blanca, amarilla, naranja), bolitas, humo negro que sube, chispas amarillas y llamitas en el suelo (solo visuales). Dano por franjas parecido al del creeper (40 en el centro, hasta 6 bloques), sin romper bloques.
+- Mod DPB AI 2.5.0 (todos lo instalan; quitar el 2.4.0): /dpbvfx muzzle, comet, blastwave; textura flame.
+  Probar: /function dke:force/crystal_raid_mob_v {v:3}
 
 [Ultimate v227]
 - FIRE BLAZE: el impacto ahora es 3D (rayos amarillos gruesos que se estrechan y se abren en cono desde el pecho hacia el blaze, con rayitas que salen despedidas); se ve desde cualquier lado.
@@ -22,8 +28,4 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v224]
 - ARREGLO: sin dragon (por ejemplo tras dke:force/end_reset) el datapack entraba en modo reposo a los 60 s y los blazes/breezes de Crystal Raid y Chimera iban a 1 tick por segundo (parecian lagueados, la esfera de hielo duraba 20 s). Ahora cuentan como pelea.
 - ICE BREEZE: alcance maximo 70 bloques; cada tramo del disparo se dibuja con un solo rayo hasta donde impacta o se detiene en la esfera (menos carga).
-  Probar: /function dke:force/crystal_raid_mob_v {v:1}
-
-[Ultimate v223]
-- CRYSTAL RAID ICE BREEZE: si el disparo no impacta se ve claramente la esfera donde se detiene (destello grande + anillo azul al pararse, orbe azul con nucleo blanco continuo durante 1 s) y de ahi se vuelve a disparar; el rayo dura menos para que se note donde acaba.
   Probar: /function dke:force/crystal_raid_mob_v {v:1}
