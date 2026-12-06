@@ -15,6 +15,18 @@
     "custom_model_data": 4220002
    },
    "model": "dke:item/chimera_blaze/wing_b"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4220003
+   },
+   "model": "dke:item/chimera_blaze/body"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4220004
+   },
+   "model": "dke:item/chimera_blaze/shields"
   }
  ]
 }

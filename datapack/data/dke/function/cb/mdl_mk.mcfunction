@@ -1,0 +1,6 @@
+# Ultimate v218: modelo de Chimera (wildfire de kit/texturas, generado con kit/tools/gen_cbm.py): cuerpo (cmd 4220003) y 4 escudos (cmd 4220004), escala 10.8 = blaze escala 6, pies en el suelo del blaze. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+kill @e[type=minecraft:item_display,tag=dke.cb.mdl]
+execute as @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] at @s run summon minecraft:item_display ~ ~ ~ {Tags:["dke.cb.mdl","dke.cb.mb"],item:{id:"minecraft:feather",count:1,components:{"minecraft:custom_model_data":4220003}},item_display:"none",teleport_duration:1,view_range:4f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[10.8f,10.8f,10.8f],translation:[0f,5.4f,0f]}}
+execute as @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] at @s run summon minecraft:item_display ~ ~ ~ {Tags:["dke.cb.mdl","dke.cb.ms"],item:{id:"minecraft:feather",count:1,components:{"minecraft:custom_model_data":4220004}},item_display:"none",teleport_duration:1,view_range:4f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[10.8f,10.8f,10.8f],translation:[0f,5.4f,0f]}}
+scoreboard players set $ss dke.cb 0
+scoreboard players set $gwl dke.cb -1

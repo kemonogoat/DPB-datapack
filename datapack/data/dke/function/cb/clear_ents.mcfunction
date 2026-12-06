@@ -1,3 +1,4 @@
+# Ultimate v218: borra tambien el modelo de Chimera (dke.cb.mdl). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
 kill @e[type=minecraft:blaze,tag=dke.cb.boss]
 kill @e[type=minecraft:blaze,tag=dke.cb.clone]
 kill @e[type=minecraft:blaze,tag=dke.cb.hb]
@@ -27,5 +28,6 @@ kill @e[type=minecraft:marker,tag=dke.cb.wvn]
 execute as @e[type=minecraft:marker,tag=dke.cb.sl,scores={dke.cba=2}] at @s run fill ~-1 ~ ~-1 ~1 ~4 ~1 minecraft:air replace minecraft:powder_snow
 kill @e[type=minecraft:marker,tag=dke.cb.sl]
 kill @e[type=minecraft:item_display,tag=dke.cb.wing]
+kill @e[type=minecraft:item_display,tag=dke.cb.mdl]
 kill @e[type=minecraft:item_display,tag=dke.cb.cwing]
 kill @e[type=minecraft:marker,tag=dke.cb.lk]
