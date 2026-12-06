@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v213 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v214 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v214]
+- EYE DASH: rueda de 4 bloques de ancho (las hijas 3 y 1). Al chocar, la rueda se rompe y suelta 2 ojos de ender hacia los lados; cada ojo rebota y forma su rueda (75 % y luego 25 %) con la misma animacion de los 4 cuadrados, y despues carga y marca.
+  Probar: /function dke:force/eye_dash
 
 [Ultimate v213]
 - EYE DASH estilo spin dash de Sonic Adventure: el ojo cae donde el jugador y ya no avanza (rebotes solo hacia arriba). Mientras carga, la obsidiana brilla cambiando de color (arcoiris), particulas que vuelan hacia la rueda (mas al final) y polvo y chispas detras. La rueda choca tambien con jugadores en creativo (se parte igual).
@@ -16,7 +20,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v210]
 - REGENERACION DEL TERRENO en Chaos Prison y Prime (dke:rg/*): al empezar (tras la isla yerma) se copia la arena (x/z -96..95, y 40..127) a x 416..607 del End. Si explota un cristal del End (radio 8) o una TNT real (radio 6), los bloques rotos vuelven 20 s despues desde la copia. Al morir el dragon, al empezar Set of Fools o al desinstalar se regenera lo pendiente y se borra la copia (dke:rg/clean).
   Probar: /function dke:p2/skip (o empezar Chaos Prison), esperar 2-3 s y /function dke:force/regen_tnt
-
-[Ultimate v209]
-- Arreglo: fdr/boom (FURIOUS DRILL), cpn/jk_boom (a25 bebe jinete) y f1/tnt_boom (TNT) no cargaban: 'damage @a[...]' solo acepta un objetivo. Ahora 'execute as @a[...] run damage @s'.
-  Probar: /reload y /function dke:force/furious_drill, /function dke:force/cp/a25
