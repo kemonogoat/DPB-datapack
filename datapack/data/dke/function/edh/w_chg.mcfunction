@@ -1,9 +1,10 @@
+# Ultimate v212: apunta tambien a jugadores en creativo (el dano sigue sin afectarles) / ejecutor: igual que abajo / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH: carga (96 ticks, lo que dura el sonido): gira cada vez mas rapido; los 2 primeros segundos mira al jugador mas cercano, lo marca y dibuja la ruta en rojo; despues la ruta queda fija (morada) y espera; al acabar sale (spindash shot, estado 4) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 scoreboard players operation $v dke.edh = @s dke.edht
 scoreboard players operation $v dke.edh /= #12 dke.edh
 particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~-1 ~ 0.6 0.3 0.6 0.1 2 force @a[distance=..96]
-execute if score @s dke.edht matches ..40 facing entity @p[gamemode=!spectator,gamemode=!creative] feet run tp @s ~ ~ ~ ~ 0
-execute if score @s dke.edht matches ..40 at @p[gamemode=!spectator,gamemode=!creative] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:1.5} ~ ~2.5 ~ 0.3 0.05 0.3 0 3 force @a[distance=..96]
+execute if score @s dke.edht matches ..40 facing entity @p[gamemode=!spectator] feet run tp @s ~ ~ ~ ~ 0
+execute if score @s dke.edht matches ..40 at @p[gamemode=!spectator] run particle minecraft:dust{color:[1.0,0.1,0.1],scale:1.5} ~ ~2.5 ~ 0.3 0.05 0.3 0 3 force @a[distance=..96]
 scoreboard players operation $m dke.edh = @s dke.edht
 scoreboard players operation $m dke.edh %= #3 dke.edh
 execute if score @s dke.edht matches ..40 if score $m dke.edh matches 0 run scoreboard players set $rc dke.edh 1
