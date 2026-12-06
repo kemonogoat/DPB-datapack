@@ -1,0 +1,3 @@
+# Ultimate v220: linea de aviso fina hacia el punto bloqueado (desde el pecho a medio cuerpo en $ph 5, desde la vara gigante en $ph 7) / ejecutor: global (cb/lk_tick) / forzar: /function dke:force/chimera_fire
+execute if score $ph dke.cbf matches 5 as @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] at @s positioned ~ ~8 ~ facing entity @e[type=minecraft:marker,tag=dke.cb.lk,limit=1] feet run function dke:cbf/vfx {c:"beam ~ ~ ~ ^ ^ ^90 ff7a1a 0.12 2"}
+execute if score $ph dke.cbf matches 7 as @e[type=minecraft:item_display,tag=dke.cbf.or,limit=1] at @s facing entity @e[type=minecraft:marker,tag=dke.cb.lk,limit=1] feet run function dke:cbf/vfx {c:"beam ~ ~ ~ ^ ^ ^90 ff7a1a 0.16 2"}

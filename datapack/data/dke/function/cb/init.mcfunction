@@ -7,6 +7,15 @@ scoreboard objectives add dke.cba dummy
 scoreboard objectives add dke.cbi dummy
 scoreboard objectives add dke.cbg dummy
 scoreboard objectives add dke.cbh dummy
+# Ultimate v220: ataque FIRE (dke:cbf/*): fase $ph, contadores y constantes
+scoreboard objectives add dke.cbf dummy
+scoreboard players set $ph dke.cbf 0
+scoreboard players set $c4 dke.cbf 4
+scoreboard players set $c7 dke.cbf 7
+scoreboard players set $c10 dke.cbf 10
+scoreboard players set $c12 dke.cbf 12
+scoreboard players set $c20 dke.cbf 20
+scoreboard players set $c40 dke.cbf 40
 team add dke_cb_0
 team modify dke_cb_0 color red
 team add dke_cb_1

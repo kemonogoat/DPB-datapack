@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v219 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v220 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v220]
+- CHIMERA BLAZE: NUEVO ataque FIRE (sustituye la rafaga de fuego): se entierra a medio cuerpo con 10 varas de blaze enterradas alrededor y se hunde del todo en 4 s; viaja bajo tierra a un punto al azar de la isla soltando fireshots verticales en su rastro (anillo de aviso + bola de fuego que sube); sale a medio cuerpo lanzando 8 bloques de magma que dejan fuego al caer y dispara 4 fireshots (cadencia y dano del blaze de fuego); x3. Al final sale con explosion de creeper cargado, orbita lento el centro con una vara gigante girando delante y dispara 4 varas (cada 2 s, dano doble) que se clavan 15 s y explotan (creeper) si se tocan. Ninguna explosion rompe bloques.
+- Mod DPB AI 2.0.0 (servidor y TODOS los clientes; quitar el 1.1.0): modo orbit, sin asfixia bajo tierra y efectos propios estilo Fancy VFX sin particulas (/dpbvfx trail|untrail|beam|flash|ring|smoke|sparks|burst).
+  Probar: /function dke:force/chimera_blaze y luego /function dke:force/chimera_fire
 
 [Ultimate v219]
 - CHIMERA BLAZE: el modelo baja 2.5 bloques para que las alas y los ataques salgan del cuerpo.
@@ -16,7 +21,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v216]
 - NUEVO FURIOUS EYE DASH (Prime, id 36): como EYE DASH pero con obsidiana llorosa. Al rodar deja un rastro de magma de 1 bloque (20 s); al pisarlo sale una columna de fuego al cielo (20 de dano + ceguera + veneno, 1 s de espera por jugador). Choques: 1o explosion de creeper, 2o de creeper cargado (frena, salta 10 bloques, rebota y vuelve a cargar); 3o mini volcan con 3 cargas magicas y se rompe. No se divide.
   Probar: /function dke:force/furious_eye_dash
-
-[Ultimate v215]
-- EYE DASH: los 2 ojos que suelta la rueda rota salen mas separados (0.7 por tick, unos 14 bloques a cada lado). Quitada la ruta de particulas del suelo (queda la marca roja sobre el jugador).
-  Probar: /function dke:force/eye_dash

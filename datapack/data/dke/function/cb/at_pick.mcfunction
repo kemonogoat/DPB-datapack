@@ -2,6 +2,8 @@
 function dke:cb/pick_v
 execute if score $vx dke.cb = $alv dke.cb run return run function dke:cb/at_pick
 scoreboard players operation $alv dke.cb = $vx dke.cb
+# Ultimate v220: la variante de fuego (0) es ahora el ataque FIRE (dke:cbf/begin); forzar: /function dke:force/chimera_fire
+execute if score $vx dke.cb matches 0 run return run function dke:cbf/begin
 scoreboard players operation $bv dke.cb = $vx dke.cb
 scoreboard players set $bn dke.cb 6
 execute if score $bv dke.cb matches 0 run scoreboard players set $bn dke.cb 12

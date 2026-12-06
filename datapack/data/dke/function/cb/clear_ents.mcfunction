@@ -31,3 +31,5 @@ kill @e[type=minecraft:item_display,tag=dke.cb.wing]
 kill @e[type=minecraft:item_display,tag=dke.cb.mdl]
 kill @e[type=minecraft:item_display,tag=dke.cb.cwing]
 kill @e[type=minecraft:marker,tag=dke.cb.lk]
+# Ultimate v220: entidades del ataque FIRE
+function dke:cbf/clear

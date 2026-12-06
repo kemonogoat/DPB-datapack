@@ -7,4 +7,6 @@ kill @e[type=minecraft:marker,tag=dke.fdarm]
 kill @e[type=minecraft:item_display,tag=dke.fdb]
 function dke:p2/fd_end
 scoreboard players set $ufd dke.sq 0
+# Ultimate v220: la pausa corta el ataque FIRE
+execute if score $ph dke.cbf matches 1.. run function dke:cbf/clear
 function dke:cb/ai {c:"hover"}
