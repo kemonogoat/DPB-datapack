@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v222 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v223 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v223]
+- CRYSTAL RAID ICE BREEZE: si el disparo no impacta se ve claramente la esfera donde se detiene (destello grande + anillo azul al pararse, orbe azul con nucleo blanco continuo durante 1 s) y de ahi se vuelve a disparar; el rayo dura menos para que se note donde acaba.
+  Probar: /function dke:force/crystal_raid_mob_v {v:1}
 
 [Ultimate v222]
 - NUEVO comando para reiniciar el End: borra Chimera Blaze (tambien si se quedo quieta e inmortal), todos los blazes/breezes de Crystal Raid y sus restos, y reinicia la isla (pilares, pincho, isla jardin; quita el dragon).
@@ -18,8 +22,4 @@ LOG DE CAMBIOS (ultimos 5)
 
 [Ultimate v219]
 - CHIMERA BLAZE: el modelo baja 2.5 bloques para que las alas y los ataques salgan del cuerpo.
-  Probar: /function dke:force/chimera_blaze
-
-[Ultimate v218]
-- CHIMERA BLAZE x3: escala 6 (hitbox incluida, ~11 bloques), blaze invisible con el modelo nuevo (wildfire de kit/texturas: cuerpo + 4 escudos que giran; EPB Resources, feather 4220003/4220004). El brillo de color de los ataques pasa al modelo. Alas x3 con aleteo amplio (sube casi vertical, baja de golpe, se recoloca) y cada golpe empuja el cuerpo hacia arriba. Mod DPB AI 1.1.0 (comando impulse); quitar el jar 1.0.0.
   Probar: /function dke:force/chimera_blaze
