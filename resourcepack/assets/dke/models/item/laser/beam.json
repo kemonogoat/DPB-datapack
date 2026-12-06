@@ -1,0 +1,159 @@
+{
+ "ambientocclusion": false,
+ "textures": {
+  "b": "dke:item/laser/beam",
+  "particle": "dke:item/laser/beam"
+ },
+ "elements": [
+  {
+   "from": [
+    8,
+    0,
+    4
+   ],
+   "to": [
+    8,
+    16,
+    12
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    8
+   ],
+   "to": [
+    12,
+    16,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    4
+   ],
+   "to": [
+    8,
+    16,
+    12
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    }
+   },
+   "rotation": {
+    "angle": 45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    4
+   ],
+   "to": [
+    8,
+    16,
+    12
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#b"
+    }
+   },
+   "rotation": {
+    "angle": -45,
+    "axis": "y",
+    "origin": [
+     8,
+     8,
+     8
+    ]
+   }
+  }
+ ]
+}

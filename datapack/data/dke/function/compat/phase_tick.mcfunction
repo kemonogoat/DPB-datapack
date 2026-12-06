@@ -88,5 +88,7 @@ execute as @e[type=minecraft:item_display,tag=dke.fdr.mc] at @s run function dke
 execute if score $ph dke.osl matches 1.. run function dke:osl/tick
 # Ultimate v207: FURIOUS DISK: tick del ataque, bloques de magma en vuelo y agujeros de lava que se regeneran / forzar: /function dke:force/furious_disk
 execute if score $ph dke.fdk matches 1.. run function dke:fdk/tick
+# Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: servidor / forzar: /function dke:force/eye_dash
+execute if score $on dke.edh matches 1 run function dke:edh/tick
 execute as @e[type=minecraft:block_display,tag=dke.fdk.m] at @s run function dke:fdk/m_tick
 execute as @e[type=minecraft:marker,tag=dke.fdk.rb] at @s run function dke:fdk/rb_tick

@@ -1,0 +1,14 @@
+# Ultimate v211: EYE DASH: rebote del ojo: deshace el paso vertical, vuelve hacia arriba con el 55 % y frena en horizontal (60 %); al tercer toque se detiene (2 rebotes) / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
+scoreboard players operation @s dke.fmy -= @s dke.fmvy
+execute store result entity @s Pos[1] double 0.01 run scoreboard players get @s dke.fmy
+scoreboard players operation @s dke.fmvy *= #m55 dke.edh
+scoreboard players operation @s dke.fmvy /= #100 dke.edh
+scoreboard players operation @s dke.fmvx *= #60 dke.edh
+scoreboard players operation @s dke.fmvx /= #100 dke.edh
+scoreboard players operation @s dke.fmvz *= #60 dke.edh
+scoreboard players operation @s dke.fmvz /= #100 dke.edh
+scoreboard players add @s dke.edh 1
+execute at @s run playsound minecraft:block.amethyst_block.hit hostile @a[distance=..64] ~ ~ ~ 2 0.6
+execute at @s run playsound minecraft:entity.ender_eye.death hostile @a[distance=..64] ~ ~ ~ 1 1.4
+execute at @s run particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.3 0.1 0.3 0.1 12 force @a[distance=..96]
+execute if score @s dke.edh matches 3.. at @s run function dke:edh/e_stop

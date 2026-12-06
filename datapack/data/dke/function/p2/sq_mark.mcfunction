@@ -34,3 +34,5 @@ execute if score $pk dke.sq matches 32 run scoreboard players set $ufdr dke.sq 1
 execute if score $pk dke.sq matches 33 run scoreboard players set $uosl dke.sq 1
 # Ultimate v207: FURIOUS DISK (id 34, interruptor $p2fdk dke.compat, usado $ufdk dke.sq) / ejecutor: global / forzar: /function dke:force/furious_disk
 execute if score $pk dke.sq matches 34 run scoreboard players set $ufdk dke.sq 1
+# Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / ejecutor: global / forzar: /function dke:force/eye_dash
+execute if score $pk dke.sq matches 35 run scoreboard players set $uedh dke.sq 1

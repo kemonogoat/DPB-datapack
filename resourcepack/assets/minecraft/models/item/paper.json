@@ -15,6 +15,24 @@
     "custom_model_data": 4210102
    },
    "model": "dke:item/ender_attacks/trilinear_ceiling"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4230001
+   },
+   "model": "dke:item/laser/origin"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4230002
+   },
+   "model": "dke:item/laser/beam"
+  },
+  {
+   "predicate": {
+    "custom_model_data": 4230003
+   },
+   "model": "dke:item/laser/impact"
   }
  ]
 }

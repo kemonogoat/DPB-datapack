@@ -1,0 +1,10 @@
+# Ultimate v211: EYE DASH (Prime, id 35): el dragon suelta un ojo de ender plano que cae con gravedad y rebota; el dragon queda ocupado 30 ticks ($eha) / ejecutor: dragon / forzar: /function dke:force/eye_dash
+function dke:edh/clean
+function dke:edh/k
+scoreboard players set $on dke.edh 1
+scoreboard players set $eha dke.edh 30
+summon minecraft:item_display ~ ~-1 ~ {Tags:["dke.edh.e"],item:{id:"minecraft:ender_eye",count:1},teleport_duration:1,view_range:8f,brightness:{sky:15,block:15},transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],scale:[1.6f,1.6f,1.6f],right_rotation:[0f,0f,0f,1f]}}
+execute as @e[type=minecraft:item_display,tag=dke.edh.e,limit=1] at @s positioned over motion_blocking_no_leaves if block ~ ~-1 ~ #minecraft:air at @p[gamemode=!spectator,gamemode=!creative] rotated ~ 0 run tp @e[type=minecraft:item_display,tag=dke.edh.e,limit=1] ^ ^14 ^8
+execute as @e[type=minecraft:item_display,tag=dke.edh.e,limit=1] at @s run function dke:edh/e_init
+playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 3 0.8
+playsound minecraft:entity.ender_eye.launch hostile @a[distance=..96] ~ ~ ~ 3 0.6

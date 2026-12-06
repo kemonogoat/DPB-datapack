@@ -804,6 +804,17 @@ scoreboard objectives add dke.fmvz dummy
 scoreboard objectives add dke.fdk dummy
 scoreboard players set $p2fdk dke.compat 1
 scoreboard players set $ufdk dke.sq 0
+# Ultimate v211: EYE DASH (id 35, interruptor $p2edh dke.compat, usado $uedh dke.sq) / forzar: /function dke:force/eye_dash
+scoreboard objectives add dke.edh dummy
+scoreboard objectives add dke.edht dummy
+scoreboard objectives add dke.edhl dummy
+scoreboard objectives add dke.edhi dummy
+scoreboard objectives add dke.edhk dummy
+scoreboard objectives add dke.edho dummy
+scoreboard players set $p2edh dke.compat 1
+scoreboard players set $uedh dke.sq 0
+function dke:edh/k
+function dke:edh/tbl
 scoreboard players set $2 dke.fdk 2
 scoreboard players set $3 dke.fdk 3
 scoreboard players set $4 dke.fdk 4
