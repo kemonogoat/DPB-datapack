@@ -457,8 +457,6 @@ scoreboard players set $p2ev dke.compat 1
 
 # v211: CRYSTAL RAID, BILINEAR BOUNCING, TRI-LINEAR BOUNCING
 scoreboard objectives add dke.cr dummy
-# Ultimate v221: constante $4 dke.cr (ritmo de los efectos del mod en cr/*)
-scoreboard players set $4 dke.cr 4
 scoreboard objectives add dke.crk dummy
 scoreboard objectives add dke.crd dummy
 scoreboard objectives add dke.crp dummy
