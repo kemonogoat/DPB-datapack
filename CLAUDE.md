@@ -101,6 +101,7 @@
 ## Estado actual (para seguir en otra conversacion)
 - Ultima version: **Ultimate v235** (todo en el PR #1, rama `ultimate-v126` de `kemonogoat/DPB-datapack`; clon de trabajo en el scratchpad `repo/`, si se borro volver a clonar).
 - Desde v138 la rama incluye `main` (renombrado del otro colaborador): en GitHub los packs se llaman **DPB-datapack** / **DPB-resources** (`build.sh` crea `DPB-datapack.zip` y `DPB-resources.zip`). Las carpetas locales siguen siendo `Dragon Prime Battle` y `EPB Resources`. Antes de cada push, `git fetch` y juntar `origin/main` si tiene commits nuevos.
+- Codigo del mod DPB AI en el repo: `mod_dpb_ai/` (desde v235; al cambiar el mod, `rsync` de `kit/mod_dpb_ai` sin `build`, `.gradle`, `runs`).
 - Al publicar: `rsync` del datapack a `datapack/` y, si cambian sonidos o modelos, de `EPB Resources` a `resourcepack/`; commit como Alined-henaid y push a la misma rama.
 - **SOUL DRILL** (`dke:sd/*`, id 31 en `p2/sq_pick`, `$p2sd dke.compat`, `$usdr dke.sq` (v138; `$usd` es de SUPER DIVE), forzar `dke:force/soul_drill`):
   - fases `$ph dke.sd`: 1 esfera vuela de la boca (`sd/orb_fly`) -> 4 los 81 bloques llegan de 24 bloques y se juntan (`sd/form`, `form_push`, 24 ticks) -> 2 cae a 75 grados (`sd/fall`) -> 3 taladra 400 ticks y se hunde hasta desaparecer (`sd/drill`);
