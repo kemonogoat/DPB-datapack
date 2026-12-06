@@ -1,0 +1,212 @@
+package dpb.ai;
+
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.FloatArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.coordinates.Vec3Argument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+/**
+ * Efectos visuales al estilo Fancy VFX (renderizados por el mod en el cliente, sin particulas vanilla):
+ * /dpbvfx trail <entidades> <color> <ancho> <largo> <orbe>   estela brillante pegada a la entidad (+ orbe de luz en la cabeza)
+ * /dpbvfx untrail <entidades>
+ * /dpbvfx beam <desde> <hasta> <color> <ancho> <vida>
+ * /dpbvfx beamto <desde> <entidad> <color> <ancho> <vida>     rayo hasta la posicion de una entidad (p. ej. un marcador)
+ * /dpbvfx shells <pos> <color> <cantidad> <velocidad> <vida>   casquillos rectangulares que salen despedidos, caen, rebotan en el suelo y desaparecen
+ * /dpbvfx sprite <pos> <textura> <color> <fotogramas> <tam_ini> <tam_fin> <vida> <modo>
+ *     textura = assets/dpb_ai/textures/vfx/<textura>.png (fotogramas en tira vertical, puede venir del resourcepack);
+ *     modo: face (de cara a la camara), flat (plano en el suelo), face_alpha / flat_alpha (mezcla normal en vez de aditiva),
+ *     dir / dir_alpha (2.3.0: fijo en el mundo, perpendicular al giro del ejecutor y de cara a quien lo mira de frente; giro al azar)
+ * /dpbvfx impact <pos> <color> <tamano> <vida>    (2.4.0) impacto 3D: rayos gruesos que se estrechan, en cono contra el giro
+ *     del ejecutor (hacia quien dispara) + rayitas que salen despedidas; se ve desde cualquier lado
+ * /dpbvfx muzzle <pos> <color> <tamano> <vida>    (2.5.0) fogonazo 3D de arma: lenguas de fuego en cono hacia el giro del ejecutor
+ * /dpbvfx comet <entidad> <tamano>                (2.5.0; 2.6.0: textura de gota drop/drop_head) bola de fuego + humo negro + rayitas; se quita sola al morir la entidad
+ * /dpbvfx blastwave <pos> <tamano>                (2.5.0) explosion: destello plano, 3 ondas, bolitas, humo negro, chispas, llamitas en el suelo
+ * /dpbvfx snowto <desde> <entidad> <cantidad> <vida>   (3.0.0) bolitas de nieve pixeladas que caen despacio a lo largo de un rayo
+ * /dpbvfx aura <entidades> <textura> <color> <tamano> <vida>   (3.1.0) aura animada (textura en tira, suave) que sigue a la entidad
+ * /dpbvfx sonic <entidades> <tamano>          (3.1.0) proyectil sonoro: bola cian pixelada + linea blanca + ondas sculk
+ * /dpbvfx sonicburst <pos> <tamano>           (3.1.0) estrella cian + ondas + rayitas (disparo e impacto de SONIC)
+ * /dpbvfx snowfall <entidades> <vida>         (3.1.0) nevada suave que cae debajo de la entidad
+ * /dpbvfx flash <pos> <color> <tamano> <vida>
+ * /dpbvfx ring <pos> <color> <tamano> <vida>
+ * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
+ * /dpbvfx sparks <pos> <color> <cantidad> <velocidad> <vida>
+ * /dpbvfx burst <pos> <color> <tamano>                        explosion: destello + anillo + humo + chispas
+ * color: hex RRGGBB (con o sin #). vida y largo en ticks.
+ */
+public final class VfxCommand {
+    private static final SimpleCommandExceptionType BAD_COLOR = new SimpleCommandExceptionType(Component.literal("dpbvfx: color hex RRGGBB"));
+
+    private VfxCommand() {}
+
+    private static RequiredArgumentBuilder<CommandSourceStack, String> color() { return Commands.argument("color", StringArgumentType.word()); }
+    private static RequiredArgumentBuilder<CommandSourceStack, Float> f(String n) { return Commands.argument(n, FloatArgumentType.floatArg(0, 512)); }
+    private static RequiredArgumentBuilder<CommandSourceStack, Integer> i(String n) { return Commands.argument(n, IntegerArgumentType.integer(0, 2000)); }
+
+    public static void register(CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("dpbvfx").requires(s -> s.hasPermission(2))
+            .then(Commands.literal("trail").then(Commands.argument("targets", EntityArgument.entities())
+                .then(color().then(f("width").then(i("length").then(f("orb").executes(c -> {
+                    int n = 0;
+                    for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                        send(c, e.position(), new VfxPayload(VfxPayload.TRAIL, e.getId(), 0, 0, 0, 0, 0, 0, col(c),
+                                FloatArgumentType.getFloat(c, "width"), Math.min(80, IntegerArgumentType.getInteger(c, "length")), 0,
+                                FloatArgumentType.getFloat(c, "orb")), true);
+                        n++;
+                    }
+                    return n;
+                })))))))
+            .then(Commands.literal("untrail").then(Commands.argument("targets", EntityArgument.entities()).executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    send(c, e.position(), new VfxPayload(VfxPayload.UNTRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), true);
+                    n++;
+                }
+                return n;
+            })))
+            .then(Commands.literal("beam").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false))
+                .then(color().then(f("width").then(i("life").executes(c -> {
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+                    return send(c, a, new VfxPayload(VfxPayload.BEAM, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c),
+                            FloatArgumentType.getFloat(c, "width"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+                })))))))
+            .then(Commands.literal("beamto").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("target", EntityArgument.entity())
+                .then(color().then(f("width").then(i("life").executes(c -> {
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = EntityArgument.getEntity(c, "target").position();
+                    return send(c, a, new VfxPayload(VfxPayload.BEAM, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c),
+                            FloatArgumentType.getFloat(c, "width"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+                })))))))
+            .then(Commands.literal("snowto").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("target", EntityArgument.entity())
+                .then(i("count").then(i("life").executes(c -> {
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = EntityArgument.getEntity(c, "target").position();
+                    return send(c, a, new VfxPayload(VfxPayload.SNOW, 0, a.x, a.y, a.z, b.x, b.y, b.z, 0xFFFFFF, 1f,
+                            IntegerArgumentType.getInteger(c, "life"), Math.min(300, IntegerArgumentType.getInteger(c, "count")), 0f), false);
+                }))))))
+            .then(Commands.literal("muzzle").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                Vec3 dv = Vec3.directionFromRotation(c.getSource().getRotation());
+                return send(c, p, new VfxPayload(VfxPayload.MUZZLE, 0, p.x, p.y, p.z, dv.x, dv.y, dv.z, col(c),
+                        FloatArgumentType.getFloat(c, "size"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+            }))))))
+            .then(Commands.literal("comet").then(Commands.argument("targets", EntityArgument.entities()).then(f("size").executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    send(c, e.position(), new VfxPayload(VfxPayload.COMET, e.getId(), 0, 0, 0, 0, 0, 0, 0xFF8A1A,
+                            FloatArgumentType.getFloat(c, "size"), 7, 0, 0), true);
+                    n++;
+                }
+                return n;
+            }))))
+            .then(Commands.literal("aura").then(Commands.argument("targets", EntityArgument.entities()).then(Commands.argument("tex", StringArgumentType.word())
+                .then(color().then(f("size").then(i("life").executes(c -> {
+                    int n = 0;
+                    for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                        send(c, e.position(), new VfxPayload(VfxPayload.AURA, e.getId(), 0, 0, 0, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"),
+                                IntegerArgumentType.getInteger(c, "life"), 0, 0, 0f, StringArgumentType.getString(c, "tex")), true);
+                        n++;
+                    }
+                    return n;
+                })))))))
+            .then(Commands.literal("sonic").then(Commands.argument("targets", EntityArgument.entities()).then(f("size").executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    send(c, e.position(), new VfxPayload(VfxPayload.SONIC, e.getId(), 0, 0, 0, 0, 0, 0, 0x4FF0E0, FloatArgumentType.getFloat(c, "size"), 6, 0, 0), true);
+                    n++;
+                }
+                return n;
+            }))))
+            .then(Commands.literal("sonicburst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("size").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.SONICBURST, 0, p.x, p.y, p.z, 0, 0, 0, 0x4FF0E0, FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);
+            }))))
+            .then(Commands.literal("snowfall").then(Commands.argument("targets", EntityArgument.entities()).then(i("life").executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    send(c, e.position(), new VfxPayload(VfxPayload.SNOWFALL, e.getId(), 0, 0, 0, 0, 0, 0, 0xFFFFFF, 1f, IntegerArgumentType.getInteger(c, "life"), 0, 0), true);
+                    n++;
+                }
+                return n;
+            }))))
+            .then(Commands.literal("blastwave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("size").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.BLASTWAVE, 0, p.x, p.y, p.z, 0, 0, 0, 0xFF8A1A,
+                        FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);
+            }))))
+            .then(Commands.literal("impact").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                Vec3 dv = Vec3.directionFromRotation(c.getSource().getRotation());
+                return send(c, p, new VfxPayload(VfxPayload.IMPACT, 0, p.x, p.y, p.z, dv.x, dv.y, dv.z, col(c),
+                        FloatArgumentType.getFloat(c, "size"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+            }))))))
+            .then(Commands.literal("sprite").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("tex", StringArgumentType.word())
+                .then(color().then(i("frames").then(f("from").then(f("to").then(i("life").then(Commands.argument("mode", StringArgumentType.word()).executes(c -> {
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    String mode = StringArgumentType.getString(c, "mode");
+                    int m = switch (mode) { case "flat" -> 1; case "face_alpha" -> 2; case "flat_alpha" -> 3; case "dir" -> 4; case "dir_alpha" -> 5; default -> 0; };
+                    Vec3 dv = Vec3.directionFromRotation(c.getSource().getRotation());
+                    String tex = StringArgumentType.getString(c, "tex").toLowerCase(java.util.Locale.ROOT).replaceAll("[^a-z0-9_]", "");
+                    return send(c, p, new VfxPayload(VfxPayload.SPRITE, 0, p.x, p.y, p.z, dv.x, dv.y, dv.z, col(c), FloatArgumentType.getFloat(c, "from"),
+                            IntegerArgumentType.getInteger(c, "life"), Math.max(1, IntegerArgumentType.getInteger(c, "frames")), m,
+                            FloatArgumentType.getFloat(c, "to"), tex), false);
+                }))))))))))
+            .then(Commands.literal("shells").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(i("count").then(f("speed").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.SHELLS, 0, p.x, p.y, p.z, 0, 0, 0, col(c), 0,
+                        IntegerArgumentType.getInteger(c, "life"), IntegerArgumentType.getInteger(c, "count"), FloatArgumentType.getFloat(c, "speed")), false);
+            })))))))
+            .then(simple("flash", VfxPayload.FLASH))
+            .then(simple("ring", VfxPayload.RING))
+            .then(Commands.literal("smoke").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("count").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.SMOKE, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"),
+                        IntegerArgumentType.getInteger(c, "life"), Math.min(200, IntegerArgumentType.getInteger(c, "count")), 0), false);
+            })))))))
+            .then(Commands.literal("sparks").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(i("count").then(f("speed").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.SPARKS, 0, p.x, p.y, p.z, 0, 0, 0, col(c), 1f,
+                        IntegerArgumentType.getInteger(c, "life"), Math.min(300, IntegerArgumentType.getInteger(c, "count")), FloatArgumentType.getFloat(c, "speed")), false);
+            })))))))
+            .then(Commands.literal("burst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.BURST, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);
+            }))))));
+    }
+
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> simple(String name, int kind) {
+        return Commands.literal(name).then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").executes(c -> {
+            Vec3 p = Vec3Argument.getVec3(c, "pos");
+            return send(c, p, new VfxPayload(kind, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"),
+                    IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+        })))));
+    }
+
+    private static int col(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        String s = StringArgumentType.getString(c, "color");
+        if (s.startsWith("#")) s = s.substring(1);
+        try {
+            if (s.length() != 6) throw BAD_COLOR.create();
+            return Integer.parseInt(s, 16);
+        } catch (NumberFormatException e) {
+            throw BAD_COLOR.create();
+        }
+    }
+
+    private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {
+        ServerLevel level = c.getSource().getLevel();
+        if (wholeLevel) PacketDistributor.sendToPlayersInDimension(level, p);
+        else PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 256, p);
+        return 1;
+    }
+}

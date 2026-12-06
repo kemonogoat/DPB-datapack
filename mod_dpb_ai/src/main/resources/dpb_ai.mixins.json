@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dpb.ai.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["BlazeNoSmokeMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

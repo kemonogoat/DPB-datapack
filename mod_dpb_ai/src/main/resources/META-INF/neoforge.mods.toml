@@ -1,0 +1,23 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved"
+
+[[mods]]
+    modId="dpb_ai"
+    version="${version}"
+    displayName="DPB AI"
+    authors="Alined-henaid"
+    description="Natural flight AI for the Chimera Blaze boss of the Dragon Prime Battle datapack. Controlled from the datapack with /dpbai."
+
+[[dependencies.dpb_ai]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.0.0,)"
+
+[[dependencies.dpb_ai]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21,1.22)"
+
+[[mixins]]
+    config="dpb_ai.mixins.json"
