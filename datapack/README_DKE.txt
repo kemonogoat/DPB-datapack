@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v212 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v213 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v213]
+- EYE DASH estilo spin dash de Sonic Adventure: el ojo cae donde el jugador y ya no avanza (rebotes solo hacia arriba). Mientras carga, la obsidiana brilla cambiando de color (arcoiris), particulas que vuelan hacia la rueda (mas al final) y polvo y chispas detras. La rueda choca tambien con jugadores en creativo (se parte igual).
+  Probar: /function dke:force/eye_dash
 
 [Ultimate v212]
 - EYE DASH arreglado: ya no desaparece al forzarlo fuera de Prime (solo se limpia si no hay dragon). El ojo se lanza hacia el jugador mas cercano en parabola y cae bajo el (edh/e_sim); tras cada rebote frena mas (35 %) para quedarse cerca. Apunta y marca tambien a jugadores en creativo (el dano no les afecta).
@@ -16,7 +20,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v209]
 - Arreglo: fdr/boom (FURIOUS DRILL), cpn/jk_boom (a25 bebe jinete) y f1/tnt_boom (TNT) no cargaban: 'damage @a[...]' solo acepta un objetivo. Ahora 'execute as @a[...] run damage @s'.
   Probar: /reload y /function dke:force/furious_drill, /function dke:force/cp/a25
-
-[Ultimate v208]
-- FURIOUS DISK: las lineas solo aparecen cuando los 3 discos estan cortando su torre a la vez; el disco que llega antes ya corta (chispas y sierra) mientras espera a los otros (fdk/wait_cut).
-  Probar: /function dke:force/furious_disk
