@@ -1,5 +1,9 @@
-Dragon Prime Battle - Ultimate v208 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v209 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v209]
+- Arreglo: fdr/boom (FURIOUS DRILL), cpn/jk_boom (a25 bebe jinete) y f1/tnt_boom (TNT) no cargaban: 'damage @a[...]' solo acepta un objetivo. Ahora 'execute as @a[...] run damage @s'.
+  Probar: /reload y /function dke:force/furious_drill, /function dke:force/cp/a25
 
 [Ultimate v208]
 - FURIOUS DISK: las lineas solo aparecen cuando los 3 discos estan cortando su torre a la vez; el disco que llega antes ya corta (chispas y sierra) mientras espera a los otros (fdk/wait_cut).
@@ -19,8 +23,3 @@ LOG DE CAMBIOS (ultimos 5)
 - OBSIDIAN SLASH se llama ahora OBSIDIAN DISK (probar: /function dke:force/obsidian_disk; funciones siguen en dke:osl/*).
 - Invocacion: el disco nace donde vuela el dragon y baja recto al suelo (osl/p_sum, marcador dke.osl.ds); luego va a la torre mas cercana al jugador.
 - TRIANGULO: la primera torre es la punta A (dke.osl.a); las siguientes son las mas cercanas a 120 y 240 grados de A alrededor del centro, y vuelve a A (A-B-C-A, 4 paradas; osl/next). Cada salto sigue necesitando cruzar la linea en 30 s.
-
-[Ultimate v204]
-- OBSIDIAN DISK el triple de rapido: 9 bloques/s el primer viaje y 18 bloques/s entre torres (osl/p_mv).
-- FURIOUS DRILL: al acabar las 3 grietas guarda donde esta el jugador (marca roja en el suelo, fdr/rt_mark) y 3 s despues salta alli (antes punto al azar tras 4 s).
-  Probar: /function dke:force/obsidian_disk y /function dke:force/furious_drill
