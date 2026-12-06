@@ -1,5 +1,12 @@
-Dragon Prime Battle - Ultimate v232 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v233 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v233]
+- BLAZE BLAST: cola de la gota el doble de larga; 6 ondas cuadradas en la explosion (antes 3).
+- FIRE BLAZE: arreglo: el rayo acababa en los pies y no aplicaba el golpe ni el impacto (cr/ray llamaba a ray_end 0,9 mas abajo); ahora acaba en el pecho con impacto 3D + estrella 2D.
+- ICE BREEZE: bolitas de nieve pixeladas que caen despacio de la estela del disparo (/dpbvfx snowto).
+- Mod DPB AI 3.0.0 (todos lo instalan; quitar el 2.9.0).
+  Probar: /function dke:force/crystal_raid_mob_v {v:3}, {v:0} y {v:1}
 
 [Ultimate v232]
 - Explosion de BLAST: las 3 ondas expansivas son cuadrados perfectos de linea fina (alineados con los bloques, buena resolucion) que se expanden.
@@ -25,9 +32,3 @@ LOG DE CAMBIOS (ultimos 5)
 - FIRE BLAZE: el impacto se abre mas (de frente se ve como una estrella de rayos) y sale 1 bloque delante del pecho.
 - Mod DPB AI 2.6.0 (todos lo instalan; quitar el 2.5.0).
   Probar: /function dke:force/crystal_raid_mob_v {v:3} y {v:0}
-
-[Ultimate v228]
-- BLAZE BLAST: cada disparo saca un fogonazo 3D de arma en el blaze; el proyectil ya no es una carga ignea: es una bola de fuego por capas (naranja, amarillo, blanco, punto oscuro) con cola de fuego, humo negro y rayitas finas en la estela.
-- La explosion en el jugador (5 impactos) ya no usa un creeper: destello blanco, 3 ondas que se abren (blanca, amarilla, naranja), bolitas, humo negro que sube, chispas amarillas y llamitas en el suelo (solo visuales). Dano por franjas parecido al del creeper (40 en el centro, hasta 6 bloques), sin romper bloques.
-- Mod DPB AI 2.5.0 (todos lo instalan; quitar el 2.4.0): /dpbvfx muzzle, comet, blastwave; textura flame.
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
