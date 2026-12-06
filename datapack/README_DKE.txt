@@ -1,5 +1,12 @@
-Dragon Prime Battle - Ultimate v226 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v227 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v227]
+- FIRE BLAZE: el impacto ahora es 3D (rayos amarillos gruesos que se estrechan y se abren en cono desde el pecho hacia el blaze, con rayitas que salen despedidas); se ve desde cualquier lado.
+- El rayo de fuego ya no atraviesa al jugador: termina donde impacta (si falla sigue 100 bloques). Tambien en Chimera y en los demas que usan el mismo rayo.
+- ICE BREEZE: arreglado: no se veia el rayo del rebote (segundo tramo desde la esfera).
+- Mod DPB AI 2.4.0 (todos lo instalan; quitar el 2.3.0): /dpbvfx impact <pos> <color> <tamano> <vida>.
+  Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
 
 [Ultimate v226]
 - FIRE BLAZE: al dar al jugador sale un impacto propio (punta con rayos amarillos que se abren hacia atras). ICE BREEZE: al dar sale un copo de nieve azul. Los impactos quedan fijos de cara al blaze, delante del jugador: solo se ven si miras hacia el disparo (no se pegan a la camara).
@@ -20,7 +27,3 @@ LOG DE CAMBIOS (ultimos 5)
 [Ultimate v223]
 - CRYSTAL RAID ICE BREEZE: si el disparo no impacta se ve claramente la esfera donde se detiene (destello grande + anillo azul al pararse, orbe azul con nucleo blanco continuo durante 1 s) y de ahi se vuelve a disparar; el rayo dura menos para que se note donde acaba.
   Probar: /function dke:force/crystal_raid_mob_v {v:1}
-
-[Ultimate v222]
-- NUEVO comando para reiniciar el End: borra Chimera Blaze (tambien si se quedo quieta e inmortal), todos los blazes/breezes de Crystal Raid y sus restos, y reinicia la isla (pilares, pincho, isla jardin; quita el dragon).
-  Probar: /function dke:force/end_reset
