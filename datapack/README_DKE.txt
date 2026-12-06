@@ -1,5 +1,10 @@
-Dragon Prime Battle - Ultimate v231 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v232 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v232]
+- Explosion de BLAST: las 3 ondas expansivas son cuadrados perfectos de linea fina (alineados con los bloques, buena resolucion) que se expanden.
+- Mod DPB AI 2.9.0 (todos lo instalan; quitar el 2.8.0). Solo cambia el mod.
+  Probar: /function dke:force/crystal_raid_mob_v {v:3}
 
 [Ultimate v231]
 - BLAZE BLAST: humo negro 75 % menos opaco; el humo ya no tapa la gota del proyectil (se dibuja debajo y nace mas atras).
@@ -26,10 +31,3 @@ LOG DE CAMBIOS (ultimos 5)
 - La explosion en el jugador (5 impactos) ya no usa un creeper: destello blanco, 3 ondas que se abren (blanca, amarilla, naranja), bolitas, humo negro que sube, chispas amarillas y llamitas en el suelo (solo visuales). Dano por franjas parecido al del creeper (40 en el centro, hasta 6 bloques), sin romper bloques.
 - Mod DPB AI 2.5.0 (todos lo instalan; quitar el 2.4.0): /dpbvfx muzzle, comet, blastwave; textura flame.
   Probar: /function dke:force/crystal_raid_mob_v {v:3}
-
-[Ultimate v227]
-- FIRE BLAZE: el impacto ahora es 3D (rayos amarillos gruesos que se estrechan y se abren en cono desde el pecho hacia el blaze, con rayitas que salen despedidas); se ve desde cualquier lado.
-- El rayo de fuego ya no atraviesa al jugador: termina donde impacta (si falla sigue 100 bloques). Tambien en Chimera y en los demas que usan el mismo rayo.
-- ICE BREEZE: arreglado: no se veia el rayo del rebote (segundo tramo desde la esfera).
-- Mod DPB AI 2.4.0 (todos lo instalan; quitar el 2.3.0): /dpbvfx impact <pos> <color> <tamano> <vida>.
-  Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
