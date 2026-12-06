@@ -1,5 +1,11 @@
-Dragon Prime Battle - Ultimate v230 (1.21.1 NeoForge)
+Dragon Prime Battle - Ultimate v231 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[Ultimate v231]
+- BLAZE BLAST: humo negro 75 % menos opaco; el humo ya no tapa la gota del proyectil (se dibuja debajo y nace mas atras).
+- Explosion de BLAST mas pixelada: destellos de disco pixelado, ondas hechas de cuadraditos, bolitas cuadradas, chispas en cadena de cuadraditos y llamitas de 16 px.
+- Mod DPB AI 2.8.0 (todos lo instalan; quitar el 2.7.0). Solo cambia el mod (datapack igual que v230).
+  Probar: /function dke:force/crystal_raid_mob_v {v:3}
 
 [Ultimate v230]
 - BLAZE BLAST (explosion): llamitas mas pequenas, humo negro mas grande y pixelado, el doble de rayitas y mas lejos, brasas pixeladas que suben, caen y rebotan en el suelo.
@@ -26,10 +32,4 @@ LOG DE CAMBIOS (ultimos 5)
 - El rayo de fuego ya no atraviesa al jugador: termina donde impacta (si falla sigue 100 bloques). Tambien en Chimera y en los demas que usan el mismo rayo.
 - ICE BREEZE: arreglado: no se veia el rayo del rebote (segundo tramo desde la esfera).
 - Mod DPB AI 2.4.0 (todos lo instalan; quitar el 2.3.0): /dpbvfx impact <pos> <color> <tamano> <vida>.
-  Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
-
-[Ultimate v226]
-- FIRE BLAZE: al dar al jugador sale un impacto propio (punta con rayos amarillos que se abren hacia atras). ICE BREEZE: al dar sale un copo de nieve azul. Los impactos quedan fijos de cara al blaze, delante del jugador: solo se ven si miras hacia el disparo (no se pegan a la camara).
-- ICE BREEZE: al disparar tiene los mismos efectos que el fire blaze pero en azul (onda expansiva, casquillo que rebota, chispas).
-- Mod DPB AI 2.3.0 (todos lo instalan; quitar el 2.2.0): /dpbvfx sprite ... modo dir / dir_alpha (plano fijo perpendicular al giro del ejecutor); texturas impact, snowflake, shockwave_ice.
   Probar: /function dke:force/crystal_raid_mob_v {v:0} y {v:1}
