@@ -16,6 +16,10 @@ execute if entity @e[type=minecraft:ender_dragon,limit=1] run scoreboard players
 execute if score $p1s dke.compat matches 1.. run scoreboard players set $idl dke.gate 0
 execute if score $pz dke.compat matches 1.. run scoreboard players set $idl dke.gate 0
 execute if score respawn_ender_dragon trueEnding_storage matches 0.. run scoreboard players set $idl dke.gate 0
+# Ultimate v224: los blazes/breezes de Crystal Raid, sus proyectiles y Chimera Blaze cuentan como pelea (sin dragon iban a 1 tick/s)
+execute if entity @e[tag=dke.cr.sh,limit=1] run scoreboard players set $idl dke.gate 0
+execute if entity @e[type=minecraft:marker,tag=dke.cr.ib,limit=1] run scoreboard players set $idl dke.gate 0
+execute if entity @e[type=minecraft:blaze,tag=dke.cb.boss,limit=1] run scoreboard players set $idl dke.gate 0
 execute if score $idl dke.gate matches 1202.. run scoreboard players set $idl dke.gate 1201
 scoreboard players set $run dke.gate 1
 execute if score $idl dke.gate matches 1201.. unless score 20tick trueEnding_clock matches 1 run scoreboard players set $run dke.gate 0
