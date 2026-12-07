@@ -3,7 +3,6 @@ package dpb.ai.dragon;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 
@@ -34,8 +33,9 @@ public final class ChaosRays {
         if (!freed) { ARCS.clear(); return; }
         RandomSource rnd = end.getRandom();
         java.util.Set<UUID> seen = new java.util.HashSet<>();
-        for (Entity e : end.getAllEntities()) {
-            if (!(e instanceof Display.ItemDisplay) || !e.getTags().contains("dke.hazard") || e.getTags().contains("dke.hzg")) continue;
+        // solo los item_display de rayo (antes recorria todas las entidades del End cada tick)
+        for (Entity e : end.getEntities(net.minecraft.world.entity.EntityType.ITEM_DISPLAY,
+                x -> x.getTags().contains("dke.hazard") && !x.getTags().contains("dke.hzg"))) {
             seen.add(e.getUUID());
             Arc a = ARCS.get(e.getUUID());
             if (a == null) {

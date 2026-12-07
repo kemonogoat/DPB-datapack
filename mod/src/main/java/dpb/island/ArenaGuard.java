@@ -98,12 +98,16 @@ public final class ArenaGuard {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (ObjectIterator<Long2ObjectOpenHashMap.Entry<Placed>> it = PLACED.long2ObjectEntrySet().fastIterator(); it.hasNext(); ) {
             Long2ObjectOpenHashMap.Entry<Placed> en = it.next();
-            if (en.getValue().expires() > now) continue;
+            Placed pl = en.getValue();
+            // el fastIterator reutiliza la entrada: tras it.remove() su valor puede ser null (crash 1.0.0). Leer antes.
+            if (pl == null) { it.remove(); continue; }
+            if (pl.expires() > now) continue;
+            long key = en.getLongKey();
             it.remove();
-            p.set(en.getLongKey());
+            p.set(key);
             if (!end.isLoaded(p)) continue;
             BlockState s = end.getBlockState(p);
-            if (!s.is(en.getValue().block())) continue;
+            if (!s.is(pl.block())) continue;
             end.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
             end.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX() + .5, p.getY() + .5, p.getZ() + .5, 8, .3, .3, .3, .05);
             if (end.random.nextInt(3) == 0) end.playSound(null, p, SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.BLOCKS, 0.4f, 1.6f);

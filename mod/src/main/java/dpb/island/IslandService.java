@@ -42,6 +42,7 @@ public final class IslandService {
             CenterSpike.place(end, portal(), false);
         }
         // pilares viejos fuera ya; los nuevos (enteros) y la llegada se ponen cuando el relieve este listo (Garden)
+        TowerBloom.cancel();
         Pillars.clearAll(end, true);
         Scores.set(end.getServer(), "$init", "dke.isl", 4);
         Garden.start(end, Garden.Mode.RESET, true);
@@ -52,6 +53,7 @@ public final class IslandService {
 
     /** Final de la invocacion (dke:si/finish): pilares rotos de YUNG con cristales y dragon nuevo del combate de vanilla. */
     public static void summon(ServerLevel end) {
+        TowerBloom.cancel();
         Pillars.clearAll(end, false);
         Pillars.placeAll(end, false);
         EndDragonFight fight = end.getDragonFight();

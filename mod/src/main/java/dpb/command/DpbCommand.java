@@ -64,6 +64,7 @@ public final class DpbCommand {
                         .then(Commands.literal("green").executes(c -> { Garden.start(end(c), Garden.Mode.GREEN, false); return 1; }))
                         .then(Commands.literal("barren").executes(c -> { Garden.start(end(c), Garden.Mode.BARREN, false); return 1; }))
                         .then(Commands.literal("sof").executes(c -> { Garden.setOfFools(end(c)); return 1; }))
+                        .then(Commands.literal("bloom").executes(c -> { dpb.island.TowerBloom.start(end(c)); return 1; }))
                         .then(Commands.literal("damage").then(Commands.argument("level", IntegerArgumentType.integer(1, 7))
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))

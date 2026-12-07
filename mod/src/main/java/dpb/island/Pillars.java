@@ -151,7 +151,8 @@ public final class Pillars {
 
     /**
      * Bloques marcadores de las estructuras de YUNG (sus BlockReplaceProcessor): naranja = obsidiana o llorosa (30 %),
-     * magenta = escombro (10 % llorosa, 10 % obsidiana, resto aire), morado = obsidiana. Mantiene el huevo del dragon.
+     * magenta = escombro (10 % llorosa, 10 % obsidiana, resto aire), morado = obsidiana. Quita los anillos de ladrillo
+     * de end stone. Mantiene el huevo del dragon.
      */
     private static final class YungBlocks extends StructureProcessor {
         static final YungBlocks INSTANCE = new YungBlocks();
@@ -168,6 +169,10 @@ public final class Pillars {
                 out = f < 0.1f ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : f < 0.2f ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.AIR.defaultBlockState();
             } else if (s.is(Blocks.PURPLE_CONCRETE)) {
                 out = Blocks.OBSIDIAN.defaultBlockState();
+            } else if (s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.END_STONE_BRICK_WALL) || s.is(Blocks.END_STONE_BRICK_SLAB)) {
+                // sin los anillos de ladrillo de YUNG alrededor de la torre (estorbaban a los ataques de las torres):
+                // por encima del suelo aire; bajo el suelo se queda lo que ya habia (end stone de la isla)
+                out = info.pos().getY() > IslandLayout.PILLAR_GROUND_Y ? Blocks.AIR.defaultBlockState() : level.getBlockState(info.pos());
             } else if (level.getBlockState(info.pos()).is(Blocks.DRAGON_EGG)) {
                 out = Blocks.DRAGON_EGG.defaultBlockState();
             }
@@ -224,7 +229,8 @@ public final class Pillars {
                 if (dx * dx + dz * dz > rad * rad + 1) continue;
                 for (int y = minY; y < 200; y++) {
                     p.set(cx + dx, y, cz + dz);
-                    if (!isPillarJunk(end.getBlockState(p))) continue;
+                    BlockState s = end.getBlockState(p);
+                    if (!isPillarJunk(s) && !TowerBloom.isBloom(s)) continue;
                     end.setBlock(p, y <= gref && y > gref - 30 ? Blocks.END_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2 | 16);
                 }
             }

@@ -462,7 +462,7 @@ final class GardenFeatures {
         }
     }
 
-    private static void crystalCluster(ServerLevel l, BlockPos c, RandomSource r, Palette pal, double size) {
+    static void crystalCluster(ServerLevel l, BlockPos c, RandomSource r, Palette pal, double size) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int n = 3 + r.nextInt(4);
         for (int i = 0; i < n; i++) {

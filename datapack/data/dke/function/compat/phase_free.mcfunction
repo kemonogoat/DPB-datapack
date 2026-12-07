@@ -4,3 +4,5 @@ data modify entity @s DragonPhase set value 0
 execute if predicate dke:chance40 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.ender_dragon.growl hostile @s ~ ~ ~ 2.5 0.7
 particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force
 function dke:p1s/free
+# DPB mod 1.0: las torres se corrompen: vetas de obsidiana llorosa, cristales de colores que salen de ellas y campo de cristales alrededor (Java: dpb.island.TowerBloom) / ejecutor: dragon / forzar: /dpbhook island bloom
+dpbhook island bloom
