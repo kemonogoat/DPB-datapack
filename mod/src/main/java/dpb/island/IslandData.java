@@ -13,15 +13,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): donde esta el portal, el rio, los estanques
+ * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): la llegada, el rio, los estanques
  * y los adornos, para poder quitarlos (Chaos Prison) y volver a ponerlos igual (al morir el dragon).
  */
 public final class IslandData extends SavedData {
     private static final String NAME = "dpb_island";
     private static final Factory<IslandData> FACTORY = new Factory<>(IslandData::new, IslandData::load);
 
-    /** Nivel del portal central (el anillo de portal); Integer.MIN_VALUE si aun no se ha construido. */
-    public int portalY = Integer.MIN_VALUE;
     /** El jardin esta verde (pasto) o yermo (end stone). */
     public boolean green = false;
     /** Semilla del rio (se redibuja igual al volver el pasto); 0 = sin rio. */
@@ -30,8 +28,9 @@ public final class IslandData extends SavedData {
     public final List<BlockPos> ponds = new ArrayList<>();
     /** Adornos: farolas y bancos. */
     public final List<Decor> decor = new ArrayList<>();
-    /** Altura de la plataforma de llegada (ArrivalPlatform); Integer.MIN_VALUE = sin construir. */
-    public int arrivalY = Integer.MIN_VALUE;
+    /** Version de la llegada construida (ArrivalPlatform.VERSION; 0 = sin construir) y x donde la escalera toca la isla. */
+    public int arrival = 0;
+    public int stairEndX = 100;
     /** Bloques de agua del rio y de los estanques (para el cristal azul de Set of Fools). */
     public long[] water = new long[0];
 
@@ -45,7 +44,6 @@ public final class IslandData extends SavedData {
 
     private static IslandData load(CompoundTag tag, HolderLookup.Provider registries) {
         IslandData d = new IslandData();
-        if (tag.contains("portalY")) d.portalY = tag.getInt("portalY");
         d.green = tag.getBoolean("green");
         d.riverSeed = tag.getLong("riverSeed");
         for (long l : tag.getLongArray("ponds")) d.ponds.add(BlockPos.of(l));
@@ -55,13 +53,13 @@ public final class IslandData extends SavedData {
             d.decor.add(new Decor(c.getInt("k"), BlockPos.of(c.getLong("p"))));
         }
         d.water = tag.getLongArray("water");
-        if (tag.contains("arrivalY")) d.arrivalY = tag.getInt("arrivalY");
+        d.arrival = tag.getInt("arrival");
+        if (tag.contains("stairEndX")) d.stairEndX = tag.getInt("stairEndX");
         return d;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
-        tag.putInt("portalY", portalY);
         tag.putBoolean("green", green);
         tag.putLong("riverSeed", riverSeed);
         tag.put("ponds", new LongArrayTag(ponds.stream().mapToLong(BlockPos::asLong).toArray()));
@@ -74,11 +72,8 @@ public final class IslandData extends SavedData {
         }
         tag.put("decor", dl);
         tag.put("water", new LongArrayTag(water));
-        tag.putInt("arrivalY", arrivalY);
+        tag.putInt("arrival", arrival);
+        tag.putInt("stairEndX", stairEndX);
         return tag;
-    }
-
-    public boolean hasPortal() {
-        return portalY != Integer.MIN_VALUE;
     }
 }

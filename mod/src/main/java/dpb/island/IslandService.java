@@ -27,7 +27,7 @@ public final class IslandService {
 
     /**
      * Reinicio completo (dke:isl/reset, force/end_reset y la primera entrada al End): quita el dragon, deja el combate
-     * listo para la invocacion, pone pilares sin cristales y el pincho con el portal apagado, y rehace el jardin.
+     * listo para la invocacion, pone el pincho con el portal apagado y rehace relieve, pilares enteros, llegada y jardin (Garden RESET).
      */
     public static void reset(ServerLevel end) {
         for (EnderDragon d : new ArrayList<>(end.getDragons())) d.discard();
@@ -39,11 +39,10 @@ public final class IslandService {
             acc.dpb$setPreviouslyKilled(false);
             acc.dpb$spawnExitPortal(false);
         } else {
-            CenterSpike.place(end, portal(end), false);
+            CenterSpike.place(end, portal(), false);
         }
-        Pillars.clearAll(end);
-        Pillars.rebuildAll(end, false);
-        ArrivalPlatform.build(end);
+        // pilares viejos fuera ya; los nuevos (enteros) y la llegada se ponen cuando el relieve este listo (Garden)
+        Pillars.clearAll(end, true);
         Scores.set(end.getServer(), "$init", "dke.isl", 4);
         Garden.start(end, Garden.Mode.RESET, true);
         end.getServer().getPlayerList().broadcastSystemMessage(
@@ -51,10 +50,10 @@ public final class IslandService {
         Dpb.LOG.info("[DPB] isla reiniciada");
     }
 
-    /** Final de la invocacion (dke:si/finish): pilares con cristales y dragon nuevo del combate de vanilla. */
+    /** Final de la invocacion (dke:si/finish): pilares rotos de YUNG con cristales y dragon nuevo del combate de vanilla. */
     public static void summon(ServerLevel end) {
-        Pillars.clearAll(end);
-        Pillars.rebuildAll(end, true);
+        Pillars.clearAll(end, false);
+        Pillars.placeAll(end, false);
         EndDragonFight fight = end.getDragonFight();
         if (fight == null) return;
         EndDragonFightAccess acc = (EndDragonFightAccess) fight;
@@ -64,25 +63,15 @@ public final class IslandService {
         acc.dpb$createNewDragon();
     }
 
-    /** Nivel del portal: el guardado, el del combate o el suelo natural del centro. */
-    public static BlockPos portal(ServerLevel end) {
-        IslandData d = IslandData.get(end);
-        if (d.hasPortal()) return new BlockPos(0, d.portalY, 0);
-        EndDragonFight fight = end.getDragonFight();
-        if (fight != null) {
-            BlockPos p = ((EndDragonFightAccess) fight).dpb$portalLocation();
-            if (p != null) return p;
-        }
-        return new BlockPos(0, CenterSpike.findPortalY(end), 0);
+    /** Portal central: siempre en el centro a y64 (el relieve del reinicio deja el centro a esa altura). */
+    public static BlockPos portal() {
+        return new BlockPos(0, IslandLayout.CENTER_Y, 0);
     }
 
     /** Lo llama EndDragonFightMixin en vez del podio de vanilla. */
     public static BlockPos placeExitPortal(ServerLevel end, boolean active) {
-        BlockPos p = portal(end);
+        BlockPos p = portal();
         CenterSpike.place(end, p, active);
-        IslandData d = IslandData.get(end);
-        d.portalY = p.getY();
-        d.setDirty();
         return p;
     }
 }

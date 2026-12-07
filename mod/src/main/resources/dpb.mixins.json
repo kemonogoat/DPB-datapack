@@ -4,6 +4,7 @@
   "package": "dpb.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "BetterEndOptionsMixin",
     "BlazeNoSmokeMixin",
     "DragonHoldingPatternMixin",
     "DragonLandingApproachMixin",

@@ -80,6 +80,7 @@ public final class Garden {
         job.forceChunks(end, true);
         Scores.set(end.getServer(), "$st", OBJ, 1);
         IslandData d = IslandData.get(end);
+        ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) {
             for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
@@ -179,6 +180,7 @@ public final class Garden {
             this.first = first || mode == Mode.RESET;
             this.rnd = rnd;
             this.radius = mode == Mode.GREEN ? (float) IslandLayout.GARDEN_INNER : 4f;
+            if (mode == Mode.RESET) terrain = new Terrain();
             for (int i = 0; i < 30; i++) {
                 double a = rnd.nextDouble() * Math.PI * 2, r = 10 + rnd.nextDouble() * 115;
                 light.add(new double[]{Math.cos(a) * r, Math.sin(a) * r});
@@ -198,11 +200,10 @@ public final class Garden {
         boolean tick(ServerLevel l) {
             if (wait > 0) { wait--; return false; }
             if (idx < COLS.length) {
-                if (mode == Mode.RESET) {
+                if (effective() == Mode.RESET) {
                     int end = Math.min(COLS.length, idx + RESET_COLUMNS_PER_TICK);
                     for (; idx < end; idx++) column(l, idx);
-                    // la limpieza del reinicio sigue con una pasada rapida de pasto (como un GREEN de primera vez)
-                    if (idx >= COLS.length && current == null) mode2Green();
+                    if (idx >= COLS.length) resetNext(l);
                     return false;
                 }
                 radius += 0.5f;
@@ -213,6 +214,23 @@ public final class Garden {
         }
 
         private Mode current;
+        /** Reinicio: 0 = limpiar y medir el suelo, 1 = dar forma al relieve. */
+        private int resetStage;
+        private Terrain terrain;
+
+        /** Fin de una pasada del reinicio: medir -> planear -> relieve -> pilares y llegada -> pasto. */
+        private void resetNext(ServerLevel l) {
+            if (resetStage == 0) {
+                terrain.plan(Pillars.spikes(l));
+                resetStage = 1;
+                idx = 0;
+                return;
+            }
+            terrain = null;
+            Pillars.placeAll(l, true);
+            ArrivalPlatform.build(l);
+            mode2Green();
+        }
 
         private void mode2Green() {
             current = Mode.GREEN;
@@ -229,8 +247,11 @@ public final class Garden {
             int x = COLS[i] >> 16, z = (short) COLS[i];
             switch (effective()) {
                 case GREEN -> { if (DIST[i] >= IslandLayout.GARDEN_INNER) green(l, x, z); }
-                case BARREN -> barren(l, x, z, true);
-                case RESET -> { clean(l, x, z); barren(l, x, z, false); }
+                case BARREN -> { clean(l, x, z); barren(l, x, z, true); }
+                case RESET -> {
+                    if (resetStage == 0) { clean(l, x, z); terrain.survey(l, x, z); }
+                    else { terrain.apply(l, x, z); barren(l, x, z, false); }
+                }
             }
         }
 
@@ -292,15 +313,15 @@ public final class Garden {
                     || s.is(Blocks.LIGHT_BLUE_WOOL) || s.is(Blocks.BLUE_STAINED_GLASS) || s.is(Blocks.WATER);
         }
 
-        /** Reinicio: troncos, raices, hojas, adornos y agua fuera de la columna (el agua dentro de la isla -> end stone). */
+        /** Troncos, raices colgantes, hojas, adornos y agua fuera de la columna (el agua dentro de la isla -> end stone). */
         private void clean(ServerLevel l, int x, int z) {
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
-            int min = l.getMinBuildHeight();
-            for (int y = min; y <= 120; y++) {
+            int top = Math.min(140, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
+            for (int y = 0; y <= top; y++) {
                 p.setY(y);
                 BlockState s = l.getBlockState(p);
                 if (s.isAir()) continue;
-                if (s.is(BlockTags.LOGS) || s.is(Blocks.HANGING_ROOTS) || (y >= 45 && (s.is(BlockTags.LEAVES) || GardenFeatures.isDecorBlock(s)))) {
+                if (s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(Blocks.HANGING_ROOTS) || GardenFeatures.isDecorBlock(s)) {
                     l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
                 } else if (s.is(Blocks.WATER)) {
                     l.setBlock(p, y >= 45 && s.getFluidState().isSource() ? Blocks.END_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2 | 16);

@@ -1,20 +1,29 @@
 package dpb.island;
 
 import com.google.common.collect.Lists;
+import dpb.core.Dpb;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.SpikeFeature.EndSpike;
-import net.minecraft.world.level.levelgen.feature.configurations.SpikeConfiguration;
+import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.phys.AABB;
 
 import java.util.Arrays;
@@ -23,16 +32,27 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.IntStream;
 
 /**
- * Los 10 pilares de obsidiana a radio {@link IslandLayout#PILLAR_RING}. Sustituyen a los de vanilla en TODO el juego
- * (generacion del mundo, cristales del combate, reaparicion): SpikeFeatureMixin devuelve {@link #spikesFor(long)}.
- * Alturas, grosores y jaulas de hierro siguen la regla de vanilla (misma variedad por semilla), solo cambia el radio.
+ * Los 10 pilares del End: las estructuras de YUNG's Better End Island (YUNGNICKYOUNG, LGPLv3; ficheros sin cambios en
+ * data/dpb/structure/yung) colocadas con la misma logica que su BetterSpikeFeature, pero en el anillo de radio
+ * {@link IslandLayout#PILLAR_RING}. Igual que en YUNG:
+ * <ul>
+ *   <li>isla tranquila (generacion y reinicio): pilar entero {@code pillar_initial_N}, sin cristal;</li>
+ *   <li>pelea (invocacion): pilar roto {@code pillar_broken_N} o con jaula {@code pillar_guarded_N} (20 %), con cristal;</li>
+ *   <li>la parte de abajo {@code pillar_bottom_N} atraviesa la isla; el giro de cada pilar es fijo por semilla.</li>
+ * </ul>
+ * SpikeFeatureMixin hace que vanilla (y BetterEnd) usen estos pilares en todo el juego.
  */
 public final class Pillars {
+    /** Altura de la pieza de arriba (YUNG sin BetterEnd: 60). La de abajo va 67 bloques mas abajo. */
+    public static final int TOP_Y = 60;
+    private static final int BOTTOM_OFFSET = 67;
     private static final ConcurrentHashMap<Long, List<EndSpike>> CACHE = new ConcurrentHashMap<>();
 
     private Pillars() {}
 
-    /** Misma tirada que SpikeFeature.SpikeCacheLoader, a radio 64. {@code key} = (semilla del mundo mezclada) & 65535. */
+    // ============================================================================================ posiciones
+
+    /** Misma tirada que vanilla/YUNG (alturas 76..103, grosor, jaulas) en el anillo de radio 64. */
     public static List<EndSpike> spikesFor(long key) {
         return CACHE.computeIfAbsent(key, k -> {
             IntArrayList order = Util.toShuffledList(IntStream.range(0, IslandLayout.PILLARS), RandomSource.create(k));
@@ -48,7 +68,6 @@ public final class Pillars {
         });
     }
 
-    /** Clave de cache igual que la de vanilla para este mundo. */
     public static long keyFor(long worldSeed) {
         return RandomSource.create(worldSeed).nextLong() & 65535L;
     }
@@ -57,81 +76,113 @@ public final class Pillars {
         return spikesFor(keyFor(end.getSeed()));
     }
 
-    // ------------------------------------------------------------------------------------------------ construir
+    /** Variante de YUNG 1..9 segun la altura del pilar. */
+    static int variant(EndSpike s) {
+        return Math.min(9, (s.getHeight() - 73) / 3);
+    }
 
-    /** Pone de nuevo los 10 pilares (con su decoracion); con {@code crystals} = false quita el cristal y el fuego de la punta. */
-    public static void rebuildAll(ServerLevel end, boolean crystals) {
+    /** Altura del cristal sobre {@link #TOP_Y} para cada variante (EndSpikeMixin de YUNG). */
+    static int crystalOffset(int variant) {
+        return switch (variant) {
+            case 8, 7, 6 -> 32;
+            case 5, 4 -> 27;
+            case 3 -> 26;
+            case 2, 1 -> 22;
+            default -> 38;
+        };
+    }
+
+    public static int crystalY(EndSpike s) {
+        return TOP_Y + crystalOffset(variant(s));
+    }
+
+    // ============================================================================================ colocar
+
+    /**
+     * Coloca un pilar. {@code calm} = pilar entero sin cristal; si no, roto/con jaula y con cristal (con
+     * {@code beamTarget} y {@code invulnerable} como pida el combate).
+     */
+    public static void place(ServerLevelAccessor level, RandomSource random, EndSpike s, boolean calm, BlockPos beamTarget, boolean invulnerable) {
+        int v = variant(s);
+        String type = calm ? "initial" : (random.nextFloat() < 0.2f ? "guarded" : "broken");
+        long seed = level instanceof WorldGenLevel w ? w.getSeed() : level.getLevel().getSeed();
+        Rotation rot = Rotation.getRandom(RandomSource.create(seed ^ s.getCenterX() ^ s.getCenterZ()));
+        BlockPos top = new BlockPos(s.getCenterX(), TOP_Y, s.getCenterZ());
+        if (!template(level, random, top, rot, "pillar_" + type + "_" + v)) return;
+        template(level, random, top.below(BOTTOM_OFFSET), rot, "pillar_bottom_" + v);
+        if (!calm) {
+            EndCrystal c = EntityType.END_CRYSTAL.create(level.getLevel());
+            if (c == null) return;
+            int cy = crystalY(s);
+            c.setBeamTarget(beamTarget);
+            c.setInvulnerable(invulnerable);
+            c.moveTo(s.getCenterX() + 0.5, cy, s.getCenterZ() + 0.5, random.nextFloat() * 360f, 0f);
+            level.addFreshEntity(c);
+            level.setBlock(new BlockPos(s.getCenterX(), cy - 1, s.getCenterZ()), Blocks.BEDROCK.defaultBlockState(), 3);
+        }
+    }
+
+    private static boolean template(ServerLevelAccessor level, RandomSource random, BlockPos center, Rotation rot, String name) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Dpb.MODID, "yung/" + name);
+        StructureTemplate t = level.getLevel().getStructureManager().get(id).orElse(null);
+        if (t == null) {
+            Dpb.LOG.error("[DPB] falta la estructura {}", id);
+            return false;
+        }
+        Vec3i size = t.getSize();
+        BlockPos corner = center.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+        StructurePlaceSettings set = new StructurePlaceSettings()
+                .addProcessor(YungBlocks.INSTANCE)
+                .setRotation(rot)
+                .setRotationPivot(new BlockPos(9, 0, 9))
+                .setLiquidSettings(LiquidSettings.IGNORE_WATERLOGGING);
+        t.placeInWorld(level, corner, center, set, random, 2);
+        return true;
+    }
+
+    /** Pone los 10 pilares (tras {@link #clearAll}). */
+    public static void placeAll(ServerLevel end, boolean calm) {
         RandomSource r = end.getRandom();
         for (EndSpike s : spikes(end)) {
-            BlockPos origin = new BlockPos(s.getCenterX(), 45, s.getCenterZ());
-            end.getChunk(origin); // carga el chunk del pilar
-            Feature.END_SPIKE.place(new SpikeConfiguration(false, List.of(s), null), end, end.getChunkSource().getGenerator(), r, origin);
-            if (!crystals) {
-                for (EndCrystal c : end.getEntitiesOfClass(EndCrystal.class, s.getTopBoundingBox())) c.discard();
-                BlockPos top = new BlockPos(s.getCenterX(), s.getHeight() + 1, s.getCenterZ());
-                if (end.getBlockState(top).is(Blocks.FIRE)) end.removeBlock(top, false);
-            }
+            end.getChunk(new BlockPos(s.getCenterX(), 0, s.getCenterZ()));
+            place(end, r, s, calm, null, false);
         }
     }
 
     /**
-     * Decoracion de un pilar recien puesto (generacion del mundo y reconstruccion): zocalo de ladrillo de end que sigue el
-     * suelo columna a columna, 4 postes de purpur con varas del End y vetas de obsidiana llorosa. Lo llama SpikeFeatureMixin.
+     * Bloques marcadores de las estructuras de YUNG (sus BlockReplaceProcessor): naranja = obsidiana o llorosa (30 %),
+     * magenta = escombro (10 % llorosa, 10 % obsidiana, resto aire), morado = obsidiana. Mantiene el huevo del dragon.
      */
-    public static void decorate(ServerLevelAccessor level, EndSpike s, RandomSource r) {
-        int cx = s.getCenterX(), cz = s.getCenterZ(), rad = s.getRadius(), top = s.getHeight();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        int reach = rad + 4;
-        for (int dx = -reach; dx <= reach; dx++) {
-            for (int dz = -reach; dz <= reach; dz++) {
-                double d = Math.sqrt(dx * dx + dz * dz);
-                if (d <= rad + 0.5 || d > rad + 2.5) continue;
-                int g = IslandLayout.groundY(level, cx + dx, cz + dz, top);
-                if (g == Integer.MIN_VALUE || g < top - 80) continue;
-                p.set(cx + dx, g, cz + dz);
-                level.setBlock(p, Blocks.END_STONE_BRICKS.defaultBlockState(), 2);
-                if (d <= rad + 1.5) {
-                    // zocalo: un bloque mas alto pegado al pilar
-                    p.setY(g + 1);
-                    if (IslandLayout.isSoft(level.getBlockState(p))) level.setBlock(p, Blocks.END_STONE_BRICKS.defaultBlockState(), 2);
-                }
-                p.setY(g + 1);
-                if (d > rad + 1.5 && IslandLayout.isSoft(level.getBlockState(p)) && r.nextInt(5) == 0) {
-                    level.setBlock(p, Blocks.END_STONE_BRICK_SLAB.defaultBlockState(), 2);
-                }
+    private static final class YungBlocks extends StructureProcessor {
+        static final YungBlocks INSTANCE = new YungBlocks();
+
+        @Override
+        public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos a, BlockPos b,
+                StructureTemplate.StructureBlockInfo local, StructureTemplate.StructureBlockInfo info, StructurePlaceSettings settings) {
+            BlockState s = info.state();
+            BlockState out = null;
+            if (s.is(Blocks.ORANGE_TERRACOTTA)) {
+                out = settings.getRandom(info.pos()).nextFloat() < 0.3f ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : Blocks.OBSIDIAN.defaultBlockState();
+            } else if (s.is(Blocks.MAGENTA_TERRACOTTA)) {
+                float f = settings.getRandom(info.pos()).nextFloat();
+                out = f < 0.1f ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : f < 0.2f ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.AIR.defaultBlockState();
+            } else if (s.is(Blocks.PURPLE_CONCRETE)) {
+                out = Blocks.OBSIDIAN.defaultBlockState();
+            } else if (level.getBlockState(info.pos()).is(Blocks.DRAGON_EGG)) {
+                out = Blocks.DRAGON_EGG.defaultBlockState();
             }
+            return out == null ? info : new StructureTemplate.StructureBlockInfo(info.pos(), out, info.nbt());
         }
-        // 4 postes de purpur con una vara del End (giro al azar por pilar)
-        double phase = r.nextDouble() * Math.PI / 2;
-        for (int k = 0; k < 4; k++) {
-            double a = phase + k * Math.PI / 2;
-            int x = cx + Mth.floor((rad + 3.5) * Math.cos(a) + 0.5), z = cz + Mth.floor((rad + 3.5) * Math.sin(a) + 0.5);
-            int g = IslandLayout.groundY(level, x, z, top);
-            if (g == Integer.MIN_VALUE || g < top - 80) continue;
-            boolean free = true;
-            for (int y = 1; y <= 4; y++) if (!IslandLayout.isSoft(level.getBlockState(p.set(x, g + y, z)))) free = false;
-            if (!free) continue;
-            BlockState pillar = Blocks.PURPUR_PILLAR.defaultBlockState().setValue(RotatedPillarBlock.AXIS, net.minecraft.core.Direction.Axis.Y);
-            for (int y = 1; y <= 3; y++) level.setBlock(p.set(x, g + y, z), pillar, 2);
-            level.setBlock(p.set(x, g + 4, z), Blocks.END_ROD.defaultBlockState(), 2);
-        }
-        // vetas de obsidiana llorosa en la cara del pilar
-        for (int y = top - 70; y < top - 1; y++) {
-            for (int dx = -rad; dx <= rad; dx++) {
-                for (int dz = -rad; dz <= rad; dz++) {
-                    if (r.nextInt(28) != 0) continue;
-                    double d2 = dx * dx + dz * dz;
-                    if (d2 > rad * rad + 1 || d2 < (rad - 1) * (rad - 1)) continue;
-                    p.set(cx + dx, y, cz + dz);
-                    if (level.getBlockState(p).is(Blocks.OBSIDIAN)) level.setBlock(p, Blocks.CRYING_OBSIDIAN.defaultBlockState(), 2);
-                }
-            }
+
+        @Override
+        protected StructureProcessorType<?> getType() {
+            return StructureProcessorType.NOP; // no se guarda en disco: solo hace falta para colocar
         }
     }
 
-    // ------------------------------------------------------------------------------------------------ limpiar
+    // ============================================================================================ limpiar
 
-    /** Material de pilares viejos (vanilla, YUNG's Better End Island, BEI DPB y los nuestros). */
+    /** Material de pilares (los de YUNG, vanilla y versiones anteriores de DPB). */
     static boolean isPillarJunk(BlockState s) {
         return s.is(Blocks.OBSIDIAN) || s.is(Blocks.CRYING_OBSIDIAN) || s.is(Blocks.IRON_BARS) || s.is(Blocks.BEDROCK)
                 || s.is(Blocks.FIRE) || s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.END_STONE_BRICK_STAIRS)
@@ -141,22 +192,22 @@ public final class Pillars {
     }
 
     /**
-     * Quita los pilares en las posiciones de vanilla (radio 42), BEI DPB (54) y las nuestras (64): por encima del suelo
-     * queda aire y por dentro de la isla vuelve el end stone (asi no quedan agujeros ni columnas colgando).
+     * Quita los pilares del anillo actual (y, con {@code oldRings}, los de vanilla a radio 42 y BEI DPB a 54) y sus cristales:
+     * por encima del suelo queda aire y dentro de la isla vuelve el end stone.
      */
-    public static void clearAll(ServerLevel end) {
-        for (int ring : new int[]{42, 54, IslandLayout.PILLAR_RING}) {
+    public static void clearAll(ServerLevel end, boolean oldRings) {
+        int[] rings = oldRings ? new int[]{42, 54, IslandLayout.PILLAR_RING} : new int[]{IslandLayout.PILLAR_RING};
+        for (int ring : rings) {
             for (int i = 0; i < IslandLayout.PILLARS; i++) {
                 double a = 2.0 * (-Math.PI + (Math.PI / 10) * i);
-                clearAround(end, Mth.floor(ring * Math.cos(a)), Mth.floor(ring * Math.sin(a)), 9);
+                clearAround(end, Mth.floor(ring * Math.cos(a)), Mth.floor(ring * Math.sin(a)), ring == IslandLayout.PILLAR_RING ? 10 : 9);
             }
         }
-        for (EndCrystal c : end.getEntitiesOfClass(EndCrystal.class, new AABB(-100, 0, -100, 100, 256, 100))) c.discard();
+        for (EndCrystal c : end.getEntitiesOfClass(EndCrystal.class, new AABB(-100, -64, -100, 100, 320, 100))) c.discard();
     }
 
     private static void clearAround(ServerLevel end, int cx, int cz, int rad) {
         end.getChunk(new BlockPos(cx, 0, cz));
-        // suelo de referencia: mediana del suelo en un circulo justo por fuera
         int[] gs = new int[12];
         int n = 0;
         for (int k = 0; k < 12; k++) {
@@ -164,20 +215,17 @@ public final class Pillars {
             int g = IslandLayout.groundY(end, cx + Mth.floor((rad + 2) * Math.cos(a)), cz + Mth.floor((rad + 2) * Math.sin(a)), 140);
             if (g != Integer.MIN_VALUE) gs[n++] = g;
         }
-        if (n == 0) return;
         Arrays.sort(gs, 0, n);
-        int gref = gs[n / 2];
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
-        int minY = end.getMinBuildHeight();
+        int gref = n == 0 ? Integer.MIN_VALUE : gs[n / 2];
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int minY = Math.max(end.getMinBuildHeight(), TOP_Y - BOTTOM_OFFSET - 2);
         for (int dx = -rad; dx <= rad; dx++) {
             for (int dz = -rad; dz <= rad; dz++) {
-                if (dx * dx + dz * dz > rad * rad) continue;
+                if (dx * dx + dz * dz > rad * rad + 1) continue;
                 for (int y = minY; y < 200; y++) {
                     p.set(cx + dx, y, cz + dz);
-                    BlockState s = end.getBlockState(p);
-                    if (!isPillarJunk(s)) continue;
-                    boolean inside = y <= gref && IslandLayout.isGround(end.getBlockState(q.set(cx + rad + 2, y, cz)));
-                    end.setBlock(p, inside ? Blocks.END_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2 | 16);
+                    if (!isPillarJunk(end.getBlockState(p))) continue;
+                    end.setBlock(p, y <= gref && y > gref - 30 ? Blocks.END_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2 | 16);
                 }
             }
         }

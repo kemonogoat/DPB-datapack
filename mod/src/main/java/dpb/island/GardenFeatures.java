@@ -55,13 +55,15 @@ final class GardenFeatures {
     private static boolean nearPillar(List<EndSpike> spikes, double x, double z, double margin) {
         for (EndSpike s : spikes) {
             double dx = x - s.getCenterX(), dz = z - s.getCenterZ();
-            if (dx * dx + dz * dz < (s.getRadius() + margin) * (s.getRadius() + margin)) return true;
+            double r = IslandLayout.PILLAR_FOOTPRINT + margin;
+            if (dx * dx + dz * dz < r * r) return true;
         }
         return false;
     }
 
+    /** Escalera de llegada (de la plataforma al borde este de la isla). */
     private static boolean nearArrival(double x, double z) {
-        return x > 88 && Math.abs(z) < 9;
+        return x > ArrivalPlatform.stairEndX() - 6 && Math.abs(z) < 7;
     }
 
     private static boolean nearPond(IslandData d, double x, double z, double r) {

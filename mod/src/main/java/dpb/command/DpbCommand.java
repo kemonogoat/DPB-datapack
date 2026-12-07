@@ -141,7 +141,7 @@ public final class DpbCommand {
         ServerLevel end = end(c);
         IslandData d = IslandData.get(end);
         String s = "Isla: " + (d.green ? "verde" : "end stone") + (Garden.busy() ? " (cambiando)" : "")
-                + " | portal y" + (d.hasPortal() ? d.portalY : "?") + " | estanques " + d.ponds.size()
+                 + " | estanques " + d.ponds.size()
                 + " | rio " + (d.riverSeed != 0 ? "si" : "no") + " | adornos " + d.decor.size()
                 + " | agua " + d.water.length + " bloques";
         return ok(c, s);

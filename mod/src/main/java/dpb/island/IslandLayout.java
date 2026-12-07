@@ -21,8 +21,12 @@ public final class IslandLayout {
     public static final double GARDEN_INNER = 9.0;
     /** Altura de la punta del pincho central sobre el nivel del portal (BEI DPB: portal y64 -> punta y80). */
     public static final int SPIKE_HEIGHT = 16;
-    /** Zona de llegada al End (plataforma vanilla de obsidiana en x=100): el rio y los adornos no se acercan. */
-    public static final BlockPos ARRIVAL = new BlockPos(100, 49, 0);
+    /** Radio que ocupa un pilar de YUNG (estructuras de 19x19). */
+    public static final int PILLAR_FOOTPRINT = 10;
+    /** Nivel del portal central y del suelo del centro de la isla. */
+    public static final int CENTER_Y = 64;
+    /** Suelo junto a cada pilar: la primera banda de ladrillo de YUNG (y60) queda a ras del pasto. */
+    public static final int PILLAR_GROUND_Y = Pillars.TOP_Y;
 
     private IslandLayout() {}
 

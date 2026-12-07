@@ -58,21 +58,4 @@ public final class CenterSpike {
         double t = h / (double) IslandLayout.SPIKE_HEIGHT;
         return 0.5 + (SPIKE_BASE - 0.5) * Math.pow(1.0 - t, 1.3);
     }
-
-    /**
-     * Nivel del portal para una isla sin portal guardado: mediana del suelo natural en un circulo de radio 10
-     * (no mira el centro, donde puede haber un podio o una torre de otro mod).
-     */
-    public static int findPortalY(ServerLevel level) {
-        int[] gs = new int[8];
-        int n = 0;
-        for (int k = 0; k < 8; k++) {
-            double a = k * Math.PI / 4;
-            int g = IslandLayout.groundY(level, (int) Math.round(10 * Math.cos(a)), (int) Math.round(10 * Math.sin(a)), 120);
-            if (g != Integer.MIN_VALUE) gs[n++] = g;
-        }
-        if (n == 0) return 64;
-        java.util.Arrays.sort(gs, 0, n);
-        return gs[n / 2];
-    }
 }

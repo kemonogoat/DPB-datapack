@@ -250,7 +250,7 @@ public final class DragonBrain {
         List<EndSpike> spikes = Pillars.spikes(l);
         for (EndSpike sp : spikes) {
             double dx = x - sp.getCenterX(), dz = z - sp.getCenterZ();
-            if (dx * dx + dz * dz < Mth.square(sp.getRadius() + 7)) h = Math.max(h, sp.getHeight() + 3);
+            if (dx * dx + dz * dz < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 7)) h = Math.max(h, Pillars.crystalY(sp) + 5);
         }
         return h;
     }
