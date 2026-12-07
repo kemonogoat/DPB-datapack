@@ -162,7 +162,7 @@ final class GardenFeatures {
                             if (!a.isAir() && IslandLayout.isSoft(a)) set(l, p, Blocks.AIR.defaultBlockState());
                         }
                         set(l, p.set(x, target, z), edge ? edgeBlock(pal, r, x, z) : pathBlock(pal, r, x, z));
-                        if (IslandLayout.isSoft(l.getBlockState(p.set(x, target - 1, z)))) set(l, p, Blocks.DIRT.defaultBlockState());
+                        if (IslandLayout.isSoft(l.getBlockState(p.set(x, target - 1, z)))) set(l, p, (pal.betterEnd ? Blocks.END_STONE : Blocks.DIRT).defaultBlockState());
                     }
                 }
             }
@@ -176,8 +176,18 @@ final class GardenFeatures {
             }
         }
 
+        /** Camino: con BetterEnd, piedra del End (end stone, ladrillo, purpur de las ciudades del End y algo de obsidiana); sin el, tierra. */
         private static BlockState pathBlock(Palette pal, RandomSource r, int x, int z) {
             int k = r.nextInt(100);
+            if (pal.betterEnd) {
+                if (k < 34) return Blocks.END_STONE_BRICKS.defaultBlockState();
+                if (k < 56) return Blocks.END_STONE.defaultBlockState();
+                if (k < 74) return Blocks.PURPUR_BLOCK.defaultBlockState();
+                if (k < 84) return pal.zoneAt(x, z, r).path();
+                if (k < 93) return Blocks.PURPUR_PILLAR.defaultBlockState();
+                if (k < 98) return Blocks.OBSIDIAN.defaultBlockState();
+                return Blocks.CRYING_OBSIDIAN.defaultBlockState();
+            }
             if (k < 38) return Blocks.DIRT_PATH.defaultBlockState();
             if (k < 60) return pal.zoneAt(x, z, r).path();
             if (k < 78) return Blocks.COARSE_DIRT.defaultBlockState();
@@ -188,6 +198,12 @@ final class GardenFeatures {
 
         private static BlockState edgeBlock(Palette pal, RandomSource r, int x, int z) {
             int k = r.nextInt(100);
+            if (pal.betterEnd) {
+                if (k < 16) return Blocks.END_STONE.defaultBlockState();
+                if (k < 26) return Blocks.END_STONE_BRICKS.defaultBlockState();
+                if (k < 32) return Blocks.OBSIDIAN.defaultBlockState();
+                return pal.zoneAt(x, z, r).ground();
+            }
             if (k < 14) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
             if (k < 22) return Blocks.COBBLESTONE.defaultBlockState();
             if (k < 34) return Blocks.COARSE_DIRT.defaultBlockState();
@@ -274,20 +290,6 @@ final class GardenFeatures {
             int dx = r.nextInt(7) - 3, dz = r.nextInt(5) - 2;
             p.set(c.getX() + dx, w + 1, c.getZ() + dz);
             if (l.getBlockState(p.below()).is(Blocks.WATER) && l.getBlockState(p).isAir()) set(l, p, Blocks.LILY_PAD.defaultBlockState());
-        }
-    }
-
-    static void frogs(ServerLevel l, BlockPos c) {
-        @SuppressWarnings("unchecked")
-        ResourceKey<FrogVariant>[] vs = new ResourceKey[]{FrogVariant.TEMPERATE, FrogVariant.WARM, FrogVariant.COLD, FrogVariant.TEMPERATE};
-        int[][] off = {{6, 1}, {-6, -1}, {1, 5}, {-1, -5}};
-        for (int i = 0; i < 4; i++) {
-            Frog f = EntityType.FROG.create(l);
-            if (f == null) continue;
-            int x = c.getX() + off[i][0], z = c.getZ() + off[i][1];
-            int y = IslandLayout.topSolidY(l, x, z, c.getY() + 8) + 1;
-            f.setVariant(BuiltInRegistries.FROG_VARIANT.getHolderOrThrow(vs[i]));
-            spawn(l, f, x + 0.5, y, z + 0.5);
         }
     }
 
@@ -576,26 +578,35 @@ final class GardenFeatures {
 
     // ============================================================================================ animales
 
-    /** 4 vacas, 4 cerdos, 5 conejos, 4 ovejas (algunas de color) y 4 gallinas dentro de los pilares. */
+    /** Fauna del jardin: solo con BetterEnd, unas pocas libelulas y polillas de seda (nada de animales del overworld). */
     static void animals(ServerLevel l, IslandData d, RandomSource r) {
-        EntityType<?>[] order = new EntityType<?>[21];
-        for (int i = 0; i < 21; i++) {
-            int n = 21 - i;
-            order[i] = n >= 18 ? EntityType.COW : n >= 14 ? EntityType.PIG : n >= 9 ? EntityType.RABBIT : n >= 5 ? EntityType.SHEEP : EntityType.CHICKEN;
-        }
-        DyeColor[] wool = {DyeColor.GRAY, DyeColor.LIGHT_GRAY, DyeColor.BLACK, DyeColor.BROWN, DyeColor.PINK};
-        for (EntityType<?> type : order) {
+        if (!Palette.get().betterEnd) return;
+        String[] order = {"dragonfly", "dragonfly", "dragonfly", "dragonfly", "silk_moth", "silk_moth", "silk_moth"};
+        for (String id : order) {
+            var type = BuiltInRegistries.ENTITY_TYPE.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("betterend", id));
+            if (type.isEmpty()) continue;
             for (int t = 0; t < 6; t++) {
-                double a = r.nextDouble() * Math.PI * 2, rad = 16 + r.nextDouble() * 40;
+                double a = r.nextDouble() * Math.PI * 2, rad = 16 + r.nextDouble() * 50;
                 int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
                 if (blocked(l, d, x, z, 1)) continue;
                 int g = gardenTop(l, x, z);
                 if (g == Integer.MIN_VALUE) continue;
-                if (!(type.create(l) instanceof Mob m)) break;
-                if (m instanceof Sheep s && r.nextInt(2) == 0) s.setColor(wool[r.nextInt(wool.length)]);
-                spawn(l, m, x + 0.5, g + 1, z + 0.5);
+                if (!(type.get().create(l) instanceof Mob m)) break;
+                spawn(l, m, x + 0.5, g + 2 + r.nextInt(3), z + 0.5);
                 break;
             }
+        }
+    }
+
+    /** Peces del End en los estanques (BetterEnd). */
+    static void fish(ServerLevel l, IslandData d) {
+        var type = BuiltInRegistries.ENTITY_TYPE.getOptional(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("betterend", "end_fish"));
+        if (type.isEmpty() || d.water.length == 0) return;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 6; i++) {
+            p.set(d.water[l.random.nextInt(d.water.length)]);
+            if (!l.getBlockState(p).is(Blocks.WATER) || !(type.get().create(l) instanceof Mob m)) continue;
+            spawn(l, m, p.getX() + 0.5, p.getY() + 0.2, p.getZ() + 0.5);
         }
     }
 

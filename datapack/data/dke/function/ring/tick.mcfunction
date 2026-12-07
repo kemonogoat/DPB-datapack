@@ -33,4 +33,4 @@ execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.ring,limit=1] a
 # DPB mod 1.0: muro de llamas moradas altas (VFX del mod, cada segundo; se apaga solo 1,5 s despues de la ultima vez) / ejecutor: servidor / forzar: automatico (compat/phase_tick)
 scoreboard players operation #rfv dke.compat = $now dke.compat
 scoreboard players operation #rfv dke.compat %= #20 dke.compat
-execute if score #rfv dke.compat matches 0 in minecraft:the_end run dpbvfx firering 0 64 0 70 7.5 b04cff 30
+execute if score #rfv dke.compat matches 0 in minecraft:the_end run dpbvfx firering 0 64 0 70 14 b04cff 30

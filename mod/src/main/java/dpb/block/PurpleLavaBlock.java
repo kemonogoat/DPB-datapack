@@ -52,6 +52,8 @@ public final class PurpleLavaBlock extends Block {
         if (r.nextInt(3) == 0) {
             level.addParticle(SPARK, pos.getX() + r.nextDouble(), pos.getY() + 1.05, pos.getZ() + r.nextDouble(), 0, 0.02, 0);
         }
+        // brasas como las del anillo de fuego alto, saliendo de la grieta
+        if (level.isClientSide() && r.nextInt(2) == 0) dpb.vfx.client.ClientVfx.ember(pos.getX() + r.nextDouble(), pos.getY() + 1.0, pos.getZ() + r.nextDouble(), 0xB04CFF);
         if (r.nextInt(40) == 0) {
             double x = pos.getX() + r.nextDouble(), z = pos.getZ() + r.nextDouble();
             level.addParticle(ParticleTypes.REVERSE_PORTAL, x, pos.getY() + 1.0, z, 0, 0.08, 0);

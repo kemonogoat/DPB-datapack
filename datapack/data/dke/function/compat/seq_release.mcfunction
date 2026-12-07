@@ -20,3 +20,5 @@ function dke:compat/phase_intro
 execute if predicate dke:chance40 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.ender_dragon.growl hostile @s ~ ~ ~ 2.5 0.8
 # v34: al aparecer el dragon, la vision nocturna que quede se reduce a 1 s
 execute as @a[predicate=dke:dragon_lair] unless predicate dke:enchantments/dragonsight if predicate dke:nv_long run function dke:nv_cut
+# DPB 1.0: gran sacudida al aparecer el dragon
+execute in minecraft:the_end run dpbvfx shake 4 50 fade

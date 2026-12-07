@@ -29,7 +29,6 @@ tag @e[type=minecraft:end_crystal,tag=dke.sof3] remove dke.sof3
 function dke:compat/phase1_start
 kill @e[type=minecraft:marker,tag=dke.p1cube]
 summon minecraft:marker ~ ~3 ~ {Tags:["dke.p1s","dke.p1cube"]}
-scoreboard players set $cf dke.p1s 0
 # Ultimate v26: al entrar a la prision se apaga TODO lo de la raid (Set of Fools viejo, Versus y los clips de fade)
 stopsound @a * dke:music.p1_pre
 # Ultimate v154: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
@@ -40,3 +39,6 @@ scoreboard players set $pmn dke.compat 2
 
 # Ultimate v163: el pasto y la tierra desaparecen poco a poco y queda end stone
 function dke:isl/barren
+# DPB 1.0: la camara tiembla y entra en modo cinematico: enfoca al dragon en la prision 7 s, pasa por cada jugador y vuelve
+execute in minecraft:the_end run dpbvfx shake 1.4 60 fade
+execute in minecraft:the_end run dpbvfx cinema @s 140

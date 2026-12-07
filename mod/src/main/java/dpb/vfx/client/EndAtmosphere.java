@@ -47,11 +47,11 @@ public final class EndAtmosphere {
         e.setCanceled(true);
     }
 
-    /** Los mobs de efecto invisibles no dibujan nada (ni el aura de creeper cargado). */
+    /** Los mobs de efecto invisibles no dibujan nada (ni el aura de creeper cargado, ni el contorno del brillo del shulker del ojo de los descansos). */
     private static void onRenderMob(net.neoforged.neoforge.client.event.RenderLivingEvent.Pre<?, ?> e) {
         var en = e.getEntity();
         if (en.isInvisible() && !(en instanceof net.minecraft.world.entity.player.Player) && inEnd()
-                && (en instanceof net.minecraft.world.entity.monster.Creeper
+                && (en instanceof net.minecraft.world.entity.monster.Creeper || en instanceof net.minecraft.world.entity.monster.Shulker
                     || net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(en.getType()).getPath().equals("mutant_creeper")))
             e.setCanceled(true);
     }

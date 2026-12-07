@@ -48,6 +48,7 @@ public final class DragonSkins {
     private static final String DIR = "optifine/random/entity/enderdragon/";
     private static final Look PRISON = new Look(DIR + "dragon2.png", DIR + "dragon_eyes2.png", DIR + "dragon_exploding2.png");
     private static final Look PRIME = new Look(DIR + "dragon3.png", DIR + "dragon_eyes3.png", "textures/entity/enderdragon/dragon_exploding.png");
+    private static final Look PLAIN = new Look("textures/entity/enderdragon/dragon.png", "textures/entity/enderdragon/dragon_eyes.png", "textures/entity/enderdragon/dragon_exploding.png");
     private static final ResourceLocation JEM = ResourceLocation.withDefaultNamespace("optifine/cem/dragon2.jem");
 
     /** Nombre de parte de OptiFine -> parte del modelo vanilla. */
@@ -80,6 +81,7 @@ public final class DragonSkins {
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) rm -> {
             prison = null;
             prisonFailed = false;
+            prime = null;
         }));
     }
 
@@ -92,12 +94,11 @@ public final class DragonSkins {
         return Skin.VANILLA;
     }
 
-    /** Sustituye EnderDragonRenderer.render para las fases con aspecto propio; false = que dibuje el vanilla. */
+    /** Sustituye EnderDragonRenderer.render (todas las fases: las alas siempre con volumen); false = que dibuje el vanilla. */
     public static boolean render(EnderDragon d, EnderDragonRenderer.DragonModel vanilla, float pt, PoseStack ps, MultiBufferSource buf, int light) {
         Skin skin = skin(d);
-        if (skin == Skin.VANILLA) return false;
-        EnderDragonRenderer.DragonModel model = vanilla;
-        Look look = PRIME;
+        EnderDragonRenderer.DragonModel model = primeModel(vanilla);
+        Look look = skin == Skin.VANILLA ? PLAIN : PRIME;
         Prison pr = null;
         if (skin == Skin.PRISON) {
             pr = prison();
@@ -115,7 +116,7 @@ public final class DragonSkins {
         ps.translate(0.0F, -1.501F, 0.0F);
         boolean hurt = d.hurtTime > 0;
         model.prepareMobModel(d, 0.0F, 0.0F, pt);
-        if (pr != null) pr.animate(d.tickCount + pt);
+        if (pr != null) pr.animate(d, pt);
         if (d.dragonDeathTime > 0) {
             float f = d.dragonDeathTime / 200.0F;
             model.renderToBuffer(ps, buf.getBuffer(RenderType.dragonExplosionAlpha(look.exploding)), light, OverlayTexture.NO_OVERLAY, FastColor.ARGB32.color(Mth.floor(f * 255.0F), -1));
@@ -134,6 +135,45 @@ public final class DragonSkins {
             ps.popPose();
         }
         return true;
+    }
+
+    // ============================================================================================ Prime: alas con volumen
+
+    private static EnderDragonRenderer.DragonModel prime;
+
+    /** Modelo vanilla con las membranas de las alas de 1 pixel de grosor (en vanilla son planos sin grosor). */
+    private static EnderDragonRenderer.DragonModel primeModel(EnderDragonRenderer.DragonModel fallback) {
+        if (prime != null) return prime;
+        try {
+            ModelPart v = Minecraft.getInstance().getEntityModels().bakeLayer(ModelLayers.ENDER_DRAGON);
+            Map<String, ModelPart> kids = new LinkedHashMap<>();
+            for (String n : new String[]{"head", "neck", "body", "left_front_leg", "left_hind_leg", "right_front_leg", "right_hind_leg"}) kids.put(n, v.getChild(n));
+            kids.put("left_wing", wing(v.getChild("left_wing"), true, false));
+            kids.put("right_wing", wing(v.getChild("right_wing"), false, false));
+            prime = new EnderDragonRenderer.DragonModel(new ModelPart(List.of(), kids));
+        } catch (Exception ex) {
+            return fallback;
+        }
+        return prime;
+    }
+
+    /** Ala vanilla (hueso + membrana) con la membrana gruesa; la punta igual, como hija. */
+    private static ModelPart wing(ModelPart vanilla, boolean left, boolean tip) {
+        float x0 = left ? 0 : -56, bone = tip ? 2 : 4;
+        int boneV = tip ? 136 : 88, skinV = tip ? 144 : 88;
+        var all = EnumSet.allOf(Direction.class);
+        List<ModelPart.Cube> cubes = List.of(
+                new ModelPart.Cube(112, boneV, x0, -bone, -bone, 56, bone * 2, bone * 2, 0, 0, 0, left, 256, 256, all),
+                new ModelPart.Cube(-56, skinV, x0, -0.5f, 2, 56, 1, 56, 0, 0, 0, left, 256, 256, all));
+        Map<String, ModelPart> kids = new LinkedHashMap<>();
+        if (!tip) {
+            String n = left ? "left_wing_tip" : "right_wing_tip";
+            kids.put(n, wing(vanilla.getChild(n), left, true));
+        }
+        ModelPart p = new ModelPart(cubes, kids);
+        p.setInitialPose(vanilla.getInitialPose());
+        p.resetPose();
+        return p;
     }
 
     // ============================================================================================ modelo .jem
@@ -213,7 +253,12 @@ public final class DragonSkins {
                 float[] uv = floats(b, "textureOffset", 2);
                 float g = b.has("sizeAdd") ? b.get("sizeAdd").getAsFloat() : 0f;
                 float x = ix ? -c[0] - c[3] : c[0], y = iy ? -c[1] - c[4] : c[1], z = iz ? -c[2] - c[5] : c[2];
-                cubes.add(new ModelPart.Cube((int) uv[0], (int) uv[1], x, y, z, c[3], c[4], c[5], g, g, g, mirror, texW, texH, EnumSet.allOf(Direction.class)));
+                // membranas planas (alas): 1 pixel de grosor para que tengan volumen
+                float w = c[3], hh = c[4], dd = c[5];
+                if (w == 0) { w = 1; x -= 0.5f; }
+                if (hh == 0) { hh = 1; y -= 0.5f; }
+                if (dd == 0) { dd = 1; z -= 0.5f; }
+                cubes.add(new ModelPart.Cube((int) uv[0], (int) uv[1], x, y, z, w, hh, dd, g, g, g, mirror, texW, texH, EnumSet.allOf(Direction.class)));
             }
             Map<String, ModelPart> kids = new LinkedHashMap<>();
             int n = 0;
@@ -254,8 +299,14 @@ public final class DragonSkins {
         }
 
         /** Las animaciones del .jem (body: respiracion, patas, cola y cuello siguen al spine; puntas de ala). */
-        void animate(float age) {
-            float spx = get("spine", 'x'), spy = get("spine", 'y'), jaw = get("jaw", 'x'), tip = get("left_wing_tip", 'z');
+        void animate(EnderDragon d, float pt) {
+            float age = d.tickCount + pt;
+            // "spine" del .jem: curva del cuello respecto al cuerpo. Se calcula del historial de giro y altura del dragon
+            // (no de la parte vanilla, que acaba cada fotograma con el ultimo tramo de la cola, girado 180 grados).
+            double[] h0 = d.getLatencyPos(0, pt), h6 = d.getLatencyPos(6, pt);
+            float spy = Mth.clamp(Mth.wrapDegrees((float) (h0[0] - h6[0])) * Mth.DEG_TO_RAD * 1.5f, -0.7f, 0.7f);
+            float spx = Mth.clamp((float) (h0[1] - h6[1]) * 0.08f, -0.45f, 0.45f);
+            float jaw = get("jaw", 'x'), tip = get("left_wing_tip", 'z');
             float r6 = 6 * Mth.DEG_TO_RAD, r60 = 60 * Mth.DEG_TO_RAD, r5 = 5 * Mth.DEG_TO_RAD, r90 = 90 * Mth.DEG_TO_RAD;
             set("body", 0.05f * Mth.cos(age / 10), 0, 0, true, false, false);
             set("head_group", r6 + 0.08f * Mth.cos(age / 9 + 1), 0, 0, true, false, false);

@@ -29,11 +29,11 @@ execute if score $qt dke.compat matches 1760 run tellraw @a[predicate=dke:dragon
 execute if score $qt dke.compat matches 1872 run tellraw @a[predicate=dke:dragon_lair] {"text": "la recompensa de..", "color": "dark_purple", "italic": true}
 execute if predicate dke:chance40 if score $qt dke.compat matches 72 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.ender_dragon.growl hostile @s ~ ~ ~ 1 0.5
 # ---- musica: pista intro (Trial of the Insane, 22,04 s = 441 ticks) en qt=1507; su golpe (429 ticks) cae en qt=1936 = "LA MUERTE"; fase 2 en qt=1976 (2 s despues)
+# DPB 1.0: al empezar a parpadear la oscuridad la camara vibra cada vez mas hasta la sacudida al aparecer el dragon (seq_release)
+execute if score $qt dke.compat matches 1549 in minecraft:the_end run dpbvfx shake 1.8 427 ramp
 execute if score $qt dke.compat matches 1549 as @a[predicate=dke:music_zone] at @s run playsound dke:music.trial_intro music @s ~ ~ ~ 1 1 1
-# ---- transformaciones: huevo -> endermite -> shulker -> enderman -> dragon
+# ---- transformacion: huevo -> shulker (DPB 1.0: ya no pasa por endermite ni enderman)
 execute if score $qt dke.compat matches 72 run function dke:compat/seq_m1
-execute if score $qt dke.compat matches 344 run function dke:compat/seq_m2
-execute if score $qt dke.compat matches 952 run function dke:compat/seq_m3
 # v146: el dragon ya NO aparece durante el dialogo (sigue el enderman); solo aparece al empezar la fase 2 (seq_release)
 # ---- ultimo dialogo: chat + titulo grande al golpe de la pista; la fase 2 empieza 2 s despues
 execute if score $qt dke.compat matches 1936 run tellraw @a[predicate=dke:dragon_lair] {"text": "LA MUERTE", "color": "dark_red", "italic": false, "bold": true}

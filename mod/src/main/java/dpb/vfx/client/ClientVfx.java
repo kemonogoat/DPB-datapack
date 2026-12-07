@@ -87,7 +87,7 @@ public final class ClientVfx {
     /** DPB 1.0, The Final Roar: luz que sale del dragon, temblor de camara y espiral de pilares (RoarSpiral) con el pilar central */
     private static final class Rays { int ent, color, life, age; }
     private static final List<Rays> RAYS = new ArrayList<>();
-    private static float shakeAmp; private static int shakeLife, shakeAge;
+    private static float shakeAmp; private static int shakeLife, shakeAge, shakeMode;
     private static final class Spiral { double x, y, z, top; int color, life, age; long start; float r; }
     private static Spiral spiral;
     /** zonas de impacto: circulo (hz 0) o rectangulo; se rellenan hasta el impacto y parpadean al final */
@@ -97,8 +97,11 @@ public final class ClientVfx {
     private static final class Frame { double x0, y0, z0, x1, y1, z1; int color, life, age; }
     private static final List<Frame> FRAMES = new ArrayList<>();
     /** Ender Grid: una oleada a la vez */
-    private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; }
+    private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; List<float[]> print; }
     private static Grid grid;
+    /** jaula de la Chaos Prison */
+    private static final class Cage { int ent, color, life, age; float half, lift, spin; }
+    private static Cage cage;
     private static final int[] PILLAR_COLS = {0xFFFFFF, 0xFFB8F2, 0xE04CFF, 0x8E24FF, 0xC7A6FF};
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
@@ -196,8 +199,15 @@ public final class ClientVfx {
                 g.o1 = p.x(); g.top = p.y(); g.o2 = p.z(); g.floor = p.y2(); g.variant = p.count(); g.hold = (int) p.size(); g.fall = (int) p.size2(); g.color = p.color();
                 grid = g;
             }
+            case VfxPayload.CAGE -> {
+                if (p.life() <= 0) { cage = null; return; }
+                Cage c = cage != null && cage.ent == p.ent() ? cage : new Cage();
+                c.ent = p.ent(); c.half = p.size(); c.lift = (float) p.y(); c.spin = (float) p.x2(); c.color = p.color(); c.life = c.age + p.life();
+                cage = c;
+            }
             case VfxPayload.GARDEN_MUSIC -> GardenMusic.set(p.size() > 0);
-            case VfxPayload.SHAKE -> { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; }
+            case VfxPayload.SHAKE -> { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; shakeMode = p.count(); }
+            case VfxPayload.CINEMA -> Cinema.start(p.ent(), p.life());
             case VfxPayload.SPIRAL -> {
                 if (p.size() <= 0) { spiral = null; return; }
                 Spiral sp = spiral != null ? spiral : new Spiral();
@@ -372,7 +382,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); grid = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); grid = null; cage = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -425,7 +435,9 @@ public final class ClientVfx {
         if (spiral != null && ++spiral.age >= spiral.life) spiral = null;
         ZONES.removeIf(z -> ++z.age >= z.life + 6);
         FRAMES.removeIf(f -> ++f.age >= f.life);
-        if (grid != null && ++grid.age > grid.hold + grid.fall + 6) grid = null;
+        if (cage != null && (++cage.age >= cage.life || mc.level.getEntity(cage.ent) == null)) cage = null;
+        if (grid != null && ++grid.age == grid.hold + grid.fall + 1) gridLand(mc, grid);
+        if (grid != null && grid.age > grid.hold + grid.fall + GRID_PRINT + 10) grid = null;
         if (fireRing != null) ringTick(mc, fireRing);
         for (Iterator<Emit> it = EMITS.iterator(); it.hasNext(); ) {   // 3.1.0: nevada debajo de la entidad
             Emit em = it.next();
@@ -481,7 +493,7 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && grid == null) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && grid == null && cage == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -751,6 +763,7 @@ public final class ClientVfx {
         if (!ZONES.isEmpty()) zonesDraw(bs, m, cp, pt);
         if (!FRAMES.isEmpty()) framesDraw(bs, m, cp, pt);
         if (grid != null) gridDraw(bs, m, cp, pt);
+        if (cage != null) cageDraw(bs, m, cp, mc, pt);
         // 2.6.0: proyectil cometa = una textura de gota (drop) a lo largo del movimiento, de cara a la camara alrededor del eje;
         // visto de frente se funde con la cabeza redonda (drop_head) para que no desaparezca
         bs.endBatch(spriteType("smoke_px", true));   // 2.8.0: el humo se dibuja antes: la gota queda encima
@@ -788,10 +801,13 @@ public final class ClientVfx {
     /** Temblor: giro de camara que se calma con el tiempo. */
     private static void onCamera(net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles e) {
         if (shakeLife <= 0) return;
-        float t = shakeAge + (float) e.getPartialTick(), f = t / shakeLife, a = shakeAmp * (1 - f) * (1 - f);
-        e.setPitch(e.getPitch() + Mth.sin(t * 2.3f) * a);
-        e.setYaw(e.getYaw() + Mth.sin(t * 1.7f + 1.3f) * a);
-        e.setRoll(e.getRoll() + Mth.sin(t * 3.1f + 0.7f) * a * 0.8f);
+        float t = shakeAge + (float) e.getPartialTick(), f = Math.min(1f, t / shakeLife);
+        // 0: fuerte y se calma | 1: crece hasta el final | 2: terremoto: lento, entra y sale suave
+        float a = shakeMode == 1 ? shakeAmp * f * f : shakeMode == 2 ? shakeAmp * Mth.sin(f * Mth.PI) : shakeAmp * (1 - f) * (1 - f);
+        float sp = shakeMode == 2 ? 0.35f : 1f;
+        e.setPitch(e.getPitch() + Mth.sin(t * 2.3f * sp) * a);
+        e.setYaw(e.getYaw() + Mth.sin(t * 1.7f * sp + 1.3f) * a);
+        e.setRoll(e.getRoll() + Mth.sin(t * 3.1f * sp + 0.7f) * a * 0.8f);
     }
 
     /** Rayos de luz que salen del cuerpo, como cuando muere el dragon: crecen, giran despacio y se apagan al final. */
@@ -851,13 +867,17 @@ public final class ClientVfx {
     // ---------- marcos de luz ----------
     /** Arista gruesa: dos cintas cruzadas (se ve desde cualquier lado), nucleo blanco y halo del color. */
     private static void edge(VertexConsumer vc, Matrix4f m, double ax, double ay, double az, double bx, double by, double bz, int col, float a, Vec3 cp) {
+        edge(vc, m, ax, ay, az, bx, by, bz, col, a, cp, 1.0);
+    }
+
+    private static void edge(VertexConsumer vc, Matrix4f m, double ax, double ay, double az, double bx, double by, double bz, int col, float a, Vec3 cp, double ws) {
         Vec3 d = new Vec3(bx - ax, by - ay, bz - az);
         if (d.lengthSqr() < 1e-6) return;
         Vec3 n1 = Math.abs(d.y) > Math.abs(d.x) + Math.abs(d.z) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
         Vec3 n2 = d.normalize().cross(n1).normalize();
         ax -= cp.x; ay -= cp.y; az -= cp.z; bx -= cp.x; by -= cp.y; bz -= cp.z;
         for (int k = 0; k < 2; k++) {
-            double w = k == 0 ? 0.55 : 0.16;
+            double w = (k == 0 ? 0.55 : 0.16) * ws;
             int c = k == 0 ? col : 0xFFFFFF;
             float al = k == 0 ? a * 0.45f : a;
             for (Vec3 n : new Vec3[]{n1, n2}) {
@@ -892,36 +912,169 @@ public final class ClientVfx {
         return g.floor + (g.top - g.floor) * (f2 - k * k) / f2;
     }
 
-    /** Lineas de luz alrededor de la camara (ventana de 34 bloques); mas intensas al caer, destello al tocar el suelo. */
-    private static void gridDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt) {
-        Grid g = grid;
-        float t = g.age + pt;
-        boolean landed = t > g.hold + g.fall;
-        float a = landed ? Math.max(0f, 1f - (t - g.hold - g.fall) / 6f) : t <= g.hold ? 0.45f + 0.15f * Mth.sin(t * 0.4f) : 0.6f + 0.4f * (t - g.hold) / g.fall;
-        if (a <= 0) return;
-        double y = gridY(g, t) + 0.05 - cp.y, r2 = Math.sqrt(0.5);
-        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
-        // coordenadas de la red: alineada (x, z) o girada 45 (u = (x+z)/r2, v = (x-z)/r2)
-        double cu = g.variant == 1 ? (cp.x + cp.z) * r2 : cp.x, cv = g.variant == 1 ? (cp.x - cp.z) * r2 : cp.z;
+    private static final int GRID_PRINT = 20;
+
+    /** Coordenadas de la red: alineada (x, z) o girada 45 (u = (x+z)/r2, v = (x-z)/r2). Llama fn(xa, za, xb, zb) por linea. */
+    private static void gridLines(Grid g, double camX, double camZ, double win, LineFn fn) {
+        double r2 = Math.sqrt(0.5);
+        double cu = g.variant == 1 ? (camX + camZ) * r2 : camX, cv = g.variant == 1 ? (camX - camZ) * r2 : camZ;
         for (int axis = 0; axis < 2; axis++) {
             double off = axis == 0 ? g.o1 : g.o2, c = axis == 0 ? cu : cv, o = axis == 0 ? cv : cu;
-            double first = off + Math.ceil((c - GRID_WIN - off) / GRID_STEP) * GRID_STEP;
-            for (double line = first; line <= c + GRID_WIN; line += GRID_STEP) {
-                double half = Math.sqrt(Math.max(0, GRID_WIN * GRID_WIN - (line - c) * (line - c)));
-                for (int k = 0; k < 2; k++) {
-                    double w = k == 0 ? 0.45 : 0.12;
-                    int col = k == 0 ? g.color : 0xFFFFFF;
-                    float al = k == 0 ? a * 0.5f : a;
-                    // segmento: a lo largo del otro eje, de o-half a o+half; ancho w en este eje
-                    double[][] q = {{line - w, o - half}, {line + w, o - half}, {line + w, o + half}, {line - w, o + half}};
-                    double[] xs = new double[4], zs = new double[4];
-                    for (int i = 0; i < 4; i++) {
-                        double uu = axis == 0 ? q[i][0] : q[i][1], vv = axis == 0 ? q[i][1] : q[i][0];
-                        xs[i] = (g.variant == 1 ? (uu + vv) * r2 : uu) - cp.x;
-                        zs[i] = (g.variant == 1 ? (uu - vv) * r2 : vv) - cp.z;
-                    }
-                    flat(vc, m, xs[0], zs[0], xs[1], zs[1], xs[2], zs[2], xs[3], zs[3], y, col, al);
-                }
+            double first = off + Math.ceil((c - win - off) / GRID_STEP) * GRID_STEP;
+            for (double line = first; line <= c + win; line += GRID_STEP) {
+                double half = Math.sqrt(Math.max(0, win * win - (line - c) * (line - c)));
+                double ua = axis == 0 ? line : o - half, va = axis == 0 ? o - half : line;
+                double ub = axis == 0 ? line : o + half, vb = axis == 0 ? o + half : line;
+                if (g.variant == 1) fn.at((ua + va) * r2, (ua - va) * r2, (ub + vb) * r2, (ub - vb) * r2);
+                else fn.at(ua, va, ub, vb);
+            }
+        }
+    }
+
+    @FunctionalInterface
+    private interface LineFn { void at(double xa, double za, double xb, double zb); }
+
+    /** Cinta horizontal de a a b a la altura y (halo del color y nucleo blanco). */
+    private static void ribbon(VertexConsumer vc, Matrix4f m, Vec3 cp, double xa, double ya, double za, double xb, double yb, double zb, int color, float a, double scale) {
+        double dx = xb - xa, dz = zb - za, len = Math.sqrt(dx * dx + dz * dz);
+        if (len < 1e-6) return;
+        double nx = -dz / len, nz = dx / len;
+        for (int k = 0; k < 2; k++) {
+            double w = (k == 0 ? 0.45 : 0.12) * scale;
+            int col = k == 0 ? color : 0xFFFFFF;
+            float al = k == 0 ? a * 0.5f : a;
+            v(vc, m, xa - nx * w - cp.x, ya - cp.y, za - nz * w - cp.z, 0.5f, 0.5f, col, al);
+            v(vc, m, xa + nx * w - cp.x, ya - cp.y, za + nz * w - cp.z, 0.5f, 0.5f, col, al);
+            v(vc, m, xb + nx * w - cp.x, yb - cp.y, zb + nz * w - cp.z, 0.5f, 0.5f, col, al);
+            v(vc, m, xb - nx * w - cp.x, yb - cp.y, zb - nz * w - cp.z, 0.5f, 0.5f, col, al);
+        }
+    }
+
+    /**
+     * Red de luz alrededor de la camara: quieta arriba late; al caer deja estelas cada vez mas tenues; al tocar el suelo
+     * desaparece rapido y queda su huella impresa siguiendo el relieve durante 1 s, que se apaga.
+     */
+    private static void gridDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt) {
+        Grid g = grid;
+        float t = g.age + pt, landT = g.hold + g.fall;
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        if (t <= landT) {
+            boolean falling = t > g.hold;
+            float a = falling ? 0.6f + 0.4f * (t - g.hold) / g.fall : 0.45f + 0.15f * Mth.sin(t * 0.4f);
+            int ghosts = falling ? 5 : 0;
+            for (int k = ghosts; k >= 0; k--) {
+                float tk = t - k * 1.5f;
+                if (k > 0 && tk <= g.hold) continue;
+                double y = gridY(g, tk) + 0.05;
+                float ak = a * (float) Math.pow(0.5, k);
+                int col = k == 0 ? g.color : mix(g.color, 0x6a00ff, Math.min(1f, k / 5f));
+                gridLines(g, cp.x, cp.z, GRID_WIN, (xa, za, xb, zb) -> ribbon(vc, m, cp, xa, y, za, xb, y, zb, col, ak, 1.0));
+            }
+            return;
+        }
+        float since = t - landT;
+        // el plano se apaga muy rapido (3 ticks) a ras de suelo
+        if (since < 3) {
+            double y = g.floor + 0.05;
+            float a = 1f - since / 3f;
+            gridLines(g, cp.x, cp.z, GRID_WIN, (xa, za, xb, zb) -> ribbon(vc, m, cp, xa, y, za, xb, y, zb, 0xFFFFFF, a, 1.4));
+        }
+        // huella del impacto: 1 s fija y luego se desvanece
+        if (g.print != null) {
+            float a = since < GRID_PRINT ? 0.85f : Math.max(0f, 1f - (since - GRID_PRINT) / 10f) * 0.85f;
+            if (a > 0) for (float[] sg : g.print) ribbon(vc, m, cp, sg[0], sg[1], sg[2], sg[3], sg[4], sg[5], g.color, a * (since < 4 ? 1.2f : 1f), 0.8);
+        }
+    }
+
+    /** Al tocar el suelo: calcula la huella (trozos de 0,5 bloques sobre el relieve) y suelta chispas en los cruces cercanos. */
+    private static void gridLand(Minecraft mc, Grid g) {
+        if (mc.level == null || mc.player == null) return;
+        var lv = mc.level;
+        double px = mc.player.getX(), pz = mc.player.getZ();
+        List<float[]> print = new ArrayList<>();
+        gridLines(g, px, pz, GRID_WIN, (xa, za, xb, zb) -> {
+            double len = Math.hypot(xb - xa, zb - za);
+            int n = Math.max(1, (int) (len / 0.5));
+            double py = 0, lx = xa, lz = za;
+            for (int i = 0; i <= n; i++) {
+                double f = (double) i / n, x = Mth.lerp(f, xa, xb), z = Mth.lerp(f, za, zb);
+                int h = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+                double y = h <= lv.getMinBuildHeight() + 1 ? Double.NaN : h + 0.03;
+                if (i > 0 && !Double.isNaN(y) && !Double.isNaN(py) && Math.abs(y - py) < 1.6) print.add(new float[]{(float) lx, (float) py, (float) lz, (float) x, (float) y, (float) z});
+                py = y; lx = x; lz = z;
+            }
+        });
+        g.print = print;
+        // chispas en los cruces a menos de 16 bloques
+        double r2 = Math.sqrt(0.5);
+        for (int i = -4; i <= 4; i++) for (int j = -4; j <= 4; j++) {
+            double u = (g.variant == 1 ? (px + pz) * r2 : px), w = (g.variant == 1 ? (px - pz) * r2 : pz);
+            double nu = g.o1 + Math.round((u - g.o1) / GRID_STEP + i) * GRID_STEP, nv = g.o2 + Math.round((w - g.o2) / GRID_STEP + j) * GRID_STEP;
+            double x = g.variant == 1 ? (nu + nv) * r2 : nu, z = g.variant == 1 ? (nu - nv) * r2 : nv;
+            int h = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+            if (h <= lv.getMinBuildHeight() + 1) continue;
+            lv.addParticle(net.minecraft.core.particles.ParticleTypes.END_ROD, x, h + 0.1, z, 0, 0.12, 0);
+            lv.addParticle(net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK, x, h + 0.2, z, (lv.random.nextDouble() - 0.5) * 0.4, 0.25, (lv.random.nextDouble() - 0.5) * 0.4);
+            lv.addParticle(net.minecraft.core.particles.ParticleTypes.FLASH, x, h + 0.3, z, 0, 0, 0);
+        }
+    }
+
+    // ---------- jaula de la Chaos Prison ----------
+    /**
+     * Cubo que gira despacio alrededor del dragon: aristas gruesas, barrotes en las 4 caras laterales y rejilla arriba y
+     * abajo, esquinas que laten y cadenas de energia de cada esquina hacia el centro. Todo geometria: sin particulas.
+     */
+    private static void cageDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        Cage c = cage;
+        Entity en = mc.level.getEntity(c.ent);
+        if (en == null) return;
+        float t = c.age + pt;
+        float a = Math.min(1f, t / 10f) * Math.min(1f, (c.life - t) / 6f);
+        if (a <= 0) return;
+        Vec3 ctr = en.getPosition(pt).add(0, c.lift, 0);
+        double ang = Math.toRadians((mc.level.getGameTime() + pt) * c.spin), cs = Math.cos(ang), sn = Math.sin(ang), h = c.half;
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        // punto local (x, y, z) del cubo -> mundo
+        java.util.function.BiFunction<double[], Void, double[]> w = (q, unused) -> new double[]{ctr.x + q[0] * cs - q[2] * sn, ctr.y + q[1], ctr.z + q[0] * sn + q[2] * cs};
+        double[][] corners = new double[8][];
+        int n = 0;
+        for (int ix = -1; ix <= 1; ix += 2) for (int iy = -1; iy <= 1; iy += 2) for (int iz = -1; iz <= 1; iz += 2) corners[n++] = w.apply(new double[]{ix * h, iy * h, iz * h}, null);
+        float pulse = 0.8f + 0.2f * Mth.sin(t * 0.25f);
+        // aristas: pares de esquinas que difieren en un solo eje
+        for (int i = 0; i < 8; i++) for (int j = i + 1; j < 8; j++) {
+            int diff = i ^ j;
+            if (diff != 1 && diff != 2 && diff != 4) continue;
+            double[] p = corners[i], q = corners[j];
+            edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * pulse, cp, 1.0);
+        }
+        // barrotes verticales en las 4 caras (5 por cara) y rejilla arriba y abajo
+        int bars = 5;
+        for (int face = 0; face < 4; face++) {
+            for (int b = 1; b <= bars; b++) {
+                double u = -h + 2 * h * b / (bars + 1);
+                double[] lx = face == 0 ? new double[]{u, h} : face == 1 ? new double[]{u, -h} : face == 2 ? new double[]{h, u} : new double[]{-h, u};
+                double[] p = w.apply(new double[]{lx[0], -h, lx[1]}, null), q = w.apply(new double[]{lx[0], h, lx[1]}, null);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], mix(c.color, 0xFFFFFF, 0.15f), a * 0.75f, cp, 0.45);
+            }
+        }
+        for (int yy = -1; yy <= 1; yy += 2) {
+            for (int b = 1; b <= bars; b++) {
+                double u = -h + 2 * h * b / (bars + 1);
+                double[] p = w.apply(new double[]{u, yy * h, -h}, null), q = w.apply(new double[]{u, yy * h, h}, null);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * 0.6f, cp, 0.4);
+                p = w.apply(new double[]{-h, yy * h, u}, null); q = w.apply(new double[]{h, yy * h, u}, null);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * 0.6f, cp, 0.4);
+            }
+        }
+        // esquinas que laten y cadenas de energia hacia el centro (tramos que avanzan)
+        for (double[] p : corners) {
+            double s = 0.9 + 0.3 * Mth.sin(t * 0.3f);
+            edge(vc, m, p[0] - s, p[1], p[2], p[0] + s, p[1], p[2], 0xFFFFFF, a, cp, 1.3);
+            edge(vc, m, p[0], p[1] - s, p[2], p[0], p[1] + s, p[2], 0xFFFFFF, a, cp, 1.3);
+            for (int k = 0; k < 4; k++) {
+                double f0 = ((t * 0.02 + k * 0.25) % 1.0) * 0.75, f1 = f0 + 0.08;
+                edge(vc, m, Mth.lerp(f0, p[0], ctr.x), Mth.lerp(f0, p[1], ctr.y), Mth.lerp(f0, p[2], ctr.z),
+                        Mth.lerp(f1, p[0], ctr.x), Mth.lerp(f1, p[1], ctr.y), Mth.lerp(f1, p[2], ctr.z), 0xE04CFF, a * (float) (1 - f0), cp, 0.5);
             }
         }
     }
@@ -968,6 +1121,12 @@ public final class ClientVfx {
     }
 
     // ---------- anillo de fuego ----------
+    /** Brasa del anillo de fuego (tambien la usan las grietas de lava morada): sube con un poco de deriva y se apaga. */
+    public static void ember(double x, double y, double z, int color) {
+        P q = add(3, x, y, z, RND.nextInt(3) == 0 ? 0xFFD6FF : color, 0.05f + RND.nextFloat() * 0.06f, 18 + RND.nextInt(22));
+        q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.1 + RND.nextDouble() * 0.12; q.drag = 0.96f;
+    }
+
     /** Suelo bajo cada tramo (se mide al recibir el paquete) y brasas que suben cerca del jugador. */
     private static void ringTick(Minecraft mc, FireRing fr) {
         if (fr.ground == null) {

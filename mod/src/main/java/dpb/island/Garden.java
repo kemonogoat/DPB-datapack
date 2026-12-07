@@ -90,6 +90,9 @@ public final class Garden {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
                     .forEach(p -> end.playSound(null, p.blockPosition(), dke("fx.earthquake"), SoundSource.HOSTILE, vol, 1.1f));
+            // la pantalla tiembla despacio mientras suena el terremoto
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0,
+                    mode == Mode.BARREN ? 1.0f : 0.5f + level * 0.1f, 120, 2, 0));
         }
     }
 
@@ -249,6 +252,8 @@ public final class Garden {
         private void green(ServerLevel l, int x, int z) {
             int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
+            // bajo la escalera de llegada el jardin sigue: se baja por la escalera y el aire hasta el suelo
+            while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir())) p.setY(--top);
             if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
             Palette pal = Palette.get();
             l.setBlock(p, pal.zoneAt(x, z, rnd).ground(), 2);
@@ -282,9 +287,16 @@ public final class Garden {
             long col = BlockPos.asLong(x, 0, z);
             if (cracks.containsKey(col)) {
                 int g0 = cracks.get(col);
-                for (int y = g0 - 3; y <= g0; y++) {
-                    BlockState c = l.getBlockState(p.setY(y));
-                    if (c.isAir() || c.is(DpbBlocks.PURPLE_LAVA.get()) || IslandLayout.isSoft(c)) l.setBlock(p, stone, 2 | 16);
+                if (g0 < 0) {   // borde de obsidiana
+                    for (int y = -g0 - 1; y <= -g0; y++) {
+                        BlockState c = l.getBlockState(p.setY(y));
+                        if (c.is(Blocks.OBSIDIAN) || c.is(Blocks.CRYING_OBSIDIAN)) l.setBlock(p, stone, 2 | 16);
+                    }
+                } else {
+                    for (int y = g0 - CRACK_MAX_DEPTH; y <= g0; y++) {
+                        BlockState c = l.getBlockState(p.setY(y));
+                        if (c.isAir() || c.is(DpbBlocks.PURPLE_LAVA.get()) || IslandLayout.isSoft(c)) l.setBlock(p, stone, 2 | 16);
+                    }
                 }
             }
             int top = Math.min(140, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z));
@@ -367,27 +379,28 @@ public final class Garden {
         }
 
         /**
-         * Grietas finas (1 bloque) que serpentean por las zonas destrozadas, 2-3 bloques de hondo, con ramas cortas.
-         * Desde el nivel 4 se llenan por abajo de lava morada (cada vez mas, tambien las de oleadas anteriores).
+         * Grietas largas que serpentean por las zonas destrozadas: 3-5 bloques de hondo, 2 de ancho en el tramo central, con
+         * ramas, bordes de obsidiana y obsidiana llorosa, y lava morada al fondo (desde el nivel 3, cada vez mas).
          */
         private void cracks(ServerLevel l) {
             IslandData d = IslandData.get(l);
-            float lava = level >= 4 ? 0.2f + 0.15f * (level - 4) : 0f;
+            float lava = level >= 3 ? 0.55f + 0.12f * (level - 3) : 0.25f;
             if (lava > 0) {
                 BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
                 for (Long2IntOpenHashMap.Entry e : cracks.long2IntEntrySet()) {
+                    if (e.getIntValue() < 0) continue;
                     p.set(BlockPos.getX(e.getLongKey()), e.getIntValue() - 1, BlockPos.getZ(e.getLongKey()));
                     if (rnd.nextFloat() < lava * 0.6f && l.getBlockState(p).isAir()) l.setBlock(p, DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
                 }
             }
             double t = threshold();
-            int n = 3 + level * 3;
+            int n = 2 + level * 2;
             for (int c = 0; c < n; c++) {
                 for (int tries = 0; tries < 30; tries++) {
                     double a = rnd.nextDouble() * Math.PI * 2, rad = 16 + rnd.nextDouble() * 108;
                     int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
                     if (ruinValue(x, z) >= t) continue;
-                    int len = 8 + level * 3 + rnd.nextInt(8);
+                    int len = 22 + level * 6 + rnd.nextInt(14);
                     double h = rnd.nextDouble() * Math.PI * 2;
                     crack(l, x + .5, z + .5, h, len, lava, true);
                     break;
@@ -398,35 +411,73 @@ public final class Garden {
 
         private void crack(ServerLevel l, double x, double z, double h, int len, float lava, boolean branch) {
             List<net.minecraft.world.level.levelgen.feature.SpikeFeature.EndSpike> spikes = Pillars.spikes(l);
-            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-            BlockState air = Blocks.AIR.defaultBlockState();
             for (int i = 0; i < len; i++) {
-                h += (rnd.nextDouble() - 0.5) * 0.7;
+                h += (rnd.nextDouble() - 0.5) * 0.55;
                 x += Math.cos(h);
                 z += Math.sin(h);
                 int bx = Mth.floor(x), bz = Mth.floor(z);
-                double r = Math.sqrt(bx * bx + bz * bz);
-                if (r < CenterSpike.RIM + 3 || r > IslandLayout.GARDEN_RADIUS - 6) return;
-                if (bx > ArrivalPlatform.stairEndX() - 4 && Math.abs(bz) < 7) return;
-                boolean nearPillar = false;
-                for (var s : spikes) if (Mth.square(bx - s.getCenterX()) + Mth.square(bz - s.getCenterZ()) < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 2)) nearPillar = true;
-                if (nearPillar) return;
-                long col = BlockPos.asLong(bx, 0, bz);
-                if (cracks.containsKey(col)) continue;
-                int g = IslandLayout.groundY(l, bx, bz, 140);
-                if (g == Integer.MIN_VALUE || g < 30) return;
-                int depth = 2 + (level >= 5 && i > 2 && i < len - 2 && rnd.nextBoolean() ? 1 : 0);
-                for (int y = g + 1; y <= g + 3; y++) {
-                    BlockState s = l.getBlockState(p.set(bx, y, bz));
-                    if (!s.isAir() && IslandLayout.isSoft(s)) l.setBlock(p, air, 2);
+                if (!crackable(spikes, bx, bz)) return;
+                // mas honda y ancha en el centro del tramo
+                double mid = 1 - Math.abs(i / (double) Math.max(1, len - 1) * 2 - 1);
+                int depth = 3 + (int) Math.round(mid * 2 * Math.min(1, level / 5.0));
+                if (!crackCol(l, bx, bz, depth, lava)) continue;
+                if (branch && mid > 0.45) {
+                    // ensancha: la columna de al lado (perpendicular) tambien se abre
+                    int sx = Mth.floor(x - Math.sin(h)), sz = Mth.floor(z + Math.cos(h));
+                    if (crackable(spikes, sx, sz)) crackCol(l, sx, sz, depth - 1, lava);
                 }
-                for (int y = g - depth + 1; y <= g; y++) l.setBlock(p.set(bx, y, bz), air, 2);
-                if (rnd.nextFloat() < lava) l.setBlock(p.set(bx, g - depth + 1, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
-                else if (!l.getBlockState(p.set(bx, g - depth, bz)).is(Blocks.END_STONE)) l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
-                cracks.put(col, g);
-                if (rnd.nextInt(5) == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, bx + .5, g + .5, bz + .5, 2, .2, .2, .2, .01);
-                if (branch && i == len / 2 && rnd.nextInt(10) < 4) crack(l, x, z, h + (rnd.nextBoolean() ? 0.9 : -0.9), len / 3, lava, false);
+                if (branch && (i == len / 3 || i == 2 * len / 3) && rnd.nextInt(10) < 6) crack(l, x, z, h + (rnd.nextBoolean() ? 1.0 : -1.0), len / 3, lava, false);
             }
+        }
+
+        private static final int CRACK_MAX_DEPTH = 6;
+
+        private boolean crackable(List<net.minecraft.world.level.levelgen.feature.SpikeFeature.EndSpike> spikes, int bx, int bz) {
+            double r = Math.sqrt(bx * bx + bz * bz);
+            if (r < CenterSpike.RIM + 3 || r > IslandLayout.GARDEN_RADIUS - 6) return false;
+            if (bx > ArrivalPlatform.stairEndX() - 4 && Math.abs(bz) < 7) return false;
+            for (var s : spikes) if (Mth.square(bx - s.getCenterX()) + Mth.square(bz - s.getCenterZ()) < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 2)) return false;
+            return true;
+        }
+
+        /** Abre una columna de grieta: aire hasta "depth", lava morada al fondo y bordes de obsidiana alrededor. */
+        private boolean crackCol(ServerLevel l, int bx, int bz, int depth, float lava) {
+            long col = BlockPos.asLong(bx, 0, bz);
+            if (cracks.containsKey(col) && cracks.get(col) >= 0) return false;
+            int g = IslandLayout.groundY(l, bx, bz, 140);
+            if (g == Integer.MIN_VALUE || g < 30) return false;
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+            BlockState air = Blocks.AIR.defaultBlockState();
+            for (int y = g + 1; y <= g + 3; y++) {
+                BlockState s = l.getBlockState(p.set(bx, y, bz));
+                if (!s.isAir() && IslandLayout.isSoft(s)) l.setBlock(p, air, 2);
+            }
+            for (int y = g - depth + 1; y <= g; y++) l.setBlock(p.set(bx, y, bz), air, 2);
+            if (rnd.nextFloat() < lava) l.setBlock(p.set(bx, g - depth + 1, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
+            else if (!l.getBlockState(p.set(bx, g - depth, bz)).is(Blocks.END_STONE)) l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
+            cracks.put(col, g);
+            // bordes: el suelo de los lados (y la capa de debajo) pasa a obsidiana / obsidiana llorosa
+            for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                int nx = bx + o[0], nz = bz + o[1];
+                long nc = BlockPos.asLong(nx, 0, nz);
+                if (cracks.containsKey(nc) || rnd.nextInt(10) < 2) continue;
+                int ng = IslandLayout.groundY(l, nx, nz, g + 3);
+                if (ng == Integer.MIN_VALUE || Math.abs(ng - g) > 2) continue;
+                boolean any = false;
+                for (int y = ng - 1; y <= ng; y++) {
+                    BlockState s = l.getBlockState(p.set(nx, y, nz));
+                    if (s.isAir() || IslandLayout.isSoft(s) || Pillars.isPillarJunk(s)) continue;
+                    l.setBlock(p, (rnd.nextInt(10) < 3 ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN).defaultBlockState(), 2);
+                    any = true;
+                }
+                if (any) {
+                    BlockState above = l.getBlockState(p.set(nx, ng + 1, nz));
+                    if (!above.isAir() && IslandLayout.isSoft(above)) l.setBlock(p, air, 2);
+                    cracks.put(nc, -ng);
+                }
+            }
+            if (rnd.nextInt(4) == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, bx + .5, g + .5, bz + .5, 3, .3, .3, .3, .02);
+            return true;
         }
 
         // ---------------------------------------------------------------------------------------- final
@@ -467,7 +518,7 @@ public final class Garden {
                 case 6 -> { if (first) GardenFeatures.islets(l); }
                 case 7 -> {
                     GardenFeatures.animals(l, d, rnd);
-                    for (BlockPos c : d.ponds) GardenFeatures.frogs(l, c);
+                    GardenFeatures.fish(l, d);
                 }
                 default -> {
                     d.green = true;

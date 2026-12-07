@@ -18,6 +18,7 @@
   ],
   "client": [
     "client.DragonRendererMixin",
+    "client.LoopMusicMixin",
     "client.SoundChannelsMixin",
     "client.WaterColorMixin"
   ],

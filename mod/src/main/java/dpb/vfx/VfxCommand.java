@@ -214,6 +214,30 @@ public final class VfxCommand {
                             col(c), hold, hold + fall, IntegerArgumentType.getInteger(c, "variant"), 0, fall, ""));
                     return 1;
                 }))))))))
+            // temblor de camara para todos los del End: fade = fuerte y se calma, ramp = crece hasta el final, quake = lento y largo
+            .then(Commands.literal("shake").then(f("amp").then(i("ticks").then(Commands.argument("mode", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"fade", "ramp", "quake"}, b)).executes(c -> {
+                    String mode = StringArgumentType.getString(c, "mode");
+                    int m = mode.equals("ramp") ? 1 : mode.equals("quake") ? 2 : 0;
+                    PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0,
+                            FloatArgumentType.getFloat(c, "amp"), IntegerArgumentType.getInteger(c, "ticks"), m, 0));
+                    return 1;
+                })))))
+            // camara cinematografica: enfoca a la entidad "ticks" ticks siguiendola, pasa por cada jugador y vuelve
+            .then(Commands.literal("cinema").then(Commands.argument("target", EntityArgument.entity()).then(i("ticks").executes(c -> {
+                Entity t = EntityArgument.getEntity(c, "target");
+                PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), new VfxPayload(VfxPayload.CINEMA, t.getId(), 0, 0, 0, 0, 0, 0, 0,
+                        0f, IntegerArgumentType.getInteger(c, "ticks"), 0, 0));
+                return 1;
+            }))))
+            // jaula de la Chaos Prison: cubo de medio lado "half" centrado "lift" bloques sobre la entidad, girando "spin" grados/tick (life 0 = quitar)
+            .then(Commands.literal("cage").then(Commands.argument("target", EntityArgument.entity()).then(f("half").then(f("lift").then(f("spin")
+                .then(color().then(i("life").executes(c -> {
+                    Entity t = EntityArgument.getEntity(c, "target");
+                    PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), new VfxPayload(VfxPayload.CAGE, t.getId(), 0, FloatArgumentType.getFloat(c, "lift"), 0,
+                            FloatArgumentType.getFloat(c, "spin"), 0, 0, col(c), FloatArgumentType.getFloat(c, "half"), IntegerArgumentType.getInteger(c, "life"), 0, 0));
+                    return 1;
+                }))))))))
             .then(Commands.literal("burst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.BURST, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);

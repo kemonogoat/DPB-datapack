@@ -121,6 +121,12 @@ public final class ArrivalPlatform {
         }
     }
 
+    /** Bloques de la plataforma y la escalera. */
+    static boolean isStair(BlockState s) {
+        return s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.END_STONE_BRICK_SLAB) || s.is(Blocks.END_STONE_BRICK_WALL)
+                || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR) || s.is(Blocks.END_ROD);
+    }
+
     /** Al cargar el mundo: recuerda donde acaba la escalera guardada. */
     static void load(IslandData d) {
         lastStairEndX = d.stairEndX;
