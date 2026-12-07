@@ -8,7 +8,8 @@ execute unless entity @s[nbt={DragonPhase:9}] if entity @s[y=170,dy=500] run tp 
 execute unless entity @s[nbt={DragonPhase:9}] if entity @s[y=-64,dy=108] run tp @s ~ 70 ~
 # dentro del terreno o de una estructura: lo sube 3 bloques sobre el punto mas alto de esa columna
 execute unless entity @s[nbt={DragonPhase:9}] unless block ~ ~1 ~ #true_ending:permeable positioned over motion_blocking_no_leaves run tp @s ~ ~3 ~
+# DPB mod 1.0: con la IA de vuelo del mod ($brain dke.compat 1) estos empujones no se hacen: DragonBrain lleva al dragon con objetivos de vuelo.
 # v27: PREFERENCIA (empuje suave, no teletransporte): el dragon tiende a quedarse a <= 70 bloques del centro y a y <= 140 para que siempre haya accion en medio. Fuera de esa zona se le empuja cada tick (mas fuerte cuanto mas se aleja); la IA vanilla sigue pudiendo salir un poco
-execute unless entity @s[nbt={DragonPhase:9}] positioned 0 ~ 0 unless entity @s[distance=..70] at @s facing 0 ~ 0 run tp @s ^ ^ ^0.3
-execute unless entity @s[nbt={DragonPhase:9}] positioned 0 ~ 0 unless entity @s[distance=..95] at @s facing 0 ~ 0 run tp @s ^ ^ ^0.5
-execute unless entity @s[nbt={DragonPhase:9}] if entity @s[y=140,dy=29] run tp @s ~ ~-0.4 ~
+execute unless score $brain dke.compat matches 1 unless entity @s[nbt={DragonPhase:9}] positioned 0 ~ 0 unless entity @s[distance=..70] at @s facing 0 ~ 0 run tp @s ^ ^ ^0.3
+execute unless score $brain dke.compat matches 1 unless entity @s[nbt={DragonPhase:9}] positioned 0 ~ 0 unless entity @s[distance=..95] at @s facing 0 ~ 0 run tp @s ^ ^ ^0.5
+execute unless score $brain dke.compat matches 1 unless entity @s[nbt={DragonPhase:9}] if entity @s[y=140,dy=29] run tp @s ~ ~-0.4 ~

@@ -1,2 +1,0 @@
-# Ultimate v169: ISLA JARDIN: macro: lugar de un poste o banco (angulo a, radio r) si hay pasto y no hay estanque ni otra decoracion a 9 bloques / ejecutor: servidor / forzar: function dke:isl/dc_at {a:0,r:20,k:"lp"}
-$execute in minecraft:the_end rotated $(a) 0 positioned 0 0 0 positioned ^ ^ ^$(r) positioned over motion_blocking_no_leaves align xyz if loaded ~ ~ ~ if block ~ ~-1 ~ minecraft:grass_block unless entity @e[type=minecraft:marker,tag=dke.isl.pd,distance=..9] unless entity @e[type=minecraft:marker,tag=dke.isl.dc,distance=..9] run function dke:isl/dc_$(k)

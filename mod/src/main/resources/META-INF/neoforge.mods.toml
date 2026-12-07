@@ -1,0 +1,37 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All rights reserved"
+
+[[mods]]
+    modId="dpb"
+    version="${version}"
+    displayName="Dragon Prime Battle"
+    authors="kemonogoat (Ender), Alined-henaid"
+    description='''Ender Dragon bossfight: Set of Fools, Chaos Prison, Ender Dragon Prime and Chimera Blaze.
+Includes the fight's datapack, the dragon and boss AI, the custom VFX and the garden island with its pillars.
+The resourcepack (DPB-resources.zip) is still installed separately.'''
+
+[[dependencies.dpb]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+
+[[dependencies.dpb]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+
+# Dragon Prime Battle ya genera su propia isla, pilares y portal: el YUNG's Better End Island choca con ello.
+[[dependencies.dpb]]
+    modId="betterendisland"
+    type="incompatible"
+    reason="Dragon Prime Battle generates its own End island, pillars and exit portal. Remove YUNG's Better End Island."
+
+# DPB AI ya va dentro de este .jar.
+[[dependencies.dpb]]
+    modId="dpb_ai"
+    type="incompatible"
+    reason="DPB AI is now part of Dragon Prime Battle. Remove dpb_ai-*.jar."
+
+[[mixins]]
+    config="dpb.mixins.json"

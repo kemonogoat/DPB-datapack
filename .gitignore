@@ -2,3 +2,6 @@ dist/
 *.tmp
 backup/
 __pycache__/
+mod/build/
+mod/.gradle/
+mod/run/
