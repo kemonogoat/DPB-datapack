@@ -81,6 +81,9 @@ public final class VfxCommand {
             .then(Commands.literal("firetrail").then(Commands.argument("targets", EntityArgument.entities()).then(i("life").executes(c -> fireTrail(c, 1f))
                 .then(f("size").executes(c -> fireTrail(c, FloatArgumentType.getFloat(c, "size")))))))
             // DPB mod 1.0.2g: /dpbvfx groundring <entidades> <color> <radio> <vida>: anillo pixelado en el suelo bajo la entidad (aviso de por donde sale un ataque); repetirlo lo mantiene
+            // DPB mod 1.0.2g: /dpbvfx fog <0..1> <ticks>: niebla morada del End (1 = raid y Chaos Prison) que llega a ese valor en esos ticks
+            .then(Commands.literal("fog").then(Commands.argument("level", FloatArgumentType.floatArg(0, 1)).then(i("ticks").executes(c -> send(c, Vec3.ZERO,
+                    new VfxPayload(VfxPayload.FOG, 0, 0, 0, 0, 0, 0, 0, 0, FloatArgumentType.getFloat(c, "level"), IntegerArgumentType.getInteger(c, "ticks"), 0, 0), true)))))
             .then(Commands.literal("groundring").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("radius").then(i("life").executes(c -> {
                 int n = 0;
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {

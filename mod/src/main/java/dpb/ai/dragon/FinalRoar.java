@@ -107,7 +107,7 @@ public final class FinalRoar {
         if (s.t == RISE + 1) arrive(l, d);
         if (s.t <= RISE + ARRIVE) {
             d.setInvulnerable(true);
-            place(d, tg, d.getYRot() + 2f);
+            place(d, tg, d.getYRot());   // 1.0.2g: quieto, sin girar como loco
             return;
         }
         // suspendido
@@ -116,7 +116,7 @@ public final class FinalRoar {
         float yaw = d.getYRot();
         if (near != null) {
             float want = yawTo(near.position().subtract(d.position()));
-            yaw = yaw + Mth.wrapDegrees(want - yaw) * 0.05f;
+            yaw = yaw + Mth.clamp(Mth.wrapDegrees(want - yaw) * 0.03f, -0.6f, 0.6f);   // 1.0.2g: gira despacio hacia el jugador
         }
         place(d, tg.add(0, Math.sin(s.t * 0.05) * 0.6, 0), yaw);
         if (s.spiralStart < 0) s.spiralStart = l.getGameTime();
@@ -126,6 +126,7 @@ public final class FinalRoar {
         if (h % 40 == 1 || h == LIMIT)
             send(l, new VfxPayload(VfxPayload.SPIRAL, 0, tg.x, IslandLayout.CENTER_Y, tg.z, s.rewind, tg.y, 0, 0xD9A6FF, (float) PILLAR_R, 60, (int) st, 0));
         if (h >= LIMIT + REWIND) { lose(l, d, s); return; }
+        if (s.rewind >= 0) rewindFx(l, d, h - LIMIT);
         lift(l, d);
         if (s.rewind < 0) spiralHits(l, d, st);   // al volver atras ya no hacen dano
         storm(l, s, h);
@@ -186,7 +187,7 @@ public final class FinalRoar {
             Meteor m = it.next();
             m.age++;
             if (m.age == 2) {   // la estela y el aura cuando el cliente ya tiene la entidad
-                send(l, new VfxPayload(VfxPayload.TRAIL, m.e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 0.45f * m.size, 30, 0, 0.3f * m.size));
+                send(l, new VfxPayload(VfxPayload.TRAIL, m.e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 0.8f * m.size, 60, 0, 0.35f * m.size));   // 1.0.2g: estela mas grande
                 send(l, new VfxPayload(VfxPayload.AURA, m.e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 0.75f * m.size, 200, 0, 0, 0f, "flame_aura"));
             }
             m.pos = m.pos.add(m.vel);
@@ -221,12 +222,12 @@ public final class FinalRoar {
         // un poco de fuego magico donde cae (si esta Illager Invasion)
         var fire = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("illagerinvasion", "magic_fire"));
         if (fire == net.minecraft.world.level.block.Blocks.AIR) fire = net.minecraft.world.level.block.Blocks.SOUL_FIRE;
-        int fr = Math.max(1, Math.round(k));
+        int fr = Math.max(2, Math.round(k * 2.2f));   // 1.0.2g: radio de fuego morado alrededor del impacto
         for (int dx = -fr; dx <= fr; dx++) for (int dz = -fr; dz <= fr; dz++) {
             if (dx * dx + dz * dz > fr * fr + 1) continue;
             int x = Mth.floor(p.x) + dx, z = Mth.floor(p.z) + dz;
             net.minecraft.core.BlockPos top = new net.minecraft.core.BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), z);
-            if (l.getBlockState(top).isAir() && fire.defaultBlockState().canSurvive(l, top)) l.setBlock(top, fire.defaultBlockState(), 3);
+            if (l.random.nextInt(4) != 0 && l.getBlockState(top).isAir() && fire.defaultBlockState().canSurvive(l, top)) l.setBlock(top, fire.defaultBlockState(), 3);
         }
     }
 
@@ -237,6 +238,12 @@ public final class FinalRoar {
     private static void lose(ServerLevel l, EnderDragon d, State s) {
         Vec3 c = d.position();
         send(l, new VfxPayload(VfxPayload.SHOCKWAVE, 0, c.x, c.y, c.z, 0, IslandLayout.CENTER_Y, 0, 0, 680f, 110, 0, 0));
+        // 1.0.2g: muchas ondas expansivas a la vez (distintos tamanos y velocidades) y anillos en el suelo
+        for (int i = 0; i < 6; i++) {
+            float sz = 80f + i * 60f;
+            send(l, new VfxPayload(VfxPayload.RING, 0, c.x, IslandLayout.CENTER_Y + 1 + i * 0.5, c.z, 0, 0, 0, i % 2 == 0 ? 0xE9B8FF : 0xFFFFFF, sz, 30 + i * 12, 0, 0));
+        }
+        for (int i = 0; i < 4; i++) send(l, new VfxPayload(VfxPayload.SHOCKWAVE, 0, c.x, c.y + (i - 1.5) * 6, c.z, 0, IslandLayout.CENTER_Y, 0, 0, 300f + i * 150f, 70 + i * 20, 0, 0));
         send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 5f, 70, 0, 0));
         var srv = l.getServer();
         var src = srv.createCommandSourceStack().withSuppressedOutput().withLevel(l);
@@ -248,7 +255,7 @@ public final class FinalRoar {
             p.removeEffect(MobEffects.SLOW_FALLING);
             Vec3 off = new Vec3(p.getX(), 0, p.getZ());
             Vec3 dir = off.lengthSqr() < 0.25 ? new Vec3(1, 0, 0) : off.normalize();
-            p.setDeltaMovement(dir.x * 4.5, 1.6, dir.z * 4.5);
+            p.setDeltaMovement(dir.x * 7.0, 2.2, dir.z * 7.0);   // 1.0.2g: todos salen volando mucho mas lejos
             p.hurtMarked = true;
         }
         for (Meteor m : s.meteors) m.e.discard();
@@ -257,6 +264,18 @@ public final class FinalRoar {
         if (l.getDragonFight() != null) l.getDragonFight().setDragonKilled(d);   // vanilla no vuelve a sacar otro dragon
         d.discard();
         srv.getCommands().performPrefixedCommand(src, "function dke:compat/roar_lost");
+    }
+
+    /** 1.0.2g: mientras los pilares vuelven atras (ultimos 3 s): sonidos que suben de tono y temblor creciente. */
+    private static void rewindFx(ServerLevel l, EnderDragon d, int k) {
+        float f = Mth.clamp(k / (float) REWIND, 0f, 1f);
+        for (ServerPlayer p : l.players()) {
+            if (k % 4 == 0) l.playSound(null, p.blockPosition(), SoundEvents.BEACON_DEACTIVATE, SoundSource.HOSTILE, 2f, 0.5f + f * 1.3f);
+            if (k % 10 == 0) l.playSound(null, p.blockPosition(), SoundEvents.PORTAL_TRIGGER, SoundSource.HOSTILE, 1.2f, 0.6f + f);
+            if (k % 6 == 0) l.playSound(null, p.blockPosition(), SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.HOSTILE, 2f, 0.5f + f);
+            if (k == REWIND - 12) l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 4f, 0.6f);
+        }
+        if (k % 10 == 0) send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 0.5f + f * 2f, 14, 0, 0));
     }
 
     /** Llega al centro: temblor, rugido, rayos alrededor y empujon hacia fuera. */

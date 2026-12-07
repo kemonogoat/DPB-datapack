@@ -22,6 +22,8 @@ execute if score $run dke.gate matches 1 as @e[type=minecraft:marker,tag=dke.chg
 # Ultimate v120: restos visuales (vfx/lng).
 execute if score $run dke.gate matches 1 as @e[type=minecraft:marker,tag=dke.lng] at @s run function dke:vfx/lng
 execute if score $run dke.gate matches 1 as @e[type=minecraft:item_display,tag=dke.sp.bm] at @s run function dke:compat/sp_mv
+# DPB mod 1.0.2g: estela de fuego en todos los beacons (compat/beacon_aura)
+function dke:compat/beacon_aura
 execute if score 10tick trueEnding_clock matches 1 as @e[type=minecraft:ender_dragon] run function dke:compat/ender_peace_dragon
 execute if score 10tick trueEnding_clock matches 1 run function dke:compat/mob_team
 execute if score 20tick trueEnding_clock matches 1 as @e[type=minecraft:ender_dragon,tag=dke.phase_init,tag=!trueEnding_mirrordragon,limit=1] run function dke:compat/pillars

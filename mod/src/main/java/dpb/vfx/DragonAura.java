@@ -21,8 +21,14 @@ public final class DragonAura {
             int ph = Scores.get(d, "dke.phase", -1);
             int mode = ph == 3 || ph == 4 ? PRIME : ph == 1 && d.getTags().contains("dke.freed") ? FREED : 0;
             if (mode != 0) send(d, mode, 10);
+            // 1.0.2g: en los picados y embestidas (va a mas de 1,6 bloques/tick) las 3 estelas se intensifican solas
+            net.minecraft.world.phys.Vec3 last = LAST.put(d.getId(), d.position());
+            if (mode != 0 && last != null && last.distanceToSqr(d.position()) > 8 * 8) boost(d, 12);
         }
     }
+
+    /** 1.0.2g: posicion de cada dragon hace 5 ticks (para saber si va muy rapido). */
+    private static final java.util.Map<Integer, net.minecraft.world.phys.Vec3> LAST = new java.util.HashMap<>();
 
     /** Destello del aura durante "ticks" ticks. */
     public static void boost(EnderDragon d, int ticks) {

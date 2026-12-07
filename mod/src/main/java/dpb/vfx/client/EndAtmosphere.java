@@ -2,6 +2,7 @@ package dpb.vfx.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.FogRenderer;
+import net.minecraft.util.Mth;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
@@ -13,10 +14,18 @@ import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Vector3f;
 
-/** Ambiente del End (DPB 1.0): niebla morada, agua morada por dentro y, en el jardin tranquilo (sin dragon), particulas sueltas. */
+/** Ambiente del End (DPB 1.0): niebla morada (1.0.2g: solo en la raid y la Chaos Prison, se apaga despacio al liberarse el dragon: fog), agua morada por dentro y, en el jardin tranquilo (sin dragon), particulas sueltas. */
 public final class EndAtmosphere {
     private static final DustParticleOptions MOTE = new DustParticleOptions(new Vector3f(0.75f, 0.45f, 1f), 0.8f);
     private static boolean calm;
+    /** 1.0.2g: fuerza de la niebla morada (0..1), a donde va y cuanto sube/baja por tick. */
+    private static float fogK, fogTo, fogStep = 1f;
+
+    /** 1.0.2g: la niebla morada va hacia "to" en "ticks" ticks (lo manda el datapack con /dpbvfx fog). */
+    static void fog(float to, int ticks) {
+        fogTo = Mth.clamp(to, 0f, 1f);
+        fogStep = Math.max(1e-3f, Math.abs(fogTo - fogK) / Math.max(1, ticks));
+    }
 
     private EndAtmosphere() {}
 
@@ -36,14 +45,18 @@ public final class EndAtmosphere {
         if (!inEnd()) return;
         if (e.getCamera().getFluidInCamera() == FogType.WATER) { e.setRed(0.30f); e.setGreen(0.08f); e.setBlue(0.48f); return; }
         if (e.getCamera().getFluidInCamera() != FogType.NONE) return;
-        e.setRed(Math.max(e.getRed(), 0.16f)); e.setGreen(Math.max(e.getGreen(), 0.05f)); e.setBlue(Math.max(e.getBlue(), 0.24f));
+        if (fogK <= 0.001f) return;
+        e.setRed(Mth.lerp(fogK, e.getRed(), Math.max(e.getRed(), 0.16f)));
+        e.setGreen(Mth.lerp(fogK, e.getGreen(), Math.max(e.getGreen(), 0.05f)));
+        e.setBlue(Mth.lerp(fogK, e.getBlue(), Math.max(e.getBlue(), 0.24f)));
     }
 
     /** Neblina suave: empieza a un tercio de la distancia de vision. */
     private static void onFog(ViewportEvent.RenderFog e) {
-        if (!inEnd() || e.getType() != FogType.NONE || e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
-        e.setNearPlaneDistance(e.getFarPlaneDistance() * 0.3f);
-        e.setFarPlaneDistance(e.getFarPlaneDistance() * 0.95f);
+        if (!inEnd() || e.getType() != FogType.NONE || e.getMode() != FogRenderer.FogMode.FOG_TERRAIN || fogK <= 0.001f) return;
+        float far = e.getFarPlaneDistance();
+        e.setNearPlaneDistance(e.getNearPlaneDistance() + (far * 0.3f - e.getNearPlaneDistance()) * fogK);
+        e.setFarPlaneDistance(far * (1f - 0.05f * fogK));
         e.setCanceled(true);
     }
 
@@ -58,6 +71,8 @@ public final class EndAtmosphere {
 
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) fogK = fogTo = 0;
+        if (!mc.isPaused()) fogK += Mth.clamp(fogTo - fogK, -fogStep, fogStep);
         if (mc.isPaused() || mc.player == null || !inEnd()) return;
         var l = mc.level;
         var p = mc.player;

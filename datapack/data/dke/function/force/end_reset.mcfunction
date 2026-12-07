@@ -11,3 +11,5 @@ schedule function dke:force/clear_junk_later 200t append
 # DPB mod 1.0.2g: el reset vuelve a dejar las perlas aunque el dragon se matara
 scoreboard players set $dead dke.si 0
 function dke:isl/reset
+# DPB mod 1.0.2g: niebla morada del End: solo en la raid y la Chaos Prison (/dpbvfx fog) / ejecutor: servidor / forzar: /dpbvfx fog <0..1> <ticks>
+execute in minecraft:the_end run dpbvfx fog 0 40

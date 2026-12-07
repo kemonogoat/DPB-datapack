@@ -195,7 +195,7 @@ public final class Intro {
     private record Plane(VertexConsumer vc, Matrix4f m, Vec3 o, Vector3f l, Vector3f u) {
         void v(float x, float y, float tu, float tv, int c, int a) {
             vc.addVertex(m, (float) o.x + l.x * x + u.x * y, (float) o.y + l.y * x + u.y * y, (float) o.z + l.z * x + u.z * y)
-                    .setUv(tu, tv).setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, a);
+                    .setUv(tu, tv).setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, a).setLight(ClientVfx.FULL_LIGHT);
         }
 
         /** Cuadro centrado en (cx,cy) con ejes (rx,ry) a la derecha y (ux,uy) arriba (medios lados), franja v0..v1. */
@@ -548,10 +548,10 @@ public final class Intro {
         n = n.normalize().scale(w * 0.5);
         int r = (c >> 16) & 255, g = (c >> 8) & 255, bl = c & 255, aa = (int) (Mth.clamp(al, 0f, 1f) * 255);
         if (aa <= 0) return;
-        vc.addVertex(m, (float) (a.x - n.x), (float) (a.y - n.y), (float) (a.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (b.x - n.x), (float) (b.y - n.y), (float) (b.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (b.x + n.x), (float) (b.y + n.y), (float) (b.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (a.x + n.x), (float) (a.y + n.y), (float) (a.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa);
+        vc.addVertex(m, (float) (a.x - n.x), (float) (a.y - n.y), (float) (a.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (b.x - n.x), (float) (b.y - n.y), (float) (b.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (b.x + n.x), (float) (b.y + n.y), (float) (b.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (a.x + n.x), (float) (a.y + n.y), (float) (a.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
     }
 
     /** Cilindro de luz tenue (radio 6) hasta el cielo: aparece suave al subir y se apaga despues de la explosion. */
@@ -572,10 +572,10 @@ public final class Intro {
                 int c = layer == 0 ? 0xA050FF : 0xF0DCFF;
                 int cr = (c >> 16) & 255, cg = (c >> 8) & 255, cb = c & 255;
                 int a0 = (int) (Mth.clamp(a * al * f0, 0f, 1f) * 255), a1 = (int) (Mth.clamp(a * al * f1, 0f, 1f) * 255);
-                vc.addVertex(m, (float) (base.x - hx * r), (float) base.y + y0, (float) (base.z - hz * r)).setUv(0, 0.5f).setColor(cr, cg, cb, a0);
-                vc.addVertex(m, (float) (base.x + hx * r), (float) base.y + y0, (float) (base.z + hz * r)).setUv(1, 0.5f).setColor(cr, cg, cb, a0);
-                vc.addVertex(m, (float) (base.x + hx * r), (float) base.y + y1, (float) (base.z + hz * r)).setUv(1, 0.5f).setColor(cr, cg, cb, a1);
-                vc.addVertex(m, (float) (base.x - hx * r), (float) base.y + y1, (float) (base.z - hz * r)).setUv(0, 0.5f).setColor(cr, cg, cb, a1);
+                vc.addVertex(m, (float) (base.x - hx * r), (float) base.y + y0, (float) (base.z - hz * r)).setUv(0, 0.5f).setColor(cr, cg, cb, a0).setLight(ClientVfx.FULL_LIGHT);
+                vc.addVertex(m, (float) (base.x + hx * r), (float) base.y + y0, (float) (base.z + hz * r)).setUv(1, 0.5f).setColor(cr, cg, cb, a0).setLight(ClientVfx.FULL_LIGHT);
+                vc.addVertex(m, (float) (base.x + hx * r), (float) base.y + y1, (float) (base.z + hz * r)).setUv(1, 0.5f).setColor(cr, cg, cb, a1).setLight(ClientVfx.FULL_LIGHT);
+                vc.addVertex(m, (float) (base.x - hx * r), (float) base.y + y1, (float) (base.z - hz * r)).setUv(0, 0.5f).setColor(cr, cg, cb, a1).setLight(ClientVfx.FULL_LIGHT);
             }
         }
     }
@@ -627,10 +627,10 @@ public final class Intro {
         for (int i = 0; i < seg; i++) {
             float a0 = i / (float) seg * Mth.TWO_PI, a1 = (i + 1) / (float) seg * Mth.TWO_PI;
             float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
-            vc.addVertex(m, x + c0 * r0, y, z + s0 * r0).setUv(0.5f, 0).setColor(cr, cg, cb, al);
-            vc.addVertex(m, x + c1 * r0, y, z + s1 * r0).setUv(0.5f, 0).setColor(cr, cg, cb, al);
-            vc.addVertex(m, x + c1 * r1, y, z + s1 * r1).setUv(0.5f, 1).setColor(cr, cg, cb, al);
-            vc.addVertex(m, x + c0 * r1, y, z + s0 * r1).setUv(0.5f, 1).setColor(cr, cg, cb, al);
+            vc.addVertex(m, x + c0 * r0, y, z + s0 * r0).setUv(0.5f, 0).setColor(cr, cg, cb, al).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, x + c1 * r0, y, z + s1 * r0).setUv(0.5f, 0).setColor(cr, cg, cb, al).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, x + c1 * r1, y, z + s1 * r1).setUv(0.5f, 1).setColor(cr, cg, cb, al).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, x + c0 * r1, y, z + s0 * r1).setUv(0.5f, 1).setColor(cr, cg, cb, al).setLight(ClientVfx.FULL_LIGHT);
         }
     }
 
@@ -639,10 +639,10 @@ public final class Intro {
         int r = (c >> 16) & 255, gg = (c >> 8) & 255, b = c & 255, al = (int) (Mth.clamp(a, 0f, 1f) * 255);
         if (al <= 0) return;
         float lx = l.x * w * 0.5f, ly = l.y * w * 0.5f, lz = l.z * w * 0.5f, ux = u.x * h * 0.5f, uy = u.y * h * 0.5f, uz = u.z * h * 0.5f;
-        vc.addVertex(m, x + lx - ux, y + ly - uy, z + lz - uz).setUv(0, v1).setColor(r, gg, b, al);
-        vc.addVertex(m, x - lx - ux, y - ly - uy, z - lz - uz).setUv(1, v1).setColor(r, gg, b, al);
-        vc.addVertex(m, x - lx + ux, y - ly + uy, z - lz + uz).setUv(1, v0).setColor(r, gg, b, al);
-        vc.addVertex(m, x + lx + ux, y + ly + uy, z + lz + uz).setUv(0, v0).setColor(r, gg, b, al);
+        vc.addVertex(m, x + lx - ux, y + ly - uy, z + lz - uz).setUv(0, v1).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, x - lx - ux, y - ly - uy, z - lz - uz).setUv(1, v1).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, x - lx + ux, y - ly + uy, z - lz + uz).setUv(1, v0).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, x + lx + ux, y + ly + uy, z + lz + uz).setUv(0, v0).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
     }
 
 }

@@ -33,7 +33,33 @@ import java.util.List;
  * orbes de luz, rayos, destellos, anillos, humo y chispas. Todo se dibuja en AFTER_PARTICLES con luz completa.
  */
 public final class ClientVfx {
-    private static final RenderStateShard.ShaderStateShard SHADER = new RenderStateShard.ShaderStateShard(GameRenderer::getPositionTexColorShader);
+    /**
+     * 1.0.2g: con un shaderpack de Iris (Complementary, Euphoria Patches, Astralex...) los efectos se dibujan con el
+     * programa de particulas a luz maxima: el shaderpack los trata como particulas brillantes y les pone bloom. Sin
+     * shaders se usa el de siempre. El formato PARTICLE (posicion, uv, color, luz) vale para los dos.
+     */
+    private static final RenderStateShard.ShaderStateShard SHADER = new RenderStateShard.ShaderStateShard(
+            () -> shaderPack() ? GameRenderer.getParticleShader() : GameRenderer.getPositionTexColorShader());
+    private static java.lang.reflect.Method irisInUse;
+    private static Object irisApi;
+    private static boolean irisChecked;
+
+    /** 1.0.2g: hay un shaderpack de Iris en uso (por reflexion: Iris es opcional). */
+    static boolean shaderPack() {
+        if (!irisChecked) {
+            irisChecked = true;
+            try {
+                Class<?> c = Class.forName("net.irisshaders.iris.api.v0.IrisApi");
+                irisApi = c.getMethod("getInstance").invoke(null);
+                irisInUse = c.getMethod("isShaderPackInUse");
+            } catch (Throwable t) { irisApi = null; }
+        }
+        if (irisApi == null) return false;
+        try { return (Boolean) irisInUse.invoke(irisApi); } catch (Throwable t) { return false; }
+    }
+
+    /** 1.0.2g: luz maxima en cada vertice (formato PARTICLE). */
+    static final int FULL_LIGHT = 0xF000F0;
     private static final RenderType T_TRAIL = type("trail", RenderStateShard.LIGHTNING_TRANSPARENCY);
     private static final RenderType T_GLOW = type("glow", RenderStateShard.LIGHTNING_TRANSPARENCY);
     private static final RenderType T_RING = type("ring_px", RenderStateShard.LIGHTNING_TRANSPARENCY);
@@ -51,14 +77,14 @@ public final class ClientVfx {
     private ClientVfx() {}
 
     private static RenderType type(String tex, RenderStateShard.TransparencyStateShard tr) {
-        return RenderType.create("dpb_ai_" + tex, DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 1 << 16, false, false,
+        return RenderType.create("dpb_ai_" + tex, DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 1 << 16, false, false,
                 RenderType.CompositeState.builder()
                         .setShaderState(SHADER)
                         .setTextureState(new RenderStateShard.TextureStateShard(ResourceLocation.fromNamespaceAndPath(Dpb.VFX_NAMESPACE, "textures/vfx/" + tex + ".png"), false, false))
                         .setTransparencyState(tr)
                         .setCullState(RenderStateShard.NO_CULL)
                         .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                        .setLightmapState(RenderStateShard.NO_LIGHTMAP)
+                        .setLightmapState(RenderStateShard.LIGHTMAP)
                         .createCompositeState(false));
     }
 
@@ -114,7 +140,8 @@ public final class ClientVfx {
     private static final class LightBeam { int ent, color, life, age; float w, below, above; }
     private static final List<LightBeam> LIGHTBEAMS = new ArrayList<>();
     /** aura del dragon: modo 1 liberado (rosa), 2 Prime (grande + estela); boost = ticks de destello */
-    private static final class DAura { int ent, mode, life, age, boost, boostMax; final java.util.ArrayDeque<Vec3> pts = new java.util.ArrayDeque<>(); }
+    /** 1.0.2g: estela del nucleo (pts) y de las puntas de las alas (wl, wr), en todos los modos. */
+    private static final class DAura { int ent, mode, life, age, boost, boostMax; final java.util.ArrayDeque<Vec3> pts = new java.util.ArrayDeque<>(), wl = new java.util.ArrayDeque<>(), wr = new java.util.ArrayDeque<>(); }
     private static final List<DAura> DAURAS = new ArrayList<>();
     /** laseres de punteria (torres): final actual (ex) que persigue al objetivo (tx) */
     private static final class Laser { int ent, color, life, age; float w; double ex, ey, ez, ox, oy, oz, tx, ty, tz; boolean init; }
@@ -323,6 +350,7 @@ public final class ClientVfx {
                 if (ft == null) { if (FTRAILS.size() >= 16) return; ft = new FTrail(); ft.ent = p.ent(); FTRAILS.add(ft); }
                 ft.life = ft.age + Math.max(2, p.life()); ft.size = Math.max(0.5f, p.size());
             }
+            case VfxPayload.FOG -> EndAtmosphere.fog(p.size(), p.life());
             case VfxPayload.GROUNDRING -> {
                 GRing g = null;
                 for (GRing o : GRINGS) if (o.ent == p.ent()) g = o;
@@ -412,14 +440,14 @@ public final class ClientVfx {
     /** 3.1.0: blur = filtro suave (texturas sin pixelar: aura, nieve) */
     static RenderType spriteType(String tex, boolean alpha, boolean blur) {
         return SPRITE_TYPES.computeIfAbsent(tex + (alpha ? "#a" : "#add") + (blur ? "#b" : ""), k -> RenderType.create("dpb_ai_sp_" + k.replace('#', '_'),
-                DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 1 << 14, false, false,
+                DefaultVertexFormat.PARTICLE, VertexFormat.Mode.QUADS, 1 << 14, false, false,
                 RenderType.CompositeState.builder()
                         .setShaderState(SHADER)
                         .setTextureState(new RenderStateShard.TextureStateShard(ResourceLocation.fromNamespaceAndPath(Dpb.VFX_NAMESPACE, "textures/vfx/" + tex + ".png"), blur, false))
                         .setTransparencyState(alpha ? RenderStateShard.TRANSLUCENT_TRANSPARENCY : RenderStateShard.LIGHTNING_TRANSPARENCY)
                         .setCullState(RenderStateShard.NO_CULL)
                         .setWriteMaskState(RenderStateShard.COLOR_WRITE)
-                        .setLightmapState(RenderStateShard.NO_LIGHTMAP)
+                        .setLightmapState(RenderStateShard.LIGHTMAP)
                         .createCompositeState(false)));
     }
 
@@ -567,7 +595,12 @@ public final class ClientVfx {
         bgShakeAge++;
         if (bgShakeLife > 0 && --bgShakeLife <= 0) bgShake = 0;
         if (spiral != null && ++spiral.age >= spiral.life) { spiral = null; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; }
-        if (spiral != null) { liftTick(mc, spiral); liftPlayer(mc, spiral); }
+        if (spiral != null) {
+            liftTick(mc, spiral); liftPlayer(mc, spiral);
+            // 1.0.2g: en The Final Roar no hay musica (ni la vanilla del dragon): solo explosiones
+            mc.getMusicManager().stopPlaying();
+            if ((mc.level.getGameTime() & 15) == 0) mc.getSoundManager().stop(null, net.minecraft.sounds.SoundSource.MUSIC);
+        }
         ZONES.removeIf(z -> ++z.age >= z.life + 6);
         FRAMES.removeIf(f -> ++f.age >= f.life);
         BOLTS.removeIf(b -> ++b.age >= b.life);
@@ -1018,13 +1051,13 @@ public final class ClientVfx {
             // 1.0.2f: como la luz vanilla al morir: rayos que giran todo el rato, crecen y menguan, cambian de color y
             // destellan rapido y sin parar (cada 3 ticks unos cuantos se encienden en blanco)
             RandomSource rs = RandomSource.create(r.ent * 31L);
-            float spin = gt * 0.035f;
+            float spin = gt * 0.008f;   // 1.0.2g: giran mucho mas despacio
             int flashSeed = (int) (gt / 3);
             for (int i = 0; i < 56; i++) {
-                double yaw = rs.nextDouble() * Math.PI * 2 + spin * (0.6 + rs.nextDouble()), pit = Math.asin(rs.nextDouble() * 2 - 1) + Mth.sin(gt * 0.05f + i) * 0.3;
+                double yaw = rs.nextDouble() * Math.PI * 2 + spin * (0.6 + rs.nextDouble()), pit = Math.asin(rs.nextDouble() * 2 - 1) + Mth.sin(gt * 0.015f + i) * 0.3;
                 Vec3 d = new Vec3(Math.cos(pit) * Math.cos(yaw), Math.sin(pit), Math.cos(pit) * Math.sin(yaw));
-                double pulse = 0.55 + 0.45 * Mth.sin(gt * 0.45f + i * 1.3f);
-                double len = (7 + rs.nextDouble() * 18) * grow * pulse, w = (0.5 + rs.nextDouble() * 1.5) * grow;
+                double pulse = 0.65 + 0.35 * Mth.sin(gt * 0.12f + i * 1.3f);
+                double len = (22 + rs.nextDouble() * 60) * grow * pulse, w = (1.2 + rs.nextDouble() * 3.0) * grow;   // 1.0.2g: llegan mucho mas lejos
                 boolean flash = Math.floorMod(Integer.rotateLeft(i * 0x9E3779B9 ^ flashSeed * 0x85EBCA6B, 13), 4) == 0;
                 int col = flash ? 0xFFFFFF : PILLAR_COLS[Math.floorMod(i + (int) (gt * 0.15f), PILLAR_COLS.length)];
                 float a = fade * (flash ? 1f : 0.75f);
@@ -1579,18 +1612,7 @@ public final class ClientVfx {
                     if ((a[0] - b[0]) * (a[0] - b[0]) + (a[2] - b[2]) * (a[2] - b[2]) > 64) break;
                     float s0 = (k - 1f) / Math.max(1, n - 1), s1 = k / (float) Math.max(1, n - 1);
                     float H = 5f * ft.size, h0 = H * (1 - 0.8f * s0), h1 = H * (1 - 0.8f * s1), a0 = fade * (1 - s0), a1 = fade * (1 - s1);
-                    // 1.0.2g: grosor: dos paredes mas a los lados (a ft.size * 0.6 bloques), mas bajas
-                    double sx = -(b[2] - a[2]), sz = b[0] - a[0], sl = Math.sqrt(sx * sx + sz * sz);
-                    if (sl > 1e-4 && ft.size > 1.01) {
-                        double o = ft.size * 0.6 / sl;
-                        for (int sd = -1; sd <= 1; sd += 2) {
-                            double ox = sx * o * sd, oz = sz * o * sd;
-                            v(fv, m, a[0] + ox - cp.x, a[1] - 0.25 - cp.y, a[2] + oz - cp.z, s0, v1, 0x8A2BE0, a0 * 0.8f);
-                            v(fv, m, b[0] + ox - cp.x, b[1] - 0.25 - cp.y, b[2] + oz - cp.z, s1, v1, 0x8A2BE0, a1 * 0.8f);
-                            v(fv, m, b[0] + ox - cp.x, b[1] - 0.25 + h1 * 0.7 - cp.y, b[2] + oz - cp.z, s1, v0, 0x8A2BE0, a1 * 0.8f);
-                            v(fv, m, a[0] + ox - cp.x, a[1] - 0.25 + h0 * 0.7 - cp.y, a[2] + oz - cp.z, s0, v0, 0x8A2BE0, a0 * 0.8f);
-                        }
-                    }
+                    // 1.0.2g: una sola pared centrada en el camino (el tamano la hace mas alta y larga, no mas paredes)
                     double ax = a[0] - cp.x, ay = a[1] - 0.25 - cp.y, az = a[2] - cp.z, bx = b[0] - cp.x, by = b[1] - 0.25 - cp.y, bz = b[2] - cp.z;
                     v(fv, m, ax, ay, az, s0, v1, 0xB04CFF, a0);
                     v(fv, m, bx, by, bz, s1, v1, 0xB04CFF, a1);
@@ -1669,10 +1691,14 @@ public final class ClientVfx {
         if (en == null || (++da.age >= da.life && da.boost <= 0)) return true;
         if (da.boost > 0) da.boost--;
         Entity[] parts = parts(en);
-        Vec3 c = parts.length > 2 ? partCenter(parts[2], 1f) : center(en, 1f);   // partes: cabeza, cuello, cuerpo, cola x3, alas x2
+        Vec3 c = bodyCore(en, 1f);
         da.pts.addFirst(c);
-        int keep = da.mode == 2 ? 18 : 2;
+        Vec3[] tips = wingTips(en, 1f);
+        if (tips != null) { da.wl.addFirst(tips[0]); da.wr.addFirst(tips[1]); }
+        int keep = da.boost > 0 ? 26 : 18;   // 1.0.2g: estelas en todos los modos, mas largas en los dives/dashes
         while (da.pts.size() > keep) da.pts.pollLast();
+        while (da.wl.size() > keep) da.wl.pollLast();
+        while (da.wr.size() > keep) da.wr.pollLast();
         boolean b = da.boost > 0;
         int col = da.mode == 2 ? DA_PRIME : DA_FREED;
         for (int i = 0; i < (b ? 6 : da.mode == 2 ? 3 : 2); i++) {
@@ -1718,20 +1744,62 @@ public final class ClientVfx {
                 billboardUV(gv, m, c, left, up, s * 0.5f, DA_CORE, Math.min(1f, a * (pr ? 0.2f : 0.14f) * (1f + bo * 1.6f)));
             }
         }
+        bs.endBatch(spriteType("glow", false));
         VertexConsumer vc = bs.getBuffer(spriteType("px", false));
         for (DAura da : DAURAS) {
-            if (da.mode != 2 || da.pts.size() < 3) continue;
-            float bo = da.boost > 0 ? 1.6f : 1f;
-            Vec3 prev = null; int i = 0, n = da.pts.size();
-            for (Vec3 q : da.pts) {
-                if (prev != null) {
-                    float f = 1f - i / (float) n;
-                    edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, DA_PRIME, 0.45f * f * bo, cp, 3.2 * f * bo);
-                    edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, DA_CORE, 0.5f * f * bo, cp, 1.1 * f * bo);
-                }
-                prev = q; i++;
+            Entity en = mc.level.getEntity(da.ent);
+            if (en == null || da.pts.size() < 3) continue;
+            float bo = da.boost > 0 ? 1.8f : 1f;
+            int col = da.mode == 2 ? DA_PRIME : DA_FREED;
+            // 1.0.2g: la estela empieza justo en el nucleo dibujado (posicion interpolada): no se despega del cuerpo
+            auraTrail(vc, m, cp, bodyCore(en, pt), da.pts, col, 3.2 * bo, 1.1 * bo, 0.45f * bo);
+            Vec3[] tips = wingTips(en, pt);
+            if (tips != null) {
+                auraTrail(vc, m, cp, tips[0], da.wl, col, 1.3 * bo, 0.45 * bo, 0.4f * bo);
+                auraTrail(vc, m, cp, tips[1], da.wr, col, 1.3 * bo, 0.45 * bo, 0.4f * bo);
             }
         }
+        bs.endBatch(spriteType("px", false));
+    }
+
+    /** 1.0.2g: una estela (halo de color + nucleo claro) desde "head" por los puntos guardados, cada vez mas fina. */
+    private static void auraTrail(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 head, java.util.ArrayDeque<Vec3> pts, int col, double w, double wc, float a) {
+        Vec3 prev = head;
+        int i = 0, n = pts.size() + 1;
+        for (Vec3 q : pts) {
+            i++;
+            float f = 1f - i / (float) n;
+            edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, col, Math.min(1f, a * f), cp, w * f);
+            edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, DA_CORE, Math.min(1f, a * 1.1f * f), cp, wc * f);
+            prev = q;
+        }
+    }
+
+    /** 1.0.2g: centro del cuerpo del dragon (parte "body") interpolado. */
+    private static Vec3 bodyCore(Entity en, float pt) {
+        Entity[] parts = parts(en);
+        return parts.length > 2 ? partCenter(parts[2], pt) : center(en, pt);   // partes: cabeza, cuello, cuerpo, cola x3, alas x2
+    }
+
+    /**
+     * 1.0.2g: puntas de las dos alas del dragon siguiendo el aleteo del modelo vanilla (EnderDragonRenderer: el ala gira
+     * (sin(flap) + 0.125) * 0.8 rad hacia abajo; mide ~7.7 bloques desde el cuerpo). Lado = de la parte del cuerpo a la del ala.
+     */
+    private static Vec3[] wingTips(Entity en, float pt) {
+        if (!(en instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon d)) return null;
+        Entity[] parts = d.getSubEntities();
+        if (parts.length < 9) return null;
+        Vec3 body = partCenter(parts[2], pt);
+        float fl = Mth.lerp(pt, d.oFlapTime, d.flapTime) * Mth.TWO_PI;
+        double z = (Mth.sin(fl) + 0.125) * 0.8, L = 7.7;
+        Vec3[] out = new Vec3[2];
+        for (int k = 0; k < 2; k++) {
+            Vec3 w = partCenter(parts[7 + k], pt).subtract(body);
+            Vec3 side = new Vec3(w.x, 0, w.z);
+            side = side.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : side.normalize();
+            out[k] = body.add(side.scale(L * Math.cos(z))).add(0, -L * Math.sin(z) + 0.6, 0);
+        }
+        return out;
     }
 
     // ---------- haz de luz (VIRTUE-V) ----------
@@ -1879,22 +1947,23 @@ public final class ClientVfx {
     }
 
     // ---------- rayos de neon ----------
-    /** Zigzag de tramos de 1,5-3 bloques desde arriba hasta el suelo, con 3-5 ramas que se apagan antes; chispas al tocar. */
+    /** Zigzag de tramos de 1,5-3 bloques desde arriba hasta el suelo; 1.0.2g: como mucho 2 ramas cortas (antes muchas), chispas al tocar. */
     private static Bolt boltMake(double x, double y, double z, float h, int color, int life, int seed) {
         Bolt b = new Bolt();
         b.color = color; b.life = Math.max(6, life); b.x = x; b.y = y; b.z = z;
         java.util.Random r = new java.util.Random(seed);
         double cx = x + (r.nextDouble() - 0.5) * h * 0.3, cy = y + h, cz = z + (r.nextDouble() - 0.5) * h * 0.3;
-        int n = Math.max(8, (int) (h / 2));
+        int n = Math.max(8, (int) (h / 2)), branches = 0;
         for (int i = 1; i <= n; i++) {
             double f = i / (double) n;
-            double nx = Mth.lerp(f, cx, x) + (i == n ? 0 : (r.nextDouble() - 0.5) * 2.4), ny = Mth.lerp(f, y + h, y), nz = Mth.lerp(f, cz, z) + (i == n ? 0 : (r.nextDouble() - 0.5) * 2.4);
+            double nx = Mth.lerp(f, cx, x) + (i == n ? 0 : (r.nextDouble() - 0.5) * 1.8), ny = Mth.lerp(f, y + h, y), nz = Mth.lerp(f, cz, z) + (i == n ? 0 : (r.nextDouble() - 0.5) * 1.8);
             double[] prev = i == 1 ? new double[]{cx, cy, cz} : new double[]{b.segs.get(b.segs.size() - 1)[3], b.segs.get(b.segs.size() - 1)[4], b.segs.get(b.segs.size() - 1)[5]};
             b.segs.add(new double[]{prev[0], prev[1], prev[2], nx, ny, nz, 1.0});
-            if (i > 1 && i < n - 1 && r.nextInt(4) == 0) {
-                // rama: 3-6 tramos hacia fuera y abajo, mas fina
+            if (i > 1 && i < n / 2 && branches < 2 && r.nextInt(6) == 0) {
+                branches++;
+                // rama: 2-3 tramos hacia fuera y abajo, mas fina
                 double bx = nx, by = ny, bz = nz, dx = r.nextDouble() - 0.5, dz = r.nextDouble() - 0.5;
-                int len = 3 + r.nextInt(4);
+                int len = 2 + r.nextInt(2);
                 for (int k = 0; k < len; k++) {
                     double ex = bx + dx * 2.2 + (r.nextDouble() - 0.5) * 1.2, ey = by - 1 - r.nextDouble() * 1.5, ez = bz + dz * 2.2 + (r.nextDouble() - 0.5) * 1.2;
                     b.segs.add(new double[]{bx, by, bz, ex, ey, ez, 0.5 * (1 - k / (double) len)});
@@ -1922,7 +1991,9 @@ public final class ClientVfx {
             float a = t < 4 ? (((int) t & 1) == 0 ? 1f : 0.45f) : Math.max(0f, 1f - (t - 4) / (b.life - 4));
             if (a <= 0) continue;
             for (double[] s : b.segs) {
-                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a, cp, 1.4 * s[6]);
+                // 1.0.2g: halo ancho y suave + cuerpo + nucleo blanco (neon)
+                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a * 0.22f, cp, 4.0 * s[6]);
+                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a, cp, 1.6 * s[6]);
                 edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], mix(b.color, 0xFFFFFF, 0.6f), a * 0.9f, cp, 0.45 * s[6]);
             }
             // destello plano en el suelo
@@ -2116,7 +2187,7 @@ public final class ClientVfx {
 
     private static void v(VertexConsumer vc, Matrix4f m, double x, double y, double z, float u, float vv, int c, float a) {
         vc.addVertex(m, (float) x, (float) y, (float) z).setUv(u, vv)
-          .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, (int) (Mth.clamp(a, 0f, 1f) * 255));
+          .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, (int) (Mth.clamp(a, 0f, 1f) * 255)).setLight(FULL_LIGHT);
     }
 
     /** Cinta de cara a la camara por una lista de puntos (0 = cabeza). taper: ancho sqrt(f) y alpha cbrt como Fancy VFX. */

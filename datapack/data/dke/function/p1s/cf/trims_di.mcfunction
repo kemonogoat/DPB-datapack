@@ -9,3 +9,5 @@ execute positioned ^-7.04 ^7.04 ^ run summon minecraft:item_display ~ ~ ~ {Tags:
 execute positioned ^-7.04 ^7.04 ^ run particle minecraft:end_rod ~ ~ ~ 0.4 0.4 0.4 0.05 12 force @a[distance=..200]
 playsound minecraft:block.amethyst_block.chime hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.7 0.5
 playsound minecraft:block.trial_spawner.spawn_item hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.8 0.5
+# DPB mod 1.0.2g: en vez de armor trims son los ojos de End Remastered (/dpbhook endeyes; sin el mod, ojos de ender) / ejecutor: marcador dke.cpc / forzar: automatico
+dpbhook endeyes @e[type=minecraft:item_display,tag=dke.cptr]

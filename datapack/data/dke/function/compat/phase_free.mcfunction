@@ -6,3 +6,5 @@ particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force
 function dke:p1s/free
 # DPB mod 1.0: las torres se corrompen: vetas de obsidiana llorosa, cristales de colores que salen de ellas y campo de cristales alrededor (Java: dpb.island.TowerBloom) / ejecutor: dragon / forzar: /dpbhook island bloom
 dpbhook island bloom
+# DPB mod 1.0.2g: niebla morada del End: solo en la raid y la Chaos Prison (/dpbvfx fog) / ejecutor: servidor / forzar: /dpbvfx fog <0..1> <ticks> (al liberarse el dragon se apaga despacio, 12 s)
+execute in minecraft:the_end run dpbvfx fog 0 240

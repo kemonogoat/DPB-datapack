@@ -199,10 +199,10 @@ public final class DeathCine {
         int aa = (int) (Mth.clamp(al, 0f, 1f) * 255);
         if (aa <= 0) return;
         int r = (c >> 16) & 255, g = (c >> 8) & 255, bl = c & 255;
-        vc.addVertex(m, (float) (a.x - n.x), (float) (a.y - n.y), (float) (a.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (b.x - n.x), (float) (b.y - n.y), (float) (b.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (b.x + n.x), (float) (b.y + n.y), (float) (b.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa);
-        vc.addVertex(m, (float) (a.x + n.x), (float) (a.y + n.y), (float) (a.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa);
+        vc.addVertex(m, (float) (a.x - n.x), (float) (a.y - n.y), (float) (a.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (b.x - n.x), (float) (b.y - n.y), (float) (b.z - n.z)).setUv(0.5f, 0).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (b.x + n.x), (float) (b.y + n.y), (float) (b.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
+        vc.addVertex(m, (float) (a.x + n.x), (float) (a.y + n.y), (float) (a.z + n.z)).setUv(0.5f, 1).setColor(r, g, bl, aa).setLight(ClientVfx.FULL_LIGHT);
     }
 
     /** Cuadro de lado "s" centrado en o con ejes a y b. */
@@ -213,7 +213,7 @@ public final class DeathCine {
         float[][] k = {{-1, -1, 0, 1}, {1, -1, 1, 1}, {1, 1, 1, 0}, {-1, 1, 0, 0}};
         for (float[] q : k)
             vc.addVertex(m, (float) o.x + (a.x * q[0] + b.x * q[1]) * h, (float) o.y + (a.y * q[0] + b.y * q[1]) * h, (float) o.z + (a.z * q[0] + b.z * q[1]) * h)
-                    .setUv(q[2], q[3]).setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, al);
+                    .setUv(q[2], q[3]).setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, al).setLight(ClientVfx.FULL_LIGHT);
     }
 
     /** La pantalla se va llenando de luz en los ultimos 3 s y acaba en un fogonazo blanco: 1.0.2g: se queda blanca 2 s y se disuelve despacio en 10 s. */

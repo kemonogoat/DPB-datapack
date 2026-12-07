@@ -338,8 +338,9 @@ public final class Garden {
                     continue;
                 }
                 // camino de piedra del End (ladrillo, purpur): pegado al suelo y fuera de pilares -> end stone como el resto
-                if (!pillar && y < 100 && (s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR))
-                        && isGround(l.getBlockState(p.below()), pal) && GardenFeatures.Path.near(x, z, 3)) {
+                if (!pillar && y < 100 && (s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR)
+                        || s.is(Blocks.DIRT_PATH) || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.COBBLESTONE))
+                        && GardenFeatures.Path.near(x, z, 4)) {   // 1.0.2g: todo el camino, aunque debajo no haya suelo
                     l.setBlock(p.setY(y), stone, 2 | 16);
                     inGround = true;
                     changed = true;
@@ -393,6 +394,13 @@ public final class Garden {
             }
         }
 
+        /** 1.0.2g: bloques que pone el camino (GardenFeatures.Path) sobre el suelo. */
+        private static boolean isPathBlock(BlockState s) {
+            return s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR) || s.is(Blocks.OBSIDIAN)
+                    || s.is(Blocks.CRYING_OBSIDIAN) || s.is(Blocks.DIRT_PATH) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.ROOTED_DIRT)
+                    || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.COBBLESTONE) || Palette.get().isGardenGround(s);
+        }
+
         /** Fraccion del jardin destrozada en cada nivel (oleada 2..7 y victoria): crece igual de oleada en oleada. */
         private static final double[] RUINED = {0, 0.10, 0.22, 0.34, 0.47, 0.60, 0.74, 0.93};
         private double thr = Double.NaN;
@@ -433,10 +441,18 @@ public final class Garden {
             int top = Math.min(140, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z));
             BlockState air = Blocks.AIR.defaultBlockState();
             boolean changed = false;
+            boolean onPath = GardenFeatures.Path.near(x, z, 3) && !nearPillar(l, x, z);
             for (int y = top; y > 20; y--) {
                 p.setY(y);
                 BlockState s = l.getBlockState(p);
                 if (s.isAir()) continue;
+                // 1.0.2g: el camino tambien se destroza con la raid (antes sus bloques de ladrillo/purpur paraban la columna y quedaba entero)
+                if (onPath && y < 100 && isPathBlock(s)) {
+                    BlockState g = razed ? (rnd.nextInt(6) == 0 ? pal.scarCracked : Blocks.END_STONE.defaultBlockState())
+                            : rnd.nextInt(3) == 0 ? Blocks.END_STONE.defaultBlockState() : s;
+                    if (g != s) { l.setBlock(p, g, 2 | 16); changed = true; }
+                    break;
+                }
                 if (Pillars.isPillarJunk(s) || s.is(Blocks.END_PORTAL) || s.is(Blocks.PURPUR_BLOCK) || s.is(DpbBlocks.PURPLE_LAVA.get())) return;
                 if (s.is(Blocks.END_STONE)) break;
                 if (pal.isGardenGround(s) || s.is(Blocks.BLUE_STAINED_GLASS)) {

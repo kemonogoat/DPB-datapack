@@ -21,3 +21,5 @@ execute as @p run function dke:ender_dragon_death/ender_dragon_loot
 tag @e[type=minecraft:enderman,predicate=dke:dragon_lair,tag=dke.entity] remove dke.entity
 function dke:bq/end
 function dke:cb/reset
+# DPB mod 1.0.2g: niebla morada del End: solo en la raid y la Chaos Prison (/dpbvfx fog) / ejecutor: servidor / forzar: /dpbvfx fog <0..1> <ticks>
+execute in minecraft:the_end run dpbvfx fog 0 40

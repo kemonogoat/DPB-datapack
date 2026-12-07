@@ -73,6 +73,10 @@ public final class DpbCommand {
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))
                 .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; }))
+                // DPB mod 1.0.2g: /dpbhook endeyes <entidades>: los item_display pasan a ser ojos de End Remastered (uno distinto
+                // cada uno); sin ese mod, ojo de ender
+                .then(Commands.literal("endeyes").then(Commands.argument("targets", net.minecraft.commands.arguments.EntityArgument.entities())
+                        .executes(c -> endEyes(net.minecraft.commands.arguments.EntityArgument.getEntities(c, "targets")))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {
@@ -110,5 +114,27 @@ public final class DpbCommand {
                 .map(id -> id.getPath().substring(6))
                 .filter(n -> !NOT_ATTACKS.contains(n))
                 .sorted().toList();
+    }
+
+    /** 1.0.2g: ojos de End Remastered (endrem) que existan en el juego. */
+    private static final String[] END_EYES = {"black_eye", "cold_eye", "corrupted_eye", "cursed_eye", "evil_eye", "exotic_eye", "guardian_eye",
+            "lost_eye", "magical_eye", "nether_eye", "old_eye", "rogue_eye", "undead_eye", "wither_eye", "witch_eye", "cryptic_eye"};
+
+    /** 1.0.2g: pone en cada item_display un ojo de End Remastered distinto (o el ojo de ender si no esta el mod). */
+    private static int endEyes(java.util.Collection<? extends net.minecraft.world.entity.Entity> ents) {
+        List<net.minecraft.world.item.Item> eyes = new java.util.ArrayList<>();
+        for (String id : END_EYES) {
+            var rl = ResourceLocation.fromNamespaceAndPath("endrem", id);
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(rl)) eyes.add(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(rl));
+        }
+        if (eyes.isEmpty()) eyes.add(net.minecraft.world.item.Items.ENDER_EYE);
+        java.util.Collections.shuffle(eyes);
+        int n = 0;
+        for (var e : ents) {
+            if (!(e instanceof net.minecraft.world.entity.Display.ItemDisplay d)) continue;
+            d.getSlot(0).set(new net.minecraft.world.item.ItemStack(eyes.get(n % eyes.size())));
+            n++;
+        }
+        return n;
     }
 }

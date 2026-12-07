@@ -157,10 +157,27 @@ public final class DragonPrimeBattle {
 
     // ============================================================================================ isla y estado
 
+    private static boolean pregenDone;
+
+    /**
+     * 1.0.2g: la isla se genera nada mas arrancar el mundo (3 s despues), aunque nadie haya entrado al End: asi al llegar
+     * ya esta hecha y no se calcula delante del jugador. Solo si no se hizo nunca ($init dke.isl distinto de 4).
+     */
+    private static void pregen(MinecraftServer server) {
+        if (server.getTickCount() < 60) { pregenDone = false; return; }   // cada mundo nuevo vuelve a mirar
+        if (pregenDone) return;
+        pregenDone = true;
+        if (dpb.core.Scores.get(server, "$init", "dke.isl", 0) == 4) return;
+        var src = server.createCommandSourceStack().withSuppressedOutput().withPermission(4);
+        server.getCommands().performPrefixedCommand(src, "function dke:isl/init");
+        Dpb.LOG.info("[DPB] isla del End pregenerada al arrancar");
+    }
+
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         ServerLevel end = server.getLevel(Level.END);
         if (end == null) return;
+        pregen(server);
         Garden.tick(end);
         FireTrail.tick(end);
         dpb.island.TowerBloom.tick(end);
