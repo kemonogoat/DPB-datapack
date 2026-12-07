@@ -36,7 +36,7 @@ public final class ClientVfx {
     private static final RenderStateShard.ShaderStateShard SHADER = new RenderStateShard.ShaderStateShard(GameRenderer::getPositionTexColorShader);
     private static final RenderType T_TRAIL = type("trail", RenderStateShard.LIGHTNING_TRANSPARENCY);
     private static final RenderType T_GLOW = type("glow", RenderStateShard.LIGHTNING_TRANSPARENCY);
-    private static final RenderType T_RING = type("ring", RenderStateShard.LIGHTNING_TRANSPARENCY);
+    private static final RenderType T_RING = type("ring_px", RenderStateShard.LIGHTNING_TRANSPARENCY);
     private static final RenderType T_SMOKE = type("smoke", RenderStateShard.TRANSLUCENT_TRANSPARENCY);
     private static final RenderType T_SHELL = type("shell", RenderStateShard.TRANSLUCENT_TRANSPARENCY);
 
@@ -102,6 +102,18 @@ public final class ClientVfx {
     /** aros giratorios (discos de obsidiana, ruedas del eye dash) */
     private static final class Spin { int ent, color, life, age, mode; float r, yaw; double x, y, z, ox, oy, oz; }
     private static final List<Spin> SPINS = new ArrayList<>();
+    /** haces de los rayos de Chaos Prison: ultimas posiciones (estelas) y suelo */
+    private static final class Hazard { int ent, color, life, age; final java.util.ArrayDeque<double[]> ghosts = new java.util.ArrayDeque<>(); double lx = Double.NaN, lz; }
+    private static final List<Hazard> HAZARDS = new ArrayList<>();
+    /** haces de luz (VIRTUE-V) */
+    private static final class LightBeam { int ent, color, life, age; float w, below, above; }
+    private static final List<LightBeam> LIGHTBEAMS = new ArrayList<>();
+    /** aura del dragon: modo 1 liberado (rosa), 2 Prime (grande + estela); boost = ticks de destello */
+    private static final class DAura { int ent, mode, life, age, boost, boostMax; final java.util.ArrayDeque<Vec3> pts = new java.util.ArrayDeque<>(); }
+    private static final List<DAura> DAURAS = new ArrayList<>();
+    /** laseres de punteria (torres): final actual (ex) que persigue al objetivo (tx) */
+    private static final class Laser { int ent, color, life, age; float w; double ex, ey, ez, ox, oy, oz, tx, ty, tz; boolean init; }
+    private static final List<Laser> LASERS = new ArrayList<>();
     /** Ender Grid: una oleada a la vez */
     private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; List<float[]> print; }
     private static Grid grid;
@@ -193,6 +205,43 @@ public final class ClientVfx {
                 zn.x = p.x(); zn.y = p.y(); zn.z = p.z(); zn.r = p.size(); zn.hz = p.size2(); zn.color = p.color(); zn.life = Math.max(2, p.life());
                 if (ZONES.size() < 256) ZONES.add(zn);
             }
+            case VfxPayload.LASER -> {
+                Laser lz = null;
+                for (Laser o : LASERS) if (o.ent == p.ent()) lz = o;
+                if (lz == null) { if (LASERS.size() >= 12) return; lz = new Laser(); lz.ent = p.ent(); LASERS.add(lz); }
+                lz.tx = p.x2(); lz.ty = p.y2(); lz.tz = p.z2(); lz.color = p.color(); lz.w = p.size(); lz.life = lz.age + Math.max(2, p.life());
+                if (!lz.init) { lz.ex = lz.ox = lz.tx; lz.ey = lz.oy = lz.ty; lz.ez = lz.oz = lz.tz; lz.init = true; }
+            }
+            case VfxPayload.DRAGONAURA -> {
+                DAura da = null;
+                for (DAura o : DAURAS) if (o.ent == p.ent()) da = o;
+                if (da == null) { if (DAURAS.size() >= 4) return; da = new DAura(); da.ent = p.ent(); DAURAS.add(da); }
+                if (p.count() == 3) { da.boost = da.boostMax = Math.max(4, p.life()); }
+                else { da.mode = p.count(); da.life = da.age + p.life(); }
+            }
+            case VfxPayload.LIGHTBEAM -> {
+                LightBeam lb = new LightBeam();
+                lb.ent = p.ent(); lb.color = p.color(); lb.w = p.size(); lb.below = (float) p.y(); lb.above = (float) p.y2(); lb.life = Math.max(4, p.life());
+                if (LIGHTBEAMS.size() < 8) LIGHTBEAMS.add(lb);
+                Minecraft mc = Minecraft.getInstance();
+                Entity en = mc.level == null ? null : mc.level.getEntity(p.ent());
+                if (en != null && mc.player != null) {
+                    double d = Math.sqrt(Mth.square(mc.player.getX() - en.getX()) + Mth.square(mc.player.getZ() - en.getZ()));
+                    float amp = (float) Math.max(0, 1 - d / 40) * 3.2f;
+                    if (amp > shakeAmp * (shakeLife > 0 ? 1 : 0)) { shakeAmp = amp; shakeLife = 26; shakeAge = 0; shakeMode = 0; }
+                }
+                for (int i = 0; en != null && i < 30; i++) {
+                    double a = RND.nextDouble() * Math.PI * 2;
+                    P q = add(3, en.getX(), en.getY() + 0.2, en.getZ(), i % 3 == 0 ? 0xFFFFFF : lb.color, 0.09f + RND.nextFloat() * 0.07f, 14 + RND.nextInt(12));
+                    q.vx = Math.cos(a) * (0.3 + RND.nextDouble() * 0.4); q.vz = Math.sin(a) * (0.3 + RND.nextDouble() * 0.4); q.vy = 0.1 + RND.nextDouble() * 0.3; q.drag = 0.88f;
+                }
+            }
+            case VfxPayload.HAZARD -> {
+                Hazard hz = null;
+                for (Hazard o : HAZARDS) if (o.ent == p.ent()) hz = o;
+                if (hz == null) { if (HAZARDS.size() >= 24) return; hz = new Hazard(); hz.ent = p.ent(); HAZARDS.add(hz); }
+                hz.color = p.color(); hz.life = hz.age + Math.max(2, p.life());
+            }
             case VfxPayload.SPIN -> {
                 Spin sp = null;
                 for (Spin o : SPINS) if (o.ent == p.ent()) sp = o;
@@ -255,18 +304,19 @@ public final class ClientVfx {
                 t.ent = p.ent(); t.color = p.color(); t.width = 0.09f; t.len = Math.max(2, p.life()); t.orb = p.size(); t.sonic = true;
                 TRAILS.add(t);
             }
-            case VfxPayload.SONICBURST -> {   // 3.1.0: estrella cian + ondas + rayitas + marcas sueltas (todo pixelado)
+            case VfxPayload.SONICBURST -> {   // estrella cian doble + 5 ondas + rayitas + marcas sueltas (todo pixelado, grande)
                 float s = p.size(); double x = p.x(), y = p.y(), z = p.z();
-                add(17, x, y, z, 0x4FF0E0, s * 1.6f, 9);
-                for (int i = 0; i < 3; i++) { P q = add(18, x, y, z, i == 1 ? 0x9FFFF4 : 0x1FB5A8, s * (1.6f + i * 0.9f), 12 + i * 2); q.delay = i * 2; q.life += q.delay; }
-                for (int i = 0; i < 12; i++) {
+                add(17, x, y, z, 0x4FF0E0, s * 2.8f, 11);
+                add(17, x, y, z, 0xFFFFFF, s * 1.4f, 6);
+                for (int i = 0; i < 5; i++) { P q = add(18, x, y, z, i % 2 == 1 ? 0x9FFFF4 : 0x1FB5A8, s * (2.6f + i * 1.5f), 14 + i * 2); q.delay = i * 2; q.life += q.delay; }
+                for (int i = 0; i < 24; i++) {
                     P q = add(11, x, y, z, i % 3 == 0 ? 0xFFFFFF : 0x4FF0E0, 0.07f, 8 + RND.nextInt(6));
-                    Vec3 d = new Vec3(RND.nextGaussian(), RND.nextGaussian(), RND.nextGaussian()).normalize().scale(s * 0.35 * (0.6 + RND.nextDouble()));
+                    Vec3 d = new Vec3(RND.nextGaussian(), RND.nextGaussian(), RND.nextGaussian()).normalize().scale(s * 0.55 * (0.6 + RND.nextDouble()));
                     q.vx = d.x; q.vy = d.y; q.vz = d.z; q.grav = 0; q.drag = 0.85f;
                 }
-                for (int i = 0; i < 8; i++) {
-                    P q = add(8, x, y, z, 0x1FB5A8, 0.07f, 10 + RND.nextInt(8));
-                    Vec3 d = new Vec3(RND.nextGaussian(), RND.nextGaussian(), RND.nextGaussian()).normalize().scale(s * 0.2);
+                for (int i = 0; i < 16; i++) {
+                    P q = add(8, x, y, z, 0x1FB5A8, 0.09f, 12 + RND.nextInt(8));
+                    Vec3 d = new Vec3(RND.nextGaussian(), RND.nextGaussian(), RND.nextGaussian()).normalize().scale(s * 0.32);
                     q.vx = d.x; q.vy = d.y; q.vz = d.z; q.grav = 0; q.drag = 0.8f;
                 }
             }
@@ -399,7 +449,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); grid = null; cage = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); HAZARDS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); grid = null; cage = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -415,12 +465,14 @@ public final class ClientVfx {
             t.seen = true;
             t.pts.addFirst(center(en, 1f));
             while (t.pts.size() > t.len) t.pts.pollLast();
-            if (t.sonic && t.pts.size() >= 2 && (++t.tk % 3) == 0) {   // 3.1.0: onda sculk cada 3 ticks, de frente al recorrido
+            if (t.sonic && t.pts.size() >= 2 && (++t.tk % 2) == 0) {   // onda sculk cada 2 ticks (grande + interior clara), de frente al recorrido
                 Vec3 h = t.pts.peekFirst(), mv = h.subtract(t.pts.stream().skip(1).findFirst().get());
                 if (mv.lengthSqr() > 0.0025) {
                     Vec3 d = mv.normalize();
-                    P q = add(16, h.x, h.y, h.z, 0x1FB5A8, t.orb * 2.2f, 14);
+                    P q = add(16, h.x, h.y, h.z, 0x1FB5A8, t.orb * 4.4f, 20);
                     q.ex = d.x; q.ey = d.y; q.ez = d.z; q.drag = 1f;
+                    P q2 = add(16, h.x, h.y, h.z, 0x9FFFF4, t.orb * 2.6f, 12);
+                    q2.ex = d.x; q2.ey = d.y; q2.ez = d.z; q2.drag = 1f;
                 }
             }
             if (t.comet && t.pts.size() >= 2) {
@@ -445,6 +497,14 @@ public final class ClientVfx {
                 }
             }
         }
+        for (Aura au : AURAS) {   // brasas que suben desde el aura de fuego
+            Entity en = mc.level.getEntity(au.ent);
+            if (en == null || !au.tex.startsWith("flame") || (au.age & 1) != 0) continue;
+            Vec3 c = center(en, 1f);
+            double a = RND.nextDouble() * Math.PI * 2, r = au.size * (0.2 + RND.nextDouble() * 0.25);
+            P q = add(3, c.x + Math.cos(a) * r, c.y - au.size * 0.3, c.z + Math.sin(a) * r, RND.nextBoolean() ? 0xFF7A1A : 0xFFD04A, 0.06f + RND.nextFloat() * 0.05f, 12 + RND.nextInt(8));
+            q.vy = 0.08 + RND.nextDouble() * 0.06; q.vx = Math.cos(a) * 0.02; q.vz = Math.sin(a) * 0.02; q.drag = 0.94f;
+        }
         AURAS.removeIf(a -> ++a.age >= a.life || mc.level.getEntity(a.ent) == null);
         if (fireRing != null && ++fireRing.age >= fireRing.life) fireRing = null;
         RAYS.removeIf(r -> ++r.age >= r.life || mc.level.getEntity(r.ent) == null);
@@ -454,10 +514,24 @@ public final class ClientVfx {
         FRAMES.removeIf(f -> ++f.age >= f.life);
         BOLTS.removeIf(b -> ++b.age >= b.life);
         SPINS.removeIf(sp -> ++sp.age >= sp.life);
+        HAZARDS.removeIf(hz -> ++hz.age >= hz.life || mc.level.getEntity(hz.ent) == null);
+        for (Hazard hz : HAZARDS) hazardTick(mc, hz);
+        LIGHTBEAMS.removeIf(lb -> ++lb.age >= lb.life || mc.level.getEntity(lb.ent) == null);
+        DAURAS.removeIf(da -> dragonAuraTick(mc, da));
+        LASERS.removeIf(lz -> {
+            if (++lz.age >= lz.life || mc.level.getEntity(lz.ent) == null) return true;
+            lz.ox = lz.ex; lz.oy = lz.ey; lz.oz = lz.ez;
+            lz.ex += (lz.tx - lz.ex) * 0.22; lz.ey += (lz.ty - lz.ey) * 0.22; lz.ez += (lz.tz - lz.ez) * 0.22;
+            if ((lz.age & 1) == 0) {
+                P q = add(3, lz.ex, lz.ey, lz.ez, lz.age % 4 == 0 ? 0xFFFFFF : lz.color, 0.07f, 8);
+                q.vx = RND.nextGaussian() * 0.06; q.vy = 0.05 + RND.nextDouble() * 0.06; q.vz = RND.nextGaussian() * 0.06; q.drag = 0.9f;
+            }
+            return false;
+        });
         for (Spin sp : SPINS) spinTick(mc, sp);
         if (cage != null && (++cage.age >= cage.life || mc.level.getEntity(cage.ent) == null)) cage = null;
         if (grid != null && ++grid.age == grid.hold + grid.fall + 1) gridLand(mc, grid);
-        if (grid != null && grid.age > grid.hold + grid.fall + GRID_PRINT + 10) grid = null;
+        if (grid != null && grid.age > grid.hold + grid.fall + GRID_PRINT + 24) grid = null;
         if (fireRing != null) ringTick(mc, fireRing);
         for (Iterator<Emit> it = EMITS.iterator(); it.hasNext(); ) {   // 3.1.0: nevada debajo de la entidad
             Emit em = it.next();
@@ -513,7 +587,7 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && grid == null && cage == null) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && HAZARDS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && grid == null && cage == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -714,6 +788,17 @@ public final class ClientVfx {
             v(av, m, c.x + left.x() * w - up.x() * h, c.y + left.y() * w - up.y() * h, c.z + left.z() * w - up.z() * h, 0, v1, au.color, a);
             v(av, m, c.x + left.x() * w + up.x() * h, c.y + left.y() * w + up.y() * h, c.z + left.z() * w + up.z() * h, 0, v0, au.color, a);
             v(av, m, c.x - left.x() * w + up.x() * h, c.y - left.y() * w + up.y() * h, c.z - left.z() * w + up.z() * h, 1, v0, au.color, a);
+            if (!au.tex.startsWith("flame")) continue;
+            // volumen: 3 planos verticales cruzados que giran despacio, con otro fotograma cada uno
+            for (int k = 0; k < 3; k++) {
+                double ang = t * 0.04 + k * Math.PI / 3;
+                float lx = (float) Math.cos(ang) * w * 0.85f, lz = (float) Math.sin(ang) * w * 0.85f, hh = h * 1.05f;
+                int f2 = (fr + 3 + k * 2) % 8; float u0 = f2 / 8f, u1 = (f2 + 1) / 8f, pa = a * 0.6f;
+                v(av, m, c.x - lx, c.y - hh, c.z - lz, 1, u1, au.color, pa);
+                v(av, m, c.x + lx, c.y - hh, c.z + lz, 0, u1, au.color, pa);
+                v(av, m, c.x + lx, c.y + hh, c.z + lz, 0, u0, au.color, pa);
+                v(av, m, c.x - lx, c.y + hh, c.z - lz, 1, u0, au.color, pa);
+            }
         }
         // casquillos (rectangulo que gira en el plano de la camara)
         vc = bs.getBuffer(T_SHELL);
@@ -784,6 +869,10 @@ public final class ClientVfx {
         if (!FRAMES.isEmpty()) framesDraw(bs, m, cp, pt);
         if (!BOLTS.isEmpty()) boltsDraw(bs, m, cp, pt);
         if (!SPINS.isEmpty()) spinsDraw(bs, m, cp, mc, pt);
+        if (!HAZARDS.isEmpty()) hazardsDraw(bs, m, cp, mc, left, up, pt);
+        if (!LIGHTBEAMS.isEmpty()) lightBeamsDraw(bs, m, cp, mc, pt);
+        if (!DAURAS.isEmpty()) dragonAurasDraw(bs, m, cp, mc, left, up, pt);
+        if (!LASERS.isEmpty()) lasersDraw(bs, m, cp, mc, pt);
         if (grid != null) gridDraw(bs, m, cp, pt);
         if (cage != null) cageDraw(bs, m, cp, mc, pt);
         // 2.6.0: proyectil cometa = una textura de gota (drop) a lo largo del movimiento, de cara a la camara alrededor del eje;
@@ -934,7 +1023,7 @@ public final class ClientVfx {
         return g.floor + (g.top - g.floor) * (f2 - k * k) / f2;
     }
 
-    private static final int GRID_PRINT = 20;
+    private static final int GRID_PRINT = 30;
 
     /** Coordenadas de la red: alineada (x, z) o girada 45 (u = (x+z)/r2, v = (x-z)/r2). Llama fn(xa, za, xb, zb) por linea. */
     private static void gridLines(Grid g, double camX, double camZ, double win, LineFn fn) {
@@ -1003,7 +1092,7 @@ public final class ClientVfx {
         }
         // huella del impacto: 1 s fija y luego se desvanece
         if (g.print != null) {
-            float a = since < GRID_PRINT ? 0.85f : Math.max(0f, 1f - (since - GRID_PRINT) / 10f) * 0.85f;
+            float a = since < GRID_PRINT ? 0.85f : Math.max(0f, 1f - (since - GRID_PRINT) / 24f) * 0.85f;
             if (a > 0) for (float[] sg : g.print) ribbon(vc, m, cp, sg[0], sg[1], sg[2], sg[3], sg[4], sg[5], g.color, a * (since < 4 ? 1.2f : 1f), 0.8);
         }
     }
@@ -1041,10 +1130,204 @@ public final class ClientVfx {
         }
     }
 
+    // ---------- laser de punteria (torres) ----------
+    /** Halo azul, cuerpo y nucleo blanco que tiembla un poco, y un aro pixelado que gira en el punto de mira. */
+    private static void lasersDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (Laser lz : LASERS) {
+            Entity en = mc.level.getEntity(lz.ent);
+            if (en == null) continue;
+            float t = lz.age + pt, a = Math.min(1f, t / 4f) * Math.min(1f, (lz.life - t) / 2f);
+            if (a <= 0) continue;
+            Vec3 s = center(en, pt);
+            double ex = Mth.lerp(pt, lz.ox, lz.ex), ey = Mth.lerp(pt, lz.oy, lz.ey), ez = Mth.lerp(pt, lz.oz, lz.ez);
+            float fl = 0.85f + 0.15f * Mth.sin(t * 2.1f);
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, lz.color, a * 0.3f, cp, lz.w * 4.0 * fl);
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, lz.color, a * 0.85f, cp, lz.w * 1.6);
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, 0xFFFFFF, a, cp, lz.w * 0.55 * fl);
+            double r = 0.9 + 0.15 * Mth.sin(t * 0.5f), rot = t * 0.15;
+            for (int i = 0; i < 12; i++) {
+                if (i % 3 == 2) continue;
+                double a0 = rot + i * Math.PI / 6, a1 = rot + (i + 1) * Math.PI / 6;
+                edge(vc, m, ex + Math.cos(a0) * r, ey - 0.5, ez + Math.sin(a0) * r, ex + Math.cos(a1) * r, ey - 0.5, ez + Math.sin(a1) * r, lz.color, a, cp, 0.14);
+            }
+        }
+    }
+
+    // ---------- aura del dragon ----------
+    private static final int DA_FREED = 0xFFB8E4, DA_PRIME = 0xD45CFF, DA_CORE = 0xFFE6F6;
+
+    /** Guarda la estela y suelta chispas; devuelve true cuando hay que quitarla. */
+    private static boolean dragonAuraTick(Minecraft mc, DAura da) {
+        Entity en = mc.level.getEntity(da.ent);
+        if (en == null || (++da.age >= da.life && da.boost <= 0)) return true;
+        if (da.boost > 0) da.boost--;
+        Vec3 c = center(en, 1f);
+        da.pts.addFirst(c);
+        int keep = da.mode == 2 ? 18 : 2;
+        while (da.pts.size() > keep) da.pts.pollLast();
+        boolean b = da.boost > 0;
+        int col = da.mode == 2 ? DA_PRIME : DA_FREED;
+        float r = da.mode == 2 ? 5.5f : 4f;
+        for (int i = 0; i < (b ? 6 : da.mode == 2 ? 3 : 2); i++) {
+            Vec3 d = new Vec3(RND.nextGaussian(), RND.nextGaussian() * 0.6, RND.nextGaussian()).normalize().scale(r * (0.6 + RND.nextDouble() * 0.5));
+            P q = add(3, c.x + d.x, c.y + d.y, c.z + d.z, RND.nextInt(3) == 0 ? DA_CORE : col, 0.08f + RND.nextFloat() * 0.08f, 14 + RND.nextInt(10));
+            q.vx = d.x * 0.02; q.vy = 0.03 + d.y * 0.02; q.vz = d.z * 0.02; q.drag = 0.92f;
+        }
+        return false;
+    }
+
+    /** Resplandor de cara a la camara (2 capas que laten) + estela de cintas en Prime; el boost lo agranda y aviva. */
+    private static void dragonAurasDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Vector3f left, Vector3f up, float pt) {
+        VertexConsumer gv = bs.getBuffer(spriteType("glow", false));
+        for (DAura da : DAURAS) {
+            Entity en = mc.level.getEntity(da.ent);
+            if (en == null) continue;
+            float t = da.age + pt;
+            float a = Math.min(1f, t / 10f) * Math.min(1f, (da.life - t) / 8f + (da.boost > 0 ? 1f : 0f));
+            if (a <= 0) continue;
+            float bo = da.boost > 0 ? (float) Math.sin(Math.PI * (da.boost - pt) / da.boostMax) : 0f;
+            bo = Math.max(0f, bo);
+            boolean pr = da.mode == 2;
+            int col = pr ? DA_PRIME : DA_FREED;
+            float pulse = 0.85f + 0.15f * Mth.sin(t * 0.25f);
+            float s = (pr ? 17f : 11f) * pulse * (1f + bo * 0.6f);
+            Vec3 c = center(en, pt).subtract(cp);
+            billboardUV(gv, m, c, left, up, s, col, Math.min(1f, a * (pr ? 0.42f : 0.32f) * (1f + bo * 1.4f)));
+            billboardUV(gv, m, c, left, up, s * 0.5f, DA_CORE, Math.min(1f, a * (pr ? 0.32f : 0.22f) * (1f + bo * 1.6f)));
+        }
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (DAura da : DAURAS) {
+            if (da.mode != 2 || da.pts.size() < 3) continue;
+            float bo = da.boost > 0 ? 1.6f : 1f;
+            Vec3 prev = null; int i = 0, n = da.pts.size();
+            for (Vec3 q : da.pts) {
+                if (prev != null) {
+                    float f = 1f - i / (float) n;
+                    edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, DA_PRIME, 0.45f * f * bo, cp, 3.2 * f * bo);
+                    edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, DA_CORE, 0.5f * f * bo, cp, 1.1 * f * bo);
+                }
+                prev = q; i++;
+            }
+        }
+    }
+
+    // ---------- haz de luz (VIRTUE-V) ----------
+    /** 4 capas aditivas (halo ancho de color, cuerpo, nucleo blanco, hilo blanco) que laten; al nacer un destello mas ancho. */
+    private static void lightBeamsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (LightBeam lb : LIGHTBEAMS) {
+            Entity en = mc.level.getEntity(lb.ent);
+            if (en == null) continue;
+            float t = lb.age + pt;
+            float a = Math.min(1f, t / 3f) * Math.min(1f, (lb.life - t) / 8f);
+            if (a <= 0) continue;
+            Vec3 c = en.getPosition(pt);
+            float burst = Math.max(0f, 1f - t / 10f);
+            float pulse = 0.85f + 0.15f * Mth.sin(t * 0.9f);
+            double y0 = c.y - lb.below, y1 = c.y + lb.above;
+            double w = lb.w * (1 + burst * 1.5);
+            edge(vc, m, c.x, y0, c.z, c.x, y1, c.z, lb.color, a * 0.35f * pulse, cp, w * 5.0);
+            edge(vc, m, c.x, y0, c.z, c.x, y1, c.z, lb.color, a * 0.8f * pulse, cp, w * 2.4);
+            edge(vc, m, c.x, y0, c.z, c.x, y1, c.z, mix(lb.color, 0xFFFFFF, 0.75f), a, cp, w * 1.2);
+            edge(vc, m, c.x, y0, c.z, c.x, y1, c.z, 0xFFFFFF, a, cp, w * 0.45);
+            // anillos que bajan por el haz
+            for (int k = 0; k < 3; k++) {
+                double yy = y1 - ((t * 1.6 + k * (lb.above + lb.below) / 3) % (lb.above + lb.below));
+                double rr = w * 1.6;
+                for (int i = 0; i < 16; i++) {
+                    double a0 = i * Math.PI / 8, a1 = (i + 1) * Math.PI / 8;
+                    edge(vc, m, c.x + Math.cos(a0) * rr, yy, c.z + Math.sin(a0) * rr, c.x + Math.cos(a1) * rr, yy, c.z + Math.sin(a1) * rr, lb.color, a * 0.7f, cp, 0.35);
+                }
+            }
+        }
+    }
+
+    // ---------- haces de los rayos de Chaos Prison ----------
+    private static final int HZ_H = 34, HZ_GHOSTS = 4;
+
+    /** Suelo bajo el rayo; cada 2 ticks guarda una estela; llamas de fuego morado solo en los ultimos 2 bloques recorridos. */
+    private static void hazardTick(Minecraft mc, Hazard hz) {
+        Entity en = mc.level.getEntity(hz.ent);
+        if (en == null) return;
+        double x = en.getX(), z = en.getZ();
+        int g = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+        if ((hz.age & 1) == 0) {
+            hz.ghosts.addFirst(new double[]{x, g, z});
+            while (hz.ghosts.size() > HZ_GHOSTS) hz.ghosts.removeLast();
+        }
+        boolean moved = !Double.isNaN(hz.lx) && (Mth.square(x - hz.lx) + Mth.square(z - hz.lz)) > 0.01;
+        hz.lx = x; hz.lz = z;
+        if (g <= mc.level.getMinBuildHeight() + 1) return;
+        // llama: vive 4-7 ticks (a 0,45 b/tick son ~2 bloques de cola) y nunca mas de 1 s
+        if (moved && SPRITES.size() < 500) {
+            Sprite sp = new Sprite();
+            float fs = 0.9f + RND.nextFloat() * 0.4f;
+            sp.x = x + (RND.nextDouble() - 0.5) * 0.5; sp.y = g + fs * 0.45; sp.z = z + (RND.nextDouble() - 0.5) * 0.5;
+            sp.color = hz.color; sp.s0 = fs; sp.s1 = fs * 0.4f; sp.life = 4 + RND.nextInt(4); sp.frames = 8; sp.mode = 6; sp.tex = "fire_wall";
+            SPRITES.add(sp);
+        }
+        // pixeles que suben del pie del haz
+        P q = add(3, x + (RND.nextDouble() - 0.5) * 0.8, g + 0.1, z + (RND.nextDouble() - 0.5) * 0.8, RND.nextInt(3) == 0 ? 0xFFFFFF : hz.color, 0.07f, 10 + RND.nextInt(8));
+        q.vy = 0.25 + RND.nextDouble() * 0.2; q.drag = 0.92f;
+    }
+
+    /**
+     * Haz de "datos": columna de pixeles cuadrados que suben a saltos (paquetes con huecos), un hilo blanco que parpadea
+     * en el centro y una marca de cruz pixelada en el suelo. Las estelas son la misma columna, mas baja y tenue, en las
+     * posiciones de hace 2-8 ticks, y se apagan enseguida.
+     */
+    private static void hazardsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Vector3f left, Vector3f up, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (Hazard hz : HAZARDS) {
+            Entity en = mc.level.getEntity(hz.ent);
+            if (en == null) continue;
+            float t = hz.age + pt;
+            float a = Math.min(1f, t / 8f) * Math.min(1f, (hz.life - t) / 6f);
+            if (a <= 0) continue;
+            Vec3 pos = en.getPosition(pt);
+            int g = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(pos.x), Mth.floor(pos.z));
+            hazardColumn(vc, m, left, up, pos.x, g, pos.z, HZ_H, hz.color, a, t, hz.ent);
+            int k = 1;
+            for (double[] gh : hz.ghosts) {
+                if (k > 1) hazardColumn(vc, m, left, up, gh[0], gh[1], gh[2], HZ_H * (1 - k * 0.18f), hz.color, a * (float) Math.pow(0.45, k), t, hz.ent + k);
+                k++;
+            }
+            // cruz pixelada en el suelo que gira a pasos de 45 grados
+            double rot = Math.floor(t / 4) * Math.PI / 4;
+            for (int arm = 0; arm < 4; arm++) {
+                double ax = Math.cos(rot + arm * Math.PI / 2), az = Math.sin(rot + arm * Math.PI / 2);
+                for (int i = 1; i <= 4; i++) {
+                    Vec3 c = new Vec3(pos.x + ax * i * 0.35, g + 0.06, pos.z + az * i * 0.35);
+                    flat(vc, m, c, 0.11f, i == 4 ? 0xFFFFFF : hz.color, a * (1 - i * 0.15f));
+                }
+            }
+        }
+    }
+
+    private static void hazardColumn(VertexConsumer vc, Matrix4f m, Vector3f left, Vector3f up, double x, double g, double z, float h, int color, float a, float t, int seed) {
+        float px = 0.28f;
+        int rows = (int) (h / px);
+        int scroll = (int) (t * 1.5f);
+        for (int r = 0; r < rows; r++) {
+            int cell = r - scroll;
+            int hsh = (cell * 73856093) ^ (seed * 19349663);
+            if (((hsh >>> 3) & 7) == 0) continue;                       // huecos entre paquetes
+            float f = r / (float) rows;
+            float ar = a * (1 - f) * (1 - f);
+            if (ar < 0.02f) break;
+            double jitter = (((hsh >>> 7) & 15) == 0) ? (((hsh >>> 11) & 1) == 0 ? 0.28 : -0.28) : 0;   // pixel desplazado (glitch)
+            Vec3 c = new Vec3(x + left.x() * jitter, g + 0.15 + r * px, z + left.z() * jitter);
+            billboard(vc, m, c, left, up, px * 1.6f, 0, color, ar * 0.8f);
+            if (((hsh >>> 5) & 3) != 0) billboard(vc, m, c, left, up, px * 0.6f, 0, 0xFFFFFF, ar);
+        }
+    }
+
     // ---------- aros giratorios ----------
     /** Chispas: en el disco salen tangentes del borde; en la rueda, del punto que toca el suelo hacia atras. */
     private static void spinTick(Minecraft mc, Spin sp) {
         Vec3 en = new Vec3(sp.x, sp.y, sp.z);
+        if (sp.mode >= 2) { tornadoTick(sp, en); return; }
         double t = sp.age * 0.55;
         for (int k = 0; k < (sp.mode == 0 ? 4 : 3); k++) {
             if (sp.mode == 0) {
@@ -1065,6 +1348,7 @@ public final class ClientVfx {
     private static void spinsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
         VertexConsumer vc = bs.getBuffer(spriteType("px", false));
         for (Spin sp : SPINS) {
+            if (sp.mode >= 2) { tornadoDraw(vc, m, cp, sp, pt); continue; }
             float t = sp.age + pt;
             float a = Math.min(1f, t / 6f) * Math.min(1f, (sp.life - t) / 4f);
             if (a <= 0) continue;
@@ -1091,6 +1375,65 @@ public final class ClientVfx {
                 edge(vc, m, c.x, c.y, c.z, ex, ey, ez, mix(sp.color, 0xFFFFFF, 0.3f), a * 0.3f, cp, 0.25);
             }
         }
+    }
+
+    // ---------- tornado ----------
+    private static final int TOR_H = 30;
+
+    /** Escombros que suben girando por el embudo y polvo que entra desde el anillo de captura. */
+    private static void tornadoTick(Spin sp, Vec3 c) {
+        if (sp.mode == 3) {
+            for (int i = 0; i < 2; i++) {
+                double a = RND.nextDouble() * Math.PI * 2;
+                P q = add(3, c.x + Math.cos(a) * sp.r, c.y + 0.1, c.z + Math.sin(a) * sp.r, sp.color, 0.07f, 12);
+                q.vy = 0.05; q.drag = 0.9f;
+            }
+            return;
+        }
+        for (int i = 0; i < 4; i++) {
+            double h = RND.nextDouble() * TOR_H, r = tornadoR(sp.r, h), a = RND.nextDouble() * Math.PI * 2;
+            P q = add(3, c.x + Math.cos(a) * r, c.y + h, c.z + Math.sin(a) * r, RND.nextInt(4) == 0 ? sp.color : 0xE8E0F0, 0.06f + RND.nextFloat() * 0.06f, 16 + RND.nextInt(10));
+            double tang = 0.45 + r * 0.04;
+            q.vx = -Math.sin(a) * tang; q.vz = Math.cos(a) * tang; q.vy = 0.18; q.drag = 0.95f;
+        }
+        for (int i = 0; i < 3; i++) {
+            double a = RND.nextDouble() * Math.PI * 2;
+            P q = add(3, c.x + Math.cos(a) * sp.r, c.y + 0.2, c.z + Math.sin(a) * sp.r, 0xC8BFD0, 0.08f, 22);
+            q.vx = -Math.cos(a) * 0.4 - Math.sin(a) * 0.25; q.vz = -Math.sin(a) * 0.4 + Math.cos(a) * 0.25; q.vy = 0.02; q.drag = 0.93f;
+        }
+    }
+
+    private static double tornadoR(float base, double h) {
+        return 1.6 + Math.pow(h / TOR_H, 1.6) * base * 0.8;
+    }
+
+    /** Embudo: 7 cintas helicoidales que suben girando (mas rapido abajo), anillo de captura en el suelo y nucleo palido. */
+    private static void tornadoDraw(VertexConsumer vc, Matrix4f m, Vec3 cp, Spin sp, float pt) {
+        float t = sp.age + pt;
+        float a = Math.min(1f, t / 10f) * Math.min(1f, (sp.life - t) / 3f);
+        if (a <= 0) return;
+        Vec3 c = new Vec3(Mth.lerp(pt, sp.ox, sp.x), Mth.lerp(pt, sp.oy, sp.y), Mth.lerp(pt, sp.oz, sp.z));
+        // anillo de captura: segmentos que giran despacio (aviso: parpadea)
+        float ra = sp.mode == 3 ? a * (0.55f + 0.45f * Mth.sin(t * 0.6f)) : a * 0.6f;
+        for (int i = 0; i < 48; i++) {
+            if ((i + (int) (t / 3)) % 4 == 0) continue;
+            double a0 = i * Math.PI / 24, a1 = (i + 1) * Math.PI / 24;
+            edge(vc, m, c.x + Math.cos(a0) * sp.r, c.y + 0.08, c.z + Math.sin(a0) * sp.r, c.x + Math.cos(a1) * sp.r, c.y + 0.08, c.z + Math.sin(a1) * sp.r, sp.color, ra, cp, 0.5);
+        }
+        if (sp.mode == 3) return;
+        int strands = 7, seg = 24;
+        for (int k = 0; k < strands; k++) {
+            double ph = k * Math.PI * 2 / strands;
+            for (int i = 0; i < seg; i++) {
+                double h0 = i * TOR_H / (double) seg, h1 = (i + 1) * TOR_H / (double) seg;
+                double w0 = -t * 0.32 + ph + h0 * 0.22, w1 = -t * 0.32 + ph + h1 * 0.22;
+                double r0 = tornadoR(sp.r, h0), r1 = tornadoR(sp.r, h1);
+                float fa = a * (0.25f + 0.45f * (float) Math.sin(Math.PI * i / seg)) * (k % 2 == 0 ? 1f : 0.6f);
+                int col = k % 3 == 0 ? sp.color : 0xDCD4E6;
+                edge(vc, m, c.x + Math.cos(w0) * r0, c.y + h0, c.z + Math.sin(w0) * r0, c.x + Math.cos(w1) * r1, c.y + h1, c.z + Math.sin(w1) * r1, col, fa, cp, 0.6 + r0 * 0.08);
+            }
+        }
+        edge(vc, m, c.x, c.y, c.z, c.x, c.y + TOR_H * 0.85, c.z, 0xF0E8FF, a * 0.25f, cp, 2.4);
     }
 
     // ---------- rayos de neon ----------
@@ -1230,15 +1573,18 @@ public final class ClientVfx {
             int fillC = mix(zn.color, 0xFFFFFF, f * 0.25f);
             double cx = zn.x - cp.x, cy = zn.y + 0.06 - cp.y, cz = zn.z - cp.z, w = 0.16 + 0.08 * f;
             if (zn.hz <= 0) {
-                int n = Mth.clamp((int) (zn.r * 6), 24, 96);
-                double fr = zn.r * (t > zn.life ? 1 : f);
-                for (int i = 0; i < n; i++) {
-                    double a0 = Math.PI * 2 * i / n, a1 = Math.PI * 2 * (i + 1) / n;
-                    double c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
-                    double ro = zn.r + w, ri = zn.r - w;
-                    flat(vc, m, cx + c0 * ri, cz + s0 * ri, cx + c0 * ro, cz + s0 * ro, cx + c1 * ro, cz + s1 * ro, cx + c1 * ri, cz + s1 * ri, cy, zn.color, edgeA);
-                    flat(vc, m, cx, cz, cx + c0 * fr, cz + s0 * fr, cx + c1 * fr, cz + s1 * fr, cx, cz, cy - 0.01, fillC, fillA);
-                }
+                // circulo pixelado: celdas cuadradas (unas 14 por radio) para el borde y el relleno que crece
+                double px = Math.max(0.35, zn.r / 14), fr = zn.r * (t > zn.life ? 1 : f), h = px * 0.5;
+                int n = (int) Math.ceil((zn.r + px) / px);
+                for (int i = -n; i < n; i++)
+                    for (int j = -n; j < n; j++) {
+                        double ux = (i + 0.5) * px, uz = (j + 0.5) * px, d = Math.sqrt(ux * ux + uz * uz);
+                        if (Math.abs(d - zn.r) < px * 0.55)
+                            flat(vc, m, cx + ux - h, cz + uz - h, cx + ux + h, cz + uz - h, cx + ux + h, cz + uz + h, cx + ux - h, cz + uz + h, cy, zn.color, edgeA);
+                        else if (d < fr && d < zn.r)
+                            flat(vc, m, cx + ux - h, cz + uz - h, cx + ux + h, cz + uz - h, cx + ux + h, cz + uz + h, cx + ux - h, cz + uz + h, cy - 0.01, fillC,
+                                    fillA * (((i + j) & 1) == 0 ? 1f : 0.7f));
+                    }
             } else {
                 double hx = zn.r, hz = zn.hz, fx = hx * (t > zn.life ? 1 : f), fz = hz * (t > zn.life ? 1 : f);
                 flat(vc, m, cx - hx - w, cz - hz - w, cx + hx + w, cz - hz - w, cx + hx + w, cz - hz + w, cx - hx - w, cz - hz + w, cy, zn.color, edgeA);

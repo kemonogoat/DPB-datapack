@@ -13,7 +13,7 @@ execute if score $fsv dke.fs matches 3 run scoreboard players set $fsv dke.fs 4
 execute if score $fsv dke.fs matches 2 run scoreboard players set $fsv dke.fs 3
 execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 1.2
 # Ultimate v119: colores segun tipo (fuego/hielo). Forzar: /function dke:force/furious_shot
-execute if score $fsv dke.fs matches 0 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame"}
-execute if score $fsv dke.fs matches 3 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame"}
-execute if score $fsv dke.fs matches 1 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake"}
-execute if score $fsv dke.fs matches 4 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake"}
+execute if score $fsv dke.fs matches 0 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame",x:"ff7a1a"}
+execute if score $fsv dke.fs matches 3 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame",x:"ff7a1a"}
+execute if score $fsv dke.fs matches 1 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake",x:"8fd8ff"}
+execute if score $fsv dke.fs matches 4 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake",x:"8fd8ff"}

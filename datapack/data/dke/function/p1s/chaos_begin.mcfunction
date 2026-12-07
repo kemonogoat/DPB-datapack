@@ -39,6 +39,6 @@ scoreboard players set $pmn dke.compat 2
 
 # Ultimate v163: el pasto y la tierra desaparecen poco a poco y queda end stone
 function dke:isl/barren
-# DPB 1.0: la camara tiembla y entra en modo cinematico: enfoca al dragon en la prision 7 s, pasa por cada jugador y vuelve
+# DPB 1.0: la camara tiembla y entra en modo cinematico: enfoca al dragon en la prision 5 s, pasa por cada jugador y vuelve
 execute in minecraft:the_end run dpbvfx shake 1.4 60 fade
-execute in minecraft:the_end run dpbvfx cinema @s 140
+execute in minecraft:the_end run dpbvfx cinema @s 100

@@ -31,7 +31,7 @@ public final class DpbCommand {
     private DpbCommand() {}
 
     /** Funciones de dke:force/ que no son ataques (tienen su propio comando). */
-    private static final Set<String> NOT_ATTACKS = Set.of("stop", "end_reset", "raid_skip", "wave_skip", "summon_intro", "summon_pearls",
+    private static final Set<String> NOT_ATTACKS = Set.of("stop", "end_reset", "raid_skip", "roar_skip", "wave_skip", "summon_intro", "summon_pearls",
             "ws_crystals", "ws_last", "ws_rest", "test_r13", "free_dragon", "monologue", "regen_tnt");
 
     private static final SuggestionProvider<CommandSourceStack> ATTACKS = (c, b) -> SharedSuggestionProvider.suggest(attacks(c.getSource().getServer()), b);
@@ -48,7 +48,8 @@ public final class DpbCommand {
                         .then(Commands.literal("towers").executes(c -> fn(c, "force/ws_crystals")))
                         .then(Commands.literal("chaos").executes(c -> fn(c, "force/free_dragon")))
                         .then(Commands.literal("monologue").executes(c -> fn(c, "force/monologue")))
-                        .then(Commands.literal("prime").executes(c -> fn(c, "p2/skip"))))
+                        .then(Commands.literal("prime").executes(c -> fn(c, "p2/skip")))
+                        .then(Commands.literal("roar").executes(c -> fn(c, "force/roar_skip"))))
                 .then(Commands.literal("summon").executes(c -> fn(c, "force/summon_intro")))
                 .then(Commands.literal("stop").executes(c -> fn(c, "force/stop")))
                 .then(Commands.literal("test")
@@ -63,10 +64,13 @@ public final class DpbCommand {
                         .then(Commands.literal("green").executes(c -> { Garden.start(end(c), Garden.Mode.GREEN, false); return 1; }))
                         .then(Commands.literal("barren").executes(c -> { Garden.start(end(c), Garden.Mode.BARREN, false); return 1; }))
                         .then(Commands.literal("sof").executes(c -> { Garden.setOfFools(end(c)); return 1; }))
+                        .then(Commands.literal("infect").executes(c -> { Garden.start(end(c), Garden.Mode.INFECT, false); return 1; }))
                         .then(Commands.literal("damage").then(Commands.argument("level", IntegerArgumentType.integer(1, 7))
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))
                 .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; }))
+                .then(Commands.literal("enderbite").executes(c ->
+                        c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {
                     if (!(c.getSource().getEntity() instanceof EnderDragon dragon)) return 0;
                     FinalRoar.begin(dragon);

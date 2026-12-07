@@ -16,7 +16,7 @@ public record VfxPayload(int kind, int ent, double x, double y, double z, double
     public static final Type<VfxPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(Dpb.VFX_NAMESPACE, "vfx"));
     public static final StreamCodec<RegistryFriendlyByteBuf, VfxPayload> CODEC = StreamCodec.ofMember(VfxPayload::write, VfxPayload::read);
 
-    public static final int TRAIL = 1, UNTRAIL = 2, BEAM = 3, FLASH = 4, RING = 5, SMOKE = 6, SPARKS = 7, BURST = 8, SPRITE = 9, SHELLS = 10, IMPACT = 11, MUZZLE = 12, COMET = 13, BLASTWAVE = 14, SNOW = 15, AURA = 16, SONIC = 17, SONICBURST = 18, SNOWFALL = 19, FIRERING = 20, DEATHRAYS = 21, SHAKE = 22, SPIRAL = 23, GARDEN_MUSIC = 24, ZONE = 25, FRAME = 26, GRID = 27, CINEMA = 28, CAGE = 29, MUSIC_FADE = 30, BOLT = 31, SPIN = 32;
+    public static final int TRAIL = 1, UNTRAIL = 2, BEAM = 3, FLASH = 4, RING = 5, SMOKE = 6, SPARKS = 7, BURST = 8, SPRITE = 9, SHELLS = 10, IMPACT = 11, MUZZLE = 12, COMET = 13, BLASTWAVE = 14, SNOW = 15, AURA = 16, SONIC = 17, SONICBURST = 18, SNOWFALL = 19, FIRERING = 20, DEATHRAYS = 21, SHAKE = 22, SPIRAL = 23, GARDEN_MUSIC = 24, ZONE = 25, FRAME = 26, GRID = 27, CINEMA = 28, CAGE = 29, MUSIC_FADE = 30, BOLT = 31, SPIN = 32, HAZARD = 33, LIGHTBEAM = 34, DRAGONAURA = 35, LASER = 36;
 
     private static VfxPayload read(FriendlyByteBuf b) {
         return new VfxPayload(b.readByte(), b.readVarInt(), b.readDouble(), b.readDouble(), b.readDouble(),

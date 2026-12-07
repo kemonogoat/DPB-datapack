@@ -73,3 +73,6 @@ execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scorebo
 # Ultimate v216: FURIOUS EYE DASH (id 36, interruptor $p2fedh dke.compat, usado $ufedh dke.sq) / ejecutor: global / forzar: /function dke:force/furious_eye_dash
 execute if score $sqk dke.sq matches 1.. if score $p2fedh dke.compat matches 1 unless score $ufedh dke.sq matches 1 unless score $sqx dke.sq matches 36 run scoreboard players remove $sqk dke.sq 1
 execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 36
+# DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
+execute if score $sqk dke.sq matches 1.. if score $p2ebt dke.compat matches 1 unless score $uebt dke.sq matches 1 unless score $sqx dke.sq matches 37 run scoreboard players remove $sqk dke.sq 1
+execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 37

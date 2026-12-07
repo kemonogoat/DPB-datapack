@@ -12,8 +12,6 @@ execute unless score #launch_ticks tornado_cfg matches -2147483648.. run scorebo
 execute unless score #escape tornado_cfg matches -2147483648.. run scoreboard players set #escape tornado_cfg 0
 execute unless score #slow_fall tornado_cfg matches -2147483648.. run scoreboard players set #slow_fall tornado_cfg 1
 
-# Constante usada por suck/tick (periodo del bucle de succion visual)
-scoreboard players set #120 tornado_cfg 120
 
 # #launch_up: ticks que dura la levitacion del lanzamiento antes de cortarla en el punto mas alto (40 = 2 s)
 # #safe_launch: 1 = tras el punto mas alto da caida lenta (modo seguro para probar). 0 = caes con fuerza (fall damage real)

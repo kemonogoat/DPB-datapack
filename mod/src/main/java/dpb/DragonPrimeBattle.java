@@ -55,6 +55,7 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onLeave);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onJoin);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
+        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onNaturalSpawn);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); }
@@ -132,6 +133,17 @@ public final class DragonPrimeBattle {
         if (!e.getLevel().isClientSide() && e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
     }
 
+    /**
+     * Durante la pelea con el dragon no aparecen solos endermans mutantes ni zombies (de cualquier tipo): esos solo los
+     * trae la raid de Set of Fools (por comando, no pasa por aqui).
+     */
+    private static void onNaturalSpawn(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e) {
+        if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragons().isEmpty()) return;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();
+        if (id.equals("mutantmonsters:mutant_enderman") || id.contains("zombie"))
+            e.setResult(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck.Result.FAIL);
+    }
+
     // ============================================================================================ isla y estado
 
     private static void onServerTick(ServerTickEvent.Post e) {
@@ -142,6 +154,7 @@ public final class DragonPrimeBattle {
         FireTrail.tick(end);
         dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.SpinTracker.tick();
+        dpb.vfx.DragonAura.tick(end);
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);
     }

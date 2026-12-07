@@ -7,10 +7,8 @@ scoreboard players set $ta dke.f1 0
 scoreboard players set $ti dke.f1 0
 scoreboard players operation $tc dke.f1 = $tcv dke.f1
 scoreboard players set $n2 dke.f1 0
-scoreboard players set $p1 dke.f1 0
 scoreboard players set $p2 dke.f1 0
 scoreboard players set $p3 dke.f1 0
-scoreboard players set $p4 dke.f1 0
 scoreboard players set $p5 dke.f1 0
 kill @e[type=minecraft:marker,tag=dke.f1pos]
 execute as @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] at @s run summon minecraft:marker ~ ~ ~ {Tags:["dke.f1pos"]}

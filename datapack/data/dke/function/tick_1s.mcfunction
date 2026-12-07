@@ -8,4 +8,6 @@ execute as @a at @s run function dke:tick_1s_player
 execute as @e[type=#dke:entities_1s,tag=dke.ticking] at @s run function dke:tick_1s_entities
 # Ultimate v196: sin jaula de obsidiana en los cristales fuera de Set of Fools (raid/cg_clear) / ejecutor: servidor / forzar: function dke:raid/cg_clear
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1..4},limit=1] run function dke:raid/cg_clear
-schedule function dke:tick_1s 1s replace
+schedule function dke:tick_1s 1s replace# DPB mod 1.0: quien se quedo en modo aventura por la isla vieja (tag dke.adv, ya no existe) vuelve a supervivencia / ejecutor: servidor / forzar: automatico
+execute as @a[tag=dke.adv] run gamemode survival @s[gamemode=adventure]
+tag @a[tag=dke.adv] remove dke.adv

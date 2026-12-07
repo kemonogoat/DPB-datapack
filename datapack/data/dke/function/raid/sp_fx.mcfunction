@@ -8,3 +8,5 @@ function dke:raid/so_go
 playsound minecraft:entity.illusioner.prepare_mirror hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2 0.7 0.15
 playsound minecraft:block.beacon.power_select hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1.6 1.8 0.1
 playsound minecraft:entity.warden.sonic_charge hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1.2 1.9 0.08
+# DPB mod 1.0: los shulkers que salen del suelo marcan antes su sitio con un circulo pixelado color warden / ejecutor: el mob nuevo / forzar: /function dke:force/wave_skip hasta la oleada 6
+execute if entity @s[type=minecraft:shulker] positioned over motion_blocking run dpbvfx zone ~ ~ ~ 1.6 1fc8c0 30

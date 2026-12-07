@@ -1,4 +1,3 @@
-# Ultimate v235: fuego: tras el ultimo disparo (estado 6) el aura se apaga con un fundido de 8 ticks / ejecutor: blaze o breeze / forzar: /function dke:force/crystal_raid_mob_v {v:0}
 # Ultimate v226: hielo con los mismos efectos que el fuego en azul (shockwave_ice, casquillo azul, chispas); ejecutor: blaze/breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # Ultimate v225: fuego: onda expansiva propia (sprite shockwave, 10 ticks) en la vara + 1 casquillo amarillo que cae y rebota (shells); hielo: destello; chispas del mod en la vara; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
 # disparo instantaneo (rayo) desde la vara en la direccion marcada; la vara desaparece. v266: variante en dke.crv (0 fuego: 3 rondas de 6 = 18 disparos; 1 hielo: 2 rondas de 6 = 12 disparos)
@@ -26,5 +25,4 @@ execute if score @s dke.crm matches 0 run scoreboard players set @s dke.crs 5
 execute if score @s dke.crv matches 0 if score @s dke.crn matches 18.. run scoreboard players set @s dke.crs 6
 # v283 SNIPER TOWER: tras el 10.o disparo muere (estado 6)
 execute if entity @s[tag=dke.st] if score @s dke.crn matches 10.. run scoreboard players set @s dke.crs 6
-execute if score @s dke.crv matches 0 if score @s dke.crs matches 6 run function dke:dv/c {c:"aura @s flame_aura ffffff 2.4 8"}
 execute if score @s dke.crs matches 5 run data modify entity @s Invulnerable set value 1b

@@ -1,3 +1,2 @@
-scoreboard players operation $m2 dke.f1 = $tt dke.f1
-scoreboard players operation $m2 dke.f1 %= $2 dke.f1
-execute if score $m2 dke.f1 matches 0 as @e[type=minecraft:marker,tag=dke.f1mark] positioned ~ ~0.5 ~ facing entity @s feet run function dke:f1/line_go
+# DPB mod 1.0: punteria de la torre = laser azul del mod de la torre a la marca; el final sigue al jugador con un poco de retraso (antes linea de particulas de warden) / ejecutor: cristal torre / forzar: /function dke:force/cp/t1
+execute at @e[type=minecraft:marker,tag=dke.f1mark,limit=1] run dpbvfx laser @s ~ ~0.6 ~ 3aa8ff 0.22 5

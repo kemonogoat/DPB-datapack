@@ -24,14 +24,14 @@ import net.neoforged.neoforge.event.level.ExplosionEvent;
  * <ul>
  *   <li>Nadie rompe bloques en ninguna fase: ni jugadores (menos en creativo), ni mobs, ni el dragon, ni explosiones ni
  *       proyectiles (radio {@link #PROTECT_R}, incluye los islotes flotantes).</li>
- *   <li>Lo que se pone en la isla principal (radio {@link #ARENA_R}: bloques y cubos) desaparece al minuto. Mientras
+ *   <li>Lo que se pone en la isla principal (radio {@link #ARENA_R}: bloques y cubos) desaparece a los 30 s. Mientras
  *       tanto quien lo puso lo puede volver a quitar.</li>
  * </ul>
  */
 public final class ArenaGuard {
     static final int PROTECT_R = 250;
     static final int ARENA_R = 160;
-    private static final int LIFE = 20 * 60;
+    private static final int LIFE = 20 * 30;
 
     /** Bloques puestos: posicion -> (bloque, tick en que se va). */
     private record Placed(Block block, long expires) {}
@@ -91,7 +91,7 @@ public final class ArenaGuard {
         e.getAffectedBlocks().removeIf(p -> within(p.getX(), p.getZ(), PROTECT_R));
     }
 
-    /** Cada segundo (DragonPrimeBattle): quita lo que lleva un minuto puesto, si sigue ahi. */
+    /** Cada segundo (DragonPrimeBattle): quita lo que lleva 30 s puesto, si sigue ahi. */
     public static void tick(ServerLevel end) {
         if (PLACED.isEmpty()) return;
         long now = end.getGameTime();

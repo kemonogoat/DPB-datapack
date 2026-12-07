@@ -33,6 +33,8 @@ import java.util.WeakHashMap;
  *       de la punta de los pilares; cambia a veces de sentido, hace pasadas sobre los jugadores y tandas de embestidas. Las decisiones de vanilla
  *       (posarse, ir a por un jugador) se toman con las mismas probabilidades, al acabar cada tramo.</li>
  *   <li>Aproximacion (LANDING_APPROACH): planeo recto hacia la punta del pincho central, sin el teletransporte de antes.</li>
+ *   <li>Prime (fase 3): ronda dentro del anillo de torres (orbita 30-56, embestidas 34-58, nunca mas de 76 del centro) y cambia
+ *       de sentido mas a menudo.</li>
  *   <li>Seguridad (todas las fases libres): mira 8-24 bloques por delante y sube antes de chocar con la isla o un pilar; si
  *       sale de la arena durante una carga, vuelve a la vuelta de espera.</li>
  * </ul>
@@ -42,6 +44,8 @@ import java.util.WeakHashMap;
 public final class DragonBrain {
     private static final Map<EnderDragon, State> STATES = new WeakHashMap<>();
     private static final double MAX_R = 150, MAX_Y = 175;
+    /** Prime: radio maximo (un poco por fuera de las torres, que estan a 64) */
+    private static final double PRIME_R = IslandLayout.PILLAR_RING + 12;
 
     private DragonBrain() {}
 
@@ -60,6 +64,15 @@ public final class DragonBrain {
         Vec3 last;
         int approachStage;
         int approachAge;
+    }
+
+    private static boolean prime(EnderDragon d) {
+        return Scores.get(d, "dke.phase", -1) == 3;
+    }
+
+    /** Radio de orbita en [lo, hi]: en Prime el anillo de torres, si no el normal. */
+    private static double orbitClamp(EnderDragon d, double r) {
+        return prime(d) ? Mth.clamp(r, 30, 56) : Mth.clamp(r, 40, 80);
     }
 
     private static State state(EnderDragon d) {
@@ -88,6 +101,7 @@ public final class DragonBrain {
         State s = state(d);
         if (s.yield > 0) s.yield--;
         s.last = d.position();
+        EnderBite.postTick(d);
     }
 
     /** Antes de decidir (inicio de la fase): si alguien movio al dragon de golpe desde el tick anterior, cede el control. */
@@ -110,11 +124,16 @@ public final class DragonBrain {
      */
     public static void holdTick(EnderDragon d) {
         State s = state(d);
+        if (EnderBite.active(d)) {
+            EnderBite.steer(d);
+            s.target = EnderBite.target(d);
+            return;
+        }
         if (teleported(d, s)) return;
         ServerLevel l = (ServerLevel) d.level();
         s.age++;
         if (s.orbitR <= 0) {
-            s.orbitR = s.orbitGoal = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 40, 80);
+            s.orbitR = s.orbitGoal = orbitClamp(d, Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()));
             s.alt = s.altGoal = 24;
             s.ty = d.getY();
             s.nextDecision = 120;
@@ -169,8 +188,9 @@ public final class DragonBrain {
                 }
             }
         }
-        if (r.nextInt(6) == 0) s.clockwise = !s.clockwise;
-        s.orbitGoal = 40 + r.nextDouble() * 40;
+        boolean pr = prime(d);
+        if (r.nextInt(pr ? 3 : 6) == 0) s.clockwise = !s.clockwise;
+        s.orbitGoal = pr ? 30 + r.nextDouble() * 26 : 40 + r.nextDouble() * 40;
         s.altGoal = 16 + r.nextDouble() * 18;
         int roll = r.nextInt(10);
         if (roll < 3) {
@@ -180,7 +200,8 @@ public final class DragonBrain {
             Player swoop = nearestFighter(l, d);
             if (swoop != null) {
                 double a = r.nextDouble() * Math.PI * 2, off = 6 + r.nextDouble() * 6;
-                double x = swoop.getX() + Math.cos(a) * off, z = swoop.getZ() + Math.sin(a) * off;
+                double x = swoop.getX() + Math.cos(a) * off, z = swoop.getZ() + Math.sin(a) * off, sr = Math.sqrt(x * x + z * z);
+                if (pr && sr > PRIME_R - 10) { x *= (PRIME_R - 10) / sr; z *= (PRIME_R - 10) / sr; }
                 s.swoop = new Vec3(x, Mth.clamp(Math.max(swoop.getY(), clearance(l, x, z)) + 10 + r.nextDouble() * 6, clearance(l, x, z) + 12, 140), z);
             }
         }
@@ -193,7 +214,8 @@ public final class DragonBrain {
     private static void dashTick(ServerLevel l, EnderDragon d, State s) {
         if (s.dashT <= 0) {
             double a0 = Math.atan2(d.getZ(), d.getX()), a1 = a0 + (s.clockwise ? -1 : 1) * Math.toRadians(60 + d.getRandom().nextDouble() * 25);
-            double rad = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 45, 85);
+            double hr = Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ());
+            double rad = prime(d) ? Mth.clamp(hr, 34, 58) : Mth.clamp(hr, 45, 85);
             double x = Math.cos(a1) * rad, z = Math.sin(a1) * rad;
             Vec3 end = new Vec3(x, Mth.clamp(clearance(l, x, z) + 18, 0, 140), z);
             Vec3 delta = end.subtract(d.position());
@@ -201,6 +223,7 @@ public final class DragonBrain {
             s.dashLen = Mth.clamp((int) Math.ceil(delta.length() / DASH_SPEED), 6, 32);
             s.dashT = s.dashLen + DASH_GLIDE;
             s.target = end;
+            dpb.vfx.DragonAura.boost(d, s.dashLen + 4);
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 0.5f);
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 1.3f);
         }
@@ -209,13 +232,12 @@ public final class DragonBrain {
             d.setDeltaMovement(s.dashDir.scale(DASH_SPEED));
             float want = (float) (180.0 - Mth.atan2(s.dashDir.x, s.dashDir.z) * Mth.RAD_TO_DEG);
             d.setYRot(Mth.approachDegrees(d.getYRot(), want, 20f));
-            l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, d.getX(), d.getY() + 2, d.getZ(), 8, 1.5, 1, 1.5, 0.05);
         }
         if (s.dashT == 0) {
             s.dashes--;
             if (s.dashes == 0) {
                 s.ty = d.getY();
-                s.orbitR = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 40, 80);
+                s.orbitR = orbitClamp(d, Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()));
                 s.age = 0;
             }
         }
@@ -278,7 +300,8 @@ public final class DragonBrain {
         DragonPhaseInstance ph = d.getPhaseManager().getCurrentPhase();
         EnderDragonPhase<?> type = ph.getPhase();
         if (type != EnderDragonPhase.STRAFE_PLAYER && type != EnderDragonPhase.CHARGING_PLAYER) return;
-        if (Mth.square(d.getX()) + Mth.square(d.getZ()) > MAX_R * MAX_R || d.getY() > MAX_Y) {
+        double lim = prime(d) ? PRIME_R : MAX_R;
+        if (Mth.square(d.getX()) + Mth.square(d.getZ()) > lim * lim || d.getY() > MAX_Y) {
             d.getPhaseManager().setPhase(EnderDragonPhase.HOLDING_PATTERN);
         }
     }

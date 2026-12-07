@@ -11,4 +11,6 @@ data modify entity @e[type=minecraft:shulker,tag=dke.fs.new,scores={dke.crv=1},l
 scoreboard players set @e[type=minecraft:shulker,tag=dke.fs.new] dke.crw 0
 scoreboard players operation @e[type=minecraft:shulker,tag=dke.fs.new] dke.crt = $fsi dke.fs
 tag @e[type=minecraft:shulker,tag=dke.fs.new] remove dke.fs.new
-particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..96]
+
+# DPB mod 1.0: FURIOUS SHOT sin particulas vanilla: solo los efectos del mod (destello al aparecer; el disparo es el rayo de cr/ray) / ejecutor: shulker / forzar: /function dke:force/furious_shot
+function dke:dv/c {c:"flash ~ ~0.5 ~ c14cff 1.6 8"}

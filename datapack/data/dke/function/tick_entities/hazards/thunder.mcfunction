@@ -1,7 +1,6 @@
-# Ultimate v195: rastro de FUEGO (flame + un poco de soul_fire_flame) en vez de las particulas witch; sin dano mientras el rayo se abre desde el centro (dke.hzg) / ejecutor: rayo dke.hazard.thunder / forzar: automatico en Chaos Prison
-execute positioned over motion_blocking run particle minecraft:flame ~ ~0.2 ~ 0.8 0.4 0.8 0.02 5 force
-execute positioned over motion_blocking run particle minecraft:soul_fire_flame ~ ~0.2 ~ 0.6 0.3 0.6 0.01 1 force
-# DPB mod 1.0: estela de fuego morado muy corta bajo el rayo (2-3 bloques: cada bloque se apaga en 6 ticks) / ejecutor: rayo dke.hazard.thunder / forzar: automatico en Chaos Prison
-execute positioned over motion_blocking run dpbhook fire ~ ~ ~ 6
+# DPB mod 1.0: el rayo lo dibuja el mod (dpbvfx hazard: haz pixelado, estelas y llamas de 2 bloques que se apagan en menos de 1 s, sin bloques de fuego); el beacon se oculta (escala 0) / ejecutor: rayo dke.hazard.thunder / forzar: automatico en Chaos Prison
+execute unless entity @s[tag=dke.hzhid] run data merge entity @s {transformation:{scale:[0f,0f,0f]}}
+tag @s add dke.hzhid
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx hazard @s c14cff 14
 execute if entity @s[tag=dke.hzg] run return 0
 execute positioned ~-1 0 ~-1 as @e[type=!#dke:no_knockback,type=!#dke:end_mobs,dx=3,dy=128,dz=3] at @s run function dke:tick_entities/hazards/thunder/lightning_damage

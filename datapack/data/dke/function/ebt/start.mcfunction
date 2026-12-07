@@ -1,0 +1,2 @@
+# DPB mod 1.0: ENDERBITE: el dragon ruge, embiste a gran velocidad al jugador mas cercano, lo agarra con la boca (no se puede mover), lo eleva mordiendolo 3 veces y lo suelta; todo lo mueve el mod (ai/dragon/EnderBite) / ejecutor: dragon / forzar: /function dke:force/enderbite
+dpbhook enderbite

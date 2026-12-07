@@ -819,6 +819,9 @@ scoreboard players set $p2fedh dke.compat 1
 scoreboard players set $ufedh dke.sq 0
 scoreboard players set $p2edh dke.compat 1
 scoreboard players set $uedh dke.sq 0
+# DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
+scoreboard players set $p2ebt dke.compat 1
+scoreboard players set $uebt dke.sq 0
 function dke:edh/k
 function dke:edh/tbl
 scoreboard players set $2 dke.fdk 2

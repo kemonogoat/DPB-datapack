@@ -22,6 +22,7 @@ final class HelpBook {
             new Entry("/dpb skip chaos", "Libera al dragon de Chaos Prison"),
             new Entry("/dpb skip monologue", "Lanza el monologo final"),
             new Entry("/dpb skip prime", "Salta a Ender Dragon Prime"),
+            new Entry("/dpb skip roar", "Salta a The Final Roar"),
             new Entry("/dpb attack <ataque>", "Provoca un ataque (lista abajo)"),
             new Entry("/dpb stop", "Cancela los ataques provocados"),
             new Entry("/dpb test on|off", "Sin ataques automaticos (los provocados siguen)"),

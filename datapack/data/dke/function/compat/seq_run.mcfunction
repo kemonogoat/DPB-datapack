@@ -1,7 +1,9 @@
 scoreboard players add $qt dke.compat 1
 # ---- salto: dano a cualquier mob de la secuencia (vida < 1024) o desaparicion inesperada -> empieza la fase 2 ya
-execute if score $qt dke.compat matches 78..1311 unless entity @e[tag=dke.seqmob,limit=1] run return run function dke:compat/seq_end
+# DPB mod 1.0: saltar el monologo (golpe al mob o desaparicion) antes de la invocacion lleva a la invocacion (qt 1549), no a la pelea
+execute if score $qt dke.compat matches 78..1311 unless entity @e[tag=dke.seqmob,limit=1] run return run function dke:compat/seq_skip
 execute as @e[tag=dke.seqmob] store result score @s dke.f1b run data get entity @s Health
+execute if score $qt dke.compat matches ..1548 if entity @e[tag=dke.seqmob,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_skip
 execute if entity @e[tag=dke.seqmob,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_end
 execute as @e[type=minecraft:ender_dragon,tag=dke.seqd,scores={dke.seqshow=1}] store result score @s dke.f1b run data get entity @s Health
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.seqd,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_end

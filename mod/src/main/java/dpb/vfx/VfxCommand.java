@@ -41,7 +41,12 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx snowfall <entidades> <vida>         (3.1.0) nevada suave que cae debajo de la entidad
  * /dpbvfx firering <centro> <radio> <alto> <color> <vida>   (DPB 1.0) muro de llamas estiradas alrededor del centro (anillo de
  *     fuego de Set of Fools); mandarlo cada segundo con vida algo mayor lo mantiene encendido y al dejar de mandarlo se apaga
- * /dpbvfx spin <entidades> <disk|wheel> <radio> <color> <vida>   (DPB 1.0) aro brillante que gira con la entidad, estelas y chispas
+ * /dpbvfx spin <entidades> <disk|wheel|tornado|tornado_warn> <radio> <color> <vida>   (DPB 1.0) aro brillante que gira con la entidad, estelas y
+ *     chispas; tornado = embudo de cintas que giran, escombros y polvo (radio = el de captura); tornado_warn = aviso en el suelo
+ * /dpbvfx hazard <entidades> <color> <vida>   (DPB 1.0) haz pixelado de datos que sube, estelas cortas y llamas de 2 bloques
+ * /dpbvfx lightbeam <entidades> <color> <ancho> <abajo> <arriba> <vida>   (DPB 1.0) haz de luz que sigue a la entidad, sacude la camara cerca
+ * /dpbvfx auraboost <dragon> <ticks>   (DPB 1.0) intensifica el aura del dragon un momento (picados fuertes)
+ * /dpbvfx laser <entidad> <pos> <color> <ancho> <vida>   (DPB 1.0) laser desde la entidad; el final persigue el punto con retraso
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
@@ -89,6 +94,14 @@ public final class VfxCommand {
                 .then(color().then(f("width").then(i("life").executes(c -> {
                     Vec3 a = Vec3Argument.getVec3(c, "from"), b = EntityArgument.getEntity(c, "target").position();
                     return send(c, a, new VfxPayload(VfxPayload.BEAM, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c),
+                            FloatArgumentType.getFloat(c, "width"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+                })))))))
+            // laser que sale de una entidad (torre) hacia un punto; el cliente lleva el final hacia el punto con retraso
+            .then(Commands.literal("laser").then(Commands.argument("source", EntityArgument.entity()).then(Commands.argument("to", Vec3Argument.vec3(false))
+                .then(color().then(f("width").then(i("life").executes(c -> {
+                    Entity e = EntityArgument.getEntity(c, "source");
+                    Vec3 b = Vec3Argument.getVec3(c, "to");
+                    return send(c, e.position(), new VfxPayload(VfxPayload.LASER, e.getId(), 0, 0, 0, b.x, b.y, b.z, col(c),
                             FloatArgumentType.getFloat(c, "width"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
                 })))))))
             .then(Commands.literal("snowto").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("target", EntityArgument.entity())
@@ -209,11 +222,35 @@ public final class VfxCommand {
             // aro giratorio pegado a la entidad: disk = disco horizontal (sierra), wheel = rueda vertical en su rumbo; chispas y estelas
             .then(Commands.literal("spin").then(Commands.argument("targets", EntityArgument.entities()).then(Commands.argument("mode", StringArgumentType.word())
                 .then(f("radius").then(color().then(i("life").executes(c -> {
-                    int mode = "wheel".equals(StringArgumentType.getString(c, "mode")) ? 1 : 0;
+                    String ms = StringArgumentType.getString(c, "mode");
+                    int mode = switch (ms) { case "wheel" -> 1; case "tornado" -> 2; case "tornado_warn" -> 3; default -> 0; };
                     for (Entity t : EntityArgument.getEntities(c, "targets"))
                         SpinTracker.put(t, mode, FloatArgumentType.getFloat(c, "radius"), col(c), IntegerArgumentType.getInteger(c, "life"));
                     return 1;
                 })))))))
+            // haz pixelado de los rayos de Chaos Prison pegado a la entidad (item_display): columna de pixeles, estelas y llamas cortas
+            .then(Commands.literal("hazard").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(i("life").executes(c -> {
+                for (Entity t : EntityArgument.getEntities(c, "targets"))
+                    PacketDistributor.sendToPlayersNear((ServerLevel) t.level(), null, t.getX(), t.getY(), t.getZ(), 200, new VfxPayload(VfxPayload.HAZARD, t.getId(), 0, 0, 0,
+                            0, 0, 0, col(c), 0f, IntegerArgumentType.getInteger(c, "life"), 0, 0));
+                return 1;
+            })))))
+            // destello del aura del dragon (picados fuertes)
+            .then(Commands.literal("auraboost").then(Commands.argument("targets", EntityArgument.entities()).then(i("ticks").executes(c -> {
+                int n = 0;
+                for (Entity t : EntityArgument.getEntities(c, "targets"))
+                    if (t instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon dr) { DragonAura.boost(dr, IntegerArgumentType.getInteger(c, "ticks")); n++; }
+                return n;
+            }))))
+            // haz de luz vertical muy brillante pegado a la entidad (de "below" bloques bajo ella a "above" encima); sacude la camara cerca
+            .then(Commands.literal("lightbeam").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("width").then(f("below").then(f("above")
+                .then(i("life").executes(c -> {
+                    for (Entity t : EntityArgument.getEntities(c, "targets"))
+                        PacketDistributor.sendToPlayersNear((ServerLevel) t.level(), null, t.getX(), t.getY(), t.getZ(), 256, new VfxPayload(VfxPayload.LIGHTBEAM, t.getId(), 0,
+                                FloatArgumentType.getFloat(c, "below"), 0, 0, FloatArgumentType.getFloat(c, "above"), 0, col(c), FloatArgumentType.getFloat(c, "width"),
+                                IntegerArgumentType.getInteger(c, "life"), 0, 0));
+                    return 1;
+                }))))))))
             // rayo de neon: zigzag con ramas desde "height" bloques sobre pos hasta pos, parpadea y deja destello en el suelo
             .then(Commands.literal("bolt").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("height").executes(c -> {
                 Vec3 a = Vec3Argument.getVec3(c, "pos");
