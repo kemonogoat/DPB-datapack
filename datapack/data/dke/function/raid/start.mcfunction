@@ -10,7 +10,6 @@ scoreboard players set $rt dke.raid 100
 function dke:raid/cg_on
 scoreboard players set $rq dke.raid 0
 data modify storage dke:raid q set value []
-function dke:raid/fb_kill
 scoreboard players set $ra dke.raid 0
 scoreboard players set $rtot dke.raid 1
 effect clear @a[predicate=dke:dragon_lair,predicate=dke:bad_omen5] minecraft:bad_omen

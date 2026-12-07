@@ -2,5 +2,3 @@
 scoreboard players add $stt dke.stw 1
 execute if score $stt dke.stw matches 5.. unless entity @e[tag=dke.st,limit=1] run function dke:stw/end
 execute if score $stt dke.stw matches 1200.. run function dke:stw/end
-# Ultimate v119: efectos de la torre. Forzar: /function dke:force/sniper_tower
-execute as @e[tag=dke.st,type=!minecraft:marker,type=!minecraft:item_display] at @s run function dke:stw/fx

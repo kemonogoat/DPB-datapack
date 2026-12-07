@@ -140,6 +140,8 @@ public final class DragonPrimeBattle {
         if (end == null) return;
         Garden.tick(end);
         FireTrail.tick(end);
+        dpb.ai.dragon.ChaosRays.tick(end);
+        dpb.vfx.SpinTracker.tick();
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);
     }

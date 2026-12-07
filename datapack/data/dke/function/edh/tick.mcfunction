@@ -5,6 +5,13 @@ execute if score $eha dke.edh matches 1.. run scoreboard players remove $eha dke
 execute unless entity @e[type=minecraft:ender_dragon,tag=!trueEnding_mirrordragon,limit=1] run return run function dke:edh/clean
 execute as @e[type=minecraft:item_display,tag=dke.edh.e,tag=!dke.edh.ef] at @s run function dke:edh/e_tick
 execute as @e[type=minecraft:marker,tag=dke.edh.w] at @s run function dke:edh/w_tick
+# DPB mod 1.0: aro rodante del mod en cada rueda (radio segun nivel; morado, la furiosa naranja) con chispas donde toca el suelo, renovado cada 10 ticks / ejecutor: global / forzar: /function dke:force/eye_dash
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=!dke.edh.f,scores={dke.edhl=1}] wheel 3.1 c14cff 14
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=!dke.edh.f,scores={dke.edhl=2}] wheel 2.33 c14cff 14
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=!dke.edh.f,scores={dke.edhl=3}] wheel 0.9 c14cff 14
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=dke.edh.f,scores={dke.edhl=1}] wheel 3.1 ff6a1a 14
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=dke.edh.f,scores={dke.edhl=2}] wheel 2.33 ff6a1a 14
+execute if score 10tick trueEnding_clock matches 1 run dpbvfx spin @e[type=minecraft:marker,tag=dke.edh.w,tag=dke.edh.f,scores={dke.edhl=3}] wheel 0.9 ff6a1a 14
 scoreboard players add @a dke.edhc 0
 scoreboard players remove @a[scores={dke.edhc=1..}] dke.edhc 1
 execute as @e[type=minecraft:marker,tag=dke.edh.mg] at @s run function dke:edh/mg_tick

@@ -4,9 +4,12 @@ function dke:raid/fence
 execute if score $rt dke.raid matches 1.. run scoreboard players remove $rt dke.raid 1
 # v330: la intro (8 s) empieza 8 s antes de la oleada 4 y de la 6
 execute if score $rt dke.raid matches 0 run function dke:raid/next
-# Ultimate v155: cola de aparicion (q_tick), descanso con bola de fuego ($rt -2, fb_tick) y la oleada solo acaba sin mobs vivos NI en la cola / ejecutor: servidor / forzar: function dke:raid/run
+# Ultimate v155: cola de aparicion (q_tick), descanso de 15 s ($rt 300, raid/cleared) y la oleada solo acaba sin mobs vivos NI en la cola / ejecutor: servidor / forzar: function dke:raid/run
 execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 1.. run function dke:raid/q_tick
-execute if score $rt dke.raid matches -2 run function dke:raid/fb_tick
+# DPB mod 1.0: cuenta atras de los ultimos 3 s del descanso ($rr 1, raid/cleared)
+execute if score $rr dke.raid matches 1 if score $rt dke.raid matches 60 run title @a[predicate=dke:dragon_lair] title {"text":"3","color":"light_purple"}
+execute if score $rr dke.raid matches 1 if score $rt dke.raid matches 40 run title @a[predicate=dke:dragon_lair] title {"text":"2","color":"light_purple"}
+execute if score $rr dke.raid matches 1 if score $rt dke.raid matches 20 run title @a[predicate=dke:dragon_lair] title {"text":"1","color":"light_purple"}
 # Ultimate v172: sin mobs ni cola: se libera el warden/wither quieto; la oleada acaba cuando tambien muere el jefe / ejecutor: servidor / forzar: function dke:raid/run
 execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 if score $rq dke.raid matches 0 if entity @e[tag=dke.rbf,limit=1] run function dke:raid/bs_free
 execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 if score $rq dke.raid matches 0 unless entity @e[tag=dke.rboss,limit=1] run function dke:raid/cleared

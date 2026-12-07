@@ -37,10 +37,12 @@ execute store result entity @s Pos[2] double 0.001 run scoreboard players get $d
 scoreboard players operation $m dke.ebx = $t dke.ebl
 scoreboard players set $c4 dke.ebx 4
 scoreboard players operation $m dke.ebx %= $c4 dke.ebx
-execute if score $m dke.ebx matches 0 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:0f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[6f,6f,6f],translation:[0f,0f,0f]}}
-execute if score $m dke.ebx matches 1 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:1.5708f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[6f,6f,6f],translation:[0f,0f,0f]}}
-execute if score $m dke.ebx matches 2 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:3.1416f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[6f,6f,6f],translation:[0f,0f,0f]}}
-execute if score $m dke.ebx matches 3 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:4.7124f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[6f,6f,6f],translation:[0f,0f,0f]}}
+execute if score $m dke.ebx matches 0 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:0f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[8.4375f,8.4375f,8.4375f],translation:[0f,0f,0f]}}
+execute if score $m dke.ebx matches 1 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:1.5708f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[8.4375f,8.4375f,8.4375f],translation:[0f,0f,0f]}}
+execute if score $m dke.ebx matches 2 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:3.1416f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[8.4375f,8.4375f,8.4375f],translation:[0f,0f,0f]}}
+execute if score $m dke.ebx matches 3 run data merge entity @s {start_interpolation:0,interpolation_duration:1,transformation:{left_rotation:{angle:4.7124f,axis:[1f,0f,0f]},right_rotation:{angle:1.5708f,axis:[0f,1f,0f]},scale:[8.4375f,8.4375f,8.4375f],translation:[0f,0f,0f]}}
 execute at @s run particle minecraft:portal ~ ~ ~ 1 1 1 0.6 6 force @a[distance=..128]
 execute at @s run particle minecraft:reverse_portal ~ ~ ~ 0.4 0.4 0.4 0.02 4 force @a[distance=..128]
 execute if score $m dke.ebx matches 0 at @s run playsound minecraft:entity.player.attack.sweep hostile @a[distance=..64] ~ ~ ~ 1.6 0.5
+# DPB mod 1.0: ultimo tick del vuelo: el hacha baja de golpe a C con la misma pose que el hacha clavada (cabeza hundida en el suelo); en 160 se cambia por la clavada sin salto / ejecutor: item_display dke.ebl.ath / forzar: /function dke:force/ender_blade
+execute if score $t dke.ebl matches 159.. run function dke:ebl/ath_land

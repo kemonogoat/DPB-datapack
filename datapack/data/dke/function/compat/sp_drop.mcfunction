@@ -26,5 +26,5 @@ execute in minecraft:the_end positioned 0 64 0 run summon minecraft:marker ~ ~ ~
 execute in minecraft:the_end positioned 0 64 0 run summon minecraft:marker ~ ~ ~ {Tags:["dke.stb2"]}
 execute in minecraft:the_end positioned 0 64 0 run summon minecraft:marker ~ ~ ~ {Tags:["dke.stb2"]}
 execute in minecraft:the_end run spreadplayers 0 0 5 42 false @e[type=minecraft:marker,tag=dke.stb2]
-execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.stb2] at @s unless entity @a[distance=..6,limit=1] run summon minecraft:lightning_bolt ~ ~ ~
+execute in minecraft:the_end as @e[type=minecraft:marker,tag=dke.stb2] at @s unless entity @a[distance=..6,limit=1] positioned over motion_blocking run function dke:compat/neon_bolt
 kill @e[type=minecraft:marker,tag=dke.stb2]

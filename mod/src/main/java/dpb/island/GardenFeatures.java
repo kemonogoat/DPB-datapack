@@ -77,14 +77,6 @@ final class GardenFeatures {
         return g;
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    private static BlockState withShape(BlockState s, String value) {
-        Property p = s.getBlock().getStateDefinition().getProperty("shape");
-        if (p == null) return s;
-        for (Object v : p.getPossibleValues()) if (p.getName((Comparable) v).equals(value)) return s.setValue(p, (Comparable) v);
-        return s;
-    }
-
     // ============================================================================================ camino
 
     /**
@@ -451,18 +443,6 @@ final class GardenFeatures {
             }
         }
         set(l, p.set(topX, topY - 1, topZ), zone.log());
-        if (zone.hanging() == null) return;
-        for (int k = 0; k < 6; k++) {
-            int hx = topX + r.nextInt(2 * ri + 1) - ri, hz = topZ + r.nextInt(2 * ri + 1) - ri;
-            int y = topY - 1;
-            while (y > topY - 3 && !l.getBlockState(p.set(hx, y, hz)).isAir()) y--;
-            if (!l.getBlockState(p.set(hx, y + 1, hz)).is(zone.leaves().getBlock())) continue;
-            int len = 1 + r.nextInt(2);
-            for (int i = 0; i < len; i++) {
-                if (!l.getBlockState(p.set(hx, y - i, hz)).isAir()) break;
-                set(l, p, withShape(zone.hanging(), i == len - 1 ? "bottom" : (i == 0 ? "top" : "middle")));
-            }
-        }
     }
 
     // ============================================================================================ cristales
@@ -540,39 +520,6 @@ final class GardenFeatures {
             }
             if (r.nextBoolean()) crystalCluster(l, new BlockPos(cx, cy, cz), r, pal, 0.8);
             else tree(l, new BlockPos(cx, cy + 1, cz), zone, r);
-        }
-    }
-
-    // ============================================================================================ raices
-
-    /** Raices colgando bajo el borde de la isla (radio 95-135) con la madera de las zonas. */
-    static void roots(ServerLevel l, RandomSource r) {
-        Palette pal = Palette.get();
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < 50; i++) {
-            double a = r.nextDouble() * Math.PI * 2, rad = 95 + r.nextDouble() * 40;
-            int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
-            int y = 1;
-            while (y < 77 && l.getBlockState(p.set(x, y, z)).isAir()) y++;
-            if (y >= 77 || !l.getBlockState(p).is(Blocks.END_STONE)) continue;
-            BlockState log = pal.zoneAt(x, z, r).log();
-            int len = 6 + r.nextInt(10), thick = 3 + r.nextInt(3);
-            int cx = x, cy = y - 1, cz = z;
-            for (int k = 0; k < len; k++) {
-                if (!l.getBlockState(p.set(cx, cy, cz)).isAir()) break;
-                set(l, p, log);
-                if (k < thick) {
-                    for (int[] o : new int[][]{{1, 0}, {0, 1}})
-                        if (l.getBlockState(p.set(cx + o[0], cy, cz + o[1])).isAir()) set(l, p, log);
-                }
-                int dir = r.nextInt(16);
-                if (dir == 0) cx++;
-                else if (dir == 1) cx--;
-                else if (dir == 2) cz++;
-                else if (dir == 3) cz--;
-                else cy--;
-            }
-            if (l.getBlockState(p.set(cx, cy, cz)).isAir()) set(l, p, Blocks.HANGING_ROOTS.defaultBlockState());
         }
     }
 

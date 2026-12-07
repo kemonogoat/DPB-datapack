@@ -1,3 +1,5 @@
+# DPB mod 1.0: fin del descanso ($rr) / ejecutor: servidor / forzar: function dke:raid/next
+scoreboard players set $rr dke.raid 0
 # Empieza la oleada $rw+1 (7). 3 grupos en 3 de los 4 puntos cardinales (el cuarto queda libre, al azar)
 scoreboard players add $rw dke.raid 1
 # DPB mod 1.0: el jardin se deteriora con cada oleada (grietas, plantas quemadas; lava morada desde la 5) (Java: dpb.island.Garden.damage) / ejecutor: servidor / forzar: /dpbhook island damage <1..7>

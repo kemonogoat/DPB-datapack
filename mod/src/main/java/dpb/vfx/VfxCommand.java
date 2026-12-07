@@ -41,6 +41,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx snowfall <entidades> <vida>         (3.1.0) nevada suave que cae debajo de la entidad
  * /dpbvfx firering <centro> <radio> <alto> <color> <vida>   (DPB 1.0) muro de llamas estiradas alrededor del centro (anillo de
  *     fuego de Set of Fools); mandarlo cada segundo con vida algo mayor lo mantiene encendido y al dejar de mandarlo se apaga
+ * /dpbvfx spin <entidades> <disk|wheel> <radio> <color> <vida>   (DPB 1.0) aro brillante que gira con la entidad, estelas y chispas
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
@@ -205,6 +206,20 @@ public final class VfxCommand {
                     return send(c, a.add(b).scale(0.5), new VfxPayload(VfxPayload.FRAME, 0, Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z),
                             Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z), col(c), 0f, IntegerArgumentType.getInteger(c, "life"), 0, 0, 0f, ""), false);
                 }))))))
+            // aro giratorio pegado a la entidad: disk = disco horizontal (sierra), wheel = rueda vertical en su rumbo; chispas y estelas
+            .then(Commands.literal("spin").then(Commands.argument("targets", EntityArgument.entities()).then(Commands.argument("mode", StringArgumentType.word())
+                .then(f("radius").then(color().then(i("life").executes(c -> {
+                    int mode = "wheel".equals(StringArgumentType.getString(c, "mode")) ? 1 : 0;
+                    for (Entity t : EntityArgument.getEntities(c, "targets"))
+                        SpinTracker.put(t, mode, FloatArgumentType.getFloat(c, "radius"), col(c), IntegerArgumentType.getInteger(c, "life"));
+                    return 1;
+                })))))))
+            // rayo de neon: zigzag con ramas desde "height" bloques sobre pos hasta pos, parpadea y deja destello en el suelo
+            .then(Commands.literal("bolt").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("height").executes(c -> {
+                Vec3 a = Vec3Argument.getVec3(c, "pos");
+                return send(c, a, new VfxPayload(VfxPayload.BOLT, 0, a.x, a.y, a.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "height"), 14,
+                        c.getSource().getLevel().getRandom().nextInt(1 << 30), 0, 0f, ""), false);
+            })))))
             // Ender Grid: red de lineas cada 5 bloques (desfase o1/o2, variante 1 = girada 45) quieta arriba "hold" ticks y cayendo "fall"
             .then(Commands.literal("grid").then(Commands.argument("offset", Vec3Argument.vec3(false)).then(f("floor").then(i("variant").then(i("hold").then(i("fall")
                 .then(color().executes(c -> {
@@ -228,6 +243,12 @@ public final class VfxCommand {
                 Entity t = EntityArgument.getEntity(c, "target");
                 PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), new VfxPayload(VfxPayload.CINEMA, t.getId(), 0, 0, 0, 0, 0, 0, 0,
                         0f, IntegerArgumentType.getInteger(c, "ticks"), 0, 0));
+                return 1;
+            }))))
+            // apaga con fade un tema en bucle (tex = ruta del sonido dke, p. ej. music.sof_r13) en "ticks" ticks, a todo el End
+            .then(Commands.literal("musicfade").then(Commands.argument("sound", StringArgumentType.word()).then(i("ticks").executes(c -> {
+                PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.MUSIC_FADE, 0, 0, 0, 0, 0, 0, 0, 0,
+                        0f, IntegerArgumentType.getInteger(c, "ticks"), 0, 0f, 0f, StringArgumentType.getString(c, "sound")));
                 return 1;
             }))))
             // jaula de la Chaos Prison: cubo de medio lado "half" centrado "lift" bloques sobre la entidad, girando "spin" grados/tick (life 0 = quitar)

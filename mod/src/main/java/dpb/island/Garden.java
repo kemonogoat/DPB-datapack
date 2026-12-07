@@ -267,7 +267,10 @@ public final class Garden {
                 return;
             }
             p.setY(top + 1);
-            if (roll >= 100 && roll < 300 && l.getBlockState(p).isAir()) l.setBlock(p, GardenFeatures.plantAt(x, z, rnd), 2 | 16);
+            if (roll >= 100 && roll < 300 && l.getBlockState(p).isAir()) {
+                BlockState pl = GardenFeatures.plantAt(x, z, rnd);
+                if (pl.canSurvive(l, p)) l.setBlock(p, pl, 2 | 16);
+            }
         }
 
         private boolean nearLight(int x, int z) {
@@ -316,6 +319,7 @@ public final class Garden {
                     l.setBlock(p, inGround ? stone : air, 2 | 16);
                 }
             }
+            if (fx) fillPit(l, x, z);
             if (fx && changed) {
                 int k = rnd.nextInt(8);
                 if (k == 0) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRASS_BLOCK.defaultBlockState()), x + .5, top + .1, z + .5, 4, .3, .1, .3, 0);
@@ -323,9 +327,54 @@ public final class Garden {
             }
         }
 
-        /** Parte del jardin destrozada en este nivel: poco en las primeras oleadas, casi todo al ganar la raid. */
+        /**
+         * Chaos Prison: rellena de end stone los hoyos sueltos de la arena (explosiones, estanques, columnas que quedaron
+         * bajas): si el suelo esta por debajo de la mediana de 8 puntos a 2 bloques, sube hasta ella.
+         */
+        private void fillPit(ServerLevel l, int x, int z) {
+            if (x * x + z * z > Mth.square(IslandLayout.GARDEN_RADIUS - 2)) return;
+            for (var sp : Pillars.spikes(l))
+                if (Mth.square(x - sp.getCenterX()) + Mth.square(z - sp.getCenterZ()) < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 3)) return;
+            if (x > ArrivalPlatform.stairEndX() - 4 && Math.abs(z) < 7) return;
+            int g = IslandLayout.groundY(l, x, z, 140);
+            if (g == Integer.MIN_VALUE) return;
+            int[] h = new int[8];
+            int n = 0;
+            for (int k = 0; k < 8; k++) {
+                int gx = x + (int) Math.round(Math.cos(k * Math.PI / 4) * 2), gz = z + (int) Math.round(Math.sin(k * Math.PI / 4) * 2);
+                int v = IslandLayout.groundY(l, gx, gz, 140);
+                if (v != Integer.MIN_VALUE) h[n++] = v;
+            }
+            if (n < 6) return;
+            java.util.Arrays.sort(h, 0, n);
+            int med = h[n / 2];
+            if (g >= med) return;
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
+            BlockState stone = Blocks.END_STONE.defaultBlockState();
+            for (int y = g + 1; y <= med; y++) {
+                BlockState c = l.getBlockState(p.setY(y));
+                if (c.isAir() || IslandLayout.isSoft(c)) l.setBlock(p, stone, 2 | 16);
+            }
+        }
+
+        /** Fraccion del jardin destrozada en cada nivel (oleada 2..7 y victoria): crece igual de oleada en oleada. */
+        private static final double[] RUINED = {0, 0.10, 0.22, 0.34, 0.47, 0.60, 0.74, 0.93};
+        private double thr = Double.NaN;
+
+        /** Umbral de ruinValue que deja destrozada la fraccion RUINED[level] del jardin (cuantil de una muestra fija). */
         private double threshold() {
-            return Math.pow(level / 7.0, 1.3) * 1.1;
+            if (Double.isNaN(thr)) {
+                RandomSource r = RandomSource.create(0x5EEDL);
+                double[] v = new double[1500];
+                for (int i = 0; i < v.length; i++) {
+                    double a = r.nextDouble() * Math.PI * 2, rad = Math.sqrt(r.nextDouble()) * IslandLayout.GARDEN_RADIUS;
+                    v[i] = ruinValue(Mth.floor(Math.cos(a) * rad), Mth.floor(Math.sin(a) * rad));
+                }
+                java.util.Arrays.sort(v);
+                double f = RUINED[level];
+                thr = f >= 0.999 ? 2 : v[(int) (f * (v.length - 1))] + 0.13 * f;
+            }
+            return thr;
         }
 
         /** 0..1 fijo por mundo: lo bajo se destroza antes; asi el dano crece en manchas de una oleada a otra. */
@@ -514,9 +563,8 @@ public final class Garden {
                 }
                 case 3 -> GardenFeatures.trees(l, d, rnd);
                 case 4 -> GardenFeatures.crystals(l, d, rnd);
-                case 5 -> GardenFeatures.roots(l, rnd);
-                case 6 -> { if (first) GardenFeatures.islets(l); }
-                case 7 -> {
+                case 5 -> { if (first) GardenFeatures.islets(l); }
+                case 6 -> {
                     GardenFeatures.animals(l, d, rnd);
                     GardenFeatures.fish(l, d);
                 }
