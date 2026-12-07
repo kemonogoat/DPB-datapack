@@ -5,3 +5,5 @@ execute as @e[type=minecraft:block_display,tag=dke.si.e] at @s run particle mine
 stopsound @a music dke:music.si_p1
 stopsound @a music dke:music.si_p2
 function dke:si/finish
+# DPB mod 1.0.2: la camara cinematografica vuelve ya a cada jugador / forzar: function dke:si/skip
+dpbvfx cinestop @a

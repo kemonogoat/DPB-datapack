@@ -13,10 +13,11 @@ public final class DpbBlocks {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Dpb.MODID);
 
     /** Lava morada de las grietas del jardin destrozado: quieta, brilla y prende fuego morado al pisarla. */
-    public static final DeferredBlock<PurpleLavaBlock> PURPLE_LAVA = BLOCKS.register("purple_lava", () -> new PurpleLavaBlock(
-            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 13).strength(-1f, 3600000f)
-                    .noLootTable().sound(SoundType.SCULK).pushReaction(PushReaction.BLOCK).emissiveRendering((s, l, p) -> true)
-                    .hasPostProcess((s, l, p) -> true).isValidSpawn((s, l, p, t) -> false)));
+    /** 1.0.2g: ahora es el bloque del fluido DpbFluids.PURPLE_LAVA (fluye, se puede reemplazar, sin colision). */
+    public static final DeferredBlock<PurpleLavaBlock> PURPLE_LAVA = BLOCKS.register("purple_lava", () -> new PurpleLavaBlock(DpbFluids.PURPLE_LAVA.get(),
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).lightLevel(s -> 13).strength(100f).replaceable().noCollission()
+                    .noLootTable().liquid().pushReaction(PushReaction.DESTROY).randomTicks()
+                    .sound(SoundType.EMPTY).isValidSpawn((s, l, p, t) -> false)));
 
     private DpbBlocks() {}
 }

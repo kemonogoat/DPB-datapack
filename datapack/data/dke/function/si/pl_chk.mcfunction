@@ -3,6 +3,8 @@ scoreboard players set $pc dke.si 0
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run function dke:si/pl_off
 execute if score $p1s dke.compat matches 1.. run return run function dke:si/pl_off
 execute unless score $init dke.isl matches 4 run return 0
+# DPB mod 1.0.2g: tras matar al dragon de verdad ($dead 1) no vuelven las perlas: se revive con 4 cristales del End en esos mismos sitios (si/cr_chk)
+execute if score $dead dke.si matches 1 run return run function dke:si/cr_chk
 execute if entity @e[type=minecraft:item_display,tag=dke.si.pl,limit=1] run return 0
 execute in minecraft:the_end unless loaded 0 64 0 run return 0
 execute in minecraft:the_end unless entity @a[x=0,y=64,z=0,distance=..160,gamemode=!spectator,limit=1] run return 0

@@ -21,3 +21,6 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.p1pre,limit=1] at @s run funct
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,scores={dke.phase=1},limit=1] at @s run particle minecraft:reverse_portal ~ ~ ~ 3 1 3 1 200 force @a[distance=..200]
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,scores={dke.phase=1},limit=1] at @s run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 8 0.8 0.6
 kill @e[type=minecraft:marker,tag=dke.p1tgt]
+# DPB mod 1.0.2g: la prision estalla: onda expansiva de anillos y golpe de camara / ejecutor: servidor (p1s/s3, t233) / forzar: function dke:force/cp_intro
+execute at @e[type=minecraft:marker,tag=dke.p1gw,limit=1] run dpbvfx shockwave ~ ~ ~ 240 0 70
+dpbvfx shake 0.7 26 fade

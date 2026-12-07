@@ -57,9 +57,12 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onNaturalSpawn);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEffect);
+        NeoForge.EVENT_BUS.addListener(dpb.ai.dragon.FinalRoar::onFall);   // 1.0.2g: sin dano de caida tras el empujon del Final Roar
+        dpb.block.DpbFluids.TYPES.register(modBus);   // 1.0.2g: lava morada como fluido
+        dpb.block.DpbFluids.FLUIDS.register(modBus);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); }
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); }
     }
 
     // ============================================================================================ comandos y red

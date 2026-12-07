@@ -21,7 +21,7 @@ public final class ArrivalPlatform {
     /** Bloque del suelo de la plataforma: los pies quedan en y90. */
     public static final int FLOOR_Y = 89;
     /** Cambiar al rehacer el diseno: los mundos con una llegada vieja la reconstruyen al entrar. */
-    static final int VERSION = 2;
+    static final int VERSION = 3;   // 1.0.2g: escalera con panza maciza y pilares de soporte
     private static final int HALF = 4;
     /** La escalera y la limpieza no pasan de aqui: el pilar del este (x 64, radio 10) queda fuera. */
     private static final int MIN_X = 80;
@@ -68,6 +68,9 @@ public final class ArrivalPlatform {
             end.setBlock(p.set(X + c[0], FLOOR_Y + 3, c[1]), Blocks.END_ROD.defaultBlockState(), 2);
         }
 
+        // 1.0.2g: pilares de soporte en las esquinas de la plataforma
+        for (int[] c : new int[][]{{HALF, HALF}, {HALF, -HALF}, {-HALF, HALF}, {-HALF, -HALF}}) support(end, X + c[0], FLOOR_Y - 2, c[1]);
+
         // ---- escalera: superficie a (FLOOR_Y + 1) - i/2 en el paso i; para al llegar al suelo de la isla
         int endX = MIN_X;
         for (int i = 0; ; i++) {
@@ -78,9 +81,12 @@ public final class ArrivalPlatform {
             boolean half = (halfSteps & 1) == 1;
             int y = half ? halfSteps / 2 : halfSteps / 2 - 1; // losa en y (sup. y+0.5) o bloque en y (sup. y+1)
             boolean lamp = i % 8 == 4;
+            // 1.0.2g: panza maciza bajo cada paso hasta (superficie - 3): de lado se ve una rampa escalonada lisa, sin "dientes"
+            int bottom = halfSteps / 2 - 3;
+            if (i % 8 == 4) for (int dz = -2; dz <= 2; dz += 4) support(end, x, bottom - 1, dz);
             for (int dz = -2; dz <= 2; dz++) {
                 end.setBlock(p.set(x, y, dz), half ? slab : floor, 2);
-                if (!half) end.setBlock(p.set(x, y - 1, dz), under, 2);
+                for (int yy = y - 1; yy >= bottom; yy--) end.setBlock(p.set(x, yy, dz), yy == bottom ? under : floor, 2);
                 for (int h = 1; h <= 4; h++) {
                     BlockState s = end.getBlockState(p.set(x, y + h, dz));
                     if (!s.isAir() && (IslandLayout.isSoft(s) || IslandLayout.isGround(s))) end.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
@@ -101,6 +107,22 @@ public final class ArrivalPlatform {
         d.arrival = VERSION;
         d.stairEndX = endX;
         d.setDirty();
+    }
+
+    /**
+     * 1.0.2g: pilar de soporte desde "top" hacia abajo hasta el suelo de la isla (end stone, columna de purpur y base de
+     * ladrillo); si debajo solo hay vacio en 70 bloques no se pone.
+     */
+    private static void support(ServerLevel end, int x, int top, int z) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int y = top, min = Math.max(end.getMinBuildHeight() + 1, top - 70);
+        while (y > min && end.getBlockState(p.set(x, y, z)).isAir()) y--;
+        if (y <= min || isStair(end.getBlockState(p.set(x, y, z)))) return;
+        BlockState col = Blocks.PURPUR_PILLAR.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int yy = y + 1; yy <= top; yy++) {
+            boolean cap = yy == top || yy <= y + 1;
+            end.setBlock(p.set(x, yy, z), cap ? Blocks.END_STONE_BRICKS.defaultBlockState() : col, 2);
+        }
     }
 
     /** Quita llegadas anteriores (plataformas y puentes de versiones viejas) sin tocar el end stone de la isla. */

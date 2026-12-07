@@ -106,7 +106,7 @@ public final class Pillars {
         int v = variant(s);
         String type = calm ? "initial" : (random.nextFloat() < 0.2f ? "guarded" : "broken");
         long seed = level instanceof WorldGenLevel w ? w.getSeed() : level.getLevel().getSeed();
-        Rotation rot = Rotation.getRandom(RandomSource.create(seed ^ s.getCenterX() ^ s.getCenterZ()));
+        Rotation rot = calm ? Rotation.getRandom(RandomSource.create(seed ^ s.getCenterX() ^ s.getCenterZ())) : outward(s);
         BlockPos top = new BlockPos(s.getCenterX(), TOP_Y, s.getCenterZ());
         if (!template(level, random, top, rot, "pillar_" + type + "_" + v)) return;
         template(level, random, top.below(BOTTOM_OFFSET), rot, "pillar_bottom_" + v);
@@ -120,6 +120,21 @@ public final class Pillars {
             level.addFreshEntity(c);
             level.setBlock(new BlockPos(s.getCenterX(), cy - 1, s.getCenterZ()), Blocks.BEDROCK.defaultBlockState(), 3);
         }
+    }
+
+    /**
+     * 1.0.2g: giro de los pilares rotos/con jaula: en todas las piezas de YUNG la punta rota se inclina hacia +X;
+     * se elige el giro que la deja mirando hacia fuera del centro (como si la explosion viniera de dentro).
+     */
+    private static Rotation outward(EndSpike s) {
+        Rotation best = Rotation.NONE;
+        double bestDot = -1e9;
+        for (Rotation r : Rotation.values()) {
+            BlockPos t = StructureTemplate.transform(new BlockPos(1, 0, 0), net.minecraft.world.level.block.Mirror.NONE, r, BlockPos.ZERO);
+            double dot = t.getX() * s.getCenterX() + t.getZ() * s.getCenterZ();
+            if (dot > bestDot) { bestDot = dot; best = r; }
+        }
+        return best;
     }
 
     private static boolean template(ServerLevelAccessor level, RandomSource random, BlockPos center, Rotation rot, String name) {
@@ -183,6 +198,99 @@ public final class Pillars {
         protected StructureProcessorType<?> getType() {
             return StructureProcessorType.NOP; // no se guarda en disco: solo hace falta para colocar
         }
+    }
+
+    // ============================================================================================ 1.0.2g: torres destrozadas
+
+    private static final java.util.ArrayDeque<EndSpike> WRECK = new java.util.ArrayDeque<>();
+
+    /** Pone en cola las 10 torres para destrozarlas (una por tick, {@link #wreckTick}). */
+    public static void wreckAll(ServerLevel end) {
+        WRECK.clear();
+        WRECK.addAll(spikes(end));
+    }
+
+    /** Llamado cada tick (Garden.tick): destroza la siguiente torre de la cola. */
+    public static void wreckTick(ServerLevel end) {
+        EndSpike s = WRECK.poll();
+        if (s != null) wreck(end, s);
+    }
+
+    /**
+     * Torre destrozada tras la muerte del dragon: la punta cortada a distinta altura, 6-10 mordiscos grandes por los lados,
+     * 4-7 pedazos arrancados que quedan flotando alrededor (hacia fuera y arriba) y casi la mitad de la obsidiana pasa a
+     * obsidiana llorosa. Solo toca material de torre por encima del suelo.
+     */
+    private static void wreck(ServerLevel l, EndSpike s) {
+        int cx = s.getCenterX(), cz = s.getCenterZ(), gy = IslandLayout.PILLAR_GROUND_Y, R = 10;
+        l.getChunk(new BlockPos(cx, 0, cz));
+        RandomSource r = RandomSource.create(l.getSeed() ^ (cx * 31L + cz) ^ l.getGameTime());
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState air = Blocks.AIR.defaultBlockState();
+        int top = gy;
+        for (int dx = -R; dx <= R; dx++) for (int dz = -R; dz <= R; dz++)
+            for (int y = 200; y > top; y--) if (isPillarJunk(l.getBlockState(p.set(cx + dx, y, cz + dz)))) { top = y; break; }
+        if (top <= gy + 4) return;
+        int h = top - gy;
+        double ol = Math.max(1, Math.sqrt(cx * cx + cz * cz)), ox = cx / ol, oz = cz / ol;
+        // 1) punta cortada
+        int cut = top - (int) (h * (0.15 + r.nextFloat() * 0.25));
+        for (int dx = -R; dx <= R; dx++) for (int dz = -R; dz <= R; dz++)
+            for (int y = cut; y <= top + 2; y++) if (isPillarJunk(l.getBlockState(p.set(cx + dx, y, cz + dz)))) l.setBlock(p, air, 2 | 16);
+        top = cut - 1;
+        h = top - gy;
+        // 2) pedazos que se arrancan y quedan flotando (antes de los mordiscos, para que haya material)
+        int chunks = 4 + r.nextInt(4);
+        for (int k = 0; k < chunks; k++) {
+            double a = r.nextDouble() * Math.PI * 2;
+            int sy = gy + 6 + r.nextInt(Math.max(1, h - 6));
+            int sx = cx + (int) Math.round(Math.cos(a) * 3.5), sz = cz + (int) Math.round(Math.sin(a) * 3.5);
+            float rad = 1.5f + r.nextFloat() * 1.3f;
+            double dirx = Math.cos(a) * 0.6 + ox * 0.4, dirz = Math.sin(a) * 0.6 + oz * 0.4;
+            int mx = (int) Math.round(dirx * (4 + r.nextInt(6))), my = 3 + r.nextInt(10), mz = (int) Math.round(dirz * (4 + r.nextInt(6)));
+            java.util.List<BlockPos> from = new java.util.ArrayList<>();
+            java.util.List<BlockState> st = new java.util.ArrayList<>();
+            int ri = (int) Math.ceil(rad);
+            for (int dx = -ri; dx <= ri; dx++) for (int dy = -ri; dy <= ri; dy++) for (int dz = -ri; dz <= ri; dz++) {
+                if (dx * dx + dy * dy + dz * dz > rad * rad) continue;
+                BlockPos bp = new BlockPos(sx + dx, sy + dy, sz + dz);
+                BlockState b = l.getBlockState(bp);
+                if (bp.getY() <= gy || !isPillarJunk(b) || b.is(Blocks.BEDROCK)) continue;
+                from.add(bp); st.add(b);
+            }
+            for (BlockPos bp : from) l.setBlock(bp, air, 2 | 16);
+            for (int i = 0; i < from.size(); i++) {
+                BlockPos to = from.get(i).offset(mx, my, mz);
+                if (l.getBlockState(to).isAir()) l.setBlock(to, r.nextFloat() < 0.5f ? Blocks.CRYING_OBSIDIAN.defaultBlockState() : st.get(i), 2 | 16);
+            }
+        }
+        // 3) mordiscos por los lados
+        int bites = 6 + r.nextInt(5);
+        for (int k = 0; k < bites; k++) {
+            double a = r.nextDouble() * Math.PI * 2;
+            int sy = gy + 3 + r.nextInt(Math.max(1, h - 2));
+            double rad = 2 + r.nextDouble() * 2;
+            int sx = cx + (int) Math.round(Math.cos(a) * 4), sz = cz + (int) Math.round(Math.sin(a) * 4);
+            int ri = (int) Math.ceil(rad);
+            for (int dx = -ri; dx <= ri; dx++) for (int dy = -ri; dy <= ri; dy++) for (int dz = -ri; dz <= ri; dz++) {
+                if (dx * dx + dy * dy * 0.6 + dz * dz > rad * rad) continue;
+                p.set(sx + dx, sy + dy, sz + dz);
+                if (p.getY() <= gy + 1) continue;
+                BlockState b = l.getBlockState(p);
+                if (isPillarJunk(b) && !b.is(Blocks.BEDROCK)) l.setBlock(p, air, 2 | 16);
+            }
+        }
+        // 4) obsidiana llorosa por todas partes (y algun hueco suelto)
+        for (int dx = -R; dx <= R; dx++) for (int dz = -R; dz <= R; dz++)
+            for (int y = gy + 1; y <= top; y++) {
+                BlockState b = l.getBlockState(p.set(cx + dx, y, cz + dz));
+                if (!b.is(Blocks.OBSIDIAN)) continue;
+                float f = r.nextFloat();
+                if (f < 0.45f) l.setBlock(p, Blocks.CRYING_OBSIDIAN.defaultBlockState(), 2 | 16);
+                else if (f < 0.52f && y > gy + 3) l.setBlock(p, air, 2 | 16);
+            }
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.EXPLOSION_EMITTER, cx + .5, gy + h * 0.6, cz + .5, 2, 2, h * 0.3, 2, 0);
+        l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, cx + .5, gy + h * 0.5, cz + .5, 120, 3, h * 0.3, 3, 0.3);
     }
 
     // ============================================================================================ limpiar

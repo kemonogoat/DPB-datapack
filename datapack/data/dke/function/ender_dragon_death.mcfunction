@@ -1,9 +1,12 @@
 # v309: muerte definitiva del dragon (tras el Final Roar). Esta funcion se ejecuta al EMPEZAR la animacion de muerte (el dragon moribundo ya no cuenta como @e); final_broken_soul suena cuando esa animacion termina (200 ticks = 10 s)
 schedule function dke:compat/final_broken_play 200t replace
-# Ultimate v163: al terminar la animacion de muerte vuelven el pasto, las flores y el estanque (sin animales)
-schedule function dke:isl/green 200t replace
+# DPB mod 1.0.2g: mientras la camara enfoca al dragon moribundo el jardin vuelve deprisa (green_fast) y las torres quedan totalmente destrozadas (wreck); al disolverse el fogonazo ya esta todo / ejecutor: servidor / forzar: /dpbhook island green_fast y /dpbhook island wreck
+dpbhook island green_fast
+dpbhook island wreck
 # Ultimate v165: al morir el dragon se apaga la proteccion de caida (vuelve con la siguiente pelea)
 scoreboard players set $fpo dke.isl 1
+# DPB mod 1.0.2g: dragon muerto de verdad: la isla se queda sin perlas; se revive con 4 cristales del End (si/cr_chk)
+scoreboard players set $dead dke.si 1
 function dke:compat/perch_lower
 scoreboard players set $$dke.global dke.alive 0
 kill @e[tag=dke.requires_dragon]

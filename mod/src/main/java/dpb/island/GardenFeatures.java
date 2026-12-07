@@ -289,8 +289,8 @@ final class GardenFeatures {
 
     static void pickDecor(ServerLevel l, IslandData d, RandomSource r, LongArrayList water) {
         d.decor.clear();
-        int lamps = 0, benches = 0;
-        for (int t = 0; t < 200 && (lamps < 8 || benches < 10); t++) {
+        int lamps = 0;
+        for (int t = 0; t < 200 && lamps < 8; t++) {   // 1.0.2: sin bancos, solo farolas
             double a = r.nextDouble() * Math.PI * 2, rad = 16 + r.nextDouble() * 44;
             int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
             if (blocked(l, d, x, z, 2) || nearWater(water, x, z, 3)) continue;
@@ -298,16 +298,9 @@ final class GardenFeatures {
             if (g == Integer.MIN_VALUE) continue;
             BlockPos pos = new BlockPos(x, g + 1, z);
             if (tooClose(d, pos)) continue;
-            if (lamps < 8 && (benches >= 10 || r.nextBoolean())) {
-                if (!fits(l, pos, 0, 4)) continue;
-                d.decor.add(new IslandData.Decor(IslandData.Decor.LAMP, pos));
-                lamps++;
-            } else {
-                int kind = IslandData.Decor.BENCH_N + r.nextInt(4);
-                if (!benchFits(l, pos, kind)) continue;
-                d.decor.add(new IslandData.Decor(kind, pos));
-                benches++;
-            }
+            if (!fits(l, pos, 0, 4)) continue;
+            d.decor.add(new IslandData.Decor(IslandData.Decor.LAMP, pos));
+            lamps++;
         }
         d.setDirty();
     }
@@ -335,19 +328,6 @@ final class GardenFeatures {
         return true;
     }
 
-    private static Direction benchAxis(int kind) {
-        return kind == IslandData.Decor.BENCH_N || kind == IslandData.Decor.BENCH_S ? Direction.EAST : Direction.SOUTH;
-    }
-
-    private static boolean benchFits(ServerLevel l, BlockPos p, int kind) {
-        Direction along = benchAxis(kind);
-        for (int i = -1; i <= 2; i++) {
-            BlockPos q = p.relative(along, i);
-            if (!open(l, q) || !Palette.get().isGardenGround(l.getBlockState(q.below()))) return false;
-        }
-        return true;
-    }
-
     /** Farola: base de muro de piedra, poste y farol arriba. */
     private static void lamp(ServerLevel l, BlockPos p, int post) {
         Palette pal = Palette.get();
@@ -362,23 +342,8 @@ final class GardenFeatures {
         Palette pal = Palette.get();
         BlockPos p = d.pos();
         if (!pal.isGardenGround(l.getBlockState(p.below()))) return; // el suelo cambio: no se pone
-        if (d.kind() == IslandData.Decor.LAMP) {
-            lamp(l, p, 3);
-            return;
-        }
-        Direction along = benchAxis(d.kind());
-        Direction facing = switch (d.kind()) {
-            case IslandData.Decor.BENCH_N -> Direction.NORTH;
-            case IslandData.Decor.BENCH_S -> Direction.SOUTH;
-            case IslandData.Decor.BENCH_E -> Direction.EAST;
-            default -> Direction.WEST;
-        };
-        BlockState seat = pal.benchStair.hasProperty(StairBlock.FACING) ? pal.benchStair.setValue(StairBlock.FACING, facing) : pal.benchStair;
-        BlockState arm = pal.stoneSlab.hasProperty(SlabBlock.TYPE) ? pal.stoneSlab.setValue(SlabBlock.TYPE, SlabType.BOTTOM) : pal.stoneSlab;
-        set(l, p, seat);
-        set(l, p.relative(along), seat);
-        set(l, p.relative(along, -1), arm);
-        set(l, p.relative(along, 2), arm);
+        // 1.0.2: solo farolas (los bancos guardados de mundos viejos ya no se ponen; isDecorBlock aun los quita)
+        if (d.kind() == IslandData.Decor.LAMP) lamp(l, p, 3);
     }
 
     static boolean isDecorBlock(BlockState s) {

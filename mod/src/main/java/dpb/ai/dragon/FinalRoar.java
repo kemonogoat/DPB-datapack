@@ -38,12 +38,25 @@ import java.util.UUID;
 public final class FinalRoar {
     public static final String TAG = "dke.fr";
     private static final int RISE = 90, ARRIVE = 30;
-    private static final double HOVER = 22, PILLAR_R = 4.0;
+    private static final double HOVER = 57;   // 1.0.2g: 30 bloques mas alto
+    /** 1.0.2g: todo el interior del anillo donde nacen los pilares es el haz que eleva. */
+    private static final double PILLAR_R = RoarSpiral.R0;
+    /** 1.0.2g: si en 1 minuto suspendido nadie lo mata, las espirales vuelven atras (3 s) y la mega explosion: derrota. */
+    private static final int LIMIT = 1200, REWIND = 60;
 
     private static final class State {
         int t;
         Vec3 from;
-        long spiralStart = -1;
+        long spiralStart = -1, rewind = -1;
+        final java.util.List<Meteor> meteors = new java.util.ArrayList<>();
+    }
+
+    /** Meteorito: carga magica (item_display) que cae del cielo con estela de fuego morado. */
+    private static final class Meteor {
+        net.minecraft.world.entity.Display.ItemDisplay e;
+        Vec3 pos, vel;
+        int age;
+        float size = 3;   // 1.0.2g: tamano al azar
     }
 
     private static final Map<UUID, State> STATES = new HashMap<>();
@@ -108,17 +121,147 @@ public final class FinalRoar {
         place(d, tg.add(0, Math.sin(s.t * 0.05) * 0.6, 0), yaw);
         if (s.spiralStart < 0) s.spiralStart = l.getGameTime();
         long st = s.spiralStart;
-        if ((s.t - RISE - ARRIVE) % 40 == 1) {
-            send(l, new VfxPayload(VfxPayload.SPIRAL, 0, tg.x, IslandLayout.CENTER_Y, tg.z, 0, tg.y, 0, 0xD9A6FF, (float) PILLAR_R, 60, (int) st, 0));
-        }
+        int h = s.t - RISE - ARRIVE;
+        if (h == LIMIT) s.rewind = l.getGameTime();
+        if (h % 40 == 1 || h == LIMIT)
+            send(l, new VfxPayload(VfxPayload.SPIRAL, 0, tg.x, IslandLayout.CENTER_Y, tg.z, s.rewind, tg.y, 0, 0xD9A6FF, (float) PILLAR_R, 60, (int) st, 0));
+        if (h >= LIMIT + REWIND) { lose(l, d, s); return; }
         lift(l, d);
-        spiralHits(l, d, st);
+        if (s.rewind < 0) spiralHits(l, d, st);   // al volver atras ya no hacen dano
+        storm(l, s, h);
         if (s.t % 60 == 0) l.playSound(null, d.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 5f, 0.55f);
+        // la explosion de la muerte del dragon suena en bucle y la luz de dentro no se apaga
+        if (h % 170 == 1) for (ServerPlayer p : l.players())
+            l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 2.5f, 0.85f);
+        if (h % 100 == 1) send(l, new VfxPayload(VfxPayload.DEATHRAYS, d.getId(), 0, 0, 0, 0, 0, 0, 0xE9B8FF, 1f, 110, 1, 0));
+        // 1.0.2g: tras el golpe de la llegada la pantalla sigue temblando ligero todo el rato (modo 3 = constante)
+        if (h % 40 == 1) send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 0.3f, 44, 3, 0));
+    }
+
+    /** 1.0.2g: rayos morados neon y meteoritos (cargas magicas con estela de fuego morado) mientras esta suspendido. */
+    private static void storm(ServerLevel l, State s, int h) {
+        var r = l.random;
+        double cy = IslandLayout.CENTER_Y;
+        if (h % 9 == 0) {   // rayo morado
+            double a = r.nextDouble() * Math.PI * 2, rr = 14 + r.nextDouble() * 70;
+            int x = Mth.floor(Math.cos(a) * rr), z = Mth.floor(Math.sin(a) * rr);
+            int y = l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+            if (y > l.getMinBuildHeight() + 2) {
+                send(l, new VfxPayload(VfxPayload.BOLT, 0, x + 0.5, y, z + 0.5, 0, 0, 0, r.nextBoolean() ? 0xC040FF : 0xFF50F0, 90f, 14, r.nextInt(1 << 30), 0, 0f, ""));
+                l.playSound(null, x, y, z, SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 3f, 0.9f + r.nextFloat() * 0.3f);
+            }
+        }
+        // 1.0.2g: meteoritos mas grandes (escala 4..8) a ratos al azar y en cualquier punto de la isla
+        if (r.nextInt(16) == 0 && s.meteors.size() < 10) {   // meteorito
+            double a = r.nextDouble() * Math.PI * 2, rr = 8 + r.nextDouble() * 100;
+            Vec3 hit = new Vec3(Math.cos(a) * rr, cy, Math.sin(a) * rr);
+            Vec3 from = hit.add((r.nextDouble() - 0.5) * 60, 90, (r.nextDouble() - 0.5) * 60);
+            Meteor m = new Meteor();
+            m.size = 4 + r.nextFloat() * 4;
+            m.pos = from; m.vel = hit.subtract(from).normalize().scale(1.4 + r.nextDouble() * 0.8);
+            m.e = EntityType.ITEM_DISPLAY.create(l);
+            if (m.e != null) {
+                var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("illagerinvasion", "magical_fire_charge"));
+                net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+                tag.putString("billboard", "center");
+                tag.putInt("teleport_duration", 1);
+                net.minecraft.nbt.CompoundTag br = new net.minecraft.nbt.CompoundTag(); br.putInt("sky", 15); br.putInt("block", 15);
+                tag.put("brightness", br);
+                net.minecraft.nbt.CompoundTag it = new net.minecraft.nbt.CompoundTag();
+                it.putString("id", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item == net.minecraft.world.item.Items.AIR ? net.minecraft.world.item.Items.FIRE_CHARGE : item).toString());
+                it.putInt("count", 1);
+                tag.put("item", it);
+                net.minecraft.nbt.CompoundTag tr = new net.minecraft.nbt.CompoundTag();
+                tr.put("left_rotation", floats(0, 0, 0, 1)); tr.put("right_rotation", floats(0, 0, 0, 1));
+                tr.put("translation", floats(0, 0, 0)); tr.put("scale", floats(m.size, m.size, m.size));
+                tag.put("transformation", tr);
+                m.e.load(m.e.saveWithoutId(new net.minecraft.nbt.CompoundTag()).merge(tag));
+                m.e.moveTo(from.x, from.y, from.z);
+                m.e.addTag("dke.fr.met");
+                l.addFreshEntity(m.e);
+                s.meteors.add(m);
+            }
+        }
+        for (java.util.Iterator<Meteor> it = s.meteors.iterator(); it.hasNext(); ) {
+            Meteor m = it.next();
+            m.age++;
+            if (m.age == 2) {   // la estela y el aura cuando el cliente ya tiene la entidad
+                send(l, new VfxPayload(VfxPayload.TRAIL, m.e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 0.45f * m.size, 30, 0, 0.3f * m.size));
+                send(l, new VfxPayload(VfxPayload.AURA, m.e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 0.75f * m.size, 200, 0, 0, 0f, "flame_aura"));
+            }
+            m.pos = m.pos.add(m.vel);
+            m.e.teleportTo(m.pos.x, m.pos.y, m.pos.z);
+            net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(m.pos);
+            if (m.age > 200 || (m.age > 3 && !l.getBlockState(bp).isAir()) || m.pos.y < l.getMinBuildHeight()) {
+                meteorHit(l, m.pos, m.size);
+                m.e.discard();
+                it.remove();
+            }
+        }
+    }
+
+    private static net.minecraft.nbt.ListTag floats(float... v) {
+        net.minecraft.nbt.ListTag t = new net.minecraft.nbt.ListTag();
+        for (float f : v) t.add(net.minecraft.nbt.FloatTag.valueOf(f));
+        return t;
+    }
+
+    /** Impacto del meteorito (1.0.2g: onda, alcance y fuego segun su tamano). */
+    private static void meteorHit(ServerLevel l, Vec3 p, float size) {
+        float k = size / 3f;
+        send(l, new VfxPayload(VfxPayload.BLASTWAVE, 0, p.x, p.y + 0.5, p.z, 0, 0, 0, 0xB04CFF, 3.5f * k, 20, 0, 0));
+        l.playSound(null, p.x, p.y, p.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4f, 0.7f);
+        for (ServerPlayer pl : l.players()) {
+            if (pl.isSpectator() || pl.isCreative() || pl.distanceToSqr(p) > 16 * k * k) continue;
+            pl.hurt(l.damageSources().magic(), 6f);
+            Vec3 dir = pl.position().subtract(p).normalize();
+            pl.setDeltaMovement(dir.x * 1.1, 0.6, dir.z * 1.1);
+            pl.hurtMarked = true;
+        }
+        // un poco de fuego magico donde cae (si esta Illager Invasion)
+        var fire = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("illagerinvasion", "magic_fire"));
+        if (fire == net.minecraft.world.level.block.Blocks.AIR) fire = net.minecraft.world.level.block.Blocks.SOUL_FIRE;
+        int fr = Math.max(1, Math.round(k));
+        for (int dx = -fr; dx <= fr; dx++) for (int dz = -fr; dz <= fr; dz++) {
+            if (dx * dx + dz * dz > fr * fr + 1) continue;
+            int x = Mth.floor(p.x) + dx, z = Mth.floor(p.z) + dz;
+            net.minecraft.core.BlockPos top = new net.minecraft.core.BlockPos(x, l.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z), z);
+            if (l.getBlockState(top).isAir() && fire.defaultBlockState().canSurvive(l, top)) l.setBlock(top, fire.defaultBlockState(), 3);
+        }
+    }
+
+    /**
+     * 1.0.2g: DERROTA. Pasado el minuto: mega explosion (fogonazo, anillos, temblor), todos salen volando hacia el vacio
+     * (sin proteccion de caida) y el dragon desaparece sin morir. El datapack vuelve a dejar la isla con las perlas.
+     */
+    private static void lose(ServerLevel l, EnderDragon d, State s) {
+        Vec3 c = d.position();
+        send(l, new VfxPayload(VfxPayload.SHOCKWAVE, 0, c.x, c.y, c.z, 0, IslandLayout.CENTER_Y, 0, 0, 680f, 110, 0, 0));
+        send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 5f, 70, 0, 0));
+        var srv = l.getServer();
+        var src = srv.createCommandSourceStack().withSuppressedOutput().withLevel(l);
+        srv.getCommands().performPrefixedCommand(src, "scoreboard players set $fpo dke.isl 1");
+        for (ServerPlayer p : l.players()) {
+            l.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 10f, 0.4f);
+            l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 6f, 0.5f);
+            if (p.isSpectator()) continue;
+            p.removeEffect(MobEffects.SLOW_FALLING);
+            Vec3 off = new Vec3(p.getX(), 0, p.getZ());
+            Vec3 dir = off.lengthSqr() < 0.25 ? new Vec3(1, 0, 0) : off.normalize();
+            p.setDeltaMovement(dir.x * 4.5, 1.6, dir.z * 4.5);
+            p.hurtMarked = true;
+        }
+        for (Meteor m : s.meteors) m.e.discard();
+        s.meteors.clear();
+        end(d);
+        if (l.getDragonFight() != null) l.getDragonFight().setDragonKilled(d);   // vanilla no vuelve a sacar otro dragon
+        d.discard();
+        srv.getCommands().performPrefixedCommand(src, "function dke:compat/roar_lost");
     }
 
     /** Llega al centro: temblor, rugido, rayos alrededor y empujon hacia fuera. */
     private static void arrive(ServerLevel l, EnderDragon d) {
-        send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 1.6f, 50, 0, 0));
+        send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 4.2f, 70, 0, 0));   // 1.0.2f: mucho mas fuerte
         for (ServerPlayer p : l.players()) {
             l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 10f, 0.45f);
             l.playSound(null, p.blockPosition(), SoundEvents.ENDER_DRAGON_DEATH, SoundSource.HOSTILE, 3f, 0.6f);
@@ -127,9 +270,10 @@ public final class FinalRoar {
             double dist = off.length();
             if (dist > 90 || p.isSpectator()) continue;
             Vec3 dir = dist < 0.5 ? new Vec3(1, 0, 0) : off.scale(1 / dist);
-            double k = 1.0 + 1.1 * (1 - dist / 90);   // fuerte cerca, suave lejos: puede caer, pero no sale disparado
-            p.setDeltaMovement(dir.x * k, 0.55, dir.z * k);
+            // 1.0.2g: te levanta ~20 bloques y te lanza ~60 hacia atras; el golpe contra el suelo no hace dano (onFall)
+            p.setDeltaMovement(dir.x * 5.5, 1.75, dir.z * 5.5);
             p.hurtMarked = true;
+            p.addTag(PUSHED);
         }
         for (int i = 0; i < 10; i++) {
             double a = i * Math.PI * 2 / 10 + l.random.nextDouble() * 0.3, r = 10 + l.random.nextDouble() * 30;
@@ -142,15 +286,26 @@ public final class FinalRoar {
         }
     }
 
-    /** Quien esta dentro del pilar central sube flotando hasta la altura del dragon y se queda ahi. */
+    /** 1.0.2g: tag de los jugadores lanzados por el rugido de la llegada: su siguiente caida no hace dano. */
+    private static final String PUSHED = "dke.fr.push";
+
+    /** 1.0.2g: sin dano de caida tras el empujon de la llegada (DragonPrimeBattle registra el evento). */
+    public static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p && p.getTags().contains(PUSHED)) {
+            e.setDamageMultiplier(0);
+            p.removeTag(PUSHED);
+        }
+    }
+
+    /**
+     * Quien esta dentro del pilar central sube flotando hasta la altura del dragon y se queda ahi. 1.0.2g: la subida y el
+     * movimiento libre (andar en el aire con WASD, saltar/agacharse) los hace el cliente (ClientVfx.liftPlayer); aqui solo
+     * se quita el dano de caida y se pone caida lenta.
+     */
     private static void lift(ServerLevel l, EnderDragon d) {
-        double top = d.getY() + 1.0;
+        double top = d.getY() + 0.3;
         for (ServerPlayer p : l.players()) {
             if (p.isSpectator() || Mth.square(p.getX() - 0.5) + Mth.square(p.getZ() - 0.5) > PILLAR_R * PILLAR_R || p.getY() > top + 3) continue;
-            Vec3 v = p.getDeltaMovement();
-            double vy = p.getY() < top - 0.4 ? Math.min(0.55, (top - p.getY()) * 0.12 + 0.12) : (p.isShiftKeyDown() ? -0.15 : 0.0);
-            p.setDeltaMovement(v.x, vy, v.z);
-            p.hurtMarked = true;
             p.fallDistance = 0;
             if (p.tickCount % 20 == 0) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0, true, false, false));
         }
@@ -162,11 +317,19 @@ public final class FinalRoar {
             if (p.isSpectator() || p.isCreative() || p.invulnerableTime > 0) continue;
             double px = p.getX() - 0.5, pz = p.getZ() - 0.5, rr = Math.sqrt(px * px + pz * pz);
             if (rr < RoarSpiral.R0 - 2 || rr > RoarSpiral.RMAX + 2) continue;
-            boolean[] hit = {false};
+            double[] hit = null;
+            double[][] box = {null};
             RoarSpiral.forEach(t, (x, z, age, id) -> {
-                if (!hit[0] && Mth.square(x - px) + Mth.square(z - pz) < RoarSpiral.HIT * RoarSpiral.HIT) hit[0] = true;
+                if (box[0] == null && Mth.square(x - px) + Mth.square(z - pz) < RoarSpiral.HIT * RoarSpiral.HIT) box[0] = new double[]{x, z};
             });
-            if (hit[0]) p.hurt(l.damageSources().indirectMagic(d, d), 6f);
+            hit = box[0];
+            if (hit != null && p.hurt(l.damageSources().indirectMagic(d, d), 6f)) {
+                // 1.0.2f: el pilar te manda hacia atras (lejos del pilar, hacia fuera)
+                double dx = px - hit[0], dz = pz - hit[1], dl = Math.sqrt(dx * dx + dz * dz);
+                if (dl < 0.05) { dx = px; dz = pz; dl = Math.max(0.05, Math.sqrt(dx * dx + dz * dz)); }
+                p.setDeltaMovement(dx / dl * 1.5, 0.5, dz / dl * 1.5);
+                p.hurtMarked = true;
+            }
         }
     }
 
@@ -178,7 +341,9 @@ public final class FinalRoar {
 
     /** El dragon murio o desaparecio: se apagan la espiral y el pilar. */
     public static void end(EnderDragon d) {
-        if (STATES.remove(d.getUUID()) == null) return;
+        State st = STATES.remove(d.getUUID());
+        if (st == null) return;
+        for (Meteor m : st.meteors) m.e.discard();   // 1.0.2g: meteoritos que quedaban en el aire
         d.removeTag(TAG);
         send((ServerLevel) d.level(), new VfxPayload(VfxPayload.SPIRAL, 0, 0, 0, 0, 0, 0, 0, 0, 0f, 0, 0, 0));
     }

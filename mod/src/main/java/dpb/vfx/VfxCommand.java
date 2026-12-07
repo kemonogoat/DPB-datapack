@@ -76,6 +76,20 @@ public final class VfxCommand {
                     }
                     return n;
                 })))))))
+            // DPB mod 1.0.2g: /dpbvfx firetrail <entidades> <vida>: cinta de fuego morado que sigue el camino de la entidad por el suelo (como el aura del Final Roar); repetirlo alarga la vida
+            // 1.0.2g: tamano opcional (1 = normal; 2 = doble de larga y alta y con mas grosor)
+            .then(Commands.literal("firetrail").then(Commands.argument("targets", EntityArgument.entities()).then(i("life").executes(c -> fireTrail(c, 1f))
+                .then(f("size").executes(c -> fireTrail(c, FloatArgumentType.getFloat(c, "size")))))))
+            // DPB mod 1.0.2g: /dpbvfx groundring <entidades> <color> <radio> <vida>: anillo pixelado en el suelo bajo la entidad (aviso de por donde sale un ataque); repetirlo lo mantiene
+            .then(Commands.literal("groundring").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("radius").then(i("life").executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    send(c, e.position(), new VfxPayload(VfxPayload.GROUNDRING, e.getId(), 0, 0, 0, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "radius"),
+                            IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+                    n++;
+                }
+                return n;
+            }))))))
             .then(Commands.literal("untrail").then(Commands.argument("targets", EntityArgument.entities()).executes(c -> {
                 int n = 0;
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {
@@ -270,6 +284,39 @@ public final class VfxCommand {
                         0f, IntegerArgumentType.getInteger(c, "ticks"), 0, 0));
                 return 1;
             }))))
+            // 1.0.2: camara que se pone a la altura de la entidad, la sigue "focus" ticks bajando poco a poco y vuelve a cada jugador en "back" ticks
+            .then(Commands.literal("cinefollow").then(Commands.argument("target", EntityArgument.entity()).then(Commands.argument("players", EntityArgument.players())
+                .then(i("focus").then(i("back").then(f("dist").then(Commands.argument("desc", FloatArgumentType.floatArg(-1, 512)).executes(c -> {   // 1.0.2g: -1 = de frente y acercandose
+                    Entity t = EntityArgument.getEntity(c, "target");
+                    VfxPayload p = new VfxPayload(VfxPayload.CINEMA, t.getId(), t.getX(), t.getY(), t.getZ(), 0, 0, 0, 0, IntegerArgumentType.getInteger(c, "back"),
+                            IntegerArgumentType.getInteger(c, "focus"), 1, FloatArgumentType.getFloat(c, "desc"), FloatArgumentType.getFloat(c, "dist"), "");
+                    for (var pl : EntityArgument.getPlayers(c, "players")) PacketDistributor.sendToPlayer(pl, p);
+                    return 1;
+                }))))))))
+            .then(Commands.literal("cinestop").then(Commands.argument("players", EntityArgument.players()).executes(c -> {
+                VfxPayload p = new VfxPayload(VfxPayload.CINEMA, 0, 0, 0, 0, 0, 0, 0, 0, 0f, 0, 2, 0f);
+                for (var pl : EntityArgument.getPlayers(c, "players")) PacketDistributor.sendToPlayer(pl, p);
+                return 1;
+            })))
+            // 1.0.2: figura de la invocacion (assets/dpb_ai/vfx_fig/<name>.txt) pegada a la entidad; fill 1 = silueta rellena
+            .then(Commands.literal("figure").then(Commands.argument("target", EntityArgument.entity()).then(Commands.argument("name", StringArgumentType.word())
+                .then(f("scale").then(i("fill").then(i("life").executes(c -> {
+                    Entity t = EntityArgument.getEntity(c, "target");
+                    return sendTo(t, new VfxPayload(VfxPayload.FIGURE, t.getId(), t.getX(), t.getY(), t.getZ(), 0, 0, 0, 0, FloatArgumentType.getFloat(c, "scale"),
+                            IntegerArgumentType.getInteger(c, "life"), IntegerArgumentType.getInteger(c, "fill"), 0f, 0f, StringArgumentType.getString(c, "name")));
+                })))))))
+            // 1.0.2: ojo de fuego pegado a la entidad (lado "size", "life" ticks)
+            .then(Commands.literal("eye").then(Commands.argument("target", EntityArgument.entity()).then(f("size").then(i("life").executes(c -> {
+                Entity t = EntityArgument.getEntity(c, "target");
+                return sendTo(t, new VfxPayload(VfxPayload.EYE, t.getId(), t.getX(), t.getY(), t.getZ(), 0, 0, 0, 0, FloatArgumentType.getFloat(c, "size"),
+                        IntegerArgumentType.getInteger(c, "life"), 0, 0f));
+            })))))
+            // 1.0.2b: onda expansiva: anillos concentricos hasta "radius" (ground ya no se usa)
+            .then(Commands.literal("shockwave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("radius", FloatArgumentType.floatArg(0, 2048)).then(f("ground").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.SHOCKWAVE, 0, p.x, p.y, p.z, 0, FloatArgumentType.getFloat(c, "ground"), 0, 0,
+                        FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
+            }))))))
             // apaga con fade un tema en bucle (tex = ruta del sonido dke, p. ej. music.sof_r13) en "ticks" ticks, a todo el End
             .then(Commands.literal("musicfade").then(Commands.argument("sound", StringArgumentType.word()).then(i("ticks").executes(c -> {
                 PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.MUSIC_FADE, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -315,6 +362,23 @@ public final class VfxCommand {
         int hold = IntegerArgumentType.getInteger(c, "hold"), fall = IntegerArgumentType.getInteger(c, "fall");
         PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.GRID, 0, o.x, o.y, o.z, 0, FloatArgumentType.getFloat(c, "floor"), 0,
                 col(c), hold, hold + fall, IntegerArgumentType.getInteger(c, "variant"), last ? 1 : 0, fall, ""));
+        return 1;
+    }
+
+    /** 1.0.2c: a todos los de la dimension de la entidad (la funcion puede correr "en" el Overworld: sin at @s el paquete no llegaba al End). */
+    /** 1.0.2g: estela de fuego de /dpbvfx firetrail con su tamano. */
+    private static int fireTrail(CommandContext<CommandSourceStack> c, float size) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        int n = 0;
+        for (Entity e : EntityArgument.getEntities(c, "targets")) {
+            send(c, e.position(), new VfxPayload(VfxPayload.FIRETRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, size,
+                    IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
+            n++;
+        }
+        return n;
+    }
+
+    private static int sendTo(Entity t, VfxPayload p) {
+        PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), p);
         return 1;
     }
 

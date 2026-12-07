@@ -37,6 +37,8 @@ public final class Palette {
     public final BlockState crystalSmall;
     /** Farolas y bancos. */
     public final BlockState lampPost, lampLight, benchStair, benchSide, stoneBrick, stoneSlab, stoneWall;
+    /** 1.0.2: piedras del End para las grietas (sin nada del Overworld): rota (ladrillo agrietado) y oscura. */
+    public final BlockState scarCracked, scarDark;
     private final Set<Block> grounds = new HashSet<>();
     private final SimplexNoise zoneNoise = new SimplexNoise(new LegacyRandomSource(0xD9B1L));
 
@@ -68,6 +70,8 @@ public final class Palette {
             stoneBrick = be("flavolite_bricks");
             stoneSlab = be("flavolite_bricks_slab");
             stoneWall = be("flavolite_bricks_wall");
+            scarCracked = be("end_stone_brick_cracked");
+            scarDark = be("umbralith");
         } else {
             zones = new Zone[]{
                     new Zone("pradera", Blocks.GRASS_BLOCK.defaultBlockState(), Blocks.DIRT_PATH.defaultBlockState(),
@@ -94,6 +98,8 @@ public final class Palette {
             stoneBrick = Blocks.STONE_BRICKS.defaultBlockState();
             stoneSlab = Blocks.STONE_BRICK_SLAB.defaultBlockState();
             stoneWall = Blocks.STONE_BRICK_WALL.defaultBlockState();
+            scarCracked = Blocks.END_STONE_BRICKS.defaultBlockState();
+            scarDark = Blocks.OBSIDIAN.defaultBlockState();
         }
         for (Zone z : zones) {
             grounds.add(z.ground().getBlock());

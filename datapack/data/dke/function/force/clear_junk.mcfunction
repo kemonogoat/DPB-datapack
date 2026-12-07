@@ -1,0 +1,3 @@
+# DPB mod 1.0.2g: borra TODA la basura cerca de la fuente y por la isla del End tras un reinicio: cualquier entidad menos jugadores, cristales del End, marcadores, el dragon, los animales/peces de la isla (dke.isl.an) y las perlas de invocacion (dke.si.pl); los hostiles se mandan al vacio (sin botin). Se repite a los 2 s y a los 10 s (lo que suelta el reinicio) / ejecutor: cualquiera (lo llama force/end_reset) / forzar: function dke:force/clear_junk
+execute in minecraft:the_end as @e[type=#dke:hostile_junk,x=0,y=64,z=0,distance=..300] run tp @s ~ -200 ~
+execute in minecraft:the_end run kill @e[x=0,y=64,z=0,distance=..300,type=!minecraft:player,type=!minecraft:end_crystal,type=!minecraft:marker,type=!minecraft:ender_dragon,tag=!dke.isl.an,tag=!dke.si.pl,tag=!dke.isl]

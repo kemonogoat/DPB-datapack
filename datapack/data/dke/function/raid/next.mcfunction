@@ -39,10 +39,6 @@ execute if entity @e[tag=dke.rboss,limit=1] run scoreboard players add $rtot dke
 scoreboard players set $rsp dke.raid 1
 scoreboard players set $ra dke.raid 0
 tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7: ","color":"gold"},{"score":{"name":"$rtot","objective":"dke.raid"}},{"text":" enemigos en las 4 torres","color":"gray"}]
-execute if score $f dke.raid matches 0 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: NORTE","color":"red"}
-execute if score $f dke.raid matches 1 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: SUR","color":"red"}
-execute if score $f dke.raid matches 2 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: ESTE","color":"red"}
-execute if score $f dke.raid matches 3 run title @a[predicate=dke:dragon_lair] actionbar {"text":"Punto libre: OESTE","color":"red"}
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1.2
 # Ultimate v160: musica de la oleada (music/rm_set: tema 1-3; intro 4-6 + tema 4-5 en la 4; intro 4-6 + finals en la 6) / ejecutor: servidor / forzar: function dke:raid/next
 function dke:music/rm_set

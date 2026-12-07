@@ -96,6 +96,8 @@ public final class DragonSkins {
 
     /** Sustituye EnderDragonRenderer.render (todas las fases: las alas siempre con volumen); false = que dibuje el vanilla. */
     public static boolean render(EnderDragon d, EnderDragonRenderer.DragonModel vanilla, float pt, PoseStack ps, MultiBufferSource buf, int light) {
+        // 1.0.2d: el render vanilla del dragon ignora Invisible: el escondido de Set of Fools se veia quieto en el cielo
+        if (d.isInvisible()) return true;
         Skin skin = skin(d);
         EnderDragonRenderer.DragonModel model = primeModel(vanilla);
         Look look = skin == Skin.VANILLA ? PLAIN : PRIME;

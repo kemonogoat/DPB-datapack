@@ -17,6 +17,8 @@ scoreboard players set $tcv dke.f1 20
 function dke:f1/off
 scoreboard players set $init dke.f1 0
 scoreboard players set $tc dke.f1 20
+# DPB mod 1.0.2g: 5 s de gracia antes del primer ataque (f1/tick)
+scoreboard players set $grace dke.f1 100
 scoreboard players set $p1h dke.compat 0
 scoreboard players set #seen dke.compat 0
 scoreboard players set #cz dke.compat 0
@@ -37,8 +39,9 @@ tag @a remove dke.pfd
 scoreboard players reset @a dke.pmh
 scoreboard players set $pmn dke.compat 2
 
-# Ultimate v163: el pasto y la tierra desaparecen poco a poco y queda end stone
-function dke:isl/barren
+# Ultimate v163: el pasto y la tierra desaparecen poco a poco y queda end stone. DPB mod 1.0.2g: si la intro (p1s/s3) ya preparo la arena no se repite
+execute unless score $bar dke.p1s matches 1 run function dke:isl/barren
+scoreboard players set $bar dke.p1s 0
 # DPB 1.0: la camara tiembla y entra en modo cinematico: enfoca al dragon en la prision 5 s, pasa por cada jugador y vuelve
 execute in minecraft:the_end run dpbvfx shake 1.4 60 fade
 execute in minecraft:the_end run dpbvfx cinema @s 100

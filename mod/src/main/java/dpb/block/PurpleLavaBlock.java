@@ -17,15 +17,30 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.joml.Vector3f;
 
 /**
- * Lava morada de las grietas: no fluye ni se rompe. Al pisarla prende al que la pisa y deja encima el fuego magico morado
+ * DPB mod 1.0.2g: ahora es un fluido de verdad (DpbFluids): fluye como la lava, los mobs la evitan (camino LAVA) y quema
+ * con fuego morado al que entra (entityInside). Antes: lava morada de las grietas: no fluye ni se rompe. Al pisarla prende al que la pisa y deja encima el fuego magico morado
  * de Illager Invasion (si esta instalado), que se apaga solo. De vez en cuando burbujea con chispas moradas.
  */
-public final class PurpleLavaBlock extends Block {
+public final class PurpleLavaBlock extends net.minecraft.world.level.block.LiquidBlock {
     private static final DustParticleOptions SPARK = new DustParticleOptions(new Vector3f(0.75f, 0.25f, 1f), 0.9f);
     private static Block magicFire;
 
-    public PurpleLavaBlock(Properties p) {
-        super(p);
+    public PurpleLavaBlock(net.minecraft.world.level.material.FlowingFluid fluid, Properties p) {
+        super(fluid, p);
+    }
+
+    /**
+     * 1.0.2g: dentro de la lava morada: arde, recibe dano como en la lava y le sale fuego magico morado encima (Illager
+     * Invasion; si no, fuego de alma).
+     */
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity e) {
+        if (level.isClientSide || e.fireImmune()) return;
+        e.igniteForSeconds(8f);
+        e.hurt(level.damageSources().lava(), 4f);
+        BlockPos up = BlockPos.containing(e.getX(), e.getY() + 0.2, e.getZ());
+        if (level.random.nextInt(4) == 0 && level.getBlockState(up).isAir() && level.getFluidState(up.below()).isEmpty() == false)
+            level.setBlock(up, magicFire().defaultBlockState(), Block.UPDATE_ALL);
     }
 
     private static Block magicFire() {
@@ -34,16 +49,6 @@ public final class PurpleLavaBlock extends Block {
             if (magicFire == Blocks.AIR) magicFire = Blocks.SOUL_FIRE;
         }
         return magicFire;
-    }
-
-    @Override
-    public void stepOn(Level level, BlockPos pos, BlockState state, Entity e) {
-        if (!level.isClientSide && !e.fireImmune() && !e.isSteppingCarefully()) {
-            e.igniteForSeconds(4f);
-            BlockPos up = pos.above();
-            if (level.getBlockState(up).isAir()) level.setBlock(up, magicFire().defaultBlockState(), Block.UPDATE_ALL);
-        }
-        super.stepOn(level, pos, state, e);
     }
 
     @Override
@@ -68,8 +73,9 @@ public final class PurpleLavaBlock extends Block {
         if (r.nextInt(6) == 0 && level.getBlockState(up).isAir()) level.setBlock(up, magicFire().defaultBlockState(), Block.UPDATE_ALL);
     }
 
+    /** Solo la fuente (nivel 0) suelta llamas solas. */
     @Override
     protected boolean isRandomlyTicking(BlockState state) {
-        return true;
+        return state.getValue(LEVEL) == 0;
     }
 }

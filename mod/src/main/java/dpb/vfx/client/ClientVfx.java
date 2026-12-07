@@ -43,6 +43,8 @@ public final class ClientVfx {
     private static final List<Trail> TRAILS = new ArrayList<>();
     private static final List<Beam> BEAMS = new ArrayList<>();
     private static final List<P> PARTS = new ArrayList<>();
+    private static final List<P> PENDING = new ArrayList<>();
+    private static boolean rendering;
     private static final RandomSource RND = RandomSource.create();
     private static ClientLevel lastLevel;
 
@@ -80,6 +82,12 @@ public final class ClientVfx {
     private static final class Aura { int ent, color, life, age; float size; String tex; }
     private static final class Emit { int ent, life, age; }
     private static final List<Aura> AURAS = new ArrayList<>();
+    /** 1.0.2g: estela de fuego por el suelo (pilares sueltos de Chaos Prison): puntos x, suelo, z del camino, el primero el mas nuevo. */
+    private static final class FTrail { int ent, life, age; float size = 1; final java.util.ArrayDeque<double[]> pts = new java.util.ArrayDeque<>(); }
+    private static final List<FTrail> FTRAILS = new ArrayList<>();
+    /** 1.0.2g: anillo de aviso pixelado en el suelo bajo una entidad. */
+    private static final class GRing { int ent, life, age, color; float r; double x, z; int y = Integer.MIN_VALUE; }
+    private static final List<GRing> GRINGS = new ArrayList<>();
     /** DPB 1.0: anillo de fuego de Set of Fools (uno a la vez): paneles de llama estirados sobre el suelo de cada tramo */
     private static final class FireRing { double x, y, z; float r, h; int color, life, age; int[] ground; }
     private static FireRing fireRing;
@@ -87,8 +95,8 @@ public final class ClientVfx {
     /** DPB 1.0, The Final Roar: luz que sale del dragon, temblor de camara y espiral de pilares (RoarSpiral) con el pilar central */
     private static final class Rays { int ent, color, life, age; }
     private static final List<Rays> RAYS = new ArrayList<>();
-    private static float shakeAmp; private static int shakeLife, shakeAge, shakeMode;
-    private static final class Spiral { double x, y, z, top; int color, life, age; long start; float r; }
+    private static float shakeAmp, bgShake; private static int shakeLife, shakeAge, shakeMode, bgShakeLife, bgShakeAge;
+    private static final class Spiral { double x, y, z, top; int color, life, age; long start, rewind = -1; float r; }   // 1.0.2g: rewind = tick en que las espirales empiezan a volver atras
     private static Spiral spiral;
     /** zonas de impacto: circulo (hz 0) o rectangulo; se rellenan hasta el impacto y parpadean al final */
     private static final class Zone { double x, y, z; float r, hz; int color, life, age; }
@@ -127,7 +135,7 @@ public final class ClientVfx {
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
      *  2.5.0: 6 rayita fija (de x,y,z a +e), 7 destello plano en el suelo, 8 bolita; delay = ticks sin dibujar al principio */
-    private static final class P {
+    static final class P {   // 1.0.2g: visible para DeathCine
         int k, color, life, age, delay; double x, y, z, vx, vy, vz, ex, ey, ez; float size, grav, drag, spin, rot;
     }
 
@@ -198,6 +206,8 @@ public final class ClientVfx {
                 fireRing = fr;
             }
             case VfxPayload.DEATHRAYS -> {
+                // 1.0.2f: count 1 = mantener (The Final Roar suspendido): si ya esta, solo se alarga sin volver a crecer
+                if (p.count() == 1) for (Rays o : RAYS) if (o.ent == p.ent()) { o.life = o.age + Math.max(2, p.life()); return; }
                 Rays r = new Rays();
                 r.ent = p.ent(); r.color = p.color(); r.life = Math.max(2, p.life());
                 RAYS.removeIf(o -> o.ent == r.ent);
@@ -274,13 +284,30 @@ public final class ClientVfx {
                 cage = c;
             }
             case VfxPayload.GARDEN_MUSIC -> GardenMusic.set(p.size() > 0);
-            case VfxPayload.SHAKE -> { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; shakeMode = p.count(); }
-            case VfxPayload.CINEMA -> Cinema.start(p.ent(), p.life());
+            // 1.0.2g: modo 3 = temblor ligero constante de fondo (no corta el temblor fuerte que este en marcha)
+            case VfxPayload.SHAKE -> {
+                if (p.count() == 3) { bgShake = p.size(); bgShakeLife = Math.max(1, p.life()); }
+                else { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; shakeMode = p.count(); }
+            }
+            case VfxPayload.CINEMA -> {
+                if (p.count() == 1) Cinema.follow(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life(), (int) p.size(), p.size2(), p.speed());
+                else if (p.count() == 2) Cinema.stopFollow();
+                else Cinema.start(p.ent(), p.life());
+            }
+            case VfxPayload.FIGURE -> Intro.figure(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.tex(), p.size(), p.count() == 1, p.life());
+            case VfxPayload.EYE -> Intro.eye(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.size(), p.life());
+            case VfxPayload.SHOCKWAVE -> {
+                // 1.0.2b: destello y onda de anillos concentricos (Intro.drawShock) hasta "size" bloques
+                float r = p.size();
+                flash(p.x(), p.y(), p.z(), 0xFFFFFF, 18, 8);
+                flash(p.x(), p.y(), p.z(), 0xD060FF, 40, 16);
+                Intro.shock(new Vec3(p.x(), p.y(), p.z()), r, p.life());
+            }
             case VfxPayload.SPIRAL -> {
-                if (p.size() <= 0) { spiral = null; return; }
+                if (p.size() <= 0) { spiral = null; LIFT.clear(); return; }
                 Spiral sp = spiral != null ? spiral : new Spiral();
                 sp.x = p.x(); sp.y = p.y(); sp.z = p.z(); sp.top = p.y2(); sp.color = p.color(); sp.r = p.size();
-                sp.start = p.count(); sp.life = sp.age + p.life();
+                sp.start = p.count(); sp.life = sp.age + p.life(); sp.rewind = (long) p.x2();
                 spiral = sp;
             }
             case VfxPayload.COMET -> {
@@ -290,6 +317,18 @@ public final class ClientVfx {
                 TRAILS.add(t);
             }
             case VfxPayload.BLASTWAVE -> blastwave(p.x(), p.y(), p.z(), p.size());
+            case VfxPayload.FIRETRAIL -> {
+                FTrail ft = null;
+                for (FTrail o : FTRAILS) if (o.ent == p.ent()) ft = o;
+                if (ft == null) { if (FTRAILS.size() >= 16) return; ft = new FTrail(); ft.ent = p.ent(); FTRAILS.add(ft); }
+                ft.life = ft.age + Math.max(2, p.life()); ft.size = Math.max(0.5f, p.size());
+            }
+            case VfxPayload.GROUNDRING -> {
+                GRing g = null;
+                for (GRing o : GRINGS) if (o.ent == p.ent()) g = o;
+                if (g == null) { if (GRINGS.size() >= 24) return; g = new GRing(); g.ent = p.ent(); GRINGS.add(g); }
+                g.life = g.age + Math.max(2, p.life()); g.color = p.color(); g.r = p.size();
+            }
             case VfxPayload.AURA -> {
                 AURAS.removeIf(a -> a.ent == p.ent());
                 Aura a = new Aura(); a.ent = p.ent(); a.color = p.color(); a.size = p.size(); a.life = Math.max(1, p.life()); a.tex = p.tex();
@@ -371,7 +410,7 @@ public final class ClientVfx {
 
     private static RenderType spriteType(String tex, boolean alpha) { return spriteType(tex, alpha, false); }
     /** 3.1.0: blur = filtro suave (texturas sin pixelar: aura, nieve) */
-    private static RenderType spriteType(String tex, boolean alpha, boolean blur) {
+    static RenderType spriteType(String tex, boolean alpha, boolean blur) {
         return SPRITE_TYPES.computeIfAbsent(tex + (alpha ? "#a" : "#add") + (blur ? "#b" : ""), k -> RenderType.create("dpb_ai_sp_" + k.replace('#', '_'),
                 DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS, 1 << 14, false, false,
                 RenderType.CompositeState.builder()
@@ -384,12 +423,20 @@ public final class ClientVfx {
                         .createCompositeState(false)));
     }
 
-    private static P add(int k, double x, double y, double z, int color, float size, int life) {
+    static P add(int k, double x, double y, double z, int color, float size, int life) {
         P q = new P();
         q.k = k; q.x = x; q.y = y; q.z = z; q.color = color; q.size = size; q.life = Math.max(1, life); q.drag = 0.9f;
-        if (PARTS.size() < 4000) PARTS.add(q);
+        // 1.0.2: lo que nace mientras se dibuja (auras, espirales...) espera en PENDING: anadir a PARTS mientras un for
+        // la recorre tiraba el juego (ConcurrentModificationException en onRender)
+        if (PARTS.size() + PENDING.size() < 4000) (rendering ? PENDING : PARTS).add(q);
         return q;
     }
+    /** 1.0.2g: temblor de camara desde el cliente (muerte cinematografica); no baja uno mas fuerte en marcha. */
+    static void shake(float amp, int life) {
+        if (shakeLife > 0 && shakeAmp > amp) return;
+        shakeAmp = amp; shakeLife = Math.max(1, life); shakeAge = 0; shakeMode = 0;
+    }
+
     private static void flash(double x, double y, double z, int c, float s, int life) { add(4, x, y, z, c, s, life); }
     private static void ring(double x, double y, double z, int c, float s, int life) { add(1, x, y, z, c, s, life); }
     private static void smoke(double x, double y, double z, int c, float s, int n, int life) {
@@ -451,7 +498,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); SIGILS.clear(); grid = null; PRINTS.clear(); cage = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); FTRAILS.clear(); GRINGS.clear(); SIGILS.clear(); grid = null; PRINTS.clear(); cage = null; shakeLife = 0; bgShake = 0; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; groundRow = Integer.MIN_VALUE; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); PENDING.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -508,10 +555,19 @@ public final class ClientVfx {
             q.vy = 0.08 + RND.nextDouble() * 0.06; q.vx = Math.cos(a) * 0.02; q.vz = Math.sin(a) * 0.02; q.drag = 0.94f;
         }
         AURAS.removeIf(a -> ++a.age >= a.life || mc.level.getEntity(a.ent) == null);
+        FTRAILS.removeIf(ft -> fireTrailTick(mc, ft));
+        GRINGS.removeIf(g -> {
+            Entity en = mc.level.getEntity(g.ent);
+            if (en != null) { g.x = en.getX(); g.z = en.getZ(); g.y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(g.x), Mth.floor(g.z)); }
+            return ++g.age >= g.life + 4 || g.y == Integer.MIN_VALUE;
+        });
         if (fireRing != null && ++fireRing.age >= fireRing.life) fireRing = null;
         RAYS.removeIf(r -> ++r.age >= r.life || mc.level.getEntity(r.ent) == null);
         if (shakeLife > 0 && ++shakeAge >= shakeLife) shakeLife = 0;
-        if (spiral != null && ++spiral.age >= spiral.life) spiral = null;
+        bgShakeAge++;
+        if (bgShakeLife > 0 && --bgShakeLife <= 0) bgShake = 0;
+        if (spiral != null && ++spiral.age >= spiral.life) { spiral = null; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; }
+        if (spiral != null) { liftTick(mc, spiral); liftPlayer(mc, spiral); }
         ZONES.removeIf(z -> ++z.age >= z.life + 6);
         FRAMES.removeIf(f -> ++f.age >= f.life);
         BOLTS.removeIf(b -> ++b.age >= b.life);
@@ -597,7 +653,17 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null) return;
+        rendering = true;
+        try {
+            render(e);
+        } finally {
+            rendering = false;
+            if (!PENDING.isEmpty()) { PARTS.addAll(PENDING); PENDING.clear(); }
+        }
+    }
+
+    private static void render(RenderLevelStageEvent e) {
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -881,6 +947,8 @@ public final class ClientVfx {
         if (!SPINS.isEmpty()) spinsDraw(bs, m, cp, mc, pt);
         if (!LIGHTBEAMS.isEmpty()) lightBeamsDraw(bs, m, cp, mc, pt);
         if (!DAURAS.isEmpty()) dragonAurasDraw(bs, m, cp, mc, left, up, pt);
+        if (!FTRAILS.isEmpty()) fireTrailsDraw(bs, m, cp, mc);
+        if (!GRINGS.isEmpty()) groundRingsDraw(bs, m, cp, mc, pt);
         if (!LASERS.isEmpty()) lasersDraw(bs, m, cp, mc, pt);
         if (!SIGILS.isEmpty()) sigilsDraw(bs, m, cp, left, up, pt);
         if (grid != null) gridDraw(bs, m, cp, pt);
@@ -922,6 +990,12 @@ public final class ClientVfx {
     // ---------- The Final Roar ----------
     /** Temblor: giro de camara que se calma con el tiempo. */
     private static void onCamera(net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles e) {
+        if (bgShake > 0) {   // 1.0.2g: temblor de fondo
+            float bt = bgShakeAge + (float) e.getPartialTick();
+            e.setPitch(e.getPitch() + Mth.sin(bt * 1.9f) * bgShake);
+            e.setYaw(e.getYaw() + Mth.sin(bt * 1.3f + 2.1f) * bgShake);
+            e.setRoll(e.getRoll() + Mth.sin(bt * 2.7f + 0.4f) * bgShake * 0.7f);
+        }
         if (shakeLife <= 0) return;
         float t = shakeAge + (float) e.getPartialTick(), f = Math.min(1f, t / shakeLife);
         // 0: fuerte y se calma | 1: crece hasta el final | 2: terremoto: lento, entra y sale suave
@@ -940,17 +1014,26 @@ public final class ClientVfx {
             if (en == null) continue;
             Vec3 c = center(en, pt).subtract(cp);
             float t = r.age + pt, f = t / r.life, grow = Math.min(1f, f * 2.5f), fade = f > 0.8f ? (1 - f) / 0.2f : 1f;
+            float gt = mc.level.getGameTime() + pt;
+            // 1.0.2f: como la luz vanilla al morir: rayos que giran todo el rato, crecen y menguan, cambian de color y
+            // destellan rapido y sin parar (cada 3 ticks unos cuantos se encienden en blanco)
             RandomSource rs = RandomSource.create(r.ent * 31L);
-            for (int i = 0; i < 40; i++) {
-                double yaw = rs.nextDouble() * Math.PI * 2 + t * 0.01 * (rs.nextDouble() - 0.5), pit = Math.asin(rs.nextDouble() * 2 - 1);
+            float spin = gt * 0.035f;
+            int flashSeed = (int) (gt / 3);
+            for (int i = 0; i < 56; i++) {
+                double yaw = rs.nextDouble() * Math.PI * 2 + spin * (0.6 + rs.nextDouble()), pit = Math.asin(rs.nextDouble() * 2 - 1) + Mth.sin(gt * 0.05f + i) * 0.3;
                 Vec3 d = new Vec3(Math.cos(pit) * Math.cos(yaw), Math.sin(pit), Math.cos(pit) * Math.sin(yaw));
-                double len = (6 + rs.nextDouble() * 14) * grow, w = (0.5 + rs.nextDouble() * 1.4) * grow;
-                Vec3 tip = c.add(d.scale(len)), side = d.cross(tip);
+                double pulse = 0.55 + 0.45 * Mth.sin(gt * 0.45f + i * 1.3f);
+                double len = (7 + rs.nextDouble() * 18) * grow * pulse, w = (0.5 + rs.nextDouble() * 1.5) * grow;
+                boolean flash = Math.floorMod(Integer.rotateLeft(i * 0x9E3779B9 ^ flashSeed * 0x85EBCA6B, 13), 4) == 0;
+                int col = flash ? 0xFFFFFF : PILLAR_COLS[Math.floorMod(i + (int) (gt * 0.15f), PILLAR_COLS.length)];
+                float a = fade * (flash ? 1f : 0.75f);
+                Vec3 tip = c.add(d.scale(len * (flash ? 1.25 : 1))), side = d.cross(tip);
                 side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize().scale(w);
-                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, fade);
-                v(vc, m, tip.x + side.x, tip.y + side.y, tip.z + side.z, 0.5f, 0.5f, r.color, 0);
-                v(vc, m, tip.x - side.x, tip.y - side.y, tip.z - side.z, 0.5f, 0.5f, r.color, 0);
-                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, fade);
+                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, a);
+                v(vc, m, tip.x + side.x, tip.y + side.y, tip.z + side.z, 0.5f, 0.5f, col, 0);
+                v(vc, m, tip.x - side.x, tip.y - side.y, tip.z - side.z, 0.5f, 0.5f, col, 0);
+                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, a);
             }
         }
     }
@@ -965,18 +1048,24 @@ public final class ClientVfx {
         v(vc, m, x - side.x, y1, z - side.z, 1, 0, col, a);
     }
 
+    /** Tick de la espiral (1.0.2g): pasado el minuto (rewind) los pilares vuelven atras 6 veces mas rapido. */
+    private static double spiralT(Spiral sp, double now) {
+        return sp.rewind < 0 ? now - sp.start : (sp.rewind - sp.start) - (now - sp.rewind) * 6;
+    }
+
     private static void spiralDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
         Spiral sp = spiral;
-        VertexConsumer vc = bs.getBuffer(T_TRAIL);
         float gt = sp.age + pt, fade = Math.min(1f, gt / 10f) * Math.min(1f, (sp.life - gt) / 10f);
-        // pilar central donde flota el dragon
-        double cx = sp.x - cp.x, cz = sp.z - cp.z;
-        float pulse = 0.75f + 0.25f * Mth.sin(gt * 0.15f);
-        pillar(vc, m, cx, sp.y - 3 - cp.y, sp.top + 14 - cp.y, cz, sp.r * 2, sp.color, 0.55f * pulse * fade);
-        pillar(vc, m, cx, sp.y - 3 - cp.y, sp.top + 14 - cp.y, cz, sp.r * 0.7, 0xFFFFFF, 0.8f * fade);
-        // espiral
-        double t = mc.level.getGameTime() + pt - sp.start;
-        double y0 = sp.y - 6 - cp.y, y1 = sp.y + 44 - cp.y;
+        double now = mc.level.getGameTime() + pt, t = spiralT(sp, now);
+        groundDraw(bs, m, cp, mc, sp, (float) (now - sp.start), (float) now);
+        VertexConsumer vc = bs.getBuffer(T_TRAIL);
+        // 1.0.2g: haz de luz de elevacion: un solo haz suave del ancho del anillo (sin rayos dentro)
+        double cx = sp.x - cp.x, cz = sp.z - cp.z, by = sp.y - 3 - cp.y, ty = sp.top + 320 - cp.y;
+        float pulse = 0.85f + 0.15f * Mth.sin(gt * 0.2f);
+        pillar(vc, m, cx, by, ty, cz, sp.r * 2.0, sp.color, 0.32f * pulse * fade);
+        pillar(vc, m, cx, by, ty, cz, sp.r * 1.3, mix(sp.color, 0xFFFFFF, 0.35f), 0.22f * pulse * fade);
+        // pilares de los patrones: 500 bloques mas altos
+        double y0 = sp.y - 6 - cp.y, y1 = sp.y + 544 - cp.y;
         dpb.ai.dragon.RoarSpiral.forEach(t, (x, z, age, id) -> {
             double rr = Math.sqrt(x * x + z * z);
             float a = Math.min(1f, (float) age / 8f) * (float) Mth.clamp((dpb.ai.dragon.RoarSpiral.RMAX - rr) / 10, 0, 1) * fade;
@@ -984,6 +1073,276 @@ public final class ClientVfx {
             pillar(vc, m, px, y0, y1, pz, 1.6, PILLAR_COLS[Math.floorMod(id, PILLAR_COLS.length)], a);
             pillar(vc, m, px, y0, y1, pz, 0.5, 0xFFFFFF, a);
         });
+        // aura de fuego morado: una cinta de fuego por pilar que sigue su camino (paralela al movimiento) y se apaga rapido
+        // 1.0.2g: mas larga (12 tramos), mas alta (6 bloques) y mas intensa (dos capas)
+        final int N = 12, STEP = 2;
+        List<java.util.Map<Integer, double[]>> at = new ArrayList<>();
+        for (int k = 0; k < N; k++) {
+            java.util.Map<Integer, double[]> mp = new java.util.HashMap<>();
+            dpb.ai.dragon.RoarSpiral.forEach(t - k * STEP * (sp.rewind < 0 ? 1 : -6), (x, z, age, id) -> mp.put(id, new double[]{sp.x + x, sp.z + z}));
+            at.add(mp);
+        }
+        VertexConsumer fv = bs.getBuffer(spriteType("fire_wall", false));
+        int fi = Math.floorMod((int) (now / 2), 8);
+        float fv0 = fi / 8f, fv1 = (fi + 1) / 8f;
+        for (var en : at.get(0).entrySet()) {
+            double[] a = en.getValue();
+            int ga = groundAt(Mth.floor(a[0]), Mth.floor(a[1]), (int) sp.y);
+            for (int k = 0; k < N - 1; k++) {
+                double[] b = at.get(k + 1).get(en.getKey());
+                if (b == null) break;
+                if ((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) > 64) break;   // salto: no es el mismo camino
+                int gb = groundAt(Mth.floor(b[0]), Mth.floor(b[1]), (int) sp.y);
+                float h0 = 6f * (1 - 0.8f * k / N), h1 = 6f * (1 - 0.8f * (k + 1) / N);
+                float a0 = fade * (1 - k / (float) N), a1 = fade * (1 - (k + 1) / (float) N);
+                float u0 = k / (float) (N - 1), u1 = (k + 1) / (float) (N - 1);
+                double ax = a[0] - cp.x, az = a[1] - cp.z, bx = b[0] - cp.x, bz = b[1] - cp.z, ya = ga - 0.25 - cp.y, yb = gb - 0.25 - cp.y;
+                v(fv, m, ax, ya, az, u0, fv1, 0xB04CFF, a0);
+                v(fv, m, bx, yb, bz, u1, fv1, 0xB04CFF, a1);
+                v(fv, m, bx, yb + h1, bz, u1, fv0, 0xB04CFF, a1);
+                v(fv, m, ax, ya + h0, az, u0, fv0, 0xB04CFF, a0);
+                // segunda capa mas clara y baja: el fuego se ve mas denso
+                v(fv, m, ax, ya, az, u0, fv1, 0xE89AFF, a0);
+                v(fv, m, bx, yb, bz, u1, fv1, 0xE89AFF, a1);
+                v(fv, m, bx, yb + h1 * 0.6, bz, u1, fv0, 0xE89AFF, a1);
+                v(fv, m, ax, ya + h0 * 0.6, az, u0, fv0, 0xE89AFF, a0);
+                a = b; ga = gb;
+            }
+        }
+        liftDraw(bs, m, cp, mc, sp, pt, gt, fade);
+    }
+
+    /**
+     * 1.0.2g: animacion del haz: anillos de luz que suben por dentro y las estrellas gemini pixeladas de las particulas
+     * abducidas (de cara a la camara; las particulas de Minecraft las suelta liftTick).
+     */
+    private static void liftDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Spiral sp, float pt, float gt, float fade) {
+        RenderType rt = spriteType("ring", false, true);
+        VertexConsumer vc = bs.getBuffer(rt);
+        for (int i = 0; i < 6; i++) {
+            float ph = ((gt * 0.9f + i * 14f) % 84f) / 84f, y = (float) (sp.y - 2 + ph * 70);
+            float a = Mth.sin(ph * Mth.PI) * 0.55f * fade, r = (float) sp.r * (1.0f - 0.15f * ph);
+            double x = sp.x - cp.x, z = sp.z - cp.z, yy = y - cp.y;
+            v(vc, m, x - r, yy, z - r, 0, 0, sp.color, a);
+            v(vc, m, x + r, yy, z - r, 1, 0, sp.color, a);
+            v(vc, m, x + r, yy, z + r, 1, 1, sp.color, a);
+            v(vc, m, x - r, yy, z + r, 0, 1, sp.color, a);
+        }
+        bs.endBatch(rt);
+        rt = spriteType("spark4", false, false);
+        vc = bs.getBuffer(rt);
+        var cam = mc.gameRenderer.getMainCamera();
+        org.joml.Vector3f l = cam.getLeftVector(), u = cam.getUpVector();
+        for (double[] q : LIFT) {
+            float la = (float) Math.min(1, q[6] / 6) * fade;
+            double x = q[0] + q[3] * pt - cp.x, y = q[1] + q[4] * pt - cp.y, z = q[2] + q[5] * pt - cp.z;
+            float s = (float) (q[8] * (0.85 + 0.15 * Mth.sin((float) (gt * 0.5 + q[9]))));
+            int c = q[7] > 0 ? 0xD9A0FF : 0xFFFFFF;
+            v(vc, m, x + (l.x + u.x) * s, y + (l.y + u.y) * s, z + (l.z + u.z) * s, 0, 0, c, la);
+            v(vc, m, x + (-l.x + u.x) * s, y + (-l.y + u.y) * s, z + (-l.z + u.z) * s, 1, 0, c, la);
+            v(vc, m, x + (-l.x - u.x) * s, y + (-l.y - u.y) * s, z + (-l.z - u.z) * s, 1, 1, c, la);
+            v(vc, m, x + (l.x - u.x) * s, y + (l.y - u.y) * s, z + (l.z - u.z) * s, 0, 1, c, la);
+        }
+        bs.endBatch(rt);
+    }
+
+    // ---------- 1.0.2g: particulas abducidas por el haz de elevacion ----------
+    /** x, y, z, vx, vy, vz, edad, fase (0 = acercandose, 1 = subiendo) */
+    private static final List<double[]> LIFT = new ArrayList<>();
+
+    /**
+     * 1.0.2g: dentro del anillo nacen estrellas que suben en helice; fuera, otras que se acercan en espiral (no en linea
+     * recta, para no confundirse con los pilares) y al cruzar el anillo son abducidas hacia arriba. Cada una va soltando
+     * particulas de Minecraft (end rod, portal, chispas) por donde pasa.
+     * Campos: x, y, z, vx, vy, vz, edad, fase (0 acercandose, 1 subiendo), tamano, desfase, sentido del giro
+     */
+    /**
+     * 1.0.2g: el jugador dentro del haz sube despacio hasta la altura del dragon y ahi flota; con WASD se mueve libre por
+     * el aire (como volando lento), con salto sube y agachado baja. Antes lo hacia el servidor y no dejaba moverse.
+     */
+    private static void liftPlayer(Minecraft mc, Spiral sp) {
+        var p = mc.player;
+        if (p == null || p.isSpectator() || Cinema.any()) return;
+        double r0 = dpb.ai.dragon.RoarSpiral.R0, top = sp.top + 0.3;
+        if (Mth.square(p.getX() - sp.x) + Mth.square(p.getZ() - sp.z) > r0 * r0 || p.getY() > top + 3) return;
+        var in = p.input;
+        Vec3 v = p.getDeltaMovement();
+        double vy;
+        if (p.getY() < top - 0.4 && !in.shiftKeyDown) vy = Math.min(0.42, (top - p.getY()) * 0.06 + 0.14);
+        else vy = in.shiftKeyDown ? -0.25 : in.jumping ? 0.25 : 0.0;
+        float yaw = p.getYRot() * Mth.DEG_TO_RAD;
+        double fw = in.forwardImpulse, st = in.leftImpulse;
+        double tx = (-Mth.sin(yaw) * fw + Mth.cos(yaw) * st) * 0.45, tz = (Mth.cos(yaw) * fw + Mth.sin(yaw) * st) * 0.45;
+        p.setDeltaMovement(v.x + (tx - v.x) * 0.3, vy, v.z + (tz - v.z) * 0.3);
+        p.fallDistance = 0;
+    }
+
+    private static void liftTick(Minecraft mc, Spiral sp) {
+        double r0 = dpb.ai.dragon.RoarSpiral.R0;
+        if (LIFT.size() < 320) {
+            for (int i = 0; i < 3; i++) {
+                double a = RND.nextDouble() * Math.PI * 2, r = Math.sqrt(RND.nextDouble()) * r0;
+                double x = sp.x + Math.cos(a) * r, z = sp.z + Math.sin(a) * r;
+                LIFT.add(new double[]{x, groundAt(Mth.floor(x), Mth.floor(z), (int) sp.y) + 0.2, z, 0, 0.25 + RND.nextDouble() * 0.3, 0, 0, 1,
+                        0.18 + RND.nextDouble() * 0.2, RND.nextDouble() * 6, 1});
+            }
+            for (int i = 0; i < 6; i++) {
+                double a = RND.nextDouble() * Math.PI * 2, r = r0 + 4 + Math.sqrt(RND.nextDouble()) * 90;   // 1.0.2g: vienen de mucho mas lejos
+                double x = sp.x + Math.cos(a) * r, z = sp.z + Math.sin(a) * r;
+                LIFT.add(new double[]{x, groundAt(Mth.floor(x), Mth.floor(z), (int) sp.y) + 0.5 + RND.nextDouble() * 2, z, 0, 0, 0, 0, 0,
+                        0.22 + RND.nextDouble() * 0.25, RND.nextDouble() * 6, RND.nextBoolean() ? 1 : -1});
+            }
+        }
+        var lv = mc.level;
+        LIFT.removeIf(q -> {
+            q[6]++;
+            double dx = sp.x - q[0], dz = sp.z - q[2], d = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
+            double tx = -dz / d * q[10], tz = dx / d * q[10];   // giro alrededor del haz
+            if (q[7] == 0) {   // se acerca en espiral, cada vez mas rapido, con un vaiven
+                double sp2 = Math.min(1.0, 0.08 + q[6] * 0.012);
+                q[3] = dx / d * sp2 + tx * sp2 * 0.9; q[5] = dz / d * sp2 + tz * sp2 * 0.9;
+                q[4] = 0.06 * Math.sin(q[6] * 0.35 + q[9]);
+                if (d < r0) q[7] = 1;
+            } else {           // abducida: sube en helice acelerando
+                q[4] = Math.min(2.4, q[4] * 1.05 + 0.04);
+                double w = 0.25 + 0.15 * Math.sin(q[9]);
+                q[3] = tx * w + dx / d * 0.03; q[5] = tz * w + dz / d * 0.03;
+            }
+            q[0] += q[3]; q[1] += q[4]; q[2] += q[5];
+            if (lv != null && (q[6] + (int) q[9]) % 3 == 0) {
+                var pt = switch ((int) (q[9] * 10) % 3) { case 0 -> net.minecraft.core.particles.ParticleTypes.END_ROD; case 1 -> net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL; default -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK; };
+                lv.addParticle(pt, q[0], q[1], q[2], 0, q[7] > 0 ? 0.02 : 0, 0);
+            }
+            return q[1] > sp.top + 60 || q[6] > 400;
+        });
+    }
+
+    // ---------- 1.0.2g: suelo de energia del Final Roar ----------
+    /** Alturas del suelo alrededor del centro (cache, se rehace cada 5 s): para el fuego y las particulas. */
+    private static final int GR = 84;
+    private static int[] groundH;
+    private static double groundX, groundZ;
+    private static long groundBuilt = -999;
+    /** Caras visibles de los bloques de verdad (dx, y, dz, cara): la energia recorre la superficie, tambien la de las torres. */
+    private static it.unimi.dsi.fastutil.ints.IntArrayList groundFaces, groundNext;
+    private static int groundRow = Integer.MIN_VALUE;   // fila que se esta recorriendo (MIN_VALUE = sin recorrido)
+
+    private static int groundAt(int x, int z, int def) {
+        if (groundH == null) return def;
+        int dx = x - Mth.floor(groundX), dz = z - Mth.floor(groundZ);
+        if (dx < -GR || dx > GR || dz < -GR || dz > GR) return def;
+        int h = groundH[(dx + GR) * (2 * GR + 1) + dz + GR];
+        return h == Integer.MIN_VALUE ? def : h;
+    }
+
+    private static boolean solid(ClientLevel l, net.minecraft.core.BlockPos.MutableBlockPos p) {
+        var st = l.getBlockState(p);
+        return !st.isAir() && st.isCollisionShapeFullBlock(l, p);
+    }
+
+    /** Recorre unas filas por fotograma (sin tirones) y apunta cada cara de bloque solido que da al aire. */
+    private static void groundScan(ClientLevel l, int ox, int oz, int rows) {
+        int n = 2 * GR + 1;
+        var p = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int k = 0; k < rows && groundRow <= GR; k++, groundRow++) {
+            int dx = groundRow;
+            for (int dz = -GR; dz <= GR; dz++) {
+                int h = groundH[(dx + GR) * n + dz + GR];
+                if (h == Integer.MIN_VALUE) continue;
+                int lo = h - 1;
+                for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                    int ax = dx + o[0], az = dz + o[1];
+                    int hn = ax < -GR || ax > GR || az < -GR || az > GR ? h : groundH[(ax + GR) * n + az + GR];
+                    if (hn != Integer.MIN_VALUE) lo = Math.min(lo, hn - 1);
+                }
+                lo = Math.max(lo, h - 48);
+                int x = ox + dx, z = oz + dz;
+                for (int y = h - 1; y >= lo; y--) {
+                    p.set(x, y, z);
+                    if (!solid(l, p)) continue;
+                    p.set(x, y + 1, z); if (!solid(l, p)) add4(groundNext, dx, y, dz, 0);
+                    p.set(x + 1, y, z); if (!solid(l, p)) add4(groundNext, dx, y, dz, 1);
+                    p.set(x - 1, y, z); if (!solid(l, p)) add4(groundNext, dx, y, dz, 2);
+                    p.set(x, y, z + 1); if (!solid(l, p)) add4(groundNext, dx, y, dz, 3);
+                    p.set(x, y, z - 1); if (!solid(l, p)) add4(groundNext, dx, y, dz, 4);
+                }
+            }
+        }
+        if (groundRow > GR) { groundFaces = groundNext; groundNext = null; groundRow = Integer.MIN_VALUE; }
+    }
+
+    private static void add4(it.unimi.dsi.fastutil.ints.IntArrayList l, int a, int b, int c, int d) { l.add(a); l.add(b); l.add(c); l.add(d); }
+
+    /**
+     * Capa de energia morada pegada a las caras de los bloques (suelo, laderas y paredes de las torres). Nace en el anillo
+     * brillante a R0 (borde del haz de elevacion, siempre marcado) y se extiende hacia fuera; dentro fluyen ondas y vetas.
+     */
+    private static void groundDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Spiral sp, float t, float time) {
+        long now = mc.level.getGameTime();
+        int n = 2 * GR + 1, ox = Mth.floor(sp.x), oz = Mth.floor(sp.z);
+        if (groundH == null || groundX != sp.x || groundZ != sp.z || (groundNext == null && now - groundBuilt > 200)) {
+            int minY = mc.level.getMinBuildHeight() + 2;
+            if (groundX != sp.x || groundZ != sp.z) groundFaces = null;
+            groundH = new int[n * n];
+            groundX = sp.x; groundZ = sp.z; groundBuilt = now;
+            for (int dx = -GR; dx <= GR; dx++) for (int dz = -GR; dz <= GR; dz++) {
+                int h = dx * dx + dz * dz > GR * GR ? Integer.MIN_VALUE : mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, ox + dx, oz + dz);
+                groundH[(dx + GR) * n + dz + GR] = h <= minY ? Integer.MIN_VALUE : h;
+            }
+            groundNext = new it.unimi.dsi.fastutil.ints.IntArrayList();
+            groundRow = -GR;
+        }
+        if (groundNext != null) groundScan(mc.level, ox, oz, 14);   // 1.0.2g: arreglo del crash (groundNext null)
+        float r0 = (float) dpb.ai.dragon.RoarSpiral.R0, front = Math.min(GR, r0 + t * 0.9f);
+        float fade = Math.min(1f, (sp.life - sp.age) / 10f);
+        VertexConsumer vc = bs.getBuffer(T_GLOW);
+        // anillo del borde del haz: siempre marcado en el suelo (por donde salen los pilares)
+        for (int i = 0; i < 96; i++) {
+            double a0 = i * Math.PI * 2 / 96, a1 = (i + 1) * Math.PI * 2 / 96;
+            for (int w = 0; w < 2; w++) {
+                double ri = r0 - (w == 0 ? 0.9 : 0.25), ro = r0 + (w == 0 ? 0.9 : 0.25);
+                int col = w == 0 ? 0xC060FF : 0xFFFFFF;
+                float al = (w == 0 ? 0.6f : 0.95f) * fade * (0.8f + 0.2f * Mth.sin(time * 0.3f + i * 0.4f));
+                int g0 = groundAt(Mth.floor(sp.x + Math.cos(a0) * r0), Mth.floor(sp.z + Math.sin(a0) * r0), (int) sp.y);
+                int g1 = groundAt(Mth.floor(sp.x + Math.cos(a1) * r0), Mth.floor(sp.z + Math.sin(a1) * r0), (int) sp.y);
+                double y0 = g0 + 0.06 - cp.y, y1 = g1 + 0.06 - cp.y;
+                v(vc, m, sp.x + Math.cos(a0) * ri - cp.x, y0, sp.z + Math.sin(a0) * ri - cp.z, 0.5f, 0.5f, col, al);
+                v(vc, m, sp.x + Math.cos(a1) * ri - cp.x, y1, sp.z + Math.sin(a1) * ri - cp.z, 0.5f, 0.5f, col, al);
+                v(vc, m, sp.x + Math.cos(a1) * ro - cp.x, y1, sp.z + Math.sin(a1) * ro - cp.z, 0.5f, 0.5f, col, al);
+                v(vc, m, sp.x + Math.cos(a0) * ro - cp.x, y0, sp.z + Math.sin(a0) * ro - cp.z, 0.5f, 0.5f, col, al);
+            }
+        }
+        var faces = groundFaces;
+        if (faces == null) return;
+        for (int i = 0, sz = faces.size(); i < sz; i += 4) {
+            int dx = faces.getInt(i), y = faces.getInt(i + 1), dz = faces.getInt(i + 2), fc = faces.getInt(i + 3);
+            float d = Mth.sqrt(dx * dx + dz * dz);
+            if (d > front + 1) continue;
+            int x = ox + dx, z = oz + dz;
+            // las paredes llevan la onda un poco por detras segun la altura: parece que la energia sube por ellas
+            float dd = d + Math.max(0, y - (float) sp.y) * 0.35f;
+            float vein = Mth.sin(x * 0.21f + z * 0.17f + y * 0.11f + time * 0.03f) + Mth.sin(x * 0.13f - z * 0.19f - time * 0.05f);
+            float flow = 0.5f + 0.5f * Mth.sin(dd * 0.55f - time * 0.22f + vein * 1.3f);
+            flow = flow * flow * flow;
+            float edgeF = Math.max(0f, 1f - (front - d) / 4f) * (front < GR ? 1f : 0f);
+            float a = fade * Math.min(1f, 0.1f + 0.32f * flow + 0.45f * edgeF) * Math.min(1f, (front + 1 - d)) * (fc == 0 ? 1f : 0.8f);
+            if (a <= 0.01f) continue;
+            int col = mix(0x7A28E0, 0xF0C0FF, flow);
+            double x0 = x - cp.x, y0 = y - cp.y, z0 = z - cp.z, e = 0.02;
+            switch (fc) {
+                case 0 -> { double yy = y0 + 1 + e; quad(vc, m, x0, yy, z0, x0 + 1, yy, z0, x0 + 1, yy, z0 + 1, x0, yy, z0 + 1, col, a); }
+                case 1 -> { double xx = x0 + 1 + e; quad(vc, m, xx, y0, z0, xx, y0, z0 + 1, xx, y0 + 1, z0 + 1, xx, y0 + 1, z0, col, a); }
+                case 2 -> { double xx = x0 - e; quad(vc, m, xx, y0, z0, xx, y0, z0 + 1, xx, y0 + 1, z0 + 1, xx, y0 + 1, z0, col, a); }
+                case 3 -> { double zz = z0 + 1 + e; quad(vc, m, x0, y0, zz, x0 + 1, y0, zz, x0 + 1, y0 + 1, zz, x0, y0 + 1, zz, col, a); }
+                default -> { double zz = z0 - e; quad(vc, m, x0, y0, zz, x0 + 1, y0, zz, x0 + 1, y0 + 1, zz, x0, y0 + 1, zz, col, a); }
+            }
+        }
+    }
+
+    private static void quad(VertexConsumer vc, Matrix4f m, double ax, double ay, double az, double bx, double by, double bz,
+                             double cx, double cy, double cz, double dx, double dy, double dz, int col, float a) {
+        v(vc, m, ax, ay, az, 0.5f, 0.5f, col, a); v(vc, m, bx, by, bz, 0.5f, 0.5f, col, a);
+        v(vc, m, cx, cy, cz, 0.5f, 0.5f, col, a); v(vc, m, dx, dy, dz, 0.5f, 0.5f, col, a);
     }
 
     // ---------- marcos de luz ----------
@@ -1190,6 +1549,88 @@ public final class ClientVfx {
         }
     }
 
+    // ---------- 1.0.2g: estela de fuego por el suelo ----------
+    /** Apunta donde pisa la entidad (un punto cada tick, 16 como maximo) y suelta alguna llama; true = quitarla. */
+    private static boolean fireTrailTick(Minecraft mc, FTrail ft) {
+        Entity en = mc.level.getEntity(ft.ent);
+        if (++ft.age >= ft.life + 16 || (en == null && ft.pts.isEmpty())) return true;
+        if (en != null && ft.age < ft.life) {
+            int x = Mth.floor(en.getX()), z = Mth.floor(en.getZ());
+            int g = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            ft.pts.addFirst(new double[]{en.getX(), g, en.getZ()});
+            if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, en.getX() + RND.nextGaussian() * 0.5, g + 0.2, en.getZ() + RND.nextGaussian() * 0.5, 0, 0.05, 0);
+        } else if (!ft.pts.isEmpty()) ft.pts.pollLast();   // al acabar se apaga de la cola hacia la cabeza
+        while (ft.pts.size() > (int) (16 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano
+        return false;
+    }
+
+    /** Cinta de fuego morado (textura fire_wall animada) de 5 bloques que baja y se apaga hacia la cola, con una capa clara dentro. */
+    private static void fireTrailsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc) {
+        RenderType rt = spriteType("fire_wall", false);
+        VertexConsumer fv = bs.getBuffer(rt);
+        int fi = Math.floorMod((int) (mc.level.getGameTime() / 2), 8);
+        float v0 = fi / 8f, v1 = (fi + 1) / 8f;
+        for (FTrail ft : FTRAILS) {
+            float fade = Math.min(1f, (ft.life + 16 - ft.age) / 16f);
+            int n = ft.pts.size(), k = 0;
+            double[] a = null;
+            for (double[] b : ft.pts) {
+                if (a != null) {
+                    if ((a[0] - b[0]) * (a[0] - b[0]) + (a[2] - b[2]) * (a[2] - b[2]) > 64) break;
+                    float s0 = (k - 1f) / Math.max(1, n - 1), s1 = k / (float) Math.max(1, n - 1);
+                    float H = 5f * ft.size, h0 = H * (1 - 0.8f * s0), h1 = H * (1 - 0.8f * s1), a0 = fade * (1 - s0), a1 = fade * (1 - s1);
+                    // 1.0.2g: grosor: dos paredes mas a los lados (a ft.size * 0.6 bloques), mas bajas
+                    double sx = -(b[2] - a[2]), sz = b[0] - a[0], sl = Math.sqrt(sx * sx + sz * sz);
+                    if (sl > 1e-4 && ft.size > 1.01) {
+                        double o = ft.size * 0.6 / sl;
+                        for (int sd = -1; sd <= 1; sd += 2) {
+                            double ox = sx * o * sd, oz = sz * o * sd;
+                            v(fv, m, a[0] + ox - cp.x, a[1] - 0.25 - cp.y, a[2] + oz - cp.z, s0, v1, 0x8A2BE0, a0 * 0.8f);
+                            v(fv, m, b[0] + ox - cp.x, b[1] - 0.25 - cp.y, b[2] + oz - cp.z, s1, v1, 0x8A2BE0, a1 * 0.8f);
+                            v(fv, m, b[0] + ox - cp.x, b[1] - 0.25 + h1 * 0.7 - cp.y, b[2] + oz - cp.z, s1, v0, 0x8A2BE0, a1 * 0.8f);
+                            v(fv, m, a[0] + ox - cp.x, a[1] - 0.25 + h0 * 0.7 - cp.y, a[2] + oz - cp.z, s0, v0, 0x8A2BE0, a0 * 0.8f);
+                        }
+                    }
+                    double ax = a[0] - cp.x, ay = a[1] - 0.25 - cp.y, az = a[2] - cp.z, bx = b[0] - cp.x, by = b[1] - 0.25 - cp.y, bz = b[2] - cp.z;
+                    v(fv, m, ax, ay, az, s0, v1, 0xB04CFF, a0);
+                    v(fv, m, bx, by, bz, s1, v1, 0xB04CFF, a1);
+                    v(fv, m, bx, by + h1, bz, s1, v0, 0xB04CFF, a1);
+                    v(fv, m, ax, ay + h0, az, s0, v0, 0xB04CFF, a0);
+                    v(fv, m, ax, ay, az, s0, v1, 0xE89AFF, a0);
+                    v(fv, m, bx, by, bz, s1, v1, 0xE89AFF, a1);
+                    v(fv, m, bx, by + h1 * 0.6, bz, s1, v0, 0xE89AFF, a1);
+                    v(fv, m, ax, ay + h0 * 0.6, az, s0, v0, 0xE89AFF, a0);
+                }
+                a = b; k++;
+            }
+        }
+        bs.endBatch(rt);
+    }
+
+    /** 1.0.2g: anillo pixelado en el suelo (borde que late, relleno a cuadros y un segundo anillo que se cierra hacia el centro). */
+    private static void groundRingsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        RenderType rt = spriteType("px", false);
+        VertexConsumer vc = bs.getBuffer(rt);
+        for (GRing g : GRINGS) {
+            float t = g.age + pt, a = Math.min(1f, t / 4f) * Mth.clamp((g.life + 4 - t) / 4f, 0f, 1f);
+            if (a <= 0) continue;
+            double px = 0.25, r = g.r, gy = g.y + 0.02 - cp.y, h = px * 0.5;
+            double in = r * (1 - ((t * 0.06) % 1.0));
+            int n = (int) Math.ceil(r / px) + 1;
+            int glow = mix(g.color, 0x2FB8A8, 0.6f);
+            float ea = a * (0.75f + 0.25f * Mth.sin(t * 0.5f));
+            for (int i = -n; i < n; i++)
+                for (int j = -n; j < n; j++) {
+                    double ux = (i + 0.5) * px, uz = (j + 0.5) * px, d = Math.sqrt(ux * ux + uz * uz);
+                    double cx = g.x + ux - cp.x, cz = g.z + uz - cp.z;
+                    if (Math.abs(d - r) < px * 0.55) flat(vc, m, cx - h, cz - h, cx + h, cz - h, cx + h, cz + h, cx - h, cz + h, gy + 0.01, glow, ea);
+                    else if (Math.abs(d - in) < px * 0.5 && in > px) flat(vc, m, cx - h, cz - h, cx + h, cz - h, cx + h, cz + h, cx - h, cz + h, gy + 0.005, glow, a * 0.6f);
+                    else if (d < r) flat(vc, m, cx - h, cz - h, cx + h, cz - h, cx + h, cz + h, cx - h, cz + h, gy, g.color, a * (((i + j) & 1) == 0 ? 0.45f : 0.28f));
+                }
+        }
+        bs.endBatch(rt);
+    }
+
     // ---------- laser de punteria (torres) ----------
     /** Halo azul, cuerpo y nucleo blanco que tiembla un poco, y un circulo pixelado en el suelo donde va a impactar. */
     private static void lasersDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
@@ -1202,9 +1643,10 @@ public final class ClientVfx {
             Vec3 s = center(en, pt);
             double ex = Mth.lerp(pt, lz.ox, lz.ex), ey = Mth.lerp(pt, lz.oy, lz.ey), ez = Mth.lerp(pt, lz.oz, lz.ez);
             float fl = 0.85f + 0.15f * Mth.sin(t * 2.1f);
-            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, lz.color, a * 0.3f, cp, lz.w * 4.0 * fl);
-            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, lz.color, a * 0.85f, cp, lz.w * 1.6);
-            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, 0xFFFFFF, a, cp, lz.w * 0.55 * fl);
+            // 1.0.2g: color sculk: cuerpo verde azulado oscuro con un brillo turquesa suave (antes nucleo blanco y celeste)
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, 0x2FB8A8, a * 0.18f, cp, lz.w * 4.0 * fl);
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, lz.color, a * 0.9f, cp, lz.w * 1.6);
+            edge(vc, m, s.x, s.y, s.z, ex, ey, ez, 0x5FD6C4, a * 0.75f, cp, lz.w * 0.5 * fl);
             // zona de impacto: circulo pixelado en el suelo (borde que late + relleno a cuadros)
             double px = 0.25, r = 1.4, gy = ey - 0.55 - cp.y, h = px * 0.5;
             float ea = a * (0.7f + 0.3f * Mth.sin(t * 0.6f));
@@ -1662,6 +2104,8 @@ public final class ClientVfx {
     private static Vec3 pos(P q, float pt, Vec3 cp) {
         return new Vec3(q.x + q.vx * pt - cp.x, q.y + q.vy * pt - cp.y, q.z + q.vz * pt - cp.z);
     }
+
+    static int mixColor(int a, int b, float t) { return mix(a, b, t); }
 
     private static int mix(int a, int b, float t) {
         int r = (int) Mth.lerp(t, (a >> 16) & 255, (b >> 16) & 255);

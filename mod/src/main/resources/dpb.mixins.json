@@ -17,6 +17,8 @@
     "WitherBossMixin"
   ],
   "client": [
+    "client.CameraAccess",
+    "client.CameraSetupMixin",
     "client.DragonRendererMixin",
     "client.LoopMusicMixin",
     "client.SoundChannelsMixin",

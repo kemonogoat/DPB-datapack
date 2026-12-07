@@ -10,6 +10,9 @@ scoreboard players set $hcb dke.hc 0
 scoreboard players set $hcw dke.hc -1
 scoreboard players set $p2hc dke.compat 1
 scoreboard players set $uhc dke.sq 0
+# DPB mod 1.0.2g: flechas de las lluvias de flechas con contorno morado (Glowing + equipo dke_arw)
+team add dke_arw
+team modify dke_arw color dark_purple
 team add dke_hc
 team modify dke_hc color dark_purple
 scoreboard objectives add dke.raid dummy
