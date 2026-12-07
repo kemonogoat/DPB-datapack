@@ -5,11 +5,13 @@ import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
+import dpb.island.FireTrail;
 import dpb.island.Garden;
 import dpb.island.IslandService;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -21,7 +23,7 @@ import java.util.stream.StreamSupport;
 /**
  * Comandos de Dragon Prime Battle. {@code /dpb}: solo lo necesario para probar la pelea (saltar fases, raids y
  * oleadas, provocar ataques y reiniciar); {@code /dpb help} lo explica. {@code /dpbhook} es interno: lo usa el datapack
- * para pedirle cosas al mod (cambios de la isla, crear el dragon) y no sale en la ayuda.
+ * para pedirle cosas al mod (cambios de la isla, crear el dragon, estelas de fuego) y no sale en la ayuda.
  */
 public final class DpbCommand {
     private DpbCommand() {}
@@ -62,7 +64,12 @@ public final class DpbCommand {
                         .then(Commands.literal("damage").then(Commands.argument("level", IntegerArgumentType.integer(1, 7))
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))
-                .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; })));
+                .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; }))
+                .then(Commands.literal("fire").then(Commands.argument("pos", BlockPosArgument.blockPos())
+                        .then(Commands.argument("ticks", IntegerArgumentType.integer(1, 200)).executes(c -> {
+                            FireTrail.put(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "ticks"));
+                            return 1;
+                        })))));
     }
 
     private static net.minecraft.server.level.ServerLevel end(CommandContext<CommandSourceStack> c) {

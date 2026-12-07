@@ -4,6 +4,8 @@ scoreboard players set $si dke.si 0
 scoreboard players set $t dke.si 0
 scoreboard players set $go dke.si 1
 dpbhook summon
+# DPB mod 1.0: el dragon empieza ya (antes esperaba a tick_1s: hasta 1 s tarde); asi la oleada 1 ($rt 24 en si/sof) sale justo al acabar la melodia si_p2 (t573) / ejecutor: servidor / forzar: function dke:si/finish
+execute in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=!dke.started,tag=!trueEnding_mirrordragon,limit=1] run function dke:dragons/ender_dragon_start
 tag @e[type=minecraft:end_crystal] remove dke.si.k
 execute in minecraft:the_end positioned 0 64 -1000 run tag @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] add dke.si.k
 execute in minecraft:the_end positioned 1000 64 0 run tag @n[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] add dke.si.k

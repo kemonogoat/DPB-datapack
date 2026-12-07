@@ -1,7 +1,10 @@
 # Ultimate v89: en Set of Fools (fase 0) el nombre va con la fuente invisible dke:blank (antes texto vacio, y la barra vanilla podia mostrar "Ender Dragon"). Ejecutor: dragon. Forzar: automatico cada segundo
 # Nombre del dragon (la barra vanilla usa el CustomName) y de la barra de color. Se reaplica cada segundo.
 execute if score @s dke.phase matches 0 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
-execute if score $bars dke.compat matches 1 if score @s dke.phase matches 0 run bossbar set dke:phase name {"text":"Set of Fools","color":"#D8B4FE"}
+# DPB mod 1.0: con la raid en curso la barra dice la oleada (descanso entre oleadas) / ejecutor: dragon / forzar: automatico
+execute if score $bars dke.compat matches 1 if score @s dke.phase matches 0 unless score $rd dke.raid matches 1 run bossbar set dke:phase name {"text":"Set of Fools","color":"#D8B4FE"}
+execute if score $bars dke.compat matches 1 if score @s dke.phase matches 0 if score $rd dke.raid matches 1 if score $rt dke.raid matches -1 run bossbar set dke:phase name [{"text":"Raid · Oleada ","color":"#FF6B6B"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7"}]
+execute if score $bars dke.compat matches 1 if score @s dke.phase matches 0 if score $rd dke.raid matches 1 unless score $rt dke.raid matches -1 run bossbar set dke:phase name {"text":"Raid · Descanso","color":"#FFB4B4"}
 execute if score @s dke.phase matches 1 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Chaos Prison","color":"#D8B4FE"}'
 execute if score $bars dke.compat matches 1 if score @s dke.phase matches 1 run bossbar set dke:phase name {"text":"Chaos Prison","color":"#D8B4FE"}
 execute if score @s dke.phase matches 3 run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Ender Dragon Prime","color":"#8E24FF","bold":true}'

@@ -50,8 +50,9 @@ execute unless score $pz dke.compat matches 1.. run function dke:p2/tick
 # v70: dragon oculto/quieto en el centro hasta el drop de HATE
 execute as @e[type=minecraft:ender_dragon,tag=dke.hold,tag=!trueEnding_mirrordragon] at @s run function dke:compat/hold_tick
 # v362: Set of Fools ($p1s 1..3): anillo de fuego morado entre las torres y limite de altura de los ghasts (150)
-execute if score $p1s dke.compat matches 1..3 run function dke:ring/tick
-execute unless score $p1s dke.compat matches 1..3 run kill @e[type=minecraft:marker,tag=dke.ring]
+# DPB mod 1.0: el anillo solo arde mientras dura la raid ($rd 1)
+execute if score $p1s dke.compat matches 1..3 if score $rd dke.raid matches 1 run function dke:ring/tick
+execute unless score $rd dke.raid matches 1 run kill @e[type=minecraft:marker,tag=dke.ring]
 # Ultimate v172: fuera de Set of Fools no quedan rafagas de viento / ejecutor: servidor / forzar: automatico
 execute unless score $p1s dke.compat matches 1..3 run kill @e[type=minecraft:marker,tag=dke.rwg]
 execute if score $p1s dke.compat matches 1..3 in minecraft:the_end as @e[type=minecraft:ghast,y=150,dy=600] at @s run tp @s ~ 148 ~

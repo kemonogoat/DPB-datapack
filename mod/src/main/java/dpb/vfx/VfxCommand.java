@@ -39,6 +39,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx sonic <entidades> <tamano>          (3.1.0) proyectil sonoro: bola cian pixelada + linea blanca + ondas sculk
  * /dpbvfx sonicburst <pos> <tamano>           (3.1.0) estrella cian + ondas + rayitas (disparo e impacto de SONIC)
  * /dpbvfx snowfall <entidades> <vida>         (3.1.0) nevada suave que cae debajo de la entidad
+ * /dpbvfx firering <centro> <radio> <alto> <color> <vida>   (DPB 1.0) muro de llamas estiradas alrededor del centro (anillo de
+ *     fuego de Set of Fools); mandarlo cada segundo con vida algo mayor lo mantiene encendido y al dejar de mandarlo se apaga
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
@@ -178,6 +180,13 @@ public final class VfxCommand {
                 return send(c, p, new VfxPayload(VfxPayload.SPARKS, 0, p.x, p.y, p.z, 0, 0, 0, col(c), 1f,
                         IntegerArgumentType.getInteger(c, "life"), Math.min(300, IntegerArgumentType.getInteger(c, "count")), FloatArgumentType.getFloat(c, "speed")), false);
             })))))))
+            .then(Commands.literal("firering").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("radius").then(f("height")
+                .then(color().then(i("life").executes(c -> {
+                    Vec3 at = Vec3Argument.getVec3(c, "pos");
+                    return send(c, at, new VfxPayload(VfxPayload.FIRERING, 0, at.x, at.y, at.z, 0, 0, 0, col(c),
+                            FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0,
+                            FloatArgumentType.getFloat(c, "height"), ""), true);
+                })))))))
             .then(Commands.literal("burst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.BURST, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);

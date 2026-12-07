@@ -3,3 +3,5 @@ execute if predicate true_ending:chance/10_percent unless entity @e[type=area_ef
 execute positioned ~ ~.2 ~ run data modify entity @e[sort=nearest,limit=1,type=area_effect_cloud,tag=trueEnding_dragonbreath] Owner set from entity @e[type=ender_dragon,sort=nearest,limit=1] UUID
 execute positioned ~ ~-1 ~ as @e[distance=..4.5,type=!#true_ending:misc,type=!ender_dragon] at @s run function true_ending:boss/laser/hit_entity
 execute if score pearlbreaking trueEnding_settings matches 1 positioned ~ ~ ~ as @e[distance=..5,type=item,nbt={Item:{id:"minecraft:ender_pearl"}}] at @s run function true_ending:other/shatter_ender_pearl
+# DPB mod 1.0: estela corta de fuego morado donde pega el laser (se apaga sola en 1 s) / ejecutor: marcador dke.f1lr / forzar: /function dke:force/cp/t31
+execute if predicate dke:chance40 run dpbhook fire ~ ~ ~ 20

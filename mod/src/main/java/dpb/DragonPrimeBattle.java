@@ -6,6 +6,7 @@ import dpb.ai.dragon.DragonBrain;
 import dpb.command.DpbCommand;
 import dpb.core.Dpb;
 import dpb.island.ArenaGuard;
+import dpb.island.FireTrail;
 import dpb.island.Garden;
 import dpb.vfx.VfxCommand;
 import dpb.vfx.VfxPayload;
@@ -93,6 +94,7 @@ public final class DragonPrimeBattle {
         ServerLevel end = server.getLevel(Level.END);
         if (end == null) return;
         Garden.tick(end);
+        FireTrail.tick(end);
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
     }
 }

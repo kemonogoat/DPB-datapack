@@ -79,6 +79,10 @@ public final class ClientVfx {
     private static final class Aura { int ent, color, life, age; float size; String tex; }
     private static final class Emit { int ent, life, age; }
     private static final List<Aura> AURAS = new ArrayList<>();
+    /** DPB 1.0: anillo de fuego de Set of Fools (uno a la vez): paneles de llama estirados sobre el suelo de cada tramo */
+    private static final class FireRing { double x, y, z; float r, h; int color, life, age; int[] ground; }
+    private static FireRing fireRing;
+    private static final int RING_SEGS = 320;
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
      *  2.5.0: 6 rayita fija (de x,y,z a +e), 7 destello plano en el suelo, 8 bolita; delay = ticks sin dibujar al principio */
@@ -144,6 +148,13 @@ public final class ClientVfx {
                 IMPACTS.add(im);
                 flash(p.x() + d.x * s * 0.3, p.y() + d.y * s * 0.3, p.z() + d.z * s * 0.3, p.color(), s * 1.6f, 4);
                 flash(p.x(), p.y(), p.z(), 0xFFFFFF, s * 0.7f, 3);
+            }
+            case VfxPayload.FIRERING -> {
+                FireRing fr = fireRing != null && Math.abs(fireRing.r - p.size()) < 0.01f ? fireRing : new FireRing();
+                fr.x = p.x(); fr.y = p.y(); fr.z = p.z(); fr.r = p.size(); fr.h = p.size2(); fr.color = p.color();
+                fr.life = fr.age + Math.max(2, p.life());
+                fr.ground = null;   // el suelo se vuelve a medir (cambia con el jardin)
+                fireRing = fr;
             }
             case VfxPayload.COMET -> {
                 TRAILS.removeIf(t -> t.ent == p.ent());
@@ -312,7 +323,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -359,6 +370,8 @@ public final class ClientVfx {
             }
         }
         AURAS.removeIf(a -> ++a.age >= a.life || mc.level.getEntity(a.ent) == null);
+        if (fireRing != null && ++fireRing.age >= fireRing.life) fireRing = null;
+        if (fireRing != null) ringTick(mc, fireRing);
         for (Iterator<Emit> it = EMITS.iterator(); it.hasNext(); ) {   // 3.1.0: nevada debajo de la entidad
             Emit em = it.next();
             Entity en = mc.level.getEntity(em.ent);
@@ -413,7 +426,7 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty()) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -677,6 +690,7 @@ public final class ClientVfx {
                 v(sc, m, c.x - left.x() * h + up.x() * h, c.y - left.y() * h + up.y() * h, c.z - left.z() * h + up.z() * h, 1, v0, sp.color, a);
             }
         }
+        if (fireRing != null) ringDraw(bs, m, cp, fireRing, pt);
         // 2.6.0: proyectil cometa = una textura de gota (drop) a lo largo del movimiento, de cara a la camara alrededor del eje;
         // visto de frente se funde con la cabeza redonda (drop_head) para que no desaparezca
         bs.endBatch(spriteType("smoke_px", true));   // 2.8.0: el humo se dibuja antes: la gota queda encima
@@ -708,6 +722,63 @@ public final class ClientVfx {
         bs.endBatch(T_GLOW);
         bs.endBatch(T_RING);
         bs.endBatch(T_SMOKE);
+    }
+
+    // ---------- anillo de fuego ----------
+    /** Suelo bajo cada tramo (se mide al recibir el paquete) y brasas que suben cerca del jugador. */
+    private static void ringTick(Minecraft mc, FireRing fr) {
+        if (fr.ground == null) {
+            fr.ground = new int[RING_SEGS];
+            for (int i = 0; i < RING_SEGS; i++) {
+                double a = i * Math.PI * 2 / RING_SEGS;
+                int bx = Mth.floor(fr.x + Math.cos(a) * fr.r), bz = Mth.floor(fr.z + Math.sin(a) * fr.r);
+                fr.ground[i] = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+            }
+        }
+        if (mc.player == null) return;
+        double pa = Math.atan2(mc.player.getZ() - fr.z, mc.player.getX() - fr.x);
+        for (int k = 0; k < 5; k++) {
+            double a = pa + (RND.nextDouble() - 0.5) * 1.4;
+            int seg = Math.floorMod((int) Math.round(a / (Math.PI * 2) * RING_SEGS), RING_SEGS);
+            if (fr.ground[seg] <= mc.level.getMinBuildHeight() + 1) continue;
+            double rr = fr.r + (RND.nextDouble() - 0.5) * 1.6;
+            P q = add(3, fr.x + Math.cos(a) * rr, fr.ground[seg] + RND.nextDouble() * fr.h * 0.6, fr.z + Math.sin(a) * rr,
+                    RND.nextInt(3) == 0 ? 0xFFD6FF : fr.color, 0.06f + RND.nextFloat() * 0.06f, 20 + RND.nextInt(25));
+            q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.12 + RND.nextDouble() * 0.12; q.drag = 0.96f;
+        }
+    }
+
+    /** Dos capas de paneles tangentes al anillo: atras alta y tenue, delante mas baja y brillante; cada tramo con su fotograma. */
+    private static void ringDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, FireRing fr, float pt) {
+        if (fr.ground == null) return;
+        float t = fr.age + pt;
+        float fade = Math.min(1f, t / 20f) * Math.min(1f, (fr.life - t) / 20f);
+        if (fade <= 0) return;
+        VertexConsumer vc = bs.getBuffer(spriteType("fire_wall", false));
+        int frames = 8, minY = Minecraft.getInstance().level.getMinBuildHeight() + 1;
+        double step = Math.PI * 2 / RING_SEGS;
+        for (int layer = 0; layer < 2; layer++) {
+            float hMul = layer == 0 ? 1f : 0.62f, a = (layer == 0 ? 0.55f : 0.9f) * fade;
+            int col = layer == 0 ? fr.color : mix(fr.color, 0xFFFFFF, 0.35f);
+            double rr = fr.r + (layer == 0 ? 0.6 : -0.3);
+            for (int i = 0; i < RING_SEGS; i++) {
+                int g0 = fr.ground[i], g1 = fr.ground[(i + 1) % RING_SEGS];
+                if (g0 <= minY || g1 <= minY) continue;   // sin suelo (vacio): no hay llamas
+                double a0 = i * step, a1 = a0 + step;
+                double x0 = fr.x + Math.cos(a0) * rr - cp.x, z0 = fr.z + Math.sin(a0) * rr - cp.z;
+                double x1 = fr.x + Math.cos(a1) * rr - cp.x, z1 = fr.z + Math.sin(a1) * rr - cp.z;
+                float flick = 0.8f + 0.2f * Mth.sin(t * 0.21f + i * 1.7f + layer);
+                double h = fr.h * hMul * flick;
+                int fi = Math.floorMod((int) (t / 2) + i * 3 + layer * 4, frames);
+                float v0 = (float) fi / frames, v1 = (float) (fi + 1) / frames;
+                float u0 = (i % 4) / 4f, u1 = u0 + 0.25f;
+                double y0 = g0 - 0.3 - cp.y, y1 = g1 - 0.3 - cp.y;
+                v(vc, m, x0, y0, z0, u0, v1, col, a);
+                v(vc, m, x1, y1, z1, u1, v1, col, a);
+                v(vc, m, x1, y1 + h, z1, u1, v0, col, a);
+                v(vc, m, x0, y0 + h, z0, u0, v0, col, a);
+            }
+        }
     }
 
     private static Vec3 pos(P q, float pt, Vec3 cp) {
