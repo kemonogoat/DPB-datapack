@@ -26,14 +26,7 @@ execute if score $raa dke.ra matches 1.. run function dke:ra/tick
 scoreboard players set $p3 dke.compat 0
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] run scoreboard players set $p3 dke.compat 1
 execute if score $pause dke.cb matches 1 run return 0
-# v316: FINAL ROAR (dke.phase=4, primeros 100 s = dke.phase_t 0..1999): $fr=1 -> mismo planificador, un ataque tras otro con 1 s de cooldown
-scoreboard players set $fr dke.compat 0
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=4,dke.phase_t=..1999},limit=1] run scoreboard players set $fr dke.compat 1
-execute unless score $fr dke.compat matches 1 run scoreboard players set $frp dke.sq 0
-execute if score $fr dke.compat matches 1 unless score $frp dke.sq matches 1 run function dke:p2/sq_reset
-execute if score $fr dke.compat matches 1 unless score $frp dke.sq matches 1 run scoreboard players set $gap dke.sq 0
-execute if score $fr dke.compat matches 1 run scoreboard players set $frp dke.sq 1
-execute unless score $p3 dke.compat matches 1 unless score $fr dke.compat matches 1 run scoreboard players set $p3p dke.sq 0
+execute unless score $p3 dke.compat matches 1 run scoreboard players set $p3p dke.sq 0
 execute unless score $p3 dke.compat matches 1 if score $ptw dke.f1 matches 1 run function dke:f1/prime_off
 # v339: cristal destruido (en Ender Dragon Prime, fase 3) -> $ccq=1: el dragon hace al instante un ataque FURIOUS al azar (en cuanto pueda, ver p2/cry_go)
 execute store result score $cc dke.sq if entity @e[type=minecraft:end_crystal,tag=!dke.f1lc,predicate=dke:dragon_lair]
@@ -44,10 +37,10 @@ execute unless score $p3 dke.compat matches 1 run scoreboard players set $ccg dk
 execute unless score $p3 dke.compat matches 1 run scoreboard players set $ccq dke.sq 0
 execute if score $p3 dke.compat matches 1 if score $ccg dke.sq matches 1 if score $ccd dke.sq matches 1.. run scoreboard players set $ccq dke.sq 1
 execute if score $p3 dke.compat matches 1 run scoreboard players set $ccg dke.sq 1
-execute unless score $p3 dke.compat matches 1 unless score $fr dke.compat matches 1 run return 0
+execute unless score $p3 dke.compat matches 1 run return 0
 execute if predicate dke:chance_amb as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] at @s run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1.25 0.9
-execute unless score $fr dke.compat matches 1 if score $p3p dke.sq matches 0 run function dke:p2/sq_reset
-execute unless score $fr dke.compat matches 1 run scoreboard players set $p3p dke.sq 1
+execute if score $p3p dke.sq matches 0 run function dke:p2/sq_reset
+scoreboard players set $p3p dke.sq 1
 # v315: torres con los ataques de Chaos Prison
 execute if score $p3 dke.compat matches 1 run function dke:f1/prime_towers
 # v189: SUPER DIVE (carga + beacons) y REAPER en curso
@@ -109,7 +102,6 @@ execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 0
 # modo: 1 = sin cristales
 execute store success score $m1 dke.sq unless entity @e[type=minecraft:end_crystal,tag=!dke.f1lc,predicate=dke:dragon_lair]
-execute if score $fr dke.compat matches 1 run scoreboard players set $m1 dke.sq 1
 # marca los ataques de la lista usados (v355: con o sin cristales; DEATHSTRIKE y OMNI-TRIDENT no cuentan)
 execute if score #run ender_grid matches 1 run scoreboard players set $ugd dke.sq 1
 execute if score $act dke.ebl matches 1 run scoreboard players set $uebl dke.sq 1
@@ -209,7 +201,6 @@ execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 if score $
 execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 if score $m1 dke.sq matches 1 if score $sqn dke.sq matches 3.. run scoreboard players set $gap dke.sq 80
 execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 if score $m1 dke.sq matches 1 if score $sqn dke.sq matches 3.. run scoreboard players set $sqn dke.sq 0
 execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 unless score $m1 dke.sq matches 1 run scoreboard players set $sqn dke.sq 0
-execute if score $fr dke.compat matches 1 if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 run scoreboard players set $gap dke.sq 20
 # v211: CRYSTAL RAID acabado por el primer impacto: el dragon puede atacar ya
 execute if score $crskip dke.cr matches 1 run scoreboard players set $gap dke.sq 0
 scoreboard players set $crskip dke.cr 0
@@ -283,10 +274,9 @@ scoreboard players operation $pu dke.sq += $ufd dke.sq
 scoreboard players operation $pu dke.sq += $uff dke.sq
 # Ultimate v199: quitado el seguro anti-atasco de 20 s que borraba la lista a medias (ya no hace falta: los ataques se marcan al lanzarse)
 # Ultimate v199: la lista ya NO se acorta con los cristales rotos ($lim quitado): se reinicia solo cuando han salido todos sus ataques (p2/sq_end_chk)
-execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 unless score $fr dke.compat matches 1 run function dke:p2/sq_end_chk
+execute if score $busy dke.sq matches 0 if score $pb dke.sq matches 1 run function dke:p2/sq_end_chk
 scoreboard players operation $pb dke.sq = $busy dke.sq
 # v355: (quitado) la lista ya no se borra cuando hay cristales: persiste hasta completarse
-execute if score $fr dke.compat matches 1 if score $busy dke.sq matches 0 run function dke:p2/sq_clear_used
 execute if score $busy dke.sq matches 0 if score $gap dke.sq matches 1.. run scoreboard players remove $gap dke.sq 1
 # $p2off: sin ataques de DKE/TRU.E mientras hay cooldown, un ataque propio activo o modo secuencia
 execute if score $m1 dke.sq matches 1 run scoreboard players set $p2off dke.compat 1
@@ -319,8 +309,8 @@ execute if score $dsp dke.sq matches 1.. run function dke:ds/pre_tick
 # DEATHSTRIKE por umbral de vida (66 % = 676, 33 % = 338 sobre 1024), una vez cada uno
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] store result score $hp dke.sq run data get entity @s Health 1
 # v28: DEATHSTRIKE ya NO espera el cooldown ($gap): arranca en cuanto ningun ataque esta activo tras bajar la vida a 66 % / 33 % (antes solo salia si $gap=0 justo cuando no habia ataque, y la tirada normal de ataques se lo comia)
-execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $fr dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 0 if score $hp dke.sq matches ..676 run function dke:ds/pre_66
-execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $fr dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 1 if score $ds33 dke.sq matches 0 if score $hp dke.sq matches ..338 run function dke:ds/pre_33
+execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 0 if score $hp dke.sq matches ..676 run function dke:ds/pre_66
+execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 1 if score $ds33 dke.sq matches 0 if score $hp dke.sq matches ..338 run function dke:ds/pre_33
 # v339: ataque furious por cristal destruido (antes del pool normal; sin esperar al cooldown)
 execute unless score $test dke.compat matches 1 if score $ccq dke.sq matches 1 if score $busy dke.sq matches 0 unless score $seq dke.compat matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:p2/cry_go
 # arranca el siguiente ataque al azar del pool (modo cristales: cada 4 s sin limite de repeticion; modo secuencia: 3 distintos y cooldown de 6 s)

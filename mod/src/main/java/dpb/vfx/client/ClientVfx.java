@@ -62,6 +62,7 @@ public final class ClientVfx {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(ClientVfx::onTick);
+        NeoForge.EVENT_BUS.addListener(ClientVfx::onCamera);
         NeoForge.EVENT_BUS.addListener(ClientVfx::onRender);
     }
 
@@ -83,6 +84,13 @@ public final class ClientVfx {
     private static final class FireRing { double x, y, z; float r, h; int color, life, age; int[] ground; }
     private static FireRing fireRing;
     private static final int RING_SEGS = 320;
+    /** DPB 1.0, The Final Roar: luz que sale del dragon, temblor de camara y espiral de pilares (RoarSpiral) con el pilar central */
+    private static final class Rays { int ent, color, life, age; }
+    private static final List<Rays> RAYS = new ArrayList<>();
+    private static float shakeAmp; private static int shakeLife, shakeAge;
+    private static final class Spiral { double x, y, z, top; int color, life, age; long start; float r; }
+    private static Spiral spiral;
+    private static final int[] PILLAR_COLS = {0xFFFFFF, 0xFFB8F2, 0xE04CFF, 0x8E24FF, 0xC7A6FF};
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
      *  2.5.0: 6 rayita fija (de x,y,z a +e), 7 destello plano en el suelo, 8 bolita; delay = ticks sin dibujar al principio */
@@ -155,6 +163,20 @@ public final class ClientVfx {
                 fr.life = fr.age + Math.max(2, p.life());
                 fr.ground = null;   // el suelo se vuelve a medir (cambia con el jardin)
                 fireRing = fr;
+            }
+            case VfxPayload.DEATHRAYS -> {
+                Rays r = new Rays();
+                r.ent = p.ent(); r.color = p.color(); r.life = Math.max(2, p.life());
+                RAYS.removeIf(o -> o.ent == r.ent);
+                RAYS.add(r);
+            }
+            case VfxPayload.SHAKE -> { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; }
+            case VfxPayload.SPIRAL -> {
+                if (p.size() <= 0) { spiral = null; return; }
+                Spiral sp = spiral != null ? spiral : new Spiral();
+                sp.x = p.x(); sp.y = p.y(); sp.z = p.z(); sp.top = p.y2(); sp.color = p.color(); sp.r = p.size();
+                sp.start = p.count(); sp.life = sp.age + p.life();
+                spiral = sp;
             }
             case VfxPayload.COMET -> {
                 TRAILS.removeIf(t -> t.ent == p.ent());
@@ -323,7 +345,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { fireRing = null; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -371,6 +393,9 @@ public final class ClientVfx {
         }
         AURAS.removeIf(a -> ++a.age >= a.life || mc.level.getEntity(a.ent) == null);
         if (fireRing != null && ++fireRing.age >= fireRing.life) fireRing = null;
+        RAYS.removeIf(r -> ++r.age >= r.life || mc.level.getEntity(r.ent) == null);
+        if (shakeLife > 0 && ++shakeAge >= shakeLife) shakeLife = 0;
+        if (spiral != null && ++spiral.age >= spiral.life) spiral = null;
         if (fireRing != null) ringTick(mc, fireRing);
         for (Iterator<Emit> it = EMITS.iterator(); it.hasNext(); ) {   // 3.1.0: nevada debajo de la entidad
             Emit em = it.next();
@@ -426,7 +451,7 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -691,6 +716,8 @@ public final class ClientVfx {
             }
         }
         if (fireRing != null) ringDraw(bs, m, cp, fireRing, pt);
+        if (!RAYS.isEmpty()) raysDraw(bs, m, cp, mc, pt);
+        if (spiral != null) spiralDraw(bs, m, cp, mc, pt);
         // 2.6.0: proyectil cometa = una textura de gota (drop) a lo largo del movimiento, de cara a la camara alrededor del eje;
         // visto de frente se funde con la cabeza redonda (drop_head) para que no desaparezca
         bs.endBatch(spriteType("smoke_px", true));   // 2.8.0: el humo se dibuja antes: la gota queda encima
@@ -722,6 +749,70 @@ public final class ClientVfx {
         bs.endBatch(T_GLOW);
         bs.endBatch(T_RING);
         bs.endBatch(T_SMOKE);
+    }
+
+    // ---------- The Final Roar ----------
+    /** Temblor: giro de camara que se calma con el tiempo. */
+    private static void onCamera(net.neoforged.neoforge.client.event.ViewportEvent.ComputeCameraAngles e) {
+        if (shakeLife <= 0) return;
+        float t = shakeAge + (float) e.getPartialTick(), f = t / shakeLife, a = shakeAmp * (1 - f) * (1 - f);
+        e.setPitch(e.getPitch() + Mth.sin(t * 2.3f) * a);
+        e.setYaw(e.getYaw() + Mth.sin(t * 1.7f + 1.3f) * a);
+        e.setRoll(e.getRoll() + Mth.sin(t * 3.1f + 0.7f) * a * 0.8f);
+    }
+
+    /** Rayos de luz que salen del cuerpo, como cuando muere el dragon: crecen, giran despacio y se apagan al final. */
+    private static void raysDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (Rays r : RAYS) {
+            Entity en = mc.level.getEntity(r.ent);
+            if (en == null) continue;
+            Vec3 c = center(en, pt).subtract(cp);
+            float t = r.age + pt, f = t / r.life, grow = Math.min(1f, f * 2.5f), fade = f > 0.8f ? (1 - f) / 0.2f : 1f;
+            RandomSource rs = RandomSource.create(r.ent * 31L);
+            for (int i = 0; i < 40; i++) {
+                double yaw = rs.nextDouble() * Math.PI * 2 + t * 0.01 * (rs.nextDouble() - 0.5), pit = Math.asin(rs.nextDouble() * 2 - 1);
+                Vec3 d = new Vec3(Math.cos(pit) * Math.cos(yaw), Math.sin(pit), Math.cos(pit) * Math.sin(yaw));
+                double len = (6 + rs.nextDouble() * 14) * grow, w = (0.5 + rs.nextDouble() * 1.4) * grow;
+                Vec3 tip = c.add(d.scale(len)), side = d.cross(tip);
+                side = side.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : side.normalize().scale(w);
+                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, fade);
+                v(vc, m, tip.x + side.x, tip.y + side.y, tip.z + side.z, 0.5f, 0.5f, r.color, 0);
+                v(vc, m, tip.x - side.x, tip.y - side.y, tip.z - side.z, 0.5f, 0.5f, r.color, 0);
+                v(vc, m, c.x, c.y, c.z, 0.5f, 0.5f, 0xFFFFFF, fade);
+            }
+        }
+    }
+
+    /** Pilar vertical de cara a la camara (gira solo en vertical) con la textura de estela: brillante en el medio. */
+    private static void pillar(VertexConsumer vc, Matrix4f m, double x, double y0, double y1, double z, double w, int col, float a) {
+        Vec3 side = new Vec3(z, 0, -x);
+        side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize().scale(w * 0.5);
+        v(vc, m, x - side.x, y0, z - side.z, 0, 0, col, a);
+        v(vc, m, x + side.x, y0, z + side.z, 0, 1, col, a);
+        v(vc, m, x + side.x, y1, z + side.z, 1, 1, col, a);
+        v(vc, m, x - side.x, y1, z - side.z, 1, 0, col, a);
+    }
+
+    private static void spiralDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, float pt) {
+        Spiral sp = spiral;
+        VertexConsumer vc = bs.getBuffer(T_TRAIL);
+        float gt = sp.age + pt, fade = Math.min(1f, gt / 10f) * Math.min(1f, (sp.life - gt) / 10f);
+        // pilar central donde flota el dragon
+        double cx = sp.x - cp.x, cz = sp.z - cp.z;
+        float pulse = 0.75f + 0.25f * Mth.sin(gt * 0.15f);
+        pillar(vc, m, cx, sp.y - 3 - cp.y, sp.top + 14 - cp.y, cz, sp.r * 2, sp.color, 0.55f * pulse * fade);
+        pillar(vc, m, cx, sp.y - 3 - cp.y, sp.top + 14 - cp.y, cz, sp.r * 0.7, 0xFFFFFF, 0.8f * fade);
+        // espiral
+        double t = mc.level.getGameTime() + pt - sp.start;
+        double y0 = sp.y - 6 - cp.y, y1 = sp.y + 44 - cp.y;
+        dpb.ai.dragon.RoarSpiral.forEach(t, (x, z, age, id) -> {
+            double rr = Math.sqrt(x * x + z * z);
+            float a = Math.min(1f, (float) age / 8f) * (float) Mth.clamp((dpb.ai.dragon.RoarSpiral.RMAX - rr) / 10, 0, 1) * fade;
+            double px = sp.x + x - cp.x, pz = sp.z + z - cp.z;
+            pillar(vc, m, px, y0, y1, pz, 1.6, PILLAR_COLS[Math.floorMod(id, PILLAR_COLS.length)], a);
+            pillar(vc, m, px, y0, y1, pz, 0.5, 0xFFFFFF, a);
+        });
     }
 
     // ---------- anillo de fuego ----------

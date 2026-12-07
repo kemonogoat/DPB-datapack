@@ -3,6 +3,7 @@ package dpb;
 import dpb.ai.blaze.BlazeAiCommand;
 import dpb.ai.blaze.BlazeFlight;
 import dpb.ai.dragon.DragonBrain;
+import dpb.ai.dragon.FinalRoar;
 import dpb.command.DpbCommand;
 import dpb.core.Dpb;
 import dpb.island.ArenaGuard;
@@ -22,6 +23,8 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -47,6 +50,8 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onCommands);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEntityTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDamage);
+        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDeath);
+        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onLeave);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
@@ -73,18 +78,33 @@ public final class DragonPrimeBattle {
         if (ent.level().isClientSide() || !ent.isAlive()) return;
         if (ent instanceof Blaze b && b.getTags().contains(BlazeFlight.TAG_BOSS)) BlazeFlight.tick(b);
         else if (ent instanceof EnderDragon d) {
+            if (FinalRoar.active(d)) { FinalRoar.tick(d); return; }
             if (DragonBrain.controls(d)) DragonBrain.safety(d);
             DragonBrain.postTick(d);
         }
     }
 
     private static void onDamage(LivingIncomingDamageEvent e) {
+        // THE FINAL ROAR: solo el golpe cuerpo a cuerpo de un jugador, con el dragon suspendido, lo mata
+        if (e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) {
+            if (FinalRoar.allowDamage(d, e.getSource())) e.setAmount(100000f);
+            else e.setCanceled(true);
+            return;
+        }
         var tags = e.getEntity().getTags();
         // Chimera Blaze puede ir bajo tierra: sin asfixia
         if (tags.contains(BlazeFlight.TAG_BOSS) && e.getSource().is(DamageTypes.IN_WALL)) e.setCanceled(true);
         // RAID: el sonic boom del warden de la oleada 5 (tag dke.rbw) hace la mitad de dano
         if (e.getSource().is(DamageTypes.SONIC_BOOM) && e.getSource().getEntity() != null
                 && e.getSource().getEntity().getTags().contains("dke.rbw")) e.setAmount(e.getAmount() * 0.5f);
+    }
+
+    private static void onDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
+    }
+
+    private static void onLeave(EntityLeaveLevelEvent e) {
+        if (!e.getLevel().isClientSide() && e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
     }
 
     // ============================================================================================ isla y estado

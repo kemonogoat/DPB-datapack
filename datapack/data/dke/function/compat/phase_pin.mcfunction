@@ -15,9 +15,8 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirror
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s Invulnerable set value 1b
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] store result entity @s Health float 1 run attribute @s minecraft:generic.max_health get
-# v8: reafirma la invulnerabilidad DESPUES de TRU.E (que pone Invulnerable:0b varias veces). Fase 1 mientras dure el escudo; fase 4 durante los 100 s.
+# v8: reafirma la invulnerabilidad DESPUES de TRU.E (que pone Invulnerable:0b varias veces). Fase 1 mientras dure el escudo (la fase 4 la lleva el mod: dpb.ai.dragon.FinalRoar).
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,dke.shield=1}] run data modify entity @s Invulnerable set value 1b
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=4,dke.phase_t=..1999,trueEnding_bosstime=..2999}] run data modify entity @s Invulnerable set value 1b
 # v9: ademas de Invulnerable (que no vale contra creativo / dano que lo ignora), la vida se restablece cada tick mientras dure el escudo de la Fase 1.
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,dke.shield=1}] store result entity @s Health float 1 run attribute @s minecraft:generic.max_health get
 # v8: rango normal (no bajo tierra / no muy lejos)
