@@ -5,6 +5,7 @@ import dpb.ai.blaze.BlazeFlight;
 import dpb.ai.dragon.DragonBrain;
 import dpb.command.DpbCommand;
 import dpb.core.Dpb;
+import dpb.island.ArenaGuard;
 import dpb.island.Garden;
 import dpb.vfx.VfxCommand;
 import dpb.vfx.VfxPayload;
@@ -12,7 +13,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.monster.Blaze;
 import net.minecraft.world.level.Level;
@@ -22,7 +22,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
@@ -30,11 +29,12 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * DRAGON PRIME BATTLE: un solo mod con toda la pelea del Ender Dragon.
  * <pre>
- *  dpb.core      constantes, puente con el scoreboard del datapack, ajustes guardados
- *  dpb.command   /dpb y /dpb help (+ /end_island de compatibilidad)
+ *  dpb.core      constantes y puente con el scoreboard del datapack
+ *  dpb.command   /dpb (pruebas) y /dpbhook (interno, para el datapack)
  *  dpb.ai        IA de vuelo: dragon (DragonBrain) y jefes blaze (BlazeFlight, /dpbai)
  *  dpb.vfx       efectos visuales propios (/dpbvfx, render en el cliente)
- *  dpb.island    pilares, portal central, llegada al End y la isla jardin
+ *  dpb.island    pilares, portal central, llegada al End, la isla jardin y su proteccion
+ *  dpb.block     lava morada de las grietas
  *  dpb.mixin     enganches con el codigo de vanilla
  *  data/dke...   el datapack (Set of Fools, Chaos Prison, Prime, musica, monologos, raid, barras): va dentro del .jar
  * </pre>
@@ -47,7 +47,8 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEntityTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDamage);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
-        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onExplosion);
+        dpb.block.DpbBlocks.BLOCKS.register(modBus);
+        ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) dpb.vfx.client.ClientVfx.init();
     }
 
@@ -90,13 +91,8 @@ public final class DragonPrimeBattle {
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         ServerLevel end = server.getLevel(Level.END);
-        if (end != null) Garden.tick(end);
-    }
-
-    /** Los cristales que explotan en la isla no rompen bloques (antes en BEI DPB). */
-    private static void onExplosion(ExplosionEvent.Detonate e) {
-        if (e.getLevel().dimension() != Level.END) return;
-        if (!(e.getExplosion().getDirectSourceEntity() instanceof EndCrystal c)) return;
-        if (c.getX() * c.getX() + c.getZ() * c.getZ() < 160 * 160) e.getAffectedBlocks().clear();
+        if (end == null) return;
+        Garden.tick(end);
+        if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
     }
 }

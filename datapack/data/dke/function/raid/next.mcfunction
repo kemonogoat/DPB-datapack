@@ -1,5 +1,12 @@
 # Empieza la oleada $rw+1 (7). 3 grupos en 3 de los 4 puntos cardinales (el cuarto queda libre, al azar)
 scoreboard players add $rw dke.raid 1
+# DPB mod 1.0: el jardin se deteriora con cada oleada (grietas, plantas quemadas; lava morada desde la 5) (Java: dpb.island.Garden.damage) / ejecutor: servidor / forzar: /dpbhook island damage <1..7>
+execute if score $rw dke.raid matches 2 run dpbhook island damage 1
+execute if score $rw dke.raid matches 3 run dpbhook island damage 2
+execute if score $rw dke.raid matches 4 run dpbhook island damage 3
+execute if score $rw dke.raid matches 5 run dpbhook island damage 4
+execute if score $rw dke.raid matches 6 run dpbhook island damage 5
+execute if score $rw dke.raid matches 7 run dpbhook island damage 6
 scoreboard players set $fbm dke.raid 0
 scoreboard players set $pk dke.raid 0
 scoreboard players set $4 dke.raid 4

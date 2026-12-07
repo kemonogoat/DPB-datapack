@@ -6,6 +6,7 @@
   "mixins": [
     "BetterEndOptionsMixin",
     "BlazeNoSmokeMixin",
+    "BucketItemMixin",
     "DragonHoldingPatternMixin",
     "DragonLandingApproachMixin",
     "EndDragonFightAccess",

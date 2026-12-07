@@ -5,8 +5,6 @@ kill @e[type=minecraft:villager,tag=dke.vil]
 # se quita la jaula de bedrock (solo bedrock; el marcador del dragon sigue existiendo hasta el reset)
 execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 minecraft:air replace minecraft:bedrock
 function dke:compat/raid_bar_hide
-gamemode survival @a[tag=dke.rsv]
-tag @a remove dke.rsv
 execute as @e[tag=dke.raider] run data merge entity @s {DeathLootTable:"minecraft:empty"}
 kill @e[tag=dke.raider]
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]

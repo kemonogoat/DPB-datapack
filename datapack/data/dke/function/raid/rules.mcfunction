@@ -3,9 +3,6 @@
 execute unless score $rd dke.raid matches 1 run return 0
 # 1. los evokers no pueden invocar vex
 kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
-# 4. nadie pone ni quita bloques: los jugadores en supervivencia pasan a aventura hasta el fin de la raid (creativo no se toca)
-tag @a[gamemode=survival,predicate=dke:dragon_lair] add dke.rsv
-gamemode adventure @a[tag=dke.rsv,gamemode=survival]
 # 3. nada mas que no sea raider (hijos de cubos de magma, esbirros de nigromantes...) suelta items
 execute as @e[type=#dke:raid_kids,tag=!dke.nl,tag=!dke.raider,predicate=dke:dragon_lair] run function dke:raid/nl
 # Ultimate v1: el Invoker (Illager Invasion) no muestra barra de vida ni nombre

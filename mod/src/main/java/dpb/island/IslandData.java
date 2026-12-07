@@ -1,5 +1,6 @@
 package dpb.island;
 
+import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -13,8 +14,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): la llegada, los estanques
- * y los adornos, para poder quitarlos (Chaos Prison) y volver a ponerlos igual (al morir el dragon).
+ * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): la llegada, los estanques,
+ * los adornos y las grietas, para poder quitarlos (Chaos Prison) y volver a ponerlos igual (al morir el dragon).
  */
 public final class IslandData extends SavedData {
     private static final String NAME = "dpb_island";
@@ -31,6 +32,8 @@ public final class IslandData extends SavedData {
     public int stairEndX = 100;
     /** Bloques de agua de los estanques (para el cristal azul de Set of Fools). */
     public long[] water = new long[0];
+    /** Grietas del jardin destrozado: columna (BlockPos.asLong(x, 0, z)) -> y del suelo antes de abrirla. */
+    public final Long2IntOpenHashMap cracks = new Long2IntOpenHashMap();
 
     public record Decor(int kind, BlockPos pos) {
         public static final int LAMP = 0, BENCH_N = 1, BENCH_S = 2, BENCH_E = 3, BENCH_W = 4;
@@ -52,6 +55,9 @@ public final class IslandData extends SavedData {
         d.water = tag.getLongArray("water");
         d.arrival = tag.getInt("arrival");
         if (tag.contains("stairEndX")) d.stairEndX = tag.getInt("stairEndX");
+        long[] ck = tag.getLongArray("crackCols");
+        int[] cy = tag.getIntArray("crackY");
+        for (int i = 0; i < Math.min(ck.length, cy.length); i++) d.cracks.put(ck[i], cy[i]);
         return d;
     }
 
@@ -70,6 +76,8 @@ public final class IslandData extends SavedData {
         tag.put("water", new LongArrayTag(water));
         tag.putInt("arrival", arrival);
         tag.putInt("stairEndX", stairEndX);
+        tag.putLongArray("crackCols", cracks.keySet().toLongArray());
+        tag.putIntArray("crackY", cracks.values().toIntArray());
         return tag;
     }
 }

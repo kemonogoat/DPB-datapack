@@ -46,5 +46,3 @@ function dke:p1s/park
 # Ultimate v180: si la pelea viene de la invocacion nueva (perlas + animacion) no hay ojo del inicio: la raid empieza ya (si/sof) / ejecutor: dragon / forzar: function dke:p1s/begin
 execute if score $go dke.si matches 1 run return run function dke:si/sof
 function dke:p1s/gate_start
-# Ultimate v210: limpieza de la regeneracion del terreno (zonas pendientes ya, copia borrada) / ejecutor: servidor / forzar: /function dke:rg/clean
-function dke:rg/clean
