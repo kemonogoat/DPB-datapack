@@ -1,34 +1,3 @@
 # FRAME 4 (eye) - nodos EMISIVOS (end_rod, duran ~3 s). Llamalo cada ~15 ticks, no cada tick.
-particle minecraft:end_rod ^8 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^8 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-8 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^-8 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^6.4 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^5.54 ^3.2 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^3.2 ^5.54 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^6.4 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-3.2 ^5.54 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-5.54 ^3.2 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-6.4 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-5.54 ^-3.2 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-3.2 ^-5.54 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^-6.4 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^3.2 ^-5.54 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^5.54 ^-3.2 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^4.8 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-4.8 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^2.3 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^-2.3 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^3.2 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-3.2 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^1.24 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^-1.24 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^5.3 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^-5.3 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^0.9 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^0.45 ^0.78 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-0.45 ^0.78 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-0.9 ^ ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^-0.45 ^-0.78 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^0.45 ^-0.78 ^ 0 0 0 0 1 force
-particle minecraft:end_rod ^ ^ ^ 0 0 0 0 1 force
+# DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
+dpbvfx vfig ea_g4 1

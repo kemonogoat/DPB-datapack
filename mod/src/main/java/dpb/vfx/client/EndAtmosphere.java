@@ -27,6 +27,14 @@ public final class EndAtmosphere {
         fogStep = Math.max(1e-3f, Math.abs(fogTo - fogK) / Math.max(1, ticks));
     }
 
+    /** 1.0.3: cielo limpio (Prime): sin niebla morada y la niebla del End lejos, se ve la skybox tal cual. */
+    private static boolean clear;
+
+    static void clear(boolean on) {
+        clear = on;
+        if (on) { fogK = fogTo = 0; }
+    }
+
     private EndAtmosphere() {}
 
     public static void init() {
@@ -53,7 +61,14 @@ public final class EndAtmosphere {
 
     /** Neblina suave: empieza a un tercio de la distancia de vision. */
     private static void onFog(ViewportEvent.RenderFog e) {
-        if (!inEnd() || e.getType() != FogType.NONE || e.getMode() != FogRenderer.FogMode.FOG_TERRAIN || fogK <= 0.001f) return;
+        if (!inEnd() || e.getType() != FogType.NONE) return;
+        if (clear) {   // 1.0.3: niebla del terreno solo en el borde de la vista y nada en el cielo
+            e.setNearPlaneDistance(e.getFarPlaneDistance() * 0.95f);
+            e.setFarPlaneDistance(e.getFarPlaneDistance() * 1.5f);
+            e.setCanceled(true);
+            return;
+        }
+        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN || fogK <= 0.001f) return;
         float far = e.getFarPlaneDistance();
         e.setNearPlaneDistance(e.getNearPlaneDistance() + (far * 0.3f - e.getNearPlaneDistance()) * fogK);
         e.setFarPlaneDistance(far * (1f - 0.05f * fogK));
@@ -71,7 +86,7 @@ public final class EndAtmosphere {
 
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) fogK = fogTo = 0;
+        if (mc.level == null) { fogK = fogTo = 0; clear = false; }
         if (!mc.isPaused()) fogK += Mth.clamp(fogTo - fogK, -fogStep, fogStep);
         if (mc.isPaused() || mc.player == null || !inEnd()) return;
         var l = mc.level;

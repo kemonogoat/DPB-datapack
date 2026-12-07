@@ -19,6 +19,8 @@ import java.util.UUID;
 public final class ChaosRays {
     private static final double SPEED = 0.45, MAX_R = 74;
     private static final Map<UUID, Arc> ARCS = new HashMap<>();
+    /** 1.0.2j: ticks desde que se libero el dragon (frenada y arranque suave de las rutas nuevas). */
+    private static int freedAge;
 
     private ChaosRays() {}
 
@@ -30,7 +32,10 @@ public final class ChaosRays {
     public static void tick(ServerLevel end) {
         boolean freed = false;
         for (EnderDragon d : end.getDragons()) if (d.getTags().contains("dke.freed") && d.getTags().contains("dke.started")) freed = true;
-        if (!freed) { ARCS.clear(); return; }
+        if (!freed) { ARCS.clear(); freedAge = 0; return; }
+        freedAge++;
+        // 1.0.2j: frenan (0.45 -> 0.12 en 20 ticks) y luego aceleran poco a poco por su ruta nueva (hasta 0.45 en 50 ticks)
+        double speed = freedAge < 20 ? SPEED - (SPEED - 0.12) * freedAge / 20.0 : Math.min(SPEED, 0.12 + (SPEED - 0.12) * (freedAge - 20) / 50.0);
         RandomSource rnd = end.getRandom();
         java.util.Set<UUID> seen = new java.util.HashSet<>();
         // solo los item_display de rayo (antes recorria todas las entidades del End cada tick)
@@ -45,7 +50,7 @@ public final class ChaosRays {
                 newArc(a, e.getX(), e.getZ(), heading, rnd);
                 ARCS.put(e.getUUID(), a);
             }
-            a.ang += a.dir * SPEED / a.r;
+            a.ang += a.dir * speed / a.r;
             double x = a.cx + Math.cos(a.ang) * a.r, z = a.cz + Math.sin(a.ang) * a.r;
             if (--a.left <= 0 || x * x + z * z > MAX_R * MAX_R) {
                 double heading = a.ang + a.dir * Math.PI / 2;
@@ -53,6 +58,9 @@ public final class ChaosRays {
                 newArc(a, x, z, heading, rnd);
             }
             e.teleportTo(x, e.getY(), z);
+            // 1.0.2j: el pilar de luz y su fuego los mantiene el mod (en la pausa de la liberacion el datapack no corre y se apagaban)
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.PILLAR, e.getId(), x, e.getY(), z, 0, 0, 0, 0xD45CFF, 0, 4, 0, 0));
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.FIRETRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 3, 10, 0, 0));
         }
         ARCS.keySet().retainAll(seen);
     }

@@ -1,13 +1,3 @@
 # VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 12/19 de 20). Ejecutor: marcador de la figura.
-particle minecraft:electric_spark ^7.30 ^7.30 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^7.30 ^-7.30 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-7.30 ^7.30 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-7.30 ^-7.30 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^1.33 ^1.33 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^1.33 ^-1.33 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-1.33 ^1.33 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-1.33 ^-1.33 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^13.28 ^13.28 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^13.28 ^-13.28 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-13.28 ^13.28 ^ 0 0 0 0 1 force @a[distance=..128]
-particle minecraft:electric_spark ^-13.28 ^-13.28 ^ 0 0 0 0 1 force @a[distance=..128]
+# DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
+dpbvfx vfig vconv_12 1

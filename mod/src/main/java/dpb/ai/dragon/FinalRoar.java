@@ -255,8 +255,8 @@ public final class FinalRoar {
             p.removeEffect(MobEffects.SLOW_FALLING);
             Vec3 off = new Vec3(p.getX(), 0, p.getZ());
             Vec3 dir = off.lengthSqr() < 0.25 ? new Vec3(1, 0, 0) : off.normalize();
-            p.setDeltaMovement(dir.x * 7.0, 2.2, dir.z * 7.0);   // 1.0.2g: todos salen volando mucho mas lejos
-            p.hurtMarked = true;
+            push(p, dir, 70, 25, 3.9);   // 1.0.2i: si fallas, el triple: ~300 hacia atras y ~150 hacia arriba
+            p.addTag(PUSHED);
         }
         for (Meteor m : s.meteors) m.e.discard();
         s.meteors.clear();
@@ -287,11 +287,10 @@ public final class FinalRoar {
             l.playSound(null, p.blockPosition(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.WEATHER, 6f, 0.6f);
             Vec3 off = new Vec3(p.getX(), 0, p.getZ());
             double dist = off.length();
-            if (dist > 90 || p.isSpectator()) continue;
+            if (p.isSpectator()) continue;   // 1.0.2i: da igual donde estes
             Vec3 dir = dist < 0.5 ? new Vec3(1, 0, 0) : off.scale(1 / dist);
-            // 1.0.2g: te levanta ~20 bloques y te lanza ~60 hacia atras; el golpe contra el suelo no hace dano (onFall)
-            p.setDeltaMovement(dir.x * 5.5, 1.75, dir.z * 5.5);
-            p.hurtMarked = true;
+            // 1.0.2i: ~100 bloques hacia atras y ~50 hacia arriba (pushTick); el golpe contra el suelo no hace dano (onFall)
+            push(p, dir, 16, 1, 3.5);
             p.addTag(PUSHED);
         }
         for (int i = 0; i < 10; i++) {
@@ -307,6 +306,30 @@ public final class FinalRoar {
 
     /** 1.0.2g: tag de los jugadores lanzados por el rugido de la llegada: su siguiente caida no hace dano. */
     private static final String PUSHED = "dke.fr.push";
+
+    /** 1.0.2i: empujones largos: el paquete de velocidad del juego se corta en 3.9 por tick, asi que se empuja varios ticks. */
+    private static final java.util.Map<java.util.UUID, double[]> PUSHES = new java.util.HashMap<>();
+
+    /** dir horizontal (normalizada), ticks de empuje horizontal (3.9/tick), ticks de subida y velocidad de subida. */
+    private static void push(ServerPlayer p, Vec3 dir, int hTicks, int vTicks, double vy) {
+        PUSHES.put(p.getUUID(), new double[]{dir.x, dir.z, hTicks, vTicks, vy});
+    }
+
+    /** 1.0.2i: cada tick del servidor (End): aplica los empujones pendientes. */
+    public static void pushTick(ServerLevel l) {
+        if (PUSHES.isEmpty()) return;
+        PUSHES.entrySet().removeIf(en -> {
+            if (!(l.getPlayerByUUID(en.getKey()) instanceof ServerPlayer p) || p.isSpectator()) return true;
+            double[] q = en.getValue();
+            Vec3 v = p.getDeltaMovement();
+            double vy = q[3] > 0 ? q[4] : v.y;
+            p.setDeltaMovement(q[0] * 3.9, vy, q[1] * 3.9);
+            p.hurtMarked = true;
+            p.fallDistance = 0;
+            q[2]--; q[3]--;
+            return q[2] <= 0 && q[3] <= 0;
+        });
+    }
 
     /** 1.0.2g: sin dano de caida tras el empujon de la llegada (DragonPrimeBattle registra el evento). */
     public static void onFall(net.neoforged.neoforge.event.entity.living.LivingFallEvent e) {

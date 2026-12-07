@@ -8,5 +8,6 @@ tag @s add dke.dvw
 execute if entity @s[tag=dke.dvd1] run function dke:dvx/ghost with storage dke:dvx fxd1
 execute if entity @s[tag=dke.dvd2] run function dke:dvx/ghost with storage dke:dvx fxd2
 function dke:dvx/trail_fall with storage dke:dvx fx
-execute if score $dvm dke.sq matches 0 if entity @s[tag=dke.dvd1] at @s positioned over motion_blocking run function dke:dvx/ring_seld {s:"fxd1"}
-execute if score $dvm dke.sq matches 0 if entity @s[tag=dke.dvd2] at @s positioned over motion_blocking run function dke:dvx/ring_seld {s:"fxd2"}
+# DPB mod 1.0.2i: anillo de aviso del mod bajo cada senuelo (su color), sin polvo vanilla
+execute if score $dvm dke.sq matches 0 if entity @s[tag=dke.dvd1] if score 5tick trueEnding_clock matches 1 run dpbvfx groundring @s ff4fd8 10 8
+execute if score $dvm dke.sq matches 0 if entity @s[tag=dke.dvd2] if score 5tick trueEnding_clock matches 1 run dpbvfx groundring @s 4fa0ff 10 8

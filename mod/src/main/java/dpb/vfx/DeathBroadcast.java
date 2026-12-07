@@ -21,14 +21,41 @@ public final class DeathBroadcast {
 
     private DeathBroadcast() {}
 
+    /** 1.0.2i: lluvia de experiencia: empieza cuando ya se fue el fogonazo (jugadores en el suelo). */
+    private static long rainAt = -1;
+    private static int rainLeft;
+    /** Puntos de experiencia de 500 niveles (formula de vanilla: 4.5 n^2 - 162.5 n + 2220). */
+    private static final int XP_500 = (int) (4.5 * 500 * 500 - 162.5 * 500 + 2220);
+    private static final int ORBS = 1000;
+
+    /** 1.0.3: sitio fijo de cada jugador en el anillo mientras dura la camara de muerte (y el fogonazo); hasta holdUntil. */
+    private static final java.util.Map<java.util.UUID, net.minecraft.world.phys.Vec3> SPOTS = new java.util.HashMap<>();
+    private static long holdUntil = -1;
+
     public static void tick(ServerLevel end) {
+        rain(end);
+        hold(end);
         for (EnderDragon d : end.getDragons()) {
             if (d.dragonDeathTime <= 0) { SENT.remove(d.getId()); continue; }
             if (!SENT.add(d.getId())) continue;
-            if (!d.getTags().contains("dke.started")) continue;
             spread(end);
+            holdUntil = end.getGameTime() + 300;   // 1.0.3: quietos en el anillo hasta que pasa el fogonazo
+            rainAt = end.getGameTime() + 280;   // muerte (200) + fogonazo: ya estan en el suelo
+            rainLeft = ORBS;
             PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
                     0, 0, 0, 0, 0, 0, 0, 0));
+        }
+    }
+
+    /** 1.0.2i: 5 orbes por tick desde el cielo (y 150) repartidos por toda la isla (radio 75), hasta 500 niveles en total. */
+    private static void rain(ServerLevel end) {
+        if (rainLeft <= 0 || end.getGameTime() < rainAt) return;
+        var r = end.random;
+        for (int i = 0; i < 5 && rainLeft > 0; i++, rainLeft--) {
+            double a = r.nextDouble() * Math.PI * 2, d = Math.sqrt(r.nextDouble()) * 75;
+            net.minecraft.world.entity.ExperienceOrb o = new net.minecraft.world.entity.ExperienceOrb(end, Math.cos(a) * d, 150 + r.nextDouble() * 20, Math.sin(a) * d, XP_500 / ORBS);
+            o.setDeltaMovement(0, -0.3, 0);
+            end.addFreshEntity(o);
         }
     }
 
@@ -48,6 +75,32 @@ public final class DeathBroadcast {
             p.fallDistance = 0;
             p.setDeltaMovement(0, 0, 0);
             p.teleportTo(end, x, y + 0.1, z, java.util.Set.of(), yaw, 0f);
+            SPOTS.put(p.getUUID(), new net.minecraft.world.phys.Vec3(x, y + 0.1, z));
+        }
+    }
+
+    /**
+     * 1.0.3: mientras dura la muerte cada jugador queda clavado en su sitio del anillo de 25 bloques (si se mueve, cae o le
+     * empujan, vuelve al instante; puede mirar alrededor); asi al irse la pantalla blanca nadie esta cerca del portal.
+     * Un jugador que llegue tarde se pone en el anillo por su lado.
+     */
+    private static void hold(ServerLevel end) {
+        if (holdUntil < 0) return;
+        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); return; }
+        for (ServerPlayer p : end.players()) {
+            if (p.isSpectator()) continue;
+            net.minecraft.world.phys.Vec3 at = SPOTS.get(p.getUUID());
+            if (at == null) {
+                double a = Math.atan2(p.getZ(), p.getX());
+                double x = Math.cos(a) * RING, z = Math.sin(a) * RING;
+                int y = end.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) Math.floor(x), (int) Math.floor(z));
+                if (y <= end.getMinBuildHeight() + 1) y = 70;
+                at = new net.minecraft.world.phys.Vec3(x, y + 0.1, z);
+                SPOTS.put(p.getUUID(), at);
+            }
+            p.fallDistance = 0;
+            p.setDeltaMovement(0, 0, 0);
+            if (p.position().distanceToSqr(at) > 0.0025) p.teleportTo(end, at.x, at.y, at.z, java.util.Set.of(), p.getYRot(), p.getXRot());
         }
     }
 }

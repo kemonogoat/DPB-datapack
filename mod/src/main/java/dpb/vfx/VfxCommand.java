@@ -91,7 +91,7 @@ public final class VfxCommand {
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {
                     if (e instanceof net.minecraft.world.entity.Display.ItemDisplay idp && !idp.getSlot(0).get().isEmpty())
                         idp.getSlot(0).set(net.minecraft.world.item.ItemStack.EMPTY);
-                    send(c, e.position(), new VfxPayload(VfxPayload.PILLAR, e.getId(), 0, 0, 0, 0, 0, 0, col(c), 0, 4, 0, 0), false);
+                    send(c, e.position(), new VfxPayload(VfxPayload.PILLAR, e.getId(), e.getX(), e.getY(), e.getZ(), 0, 0, 0, col(c), 0, 4, 0, 0), false);
                     n++;
                 }
                 return n;
@@ -334,6 +334,18 @@ public final class VfxCommand {
                 return send(c, p, new VfxPayload(VfxPayload.DIVEWAVE, 0, p.x, p.y, p.z, 0, 0, 0, col(c),
                         FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
             }))))))
+            // DPB mod 1.0.3: /dpbvfx vfig <nombre> <nf>: un fotograma de las figuras de VIRTUE (puntos en dpb_vfig.txt) en la posicion y
+            // giro del que lo ejecuta (los marcadores no llegan al cliente); nf 0 = sin los puntos que no salen en FURIOUS
+            .then(Commands.literal("vfig").then(Commands.argument("name", StringArgumentType.word()).then(i("nf").executes(c -> {
+                Vec3 p = c.getSource().getPosition();
+                net.minecraft.world.phys.Vec2 r = c.getSource().getRotation();
+                String n = StringArgumentType.getString(c, "name");
+                return send(c, p, new VfxPayload(VfxPayload.VFIG, 0, p.x, p.y, p.z, r.y, r.x, 0, 0, 0,
+                        n.endsWith("f4") || n.endsWith("g4") ? 4 : 2, IntegerArgumentType.getInteger(c, "nf"), 0f, 0f, n), false);
+            }))))
+            // DPB mod 1.0.3: /dpbvfx skyclear <0|1>: 1 = cielo limpio (sin niebla ni color cambiado: se ve la skybox), durante Prime
+            .then(Commands.literal("skyclear").then(i("on").executes(c -> send(c, Vec3.ZERO,
+                    new VfxPayload(VfxPayload.FOG, 0, 0, 0, 0, 0, 0, 0, 0, IntegerArgumentType.getInteger(c, "on"), 1, 2, 0), true))))
             .then(Commands.literal("shockwave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("radius", FloatArgumentType.floatArg(0, 2048)).then(f("ground").then(i("life").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.SHOCKWAVE, 0, p.x, p.y, p.z, 0, FloatArgumentType.getFloat(c, "ground"), 0, 0,

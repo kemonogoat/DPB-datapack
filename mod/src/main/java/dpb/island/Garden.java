@@ -93,6 +93,7 @@ public final class Garden {
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
+        if (mode == Mode.DAMAGE && level >= 5) lavaRing(end);   // 1.0.2i
         if (mode == Mode.BARREN || (mode == Mode.DAMAGE && level >= 3)) {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
@@ -100,6 +101,26 @@ public final class Garden {
             // la pantalla tiembla despacio mientras suena el terremoto
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0,
                     mode == Mode.BARREN ? 1.0f : 0.5f + level * 0.1f, 120, 2, 0));
+        }
+    }
+
+    /**
+     * 1.0.2i: anillo de lava de 1 bloque pegado a la fuente, simetrico (radio RIM..RIM+1.2), a la altura de las grietas
+     * (1 bajo el suelo); quita el anillo de end stone/ladrillo que quedaba entre la fuente y la lava.
+     */
+    static void lavaRing(ServerLevel l) {
+        int py = IslandLayout.CENTER_Y;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState lava = DpbBlocks.PURPLE_LAVA.get().defaultBlockState();
+        for (int dx = -10; dx <= 10; dx++) for (int dz = -10; dz <= 10; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d <= CenterSpike.RIM || d > CenterSpike.RIM + 1.2) continue;
+            for (int y = py + 6; y >= py; y--) {
+                BlockState st = l.getBlockState(p.set(dx, y, dz));
+                if (!st.isAir() && !st.is(Blocks.BEDROCK) && !st.is(Blocks.END_PORTAL)) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+            l.setBlock(p.set(dx, py - 1, dz), lava, 2);
+            if (!l.getBlockState(p.set(dx, py - 2, dz)).is(Blocks.BEDROCK)) l.setBlock(p, Blocks.OBSIDIAN.defaultBlockState(), 2);
         }
     }
 
@@ -130,15 +151,69 @@ public final class Garden {
         }
         IslandData d = IslandData.get(end);
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        BlockState glass = Blocks.BLUE_STAINED_GLASS.defaultBlockState();
+        // 1.0.2j: antes de tocar nada, se guarda el relieve del jardin (si no estaba) para rehacerlo en end stone despues
+        if (d.relief.length == 0) recordRelief(end);
+        // 1.0.2j: el agua ya no se vuelve cristal azul: se rellena de end stone (estanques y rio desaparecen)
+        BlockState fill = Blocks.END_STONE.defaultBlockState();
         for (long k : d.water) {
             p.set(k);
             if (end.getBlockState(p.above()).is(Blocks.LILY_PAD)) end.setBlock(p.above(), Blocks.AIR.defaultBlockState(), 2);
-            if (end.getBlockState(p).is(Blocks.WATER)) {
-                end.setBlock(p, glass, 2);
-                if (end.random.nextInt(5) < 2) end.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, glass), p.getX() + .5, p.getY() + 1.2, p.getZ() + .5, 6, 1, .2, 1, 0);
+            BlockState w = end.getBlockState(p);
+            if (w.is(Blocks.WATER) || w.is(Blocks.BLUE_STAINED_GLASS)) {
+                end.setBlock(p, fill, 2);
+                if (end.random.nextInt(5) < 2) end.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, fill), p.getX() + .5, p.getY() + 1.2, p.getZ() + .5, 6, 1, .2, 1, 0);
             }
         }
+        // mundos viejos: cualquier cristal azul que quede en la isla tambien fuera
+        p.set(0, 0, 0);
+        for (int x = -IslandLayout.GARDEN_RADIUS; x <= IslandLayout.GARDEN_RADIUS; x++)
+            for (int z = -IslandLayout.GARDEN_RADIUS; z <= IslandLayout.GARDEN_RADIUS; z++) {
+                if (x * x + z * z > IslandLayout.GARDEN_RADIUS * IslandLayout.GARDEN_RADIUS) continue;
+                int top = end.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+                for (int y = top; y >= Math.max(40, top - 6); y--)
+                    if (end.getBlockState(p.set(x, y, z)).is(Blocks.BLUE_STAINED_GLASS)) end.setBlock(p, fill, 2);
+            }
+    }
+
+    // ============================================================================================ 1.0.2j: relieve del jardin
+
+    private static final int RR = IslandLayout.GARDEN_RADIUS, RW = 2 * RR + 1;
+
+    /**
+     * 1.0.2j: guarda la altura del suelo del jardin de cada columna (agua y caminos cuentan como suelo; pilares y escalera
+     * no se guardan). Con esto la isla arrasada se rehace con el mismo relieve del jardin pero solo de end stone.
+     */
+    static void recordRelief(ServerLevel l) {
+        int[] a = new int[RW * RW];
+        java.util.Arrays.fill(a, Integer.MIN_VALUE);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        var spikes = Pillars.spikes(l);
+        for (int x = -RR; x <= RR; x++)
+            for (int z = -RR; z <= RR; z++) {
+                double dd = Math.sqrt(x * x + z * z);
+                if (dd > RR || dd <= CenterSpike.RIM) continue;
+                boolean pil = false;
+                for (var sp : spikes) if (Mth.square(x - sp.getCenterX()) + Mth.square(z - sp.getCenterZ()) < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 2)) pil = true;
+                if (pil || (x > ArrivalPlatform.stairEndX() - 4 && Math.abs(z) < 7)) continue;
+                int g = IslandLayout.groundY(l, x, z, 140);
+                if (g == Integer.MIN_VALUE || g < 30) continue;
+                // agua, cristal y bloques del camino encima del suelo cuentan como suelo
+                while (g < 140) {
+                    BlockState up = l.getBlockState(p.set(x, g + 1, z));
+                    if (up.is(Blocks.WATER) || up.is(Blocks.BLUE_STAINED_GLASS) || Job.isPathBlock(up) && !up.is(Blocks.OBSIDIAN) && !up.is(Blocks.CRYING_OBSIDIAN)) g++;
+                    else break;
+                }
+                a[(x + RR) * RW + (z + RR)] = g;
+            }
+        IslandData d = IslandData.get(l);
+        d.relief = a;
+        d.setDirty();
+    }
+
+    /** 1.0.2j: altura guardada del jardin en (x, z) o Integer.MIN_VALUE. */
+    static int relief(IslandData d, int x, int z) {
+        if (d.relief.length != RW * RW || Math.abs(x) > RR || Math.abs(z) > RR) return Integer.MIN_VALUE;
+        return d.relief[(x + RR) * RW + (z + RR)];
     }
 
     private static boolean isIslandAnimal(Entity e) {
@@ -247,7 +322,7 @@ public final class Garden {
             switch (effective()) {
                 case GREEN -> { if (DIST[i] >= IslandLayout.GARDEN_INNER) green(l, x, z); }
                 case BARREN -> { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, true); }
-                case DAMAGE -> { if (DIST[i] > CenterSpike.RIM + 1) ruin(l, x, z); }
+                case DAMAGE -> { if (DIST[i] > CenterSpike.RIM + 1.2) ruin(l, x, z); }   // 1.0.2i: sin tocar el anillo de lava
                 case RESET -> {
                     if (resetStage == 0) { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, false); terrain.survey(l, x, z); }
                     else terrain.apply(l, x, z);
@@ -356,12 +431,39 @@ public final class Garden {
                     l.setBlock(p, inGround ? stone : air, 2 | 16);
                 }
             }
-            if (fx) fillPit(l, x, z);
+            // 1.0.2j: con el relieve del jardin guardado, la columna queda a esa altura exacta (solo end stone): sin taludes
+            boolean rel = reliefCol(l, x, z);
+            if (fx && !rel) fillPit(l, x, z);
             if (fx && changed) {
                 int k = rnd.nextInt(8);
                 if (k == 0) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRASS_BLOCK.defaultBlockState()), x + .5, top + .1, z + .5, 4, .3, .1, .3, 0);
                 else if (k == 1) l.sendParticles(ParticleTypes.REVERSE_PORTAL, x + .5, top + .3, z + .5, 3, .2, .2, .2, .02);
             }
+        }
+
+        /**
+         * 1.0.2j: deja la columna con el suelo a la altura del jardin original: lo de encima (end stone, grietas, lava,
+         * restos) fuera y los huecos de debajo rellenos de end stone. No toca pilares, escalera, portal ni bedrock.
+         * @return true si habia relieve guardado para la columna
+         */
+        private boolean reliefCol(ServerLevel l, int x, int z) {
+            int t = relief(IslandData.get(l), x, z);
+            if (t == Integer.MIN_VALUE || nearPillar(l, x, z)) return false;
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
+            BlockState stone = Blocks.END_STONE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+            int top = Math.min(100, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z));
+            for (int y = top; y > t; y--) {
+                BlockState c = l.getBlockState(p.setY(y));
+                if (c.isAir() || Pillars.isPillarJunk(c) && !isScar(c) || c.is(Blocks.END_PORTAL) || c.is(Blocks.BEDROCK) || ArrivalPlatform.isStair(c)) continue;
+                l.setBlock(p, air, 2 | 16);
+            }
+            for (int y = t; y >= t - CRACK_MAX_DEPTH - 2; y--) {
+                BlockState c = l.getBlockState(p.setY(y));
+                if (c.is(Blocks.END_STONE)) continue;
+                if (c.isAir() || IslandLayout.isSoft(c) || isScar(c) || c.is(DpbBlocks.PURPLE_LAVA.get()) || c.is(Blocks.WATER)
+                        || c.is(Blocks.BLUE_STAINED_GLASS) || IslandLayout.isGround(c) || isPathBlock(c)) l.setBlock(p, stone, 2 | 16);
+            }
+            return true;
         }
 
         /**
@@ -395,7 +497,7 @@ public final class Garden {
         }
 
         /** 1.0.2g: bloques que pone el camino (GardenFeatures.Path) sobre el suelo. */
-        private static boolean isPathBlock(BlockState s) {
+        static boolean isPathBlock(BlockState s) {
             return s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR) || s.is(Blocks.OBSIDIAN)
                     || s.is(Blocks.CRYING_OBSIDIAN) || s.is(Blocks.DIRT_PATH) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.ROOTED_DIRT)
                     || s.is(Blocks.MOSSY_COBBLESTONE) || s.is(Blocks.COBBLESTONE) || Palette.get().isGardenGround(s);
@@ -503,6 +605,7 @@ public final class Garden {
             if (crackWant == null) {
                 int paths = Math.min(CRACK_PATHS, 2 + level);
                 if (crackPath >= paths) {
+                    if (level >= 5) { lavaIslands(l); lavaIslands(l); }   // 1.0.2j
                     IslandData.get(l).setDirty();
                     return true;
                 }
@@ -523,10 +626,45 @@ public final class Garden {
             return false;
         }
 
+        /**
+         * 1.0.2j: limpia la lava de las grietas: columnas de la grieta que quedaron como islote (2+ vecinas con lava a la
+         * misma altura) pasan a ser lava, y todo lo que este encima de la lava (bloques, restos, adornos) se quita.
+         */
+        private void lavaIslands(ServerLevel l) {
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), n = new BlockPos.MutableBlockPos();
+            BlockState lava = DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+            var spikes = Pillars.spikes(l);
+            for (var en : cracks.long2IntEntrySet()) {
+                int g0 = en.getIntValue();
+                if (g0 < 0) continue;
+                long col = en.getLongKey();
+                int bx = BlockPos.getX(col), bz = BlockPos.getZ(col);
+                if (!crackable(spikes, bx, bz)) continue;
+                int ly = g0 - 1;
+                boolean isLava = l.getBlockState(p.set(bx, ly, bz)).is(DpbBlocks.PURPLE_LAVA.get());
+                if (!isLava) {
+                    int around = 0;
+                    for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}})
+                        if (l.getBlockState(n.set(bx + o[0], ly, bz + o[1])).is(DpbBlocks.PURPLE_LAVA.get())) around++;
+                    if (around < 2) continue;
+                    l.setBlock(p.set(bx, ly, bz), lava, 2);
+                    BlockState below = l.getBlockState(p.set(bx, ly - 1, bz));
+                    if (below.isAir() || IslandLayout.isSoft(below)) l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
+                }
+                // nada encima de la lava
+                for (int y = ly + 1; y <= ly + 8; y++) {
+                    BlockState c = l.getBlockState(p.set(bx, y, bz));
+                    if (c.isAir() || c.is(Blocks.END_PORTAL) || c.is(Blocks.BEDROCK) || ArrivalPlatform.isStair(c) || Pillars.isPillarJunk(c) && !isScar(c)) continue;
+                    l.setBlock(p, air, 2 | 16);
+                }
+            }
+        }
+
         /** Traza la grieta "idx" (tronco + venas) y la deja en cola para abrirla poco a poco. */
         private void valley(ServerLevel l, int idx) {
             RandomSource r = RandomSource.create(l.getSeed() ^ (0xC4AC4L + idx * 7919L));
-            double start = CenterSpike.RIM + 2, full = IslandLayout.GARDEN_RADIUS - 8 - start;
+            double start = CenterSpike.RIM + 1.2, full   // 1.0.2i: las grietas llegan hasta el anillo de lava de la fuente
+                     = IslandLayout.GARDEN_RADIUS - 8 - start;
             // las primeras grietas crecen desde la oleada 1; las demas salen mas tarde y empiezan cortas
             int born = Math.max(1, idx - 1);
             double reach = full * Mth.clamp((level - born + 1.5) / 6.5, 0.15, 1) * (0.75 + 0.25 * r.nextDouble());
@@ -625,7 +763,9 @@ public final class Garden {
                     int bx = Mth.floor(x) + dx, bz = Mth.floor(z) + dz;
                     double d = Math.sqrt(Mth.square(bx + 0.5 - x) + Mth.square(bz + 0.5 - z));
                     if (d > hw) continue;
-                    int dd = (int) Math.round(dep * Math.pow(1 - d / (hw + 0.5), 0.8));
+                    // 1.0.2i: perfil de canal (paredes rectas, hondo casi igual en todo el ancho) en vez de valle en V:
+                    // sin taludes escalonados a los lados
+                    int dd = (int) Math.round(d <= hw - 0.6 ? dep : dep * 0.6);
                     int heat = Mth.clamp((int) ((1 - d / (hw + 0.5)) * 15), 0, 15);
                     long col = BlockPos.asLong(bx, 0, bz);
                     int v = dd * 16 + heat;
@@ -717,7 +857,17 @@ public final class Garden {
             }
             boolean lava = level >= 5 && depth >= 2;   // toda la grieta abierta (hondo 2+) se llena; la orilla no tiene hueco
             if (lava) {   // lava hasta 1 bloque bajo el suelo (valle lleno)
-                for (int y = floor + 1; y <= Math.max(floor + 1, g0 - 1); y++) l.setBlock(p.set(bx, y, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
+                for (int y = floor + 1; y <= Math.max(floor + 1, g0 - 1); y++) {
+                    l.setBlock(p.set(bx, y, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
+                    // 1.0.2i: si al lado hay una caida (aire o plantas), se cierra con piedra: la lava no queda colgando en el borde
+                    for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
+                        BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos(bx + o[0], y, bz + o[1]);
+                        BlockState ns = l.getBlockState(n);
+                        if (ns.is(DpbBlocks.PURPLE_LAVA.get())) continue;
+                        if (ns.isAir() || IslandLayout.isSoft(ns) || !ns.isCollisionShapeFullBlock(l, n))
+                            l.setBlock(n, (r.nextInt(3) == 0 ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN).defaultBlockState(), 2);
+                    }
+                }
             }
             BlockState fl = l.getBlockState(p.set(bx, floor, bz));
             if (!fl.is(DpbBlocks.PURPLE_LAVA.get())) l.setBlock(p, lava ? Blocks.END_STONE.defaultBlockState() : scar(heat, r), 2);
@@ -756,7 +906,7 @@ public final class Garden {
 
         private boolean crackable(List<net.minecraft.world.level.levelgen.feature.SpikeFeature.EndSpike> spikes, int bx, int bz) {
             double r = Math.sqrt(bx * bx + bz * bz);
-            if (r < CenterSpike.RIM + 1.5 || r > IslandLayout.GARDEN_RADIUS - 6) return false;
+            if (r < CenterSpike.RIM + 1.2 || r > IslandLayout.GARDEN_RADIUS - 6) return false;   // 1.0.2i: hasta la fuente
             if (bx > ArrivalPlatform.stairEndX() - 4 && Math.abs(bz) < 7) return false;
             for (var s : spikes) if (Mth.square(bx - s.getCenterX()) + Mth.square(bz - s.getCenterZ()) < Mth.square(IslandLayout.PILLAR_FOOTPRINT + 2)) return false;
             return true;
@@ -843,7 +993,7 @@ public final class Garden {
             Mode m = effective();
             if (m == Mode.DAMAGE) return cracks(l);
             if (m == Mode.BARREN) {
-                if (smoothPass < 3) { smooth(l); return false; }   // 1.0.2g: alisado final de la arena
+                if (smoothPass < 3 && d.relief.length == 0) { smooth(l); return false; }   // 1.0.2g: alisado final (1.0.2j: solo sin relieve guardado)
                 cracks.clear();
                 d.green = false;
                 d.setDirty();
@@ -874,6 +1024,7 @@ public final class Garden {
                 }
                 default -> {
                     d.green = true;
+                    recordRelief(l);   // 1.0.2j
                     d.setDirty();
                     Scores.set(l.getServer(), "$gr", OBJ, 1);
                     return true;

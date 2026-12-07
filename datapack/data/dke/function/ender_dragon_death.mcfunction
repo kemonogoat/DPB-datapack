@@ -23,3 +23,5 @@ function dke:bq/end
 function dke:cb/reset
 # DPB mod 1.0.2g: niebla morada del End: solo en la raid y la Chaos Prison (/dpbvfx fog) / ejecutor: servidor / forzar: /dpbvfx fog <0..1> <ticks>
 execute in minecraft:the_end run dpbvfx fog 0 40
+# DPB mod 1.0.3: fuera de Prime vuelve el cielo normal del End
+execute in minecraft:the_end run dpbvfx skyclear 0

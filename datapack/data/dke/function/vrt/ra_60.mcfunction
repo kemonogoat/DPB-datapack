@@ -13,46 +13,5 @@ playsound minecraft:entity.wither.break_block master @a ~ ~ ~ 2.8 0.6
 function dke:sfx/sb3
 function dke:vrt/ra_f4
 function dke:vrt/ra_g4
-execute positioned ~8 ~ ~ positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.91 ~ ~1.16 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.66 ~ ~2.3 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.24 ~ ~3.4 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~6.67 ~ ~4.41 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~5.96 ~ ~5.34 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~5.12 ~ ~6.15 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~4.17 ~ ~6.83 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~3.13 ~ ~7.36 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~2.02 ~ ~7.74 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~0.87 ~ ~7.95 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-0.29 ~ ~7.99 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-1.45 ~ ~7.87 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-2.58 ~ ~7.57 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-3.66 ~ ~7.11 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-4.65 ~ ~6.51 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-5.55 ~ ~5.76 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-6.33 ~ ~4.89 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-6.98 ~ ~3.92 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.47 ~ ~2.86 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.81 ~ ~1.74 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.98 ~ ~0.58 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.98 ~ ~-0.58 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.81 ~ ~-1.74 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-7.47 ~ ~-2.86 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-6.98 ~ ~-3.92 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-6.33 ~ ~-4.89 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-5.55 ~ ~-5.76 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-4.65 ~ ~-6.51 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-3.66 ~ ~-7.11 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-2.58 ~ ~-7.57 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-1.45 ~ ~-7.87 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~-0.29 ~ ~-7.99 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~0.87 ~ ~-7.95 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~2.02 ~ ~-7.74 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~3.13 ~ ~-7.36 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~4.17 ~ ~-6.83 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~5.12 ~ ~-6.15 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~5.96 ~ ~-5.34 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~6.67 ~ ~-4.41 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.24 ~ ~-3.4 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.66 ~ ~-2.3 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
-execute positioned ~7.91 ~ ~-1.16 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.08 ~ 0 0 0 0 1 force
+# DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
+dpbvfx vfig ra_60 1

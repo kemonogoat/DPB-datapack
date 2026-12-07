@@ -56,3 +56,5 @@ Notas
   - Los jugadores necesitan este pack (si no, veran un papel gigante): ponerlo obligatorio en server.properties (require-resource-pack=true).
   - Las texturas son color plano: si quieres ahorrar memoria de video pueden sustituirse por PNG de 64x64 con el mismo nombre (se estiran igual).
   - La barra de vida del dragon NO se incluyo (descartada).
+
+- Texturas de particulas de Explosive Enhancement (MIT, superkat / port NeoForge de Euphony) recoloreadas a morado/rosa para DPB (tools/recolor_ee.py): assets/explosiveenhancement/textures/particle

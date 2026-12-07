@@ -203,7 +203,8 @@ public final class Cinema {
 
     /** 1.0.2d: en cualquier camara cinematografica se quita toda la interfaz (mira, barra, vida, chat, barras de jefe...); las franjas negras siguen (RenderGuiEvent.Post). */
     private static void onLayer(net.neoforged.neoforge.client.event.RenderGuiLayerEvent.Pre e) {
-        if (any()) e.setCanceled(true);
+        // 1.0.2j: el titulo grande (CHAOS PRISON, fases) si se ve en la camara cinematografica
+        if (any() && !e.getName().equals(net.neoforged.neoforge.client.gui.VanillaGuiLayers.TITLE)) e.setCanceled(true);
     }
 
     private static void onHand(RenderHandEvent e) {

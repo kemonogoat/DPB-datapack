@@ -25,3 +25,7 @@ tag @s remove trueEnding_inattack
 tag @s remove trueEnding_inattack_doubledive
 scoreboard players set $seq dke.compat 1
 function dke:compat/seq_end
+# DPB mod 1.0.3: durante Prime el cielo queda limpio (sin niebla ni color cambiado: se ve la skybox) / forzar: /dpbvfx skyclear 1
+execute in minecraft:the_end run dpbvfx fog 0 1
+execute in minecraft:the_end run dpbvfx skyclear 1
+effect clear @a minecraft:darkness

@@ -31,6 +31,10 @@ tag @e[type=minecraft:end_crystal,tag=dke.sof3] remove dke.sof3
 function dke:compat/phase1_start
 kill @e[type=minecraft:marker,tag=dke.p1cube]
 summon minecraft:marker ~ ~3 ~ {Tags:["dke.p1s","dke.p1cube"]}
+# DPB mod 1.0.2i: al aparecer la jaula sale el titulo de Chaos Prison (ya no se veia)
+title @a[predicate=dke:dragon_lair] times 10 80 25
+title @a[predicate=dke:dragon_lair] subtitle {"text":""}
+title @a[predicate=dke:dragon_lair] title {"text":"> CHAOS PRISON <","color":"#D8B4FE","bold":true}
 # Ultimate v26: al entrar a la prision se apaga TODO lo de la raid (Set of Fools viejo, Versus y los clips de fade)
 stopsound @a * dke:music.p1_pre
 # Ultimate v154: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)

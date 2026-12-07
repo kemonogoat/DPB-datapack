@@ -199,6 +199,35 @@ public final class Intro {
             }
             bs.endBatch(type);
         }
+        if (prOn) drawPrisonEyes(bs, m, prPos.subtract(cp), prL, prU, prAge + pt, time);
+    }
+
+    /** 1.0.2i: 5 ojos de End Remastered bien distintos (negro, hielo, nether, guardian, maldito); sin el mod, ojo de ender. */
+    private static final String[] PR_EYES = {"black_eye", "cold_eye", "nether_eye", "guardian_eye", "cursed_eye"};
+
+    /**
+     * 1.0.2i: los ojos van dentro de los circulitos de las 5 puntas de la estrella del sigilo de Chaos Prison y giran con
+     * ella (mismos calculos que drawPrison): aparecen con los circulitos y se van con el sigilo.
+     */
+    private static void drawPrisonEyes(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 o, Vector3f l, Vector3f u, float t, float time) {
+        float L = prLife, R = prR;
+        float end = sm((t - (L - 24)) / 24f), shrink = 1 - sm((t - (L - 8)) / 8f);
+        R *= shrink * (1 + 0.04f * sm(t / 40f));
+        if (R < 0.05f) return;
+        float spin = time * 0.004f + end * end * (t - (L - 24)) * 0.06f;
+        float cr = sm((t - 40) / 14f);
+        if (cr <= 0) return;
+        boolean er = net.neoforged.fml.ModList.get().isLoaded("endrem");
+        for (int i = 0; i < 5; i++) {
+            net.minecraft.resources.ResourceLocation tex = er
+                    ? net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("endrem", "textures/item/" + PR_EYES[i] + ".png")
+                    : net.minecraft.resources.ResourceLocation.withDefaultNamespace("textures/item/ender_eye.png");
+            net.minecraft.client.renderer.RenderType type = ClientVfx.textureType(tex);
+            Plane p = new Plane(bs.getBuffer(type), m, o, l, u);
+            float a = Mth.HALF_PI - spin * 1.5f + i * Mth.TWO_PI / 5;
+            p.sprite(Mth.cos(a) * R * 0.86f, Mth.sin(a) * R * 0.86f, R * 0.17f * cr, 0, 1, 0xFFFFFF, cr * (1 - end * 0.3f));
+            bs.endBatch(type);
+        }
     }
 
     /** Plano de frente a la camara centrado en o: x hacia la izquierda de la pantalla (l), y hacia arriba (u). */
@@ -416,7 +445,7 @@ public final class Intro {
             }
             // marcos de los trims (cuadros arriba/derecha/abajo/izquierda y rombos en diagonal) a 0.8 R
             float fr = sm((t - 24) / 18f);
-            for (int i = 0; i < 8 && fr > 0; i++) {
+            for (int i = 0; i < 8 && fr > 0 && false; i++) {   // 1.0.2i: sin marcos de trims (ahora 5 ojos en las puntas)
                 float a = i * Mth.TWO_PI / 8, cx = Mth.cos(a) * prR * 0.8f * shrink, cy = Mth.sin(a) * prR * 0.8f * shrink;
                 poly(new Plane(p.vc(), p.m(), p.o().add(p.l().x * cx + p.u().x * cy, p.l().y * cx + p.u().y * cy, p.l().z * cx + p.u().z * cy), p.l(), p.u()),
                         4, 1, R * 0.11f, i % 2 == 0 ? Mth.PI / 4 : 0, w * 0.8f, i % 2 == 0 ? GOLD : MAG, k * 0.9f, fr);
@@ -571,11 +600,6 @@ public final class Intro {
         else p.sprite(x, y, size * (0.8f + 0.5f * tw), 0, 1, 0xFFFFFF, a * tw);
     }
 
-    private static void bone(Plane p, float[] a, float[] b, float sx, float S, float w, float g, float al) {
-        if (g <= 0) return;
-        float bx = a[0] + (b[0] - a[0]) * g, by = a[1] + (b[1] - a[1]) * g;
-        p.glowLine(a[0] * sx, a[1] * S, bx * sx, by * S, w, al);
-    }
 
     /** Estelas de las puntas de las alas al subir: dos hilos de luz que se apagan despues. */
     private static void drawTrails(VertexConsumer vc, Matrix4f m, Vec3 cp, float pt) {

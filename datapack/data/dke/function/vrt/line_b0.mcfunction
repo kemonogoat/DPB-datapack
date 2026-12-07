@@ -1,3 +1,3 @@
-# v292: contador propio por figura (antes $l se reiniciaba una sola vez y el primer rayo gastaba los 80 pasos: los extra no tenian hitbox ni lineas)
-scoreboard players set $l dke.vrt 0
-function dke:vrt/line_b
+# DPB mod 1.0.3: el laser es un haz del mod (rosa con nucleo blanco) de 80 bloques; se renueva cada 4 ticks (beam_tick) / ejecutor: marcador de la figura / forzar: /function dke:force/virtue_h
+execute unless entity @s[tag=dke.vrt.fx] run dpbvfx beam ^ ^ ^ ^ ^ ^-80 ff13f8 0.9 5
+execute if entity @s[tag=dke.vrt.fx] run dpbvfx beam ^ ^ ^ ^ ^ ^-80 ff13f8 0.45 5

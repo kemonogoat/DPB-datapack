@@ -38,6 +38,12 @@ public final class LavaGlow {
 
     private static boolean lava(Level l, BlockPos p) { return l.getBlockState(p).is(DpbBlocks.PURPLE_LAVA.get()); }
 
+    /** 1.0.2i: el brillo solo va donde la lava toca un bloque solido de verdad (no en caidas al aire). */
+    private static boolean wall(Level l, BlockPos p) {
+        var st = l.getBlockState(p);
+        return !st.isAir() && !st.is(DpbBlocks.PURPLE_LAVA.get()) && st.isCollisionShapeFullBlock(l, p);
+    }
+
     /** 1.0.2h: cada 20 ticks recoge los bordes de la lava morada cerca del jugador (solo en el End). */
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
@@ -60,10 +66,10 @@ public final class LavaGlow {
                     int wx = (cx << 4) + x, wy = by + y, wz = (cz << 4) + z;
                     if (lava(mc.level, q.set(wx, wy + 1, wz))) continue;   // solo la superficie
                     float sy = wy + 0.88f;
-                    if (!lava(mc.level, p.set(wx - 1, wy, wz))) EDGES.add(new float[]{wx, wz, wx, wz + 1, sy, 1, 0});
-                    if (!lava(mc.level, p.set(wx + 1, wy, wz))) EDGES.add(new float[]{wx + 1, wz, wx + 1, wz + 1, sy, -1, 0});
-                    if (!lava(mc.level, p.set(wx, wy, wz - 1))) EDGES.add(new float[]{wx, wz, wx + 1, wz, sy, 0, 1});
-                    if (!lava(mc.level, p.set(wx, wy, wz + 1))) EDGES.add(new float[]{wx, wz + 1, wx + 1, wz + 1, sy, 0, -1});
+                    if (wall(mc.level, p.set(wx - 1, wy, wz))) EDGES.add(new float[]{wx, wz, wx, wz + 1, sy, 1, 0});
+                    if (wall(mc.level, p.set(wx + 1, wy, wz))) EDGES.add(new float[]{wx + 1, wz, wx + 1, wz + 1, sy, -1, 0});
+                    if (wall(mc.level, p.set(wx, wy, wz - 1))) EDGES.add(new float[]{wx, wz, wx + 1, wz, sy, 0, 1});
+                    if (wall(mc.level, p.set(wx, wy, wz + 1))) EDGES.add(new float[]{wx, wz + 1, wx + 1, wz + 1, sy, 0, -1});
                     if (EDGES.size() > 6000) return;
                 }
             }

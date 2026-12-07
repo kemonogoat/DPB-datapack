@@ -4,7 +4,8 @@ execute at @e[type=minecraft:marker,tag=dke.p1tgt,limit=1] run summon minecraft:
 execute unless entity @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @e[type=minecraft:item_display,tag=dke.p1star,limit=1] run summon minecraft:marker ~ ~12 ~ {Tags:["dke.p1s","dke.cpc"]}
 execute as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s facing entity @p[gamemode=!spectator] feet run tp @s ~ ~ ~ ~ 0
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] run data modify entity @s teleport_duration set value 39
-execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run tp @s ~ ~5 ~
+# DPB mod 1.0.2j: el ojo va directo al centro del pentagrama (antes subia 5 bloques mas y luego bajaba)
+execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run tp @s ~ ~ ~
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run particle minecraft:end_rod ~ ~ ~ 0.3 0.3 0.3 0.2 30 force @a[distance=..200]
 execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run playsound minecraft:block.beacon.activate hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 8 0.5 0.5
 function dke:p1s/rl_fall

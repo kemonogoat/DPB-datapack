@@ -16,3 +16,9 @@ execute if score $m2s dke.compat matches 1 run function dke:music/stop_all
 execute if score $m2s dke.compat matches 1 run stopsound @a music
 execute if score $m2s dke.compat matches 1 run scoreboard players set $m2d dke.compat 6
 scoreboard players set $m2s dke.compat 0
+# DPB mod 1.0.2i: aparece el dragon Prime: ahora si se corrompen las torres (cristales y rocas incrustadas; en Chaos Prison no hay)
+dpbhook island bloom
+# DPB mod 1.0.3: durante Prime el cielo queda limpio (sin niebla ni color cambiado: se ve la skybox) / forzar: /dpbvfx skyclear 1
+execute in minecraft:the_end run dpbvfx fog 0 1
+execute in minecraft:the_end run dpbvfx skyclear 1
+effect clear @a minecraft:darkness

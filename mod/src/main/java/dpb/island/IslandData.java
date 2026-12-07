@@ -32,6 +32,8 @@ public final class IslandData extends SavedData {
     public int stairEndX = 100;
     /** Bloques de agua de los estanques (para el cristal azul de Set of Fools). */
     public long[] water = new long[0];
+    /** 1.0.2j: altura del suelo del jardin por columna (Garden.recordRelief); vacio = sin guardar. */
+    public int[] relief = new int[0];
     /** Grietas del jardin destrozado: columna (BlockPos.asLong(x, 0, z)) -> y del suelo antes de abrirla. */
     public final Long2IntOpenHashMap cracks = new Long2IntOpenHashMap();
 
@@ -53,6 +55,7 @@ public final class IslandData extends SavedData {
             d.decor.add(new Decor(c.getInt("k"), BlockPos.of(c.getLong("p"))));
         }
         d.water = tag.getLongArray("water");
+        d.relief = tag.getIntArray("relief");   // 1.0.2j
         d.arrival = tag.getInt("arrival");
         if (tag.contains("stairEndX")) d.stairEndX = tag.getInt("stairEndX");
         long[] ck = tag.getLongArray("crackCols");
@@ -74,6 +77,7 @@ public final class IslandData extends SavedData {
         }
         tag.put("decor", dl);
         tag.put("water", new LongArrayTag(water));
+        tag.putIntArray("relief", relief);   // 1.0.2j
         tag.putInt("arrival", arrival);
         tag.putInt("stairEndX", stairEndX);
         tag.putLongArray("crackCols", cracks.keySet().toLongArray());

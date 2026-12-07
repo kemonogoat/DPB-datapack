@@ -13,8 +13,9 @@ execute if score $p1i dke.p1s matches 40 run function dke:p1s/cpi_mid
 execute if score $p1i dke.p1s matches 40 run function dke:isl/barren
 execute if score $p1i dke.p1s matches 40 run scoreboard players set $bar dke.p1s 1
 execute if score $p1i dke.p1s matches 40..210 run function dke:p1s/sp_step
-execute if score $p1i dke.p1s matches 46 as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s rotated as @s run function dke:p1s/cf/trims_sq
-execute if score $p1i dke.p1s matches 50 as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s rotated as @s run function dke:p1s/cf/trims_di
+# DPB mod 1.0.2i: sin trims ni ojos sueltos: los 5 ojos de End Remastered los dibuja el mod en las puntas del pentagrama (Intro.drawPrisonEyes)
+# execute if score $p1i dke.p1s matches 46 as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s rotated as @s run function dke:p1s/cf/trims_sq
+# execute if score $p1i dke.p1s matches 50 as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s rotated as @s run function dke:p1s/cf/trims_di
 execute if score $p1i dke.p1s matches 100 as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s rotated as @s run function dke:p1s/key_spawn
 execute if score $p1i dke.p1s matches 101 run function dke:p1s/key_down
 execute if score $p1i dke.p1s matches 150 run function dke:p1s/key_go

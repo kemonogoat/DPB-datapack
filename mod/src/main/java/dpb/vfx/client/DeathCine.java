@@ -124,6 +124,30 @@ public final class DeathCine {
         if (age >= LIFE + FLASH_HOLD + FLASH_OUT) { ent = -1; WAVES.clear(); STARS.clear(); SHARDS.clear(); }
     }
 
+    /**
+     * 1.0.2i: rayos de luz que salen del dragon (como los de vanilla pero dibujados por el mod: se ven siempre con la camara
+     * cinematografica y con shaders): cada vez mas y mas largos, giran despacio, blancos en el centro y morados en la punta.
+     */
+    private static void rays(VertexConsumer vc, Matrix4f m, Vec3 o, float t, float grow, float out) {
+        int n = (int) (8 + 52 * grow);
+        java.util.Random r = new java.util.Random(432L);
+        float rot = t * 0.01f;
+        for (int i = 0; i < n; i++) {
+            Vector3f d = new Vector3f((float) r.nextGaussian(), (float) r.nextGaussian(), (float) r.nextGaussian()).normalize();
+            d.rotateY(rot * (i % 2 == 0 ? 1 : -1)).rotateX(rot * 0.6f);
+            float len = (18 + r.nextFloat() * 42) * (0.3f + 0.7f * grow) * (0.85f + 0.15f * Mth.sin(t * 0.3f + i));
+            float w = (1.2f + r.nextFloat() * 2.4f) * (0.5f + grow);
+            Vector3f side = new Vector3f(d).cross(Math.abs(d.y) > 0.9f ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).normalize().mul(w * 0.5f);
+            float ex = (float) o.x + d.x * len, ey = (float) o.y + d.y * len, ez = (float) o.z + d.z * len;
+            int a0 = (int) (230 * out), a1 = 0;
+            float ox = (float) o.x, oy = (float) o.y, oz = (float) o.z;
+            vc.addVertex(m, ox, oy, oz).setUv(0.5f, 0.5f).setColor(255, 255, 255, a0).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, ox, oy, oz).setUv(0.5f, 0.5f).setColor(255, 255, 255, a0).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, ex + side.x, ey + side.y, ez + side.z).setUv(0.5f, 0.3f).setColor(200, 110, 255, a1 + (int) (90 * out)).setLight(ClientVfx.FULL_LIGHT);
+            vc.addVertex(m, ex - side.x, ey - side.y, ez - side.z).setUv(0.5f, 0.3f).setColor(200, 110, 255, a1 + (int) (90 * out)).setLight(ClientVfx.FULL_LIGHT);
+        }
+    }
+
     /** Explosion morada: destello, chispas, humo morado, particulas de Minecraft y un punado de estrellas gemini. */
     private static void explode(Minecraft mc, Vec3 c, float k) {
         var r = mc.level.random;
@@ -162,6 +186,7 @@ public final class DeathCine {
         float pulse = 1 + 0.08f * Mth.sin(t * 0.9f);
         quad(vc, m, o, l, u, (4 + 70 * grow * grow) * pulse, 0xC070FF, 0.9f * out);
         quad(vc, m, o, l, u, (2 + 36 * grow * grow) * pulse, 0xFFFFFF, out);
+        rays(vc, m, o, t, grow, out);
         bs.endBatch(glow);
         RenderType ring = ClientVfx.spriteType("ring", false, true);
         vc = bs.getBuffer(ring);
