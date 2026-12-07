@@ -13,6 +13,7 @@ import dpb.vfx.VfxCommand;
 import dpb.vfx.VfxPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -52,10 +53,11 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDamage);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDeath);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onLeave);
+        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onJoin);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) dpb.vfx.client.ClientVfx.init();
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); }
     }
 
     // ============================================================================================ comandos y red
@@ -99,6 +101,29 @@ public final class DragonPrimeBattle {
                 && e.getSource().getEntity().getTags().contains("dke.rbw")) e.setAmount(e.getAmount() * 0.5f);
     }
 
+    /** Al aparecer: item_display del datapack con interpolacion; creepers de efecto (Fuse 0, el creeper mutante de la gravedad) invisibles. */
+    private static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
+        if (e.getLevel().isClientSide()) return;
+        // item_display del datapack (reliquias, perlas, rocas, proyectiles...): se mueven con tp cada tick; sin interpolacion
+        // el cliente los ve a saltos y desfasados. 1 tick de interpolacion los deja suaves y en su sitio.
+        if (e.getEntity() instanceof net.minecraft.world.entity.Display.ItemDisplay disp && e.getLevel().dimension() == Level.END
+                && disp.getTags().stream().anyMatch(t -> t.startsWith("dke") || t.startsWith("tl_") || t.startsWith("bl_"))
+                && ((dpb.mixin.DisplayAccess) disp).dpb$getTeleportDuration() == 0) {
+            ((dpb.mixin.DisplayAccess) disp).dpb$setTeleportDuration(1);
+            return;
+        }
+        if (!(e.getEntity() instanceof net.minecraft.world.entity.Mob m) || !isEffectMob(m)) return;
+        m.setInvisible(true);
+        m.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.INVISIBILITY, -1, 0, false, false, false));
+    }
+
+    public static boolean isEffectMob(net.minecraft.world.entity.Entity m) {
+        boolean creeper = m instanceof net.minecraft.world.entity.monster.Creeper c ? (c.isNoAi() || c.isIgnited())
+                : m instanceof net.minecraft.world.entity.Mob mob && mob.isNoAi()
+                  && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).toString().equals("mutantmonsters:mutant_creeper");
+        return creeper && m.level().dimension() == net.minecraft.world.level.Level.END;
+    }
+
     private static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
     }
@@ -116,5 +141,20 @@ public final class DragonPrimeBattle {
         Garden.tick(end);
         FireTrail.tick(end);
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
+        if (server.getTickCount() % 10 == 0) gardenMusic(server, end);
+    }
+
+    /** Jugadores del End que estan oyendo ascent (el datapack pone $amb dke.compat = 1 en el jardin tranquilo). */
+    private static final java.util.Set<java.util.UUID> GARDEN_MUSIC = new java.util.HashSet<>();
+
+    private static void gardenMusic(MinecraftServer server, ServerLevel end) {
+        boolean on = dpb.core.Scores.get(server, "$amb", "dke.compat", 0) == 1;
+        GARDEN_MUSIC.removeIf(id -> !(end.getPlayerByUUID(id) instanceof ServerPlayer));
+        for (ServerPlayer p : end.players()) {
+            if (GARDEN_MUSIC.contains(p.getUUID()) == on) continue;
+            if (on) GARDEN_MUSIC.add(p.getUUID()); else GARDEN_MUSIC.remove(p.getUUID());
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p,
+                    new VfxPayload(VfxPayload.GARDEN_MUSIC, 0, 0, 0, 0, 0, 0, 0, 0, on ? 1f : 0f, 0, 0, 0));
+        }
     }
 }

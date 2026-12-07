@@ -2,7 +2,7 @@
 execute if score $m2d dke.compat matches 1 run function dke:compat/music2_begin
 execute if score $m2d dke.compat matches 1.. run scoreboard players remove $m2d dke.compat 1
 # v69: musica de la pelea. Estados $mst: 0 nada/ambiente, 1 intro HATE, 2 bucle HATE, 3 secuencia del huevo (intermission + intro final), 4 bucle de la fase final.
-# Cada jugador lleva su propio tick de inicio de pista (dke.mh / dke.mf / dke.ma) para relanzar el bucle justo al acabar y para alinear los fade-out.
+# Cada jugador lleva su propio tick de inicio de pista (dke.mh / dke.mf) para relanzar el bucle justo al acabar y para alinear los fade-out.
 execute store result score $now dke.compat run time query gametime
 # v116: jugadores que vuelven al mundo: relanzar su musica
 execute as @a[scores={dke.left=1..}] run function dke:music/rejoin

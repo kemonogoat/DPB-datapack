@@ -1,17 +1,4 @@
-# dke:trilinear/telegraph (as marcador) aristas de aviso a ras de suelo, solo donde hay jugadores a <64 bloques
-execute positioned ~-30 ~ ~-40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~-10 ~ ~-40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~10 ~ ~-40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~30 ~ ~-40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~-40 ~ ~-30 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~-40 ~ ~-10 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~-40 ~ ~10 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~-40 ~ ~30 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~-30 ~ ~40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~-10 ~ ~40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~10 ~ ~40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~30 ~ ~40 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/x
-execute positioned ~40 ~ ~-30 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~40 ~ ~-10 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~40 ~ ~10 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
-execute positioned ~40 ~ ~30 if entity @a[distance=..64,limit=1] run function dke:trilinear/edge/z
+# dke:trilinear/telegraph (as marcador) DPB 1.0: aviso en el suelo del cubo (1 s): cuadro que se llena hasta la erupcion y su contorno
+execute unless score #t ender_tri matches 0 run return 0
+dpbvfx zonerect ~ ~ ~ 40 40 ff4fd8 20
+dpbvfx frame ~-40 ~ ~-40 ~40 ~ ~40 ff4fd8 20

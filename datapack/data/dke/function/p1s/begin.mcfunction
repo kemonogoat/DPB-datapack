@@ -32,10 +32,7 @@ execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over m
 # sin los rayos/beacons giratorios del centro (solo en la Chaos Prison)
 kill @e[tag=dke.hazard]
 kill @e[tag=dke.hazard.center]
-# Ultimate v162: welcome sigue sin cortarse: quien ya lo oia de ambiente conserva su inicio (dke.ma -> dke.pmh) / ejecutor: dragon / forzar: function dke:p1s/begin
 scoreboard players reset @a dke.pmh
-execute as @a[scores={dke.ma=0..}] run scoreboard players operation @s dke.pmh = @s dke.ma
-scoreboard players reset @a dke.ma
 scoreboard players set $pmn dke.compat 1
 scoreboard players set $im dke.compat 2
 # Ultimate v163: desaparecen los animales y el estanque pasa a lana azul claro

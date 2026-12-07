@@ -187,6 +187,33 @@ public final class VfxCommand {
                             FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0,
                             FloatArgumentType.getFloat(c, "height"), ""), true);
                 })))))))
+            // zona donde va a caer un ataque: se rellena desde el centro y al llenarse cae (life = ticks hasta el impacto)
+            .then(Commands.literal("zone").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("radius").then(color().then(i("life").executes(c -> {
+                Vec3 at = Vec3Argument.getVec3(c, "pos");
+                return send(c, at, new VfxPayload(VfxPayload.ZONE, 0, at.x, at.y, at.z, 0, 0, 0, col(c),
+                        FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0, 0f, ""), false);
+            }))))))
+            .then(Commands.literal("zonerect").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("halfx").then(f("halfz").then(color().then(i("life").executes(c -> {
+                Vec3 at = Vec3Argument.getVec3(c, "pos");
+                return send(c, at, new VfxPayload(VfxPayload.ZONE, 0, at.x, at.y, at.z, 0, 0, 0, col(c),
+                        FloatArgumentType.getFloat(c, "halfx"), IntegerArgumentType.getInteger(c, "life"), 0, 0, FloatArgumentType.getFloat(c, "halfz"), ""), false);
+            })))))))
+            // marco de luz de una caja (o de un plano si un lado mide 0): bordes de Bilinear y Trilinear
+            .then(Commands.literal("frame").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false))
+                .then(color().then(i("life").executes(c -> {
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+                    return send(c, a.add(b).scale(0.5), new VfxPayload(VfxPayload.FRAME, 0, Math.min(a.x, b.x), Math.min(a.y, b.y), Math.min(a.z, b.z),
+                            Math.max(a.x, b.x), Math.max(a.y, b.y), Math.max(a.z, b.z), col(c), 0f, IntegerArgumentType.getInteger(c, "life"), 0, 0, 0f, ""), false);
+                }))))))
+            // Ender Grid: red de lineas cada 5 bloques (desfase o1/o2, variante 1 = girada 45) quieta arriba "hold" ticks y cayendo "fall"
+            .then(Commands.literal("grid").then(Commands.argument("offset", Vec3Argument.vec3(false)).then(f("floor").then(i("variant").then(i("hold").then(i("fall")
+                .then(color().executes(c -> {
+                    Vec3 o = Vec3Argument.getVec3(c, "offset");
+                    int hold = IntegerArgumentType.getInteger(c, "hold"), fall = IntegerArgumentType.getInteger(c, "fall");
+                    PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.GRID, 0, o.x, o.y, o.z, 0, FloatArgumentType.getFloat(c, "floor"), 0,
+                            col(c), hold, hold + fall, IntegerArgumentType.getInteger(c, "variant"), 0, fall, ""));
+                    return 1;
+                }))))))))
             .then(Commands.literal("burst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.BURST, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);

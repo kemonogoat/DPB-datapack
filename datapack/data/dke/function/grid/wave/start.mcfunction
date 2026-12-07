@@ -11,3 +11,5 @@ execute if score #wave ender_grid matches 0 run function dke:grid/wave/rand
 execute if score #wave ender_grid matches 1.. if score #variant ender_grid matches 0 run function dke:grid/wave/diag_a
 execute if score #wave ender_grid matches 1.. if score #variant ender_grid matches 1 run function dke:grid/wave/diag_b
 function dke:hc/on_wave
+# DPB 1.0: la cuadricula la dibuja el mod (lineas de luz que caen con la misma altura que calcula grid/wave/height)
+function dke:grid/vfx

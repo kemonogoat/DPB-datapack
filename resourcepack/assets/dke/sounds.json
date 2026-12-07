@@ -4,7 +4,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_00",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -13,7 +13,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_01",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -22,7 +22,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_02",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -31,7 +31,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_03",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -40,7 +40,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_04",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -49,7 +49,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_05",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -58,7 +58,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_06",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -67,7 +67,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_07",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -76,7 +76,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_08",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -85,7 +85,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_09",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -94,7 +94,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_10",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -103,7 +103,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_11",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -112,7 +112,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_12",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -121,7 +121,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_13",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -130,7 +130,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_14",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -139,7 +139,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_15",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -148,7 +148,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_16",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -157,7 +157,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_17",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -166,7 +166,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_18",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -175,7 +175,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_19",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -184,7 +184,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_20",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -193,7 +193,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_21",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -202,7 +202,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_22",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -211,7 +211,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_23",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -220,7 +220,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_24",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -229,7 +229,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_25",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -238,7 +238,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_26",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -247,7 +247,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_27",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -256,7 +256,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_28",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -265,7 +265,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_29",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -274,7 +274,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_30",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -283,7 +283,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_31",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -292,7 +292,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_32",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -301,7 +301,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_33",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -310,7 +310,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_34",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -319,7 +319,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_35",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -328,7 +328,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_36",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -337,7 +337,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_37",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -346,7 +346,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_38",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -355,7 +355,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_39",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -364,7 +364,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_40",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -373,7 +373,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_41",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -382,7 +382,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_42",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -391,7 +391,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_43",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -400,7 +400,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_44",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -409,7 +409,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_45",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -418,7 +418,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_46",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -427,7 +427,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_47",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -436,7 +436,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_48",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -445,7 +445,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_49",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -454,7 +454,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_50",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -463,7 +463,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_51",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -472,7 +472,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_52",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -481,7 +481,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_53",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -490,7 +490,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_54",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -499,7 +499,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_55",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -508,7 +508,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_56",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -517,7 +517,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_57",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -526,7 +526,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_58",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -535,7 +535,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_59",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -544,7 +544,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_60",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -553,7 +553,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_61",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -562,7 +562,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_62",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -571,7 +571,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_63",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -580,7 +580,7 @@
     "sounds": [
       {
         "name": "dke:music/01_set_of_fools/fade_out/sof_theme_fade_64",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -652,7 +652,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_000",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -661,7 +661,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_001",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -670,7 +670,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_002",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -679,7 +679,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_003",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -688,7 +688,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_004",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -697,7 +697,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_005",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -706,7 +706,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_006",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -715,7 +715,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_007",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -724,7 +724,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_008",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -733,7 +733,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_009",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -742,7 +742,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_010",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -751,7 +751,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_011",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -760,7 +760,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_012",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -769,7 +769,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_013",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -778,7 +778,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_014",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -787,7 +787,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_015",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -796,7 +796,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_016",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -805,7 +805,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_017",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -814,7 +814,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_018",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -823,7 +823,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_019",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -832,7 +832,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_020",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -841,7 +841,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_021",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -850,7 +850,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_022",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -859,7 +859,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_023",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -868,7 +868,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_024",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -877,7 +877,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_025",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -886,7 +886,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_026",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -895,7 +895,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_027",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -904,7 +904,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_028",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -913,7 +913,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_029",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -922,7 +922,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_030",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -931,7 +931,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_031",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -940,7 +940,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_032",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -949,7 +949,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_033",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -958,7 +958,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_034",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -967,7 +967,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_035",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -976,7 +976,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_036",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -985,7 +985,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_037",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -994,7 +994,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_038",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1003,7 +1003,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_039",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1012,7 +1012,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_040",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1021,7 +1021,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_041",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1030,7 +1030,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_042",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1039,7 +1039,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_043",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1048,7 +1048,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_044",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1057,7 +1057,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_045",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1066,7 +1066,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_046",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1075,7 +1075,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_047",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1084,7 +1084,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_048",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1093,7 +1093,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_049",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1102,7 +1102,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_050",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1111,7 +1111,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_051",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1120,7 +1120,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_052",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1129,7 +1129,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_053",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1138,7 +1138,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_054",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1147,7 +1147,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_055",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1156,7 +1156,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_056",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1165,7 +1165,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_057",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1174,7 +1174,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_058",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1183,7 +1183,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_059",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1192,7 +1192,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_060",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1201,7 +1201,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_061",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1210,7 +1210,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_062",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1219,7 +1219,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_063",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1228,7 +1228,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_064",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1237,7 +1237,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_065",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1246,7 +1246,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_066",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1255,7 +1255,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_067",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1264,7 +1264,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_068",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1273,7 +1273,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_069",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1282,7 +1282,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_070",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1291,7 +1291,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_071",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1300,7 +1300,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_072",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1309,7 +1309,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_073",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1318,7 +1318,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_074",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1327,7 +1327,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_075",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1336,7 +1336,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_076",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1345,7 +1345,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_077",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1354,7 +1354,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_078",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1363,7 +1363,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_079",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1372,7 +1372,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_080",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1381,7 +1381,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_081",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1390,7 +1390,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_082",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1399,7 +1399,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_083",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1408,7 +1408,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_084",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1417,7 +1417,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_085",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1426,7 +1426,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_086",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1435,7 +1435,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_087",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1444,7 +1444,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_088",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1453,7 +1453,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_089",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1462,7 +1462,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_090",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1471,7 +1471,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_091",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1480,7 +1480,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_092",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1489,7 +1489,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_093",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1498,7 +1498,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_094",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1507,7 +1507,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_095",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1516,7 +1516,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_096",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1525,7 +1525,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_097",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1534,7 +1534,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_098",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1543,7 +1543,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_099",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1552,7 +1552,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_100",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -1561,7 +1561,7 @@
     "sounds": [
       {
         "name": "dke:music/04_ender_dragon_prime/fade_out/prime_theme_fade_101",
-        "stream": true
+        "stream": false
       }
     ]
   },
@@ -2559,6 +2559,15 @@
       {
         "name": "dke:sfx/fx/edh/shot",
         "attenuation_distance": 64
+      }
+    ]
+  },
+  "music.ascent": {
+    "category": "music",
+    "sounds": [
+      {
+        "name": "dke:music/00_garden/ascent",
+        "stream": true
       }
     ]
   }

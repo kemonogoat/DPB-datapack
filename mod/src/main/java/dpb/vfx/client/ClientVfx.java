@@ -90,6 +90,15 @@ public final class ClientVfx {
     private static float shakeAmp; private static int shakeLife, shakeAge;
     private static final class Spiral { double x, y, z, top; int color, life, age; long start; float r; }
     private static Spiral spiral;
+    /** zonas de impacto: circulo (hz 0) o rectangulo; se rellenan hasta el impacto y parpadean al final */
+    private static final class Zone { double x, y, z; float r, hz; int color, life, age; }
+    private static final List<Zone> ZONES = new ArrayList<>();
+    /** marcos de luz (cajas o planos); se refrescan desde el datapack: uno nuevo en el mismo sitio sustituye al anterior */
+    private static final class Frame { double x0, y0, z0, x1, y1, z1; int color, life, age; }
+    private static final List<Frame> FRAMES = new ArrayList<>();
+    /** Ender Grid: una oleada a la vez */
+    private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; }
+    private static Grid grid;
     private static final int[] PILLAR_COLS = {0xFFFFFF, 0xFFB8F2, 0xE04CFF, 0x8E24FF, 0xC7A6FF};
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
@@ -170,6 +179,24 @@ public final class ClientVfx {
                 RAYS.removeIf(o -> o.ent == r.ent);
                 RAYS.add(r);
             }
+            case VfxPayload.ZONE -> {
+                Zone zn = new Zone();
+                zn.x = p.x(); zn.y = p.y(); zn.z = p.z(); zn.r = p.size(); zn.hz = p.size2(); zn.color = p.color(); zn.life = Math.max(2, p.life());
+                if (ZONES.size() < 256) ZONES.add(zn);
+            }
+            case VfxPayload.FRAME -> {
+                Frame fr = new Frame();
+                fr.x0 = p.x(); fr.y0 = p.y(); fr.z0 = p.z(); fr.x1 = p.x2(); fr.y1 = p.y2(); fr.z1 = p.z2(); fr.color = p.color(); fr.life = Math.max(2, p.life());
+                FRAMES.removeIf(o -> o.x0 == fr.x0 && o.y0 == fr.y0 && o.z0 == fr.z0 && o.x1 == fr.x1 && o.y1 == fr.y1 && o.z1 == fr.z1);
+                if (FRAMES.size() < 32) FRAMES.add(fr);
+            }
+            case VfxPayload.GRID -> {
+                if (p.size2() <= 0) { grid = null; return; }
+                Grid g = new Grid();
+                g.o1 = p.x(); g.top = p.y(); g.o2 = p.z(); g.floor = p.y2(); g.variant = p.count(); g.hold = (int) p.size(); g.fall = (int) p.size2(); g.color = p.color();
+                grid = g;
+            }
+            case VfxPayload.GARDEN_MUSIC -> GardenMusic.set(p.size() > 0);
             case VfxPayload.SHAKE -> { shakeAmp = p.size(); shakeLife = Math.max(1, p.life()); shakeAge = 0; }
             case VfxPayload.SPIRAL -> {
                 if (p.size() <= 0) { spiral = null; return; }
@@ -345,7 +372,7 @@ public final class ClientVfx {
     // ---------- tick ----------
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); grid = null; shakeLife = 0; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
         if (mc.level == null || mc.isPaused()) return;
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
@@ -396,6 +423,9 @@ public final class ClientVfx {
         RAYS.removeIf(r -> ++r.age >= r.life || mc.level.getEntity(r.ent) == null);
         if (shakeLife > 0 && ++shakeAge >= shakeLife) shakeLife = 0;
         if (spiral != null && ++spiral.age >= spiral.life) spiral = null;
+        ZONES.removeIf(z -> ++z.age >= z.life + 6);
+        FRAMES.removeIf(f -> ++f.age >= f.life);
+        if (grid != null && ++grid.age > grid.hold + grid.fall + 6) grid = null;
         if (fireRing != null) ringTick(mc, fireRing);
         for (Iterator<Emit> it = EMITS.iterator(); it.hasNext(); ) {   // 3.1.0: nevada debajo de la entidad
             Emit em = it.next();
@@ -451,7 +481,7 @@ public final class ClientVfx {
     // ---------- dibujo ----------
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && grid == null) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -718,6 +748,9 @@ public final class ClientVfx {
         if (fireRing != null) ringDraw(bs, m, cp, fireRing, pt);
         if (!RAYS.isEmpty()) raysDraw(bs, m, cp, mc, pt);
         if (spiral != null) spiralDraw(bs, m, cp, mc, pt);
+        if (!ZONES.isEmpty()) zonesDraw(bs, m, cp, pt);
+        if (!FRAMES.isEmpty()) framesDraw(bs, m, cp, pt);
+        if (grid != null) gridDraw(bs, m, cp, pt);
         // 2.6.0: proyectil cometa = una textura de gota (drop) a lo largo del movimiento, de cara a la camara alrededor del eje;
         // visto de frente se funde con la cabeza redonda (drop_head) para que no desaparezca
         bs.endBatch(spriteType("smoke_px", true));   // 2.8.0: el humo se dibuja antes: la gota queda encima
@@ -813,6 +846,125 @@ public final class ClientVfx {
             pillar(vc, m, px, y0, y1, pz, 1.6, PILLAR_COLS[Math.floorMod(id, PILLAR_COLS.length)], a);
             pillar(vc, m, px, y0, y1, pz, 0.5, 0xFFFFFF, a);
         });
+    }
+
+    // ---------- marcos de luz ----------
+    /** Arista gruesa: dos cintas cruzadas (se ve desde cualquier lado), nucleo blanco y halo del color. */
+    private static void edge(VertexConsumer vc, Matrix4f m, double ax, double ay, double az, double bx, double by, double bz, int col, float a, Vec3 cp) {
+        Vec3 d = new Vec3(bx - ax, by - ay, bz - az);
+        if (d.lengthSqr() < 1e-6) return;
+        Vec3 n1 = Math.abs(d.y) > Math.abs(d.x) + Math.abs(d.z) ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+        Vec3 n2 = d.normalize().cross(n1).normalize();
+        ax -= cp.x; ay -= cp.y; az -= cp.z; bx -= cp.x; by -= cp.y; bz -= cp.z;
+        for (int k = 0; k < 2; k++) {
+            double w = k == 0 ? 0.55 : 0.16;
+            int c = k == 0 ? col : 0xFFFFFF;
+            float al = k == 0 ? a * 0.45f : a;
+            for (Vec3 n : new Vec3[]{n1, n2}) {
+                double nx = n.x * w, ny = n.y * w, nz = n.z * w;
+                v(vc, m, ax - nx, ay - ny, az - nz, 0.5f, 0.5f, c, al);
+                v(vc, m, bx - nx, by - ny, bz - nz, 0.5f, 0.5f, c, al);
+                v(vc, m, bx + nx, by + ny, bz + nz, 0.5f, 0.5f, c, al);
+                v(vc, m, ax + nx, ay + ny, az + nz, 0.5f, 0.5f, c, al);
+            }
+        }
+    }
+
+    private static void framesDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (Frame f : FRAMES) {
+            float t = f.age + pt, a = Math.min(1f, t / 6f) * Math.min(1f, (f.life - t) / 6f) * (0.8f + 0.2f * Mth.sin(t * 0.3f));
+            if (a <= 0) continue;
+            double[] xs = {f.x0, f.x1}, ys = {f.y0, f.y1}, zs = {f.z0, f.z1};
+            for (double y : ys) for (double z : zs) edge(vc, m, f.x0, y, z, f.x1, y, z, f.color, a, cp);
+            for (double x : xs) for (double z : zs) edge(vc, m, x, f.y0, z, x, f.y1, z, f.color, a, cp);
+            for (double x : xs) for (double y : ys) edge(vc, m, x, y, f.z0, x, y, f.z1, f.color, a, cp);
+        }
+    }
+
+    // ---------- Ender Grid ----------
+    private static final double GRID_STEP = 5, GRID_WIN = 34;
+
+    /** Altura del plano como grid/wave/height: quieto arriba y luego cae acelerando hasta el suelo. */
+    private static double gridY(Grid g, float t) {
+        if (t <= g.hold) return g.top;
+        double k = Math.min(g.fall, t - g.hold), f2 = (double) g.fall * g.fall;
+        return g.floor + (g.top - g.floor) * (f2 - k * k) / f2;
+    }
+
+    /** Lineas de luz alrededor de la camara (ventana de 34 bloques); mas intensas al caer, destello al tocar el suelo. */
+    private static void gridDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt) {
+        Grid g = grid;
+        float t = g.age + pt;
+        boolean landed = t > g.hold + g.fall;
+        float a = landed ? Math.max(0f, 1f - (t - g.hold - g.fall) / 6f) : t <= g.hold ? 0.45f + 0.15f * Mth.sin(t * 0.4f) : 0.6f + 0.4f * (t - g.hold) / g.fall;
+        if (a <= 0) return;
+        double y = gridY(g, t) + 0.05 - cp.y, r2 = Math.sqrt(0.5);
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        // coordenadas de la red: alineada (x, z) o girada 45 (u = (x+z)/r2, v = (x-z)/r2)
+        double cu = g.variant == 1 ? (cp.x + cp.z) * r2 : cp.x, cv = g.variant == 1 ? (cp.x - cp.z) * r2 : cp.z;
+        for (int axis = 0; axis < 2; axis++) {
+            double off = axis == 0 ? g.o1 : g.o2, c = axis == 0 ? cu : cv, o = axis == 0 ? cv : cu;
+            double first = off + Math.ceil((c - GRID_WIN - off) / GRID_STEP) * GRID_STEP;
+            for (double line = first; line <= c + GRID_WIN; line += GRID_STEP) {
+                double half = Math.sqrt(Math.max(0, GRID_WIN * GRID_WIN - (line - c) * (line - c)));
+                for (int k = 0; k < 2; k++) {
+                    double w = k == 0 ? 0.45 : 0.12;
+                    int col = k == 0 ? g.color : 0xFFFFFF;
+                    float al = k == 0 ? a * 0.5f : a;
+                    // segmento: a lo largo del otro eje, de o-half a o+half; ancho w en este eje
+                    double[][] q = {{line - w, o - half}, {line + w, o - half}, {line + w, o + half}, {line - w, o + half}};
+                    double[] xs = new double[4], zs = new double[4];
+                    for (int i = 0; i < 4; i++) {
+                        double uu = axis == 0 ? q[i][0] : q[i][1], vv = axis == 0 ? q[i][1] : q[i][0];
+                        xs[i] = (g.variant == 1 ? (uu + vv) * r2 : uu) - cp.x;
+                        zs[i] = (g.variant == 1 ? (uu - vv) * r2 : vv) - cp.z;
+                    }
+                    flat(vc, m, xs[0], zs[0], xs[1], zs[1], xs[2], zs[2], xs[3], zs[3], y, col, al);
+                }
+            }
+        }
+    }
+
+    // ---------- zonas de impacto ----------
+    private static void flat(VertexConsumer vc, Matrix4f m, double x0, double z0, double x1, double z1, double x2, double z2, double x3, double z3, double y, int col, float a) {
+        v(vc, m, x0, y, z0, 0.5f, 0.5f, col, a);
+        v(vc, m, x1, y, z1, 0.5f, 0.5f, col, a);
+        v(vc, m, x2, y, z2, 0.5f, 0.5f, col, a);
+        v(vc, m, x3, y, z3, 0.5f, 0.5f, col, a);
+    }
+
+    /** Borde brillante que late, relleno que crece del centro al borde hasta el impacto y destello final. */
+    private static void zonesDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt) {
+        VertexConsumer vc = bs.getBuffer(spriteType("px", false));
+        for (Zone zn : ZONES) {
+            float t = zn.age + pt, f = Mth.clamp(t / zn.life, 0, 1);
+            float after = t > zn.life ? 1 - (t - zn.life) / 6f : 1;
+            if (after <= 0) continue;
+            float pulse = 0.65f + 0.35f * Mth.sin(t * (0.25f + f * 0.9f));
+            float edgeA = (0.55f + 0.45f * f) * pulse * after, fillA = (0.10f + 0.30f * f) * after;
+            if (t > zn.life) { edgeA = after; fillA = 0.6f * after; }
+            int fillC = mix(zn.color, 0xFFFFFF, f * 0.25f);
+            double cx = zn.x - cp.x, cy = zn.y + 0.06 - cp.y, cz = zn.z - cp.z, w = 0.16 + 0.08 * f;
+            if (zn.hz <= 0) {
+                int n = Mth.clamp((int) (zn.r * 6), 24, 96);
+                double fr = zn.r * (t > zn.life ? 1 : f);
+                for (int i = 0; i < n; i++) {
+                    double a0 = Math.PI * 2 * i / n, a1 = Math.PI * 2 * (i + 1) / n;
+                    double c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+                    double ro = zn.r + w, ri = zn.r - w;
+                    flat(vc, m, cx + c0 * ri, cz + s0 * ri, cx + c0 * ro, cz + s0 * ro, cx + c1 * ro, cz + s1 * ro, cx + c1 * ri, cz + s1 * ri, cy, zn.color, edgeA);
+                    flat(vc, m, cx, cz, cx + c0 * fr, cz + s0 * fr, cx + c1 * fr, cz + s1 * fr, cx, cz, cy - 0.01, fillC, fillA);
+                }
+            } else {
+                double hx = zn.r, hz = zn.hz, fx = hx * (t > zn.life ? 1 : f), fz = hz * (t > zn.life ? 1 : f);
+                flat(vc, m, cx - hx - w, cz - hz - w, cx + hx + w, cz - hz - w, cx + hx + w, cz - hz + w, cx - hx - w, cz - hz + w, cy, zn.color, edgeA);
+                flat(vc, m, cx - hx - w, cz + hz - w, cx + hx + w, cz + hz - w, cx + hx + w, cz + hz + w, cx - hx - w, cz + hz + w, cy, zn.color, edgeA);
+                flat(vc, m, cx - hx - w, cz - hz + w, cx - hx + w, cz - hz + w, cx - hx + w, cz + hz - w, cx - hx - w, cz + hz - w, cy, zn.color, edgeA);
+                flat(vc, m, cx + hx - w, cz - hz + w, cx + hx + w, cz - hz + w, cx + hx + w, cz + hz - w, cx + hx - w, cz + hz - w, cy, zn.color, edgeA);
+                flat(vc, m, cx - fx, cz - fz, cx + fx, cz - fz, cx + fx, cz + fz, cx - fx, cz + fz, cy - 0.01, fillC, fillA);
+            }
+        }
     }
 
     // ---------- anillo de fuego ----------

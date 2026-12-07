@@ -29,8 +29,8 @@ import java.util.WeakHashMap;
  * posarse) por objetivos de vuelo: el dragon sigue moviendose con la fisica de vanilla (alas, giro, inercia) y solo cambia
  * HACIA DONDE vuela.
  * <ul>
- *   <li>Vuelta de espera (HOLDING_PATTERN): circula entre radio 40 y 80 alrededor de la isla, a 16-34 bloques del suelo o de
- *       la punta de los pilares, cambia a veces de sentido y hace pasadas sobre los jugadores. Las decisiones de vanilla
+ *   <li>Vuelta de espera (HOLDING_PATTERN): orbita continua entre radio 40 y 80 alrededor de la isla, a 16-34 bloques del suelo o
+ *       de la punta de los pilares; cambia a veces de sentido, hace pasadas sobre los jugadores y tandas de embestidas. Las decisiones de vanilla
  *       (posarse, ir a por un jugador) se toman con las mismas probabilidades, al acabar cada tramo.</li>
  *   <li>Aproximacion (LANDING_APPROACH): planeo recto hacia la punta del pincho central, sin el teletransporte de antes.</li>
  *   <li>Seguridad (todas las fases libres): mira 8-24 bloques por delante y sube antes de chocar con la isla o un pilar; si
@@ -47,7 +47,13 @@ public final class DragonBrain {
 
     private static final class State {
         Vec3 target;
-        int age;
+        int age, nextDecision;
+        /** orbita: radio actual y deseado, altura sobre el suelo actual y deseada, y del objetivo suavizada */
+        double orbitR, orbitGoal, alt, altGoal, ty;
+        Vec3 swoop;
+        /** embestidas que faltan, ticks del tramo actual, su duracion y direccion */
+        int dashes, dashT, dashLen;
+        Vec3 dashDir;
         int legs;
         boolean clockwise;
         int yield;
@@ -97,16 +103,40 @@ public final class DragonBrain {
 
     // ============================================================================================ vuelta de espera
 
-    /** Sustituye DragonHoldingPatternPhase.doServerTick. */
+    /**
+     * Sustituye DragonHoldingPatternPhase.doServerTick. Orbita continua: el objetivo va siempre ~32 grados por delante en
+     * el circulo, con radio y altura que cambian despacio (sin los giros bruscos de ir de punto en punto, que lo hacian
+     * tambalearse). Cada 5-10 s decide: posarse, cargar, pasada sobre un jugador o una tanda de embestidas.
+     */
     public static void holdTick(EnderDragon d) {
         State s = state(d);
         if (teleported(d, s)) return;
-        avoidTerrain(d, s);
+        ServerLevel l = (ServerLevel) d.level();
         s.age++;
-        if (s.target == null || s.age > 240 || s.target.distanceToSqr(d.position()) < 144.0
-                || d.horizontalCollision || d.verticalCollision) {
-            decide(d, s);
+        if (s.orbitR <= 0) {
+            s.orbitR = s.orbitGoal = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 40, 80);
+            s.alt = s.altGoal = 24;
+            s.ty = d.getY();
+            s.nextDecision = 120;
         }
+        if (s.dashes > 0) {
+            dashTick(l, d, s);
+        } else if (s.swoop != null) {
+            s.target = s.swoop;
+            if (s.swoop.distanceToSqr(d.position()) < 196 || s.age > 160) {
+                s.swoop = null;
+                s.ty = d.getY();
+            }
+        } else {
+            s.orbitR += (s.orbitGoal - s.orbitR) * 0.01;
+            s.alt += (s.altGoal - s.alt) * 0.02;
+            double a = Math.atan2(d.getZ(), d.getX()) + (s.clockwise ? -1 : 1) * 0.56;
+            double x = Math.cos(a) * s.orbitR, z = Math.sin(a) * s.orbitR;
+            s.ty += (Mth.clamp(clearance(l, x, z) + s.alt, 0, 140) - s.ty) * 0.08;
+            s.target = new Vec3(x, s.ty, z);
+        }
+        avoidTerrain(d, s);
+        if (s.dashes == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
     }
 
     public static Vec3 holdTarget(EnderDragon d) {
@@ -118,6 +148,7 @@ public final class DragonBrain {
         ServerLevel l = (ServerLevel) d.level();
         RandomSource r = d.getRandom();
         s.age = 0;
+        s.nextDecision = 100 + r.nextInt(100);
         s.legs++;
         if (s.legs >= 3) {
             EndDragonFight fight = d.getDragonFight();
@@ -138,24 +169,56 @@ public final class DragonBrain {
                 }
             }
         }
-        if (r.nextInt(8) == 0) s.clockwise = !s.clockwise;
-        double x, z, y;
-        Player swoop = r.nextInt(5) == 0 ? nearestFighter(l, d) : null;
-        if (swoop != null) {
-            double a = r.nextDouble() * Math.PI * 2, off = 6 + r.nextDouble() * 6;
-            x = swoop.getX() + Math.cos(a) * off;
-            z = swoop.getZ() + Math.sin(a) * off;
-            y = Math.max(swoop.getY(), clearance(l, x, z)) + 10 + r.nextDouble() * 6;
-        } else {
-            double a0 = Math.atan2(d.getZ(), d.getX());
-            double step = Math.toRadians(35 + r.nextDouble() * 30) * (s.clockwise ? -1 : 1);
-            double rad = 40 + r.nextDouble() * 40;
-            x = Math.cos(a0 + step) * rad;
-            z = Math.sin(a0 + step) * rad;
-            y = clearance(l, x, z) + 16 + r.nextDouble() * 18;
+        if (r.nextInt(6) == 0) s.clockwise = !s.clockwise;
+        s.orbitGoal = 40 + r.nextDouble() * 40;
+        s.altGoal = 16 + r.nextDouble() * 18;
+        int roll = r.nextInt(10);
+        if (roll < 3) {
+            s.dashes = 2 + r.nextInt(3);
+            s.dashT = 0;
+        } else if (roll < 5) {
+            Player swoop = nearestFighter(l, d);
+            if (swoop != null) {
+                double a = r.nextDouble() * Math.PI * 2, off = 6 + r.nextDouble() * 6;
+                double x = swoop.getX() + Math.cos(a) * off, z = swoop.getZ() + Math.sin(a) * off;
+                s.swoop = new Vec3(x, Mth.clamp(Math.max(swoop.getY(), clearance(l, x, z)) + 10 + r.nextDouble() * 6, clearance(l, x, z) + 12, 140), z);
+            }
         }
-        y = Mth.clamp(y, clearance(l, x, z) + 12, 140);
-        s.target = new Vec3(x, y, z);
+    }
+
+    /** Embestidas: tramos rectos y muy rapidos de 60-85 grados de circulo, con una breve pausa de planeo entre uno y otro. */
+    private static final double DASH_SPEED = 2.4;
+    private static final int DASH_GLIDE = 8;
+
+    private static void dashTick(ServerLevel l, EnderDragon d, State s) {
+        if (s.dashT <= 0) {
+            double a0 = Math.atan2(d.getZ(), d.getX()), a1 = a0 + (s.clockwise ? -1 : 1) * Math.toRadians(60 + d.getRandom().nextDouble() * 25);
+            double rad = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 45, 85);
+            double x = Math.cos(a1) * rad, z = Math.sin(a1) * rad;
+            Vec3 end = new Vec3(x, Mth.clamp(clearance(l, x, z) + 18, 0, 140), z);
+            Vec3 delta = end.subtract(d.position());
+            s.dashDir = delta.normalize();
+            s.dashLen = Mth.clamp((int) Math.ceil(delta.length() / DASH_SPEED), 6, 32);
+            s.dashT = s.dashLen + DASH_GLIDE;
+            s.target = end;
+            l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 0.5f);
+            l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 1.3f);
+        }
+        s.dashT--;
+        if (s.dashT >= DASH_GLIDE) {
+            d.setDeltaMovement(s.dashDir.scale(DASH_SPEED));
+            float want = (float) (180.0 - Mth.atan2(s.dashDir.x, s.dashDir.z) * Mth.RAD_TO_DEG);
+            d.setYRot(Mth.approachDegrees(d.getYRot(), want, 20f));
+            l.sendParticles(net.minecraft.core.particles.ParticleTypes.REVERSE_PORTAL, d.getX(), d.getY() + 2, d.getZ(), 8, 1.5, 1, 1.5, 0.05);
+        }
+        if (s.dashT == 0) {
+            s.dashes--;
+            if (s.dashes == 0) {
+                s.ty = d.getY();
+                s.orbitR = Mth.clamp(Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()), 40, 80);
+                s.age = 0;
+            }
+        }
     }
 
     private static Player nearestFighter(ServerLevel l, EnderDragon d) {
@@ -249,7 +312,4 @@ public final class DragonBrain {
         return h;
     }
 
-
-    @SuppressWarnings("unused")
-    private static final int RING = IslandLayout.PILLAR_RING;
 }

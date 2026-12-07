@@ -129,7 +129,6 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.lzr.mark] run tag @s remove tr
 tag @e[type=minecraft:ender_dragon,tag=dke.lzr.mark] remove dke.lzr.mark
 # v69: musica nueva (dke:music/*)
 scoreboard objectives add dke.mf dummy
-scoreboard objectives add dke.ma dummy
 scoreboard objectives add dke.mt dummy
 scoreboard players set $20 dke.compat 20
 scoreboard players set $40 dke.compat 40

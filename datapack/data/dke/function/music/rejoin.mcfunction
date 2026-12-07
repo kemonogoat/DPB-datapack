@@ -3,5 +3,4 @@
 scoreboard players reset @s dke.left
 scoreboard players reset @s dke.pmh
 scoreboard players reset @s dke.mf
-scoreboard players reset @s dke.ma
 tag @s remove dke.cbm

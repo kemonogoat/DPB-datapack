@@ -10,3 +10,5 @@ execute at @a[tag=dke.f1xt,limit=1] run function dke:f1/x6t_pt
 execute at @a[tag=dke.f1xt,limit=1] run function dke:f1/x6t_pt
 execute at @a[tag=dke.f1xt,limit=1] run function dke:f1/x6t_pt
 playsound minecraft:block.note_block.bell hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.1 0.6
+# DPB 1.0: zona roja en el suelo que se llena hasta que caen las flechas (2 s; caen hasta 2,5 bloques del centro)
+execute as @e[type=minecraft:marker,tag=dke.f1xat] at @s positioned over motion_blocking_no_leaves run dpbvfx zone ~ ~ ~ 2.7 ff2a2a 40

@@ -7,6 +7,7 @@
     "BetterEndOptionsMixin",
     "BlazeNoSmokeMixin",
     "BucketItemMixin",
+    "DisplayAccess",
     "DragonHoldingPatternMixin",
     "DragonLandingApproachMixin",
     "EndDragonFightAccess",
@@ -14,6 +15,11 @@
     "EndPortalBlockMixin",
     "SpikeFeatureMixin",
     "WitherBossMixin"
+  ],
+  "client": [
+    "client.DragonRendererMixin",
+    "client.SoundChannelsMixin",
+    "client.WaterColorMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

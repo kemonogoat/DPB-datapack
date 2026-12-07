@@ -1,21 +1,4 @@
-# dke:bilinear/telegraph (as marcador) linea de aviso a ras de suelo, solo donde hay jugadores a <64 bloques
-execute rotated 0 0 positioned ^-90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b0
-execute rotated 0 0 positioned ^-70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b1
-execute rotated 0 0 positioned ^-50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b2
-execute rotated 0 0 positioned ^-30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b3
-execute rotated 0 0 positioned ^-10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b4
-execute rotated 0 0 positioned ^10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b5
-execute rotated 0 0 positioned ^30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b6
-execute rotated 0 0 positioned ^50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b7
-execute rotated 0 0 positioned ^70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b8
-execute rotated 0 0 positioned ^90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b9
-execute rotated 90 0 positioned ^-90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b0
-execute rotated 90 0 positioned ^-70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b1
-execute rotated 90 0 positioned ^-50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b2
-execute rotated 90 0 positioned ^-30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b3
-execute rotated 90 0 positioned ^-10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b4
-execute rotated 90 0 positioned ^10 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b5
-execute rotated 90 0 positioned ^30 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b6
-execute rotated 90 0 positioned ^50 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b7
-execute rotated 90 0 positioned ^70 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b8
-execute rotated 90 0 positioned ^90 ^ ^ if entity @a[distance=..64,limit=1] run function dke:bilinear/base/b9
+# dke:bilinear/telegraph (as marcador) DPB 1.0: aviso en el suelo de por donde saldran los dos planos (1 s): franjas que se llenan hasta la erupcion
+execute unless score #t ender_bil matches 0 run return 0
+dpbvfx zonerect ~ ~ ~ 100 0.8 ff4fd8 20
+dpbvfx zonerect ~ ~ ~ 0.8 100 ff4fd8 20

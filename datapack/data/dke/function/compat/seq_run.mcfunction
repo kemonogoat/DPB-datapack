@@ -35,7 +35,6 @@ execute if score $qt dke.compat matches 72 run function dke:compat/seq_m1
 execute if score $qt dke.compat matches 344 run function dke:compat/seq_m2
 execute if score $qt dke.compat matches 952 run function dke:compat/seq_m3
 # v146: el dragon ya NO aparece durante el dialogo (sigue el enderman); solo aparece al empezar la fase 2 (seq_release)
-execute if score $qt dke.compat matches 1312 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.elder_guardian.curse hostile @s ~ ~ ~ 1 1
 # ---- ultimo dialogo: chat + titulo grande al golpe de la pista; la fase 2 empieza 2 s despues
 execute if score $qt dke.compat matches 1936 run tellraw @a[predicate=dke:dragon_lair] {"text": "LA MUERTE", "color": "dark_red", "italic": false, "bold": true}
 execute if score $qt dke.compat matches 1936 run title @a[predicate=dke:dragon_lair] times 3 30 7
