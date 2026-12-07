@@ -34,9 +34,6 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirror
 # v319: el dragon es invulnerable durante DEATHSTRIKE (kanji previo + ataque). Se reafirma aqui, despues de TRU.E (que pone Invulnerable:0b); ds/unmark lo quita al terminar
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.mark] run data modify entity @s Invulnerable set value 1b
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.pm] run data modify entity @s Invulnerable set value 1b
-# v362: PERCHING (fases 2-3): cuando el dragon va a posarse (DragonPhase 2 = aproximacion, 3 = aterrizaje) se teletransporta directamente al centro (punto de aterrizaje) para no perder tiempo corrigiendo la ruta
-# DPB mod 1.0: sin el tp al centro si la IA de vuelo del mod esta encendida (planea hasta el pincho)
-execute unless score $brain dke.compat matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=2..3,trueEnding_dragonphase=2..3}] in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves run tp @s ~ ~ ~
 # Ultimate v110: PERCHING rapido en Prime: al aproximarse (DragonPhase 2) pasa directo a aterrizar (3) y se teletransporta al centro (linea v362); posado (5..7) solo 2 s (40 ticks) y despega (DragonPhase 4). Ejecutor: dragon real. Forzar: esperar a que el dragon se pose
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,trueEnding_dragonphase=2}] run data modify entity @s DragonPhase set value 3
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] unless score @s trueEnding_dragonphase matches 5..7 run scoreboard players set @s dke.perch 0

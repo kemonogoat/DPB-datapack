@@ -1,6 +1,5 @@
 package dpb.ai.dragon;
 
-import dpb.core.DpbSettings;
 import dpb.core.Scores;
 import dpb.island.IslandLayout;
 import dpb.island.Pillars;
@@ -67,7 +66,6 @@ public final class DragonBrain {
     public static boolean controls(EnderDragon d) {
         if (d.level().isClientSide() || d.level().dimension() != Level.END) return false;
         ServerLevel l = (ServerLevel) d.level();
-        if (!DpbSettings.get(l.getServer()).dragonBrain()) return false;
         var tags = d.getTags();
         if (!tags.contains("dke.started") || tags.contains("trueEnding_mirrordragon") || tags.contains("trueEnding_inattack")
                 || tags.contains("trueEnding_inattack_doubledive") || tags.contains("dke.ds.mark") || tags.contains("dke.ds.pm")) return false;
@@ -126,7 +124,6 @@ public final class DragonBrain {
             int crystals = fight == null ? 0 : fight.getCrystalsAlive();
             if (r.nextInt(crystals + 3) == 0) {
                 s.legs = 0;
-                debug(l, "se va a posar");
                 d.getPhaseManager().setPhase(EnderDragonPhase.LANDING_APPROACH);
                 return;
             }
@@ -135,7 +132,6 @@ public final class DragonBrain {
                 double far = Mth.square(p.getX()) + Mth.square(p.getZ());
                 if (r.nextInt((int) (far / 512.0 + 2.0)) == 0 || r.nextInt(crystals + 2) == 0) {
                     s.legs = 0;
-                    debug(l, "va a por " + p.getScoreboardName());
                     d.getPhaseManager().setPhase(EnderDragonPhase.STRAFE_PLAYER);
                     d.getPhaseManager().getPhase(EnderDragonPhase.STRAFE_PLAYER).setTarget(p);
                     return;
@@ -150,7 +146,6 @@ public final class DragonBrain {
             x = swoop.getX() + Math.cos(a) * off;
             z = swoop.getZ() + Math.sin(a) * off;
             y = Math.max(swoop.getY(), clearance(l, x, z)) + 10 + r.nextDouble() * 6;
-            debug(l, "pasada sobre " + swoop.getScoreboardName());
         } else {
             double a0 = Math.atan2(d.getZ(), d.getX());
             double step = Math.toRadians(35 + r.nextDouble() * 30) * (s.clockwise ? -1 : 1);
@@ -221,7 +216,6 @@ public final class DragonBrain {
         EnderDragonPhase<?> type = ph.getPhase();
         if (type != EnderDragonPhase.STRAFE_PLAYER && type != EnderDragonPhase.CHARGING_PLAYER) return;
         if (Mth.square(d.getX()) + Mth.square(d.getZ()) > MAX_R * MAX_R || d.getY() > MAX_Y) {
-            debug((ServerLevel) d.level(), "vuelve a la arena");
             d.getPhaseManager().setPhase(EnderDragonPhase.HOLDING_PATTERN);
         }
     }
@@ -255,11 +249,6 @@ public final class DragonBrain {
         return h;
     }
 
-    private static void debug(ServerLevel l, String msg) {
-        if (!DpbSettings.get(l.getServer()).dragonDebug()) return;
-        Component c = Component.literal("[IA dragon] " + msg).withStyle(ChatFormatting.DARK_PURPLE);
-        for (ServerPlayer p : l.players()) if (p.hasPermissions(2)) p.sendSystemMessage(c);
-    }
 
     @SuppressWarnings("unused")
     private static final int RING = IslandLayout.PILLAR_RING;

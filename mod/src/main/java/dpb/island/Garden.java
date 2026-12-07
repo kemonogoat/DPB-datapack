@@ -30,7 +30,7 @@ import java.util.List;
  * ISLA JARDIN (antes dke:isl/* en comandos). La isla central cambia con la pelea:
  * <ul>
  *   <li>{@link Mode#GREEN}: el pasto, las flores y el glowstone se extienden desde el centro (0,5 bloques por tick) y al
- *       final vuelven estanques, rio y adornos; la primera vez tambien arboles, raices y animales.</li>
+ *       final vuelven camino, estanques, adornos, arboles, cristales, raices y animales.</li>
  *   <li>{@link Mode#BARREN}: Chaos Prison: todo vuelve a end stone desde el centro, con un terremoto.</li>
  *   <li>{@link Mode#RESET}: limpia toda la isla (troncos, hojas, agua, adornos) y empieza un GREEN como la primera vez.</li>
  * </ul>
@@ -67,10 +67,6 @@ public final class Garden {
     private static Job job;
 
     private Garden() {}
-
-    public static boolean busy() {
-        return job != null;
-    }
 
     // ============================================================================================ arranque
 
@@ -129,37 +125,6 @@ public final class Garden {
         EntityType<?> t = e.getType();
         return (t == EntityType.COW || t == EntityType.PIG || t == EntityType.SHEEP || t == EntityType.RABBIT || t == EntityType.FROG
                 || t == EntityType.CHICKEN || t == EntityType.TADPOLE) && Mth.square(e.getX()) + Mth.square(e.getZ()) < 160 * 160;
-    }
-
-    // ============================================================================================ comandos extra
-
-    /** Rio nuevo (solo con la isla verde): quita el rio actual y dibuja otro. */
-    public static String newRiver(ServerLevel end) {
-        IslandData d = IslandData.get(end);
-        if (!d.green) return "El rio solo se crea con la isla de pasto";
-        if (job != null) return "La isla esta cambiando: espera a que termine";
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        LongArrayList keep = new LongArrayList();
-        // quita el agua del rio (la de los estanques se queda)
-        for (long k : d.water) {
-            p.set(k);
-            if (nearPondWater(d, p)) { keep.add(k); continue; }
-            if (end.getBlockState(p).is(Blocks.WATER)) end.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
-        }
-        d.riverSeed = GardenFeatures.pickRiver(end, d, end.getRandom());
-        if (d.riverSeed != 0) GardenFeatures.river(end, d, d.riverSeed, keep);
-        d.water = keep.toLongArray();
-        d.setDirty();
-        return d.riverSeed != 0 ? "Isla: rio nuevo listo" : "Isla: no cabe un rio nuevo";
-    }
-
-    private static boolean nearPondWater(IslandData d, BlockPos p) {
-        for (BlockPos c : d.ponds) if (Math.abs(c.getX() - p.getX()) <= 6 && Math.abs(c.getZ() - p.getZ()) <= 5) return true;
-        return false;
-    }
-
-    public static int cherries(ServerLevel end) {
-        return GardenFeatures.trees(end, end.getRandom(), 20, TreeFeatures.CHERRY);
     }
 
     // ============================================================================================ trabajo por ticks
@@ -247,38 +212,34 @@ public final class Garden {
             int x = COLS[i] >> 16, z = (short) COLS[i];
             switch (effective()) {
                 case GREEN -> { if (DIST[i] >= IslandLayout.GARDEN_INNER) green(l, x, z); }
-                case BARREN -> { clean(l, x, z); barren(l, x, z, true); }
+                case BARREN -> { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, true); }
                 case RESET -> {
-                    if (resetStage == 0) { clean(l, x, z); terrain.survey(l, x, z); }
-                    else { terrain.apply(l, x, z); barren(l, x, z, false); }
+                    if (resetStage == 0) { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, false); terrain.survey(l, x, z); }
+                    else terrain.apply(l, x, z);
                 }
             }
         }
 
         // ---------------------------------------------------------------------------------------- columnas
 
+        /** Pradera de la zona de la columna: su suelo, tierra debajo, plantas (20 %) y algun cristal o luz. */
         private void green(ServerLevel l, int x, int z) {
             int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top + 1, z);
-            BlockState above = l.getBlockState(p);
-            if (above.is(ISL_TALL)) {
-                l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
-                l.setBlock(p.setY(top + 2), Blocks.AIR.defaultBlockState(), 2 | 16);
-            }
-            p.setY(top);
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
             if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
-            l.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), 2);
+            Palette pal = Palette.get();
+            l.setBlock(p, pal.zoneAt(x, z, rnd).ground(), 2);
             for (int k = 1; k <= 2; k++) {
                 p.setY(top - k);
                 if (l.getBlockState(p).is(Blocks.END_STONE)) l.setBlock(p, Blocks.DIRT.defaultBlockState(), 2);
             }
             int roll = rnd.nextInt(1000);
-            if (roll < 30 && nearLight(x, z)) { l.setBlock(p.setY(top), Blocks.GLOWSTONE.defaultBlockState(), 2); return; }
-            if (roll < 3) { l.setBlock(p.setY(top), Blocks.GLOWSTONE.defaultBlockState(), 2); return; }
+            if ((roll < 22 && nearLight(x, z)) || roll < 2) {
+                l.setBlock(p.setY(top), pal.betterEnd ? pal.crystal : Blocks.GLOWSTONE.defaultBlockState(), 2);
+                return;
+            }
             p.setY(top + 1);
-            if (!l.getBlockState(p).isAir()) return;
-            if (roll >= 100 && roll < 325) l.setBlock(p, Blocks.SHORT_GRASS.defaultBlockState(), 2);
-            else if (roll >= 425 && roll < 497) l.setBlock(p, GardenFeatures.randomFlower(rnd), 2);
+            if (roll >= 100 && roll < 300 && l.getBlockState(p).isAir()) l.setBlock(p, GardenFeatures.plantAt(x, z, rnd), 2 | 16);
         }
 
         private boolean nearLight(int x, int z) {
@@ -286,46 +247,35 @@ public final class Garden {
             return false;
         }
 
-        /** Plantas fuera; pasto, tierra, glowstone, agua y cristal del jardin -> end stone (hasta 6 bloques de hondo). */
-        private void barren(ServerLevel l, int x, int z, boolean fx) {
-            int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
-            boolean changed = false;
-            for (int y = top + 1; y >= top - 7; y--) {
+        /**
+         * Deja la columna como la isla del End de siempre: el suelo del jardin (musgos, tierra, caminos) pasa a end stone y
+         * todo lo demas que puso el jardin (plantas, arboles, cristales, adornos, raices, agua) desaparece. No toca los
+         * pilares, la escalera de llegada ni lo que haya bajo el suelo que no sea del jardin.
+         */
+        private void strip(ServerLevel l, int x, int z, boolean fx) {
+            Palette pal = Palette.get();
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
+            int top = Math.min(140, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z));
+            boolean inGround = false, changed = false;
+            BlockState stone = Blocks.END_STONE.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+            for (int y = top; y >= 0; y--) {
                 p.setY(y);
                 BlockState s = l.getBlockState(p);
-                if (s.is(BlockTags.FLOWERS) || s.is(Blocks.SHORT_GRASS) || s.is(Blocks.TALL_GRASS) || s.is(Blocks.LILY_PAD) || s.is(Blocks.PINK_PETALS)) {
-                    l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
-                } else if (isSoil(s)) {
-                    l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
+                if (s.isAir()) { inGround = false; continue; }
+                if (s.is(Blocks.END_STONE)) { inGround = true; continue; }
+                if (Pillars.isPillarJunk(s) || s.is(Blocks.END_PORTAL) || s.is(Blocks.PURPUR_BLOCK)) { inGround = false; continue; }
+                if (pal.isGardenGround(s) || s.is(pal.stoneBrick.getBlock()) || (s.is(Blocks.WATER) && s.getFluidState().isSource() && y >= 45)) {
+                    l.setBlock(p, stone, 2 | 16);
+                    inGround = true;
                     changed = true;
+                } else {
+                    l.setBlock(p, inGround ? stone : air, 2 | 16);
                 }
             }
             if (fx && changed) {
                 int k = rnd.nextInt(8);
                 if (k == 0) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GRASS_BLOCK.defaultBlockState()), x + .5, top + .1, z + .5, 4, .3, .1, .3, 0);
                 else if (k == 1) l.sendParticles(ParticleTypes.REVERSE_PORTAL, x + .5, top + .3, z + .5, 3, .2, .2, .2, .02);
-            }
-        }
-
-        private static boolean isSoil(BlockState s) {
-            return s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.PODZOL) || s.is(Blocks.COARSE_DIRT) || s.is(Blocks.GLOWSTONE)
-                    || s.is(Blocks.LIGHT_BLUE_WOOL) || s.is(Blocks.BLUE_STAINED_GLASS) || s.is(Blocks.WATER);
-        }
-
-        /** Troncos, raices colgantes, hojas, adornos y agua fuera de la columna (el agua dentro de la isla -> end stone). */
-        private void clean(ServerLevel l, int x, int z) {
-            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, 0, z);
-            int top = Math.min(140, l.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z));
-            for (int y = 0; y <= top; y++) {
-                p.setY(y);
-                BlockState s = l.getBlockState(p);
-                if (s.isAir()) continue;
-                if (s.is(BlockTags.LOGS) || s.is(BlockTags.LEAVES) || s.is(Blocks.HANGING_ROOTS) || GardenFeatures.isDecorBlock(s)) {
-                    l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);
-                } else if (s.is(Blocks.WATER)) {
-                    l.setBlock(p, y >= 45 && s.getFluidState().isSource() ? Blocks.END_STONE.defaultBlockState() : Blocks.AIR.defaultBlockState(), 2 | 16);
-                }
             }
         }
 
@@ -343,26 +293,26 @@ public final class Garden {
             }
             switch (step++) {
                 case 0 -> {
-                    water = new LongArrayList();
-                    if (first || d.ponds.isEmpty()) GardenFeatures.pickPonds(l, d, rnd);
-                    for (BlockPos c : d.ponds) GardenFeatures.buildPond(l, c, rnd, water, true);
+                    CenterSpike.border(l);
+                    GardenFeatures.Path.build(l, rnd);
                 }
                 case 1 -> {
-                    if (first || d.riverSeed == 0) d.riverSeed = GardenFeatures.pickRiver(l, d, rnd);
-                    if (d.riverSeed != 0) GardenFeatures.river(l, d, d.riverSeed, water);
+                    water = new LongArrayList();
+                    GardenFeatures.pickPonds(l, d, rnd);
+                    for (BlockPos c : d.ponds) GardenFeatures.buildPond(l, c, rnd, water, true);
                     d.water = water.toLongArray();
                 }
                 case 2 -> {
-                    if (first || d.decor.isEmpty()) GardenFeatures.pickDecor(l, d, rnd, water);
+                    GardenFeatures.pickDecor(l, d, rnd, water);
                     for (IslandData.Decor dc : d.decor) GardenFeatures.buildDecor(l, dc);
                 }
-                case 3 -> { if (first) GardenFeatures.trees(l, rnd, 40, null); }
-                case 4 -> { if (first) GardenFeatures.roots(l, rnd); }
-                case 5 -> {
-                    if (first) {
-                        GardenFeatures.animals(l, rnd);
-                        for (BlockPos c : d.ponds) GardenFeatures.frogs(l, c);
-                    }
+                case 3 -> GardenFeatures.trees(l, d, rnd);
+                case 4 -> GardenFeatures.crystals(l, d, rnd);
+                case 5 -> GardenFeatures.roots(l, rnd);
+                case 6 -> { if (first) GardenFeatures.islets(l); }
+                case 7 -> {
+                    GardenFeatures.animals(l, d, rnd);
+                    for (BlockPos c : d.ponds) GardenFeatures.frogs(l, c);
                 }
                 default -> {
                     d.green = true;

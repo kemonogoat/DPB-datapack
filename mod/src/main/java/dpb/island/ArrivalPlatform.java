@@ -34,7 +34,7 @@ public final class ArrivalPlatform {
         return new Vec3(X + 0.5, FLOOR_Y + 1, 0.5);
     }
 
-    /** x donde la escalera llega a la isla (los estanques, el rio y los adornos no se acercan). */
+    /** x donde la escalera llega a la isla (los estanques y los adornos no se acercan). */
     static int stairEndX() {
         return lastStairEndX;
     }

@@ -33,7 +33,7 @@ public final class IslandLayout {
     /** Bloques naturales del suelo de la isla (end stone y lo que pone el jardin encima). */
     public static boolean isGround(BlockState s) {
         return s.is(Blocks.END_STONE) || s.is(Blocks.GRASS_BLOCK) || s.is(Blocks.DIRT) || s.is(Blocks.COARSE_DIRT)
-                || s.is(Blocks.PODZOL) || s.is(Blocks.GLOWSTONE) || s.is(Blocks.MOSS_BLOCK);
+                || s.is(Blocks.PODZOL) || s.is(Blocks.GLOWSTONE) || s.is(Blocks.MOSS_BLOCK) || Palette.get().isGardenGround(s);
     }
 
     /** Bloques que se atraviesan al buscar el suelo (aire, plantas, nieve, hojas sueltas). */

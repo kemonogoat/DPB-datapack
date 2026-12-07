@@ -58,4 +58,29 @@ public final class CenterSpike {
         double t = h / (double) IslandLayout.SPIKE_HEIGHT;
         return 0.5 + (SPIKE_BASE - 0.5) * Math.pow(1.0 - t, 1.3);
     }
+
+    /**
+     * Borde de la fuente: anillo de ladrillo (flavolite de BetterEnd o ladrillo de piedra) a ras del suelo entre el borde
+     * de bedrock y el jardin, con end stone debajo y aire encima: sin escalones ni tierra a la vista.
+     */
+    public static void border(ServerLevel level) {
+        int py = IslandLayout.CENTER_Y;
+        BlockState brick = Palette.get().stoneBrick;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int dx = -10; dx <= 10; dx++) {
+            for (int dz = -10; dz <= 10; dz++) {
+                double d = Math.sqrt(dx * dx + dz * dz);
+                if (d <= RIM || d > RIM + 1.8) continue;
+                level.setBlock(p.set(dx, py, dz), brick, 2);
+                for (int y = py - 1; y >= py - 4; y--) {
+                    p.setY(y);
+                    if (!level.getBlockState(p).is(Blocks.BEDROCK)) level.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
+                }
+                for (int y = py + 1; y <= py + 3; y++) {
+                    p.setY(y);
+                    if (!level.getBlockState(p).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+                }
+            }
+        }
+    }
 }

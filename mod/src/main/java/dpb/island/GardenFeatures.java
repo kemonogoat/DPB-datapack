@@ -4,10 +4,7 @@ import it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.worldgen.features.TreeFeatures;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -22,27 +19,26 @@ import net.minecraft.world.entity.animal.frog.Frog;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.CrossCollisionBlock;
-import net.minecraft.world.level.block.LanternBlock;
-import net.minecraft.world.level.block.PinkPetalsBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
-import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.WallSide;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.Property;
+import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.levelgen.feature.SpikeFeature.EndSpike;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Elementos del jardin que se ponen al terminar el pasto: estanques, rio, farolas y bancos, arboles, raices y animales.
- * Todo mide el suelo columna a columna: el agua nunca sube, las orillas se adaptan al terreno y nada se construye
- * a una altura fija (esto es lo que dejaba escalones y cuadrados planos en la version de comandos).
+ * Elementos del jardin que se ponen al terminar el suelo: camino, estanques, farolas y bancos, arboles pequenos,
+ * cristales, raices, islotes flotantes y animales. Bloques de BetterEnd (o vanilla) segun {@link Palette}.
+ * Todo mide el suelo columna a columna y se adapta al relieve.
  */
 final class GardenFeatures {
     static final String TAG_ANIMAL = "dke.isl.an";
-    private static final int FLAGS = Block.UPDATE_CLIENTS;
+    private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
 
     private GardenFeatures() {}
 
@@ -53,17 +49,14 @@ final class GardenFeatures {
     }
 
     private static boolean nearPillar(List<EndSpike> spikes, double x, double z, double margin) {
-        for (EndSpike s : spikes) {
-            double dx = x - s.getCenterX(), dz = z - s.getCenterZ();
-            double r = IslandLayout.PILLAR_FOOTPRINT + margin;
-            if (dx * dx + dz * dz < r * r) return true;
-        }
+        double r = IslandLayout.PILLAR_FOOTPRINT + margin;
+        for (EndSpike s : spikes) if (Mth.square(x - s.getCenterX()) + Mth.square(z - s.getCenterZ()) < r * r) return true;
         return false;
     }
 
-    /** Escalera de llegada (de la plataforma al borde este de la isla). */
+    /** Escalera de llegada. */
     private static boolean nearArrival(double x, double z) {
-        return x > ArrivalPlatform.stairEndX() - 6 && Math.abs(z) < 7;
+        return x > ArrivalPlatform.stairEndX() - 4 && Math.abs(z) < 7;
     }
 
     private static boolean nearPond(IslandData d, double x, double z, double r) {
@@ -71,33 +64,162 @@ final class GardenFeatures {
         return false;
     }
 
+    /** Sitio libre para poner algo: fuera de pilares, llegada, camino, estanques y del centro. */
+    private static boolean blocked(ServerLevel l, IslandData d, double x, double z, double margin) {
+        return Mth.square(x) + Mth.square(z) < Mth.square(12 + margin) || nearPillar(Pillars.spikes(l), x, z, margin)
+                || nearArrival(x, z) || Path.near(x, z, 2.5 + margin) || nearPond(d, x, z, 7 + margin);
+    }
+
+    /** Suelo del jardin bajo (x, z): y del bloque de suelo o MIN_VALUE. */
+    private static int gardenTop(ServerLevel l, int x, int z) {
+        int g = IslandLayout.topSolidY(l, x, z, 140);
+        if (g == Integer.MIN_VALUE || !Palette.get().isGardenGround(l.getBlockState(new BlockPos(x, g, z)))) return Integer.MIN_VALUE;
+        return g;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static BlockState withShape(BlockState s, String value) {
+        Property p = s.getBlock().getStateDefinition().getProperty("shape");
+        if (p == null) return s;
+        for (Object v : p.getPossibleValues()) if (p.getName((Comparable) v).equals(value)) return s.setValue(p, (Comparable) v);
+        return s;
+    }
+
+    // ============================================================================================ camino
+
+    /**
+     * Camino de tierra y piedra desde el final de la escalera (este) hasta la fuente del centro. Rodea el pilar del este
+     * pasando entre dos pilares; la altura se suaviza a lo largo (media de 9 pasos) para que no haya escalones bruscos.
+     */
+    static final class Path {
+        private static final double HALF = 1.7;
+        private static double[][] samples = new double[0][];
+        private static int builtFor = Integer.MIN_VALUE;
+
+        /** Puntos del camino cada 0,5 bloques (Catmull-Rom por los puntos de paso). */
+        static double[][] samples() {
+            int endX = ArrivalPlatform.stairEndX();
+            if (builtFor == endX) return samples;
+            double[][] cp = {{endX + 4, 0}, {endX, 0}, {78, 11}, {62, 21}, {40, 14}, {20, 6}, {9, 3}, {5, 1.5}};
+            List<double[]> out = new ArrayList<>();
+            for (int i = 1; i < cp.length - 2; i++) {
+                double len = Math.hypot(cp[i + 1][0] - cp[i][0], cp[i + 1][1] - cp[i][1]);
+                int n = Math.max(2, (int) (len * 2));
+                for (int k = 0; k < n; k++) {
+                    double t = k / (double) n, t2 = t * t, t3 = t2 * t;
+                    double[] q = new double[2];
+                    for (int c = 0; c < 2; c++) {
+                        q[c] = 0.5 * (2 * cp[i][c] + (-cp[i - 1][c] + cp[i + 1][c]) * t
+                                + (2 * cp[i - 1][c] - 5 * cp[i][c] + 4 * cp[i + 1][c] - cp[i + 2][c]) * t2
+                                + (-cp[i - 1][c] + 3 * cp[i][c] - 3 * cp[i + 1][c] + cp[i + 2][c]) * t3);
+                    }
+                    out.add(q);
+                }
+            }
+            samples = out.toArray(new double[0][]);
+            builtFor = endX;
+            return samples;
+        }
+
+        static boolean near(double x, double z, double r) {
+            double r2 = r * r;
+            for (double[] s : samples()) if (Mth.square(s[0] - x) + Mth.square(s[1] - z) < r2) return true;
+            return false;
+        }
+
+        static void build(ServerLevel l, RandomSource r) {
+            Palette pal = Palette.get();
+            double[][] s = samples();
+            int n = s.length;
+            int[] ground = new int[n];
+            for (int i = 0; i < n; i++) ground[i] = IslandLayout.groundY(l, Mth.floor(s[i][0]), Mth.floor(s[i][1]), 140);
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+            Long2IntOpenHashMap done = new Long2IntOpenHashMap();
+            for (int i = 0; i < n; i++) {
+                // altura suavizada a lo largo del camino
+                int sum = 0, c = 0;
+                for (int k = Math.max(0, i - 9); k <= Math.min(n - 1, i + 9); k++) if (ground[k] != Integer.MIN_VALUE) { sum += ground[k]; c++; }
+                if (c == 0) continue;
+                int h = Math.round(sum / (float) c);
+                if (Math.hypot(s[i][0], s[i][1]) < 16) h = IslandLayout.CENTER_Y;
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        int x = Mth.floor(s[i][0]) + dx, z = Mth.floor(s[i][1]) + dz;
+                        double dd = Math.hypot(x + 0.5 - s[i][0], z + 0.5 - s[i][1]);
+                        if (dd > HALF + 1.0) continue;
+                        if (Math.hypot(x, z) <= CenterSpike.RIM + 1.5) continue; // la fuente
+                        long key = BlockPos.asLong(x, 0, z);
+                        boolean edge = dd > HALF;
+                        if (done.containsKey(key) && (done.get(key) == 0 || edge)) continue;
+                        done.put(key, edge ? 1 : 0);
+                        int g = IslandLayout.groundY(l, x, z, 140);
+                        if (g == Integer.MIN_VALUE) continue;
+                        int target = edge ? (g + h + 1) / 2 : h; // el borde rampa entre camino y pradera
+                        for (int y = g + 1; y <= target; y++) set(l, p.set(x, y, z), Blocks.END_STONE.defaultBlockState());
+                        for (int y = g; y > target; y--) set(l, p.set(x, y, z), Blocks.AIR.defaultBlockState());
+                        for (int y = target + 1; y <= target + 3; y++) {
+                            BlockState a = l.getBlockState(p.set(x, y, z));
+                            if (!a.isAir() && IslandLayout.isSoft(a)) set(l, p, Blocks.AIR.defaultBlockState());
+                        }
+                        set(l, p.set(x, target, z), edge ? edgeBlock(pal, r, x, z) : pathBlock(pal, r, x, z));
+                        if (IslandLayout.isSoft(l.getBlockState(p.set(x, target - 1, z)))) set(l, p, Blocks.DIRT.defaultBlockState());
+                    }
+                }
+            }
+            // farolas a los lados cada ~14 bloques
+            for (int i = 10, side = 1; i < n - 30; i += 28, side = -side) {
+                double[] a = s[i], b = s[Math.min(n - 1, i + 1)];
+                double fx = b[0] - a[0], fz = b[1] - a[1], fl = Math.max(1e-6, Math.hypot(fx, fz));
+                int x = Mth.floor(a[0] - fz / fl * 3.2 * side), z = Mth.floor(a[1] + fx / fl * 3.2 * side);
+                int g = IslandLayout.topSolidY(l, x, z, 140);
+                if (g != Integer.MIN_VALUE) lamp(l, new BlockPos(x, g + 1, z), 2);
+            }
+        }
+
+        private static BlockState pathBlock(Palette pal, RandomSource r, int x, int z) {
+            int k = r.nextInt(100);
+            if (k < 38) return Blocks.DIRT_PATH.defaultBlockState();
+            if (k < 60) return pal.zoneAt(x, z, r).path();
+            if (k < 78) return Blocks.COARSE_DIRT.defaultBlockState();
+            if (k < 88) return Blocks.ROOTED_DIRT.defaultBlockState();
+            if (k < 95) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+            return Blocks.COBBLESTONE.defaultBlockState();
+        }
+
+        private static BlockState edgeBlock(Palette pal, RandomSource r, int x, int z) {
+            int k = r.nextInt(100);
+            if (k < 14) return Blocks.MOSSY_COBBLESTONE.defaultBlockState();
+            if (k < 22) return Blocks.COBBLESTONE.defaultBlockState();
+            if (k < 34) return Blocks.COARSE_DIRT.defaultBlockState();
+            return pal.zoneAt(x, z, r).ground();
+        }
+    }
+
     // ============================================================================================ estanques
 
     /** Elige 2 sitios llanos dentro del anillo de pilares (el mas llano de 40 intentos cada uno). */
     static void pickPonds(ServerLevel l, IslandData d, RandomSource r) {
         d.ponds.clear();
-        List<EndSpike> spikes = Pillars.spikes(l);
         for (int n = 0; n < 2; n++) {
             BlockPos best = null;
             int bestScore = Integer.MAX_VALUE;
             for (int t = 0; t < 40; t++) {
-                double a = r.nextDouble() * Math.PI * 2, rad = 18 + r.nextDouble() * 38;
+                double a = r.nextDouble() * Math.PI * 2, rad = 20 + r.nextDouble() * 34;
                 int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
-                if (nearPillar(spikes, x, z, 9) || nearPond(d, x, z, 22) || nearArrival(x, z)) continue;
+                if (nearPillar(Pillars.spikes(l), x, z, 8) || nearPond(d, x, z, 24) || nearArrival(x, z) || Path.near(x, z, 10)) continue;
                 int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;
                 boolean ok = true;
                 for (int dx = -5; dx <= 5 && ok; dx++) {
                     for (int dz = -4; dz <= 4; dz++) {
-                        int g = IslandLayout.groundY(l, x + dx, z + dz, 130);
+                        int g = IslandLayout.groundY(l, x + dx, z + dz, 140);
                         if (g == Integer.MIN_VALUE) { ok = false; break; }
                         lo = Math.min(lo, g);
                         hi = Math.max(hi, g);
                     }
                 }
                 if (!ok) continue;
-                int score = hi - lo;
-                if (score < bestScore) {
-                    bestScore = score;
+                if (hi - lo < bestScore) {
+                    bestScore = hi - lo;
                     best = new BlockPos(x, lo, z);
                 }
             }
@@ -106,17 +228,23 @@ final class GardenFeatures {
         d.setDirty();
     }
 
-    /** Estanque eliptico con 2 de fondo en el medio, orilla de pasto al nivel del agua y nenufares. */
+    /**
+     * Estanque eliptico lleno hasta el borde (el agua queda a ras de la orilla), 2 de fondo en el medio y orillas en
+     * pendiente suave (1 bloque cada 2) hasta el terreno de alrededor.
+     */
     static void buildPond(ServerLevel l, BlockPos c, RandomSource r, LongArrayList water, boolean decorate) {
         double rx = 4.5, rz = 3.5;
         int w = c.getY();
+        Palette pal = Palette.get();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int dx = -7; dx <= 7; dx++) {
-            for (int dz = -6; dz <= 6; dz++) {
+        for (int dx = -12; dx <= 12; dx++) {
+            for (int dz = -11; dz <= 11; dz++) {
                 double e = (dx * dx) / (rx * rx) + (dz * dz) / (rz * rz);
+                if (e > 6.5) continue;
                 int x = c.getX() + dx, z = c.getZ() + dz;
+                int top = IslandLayout.topSolidY(l, x, z, w + 14);
+                if (top == Integer.MIN_VALUE) continue;
                 if (e <= 1.0) {
-                    int top = IslandLayout.topSolidY(l, x, z, w + 12);
                     for (int y = w + 1; y <= Math.max(top, w + 1) + 1; y++) set(l, p.set(x, y, z), Blocks.AIR.defaultBlockState());
                     int depth = e < 0.45 ? 2 : 1;
                     for (int k = 0; k < depth; k++) {
@@ -125,8 +253,19 @@ final class GardenFeatures {
                     }
                     p.set(x, w - depth, z);
                     if (IslandLayout.isSoft(l.getBlockState(p)) || l.getBlockState(p).is(Blocks.END_STONE)) set(l, p, Blocks.DIRT.defaultBlockState());
-                } else if (e <= 1.9) {
-                    shapeBank(l, x, z, w, p);
+                } else {
+                    // orilla: a ras del agua junto a ella y subiendo 1 bloque cada 2 hasta el terreno
+                    int b = w + (int) Math.floor((Math.sqrt(e) - 1.0) * rx / 2.0);
+                    if (top > b) {
+                        for (int y = b + 1; y <= top + 1; y++) {
+                            BlockState s = l.getBlockState(p.set(x, y, z));
+                            if (!s.isAir() && !s.is(BlockTags.LOGS)) set(l, p, Blocks.AIR.defaultBlockState());
+                        }
+                        set(l, p.set(x, b, z), pal.zoneAt(x, z, r).ground());
+                    } else if (top < w) {
+                        for (int y = top + 1; y < w; y++) set(l, p.set(x, y, z), Blocks.DIRT.defaultBlockState());
+                        set(l, p.set(x, w, z), pal.zoneAt(x, z, r).ground());
+                    }
                 }
             }
         }
@@ -138,18 +277,8 @@ final class GardenFeatures {
         }
     }
 
-    /** Orilla: el suelo queda al nivel del agua (o 1 por encima); rellena con tierra si estaba mas bajo. */
-    private static void shapeBank(ServerLevel l, int x, int z, int w, BlockPos.MutableBlockPos p) {
-        int g = IslandLayout.topSolidY(l, x, z, w + 12);
-        if (g == Integer.MIN_VALUE) return;
-        int b = g >= w + 1 ? w + 1 : w;
-        for (int y = b + 1; y <= g; y++) set(l, p.set(x, y, z), Blocks.AIR.defaultBlockState());
-        for (int y = g + 1; y < b; y++) set(l, p.set(x, y, z), Blocks.DIRT.defaultBlockState());
-        set(l, p.set(x, b, z), Blocks.GRASS_BLOCK.defaultBlockState());
-        if (b == w + 1 && IslandLayout.isSoft(l.getBlockState(p.set(x, w, z)))) set(l, p, Blocks.DIRT.defaultBlockState());
-    }
-
     static void frogs(ServerLevel l, BlockPos c) {
+        @SuppressWarnings("unchecked")
         ResourceKey<FrogVariant>[] vs = new ResourceKey[]{FrogVariant.TEMPERATE, FrogVariant.WARM, FrogVariant.COLD, FrogVariant.TEMPERATE};
         int[][] off = {{6, 1}, {-6, -1}, {1, 5}, {-1, -5}};
         for (int i = 0; i < 4; i++) {
@@ -162,107 +291,21 @@ final class GardenFeatures {
         }
     }
 
-    // ============================================================================================ rio
-
-    /** Busca una semilla de rio valida (largo, sin cruzar pilares, estanques, centro ni llegada). */
-    static long pickRiver(ServerLevel l, IslandData d, RandomSource r) {
-        for (int t = 0; t < 30; t++) {
-            long seed = r.nextLong() | 1L;
-            if (river(l, d, seed, null) >= 120) return seed;
-        }
-        return 0;
-    }
-
-    /**
-     * Rio desde cerca del centro hasta el borde de la isla, con meandros. El agua solo baja (cascadas de 1 bloque) y el
-     * cauce se excava como mucho 3 bloques; si el terreno subiera mas, el rio acaba en ese punto.
-     * Con {@code water} = null solo mide (devuelve pasos validos, o -1 si choca con algo).
-     */
-    static int river(ServerLevel l, IslandData d, long seed, LongArrayList water) {
-        RandomSource r = RandomSource.create(seed);
-        double theta = r.nextDouble() * Math.PI * 2, phi = r.nextDouble() * Math.PI * 2;
-        List<EndSpike> spikes = Pillars.spikes(l);
-        double x = Math.cos(theta) * 14, z = Math.sin(theta) * 14;
-        int w = Integer.MAX_VALUE;
-        Long2IntOpenHashMap cols = water == null ? null : new Long2IntOpenHashMap();
-        int steps = 0;
-        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int t = 0; t < 600; t++) {
-            double h = theta + 0.45 * Math.sin(t * 0.045 + phi) + 0.2 * Math.sin(t * 0.11 + 2 * phi);
-            double fx = Math.cos(h), fz = Math.sin(h);
-            x += fx * 0.5;
-            z += fz * 0.5;
-            if (nearPillar(spikes, x, z, 5) || nearPond(d, x, z, 9) || nearArrival(x, z)) return water == null ? -1 : steps;
-            int s = IslandLayout.groundY(l, Mth.floor(x), Mth.floor(z), 130);
-            if (s == Integer.MIN_VALUE || s < 20) break; // borde de la isla
-            if (w == Integer.MAX_VALUE) w = s;
-            w = Math.min(w, s);
-            if (s - w > 3) break;
-            steps++;
-            if (water == null) continue;
-            // cauce de 3 de ancho (5 muestras) y orillas
-            for (double o : new double[]{-1, -0.5, 0, 0.5, 1}) {
-                int cx = Mth.floor(x - fz * o), cz = Mth.floor(z + fx * o);
-                long key = BlockPos.asLong(cx, 0, cz);
-                if (cols.containsKey(key) && cols.get(key) <= w) continue;
-                cols.put(key, w);
-                int top = IslandLayout.topSolidY(l, cx, cz, w + 10);
-                for (int y = w + 1; y <= Math.max(top, w) + 1; y++) {
-                    BlockState bs = l.getBlockState(p.set(cx, y, cz));
-                    if (!bs.isAir() && !bs.is(BlockTags.LOGS)) set(l, p, Blocks.AIR.defaultBlockState());
-                }
-                set(l, p.set(cx, w, cz), Blocks.WATER.defaultBlockState());
-                water.add(p.asLong());
-                if (IslandLayout.isSoft(l.getBlockState(p.set(cx, w - 1, cz)))) set(l, p, Blocks.DIRT.defaultBlockState());
-            }
-            for (double o : new double[]{-2.1, -1.6, 1.6, 2.1}) {
-                int bx = Mth.floor(x - fz * o), bz = Mth.floor(z + fx * o);
-                if (cols.containsKey(BlockPos.asLong(bx, 0, bz))) continue;
-                int g = IslandLayout.topSolidY(l, bx, bz, w + 10);
-                if (g == Integer.MIN_VALUE) continue;
-                if (g < w) {
-                    for (int y = g + 1; y < w; y++) set(l, p.set(bx, y, bz), Blocks.DIRT.defaultBlockState());
-                    set(l, p.set(bx, w, bz), Blocks.GRASS_BLOCK.defaultBlockState());
-                }
-            }
-        }
-        if (water != null) seal(l, cols, p);
-        return steps;
-    }
-
-    /** Cierra los huecos laterales al nivel del agua para que no se derrame (menos hacia otra parte del rio). */
-    private static void seal(ServerLevel l, Long2IntOpenHashMap cols, BlockPos.MutableBlockPos p) {
-        for (Long2IntOpenHashMap.Entry e : cols.long2IntEntrySet()) {
-            int x = BlockPos.getX(e.getLongKey()), z = BlockPos.getZ(e.getLongKey()), w = e.getIntValue();
-            for (Direction dir : Direction.Plane.HORIZONTAL) {
-                int nx = x + dir.getStepX(), nz = z + dir.getStepZ();
-                if (cols.containsKey(BlockPos.asLong(nx, 0, nz))) continue;
-                BlockState s = l.getBlockState(p.set(nx, w, nz));
-                if (IslandLayout.isSoft(s) && !s.is(Blocks.WATER)) {
-                    // si debajo no hay isla, es el borde: se deja caer la cascada
-                    if (IslandLayout.groundY(l, nx, nz, w) == Integer.MIN_VALUE) continue;
-                    set(l, p, Blocks.GRASS_BLOCK.defaultBlockState());
-                }
-            }
-        }
-    }
-
     // ============================================================================================ farolas y bancos
 
     static void pickDecor(ServerLevel l, IslandData d, RandomSource r, LongArrayList water) {
         d.decor.clear();
-        List<EndSpike> spikes = Pillars.spikes(l);
         int lamps = 0, benches = 0;
-        for (int t = 0; t < 180 && (lamps < 12 || benches < 12); t++) {
-            double a = r.nextDouble() * Math.PI * 2, rad = 14 + r.nextDouble() * 42;
+        for (int t = 0; t < 200 && (lamps < 8 || benches < 10); t++) {
+            double a = r.nextDouble() * Math.PI * 2, rad = 16 + r.nextDouble() * 44;
             int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
-            if (nearPillar(spikes, x, z, 5) || nearPond(d, x, z, 9) || nearWater(water, x, z, 3)) continue;
-            int g = IslandLayout.topSolidY(l, x, z, 130);
-            if (g == Integer.MIN_VALUE || !l.getBlockState(new BlockPos(x, g, z)).is(Blocks.GRASS_BLOCK)) continue;
+            if (blocked(l, d, x, z, 2) || nearWater(water, x, z, 3)) continue;
+            int g = gardenTop(l, x, z);
+            if (g == Integer.MIN_VALUE) continue;
             BlockPos pos = new BlockPos(x, g + 1, z);
             if (tooClose(d, pos)) continue;
-            if (lamps < 12 && (benches >= 12 || r.nextBoolean())) {
-                if (!lampFits(l, pos)) continue;
+            if (lamps < 8 && (benches >= 10 || r.nextBoolean())) {
+                if (!fits(l, pos, 0, 4)) continue;
                 d.decor.add(new IslandData.Decor(IslandData.Decor.LAMP, pos));
                 lamps++;
             } else {
@@ -284,18 +327,18 @@ final class GardenFeatures {
     }
 
     private static boolean tooClose(IslandData d, BlockPos p) {
-        for (IslandData.Decor o : d.decor) if (o.pos().distSqr(p) < 25) return true;
+        for (IslandData.Decor o : d.decor) if (o.pos().distSqr(p) < 49) return true;
         return false;
     }
 
     private static boolean open(ServerLevel l, BlockPos p) {
         BlockState s = l.getBlockState(p);
-        return s.isAir() || s.is(Blocks.SHORT_GRASS) || s.is(BlockTags.SMALL_FLOWERS) || s.is(Blocks.PINK_PETALS);
+        return s.isAir() || (IslandLayout.isSoft(s) && !s.is(Blocks.WATER));
     }
 
-    private static boolean lampFits(ServerLevel l, BlockPos p) {
-        for (int y = 0; y <= 5; y++) if (!open(l, p.above(y))) return false;
-        return open(l, p.offset(1, 3, 0)) && open(l, p.offset(-1, 3, 0));
+    private static boolean fits(ServerLevel l, BlockPos p, int from, int to) {
+        for (int y = from; y <= to; y++) if (!open(l, p.above(y))) return false;
+        return true;
     }
 
     private static Direction benchAxis(int kind) {
@@ -306,23 +349,27 @@ final class GardenFeatures {
         Direction along = benchAxis(kind);
         for (int i = -1; i <= 2; i++) {
             BlockPos q = p.relative(along, i);
-            if (!open(l, q) || !l.getBlockState(q.below()).is(Blocks.GRASS_BLOCK)) return false;
+            if (!open(l, q) || !Palette.get().isGardenGround(l.getBlockState(q.below()))) return false;
         }
         return true;
     }
 
+    /** Farola: base de muro de piedra, poste y farol arriba. */
+    private static void lamp(ServerLevel l, BlockPos p, int post) {
+        Palette pal = Palette.get();
+        for (int y = 0; y <= post + 1; y++) if (!open(l, p.above(y))) return;
+        BlockState base = pal.stoneWall.hasProperty(WallBlock.UP) ? pal.stoneWall.setValue(WallBlock.UP, true) : pal.stoneWall;
+        set(l, p, base);
+        for (int y = 1; y <= post; y++) set(l, p.above(y), pal.lampPost);
+        set(l, p.above(post + 1), pal.lampLight);
+    }
+
     static void buildDecor(ServerLevel l, IslandData.Decor d) {
+        Palette pal = Palette.get();
         BlockPos p = d.pos();
-        if (!l.getBlockState(p.below()).is(Blocks.GRASS_BLOCK)) return; // el suelo cambio: no se pone
+        if (!pal.isGardenGround(l.getBlockState(p.below()))) return; // el suelo cambio: no se pone
         if (d.kind() == IslandData.Decor.LAMP) {
-            set(l, p, Blocks.POLISHED_BLACKSTONE_WALL.defaultBlockState().setValue(WallBlock.UP, true));
-            for (int y = 1; y <= 3; y++) set(l, p.above(y), Blocks.DARK_OAK_FENCE.defaultBlockState());
-            set(l, p.above(4), Blocks.DARK_OAK_FENCE.defaultBlockState().setValue(CrossCollisionBlock.EAST, true).setValue(CrossCollisionBlock.WEST, true));
-            set(l, p.offset(1, 4, 0), Blocks.DARK_OAK_FENCE.defaultBlockState().setValue(CrossCollisionBlock.WEST, true));
-            set(l, p.offset(-1, 4, 0), Blocks.DARK_OAK_FENCE.defaultBlockState().setValue(CrossCollisionBlock.EAST, true));
-            set(l, p.offset(1, 3, 0), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-            set(l, p.offset(-1, 3, 0), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true));
-            set(l, p.above(5), Blocks.LANTERN.defaultBlockState());
+            lamp(l, p, 3);
             return;
         }
         Direction along = benchAxis(d.kind());
@@ -332,15 +379,19 @@ final class GardenFeatures {
             case IslandData.Decor.BENCH_E -> Direction.EAST;
             default -> Direction.WEST;
         };
-        set(l, p, Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, facing));
-        set(l, p.relative(along), Blocks.OAK_STAIRS.defaultBlockState().setValue(StairBlock.FACING, facing));
-        set(l, p.relative(along, -1), Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, along.getOpposite()));
-        set(l, p.relative(along, 2), Blocks.OAK_WALL_SIGN.defaultBlockState().setValue(WallSignBlock.FACING, along));
+        BlockState seat = pal.benchStair.hasProperty(StairBlock.FACING) ? pal.benchStair.setValue(StairBlock.FACING, facing) : pal.benchStair;
+        BlockState arm = pal.stoneSlab.hasProperty(SlabBlock.TYPE) ? pal.stoneSlab.setValue(SlabBlock.TYPE, SlabType.BOTTOM) : pal.stoneSlab;
+        set(l, p, seat);
+        set(l, p.relative(along), seat);
+        set(l, p.relative(along, -1), arm);
+        set(l, p.relative(along, 2), arm);
     }
 
     static boolean isDecorBlock(BlockState s) {
-        return s.is(Blocks.POLISHED_BLACKSTONE_WALL) || s.is(Blocks.DARK_OAK_FENCE) || s.is(Blocks.LANTERN)
-                || s.is(Blocks.OAK_STAIRS) || s.is(Blocks.OAK_WALL_SIGN);
+        Palette pal = Palette.get();
+        Block b = s.getBlock();
+        return b == pal.lampPost.getBlock() || b == pal.lampLight.getBlock() || b == pal.benchStair.getBlock()
+                || b == pal.stoneSlab.getBlock() || b == pal.stoneWall.getBlock();
     }
 
     static void clearDecor(ServerLevel l, IslandData.Decor d) {
@@ -352,46 +403,164 @@ final class GardenFeatures {
                     if (isDecorBlock(l.getBlockState(p.set(c.getX() + dx, c.getY() + dy, c.getZ() + dz)))) set(l, p, Blocks.AIR.defaultBlockState());
     }
 
-    // ============================================================================================ arboles y raices
+    // ============================================================================================ arboles pequenos
 
-    @SuppressWarnings("unchecked")
-    private static final ResourceKey<ConfiguredFeature<?, ?>>[] TREES = new ResourceKey[]{
-            TreeFeatures.OAK, TreeFeatures.FANCY_OAK, TreeFeatures.SPRUCE, TreeFeatures.MEGA_SPRUCE, TreeFeatures.CHERRY, TreeFeatures.CHERRY};
-
-    /** {@code count} arboles entre radio 78 y 122 (pasto, sin agua al lado). {@code only} fija el tipo (cerezos). */
-    static int trees(ServerLevel l, RandomSource r, int count, ResourceKey<ConfiguredFeature<?, ?>> only) {
-        var reg = l.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
-        int placed = 0;
-        for (int t = 0; t < count * 3 && placed < count; t++) {
-            double a = r.nextDouble() * Math.PI * 2, rad = 78 + r.nextDouble() * 44;
+    /**
+     * Arboles pequenos y separados (los de BetterEnd son enormes): tronco de 4-6 con algo de inclinacion, copa
+     * redondeada de radio 2-3 con la madera y las hojas de la zona y, en algunas zonas, flores o lianas colgando.
+     */
+    static void trees(ServerLevel l, IslandData d, RandomSource r) {
+        Palette pal = Palette.get();
+        List<BlockPos> placed = new ArrayList<>();
+        for (int t = 0; t < 160 && placed.size() < 18; t++) {
+            double a = r.nextDouble() * Math.PI * 2, rad = 30 + r.nextDouble() * 95;
             int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
-            if (nearArrival(x, z)) continue;
-            int g = IslandLayout.topSolidY(l, x, z, 130);
-            if (g == Integer.MIN_VALUE || !l.getBlockState(new BlockPos(x, g, z)).is(Blocks.GRASS_BLOCK)) continue;
-            ResourceKey<ConfiguredFeature<?, ?>> key = only != null ? only : TREES[r.nextInt(TREES.length)];
-            Holder<ConfiguredFeature<?, ?>> h = reg.getHolder(key).orElse(null);
-            if (h != null && h.value().place(l, l.getChunkSource().getGenerator(), r, new BlockPos(x, g + 1, z))) placed++;
+            if (blocked(l, d, x, z, 4)) continue;
+            int g = gardenTop(l, x, z);
+            if (g == Integer.MIN_VALUE) continue;
+            BlockPos base = new BlockPos(x, g + 1, z);
+            boolean far = true;
+            for (BlockPos o : placed) if (o.distSqr(base) < 14 * 14) { far = false; break; }
+            if (!far || !fits(l, base, 0, 8)) continue;
+            tree(l, base, pal.zoneAt(x, z, r), r);
+            placed.add(base);
         }
-        return placed;
     }
 
-    /** Raices colgando bajo el borde de la isla (radio 95-135): troncos de roble/roble oscuro y raiz colgante al final. */
-    static void roots(ServerLevel l, RandomSource r) {
+    private static void tree(ServerLevel l, BlockPos base, Palette.Zone zone, RandomSource r) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        for (int i = 0; i < 60; i++) {
+        int h = 4 + r.nextInt(3);
+        double lx = (r.nextDouble() - 0.5) * 0.5, lz = (r.nextDouble() - 0.5) * 0.5;
+        double cx = base.getX(), cz = base.getZ();
+        for (int y = 0; y < h; y++) {
+            set(l, p.set(Mth.floor(cx + 0.5), base.getY() + y, Mth.floor(cz + 0.5)), zone.log());
+            if (y >= 2) { cx += lx; cz += lz; }
+        }
+        int topX = Mth.floor(cx + 0.5), topY = base.getY() + h, topZ = Mth.floor(cz + 0.5);
+        double rad = 2.2 + r.nextDouble() * 0.8;
+        int ri = (int) Math.ceil(rad);
+        for (int dx = -ri; dx <= ri; dx++) {
+            for (int dy = -1; dy <= 2; dy++) {
+                for (int dz = -ri; dz <= ri; dz++) {
+                    double dd = dx * dx + (dy - 0.3) * (dy - 0.3) * 2.2 + dz * dz;
+                    if (dd > rad * rad || (dd > (rad - 0.6) * (rad - 0.6) && r.nextInt(4) == 0)) continue;
+                    if (l.getBlockState(p.set(topX + dx, topY + dy, topZ + dz)).isAir()) set(l, p, zone.leaves());
+                }
+            }
+        }
+        set(l, p.set(topX, topY - 1, topZ), zone.log());
+        if (zone.hanging() == null) return;
+        for (int k = 0; k < 6; k++) {
+            int hx = topX + r.nextInt(2 * ri + 1) - ri, hz = topZ + r.nextInt(2 * ri + 1) - ri;
+            int y = topY - 1;
+            while (y > topY - 3 && !l.getBlockState(p.set(hx, y, hz)).isAir()) y--;
+            if (!l.getBlockState(p.set(hx, y + 1, hz)).is(zone.leaves().getBlock())) continue;
+            int len = 1 + r.nextInt(2);
+            for (int i = 0; i < len; i++) {
+                if (!l.getBlockState(p.set(hx, y - i, hz)).isAir()) break;
+                set(l, p, withShape(zone.hanging(), i == len - 1 ? "bottom" : (i == 0 ? "top" : "middle")));
+            }
+        }
+    }
+
+    // ============================================================================================ cristales
+
+    /** Grupos de cristales de colores que asoman del suelo como rocas (3-6 puntas inclinadas). */
+    static void crystals(ServerLevel l, IslandData d, RandomSource r) {
+        Palette pal = Palette.get();
+        int made = 0;
+        for (int t = 0; t < 120 && made < 14; t++) {
+            double a = r.nextDouble() * Math.PI * 2, rad = 24 + r.nextDouble() * 100;
+            int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
+            if (blocked(l, d, x, z, 3)) continue;
+            int g = gardenTop(l, x, z);
+            if (g == Integer.MIN_VALUE) continue;
+            crystalCluster(l, new BlockPos(x, g, z), r, pal, 0.8 + r.nextDouble() * 0.6);
+            made++;
+        }
+    }
+
+    private static void crystalCluster(ServerLevel l, BlockPos c, RandomSource r, Palette pal, double size) {
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        int n = 3 + r.nextInt(4);
+        for (int i = 0; i < n; i++) {
+            double ox = c.getX() + (r.nextDouble() - 0.5) * 3, oz = c.getZ() + (r.nextDouble() - 0.5) * 3;
+            double tx = (r.nextDouble() - 0.5) * 0.5, tz = (r.nextDouble() - 0.5) * 0.5;
+            int len = (int) Math.round((2 + r.nextInt(5)) * size);
+            for (int k = -2; k < len; k++) {
+                int x = Mth.floor(ox + tx * Math.max(0, k)), z = Mth.floor(oz + tz * Math.max(0, k));
+                set(l, p.set(x, c.getY() + k, z), pal.crystal);
+                if (k < len / 2 && len > 3) {
+                    set(l, p.set(x + 1, c.getY() + k, z), pal.crystal);
+                }
+            }
+        }
+        for (int i = 0; i < 4; i++) {
+            int x = c.getX() + r.nextInt(7) - 3, z = c.getZ() + r.nextInt(7) - 3;
+            int g = IslandLayout.topSolidY(l, x, z, c.getY() + 4);
+            if (g != Integer.MIN_VALUE && open(l, p.set(x, g + 1, z))) set(l, p, pal.crystalSmall);
+        }
+    }
+
+    // ============================================================================================ islotes flotantes
+
+    /**
+     * Islotes con pradera y cristales flotando lejos de la isla (radio 165-235), y cristales sueltos en el aire.
+     * Siempre los mismos para un mundo (semilla fija): al reiniciar se reconstruyen en el mismo sitio.
+     */
+    static void islets(ServerLevel l) {
+        Palette pal = Palette.get();
+        RandomSource r = RandomSource.create(l.getSeed() ^ 0x15E7L);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 11; i++) {
+            double a = (i + r.nextDouble() * 0.6) / 11 * Math.PI * 2, rad = 165 + r.nextDouble() * 70;
+            int cx = Mth.floor(Math.cos(a) * rad), cz = Mth.floor(Math.sin(a) * rad);
+            if (cx > 120 && Math.abs(cz) < 25) continue; // deja libre la vista de la llegada
+            int cy = 72 + r.nextInt(46);
+            l.getChunk(cx >> 4, cz >> 4);
+            if (i % 3 == 2) {
+                // cristal suelto en el aire
+                crystalCluster(l, new BlockPos(cx, cy, cz), r, pal, 1.2);
+                continue;
+            }
+            Palette.Zone zone = pal.zones[r.nextInt(pal.zones.length)];
+            double rx = 3 + r.nextDouble() * 4, rz = 3 + r.nextDouble() * 4;
+            int depth = 4 + r.nextInt(6);
+            for (int dx = -8; dx <= 8; dx++) {
+                for (int dz = -8; dz <= 8; dz++) {
+                    double e = dx * dx / (rx * rx) + dz * dz / (rz * rz);
+                    if (e > 1) continue;
+                    int bottom = cy - (int) Math.round(depth * (1 - Math.sqrt(e))) - 1;
+                    for (int y = bottom; y < cy; y++) set(l, p.set(cx + dx, y, cz + dz), Blocks.END_STONE.defaultBlockState());
+                    set(l, p.set(cx + dx, cy, cz + dz), zone.ground());
+                    if (r.nextInt(5) == 0) set(l, p.set(cx + dx, cy + 1, cz + dz), zone.plant(r));
+                }
+            }
+            if (r.nextBoolean()) crystalCluster(l, new BlockPos(cx, cy, cz), r, pal, 0.8);
+            else tree(l, new BlockPos(cx, cy + 1, cz), zone, r);
+        }
+    }
+
+    // ============================================================================================ raices
+
+    /** Raices colgando bajo el borde de la isla (radio 95-135) con la madera de las zonas. */
+    static void roots(ServerLevel l, RandomSource r) {
+        Palette pal = Palette.get();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int i = 0; i < 50; i++) {
             double a = r.nextDouble() * Math.PI * 2, rad = 95 + r.nextDouble() * 40;
             int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
             int y = 1;
             while (y < 77 && l.getBlockState(p.set(x, y, z)).isAir()) y++;
             if (y >= 77 || !l.getBlockState(p).is(Blocks.END_STONE)) continue;
-            BlockState log = r.nextBoolean() ? Blocks.OAK_LOG.defaultBlockState() : Blocks.DARK_OAK_LOG.defaultBlockState();
-            int len = 10 + r.nextInt(13), thick = 5 + r.nextInt(4);
+            BlockState log = pal.zoneAt(x, z, r).log();
+            int len = 6 + r.nextInt(10), thick = 3 + r.nextInt(3);
             int cx = x, cy = y - 1, cz = z;
             for (int k = 0; k < len; k++) {
                 if (!l.getBlockState(p.set(cx, cy, cz)).isAir()) break;
                 set(l, p, log);
                 if (k < thick) {
-                    for (int[] o : new int[][]{{1, 0}, {0, 1}, {1, 1}})
+                    for (int[] o : new int[][]{{1, 0}, {0, 1}})
                         if (l.getBlockState(p.set(cx + o[0], cy, cz + o[1])).isAir()) set(l, p, log);
                 }
                 int dir = r.nextInt(16);
@@ -407,22 +576,21 @@ final class GardenFeatures {
 
     // ============================================================================================ animales
 
-    /** 5 vacas, 5 cerdos, 6 conejos, 5 ovejas (algunas de color) y 5 gallinas dentro de los pilares (radio 14-56). */
-    static void animals(ServerLevel l, RandomSource r) {
-        List<EndSpike> spikes = Pillars.spikes(l);
-        EntityType<?>[] order = new EntityType<?>[26];
-        for (int i = 0; i < 26; i++) {
-            int n = 26 - i;
-            order[i] = n >= 22 ? EntityType.COW : n >= 17 ? EntityType.PIG : n >= 11 ? EntityType.RABBIT : n >= 6 ? EntityType.SHEEP : EntityType.CHICKEN;
+    /** 4 vacas, 4 cerdos, 5 conejos, 4 ovejas (algunas de color) y 4 gallinas dentro de los pilares. */
+    static void animals(ServerLevel l, IslandData d, RandomSource r) {
+        EntityType<?>[] order = new EntityType<?>[21];
+        for (int i = 0; i < 21; i++) {
+            int n = 21 - i;
+            order[i] = n >= 18 ? EntityType.COW : n >= 14 ? EntityType.PIG : n >= 9 ? EntityType.RABBIT : n >= 5 ? EntityType.SHEEP : EntityType.CHICKEN;
         }
         DyeColor[] wool = {DyeColor.GRAY, DyeColor.LIGHT_GRAY, DyeColor.BLACK, DyeColor.BROWN, DyeColor.PINK};
         for (EntityType<?> type : order) {
             for (int t = 0; t < 6; t++) {
-                double a = r.nextDouble() * Math.PI * 2, rad = 14 + r.nextDouble() * 42;
+                double a = r.nextDouble() * Math.PI * 2, rad = 16 + r.nextDouble() * 40;
                 int x = Mth.floor(Math.cos(a) * rad), z = Mth.floor(Math.sin(a) * rad);
-                if (nearPillar(spikes, x, z, 3)) continue;
-                int g = IslandLayout.topSolidY(l, x, z, 130);
-                if (g == Integer.MIN_VALUE || !l.getBlockState(new BlockPos(x, g, z)).is(Blocks.GRASS_BLOCK)) continue;
+                if (blocked(l, d, x, z, 1)) continue;
+                int g = gardenTop(l, x, z);
+                if (g == Integer.MIN_VALUE) continue;
                 if (!(type.create(l) instanceof Mob m)) break;
                 if (m instanceof Sheep s && r.nextInt(2) == 0) s.setColor(wool[r.nextInt(wool.length)]);
                 spawn(l, m, x + 0.5, g + 1, z + 0.5);
@@ -439,24 +607,10 @@ final class GardenFeatures {
         l.addFreshEntity(m);
     }
 
-    // ============================================================================================ plantas
-
-    static BlockState randomFlower(RandomSource r) {
-        return switch (r.nextInt(14)) {
-            case 0 -> Blocks.DANDELION.defaultBlockState();
-            case 1 -> Blocks.POPPY.defaultBlockState();
-            case 2 -> Blocks.BLUE_ORCHID.defaultBlockState();
-            case 3 -> Blocks.ALLIUM.defaultBlockState();
-            case 4 -> Blocks.AZURE_BLUET.defaultBlockState();
-            case 5 -> Blocks.RED_TULIP.defaultBlockState();
-            case 6 -> Blocks.ORANGE_TULIP.defaultBlockState();
-            case 7 -> Blocks.WHITE_TULIP.defaultBlockState();
-            case 8 -> Blocks.PINK_TULIP.defaultBlockState();
-            case 9 -> Blocks.OXEYE_DAISY.defaultBlockState();
-            case 10 -> Blocks.CORNFLOWER.defaultBlockState();
-            case 11 -> Blocks.LILY_OF_THE_VALLEY.defaultBlockState();
-            case 12 -> Blocks.TORCHFLOWER.defaultBlockState();
-            default -> Blocks.PINK_PETALS.defaultBlockState().setValue(PinkPetalsBlock.AMOUNT, 4);
-        };
+    /** Plantas de las orillas y prados (usadas por Garden al poner el suelo). */
+    static BlockState plantAt(int x, int z, RandomSource r) {
+        BlockState s = Palette.get().zoneAt(x, z, r).plant(r);
+        if (s.hasProperty(BlockStateProperties.FACING)) s = s.setValue(BlockStateProperties.FACING, Direction.UP);
+        return s;
     }
 }

@@ -16,14 +16,14 @@ import java.util.List;
  * <ul>
  *   <li>centro (hasta radio 16) siempre en y{@value IslandLayout#CENTER_Y};</li>
  *   <li>junto a cada pilar, suelo en y{@value Pillars#TOP_Y} para que la base de YUNG quede a ras;</li>
- *   <li>resto: el relieve natural suavizado (media de un cuadrado de 17x17), que se va mezclando con el centro.</li>
+ *   <li>resto: el relieve natural suavizado (media de un cuadrado de 25x25), que se va mezclando con el centro.</li>
  * </ul>
  * La silueta de la isla no cambia: solo se tocan columnas que ya tienen suelo (y los huecos del centro).
  */
 final class Terrain {
     private static final int R = IslandLayout.GARDEN_RADIUS;
     private static final int W = 2 * R + 1;
-    private static final int BLUR = 8;
+    private static final int BLUR = 12;
     private static final int NONE = Integer.MIN_VALUE;
     /** Dentro de este radio manda CenterSpike (portal, borde y cuenco). */
     private static final double SPIKE_ZONE = CenterSpike.RIM + 1.0;

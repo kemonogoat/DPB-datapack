@@ -13,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): la llegada, el rio, los estanques
+ * Estado de la isla guardado en el mundo (data/dpb_island.dat del End): la llegada, los estanques
  * y los adornos, para poder quitarlos (Chaos Prison) y volver a ponerlos igual (al morir el dragon).
  */
 public final class IslandData extends SavedData {
@@ -22,8 +22,6 @@ public final class IslandData extends SavedData {
 
     /** El jardin esta verde (pasto) o yermo (end stone). */
     public boolean green = false;
-    /** Semilla del rio (se redibuja igual al volver el pasto); 0 = sin rio. */
-    public long riverSeed = 0;
     /** Centros de los estanques (nivel del agua). */
     public final List<BlockPos> ponds = new ArrayList<>();
     /** Adornos: farolas y bancos. */
@@ -31,7 +29,7 @@ public final class IslandData extends SavedData {
     /** Version de la llegada construida (ArrivalPlatform.VERSION; 0 = sin construir) y x donde la escalera toca la isla. */
     public int arrival = 0;
     public int stairEndX = 100;
-    /** Bloques de agua del rio y de los estanques (para el cristal azul de Set of Fools). */
+    /** Bloques de agua de los estanques (para el cristal azul de Set of Fools). */
     public long[] water = new long[0];
 
     public record Decor(int kind, BlockPos pos) {
@@ -45,7 +43,6 @@ public final class IslandData extends SavedData {
     private static IslandData load(CompoundTag tag, HolderLookup.Provider registries) {
         IslandData d = new IslandData();
         d.green = tag.getBoolean("green");
-        d.riverSeed = tag.getLong("riverSeed");
         for (long l : tag.getLongArray("ponds")) d.ponds.add(BlockPos.of(l));
         ListTag dl = tag.getList("decor", Tag.TAG_COMPOUND);
         for (int i = 0; i < dl.size(); i++) {
@@ -61,7 +58,6 @@ public final class IslandData extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         tag.putBoolean("green", green);
-        tag.putLong("riverSeed", riverSeed);
         tag.put("ponds", new LongArrayTag(ponds.stream().mapToLong(BlockPos::asLong).toArray()));
         ListTag dl = new ListTag();
         for (Decor d : decor) {
