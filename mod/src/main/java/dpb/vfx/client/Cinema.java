@@ -68,6 +68,17 @@ public final class Cinema {
      * 1.0.2g: la camara sale de los ojos, se pone a "dist" bloques de la entidad y la rodea despacio (paneo de ~150 grados)
      * acercandose poco a poco y algo por debajo; los ultimos O_OUT ticks vuelve a los ojos del jugador.
      */
+    /** 1.0.2h: como orbit pero con una posicion de respaldo si el cliente aun no tiene la entidad (jugadores lejos). */
+    static void orbit(int ent, int life, Vec3 at) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null) return;
+        Entity en = mc.level == null ? null : mc.level.getEntity(ent);
+        Vec3 c = en != null ? en.position() : at;
+        Vec3 d = mc.player.position().subtract(c);
+        oA0 = (float) Math.atan2(d.z, d.x);
+        oEnt = ent; oAge = 0; oLife = Math.max(O_IN + O_OUT + 10, life); oLast = c.add(0, 2.5, 0); oPos = null; oCam = null;
+    }
+
     static void orbit(int ent, int life) {
         Minecraft mc = Minecraft.getInstance();
         Entity en = mc.level == null ? null : mc.level.getEntity(ent);

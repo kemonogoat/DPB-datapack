@@ -151,7 +151,7 @@ public final class DragonBrain {
             s.alt += (s.altGoal - s.alt) * 0.02;
             double a = Math.atan2(d.getZ(), d.getX()) + (s.clockwise ? -1 : 1) * 0.56;
             double x = Math.cos(a) * s.orbitR, z = Math.sin(a) * s.orbitR;
-            s.ty += (Mth.clamp(clearance(l, x, z) + s.alt, 0, 140) - s.ty) * 0.08;
+            s.ty += (Mth.clamp(clearance(l, x, z) + s.alt, 0, 140) - s.ty) * (prime(d) ? 0.08 : 0.03);   // 1.0.2h: Chaos Prison mas suave
             s.target = new Vec3(x, s.ty, z);
         }
         avoidTerrain(d, s);
@@ -169,7 +169,10 @@ public final class DragonBrain {
         s.age = 0;
         s.nextDecision = 100 + r.nextInt(100);
         s.legs++;
-        if (s.legs >= 3) {
+        boolean pr = prime(d);
+        // 1.0.2h: en Chaos Prison (liberado) la IA es sencilla: solo vueltas, ataques (strafe) y posarse, sin embestidas ni
+        // pasadas en picado; decide antes (cada 2 tramos) para que ataque y se pose a menudo
+        if (s.legs >= (pr ? 3 : 2)) {
             EndDragonFight fight = d.getDragonFight();
             int crystals = fight == null ? 0 : fight.getCrystalsAlive();
             if (r.nextInt(crystals + 3) == 0) {
@@ -188,10 +191,10 @@ public final class DragonBrain {
                 }
             }
         }
-        boolean pr = prime(d);
         if (r.nextInt(pr ? 3 : 6) == 0) s.clockwise = !s.clockwise;
         s.orbitGoal = pr ? 30 + r.nextDouble() * 26 : 40 + r.nextDouble() * 40;
-        s.altGoal = 16 + r.nextDouble() * 18;
+        s.altGoal = pr ? 16 + r.nextDouble() * 18 : 20 + r.nextDouble() * 8;   // 1.0.2h: Chaos Prison sin subidas/bajadas bruscas
+        if (!pr) return;
         int roll = r.nextInt(10);
         if (roll < 3) {
             s.dashes = 2 + r.nextInt(3);

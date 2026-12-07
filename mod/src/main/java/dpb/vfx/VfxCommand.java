@@ -84,6 +84,18 @@ public final class VfxCommand {
             // DPB mod 1.0.2g: /dpbvfx fog <0..1> <ticks>: niebla morada del End (1 = raid y Chaos Prison) que llega a ese valor en esos ticks
             .then(Commands.literal("fog").then(Commands.argument("level", FloatArgumentType.floatArg(0, 1)).then(i("ticks").executes(c -> send(c, Vec3.ZERO,
                     new VfxPayload(VfxPayload.FOG, 0, 0, 0, 0, 0, 0, 0, 0, FloatArgumentType.getFloat(c, "level"), IntegerArgumentType.getInteger(c, "ticks"), 0, 0), true)))))
+            // DPB mod 1.0.2h: /dpbvfx pillar <entidades> <color>: pilar de luz de 500 bloques en lugar del beacon (el item del display se
+            // vacia: no se ve el modelo) con chispas de corte en el suelo; repetirlo cada tick lo mantiene
+            .then(Commands.literal("pillar").then(Commands.argument("targets", EntityArgument.entities()).then(color().executes(c -> {
+                int n = 0;
+                for (Entity e : EntityArgument.getEntities(c, "targets")) {
+                    if (e instanceof net.minecraft.world.entity.Display.ItemDisplay idp && !idp.getSlot(0).get().isEmpty())
+                        idp.getSlot(0).set(net.minecraft.world.item.ItemStack.EMPTY);
+                    send(c, e.position(), new VfxPayload(VfxPayload.PILLAR, e.getId(), 0, 0, 0, 0, 0, 0, col(c), 0, 4, 0, 0), false);
+                    n++;
+                }
+                return n;
+            }))))
             .then(Commands.literal("groundring").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("radius").then(i("life").executes(c -> {
                 int n = 0;
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {
@@ -257,7 +269,7 @@ public final class VfxCommand {
             .then(Commands.literal("lightbeam").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("width").then(f("below").then(f("above")
                 .then(i("life").executes(c -> {
                     for (Entity t : EntityArgument.getEntities(c, "targets"))
-                        PacketDistributor.sendToPlayersNear((ServerLevel) t.level(), null, t.getX(), t.getY(), t.getZ(), 256, new VfxPayload(VfxPayload.LIGHTBEAM, t.getId(), 0,
+                        PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), new VfxPayload(VfxPayload.LIGHTBEAM, t.getId(), 0,
                                 FloatArgumentType.getFloat(c, "below"), 0, 0, FloatArgumentType.getFloat(c, "above"), 0, col(c), FloatArgumentType.getFloat(c, "width"),
                                 IntegerArgumentType.getInteger(c, "life"), 0, 0));
                     return 1;
@@ -315,6 +327,13 @@ public final class VfxCommand {
                         IntegerArgumentType.getInteger(c, "life"), 0, 0f));
             })))))
             // 1.0.2b: onda expansiva: anillos concentricos hasta "radius" (ground ya no se usa)
+            // DPB mod 1.0.2h: /dpbvfx divewave <pos> <color> <radio> <vida>: onda de impacto de los dives (pixel art por el suelo con
+            // cola de colores + anillo vertical que sube); solo visual: el dano y el empuje siguen en el datapack
+            .then(Commands.literal("divewave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("radius").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.DIVEWAVE, 0, p.x, p.y, p.z, 0, 0, 0, col(c),
+                        FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
+            }))))))
             .then(Commands.literal("shockwave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("radius", FloatArgumentType.floatArg(0, 2048)).then(f("ground").then(i("life").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.SHOCKWAVE, 0, p.x, p.y, p.z, 0, FloatArgumentType.getFloat(c, "ground"), 0, 0,
@@ -387,7 +406,8 @@ public final class VfxCommand {
 
     private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {
         ServerLevel level = c.getSource().getLevel();
-        if (wholeLevel) PacketDistributor.sendToPlayersInDimension(level, p);
+        // 1.0.2h: en el End todas las animaciones llegan a todos los jugadores (aunque las provoque uno y esten lejos)
+        if (wholeLevel || level.dimension() == net.minecraft.world.level.Level.END) PacketDistributor.sendToPlayersInDimension(level, p);
         else PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 256, p);
         return 1;
     }

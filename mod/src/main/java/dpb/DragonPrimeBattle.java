@@ -62,7 +62,7 @@ public final class DragonPrimeBattle {
         dpb.block.DpbFluids.FLUIDS.register(modBus);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); }
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
 
     // ============================================================================================ comandos y red
@@ -184,7 +184,9 @@ public final class DragonPrimeBattle {
         dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.SpinTracker.tick();
         dpb.vfx.DragonAura.tick(end);
+        dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
+        if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);
     }
 

@@ -4,3 +4,5 @@ stopsound @a * dke:music.inter
 execute as @e[tag=dke.seqmob] at @s run particle minecraft:reverse_portal ~ ~1 ~ 0.4 0.6 0.4 0.4 40 force
 execute as @e[tag=dke.seqmob] run data modify entity @s Health set value 1024.0f
 scoreboard players set $qt dke.compat 1548
+# DPB mod 1.0.2h: al saltar el monologo la oscuridad se quita de golpe (como siempre)
+effect clear @a minecraft:darkness

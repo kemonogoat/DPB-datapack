@@ -60,10 +60,8 @@ execute positioned ~-7.05 ~ ~9.71 positioned over motion_blocking_no_leaves run 
 execute positioned ~-3.71 ~ ~11.41 positioned over motion_blocking_no_leaves run particle minecraft:end_rod ~ ~0.3 ~ 0 1 0 0.54 0 force @a[distance=..128]
 execute positioned over motion_blocking run particle minecraft:reverse_portal ~ ~0.5 ~ 4 0.2 4 0.08 60 force @a[distance=..128]
 # onda animada (dvx/waves) y rayo de gateway (dvx/gw_start) con los colores de GRAVITY-SHOCK
-execute positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.dvsw","dke.dvsw_n"]}
-scoreboard players set @e[type=minecraft:marker,tag=dke.dvsw_n] dke.dva 0
-tag @e[type=minecraft:marker,tag=dke.dvsw_n] remove dke.dvsw_n
-execute positioned over motion_blocking run function dke:dvx/gw_start
+# DPB mod 1.0.2h: onda nueva del mod (pixel art por el suelo con cola de colores + anillo vertical); sustituye a la onda de dust y al rayo de gateway
+execute positioned over motion_blocking run dpbvfx divewave ~ ~ ~ 5fd6c4 16 30
 # rocas que se levantan y flotan alrededor del impacto
 function dke:gsh/rock
 function dke:gsh/rock

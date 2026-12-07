@@ -536,7 +536,7 @@ public final class Garden {
             crackIdx = 0;
             crackRnd = r;
             Long2IntOpenHashMap dist = new Long2IntOpenHashMap();
-            double hw0 = 0.5 + level * 0.45, dep0 = DEPTH[level];
+            double hw0 = Math.max(0.75, level * 0.45), dep0 = DEPTH[level];   // 1.0.2h: 1 bloque mas estrechas (antes 0.5 + level * 0.45)
             stroke(Math.cos(h) * start, Math.sin(h) * start, h, reach, hw0, dep0, 0, r, dist, 2);
             smoothWant(dist);
             // orden: del centro hacia fuera (la grieta avanza)
@@ -705,13 +705,17 @@ public final class Garden {
             BlockState air = Blocks.AIR.defaultBlockState();
             // 1.0.2g: lo que haya encima (arboles, adornos, raices) se cae entero: nada queda flotando
             if (!cracks.containsKey(col)) dropAbove(l, bx, g0, bz);
-            if (level >= 5 && depth < 2) depth = 0;   // 1.0.2g: con lava, la orilla no se hunde (antes quedaban pozos de 1 bloque)
+            // 1.0.2h: desde la oleada 5 todo el eje de la grieta (calor 7+) es un rio de lava continuo de al menos 2 de hondo
+            // (antes salian bloques de lava sueltos donde el hondo llegaba justo a 2); la orilla no se hunde
+            boolean axis = level >= 5 && heat >= 7;
+            if (axis && depth < 2) depth = 2;
+            if (level >= 5 && !axis && depth < 2) depth = 0;
             int floor = g0 - depth;
             for (int y = floor + 1; y <= g0; y++) {
                 BlockState st = l.getBlockState(p.set(bx, y, bz));
                 if (!st.isAir() && !st.is(DpbBlocks.PURPLE_LAVA.get())) l.setBlock(p, air, 2);
             }
-            boolean lava = level >= 5 && depth >= 2;   // 1.0.2g: toda la grieta abierta (hondo 2+) se llena; la orilla no tiene hueco
+            boolean lava = level >= 5 && depth >= 2;   // toda la grieta abierta (hondo 2+) se llena; la orilla no tiene hueco
             if (lava) {   // lava hasta 1 bloque bajo el suelo (valle lleno)
                 for (int y = floor + 1; y <= Math.max(floor + 1, g0 - 1); y++) l.setBlock(p.set(bx, y, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
             }

@@ -23,7 +23,7 @@ public final class DpbFluids {
     public static final DeferredHolder<FluidType, FluidType> PURPLE_LAVA_TYPE = TYPES.register("purple_lava", () -> new FluidType(FluidType.Properties.create()
             .descriptionId("block.dpb.purple_lava").canSwim(false).canDrown(false).canExtinguish(false).canHydrate(false).supportsBoating(false)
             .canConvertToSource(false).pathType(PathType.LAVA).adjacentPathType(PathType.DANGER_FIRE)
-            .lightLevel(13).density(3000).viscosity(6000).temperature(1300).motionScale(0.0023333333333333335).fallDistanceModifier(0.5f)
+            .lightLevel(15).density(3000).viscosity(6000).temperature(1300).motionScale(0.0023333333333333335).fallDistanceModifier(0.5f)
             .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA).sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)));
 
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> PURPLE_LAVA = FLUIDS.register("purple_lava", () -> new BaseFlowingFluid.Source(props()));

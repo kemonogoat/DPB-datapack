@@ -21,7 +21,8 @@ def noise(x, y, layer, per):
     b = v(x0, y0 + 1) + (v(x0 + 1, y0 + 1) - v(x0, y0 + 1)) * sx
     return a + (b - a) * sy
 
-PAL = [(38, 6, 64), (72, 14, 120), (118, 30, 182), (160, 58, 232), (196, 104, 255), (232, 170, 255), (255, 230, 255)]
+# 1.0.2h: como la referencia del usuario: fondo morado muy oscuro con manchas violeta brillante y motas casi blancas
+PAL = [(22, 4, 40), (40, 8, 74), (70, 16, 128), (112, 34, 196), (160, 70, 245), (205, 130, 255), (245, 215, 255)]
 
 def color(t):
     t = max(0.0, min(0.9999, t)) * (len(PAL) - 1)
@@ -38,10 +39,12 @@ def frame(S, k, frames, flow):
             if flow: v = (v - k / frames) % 1.0
             # dos capas de ruido que se mueven en circulo (bucle perfecto) + vetas
             n1 = noise(u * 4 + math.cos(ph) * 0.6, v * 4 + math.sin(ph) * 0.6, 0, 4)
-            n2 = noise(u * 8 + math.sin(ph) * 1.0, v * 8 - math.cos(ph) * 1.0, 1, 8)
+            n2 = noise(u * 4 + math.sin(ph) * 1.0 + 1.7, v * 4 - math.cos(ph) * 1.0 + 0.9, 1, 4)   # 1.0.2h: manchas mas grandes
             t = 0.55 * n1 + 0.45 * n2
             vein = 1 - abs(math.sin((n1 * 2.2 + n2) * math.pi))
             t = t * 0.75 + vein ** 6 * 0.45
+            # 1.0.2h: contraste: el fondo baja a oscuro y las manchas brillan (como lava del End)
+            t = max(0.0, min(1.0, (t - 0.28) * 1.7))
             # pixelado: 4 tonos por escalon de paleta (estilo vanilla)
             t = round(t * 12) / 12
             out.append(color(t))

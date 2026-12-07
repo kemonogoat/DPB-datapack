@@ -61,7 +61,5 @@ execute positioned over motion_blocking run function dke:dvx/deb_near
 execute positioned over motion_blocking run function dke:dvx/deb_near
 execute positioned over motion_blocking run function dke:dvx/deb_near
 execute positioned over motion_blocking run function dke:dvx/deb_near
-execute positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.dvsw","dke.dvsw_n"]}
-scoreboard players set @e[type=minecraft:marker,tag=dke.dvsw_n] dke.dva 0
-tag @e[type=minecraft:marker,tag=dke.dvsw_n] remove dke.dvsw_n
-execute positioned over motion_blocking run function dke:dvx/gw_start
+# DPB mod 1.0.2h: onda nueva del mod (pixel art por el suelo con cola de colores + anillo vertical); sustituye a la onda de dust y al rayo de gateway
+execute positioned over motion_blocking run dpbvfx divewave ~ ~ ~ d45cff 16 30

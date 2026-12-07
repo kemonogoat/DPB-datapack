@@ -43,8 +43,18 @@ public final class DeathCine {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(DeathCine::onTick);
-        NeoForge.EVENT_BUS.addListener(DeathCine::onRender);
+        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
         NeoForge.EVENT_BUS.addListener(DeathCine::onGui);
+    }
+
+    /**
+     * 1.0.2h: el servidor avisa a TODOS los jugadores del End de que el dragon muere (aunque esten lejos y no lo vean):
+     * empieza la misma muerte cinematografica para todos.
+     */
+    static void start(int id, Vec3 at) {
+        if (!DONE.add(id) && ent == id) return;
+        ent = id; age = 0; pos = at; WAVES.clear(); STARS.clear(); SHARDS.clear();
+        Cinema.orbit(ent, LIFE, at);
     }
 
     /** Busca un dragon moribundo nuevo; mientras dura la muerte lanza ondas y sonidos. */
@@ -74,6 +84,7 @@ public final class DeathCine {
             int c = r.nextInt(3) == 0 ? 0xFFFFFF : r.nextBoolean() ? 0xC060FF : 0xFF7AE8;
             WAVES.add(new float[]{0, nx / l, ny / l, nz / l, c, 1.6f + r.nextFloat() * 1.4f + age / 80f});
             mc.level.playLocalSound(pos.x, pos.y, pos.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.2f + age / 120f, 0.6f + r.nextFloat() * 0.3f, false);
+            ExplosiveCompat.boom(pos.x, pos.y, pos.z, 3f + age / 40f);   // 1.0.2h: cada onda sale con su explosion (Explosive Enhancement)
             if (age % (every * 3) == 0) ClientVfx.shake(0.4f + age / 300f, 12);
         }
         for (int i = 0; i < 4 && age < LIFE - 10; i++) {   // chispas de Minecraft que salen del brillo
@@ -126,7 +137,7 @@ public final class DeathCine {
             ClientVfx.P q = ClientVfx.add(2, c.x + r.nextGaussian(), c.y + r.nextGaussian(), c.z + r.nextGaussian(), 0x5A1F8A, 1.6f * k, 24 + r.nextInt(12));
             q.vy = 0.05; q.drag = 0.92f;
         }
-        mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.EXPLOSION, c.x, c.y, c.z, 0, 0, 0);
+        ExplosiveCompat.boom(c.x, c.y, c.z, 1.5f + k);   // 1.0.2h: explosion de Explosive Enhancement (o vanilla)
         for (int i = 0; i < 6; i++) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.DRAGON_BREATH, c.x, c.y, c.z, r.nextGaussian() * 0.2, r.nextGaussian() * 0.2, r.nextGaussian() * 0.2);
         for (int i = 0; i < 8 && STARS.size() < 260; i++) {
             Vec3 d = new Vec3(r.nextGaussian(), r.nextGaussian() * 0.7, r.nextGaussian()).normalize().scale(0.4 + r.nextDouble() * 0.7);
@@ -142,7 +153,7 @@ public final class DeathCine {
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false), t = age + pt;
         Matrix4f m = e.getPoseStack().last().pose();
         Vec3 o = pos.subtract(e.getCamera().getPosition());
-        MultiBufferSource.BufferSource bs = mc.renderBuffers().bufferSource();
+        MultiBufferSource.BufferSource bs = VfxBuffers.get();
         Vector3f l = e.getCamera().getLeftVector(), u = e.getCamera().getUpVector();
         RenderType glow = ClientVfx.spriteType("glow", false, true);
         VertexConsumer vc = bs.getBuffer(glow);

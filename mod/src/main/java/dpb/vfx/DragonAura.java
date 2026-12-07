@@ -36,7 +36,8 @@ public final class DragonAura {
     }
 
     private static void send(EnderDragon d, int mode, int life) {
-        PacketDistributor.sendToPlayersNear((ServerLevel) d.level(), null, d.getX(), d.getY(), d.getZ(), 256,
+        PacketDistributor.sendToPlayersInDimension((ServerLevel) d.level(),   // 1.0.2h: todos los del End
+               
                 new VfxPayload(VfxPayload.DRAGONAURA, d.getId(), 0, 0, 0, 0, 0, 0, 0, 0, life, mode, 0));
     }
 }

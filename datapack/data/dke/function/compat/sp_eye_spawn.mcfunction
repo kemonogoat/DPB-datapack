@@ -12,3 +12,5 @@ summon minecraft:item_display ~ ~14 ~ {Tags:["dke.sp.eye","e9"],item:{id:"minecr
 summon minecraft:item_display ~ ~17 ~ {Tags:["dke.sp.eye","e10"],item:{id:"minecraft:ender_eye",count:1},billboard:"center",brightness:{block:15,sky:15},view_range:4.0f,teleport_duration:1,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[2.4f,2.4f,2.4f]}}
 summon minecraft:item_display ~ ~20 ~ {Tags:["dke.sp.eye","e11"],item:{id:"minecraft:ender_eye",count:1},billboard:"center",brightness:{block:15,sky:15},view_range:4.0f,teleport_duration:1,transformation:{translation:[0f,0f,0f],left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[2.4f,2.4f,2.4f]}}
 playsound minecraft:entity.ender_eye.launch hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.6
+# DPB mod 1.0.2h: los 12 ojos de la invocacion antes de Prime son ojos de End Remastered (uno distinto cada uno; sin el mod, ojos de ender)
+dpbhook endeyes @e[type=minecraft:item_display,tag=dke.sp.eye]

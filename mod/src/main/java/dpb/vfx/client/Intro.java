@@ -56,7 +56,7 @@ public final class Intro {
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(Intro::onTick);
-        NeoForge.EVENT_BUS.addListener(Intro::onRender);
+        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
         NeoForge.EVENT_BUS.addListener(Intro::onGui);
     }
 
@@ -95,7 +95,7 @@ public final class Intro {
             // estelas de las dos puntas mas altas mientras suben
             if (wingAge >= wingLife - RISE && mc.level != null) {
                 Entity en = mc.level.getEntity(wingEnt);
-                Vec3 c = en != null ? en.position() : wingPos;
+                Vec3 c = (en != null ? en.position() : wingPos).add(0, extraRise(wingAge), 0);   // 1.0.2h: suben mucho mas
                 TRAIL_A.add(wingWorld(c, wingAge, 1, WING_L, WING_U));
                 TRAIL_B.add(wingWorld(c, wingAge, -1, WING_L, WING_U));
                 if (pillar == null) { pillar = new Vec3(c.x, c.y - 70, c.z); pillarAge = 0; }
@@ -106,6 +106,16 @@ public final class Intro {
             pillarAge++;
             if (!wingOn && pillarOut < 0) pillarOut = 0;
             if (pillarOut >= 0 && ++pillarOut > 70) pillar = null;
+        }
+        // 1.0.2h: cada onda (la principal y sus 3 ecos, cada 7 ticks) sale con una explosion de Explosive Enhancement
+        if (shPos != null && shAge % 7 == 0 && shAge <= 21) {
+            float pw = Math.max(4f, shR / 40f) * (1f - shAge / 35f);
+            ExplosiveCompat.boom(shPos.x, shPos.y, shPos.z, pw);
+            if (shAge == 0 && mc.level != null) for (int i = 0; i < 6; i++) {
+                var r = mc.level.random;
+                double a = r.nextDouble() * Math.PI * 2, d = 8 + r.nextDouble() * 14;
+                ExplosiveCompat.boom(shPos.x + Math.cos(a) * d, shPos.y + (r.nextDouble() - 0.5) * 10, shPos.z + Math.sin(a) * d, pw * 0.5f);
+            }
         }
         if (shPos != null && ++shAge >= shLife + 40) shPos = null;   // +40: las ondas de eco van detras
         if (flashAge < 999) flashAge++;
@@ -157,7 +167,7 @@ public final class Intro {
         Vec3 cp = e.getCamera().getPosition();
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         Matrix4f m = e.getPoseStack().last().pose();
-        MultiBufferSource.BufferSource bs = mc.renderBuffers().bufferSource();
+        MultiBufferSource.BufferSource bs = VfxBuffers.get();
         float time = mc.level.getGameTime() + pt;
         Vector3f l = e.getCamera().getLeftVector(), u = e.getCamera().getUpVector();
         // si el huevo ya existio en el cliente y desaparece (se salto la animacion / explosion), se apaga
@@ -179,7 +189,7 @@ public final class Intro {
             if (eyeOn) drawEye(new Plane(vc, m, eyePos.subtract(cp), l, u), pass, eyeAge + pt, time);
             if (prOn) drawPrison(new Plane(vc, m, prPos.subtract(cp), prL, prU), pass, prAge + pt, time);
             if (flashPos != null && flashAge < 20 && pass == 0) new Plane(vc, m, flashPos.subtract(cp), l, u).sprite(0, 0, prR * 7, 0, 1, 0xF4E8FF, Math.max(0, 1 - (flashAge + pt) / 20f));
-            if (wingOn && pass == 0) drawWings(new Plane(vc, m, wingPos.subtract(cp), WING_L, WING_U), wingAge + pt);
+            if (wingOn && (pass == 0 || pass == 3)) drawWings(new Plane(vc, m, wingPos.add(0, extraRise(wingAge + pt), 0).subtract(cp), WING_L, WING_U), wingAge + pt, pass, time);
             if (pass == 0) drawTrails(vc, m, cp, pt);
             if (pillar != null && pass == 0) drawPillar(vc, m, cp, pt);
             if (shPos != null && pass == 0) {
@@ -467,7 +477,15 @@ public final class Intro {
     /** 1.0.2g: plano fijo de las alas (de frente al este, como el circulo visto por la camara): no giran al moverse la camara. */
     private static final Vector3f WING_L = new Vector3f(0, 0, -1), WING_U = new Vector3f(0, 1, 0);
 
-    private static float flapAt(float w) { return Mth.sin(w * 0.1f) * 0.28f * sm((w - 36) / 16f); }   // 1.0.2g: aleteo tras abrirse
+    /** 1.0.2h: aleteo leve (antes 0.28 rad) tras abrirse. */
+    private static float flapAt(float w) { return Mth.sin(w * 0.16f) * 0.14f * sm((w - 36) / 16f); }
+
+    /** 1.0.2h: altura extra de las alas al salir volando: +100 bloques en la subida final (curva que acelera). */
+    static final float EXTRA_RISE = 100f;
+    private static float extraRise(float w) {
+        float k = Mth.clamp((w - (wingLife - RISE)) / RISE, 0f, 1f);
+        return EXTRA_RISE * k * k;
+    }
 
     /** Punta del dedo mas alto de un ala en el mundo (para la estela), en el plano de frente a la camara. */
     private static Vec3 wingWorld(Vec3 c, float w, int side, Vector3f l, Vector3f u) {
@@ -477,49 +495,80 @@ public final class Intro {
         return new Vec3(c.x + l.x * px + u.x * py, c.y + l.y * px + u.y * py, c.z + l.z * px + u.z * py);
     }
 
-    private static void drawWings(Plane p, float w) {
+    /**
+     * 1.0.2h: alas hechas de particulas de luz (antes lineas): huesos y borde festoneado = hileras de puntos que titilan,
+     * membrana = puntos sueltos que derivan despacio; pase 0 halo suave, pase 3 estrellitas pixeladas (spark4).
+     * Ademas sueltan chispas reales del mod (ClientVfx) desde los bordes mientras viven.
+     */
+    private static void drawWings(Plane p, float w, int pass, float time) {
         float S = wingScale;
-        float grow = sm(w / 40f), memb = sm((w - 22) / 26f), end = Mth.clamp((wingLife - w) / 4f, 0f, 1f);   // 1.0.2g: se abren despacio (40 ticks)
+        float grow = sm(w / 40f), memb = sm((w - 22) / 26f), end = Mth.clamp((wingLife - w) / 4f, 0f, 1f);
         float ang = flapAt(w);
-        float lw = S * 0.03f, ew = S * 0.018f;
         float[] el = rotAbout(EL, SH, ang), wr = rotAbout(WR, SH, ang), rt = rotAbout(ROOT, SH, ang * 0.3f);
         float[][] tp = new float[4][];
         for (int i = 0; i < 4; i++) tp[i] = rotAbout(rotAbout(TIPS[i], WR, -ang * 0.25f * (i + 1) / 4f), SH, ang);
+        float dot = S * 0.075f;
         for (int side = -1; side <= 1; side += 2) {
             float sx = side * S;
-            // membrana: abanico desde la muneca hasta el borde festoneado (relleno tenue para que la forma se lea)
-            float[][] edge = new float[4 * 10 + 1][];
-            int ne = 0;
+            float ga = Mth.clamp(grow * 2f, 0f, 1f), gb = Mth.clamp(grow * 2f - 1f, 0f, 1f);
+            int seed = side * 977;
+            seed = dots(p, SH, el, sx, S, ga, end, dot * 1.2f, pass, time, seed, 0xF4E4FF);
+            seed = dots(p, el, wr, sx, S, ga, end, dot * 1.2f, pass, time, seed, 0xF4E4FF);
+            for (int i = 0; i < 4; i++) seed = dots(p, wr, tp[i], sx, S, gb, end, dot * (i == 0 ? 1.1f : 0.85f), pass, time, seed, i == 0 ? 0xFFE8A8 : 0xE8C8FF);
+            // borde festoneado de la membrana
+            float ma = memb * end;
+            if (ma <= 0.01f) continue;
             for (int i = 0; i < 4; i++) {
                 float[] a = tp[i], b = i < 3 ? tp[i + 1] : rt;
                 float mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, cx = mx + (wr[0] - mx) * 0.3f, cy = my + (wr[1] - my) * 0.3f;
-                for (int j = 0; j < 10; j++) {
-                    float s = j / 10f, q = 1 - s;
-                    edge[ne++] = new float[]{q * q * a[0] + 2 * q * s * cx + s * s * b[0], q * q * a[1] + 2 * q * s * cy + s * s * b[1]};
+                for (int j = 0; j < 14; j++) {
+                    float s2 = j / 14f, q = 1 - s2;
+                    float ex = q * q * a[0] + 2 * q * s2 * cx + s2 * s2 * b[0], ey = q * q * a[1] + 2 * q * s2 * cy + s2 * s2 * b[1];
+                    pdot(p, ex * sx, ey * S, dot * 0.8f, 0xC070FF, ma, pass, time, seed++);
+                }
+                // membrana: puntos sueltos entre la muneca y el borde que derivan despacio
+                for (int j = 0; j < 22; j++) {
+                    int h = hash(seed++, i);
+                    float u = (h & 1023) / 1023f, v = ((h >>> 10) & 1023) / 1023f;
+                    if (u + v > 1) { u = 1 - u; v = 1 - v; }
+                    float ox = wr[0] + (a[0] - wr[0]) * u + (b[0] - wr[0]) * v, oy = wr[1] + (a[1] - wr[1]) * u + (b[1] - wr[1]) * v;
+                    oy += Mth.sin(time * 0.07f + j) * 0.012f;
+                    pdot(p, ox * sx, oy * S, dot * 0.55f, 0x8A3CE8, ma * 0.7f, pass, time, h);
                 }
             }
-            edge[ne++] = rt;
-            float ma = memb * end;
-            for (int j = 0; j + 1 < ne; j++) {
-                p.tri(wr[0] * sx, wr[1] * S, edge[j][0] * sx, edge[j][1] * S, edge[j + 1][0] * sx, edge[j + 1][1] * S, 0x7A28D8, 0.11f * ma);
-                p.glowLine(edge[j][0] * sx, edge[j][1] * S, edge[j + 1][0] * sx, edge[j + 1][1] * S, ew, ma);
-            }
-            p.tri(SH[0] * sx, SH[1] * S, el[0] * sx, el[1] * S, rt[0] * sx, rt[1] * S, 0x7A28D8, 0.11f * ma);
-            p.tri(el[0] * sx, el[1] * S, wr[0] * sx, wr[1] * S, rt[0] * sx, rt[1] * S, 0x7A28D8, 0.11f * ma);
-            // huesos: brazo y dedos que crecen desde el hombro
-            float ga = Mth.clamp(grow * 2f, 0f, 1f), gb = Mth.clamp(grow * 2f - 1f, 0f, 1f);
-            bone(p, SH, el, sx, S, lw, ga, end);
-            bone(p, el, wr, sx, S, lw, ga, end);
-            for (int i = 0; i < 4; i++) {
-                bone(p, wr, tp[i], sx, S, i == 0 ? lw : lw * 0.7f, gb, end);
-                if (gb >= 1) {   // garra en la punta, en la direccion del dedo
-                    float dx = tp[i][0] - wr[0], dy = tp[i][1] - wr[1], d = Mth.sqrt(dx * dx + dy * dy);
-                    float cl = (i == 0 ? 0.16f : 0.09f) / d;
-                    p.line(tp[i][0] * sx, tp[i][1] * S, (tp[i][0] + dx * cl) * sx, (tp[i][1] + dy * cl) * S, ew * 0.8f, 0xFFE08A, end);
-                }
-            }
-            p.line(wr[0] * sx, wr[1] * S, (wr[0] + 0.04f) * sx, (wr[1] + 0.15f) * S, ew, 0xFFE08A, gb * end);   // pulgar
         }
+        // chispas reales que se sueltan de las puntas (una vez por tick, en el pase 3)
+        if (pass == 3 && Minecraft.getInstance().level != null && (int) time != lastSpark && end > 0.5f) {
+            lastSpark = (int) time;
+            var r = Minecraft.getInstance().level.random;
+            int side = r.nextBoolean() ? 1 : -1;
+            float[] q = tp[r.nextInt(4)];
+            Vec3 c = wingPos.add(0, extraRise(w), 0);
+            float px = q[0] * side * S, py = q[1] * S;
+            ClientVfx.P sp = ClientVfx.add(3, c.x + WING_L.x * px, c.y + py, c.z + WING_L.z * px, r.nextBoolean() ? 0xE8B8FF : 0xFFFFFF, 0.12f, 18 + r.nextInt(14));
+            sp.vy = -0.05 - r.nextDouble() * 0.08; sp.vx = (r.nextDouble() - 0.5) * 0.1; sp.vz = (r.nextDouble() - 0.5) * 0.1; sp.drag = 0.95f;
+        }
+    }
+
+    private static int lastSpark;
+
+    /** 1.0.2h: hilera de puntos de luz de a hasta a+(b-a)*g (un hueso). Devuelve la semilla siguiente. */
+    private static int dots(Plane p, float[] a, float[] b, float sx, float S, float g, float al, float size, int pass, float time, int seed, int col) {
+        if (g <= 0) return seed;
+        float dx = (b[0] - a[0]) * g, dy = (b[1] - a[1]) * g, len = Mth.sqrt(dx * dx * sx * sx + dy * dy * S * S);
+        int n = Math.max(2, (int) (len / (size * 0.9f)));
+        for (int i = 0; i <= n; i++) {
+            float f = i / (float) n;
+            pdot(p, (a[0] + dx * f) * sx, (a[1] + dy * f) * S, size, col, al, pass, time, seed + i);
+        }
+        return seed + n + 1;
+    }
+
+    /** 1.0.2h: un punto de las alas: halo (pase 0) o estrellita pixelada que titila (pase 3). */
+    private static void pdot(Plane p, float x, float y, float size, int col, float a, int pass, float time, int seed) {
+        float tw = 0.6f + 0.4f * Mth.sin(time * 0.35f + (seed & 63) * 0.7f);
+        if (pass == 0) p.sprite(x, y, size * 3.2f, 0, 1, col, a * 0.32f * tw);
+        else p.sprite(x, y, size * (0.8f + 0.5f * tw), 0, 1, 0xFFFFFF, a * tw);
     }
 
     private static void bone(Plane p, float[] a, float[] b, float sx, float S, float w, float g, float al) {
@@ -586,6 +635,7 @@ public final class Intro {
         float t = shAge + pt, reach = shLife * 0.55f;
         VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true));   // mismo tipo que el pase 0: no cambia de buffer
         float x = (float) o.x, y = (float) o.y, z = (float) o.z;
+        flare(new Plane(g, m, o, l, u), t, time);
         // 1.0.2c: 3 ondas de eco detras de la principal, cada una mas tenue, mas lenta y con menos anillos
         for (int w = 3; w >= 0; w--) {
             float delay = w * 7f, slow = 1f + w * 0.28f, dim = w == 0 ? 1f : 0.42f / w;
@@ -594,6 +644,27 @@ public final class Intro {
             float k = Mth.clamp(tw / (reach * slow), 0f, 1f), front = shR * (1 - (1 - k) * (1 - k) * (1 - k)) * (w == 0 ? 1f : 1f - w * 0.06f);
             float fade = Mth.clamp((shLife + delay - tw * 0.85f - delay) / (shLife * 0.45f), 0f, 1f);
             wave(g, m, x, y, z, front, fade * dim, w == 0 ? 22 : 12 - w * 2, w == 0, time, l, u);
+        }
+    }
+
+    /**
+     * 1.0.2h: destello de estrella en el centro de la explosion (idea de los destellos del mod The Shooting Star, hecho
+     * aqui): nucleo blanco, halo morado y 8 rayos finos (4 largos en cruz, 4 cortos en diagonal) que giran muy despacio
+     * y se apagan en ~2 s.
+     */
+    private static void flare(Plane p, float t, float time) {
+        float a = t < 2 ? t / 2f : Math.max(0f, 1f - (t - 2) / 40f);
+        if (a <= 0) return;
+        a = a * a * (3 - 2 * a);
+        float rot = time * 0.004f, grow = 1f + t * 0.02f;
+        p.sprite(0, 0, 90 * grow, 0, 1, 0xB060FF, a * 0.35f);
+        p.sprite(0, 0, 36 * grow, 0, 1, 0xF4E8FF, a * 0.8f);
+        p.sprite(0, 0, 12, 0, 1, 0xFFFFFF, a);
+        for (int i = 0; i < 8; i++) {
+            float ang = rot + i * Mth.PI / 4, len = (i % 2 == 0 ? 260f : 110f) * grow;
+            float cx = Mth.cos(ang) * len, cy = Mth.sin(ang) * len;
+            p.line(0, 0, cx, cy, i % 2 == 0 ? 7f : 4f, 0xC070FF, a * 0.35f);
+            p.line(0, 0, cx, cy, i % 2 == 0 ? 2.2f : 1.4f, 0xFFFFFF, a * 0.9f);
         }
     }
 
