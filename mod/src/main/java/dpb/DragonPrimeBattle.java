@@ -56,6 +56,7 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onJoin);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onNaturalSpawn);
+        NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEffect);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); }
@@ -137,6 +138,13 @@ public final class DragonPrimeBattle {
      * Durante la pelea con el dragon no aparecen solos endermans mutantes ni zombies (de cualquier tipo): esos solo los
      * trae la raid de Set of Fools (por comando, no pasa por aqui).
      */
+    /** Ningun jugador puede volverse invisible en el End (pociones de mobs, cristales, comandos): se ve siempre en la pelea. */
+    private static void onEffect(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable e) {
+        if (e.getEntity() instanceof net.minecraft.world.entity.player.Player p && p.level().dimension() == Level.END
+                && e.getEffectInstance().getEffect().is(net.minecraft.world.effect.MobEffects.INVISIBILITY))
+            e.setResult(net.neoforged.neoforge.event.entity.living.MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+    }
+
     private static void onNaturalSpawn(net.neoforged.neoforge.event.entity.living.MobSpawnEvent.PositionCheck e) {
         if (!(e.getLevel() instanceof ServerLevel l) || l.dimension() != Level.END || l.getDragons().isEmpty()) return;
         String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(e.getEntity().getType()).toString();

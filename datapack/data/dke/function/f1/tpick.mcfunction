@@ -62,8 +62,6 @@ execute if score $qk dke.f1 matches 1.. unless score $qu26 dke.f1 matches 1.. un
 execute if score $qk dke.f1 matches 0 if score $ti dke.f1 matches 0 run scoreboard players set $ti dke.f1 26
 execute if score $qk dke.f1 matches 1.. unless score $qu27 dke.f1 matches 1.. unless score $ql dke.f1 matches 27 unless score $p1s dke.compat matches 1..3 run scoreboard players remove $qk dke.f1 1
 execute if score $qk dke.f1 matches 0 if score $ti dke.f1 matches 0 run scoreboard players set $ti dke.f1 27
-execute if score $qk dke.f1 matches 1.. unless score $qu28 dke.f1 matches 1.. unless score $ql dke.f1 matches 28 unless score $p1s dke.compat matches 1..3 run scoreboard players remove $qk dke.f1 1
-execute if score $qk dke.f1 matches 0 if score $ti dke.f1 matches 0 run scoreboard players set $ti dke.f1 28
 execute if score $qk dke.f1 matches 1.. unless score $qu29 dke.f1 matches 1.. unless score $ql dke.f1 matches 29 unless score $p1s dke.compat matches 1..3 run scoreboard players remove $qk dke.f1 1
 execute if score $qk dke.f1 matches 0 if score $ti dke.f1 matches 0 run scoreboard players set $ti dke.f1 29
 execute if score $qk dke.f1 matches 1.. unless score $qu30 dke.f1 matches 1.. unless score $ql dke.f1 matches 30 unless score $p1s dke.compat matches 1..3 run scoreboard players remove $qk dke.f1 1

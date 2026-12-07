@@ -25,7 +25,7 @@ execute if score $cqt dke.f1 matches 20 run scoreboard players set $ti dke.f1 24
 execute if score $cqt dke.f1 matches 21 run scoreboard players set $ti dke.f1 25
 execute if score $cqt dke.f1 matches 22 run scoreboard players set $ti dke.f1 26
 execute if score $cqt dke.f1 matches 23 run scoreboard players set $ti dke.f1 27
-execute if score $cqt dke.f1 matches 24 run scoreboard players set $ti dke.f1 28
+execute if score $cqt dke.f1 matches 24 run scoreboard players set $ti dke.f1 29
 execute if score $cqt dke.f1 matches 25 run scoreboard players set $ti dke.f1 29
 execute if score $cqt dke.f1 matches 26 run scoreboard players set $ti dke.f1 30
 execute if score $cqt dke.f1 matches 27 run scoreboard players set $ti dke.f1 31

@@ -17,11 +17,9 @@ scoreboard players set $pu14 dke.f1 0
 scoreboard players set $pu15 dke.f1 0
 scoreboard players set $pu16 dke.f1 0
 scoreboard players set $pu17 dke.f1 0
-scoreboard players set $pu18 dke.f1 0
 scoreboard players set $pu19 dke.f1 0
 scoreboard players set $pu20 dke.f1 0
 scoreboard players set $pu21 dke.f1 0
 scoreboard players set $pu22 dke.f1 0
 scoreboard players set $pu23 dke.f1 0
-scoreboard players set $pu24 dke.f1 0
 scoreboard players set $pu25 dke.f1 0

@@ -20,11 +20,9 @@ execute if score $a dke.f1 matches 14 run function dke:f1/a14
 execute if score $a dke.f1 matches 15 run function dke:f1/a15
 execute if score $a dke.f1 matches 16 run function dke:f1/a16
 execute if score $a dke.f1 matches 17 run function dke:f1/a17
-execute if score $a dke.f1 matches 18 run function dke:f1/a18
 execute if score $a dke.f1 matches 19 run function dke:f1/a19
 execute if score $a dke.f1 matches 20 run function dke:cpn/a20
 execute if score $a dke.f1 matches 21 run function dke:cpn/a21
 execute if score $a dke.f1 matches 22 run function dke:cpn/a22
 execute if score $a dke.f1 matches 23 run function dke:cpn/a23
-execute if score $a dke.f1 matches 24 run function dke:cpn/a24
 execute if score $a dke.f1 matches 25 run function dke:cpn/a25

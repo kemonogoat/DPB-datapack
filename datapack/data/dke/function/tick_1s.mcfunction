@@ -11,3 +11,5 @@ execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding
 schedule function dke:tick_1s 1s replace# DPB mod 1.0: quien se quedo en modo aventura por la isla vieja (tag dke.adv, ya no existe) vuelve a supervivencia / ejecutor: servidor / forzar: automatico
 execute as @a[tag=dke.adv] run gamemode survival @s[gamemode=adventure]
 tag @a[tag=dke.adv] remove dke.adv
+# DPB mod 1.0: nadie se queda invisible en la arena (el mod ademas bloquea el efecto en el End) / ejecutor: servidor
+effect clear @a[predicate=dke:dragon_lair] minecraft:invisibility

@@ -53,8 +53,6 @@ execute if score $pk dke.f1 matches 1.. unless score $pu16 dke.f1 matches 1.. un
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 16
 execute if score $pk dke.f1 matches 1.. unless score $pu17 dke.f1 matches 1.. unless score $pl dke.f1 matches 17 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 17
-execute if score $pk dke.f1 matches 1.. unless score $pu18 dke.f1 matches 1.. unless score $pl dke.f1 matches 18 run scoreboard players remove $pk dke.f1 1
-execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 18
 execute if score $pk dke.f1 matches 1.. unless score $pu19 dke.f1 matches 1.. unless score $pl dke.f1 matches 19 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 19
 execute if score $pk dke.f1 matches 1.. unless score $pu20 dke.f1 matches 1.. unless score $pl dke.f1 matches 20 run scoreboard players remove $pk dke.f1 1
@@ -65,8 +63,6 @@ execute if score $pk dke.f1 matches 1.. unless score $pu22 dke.f1 matches 1.. un
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 22
 execute if score $pk dke.f1 matches 1.. unless score $pu23 dke.f1 matches 1.. unless score $pl dke.f1 matches 23 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 23
-execute if score $pk dke.f1 matches 1.. unless score $pu24 dke.f1 matches 1.. unless score $pl dke.f1 matches 24 run scoreboard players remove $pk dke.f1 1
-execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 24
 execute if score $pk dke.f1 matches 1.. unless score $pu25 dke.f1 matches 1.. unless score $pl dke.f1 matches 25 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 25
 scoreboard players operation $pr dke.f1 = $i dke.f1

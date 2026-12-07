@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.Blocks;
 /**
  * Estelas cortas de fuego morado (fuego magico de Illager Invasion; fuego de almas si no esta): la ponen los laseres de
  * Chaos Prison y los pilares de la invocacion de Prime (/dpbhook fire) y se apaga sola a los pocos ticks (cualquier fuego
- * que quede en su sitio, aunque haya cambiado de tipo).
+ * que quede en su sitio o se haya extendido a su lado, aunque haya cambiado de tipo).
  */
 public final class FireTrail {
     private static final int MAX = 3000;
@@ -55,7 +55,16 @@ public final class FireTrail {
             if (e.getLongValue() > now) continue;
             it.remove();
             p.set(e.getLongKey());
-            if (l.isLoaded(p) && l.getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock) l.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+            if (!l.isLoaded(p)) continue;
+            // su fuego y el que se haya extendido alrededor (asi la estela nunca se acumula)
+            int x0 = p.getX(), y0 = p.getY(), z0 = p.getZ();
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                    for (int dz = -1; dz <= 1; dz++) {
+                        p.set(x0 + dx, y0 + dy, z0 + dz);
+                        if (l.getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock && !FIRES.containsKey(p.asLong()))
+                            l.setBlock(p, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+                    }
         }
     }
 }

@@ -11,4 +11,6 @@ playsound minecraft:entity.evoker.cast_spell hostile @a[predicate=dke:dragon_lai
 playsound minecraft:block.amethyst_block.resonate hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2 0.5 0.1
 playsound minecraft:item.trident.thunder hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 0.6 2 0.05
 effect give @n[tag=dke.raider,distance=..5] minecraft:glowing 1 0 true
+# DPB mod 1.0: inscripcion pixelada con resplandor en el suelo donde aparece el mob (2,5 s) / ejecutor: marcador dke.rsb en el suelo / forzar: /function dke:force/wave_skip
+dpbvfx sigil ~ ~ ~ c14cff 1.6 50
 kill @s

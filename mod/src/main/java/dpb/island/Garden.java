@@ -30,16 +30,14 @@ import java.util.List;
  *   <li>{@link Mode#GREEN}: el pasto, las flores y el glowstone se extienden desde el centro (0,5 bloques por tick) y al
  *       final vuelven camino, estanques, adornos, arboles, cristales, raices y animales.</li>
  *   <li>{@link Mode#DAMAGE}: cada oleada de la raid deja el jardin mas destrozado (nivel 1..7): manchas quemadas que
- *       crecen, zonas arrasadas a end stone, grietas finas y, desde el nivel 4, lava morada dentro de ellas.</li>
+ *       crecen, zonas arrasadas a end stone, valles estrechos llenos de lava morada.</li>
  *   <li>{@link Mode#BARREN}: Chaos Prison: todo vuelve a end stone desde el centro (grietas cerradas), con un terremoto.</li>
  *   <li>{@link Mode#RESET}: limpia toda la isla (troncos, hojas, agua, adornos) y empieza un GREEN como la primera vez.</li>
  * </ul>
  * Puntuaciones que lee el datapack: {@code $st dke.isl} (1 mientras trabaja), {@code $gr dke.isl} (1 = verde).
  */
 public final class Garden {
-    public enum Mode { GREEN, BARREN, RESET, DAMAGE, INFECT }
-    /** infeccion de obsidiana (dragon liberado en Chaos Prison): radio que alcanza y avance por tick */
-    private static final float INFECT_R = 80f, INFECT_SPEED = 0.3f;
+    public enum Mode { GREEN, BARREN, RESET, DAMAGE }
 
     private static final String OBJ = "dke.isl";
     private static final int CHUNK_R = 9;
@@ -183,7 +181,6 @@ public final class Garden {
         /** true = terminado. */
         boolean tick(ServerLevel l) {
             if (wait > 0) { wait--; return false; }
-            if (mode == Mode.INFECT && ruin == null) ruin = new SimplexNoise(new LegacyRandomSource(l.getSeed() ^ 0x0B5D1AL));
             if (mode == Mode.DAMAGE && ruin == null) {
                 ruin = new SimplexNoise(new LegacyRandomSource(l.getSeed() ^ 0xD4A6EL));
                 cracks = IslandData.get(l).cracks;
@@ -196,8 +193,7 @@ public final class Garden {
                     if (idx >= COLS.length) resetNext(l);
                     return false;
                 }
-                if (mode == Mode.INFECT && radius > INFECT_R) return true;
-                radius += effective() == Mode.DAMAGE ? 3f : mode == Mode.INFECT ? INFECT_SPEED : 0.5f;
+                radius += effective() == Mode.DAMAGE ? 3f : 0.5f;
                 while (idx < COLS.length && DIST[idx] <= radius) column(l, idx++);
                 return false;
             }
@@ -243,7 +239,6 @@ public final class Garden {
                 case GREEN -> { if (DIST[i] >= IslandLayout.GARDEN_INNER) green(l, x, z); }
                 case BARREN -> { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, true); }
                 case DAMAGE -> { if (DIST[i] > CenterSpike.RIM + 1) ruin(l, x, z); }
-                case INFECT -> { if (DIST[i] > CenterSpike.RIM + 1) infect(l, x, z, DIST[i]); }
                 case RESET -> {
                     if (resetStage == 0) { if (DIST[i] > CenterSpike.RIM) strip(l, x, z, false); terrain.survey(l, x, z); }
                     else terrain.apply(l, x, z);
@@ -253,25 +248,8 @@ public final class Garden {
 
         // ---------------------------------------------------------------------------------------- columnas
 
-        /**
-         * Infeccion: el suelo de end stone pasa a obsidiana / obsidiana llorosa con un degradado suave (casi todo obsidiana en el
-         * centro, salpicado y luego nada hacia INFECT_R, con ruido para que el borde no sea un circulo). Lo deshacen BARREN/RESET
-         * (strip) y GREEN.
-         */
-        private void infect(ServerLevel l, int x, int z, float dist) {
-            if (nearPillar(l, x, z)) return;
-            int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
-            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
-            while (top > 40 && (l.getBlockState(p).isAir() || l.getBlockState(p).getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock)) p.setY(--top);
-            if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
-            double g = dist / INFECT_R + ruin.getValue(x * 0.07, z * 0.07) * 0.2;
-            double e = Mth.clamp((g - 0.2) / 0.75, 0, 1), chance = 1 - e * e * (3 - 2 * e);
-            for (int k = 0; k < 2; k++, p.setY(p.getY() - 1)) {
-                if (rnd.nextDouble() >= chance * (k == 0 ? 1 : 0.6) || !l.getBlockState(p).is(Blocks.END_STONE)) break;
-                l.setBlock(p, (rnd.nextDouble() < 0.12 + chance * 0.22 ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN).defaultBlockState(), 2 | 16);
-                if (k == 0 && rnd.nextInt(10) == 0)
-                    l.sendParticles(ParticleTypes.REVERSE_PORTAL, x + .5, p.getY() + 1.1, z + .5, 3, .3, .1, .3, .02);
-            }
+        private static boolean isGround(BlockState s, Palette pal) {
+            return s.is(Blocks.END_STONE) || pal.isGardenGround(s);
         }
 
         private static boolean nearPillar(ServerLevel l, int x, int z) {
@@ -286,12 +264,6 @@ public final class Garden {
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
             // bajo la escalera de llegada el jardin sigue: se baja por la escalera y el aire hasta el suelo
             while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir())) p.setY(--top);
-            // suelo infectado (Chaos Prison): vuelve a end stone antes del pasto
-            for (int k = 0; k < 2 && top < 100 && !nearPillar(l, x, z); k++) {
-                BlockState c = l.getBlockState(p.setY(top - k));
-                if (c.is(Blocks.OBSIDIAN) || c.is(Blocks.CRYING_OBSIDIAN)) l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2 | 16);
-            }
-            p.setY(top);
             if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
             Palette pal = Palette.get();
             l.setBlock(p, pal.zoneAt(x, z, rnd).ground(), 2);
@@ -352,6 +324,14 @@ public final class Garden {
                 if (!pillar && y < 100 && (s.is(Blocks.OBSIDIAN) || s.is(Blocks.CRYING_OBSIDIAN) || s.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock)) {
                     l.setBlock(p, inGround || s.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock ? (inGround ? stone : air) : stone, 2 | 16);
                     if (!(s.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock)) inGround = true;
+                    changed = true;
+                    continue;
+                }
+                // camino de piedra del End (ladrillo, purpur): pegado al suelo y fuera de pilares -> end stone como el resto
+                if (!pillar && y < 100 && (s.is(Blocks.END_STONE_BRICKS) || s.is(Blocks.PURPUR_BLOCK) || s.is(Blocks.PURPUR_PILLAR))
+                        && isGround(l.getBlockState(p.below()), pal) && GardenFeatures.Path.near(x, z, 3)) {
+                    l.setBlock(p.setY(y), stone, 2 | 16);
+                    inGround = true;
                     changed = true;
                     continue;
                 }
@@ -481,7 +461,7 @@ public final class Garden {
         /**
          * Grietas de la raid: CRACK_PATHS valles fijos por mundo que salen de la fuente del centro hacia fuera. En cada
          * oleada llegan mas lejos y son mas anchos y hondos; el perfil es un valle (hondo en el eje, sube hacia los bordes),
-         * con lava morada en el fondo y bordes de obsidiana y obsidiana llorosa. Un valle por tick.
+         * llenos de lava morada y bordes de obsidiana y obsidiana llorosa. Un valle por tick.
          * @return true = terminado
          */
         private boolean cracks(ServerLevel l) {
@@ -500,7 +480,7 @@ public final class Garden {
             double reach = full * Math.min(1, (level + 0.5) / 7.0);
             double h = (idx + r.nextDouble() * 0.5) * Math.PI * 2 / CRACK_PATHS, turn = 0;
             double x = Math.cos(h) * start, z = Math.sin(h) * start;
-            // columna -> {hondo, lava(1/0)} del valle entero, luego se cava
+            // columna -> hondo del valle entero, luego se cava (y se llena de lava)
             it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap want = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap();
             for (double s = 0; s < reach; s += 0.5) {
                 turn = Mth.clamp(turn + (r.nextDouble() - 0.5) * 0.05, -0.04, 0.04);   // curvas suaves, mismas en cada oleada
@@ -508,7 +488,7 @@ public final class Garden {
                 x += Math.cos(h) * 0.5;
                 z += Math.sin(h) * 0.5;
                 double f = s / full, tip = Mth.clamp((reach - s) / 8.0, 0.25, 1);
-                double hw = (1.0 + level * 0.45) * (1 - 0.45 * f) * tip;          // media anchura
+                double hw = Math.max(0.6, (1.0 + level * 0.45) * (1 - 0.45 * f) * tip - 1.0);   // media anchura (2 bloques menos de ancho)
                 double dep = Math.min(CRACK_MAX_DEPTH - 1, (2.5 + level * 0.65) * (1 - 0.35 * f) * tip);
                 int ri = (int) Math.ceil(hw);
                 for (int dx = -ri; dx <= ri; dx++) {
@@ -517,16 +497,14 @@ public final class Garden {
                         double d = Math.sqrt(Mth.square(bx + 0.5 - x) + Mth.square(bz + 0.5 - z));
                         if (d > hw) continue;
                         int dd = (int) Math.max(1, Math.round(dep * Math.pow(1 - d / (hw + 0.5), 0.8)));
-                        int lava = d < 0.9 && level >= 2 ? 1 : 0;
                         long col = BlockPos.asLong(bx, 0, bz);
-                        int old = want.getOrDefault(col, 0);
-                        if ((dd << 1 | lava) > old) want.put(col, dd << 1 | lava);
+                        if (dd > want.getOrDefault(col, 0)) want.put(col, dd);
                     }
                 }
             }
             for (it.unimi.dsi.fastutil.longs.Long2IntMap.Entry e : want.long2IntEntrySet()) {
                 int bx = BlockPos.getX(e.getLongKey()), bz = BlockPos.getZ(e.getLongKey());
-                if (crackable(spikes, bx, bz)) carve(l, bx, bz, e.getIntValue() >> 1, (e.getIntValue() & 1) == 1);
+                if (crackable(spikes, bx, bz)) carve(l, bx, bz, e.getIntValue());
             }
             // bordes: columnas sin cavar junto a una cavada
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
@@ -549,8 +527,8 @@ public final class Garden {
             }
         }
 
-        /** Cava una columna del valle hasta "depth" bajo su suelo original (guardado la primera vez) con lava al fondo si toca. */
-        private void carve(ServerLevel l, int bx, int bz, int depth, boolean lava) {
+        /** Cava una columna del valle hasta "depth" bajo su suelo original (guardado la primera vez) y la llena de lava morada hasta 1 bloque bajo el suelo. */
+        private void carve(ServerLevel l, int bx, int bz, int depth) {
             long col = BlockPos.asLong(bx, 0, bz);
             int g0;
             if (cracks.containsKey(col)) {
@@ -571,7 +549,8 @@ public final class Garden {
                 BlockState st = l.getBlockState(p.set(bx, y, bz));
                 if (!st.isAir() && !st.is(DpbBlocks.PURPLE_LAVA.get())) l.setBlock(p, air, 2);
             }
-            if (lava) l.setBlock(p.set(bx, floor + 1, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
+            // lava hasta 1 bloque bajo el suelo (valle lleno)
+            for (int y = floor + 1; y <= Math.max(floor + 1, g0 - 1); y++) l.setBlock(p.set(bx, y, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
             BlockState fl = l.getBlockState(p.set(bx, floor, bz));
             if (fl.isAir() || IslandLayout.isSoft(fl)) l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
             cracks.put(col, g0);
@@ -593,7 +572,6 @@ public final class Garden {
             IslandData d = IslandData.get(l);
             Mode m = effective();
             if (m == Mode.DAMAGE) return cracks(l);
-            if (m == Mode.INFECT) return true;
             if (m == Mode.BARREN) {
                 cracks.clear();
                 d.green = false;

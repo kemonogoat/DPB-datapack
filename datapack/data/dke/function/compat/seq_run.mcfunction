@@ -1,12 +1,9 @@
 scoreboard players add $qt dke.compat 1
-# ---- salto: dano a cualquier mob de la secuencia (vida < 1024) o desaparicion inesperada -> empieza la fase 2 ya
-# DPB mod 1.0: saltar el monologo (golpe al mob o desaparicion) antes de la invocacion lleva a la invocacion (qt 1549), no a la pelea
+# ---- salto: dano al mob de la secuencia (vida < 1024) o su desaparicion durante el monologo -> invocacion (compat/seq_skip)
+# DPB mod 1.0: saltar el monologo (golpe al mob o desaparicion) lleva a la invocacion (qt 1549: intro y rayos que convergen); despues los golpes ya no saltan nada, la pelea empieza al acabar (qt 1976)
 execute if score $qt dke.compat matches 78..1311 unless entity @e[tag=dke.seqmob,limit=1] run return run function dke:compat/seq_skip
 execute as @e[tag=dke.seqmob] store result score @s dke.f1b run data get entity @s Health
 execute if score $qt dke.compat matches ..1548 if entity @e[tag=dke.seqmob,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_skip
-execute if entity @e[tag=dke.seqmob,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_end
-execute as @e[type=minecraft:ender_dragon,tag=dke.seqd,scores={dke.seqshow=1}] store result score @s dke.f1b run data get entity @s Health
-execute if entity @e[type=minecraft:ender_dragon,tag=dke.seqd,scores={dke.f1b=..1023},limit=1] run return run function dke:compat/seq_end
 # v188: Darkness (el del warden) durante el dialogo: UNA sola aplicacion larga (78 s = 1560 ticks) en qt=1, sin renovarla cada segundo (renovarla reiniciaba el pulso y palpitaba muy rapido); asi el pulso es el nativo y lento. El efecto agota su duracion justo al empezar la pista intro (qt~1549) y se desvanece solo con el fundido nativo de ~1 s (no de golpe).
 execute if score $qt dke.compat matches 1 run effect give @a[predicate=dke:dragon_lair] minecraft:darkness 78 0 true
 # v188: rayos aleatorios (separados por varios segundos) desde que empieza la pista intro de Trial of the Insane hasta el final del dialogo

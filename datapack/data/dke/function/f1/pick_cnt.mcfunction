@@ -18,11 +18,9 @@ execute unless score $pu14 dke.f1 matches 1.. unless score $pl dke.f1 matches 14
 execute unless score $pu15 dke.f1 matches 1.. unless score $pl dke.f1 matches 15 run scoreboard players add $pn dke.f1 1
 execute unless score $pu16 dke.f1 matches 1.. unless score $pl dke.f1 matches 16 run scoreboard players add $pn dke.f1 1
 execute unless score $pu17 dke.f1 matches 1.. unless score $pl dke.f1 matches 17 run scoreboard players add $pn dke.f1 1
-execute unless score $pu18 dke.f1 matches 1.. unless score $pl dke.f1 matches 18 run scoreboard players add $pn dke.f1 1
 execute unless score $pu19 dke.f1 matches 1.. unless score $pl dke.f1 matches 19 run scoreboard players add $pn dke.f1 1
 execute unless score $pu20 dke.f1 matches 1.. unless score $pl dke.f1 matches 20 run scoreboard players add $pn dke.f1 1
 execute unless score $pu21 dke.f1 matches 1.. unless score $pl dke.f1 matches 21 run scoreboard players add $pn dke.f1 1
 execute unless score $pu22 dke.f1 matches 1.. unless score $pl dke.f1 matches 22 run scoreboard players add $pn dke.f1 1
 execute unless score $pu23 dke.f1 matches 1.. unless score $pl dke.f1 matches 23 run scoreboard players add $pn dke.f1 1
-execute unless score $pu24 dke.f1 matches 1.. unless score $pl dke.f1 matches 24 run scoreboard players add $pn dke.f1 1
 execute unless score $pu25 dke.f1 matches 1.. unless score $pl dke.f1 matches 25 run scoreboard players add $pn dke.f1 1

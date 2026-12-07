@@ -27,7 +27,6 @@ execute if score $ta dke.f1 matches 24 as @e[type=minecraft:end_crystal,tag=dke.
 execute if score $ta dke.f1 matches 25 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t25
 execute if score $ta dke.f1 matches 26 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t26
 execute if score $ta dke.f1 matches 27 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t27
-execute if score $ta dke.f1 matches 28 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t28
 execute if score $ta dke.f1 matches 29 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t29
 execute if score $ta dke.f1 matches 30 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t30
 execute if score $ta dke.f1 matches 31 as @e[type=minecraft:end_crystal,tag=dke.f1tower,limit=1] at @s run function dke:f1/t31

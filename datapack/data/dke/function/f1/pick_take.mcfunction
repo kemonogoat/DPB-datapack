@@ -18,11 +18,9 @@ execute if score $pr dke.f1 matches 14 run scoreboard players set $pu14 dke.f1 1
 execute if score $pr dke.f1 matches 15 run scoreboard players set $pu15 dke.f1 1
 execute if score $pr dke.f1 matches 16 run scoreboard players set $pu16 dke.f1 1
 execute if score $pr dke.f1 matches 17 run scoreboard players set $pu17 dke.f1 1
-execute if score $pr dke.f1 matches 18 run scoreboard players set $pu18 dke.f1 1
 execute if score $pr dke.f1 matches 19 run scoreboard players set $pu19 dke.f1 1
 execute if score $pr dke.f1 matches 20 run scoreboard players set $pu20 dke.f1 1
 execute if score $pr dke.f1 matches 21 run scoreboard players set $pu21 dke.f1 1
 execute if score $pr dke.f1 matches 22 run scoreboard players set $pu22 dke.f1 1
 execute if score $pr dke.f1 matches 23 run scoreboard players set $pu23 dke.f1 1
-execute if score $pr dke.f1 matches 24 run scoreboard players set $pu24 dke.f1 1
 execute if score $pr dke.f1 matches 25 run scoreboard players set $pu25 dke.f1 1

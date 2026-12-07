@@ -24,7 +24,6 @@ scoreboard players set $qu24 dke.f1 0
 scoreboard players set $qu25 dke.f1 0
 scoreboard players set $qu26 dke.f1 0
 scoreboard players set $qu27 dke.f1 0
-scoreboard players set $qu28 dke.f1 0
 scoreboard players set $qu29 dke.f1 0
 scoreboard players set $qu30 dke.f1 0
 scoreboard players set $qu31 dke.f1 0

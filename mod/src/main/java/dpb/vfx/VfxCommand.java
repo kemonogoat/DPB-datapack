@@ -43,10 +43,10 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *     fuego de Set of Fools); mandarlo cada segundo con vida algo mayor lo mantiene encendido y al dejar de mandarlo se apaga
  * /dpbvfx spin <entidades> <disk|wheel|tornado|tornado_warn> <radio> <color> <vida>   (DPB 1.0) aro brillante que gira con la entidad, estelas y
  *     chispas; tornado = embudo de cintas que giran, escombros y polvo (radio = el de captura); tornado_warn = aviso en el suelo
- * /dpbvfx hazard <entidades> <color> <vida>   (DPB 1.0) haz pixelado de datos que sube, estelas cortas y llamas de 2 bloques
  * /dpbvfx lightbeam <entidades> <color> <ancho> <abajo> <arriba> <vida>   (DPB 1.0) haz de luz que sigue a la entidad, sacude la camara cerca
  * /dpbvfx auraboost <dragon> <ticks>   (DPB 1.0) intensifica el aura del dragon un momento (picados fuertes)
  * /dpbvfx laser <entidad> <pos> <color> <ancho> <vida>   (DPB 1.0) laser desde la entidad; el final persigue el punto con retraso
+ * /dpbvfx sigil <pos> <color> <radio> <vida>   (DPB 1.0) inscripcion pixelada en el suelo con resplandor (aparicion de los mobs de la raid)
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
@@ -184,6 +184,7 @@ public final class VfxCommand {
             })))))))
             .then(simple("flash", VfxPayload.FLASH))
             .then(simple("ring", VfxPayload.RING))
+            .then(simple("sigil", VfxPayload.SIGIL))
             .then(Commands.literal("smoke").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("count").then(i("life").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.SMOKE, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"),
@@ -228,13 +229,6 @@ public final class VfxCommand {
                         SpinTracker.put(t, mode, FloatArgumentType.getFloat(c, "radius"), col(c), IntegerArgumentType.getInteger(c, "life"));
                     return 1;
                 })))))))
-            // haz pixelado de los rayos de Chaos Prison pegado a la entidad (item_display): columna de pixeles, estelas y llamas cortas
-            .then(Commands.literal("hazard").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(i("life").executes(c -> {
-                for (Entity t : EntityArgument.getEntities(c, "targets"))
-                    PacketDistributor.sendToPlayersNear((ServerLevel) t.level(), null, t.getX(), t.getY(), t.getZ(), 200, new VfxPayload(VfxPayload.HAZARD, t.getId(), 0, 0, 0,
-                            0, 0, 0, col(c), 0f, IntegerArgumentType.getInteger(c, "life"), 0, 0));
-                return 1;
-            })))))
             // destello del aura del dragon (picados fuertes)
             .then(Commands.literal("auraboost").then(Commands.argument("targets", EntityArgument.entities()).then(i("ticks").executes(c -> {
                 int n = 0;
@@ -259,13 +253,7 @@ public final class VfxCommand {
             })))))
             // Ender Grid: red de lineas cada 5 bloques (desfase o1/o2, variante 1 = girada 45) quieta arriba "hold" ticks y cayendo "fall"
             .then(Commands.literal("grid").then(Commands.argument("offset", Vec3Argument.vec3(false)).then(f("floor").then(i("variant").then(i("hold").then(i("fall")
-                .then(color().executes(c -> {
-                    Vec3 o = Vec3Argument.getVec3(c, "offset");
-                    int hold = IntegerArgumentType.getInteger(c, "hold"), fall = IntegerArgumentType.getInteger(c, "fall");
-                    PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.GRID, 0, o.x, o.y, o.z, 0, FloatArgumentType.getFloat(c, "floor"), 0,
-                            col(c), hold, hold + fall, IntegerArgumentType.getInteger(c, "variant"), 0, fall, ""));
-                    return 1;
-                }))))))))
+                .then(color().executes(c -> grid(c, false)).then(i("last").executes(c -> grid(c, IntegerArgumentType.getInteger(c, "last") == 1))))))))))
             // temblor de camara para todos los del End: fade = fuerte y se calma, ramp = crece hasta el final, quake = lento y largo
             .then(Commands.literal("shake").then(f("amp").then(i("ticks").then(Commands.argument("mode", StringArgumentType.word())
                 .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"fade", "ramp", "quake"}, b)).executes(c -> {
@@ -319,6 +307,15 @@ public final class VfxCommand {
         } catch (NumberFormatException e) {
             throw BAD_COLOR.create();
         }
+    }
+
+    /** Oleada de ENDER GRID; last = la ultima del ataque (su huella dura el doble). */
+    private static int grid(CommandContext<CommandSourceStack> c, boolean last) throws CommandSyntaxException {
+        Vec3 o = Vec3Argument.getVec3(c, "offset");
+        int hold = IntegerArgumentType.getInteger(c, "hold"), fall = IntegerArgumentType.getInteger(c, "fall");
+        PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new VfxPayload(VfxPayload.GRID, 0, o.x, o.y, o.z, 0, FloatArgumentType.getFloat(c, "floor"), 0,
+                col(c), hold, hold + fall, IntegerArgumentType.getInteger(c, "variant"), last ? 1 : 0, fall, ""));
+        return 1;
     }
 
     private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {
