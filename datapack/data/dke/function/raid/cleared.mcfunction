@@ -1,6 +1,5 @@
 # Oleada superada: siguiente (10 s) o victoria
 # v273: aviso de oleada terminada (oleada 1/7 ... 7/7)
-tellraw @a[predicate=dke:dragon_lair] [{"text":"Oleada ","color":"gold","bold":true},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7 superada","color":"gold","bold":true}]
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] times 5 40 10
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] subtitle {"text":"superada","color":"gray"}
 execute if score $rw dke.raid matches ..6 run title @a[predicate=dke:dragon_lair] title [{"text":"Oleada ","color":"gold"},{"score":{"name":"$rw","objective":"dke.raid"}},{"text":"/7","color":"gold"}]

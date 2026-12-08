@@ -29,7 +29,5 @@ execute if score $cqt dke.f1 matches 24 run scoreboard players set $ti dke.f1 29
 execute if score $cqt dke.f1 matches 25 run scoreboard players set $ti dke.f1 29
 execute if score $cqt dke.f1 matches 26 run scoreboard players set $ti dke.f1 30
 execute if score $cqt dke.f1 matches 27 run scoreboard players set $ti dke.f1 31
-tellraw @a [{"text":"[Prueba] ","color":"gold"},{"text":"Torre t","color":"yellow"},{"score":{"name":"$ti","objective":"dke.f1"},"color":"yellow"}]
 scoreboard players add $cqt dke.f1 1
-execute if score $cqt dke.f1 matches 28.. run tellraw @a {"text":"[Prueba] Fin de la lista (Torre t31)","color":"gold"}
 execute if score $cqt dke.f1 matches 28.. run scoreboard players set $cqt dke.f1 0

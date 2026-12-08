@@ -21,3 +21,8 @@ tag @e[type=minecraft:marker,tag=dke.ds.new] remove dke.ds.new
 scoreboard players set $pf dke.ds 0
 # v202: sonido del laser: 7 s con fade out (el original dura 9,2 s)
 execute as @n[type=minecraft:marker,tag=dke.ds.top] at @s run playsound dke:deathstrike.laser hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1 1
+# DPB mod 1.0.8: disparo: golpe enorme (sonic boom, trueno, explosion) desde el dragon
+execute as @n[type=minecraft:marker,tag=dke.ds.top] at @s run playsound minecraft:entity.warden.sonic_boom hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.6
+execute as @n[type=minecraft:marker,tag=dke.ds.top] at @s run playsound minecraft:entity.lightning_bolt.thunder hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.7
+execute as @n[type=minecraft:marker,tag=dke.ds.top] at @s run playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.5
+execute as @n[type=minecraft:marker,tag=dke.ds.top] at @s run dpbvfx flash ~ ~-1 ~ ff1f5a 10 8

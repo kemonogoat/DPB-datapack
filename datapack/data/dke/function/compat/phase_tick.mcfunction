@@ -52,7 +52,11 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.hold,tag=!trueEnding_mirrordra
 # v362: Set of Fools ($p1s 1..3): anillo de fuego morado entre las torres y limite de altura de los ghasts (150)
 # DPB mod 1.0: el anillo solo arde mientras dura la raid ($rd 1)
 execute if score $p1s dke.compat matches 1..3 if score $rd dke.raid matches 1 run function dke:ring/tick
-execute unless score $rd dke.raid matches 1 run kill @e[type=minecraft:marker,tag=dke.ring]
+# DPB mod 1.0.8: el mismo anillo de fuego de la raid vuelve en Ender Dragon Prime (fase 3) / ejecutor: servidor / forzar: /dpb skip prime
+scoreboard players set #rgp dke.compat 0
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] run scoreboard players set #rgp dke.compat 1
+execute if score #rgp dke.compat matches 1 unless score $rd dke.raid matches 1 run function dke:ring/tick
+execute unless score $rd dke.raid matches 1 unless score #rgp dke.compat matches 1 run kill @e[type=minecraft:marker,tag=dke.ring]
 # Ultimate v172: fuera de Set of Fools no quedan rafagas de viento / ejecutor: servidor / forzar: automatico
 execute unless score $p1s dke.compat matches 1..3 run kill @e[type=minecraft:marker,tag=dke.rwg]
 execute if score $p1s dke.compat matches 1..3 in minecraft:the_end as @e[type=minecraft:ghast,y=150,dy=600] at @s run tp @s ~ 148 ~

@@ -4,4 +4,3 @@
 scoreboard players set $cqt dke.f1 1
 function dke:f1/tower_end
 scoreboard players set $tc dke.f1 20
-tellraw @a {"text":"[Prueba] Ataques de torre t1..t31 en orden","color":"gold"}

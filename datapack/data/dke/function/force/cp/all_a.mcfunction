@@ -3,4 +3,3 @@
 scoreboard players set $cqa dke.f1 1
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:f1/atk_end
 scoreboard players set $c dke.f1 20
-tellraw @a {"text":"[Prueba] Ataques del dragon a1..a25 en orden","color":"gold"}

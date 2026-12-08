@@ -94,7 +94,10 @@ public final class Garden {
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
-        ringLava = mode == Mode.BARREN;   // 1.0.6: lava solo desde la Chaos Prison (barren); jardin, reset y raid: ladrillo
+        // 1.0.6: lava solo desde la Chaos Prison (barren); jardin y reset: ladrillo. 1.0.8: las grietas (DAMAGE) dejan el anillo como
+        // estaba (la raid antes de Chaos Prison: ladrillo; las grietas antes de Prime: lava)
+        if (mode == Mode.DAMAGE) ringLava = end.getBlockState(new BlockPos(Mth.floor(CenterSpike.RIM + 0.9), IslandLayout.CENTER_Y, 0)).is(DpbBlocks.PURPLE_LAVA.get());
+        else ringLava = mode == Mode.BARREN;
         lavaRing(end);   // 1.0.2i (1.0.6: siempre, en todos los modos: el anillo junto a la fuente nunca queda vacio)
         if (mode == Mode.BARREN || (mode == Mode.DAMAGE && level >= 3)) {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
@@ -118,7 +121,7 @@ public final class Garden {
         int py = IslandLayout.CENTER_Y;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         BlockState top = ringLava ? DpbBlocks.PURPLE_LAVA.get().defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState();
-        BlockState brick = Blocks.END_STONE_BRICKS.defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+        BlockState air = Blocks.AIR.defaultBlockState();
         for (int dx = -12; dx <= 12; dx++) for (int dz = -12; dz <= 12; dz++) {
             double d = Math.sqrt(dx * dx + dz * dz);
             if (d <= CenterSpike.RIM || d > CenterSpike.RIM + 3.6) continue;
@@ -131,10 +134,11 @@ public final class Garden {
                 if (!l.getBlockState(p.set(dx, py - 1, dz)).is(Blocks.BEDROCK))
                     l.setBlock(p, ringLava ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.END_STONE.defaultBlockState(), 2);
             } else {
-                // escalon de fuera: huecos a la altura del suelo -> ladrillo (sin tapar lava de las grietas)
+                // escalon de fuera: huecos a la altura del suelo -> end stone (1.0.8: sin ladrillos sueltos; los que dejo la 1.0.7 se quitan)
                 for (int y = py - 2; y <= py; y++) {
                     BlockState st = l.getBlockState(p.set(dx, y, dz));
-                    if ((st.isAir() || IslandLayout.isSoft(st)) && st.getFluidState().isEmpty()) l.setBlock(p, y == py ? brick : Blocks.END_STONE.defaultBlockState(), 2);
+                    if (((st.isAir() || IslandLayout.isSoft(st)) && st.getFluidState().isEmpty()) || st.is(Blocks.END_STONE_BRICKS))
+                        l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
                 }
             }
         }

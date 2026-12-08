@@ -26,7 +26,5 @@ execute if score $cqa dke.f1 matches 21 run scoreboard players set $i dke.f1 22
 execute if score $cqa dke.f1 matches 22 run scoreboard players set $i dke.f1 23
 execute if score $cqa dke.f1 matches 23 run scoreboard players set $i dke.f1 25
 execute if score $cqa dke.f1 matches 24 run scoreboard players set $i dke.f1 25
-tellraw @a [{"text":"[Prueba] ","color":"gold"},{"text":"Dragon a","color":"yellow"},{"score":{"name":"$i","objective":"dke.f1"},"color":"yellow"}]
 scoreboard players add $cqa dke.f1 1
-execute if score $cqa dke.f1 matches 25.. run tellraw @a {"text":"[Prueba] Fin de la lista (Dragon a25)","color":"gold"}
 execute if score $cqa dke.f1 matches 25.. run scoreboard players set $cqa dke.f1 0

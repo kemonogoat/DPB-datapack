@@ -1,4 +1,3 @@
-execute if data storage vanilla_refresh_config:config config{load_message:1} run tellraw @a [{"translate": "Successfully loaded ","color": "gray"},{"translate": "True Ending v1.1.4c","color": "green"}]
 
 data modify storage true_ending:storage version set value "1.1.4c"
 

@@ -1,5 +1,4 @@
-execute unless score $hcb dke.hc matches 2..3 run particle explosion ~ ~0.5 ~ 1 0.3 1 0 2 force @a[distance=..200]
-execute unless score $hcb dke.hc matches 2..3 run particle end_rod ~ ~1 ~ 0.5 1.5 0.5 0.1 6 force @a[distance=..200]
-# Ultimate v119: explosion con anillo de color (radio 4,5) y humo de colores. Forzar: /function dke:force/ghastmine
-execute unless score $hcb dke.hc matches 2..3 positioned over motion_blocking run function dke:gm/impact_fx
+# DPB mod 1.0.8: el impacto lo dibuja el mod (laser violeta: destello, anillos y trozos pixelados); aqui solo el dano de area
+# y un chisporroteo. Ejecutor: punto de impacto. Forzar: /function dke:force/ghastmine
+execute if predicate dke:chance40 run playsound minecraft:block.fire.extinguish hostile @a[distance=..40] ~ ~ ~ 1 0.6
 execute positioned ~ ~-1 ~ as @a[gamemode=!spectator,distance=..4.5] at @s run function dke:gm/hit

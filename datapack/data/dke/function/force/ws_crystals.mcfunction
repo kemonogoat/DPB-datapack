@@ -4,4 +4,3 @@ execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off
 execute as @e[type=minecraft:end_crystal,tag=dke.p1c] at @s run particle minecraft:explosion_emitter ~ ~ ~ 0 0 0 0 1 force @a[distance=..160]
 execute as @e[type=minecraft:end_crystal,tag=dke.p1c] at @s run playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 0.8 0.3
 kill @e[type=minecraft:end_crystal,tag=dke.p1c]
-tellraw @s {"text":"Cristales rotos: empieza el final de Set of Fools","color":"light_purple"}

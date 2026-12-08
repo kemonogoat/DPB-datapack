@@ -313,7 +313,7 @@ public final class Pillars {
         for (int ring : rings) {
             for (int i = 0; i < IslandLayout.PILLARS; i++) {
                 double a = 2.0 * (-Math.PI + (Math.PI / 10) * i);
-                clearAround(end, Mth.floor(ring * Math.cos(a)), Mth.floor(ring * Math.sin(a)), ring == IslandLayout.PILLAR_RING ? 10 : 9);
+                clearAround(end, Mth.floor(ring * Math.cos(a)), Mth.floor(ring * Math.sin(a)), ring == IslandLayout.PILLAR_RING ? 20 : 9);   // 1.0.8: 20 (antes 10): los pedazos que el destrozo deja flotando hasta ~16 bloques tambien se van
             }
         }
         for (EndCrystal c : end.getEntitiesOfClass(EndCrystal.class, new AABB(-100, -64, -100, 100, 320, 100))) c.discard();

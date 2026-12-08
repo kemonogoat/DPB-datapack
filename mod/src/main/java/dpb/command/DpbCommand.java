@@ -98,6 +98,26 @@ public final class DpbCommand {
                                                 dpb.island.TempBlocks.put(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"),
                                                         net.minecraft.commands.arguments.blocks.BlockStateArgument.getBlock(c, "block").getState(),
                                                         IntegerArgumentType.getInteger(c, "ticks")) ? 1 : 0)))))
+                // DPB mod 1.0.8: /dpbhook pillarhit <radio> <dano>: pilar de luz en la posicion del ejecutor: quien este dentro (columna)
+                // recibe el dano y sale despedido hacia fuera del pilar, como los pilares de The Final Roar
+                .then(Commands.literal("pillarhit").then(Commands.argument("radius", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.2f, 8f))
+                        .then(Commands.argument("damage", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0f, 100f)).executes(c -> {
+                            var lv = c.getSource().getLevel();
+                            var at = c.getSource().getPosition();
+                            float r = com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "radius"), dmg = com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "damage");
+                            int n = 0;
+                            for (net.minecraft.server.level.ServerPlayer p : lv.players()) {
+                                if (p.isSpectator() || p.isCreative() || p.invulnerableTime > 0) continue;
+                                double dx = p.getX() - at.x, dz = p.getZ() - at.z, dl = Math.sqrt(dx * dx + dz * dz);
+                                if (dl > r) continue;
+                                if (!p.hurt(lv.damageSources().magic(), dmg)) continue;
+                                if (dl < 0.05) { dx = p.getX(); dz = p.getZ(); dl = Math.max(0.05, Math.sqrt(dx * dx + dz * dz)); }
+                                p.setDeltaMovement(dx / dl * 1.5, 0.5, dz / dl * 1.5);
+                                p.hurtMarked = true;
+                                n++;
+                            }
+                            return n;
+                        }))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {
