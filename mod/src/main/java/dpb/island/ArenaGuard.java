@@ -45,6 +45,40 @@ public final class ArenaGuard {
         NeoForge.EVENT_BUS.addListener(ArenaGuard::onPlace);
         NeoForge.EVENT_BUS.addListener(ArenaGuard::onGrief);
         NeoForge.EVENT_BUS.addListener(ArenaGuard::onExplosion);
+        NeoForge.EVENT_BUS.addListener(ArenaGuard::onSpawn);   // 1.0.5
+    }
+
+    /** 1.0.5: hay pelea (dragon, invocacion o Set of Fools): solo entonces puede haber mobs hostiles en la isla principal. */
+    private static boolean fight(ServerLevel end) {
+        return !end.getDragons().isEmpty() || dpb.core.Scores.get(end.getServer(), "$si", "dke.si", 0) > 0
+                || dpb.core.Scores.get(end.getServer(), "$p1s", "dke.compat", 0) > 0;
+    }
+
+    /** 1.0.5: mob hostil o enderman de la naturaleza (sin etiquetas del datapack ni nombre). */
+    private static boolean wildHostile(net.minecraft.world.entity.Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.monster.Enemy) && !(e instanceof net.minecraft.world.entity.monster.EnderMan)) return false;
+        if (e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || e.hasCustomName()) return false;
+        for (String t : e.getTags()) if (t.startsWith("dke") || t.startsWith("trueEnding") || t.startsWith("bl_") || t.startsWith("tl_")) return false;
+        return true;
+    }
+
+    /** 1.0.5: sin pelea no aparecen mobs hostiles ni endermans en la isla principal (el resto del End, normal). */
+    private static void onSpawn(net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent e) {
+        if (!(e.getLevel().getLevel() instanceof ServerLevel end) || end.dimension() != Level.END) return;
+        var t = e.getSpawnType();
+        if (t != net.minecraft.world.entity.MobSpawnType.NATURAL && t != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) return;
+        if (!within(e.getX(), e.getZ(), ARENA_R) || !wildHostile(e.getEntity()) || fight(end)) return;
+        e.setSpawnCancelled(true);
+    }
+
+    /** 1.0.5: cada segundo, sin pelea, los mobs hostiles y endermans que queden en la isla principal se van (nube de portal). */
+    private static void clearHostiles(ServerLevel end) {
+        if (fight(end)) return;
+        for (var en : end.getEntities((net.minecraft.world.entity.Entity) null, new net.minecraft.world.phys.AABB(-ARENA_R, -64, -ARENA_R, ARENA_R, 320, ARENA_R), ArenaGuard::wildHostile)) {
+            if (!within(en.getX(), en.getZ(), ARENA_R)) continue;
+            end.sendParticles(ParticleTypes.REVERSE_PORTAL, en.getX(), en.getY() + 1, en.getZ(), 20, .4, .8, .4, .1);
+            en.discard();
+        }
     }
 
     private static boolean inEnd(LevelAccessor l) {
@@ -93,6 +127,7 @@ public final class ArenaGuard {
 
     /** Cada segundo (DragonPrimeBattle): quita lo que lleva 30 s puesto, si sigue ahi. */
     public static void tick(ServerLevel end) {
+        clearHostiles(end);   // 1.0.5
         if (PLACED.isEmpty()) return;
         long now = end.getGameTime();
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();

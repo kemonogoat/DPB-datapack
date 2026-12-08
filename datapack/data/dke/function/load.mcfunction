@@ -528,6 +528,8 @@ team modify dke_cr_fire color yellow
 team add dke_cr_ice
 team modify dke_cr_ice color aqua
 scoreboard players set $4 dke.cr 4
+# DPB mod 1.0.5: constante 8 (onda de los corazones de LIFE STEAL, cr/ls_wave)
+scoreboard players set $8 dke.cr 8
 team add dke_cr_sound
 team modify dke_cr_sound color white
 scoreboard objectives add dke.crhit dummy

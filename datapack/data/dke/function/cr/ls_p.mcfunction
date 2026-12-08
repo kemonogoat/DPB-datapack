@@ -6,5 +6,6 @@ execute unless entity @e[type=minecraft:blaze,tag=dke.ls.b,limit=1] run return r
 execute if score @s dke.lst matches 200.. run return run function dke:cr/ls_arr
 execute if entity @e[type=minecraft:blaze,tag=dke.ls.b,distance=..2.2,limit=1] run return run function dke:cr/ls_arr
 execute facing entity @e[type=minecraft:blaze,tag=dke.ls.b,limit=1] eyes run tp @s ^ ^ ^1.5
-function dke:dv/c {c:"sprite ~ ~ ~ ls_heart ff3355 1 0.85 0.5 7 face"}
-execute if score @s dke.lst matches 1.. if predicate dke:chance40 run function dke:dv/c {c:"sparks ~ ~ ~ ff6680 2 0.08 10"}
+# DPB mod 1.0.5: el corazon sube y baja en onda (ls_wave) en vez de ir recto
+function dke:cr/ls_wave
+

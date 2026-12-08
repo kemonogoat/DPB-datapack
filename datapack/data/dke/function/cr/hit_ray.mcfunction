@@ -19,5 +19,7 @@ execute if score $cv dke.cr matches 1 run damage @s 4 minecraft:player_attack
 execute if score $cv dke.cr matches 1 run effect give @s minecraft:hunger 2 2 true
 execute if score $cv dke.cr matches 1 run playsound minecraft:block.glass.break hostile @a[distance=..48] ~ ~1 ~ 0.35 1
 execute if score $cv dke.cr matches 1 run function dke:dv/c {c:"sparks ~ ~1 ~ dff4ff 18 0.4 18"}
+# DPB mod 1.0.5: impacto pixelado SPLIT WAVE (media luna azul) del hielo
+execute if score $cv dke.cr matches 1 positioned ~ ~0.9 ~ positioned ^ ^ ^-0.8 run function dke:dv/c {c:"phit ~ ~ ~ 2 1"}
 execute if score $cv dke.cr matches 1 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"flash ~ ~ ~ 8fd8ff 2.2 7"}
 execute if score $cv dke.cr matches 1 positioned ~ ~0.9 ~ positioned ^ ^ ^-1.2 run function dke:dv/c {c:"sprite ~ ~ ~ snowflake 4aa8ff 8 1.2 3 14 dir"}

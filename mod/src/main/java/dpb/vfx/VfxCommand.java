@@ -99,7 +99,8 @@ public final class VfxCommand {
             .then(Commands.literal("groundring").then(Commands.argument("targets", EntityArgument.entities()).then(color().then(f("radius").then(i("life").executes(c -> {
                 int n = 0;
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {
-                    send(c, e.position(), new VfxPayload(VfxPayload.GROUNDRING, e.getId(), 0, 0, 0, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "radius"),
+                    // 1.0.5: con la posicion: los marcadores no existen en el cliente y su anillo no se veia nunca
+                    send(c, e.position(), new VfxPayload(VfxPayload.GROUNDRING, e.getId(), e.getX(), e.getY(), e.getZ(), 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "radius"),
                             IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
                     n++;
                 }
@@ -145,11 +146,32 @@ public final class VfxCommand {
                 return send(c, p, new VfxPayload(VfxPayload.MUZZLE, 0, p.x, p.y, p.z, dv.x, dv.y, dv.z, col(c),
                         FloatArgumentType.getFloat(c, "size"), IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
             }))))))
-            .then(Commands.literal("comet").then(Commands.argument("targets", EntityArgument.entities()).then(f("size").executes(c -> {
+            // DPB mod 1.0.5: [color] opcional: con un color distinto del naranja la bola de fuego es morada (Bilinear/Trilinear)
+            .then(Commands.literal("comet").then(Commands.argument("targets", EntityArgument.entities()).then(f("size").executes(c -> comet(c, 0xFF8A1A))
+                .then(color().executes(c -> comet(c, col(c)))))))
+            // DPB mod 1.0.5: proyectiles pixelados de los blazes (estilo 0 fuego, 1 azul, 2 media luna, 3 rosa, 4 brasa) y su impacto
+            .then(Commands.literal("pshot").then(Commands.argument("targets", EntityArgument.entities()).then(i("style").then(f("size").executes(c -> {
                 int n = 0;
                 for (Entity e : EntityArgument.getEntities(c, "targets")) {
-                    send(c, e.position(), new VfxPayload(VfxPayload.COMET, e.getId(), 0, 0, 0, 0, 0, 0, 0xFF8A1A,
-                            FloatArgumentType.getFloat(c, "size"), 7, 0, 0), true);
+                    // los marcadores no existen en el cliente: van con su posicion y se refrescan cada tick (vida 3)
+                    boolean mk = e instanceof net.minecraft.world.entity.Marker;
+                    send(c, e.position(), new VfxPayload(VfxPayload.PSHOT, e.getId(), e.getX(), e.getY(), e.getZ(), 0, 0, 0, IntegerArgumentType.getInteger(c, "style"),
+                            FloatArgumentType.getFloat(c, "size"), mk ? 3 : 1200, 0, 0), true);
+                    n++;
+                }
+                return n;
+            })))))
+            .then(Commands.literal("phit").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(i("style").then(f("size").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.PHIT, 0, p.x, p.y, p.z, 0, 0, 0, IntegerArgumentType.getInteger(c, "style"),
+                        FloatArgumentType.getFloat(c, "size"), 1, 0, 0), false);
+            })))))
+            // DPB mod 1.0.5: borde rojo que late en la pantalla de los jugadores elegidos (robo de vida)
+            .then(Commands.literal("drain").then(Commands.argument("targets", EntityArgument.players()).then(i("life").executes(c -> {
+                int n = 0;
+                for (net.minecraft.server.level.ServerPlayer pl : EntityArgument.getPlayers(c, "targets")) {
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(pl, new VfxPayload(VfxPayload.DRAIN, 0, 0, 0, 0, 0, 0, 0, 0xFF1A1A,
+                            1f, IntegerArgumentType.getInteger(c, "life"), 0, 0));
                     n++;
                 }
                 return n;
@@ -427,6 +449,17 @@ public final class VfxCommand {
         if (dmg > 0 && r >= 14) dpb.ai.dragon.DiveWave.start(p, dmg);
         return send(c, p, new VfxPayload(VfxPayload.DIVEWAVE, 0, p.x, p.y, p.z, 0, 0, 0, col(c),
                 r, IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
+    }
+
+    /** 1.0.5: /dpbvfx comet <entidades> <tam> [color]: bola de fuego con cola corta del ancho del proyectil. */
+    private static int comet(CommandContext<CommandSourceStack> c, int color) throws CommandSyntaxException {
+        int n = 0;
+        for (Entity e : EntityArgument.getEntities(c, "targets")) {
+            send(c, e.position(), new VfxPayload(VfxPayload.COMET, e.getId(), 0, 0, 0, 0, 0, 0, color,
+                    FloatArgumentType.getFloat(c, "size"), 7, 0, 0), true);
+            n++;
+        }
+        return n;
     }
 
     private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {

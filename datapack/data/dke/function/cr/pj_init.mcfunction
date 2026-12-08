@@ -9,6 +9,7 @@ scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.
 scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.pjn] dke.cpk = $hk dke.cr
 execute as @e[type=minecraft:item_display,tag=dke.cr.pjn] at @s positioned ~ ~-0.9 ~ facing entity @p[gamemode=!spectator,distance=..49] feet run tp @s ~ ~0.9 ~ ~ ~
 execute if score $sp dke.cr matches 1 as @e[type=minecraft:item_display,tag=dke.cr.pjn] at @s run function dke:cr/sn_dev
-execute as @e[type=minecraft:item_display,tag=dke.cr.pjn,scores={dke.cpt=3}] run function dke:dv/c {c:"comet @s 0.45"}
+# DPB mod 1.0.5: BLAST (naranja) = proyectil pixelado FIRE BLAST (estilo 0) / forzar: /function dke:force/crystal_raid_mob_v {v:3}
+execute as @e[type=minecraft:item_display,tag=dke.cr.pjn,scores={dke.cpt=3}] run function dke:dv/c {c:"pshot @s 0 0.85"}
 execute as @e[type=minecraft:item_display,tag=dke.cr.pjn,scores={dke.cpt=4}] run function dke:dv/c {c:"sonic @s 0.3"}
 tag @e[type=minecraft:item_display,tag=dke.cr.pjn] remove dke.cr.pjn

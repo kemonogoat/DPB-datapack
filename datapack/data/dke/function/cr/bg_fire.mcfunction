@@ -4,6 +4,8 @@ scoreboard players set $bgn dke.cr 0
 execute at @s run function dke:cr/body
 execute positioned ~ ~1.3 ~ run function dke:dv/c {c:"beamto ~ ~ ~ @e[type=minecraft:marker,tag=dke.cr.t,limit=1] ffffff 0.9 12"}
 execute at @s run function dke:dv/c {c:"flash ~ ~1 ~ ffffff 3 8"}
+# DPB mod 1.0.5: impacto pixelado BLUE SWIFT donde da el rayo / forzar: /function dke:force/crystal_raid_mob_v {v:5}
+execute at @e[type=minecraft:marker,tag=dke.cr.t,limit=1] run function dke:dv/c {c:"phit ~ ~ ~ 1 1.2"}
 execute if score @s dke.cgc matches 5.. if score @s dke.cgc matches ..5 run damage @s 10 dke:guardian_hit
 execute if score @s dke.cgc matches 6.. if score @s dke.cgc matches ..6 run damage @s 12 dke:guardian_hit
 execute if score @s dke.cgc matches 7.. if score @s dke.cgc matches ..7 run damage @s 14 dke:guardian_hit

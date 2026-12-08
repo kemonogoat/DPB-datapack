@@ -1,5 +1,7 @@
 # Ultimate v228: explosion de BLAST en el punto: efecto del mod + sonido + dano por franjas (sin romper bloques) / ejecutor: jugador (posicion = centro de la explosion) / forzar: /function dke:force/crystal_raid_mob_v {v:3} y recibir 5 impactos
+# DPB mod 1.0.5: + explosion pixelada FIRE BLAST
 function dke:dv/c {c:"blastwave ~ ~ ~ 2.6"}
+function dke:dv/c {c:"phit ~ ~0.8 ~ 0 1.6"}
 playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 4 1
 execute as @a[distance=..0.5,gamemode=!spectator] run damage @s 40 dke:blast_boom
 execute as @a[distance=0.501..1,gamemode=!spectator] run damage @s 35 dke:blast_boom

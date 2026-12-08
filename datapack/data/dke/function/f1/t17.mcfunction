@@ -20,3 +20,5 @@ execute if score $tt dke.f1 matches 241..280 run function dke:f1/t17_mark
 execute if score $tt dke.f1 matches 281..299 run function dke:f1/t1_hold
 execute if score $tt dke.f1 matches 300 run function dke:f1/t17_fire
 execute if score $tt dke.f1 matches 302.. run function dke:f1/tower_end
+# DPB mod 1.0.5: anillo color warden en el suelo donde va a salir el sonic boom hacia arriba (marca y espera) / ejecutor: cristal / forzar: /function dke:force/cp/t17
+execute at @e[type=minecraft:marker,tag=dke.f1mark,limit=1] positioned over motion_blocking run dpbvfx groundring @e[type=minecraft:marker,tag=dke.f1mark,limit=1] 1fc8c0 2 3

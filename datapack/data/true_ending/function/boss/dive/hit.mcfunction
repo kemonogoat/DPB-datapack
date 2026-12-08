@@ -15,7 +15,7 @@ execute if score pearlbreaking trueEnding_settings matches 1 positioned ~ ~ ~ as
 
 particle dragon_breath ~ ~.5 ~ 6 .2 6 .2 60 force @a[distance=..64]
 # DPB mod 1.0.4: la onda de todos los dives es la del mod: recorre toda la isla y lleva el dano (16, una vez por jugador; se esquiva saltando: dpb.ai.dragon.DiveWave); sin las ondas de particulas vertical y horizontal / ejecutor: dragon en el impacto / forzar: /function dke:force/dive_combo
-execute positioned over motion_blocking run dpbvfx divewave ~ ~ ~ d45cff 16 30 16
+execute positioned over motion_blocking unless block ~ ~-1 ~ #minecraft:air run dpbvfx divewave ~ ~ ~ d45cff 16 30 16
 
 # v189: SUPER DIVE
 execute if entity @s[tag=dke.sdv] run function dke:sdv/hit

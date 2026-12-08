@@ -1,5 +1,6 @@
 package dpb.vfx;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
@@ -80,13 +81,46 @@ public final class DeathBroadcast {
     }
 
     /**
+     * 1.0.5: al acabar la pelea cada jugador aparece en la arena, a 40 bloques de la fuente (en su lado), sobre el suelo:
+     * nunca dentro de la fuente ni junto al portal.
+     */
+    private static void release(ServerLevel end) {
+        for (ServerPlayer p : end.players()) {
+            if (p.isSpectator()) continue;
+            double a = Math.atan2(p.getZ(), p.getX());
+            if (p.getX() * p.getX() + p.getZ() * p.getZ() < 1) a = end.random.nextDouble() * Math.PI * 2;
+            BlockPos at = safeSpot(end, a, 40);
+            if (at == null) continue;
+            float yaw = (float) Math.toDegrees(Math.atan2(at.getX(), -at.getZ()));   // mirando a la fuente
+            p.fallDistance = 0;
+            p.setDeltaMovement(0, 0, 0);
+            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0f);
+        }
+    }
+
+    /** 1.0.5: primer sitio con suelo firme y 2 de aire encima a "r" bloques del centro, probando angulos alrededor de "a". */
+    public static BlockPos safeSpot(ServerLevel end, double a, double r) {
+        for (int k = 0; k < 24; k++) {
+            double aa = a + (k % 2 == 0 ? 1 : -1) * (k / 2) * Math.PI / 12;
+            int x = (int) Math.floor(Math.cos(aa) * r), z = (int) Math.floor(Math.sin(aa) * r);
+            int y = end.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (y <= end.getMinBuildHeight() + 1 || y > 120) continue;
+            BlockPos fl = new BlockPos(x, y - 1, z);
+            var st = end.getBlockState(fl);
+            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.PURPLE_LAVA.get())) continue;
+            return new BlockPos(x, y, z);
+        }
+        return null;
+    }
+
+    /**
      * 1.0.3: mientras dura la muerte cada jugador queda clavado en su sitio del anillo de 25 bloques (si se mueve, cae o le
      * empujan, vuelve al instante; puede mirar alrededor); asi al irse la pantalla blanca nadie esta cerca del portal.
      * Un jugador que llegue tarde se pone en el anillo por su lado.
      */
     private static void hold(ServerLevel end) {
         if (holdUntil < 0) return;
-        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); return; }
+        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); release(end); return; }
         for (ServerPlayer p : end.players()) {
             if (p.isSpectator()) continue;
             net.minecraft.world.phys.Vec3 at = SPOTS.get(p.getUUID());

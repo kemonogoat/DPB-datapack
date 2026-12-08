@@ -92,6 +92,28 @@ public final class ClientVfx {
         NeoForge.EVENT_BUS.addListener(ClientVfx::onTick);
         NeoForge.EVENT_BUS.addListener(ClientVfx::onCamera);
         NeoForge.EVENT_BUS.addListener(ClientVfx::onRender);
+        NeoForge.EVENT_BUS.addListener(ClientVfx::onGui);   // 1.0.5
+    }
+
+    /** 1.0.5: hasta que tick (del cliente) late el borde rojo del robo de vida. */
+    private static int drainLeft, drainAge;
+
+    /** 1.0.5: borde rojo que late (2 latidos por segundo, como un corazon) mientras te roban vida; se apaga en 10 ticks. */
+    private static void onGui(net.neoforged.neoforge.client.event.RenderGuiEvent.Post e) {
+        if (drainLeft <= 0) return;
+        float t = drainAge + e.getPartialTick().getGameTimeDeltaPartialTick(false);
+        float beat = (float) Math.pow(Math.abs(Mth.sin(t * (float) Math.PI / 10f)), 3);
+        float a = (0.25f + 0.45f * beat) * Math.min(1f, drainLeft / 10f) * Math.min(1f, drainAge / 6f);
+        var g = e.getGuiGraphics();
+        int w = g.guiWidth(), h = g.guiHeight(), b = Math.max(12, Math.min(w, h) / 7), n = 10;
+        for (int i = 0; i < n; i++) {   // franjas de fuera (opacas) a dentro (transparentes)
+            int al = (int) (a * 255 * Math.pow(1 - i / (float) n, 2)), c = (al << 24) | 0xC00010;
+            int x0 = b * i / n, x1 = b * (i + 1) / n;
+            g.fill(x0, x0, w - x0, x1, c);                 // arriba
+            g.fill(x0, h - x1, w - x0, h - x0, c);         // abajo
+            g.fill(x0, x1, x1, h - x1, c);                 // izquierda
+            g.fill(w - x1, x1, w - x0, h - x1, c);         // derecha
+        }
     }
 
     // ---------- datos ----------
@@ -112,7 +134,7 @@ public final class ClientVfx {
     private static final class FTrail { int ent, life, age; float size = 1; final java.util.ArrayDeque<double[]> pts = new java.util.ArrayDeque<>(); }
     private static final List<FTrail> FTRAILS = new ArrayList<>();
     /** 1.0.2h: pilares de luz que sustituyen a los beacons (siguen a su entidad; el servidor los renueva cada tick). */
-    private static final class LPillar { int ent, color, life, age; double lx, ly, lz, dx, dz; boolean has; Vec3 at, atO; }   // 1.0.2j: at = posicion del servidor (si la entidad no esta en el cliente)
+    private static final class LPillar { int ent, color, life, age, tot; double lx, ly, lz, dx, dz; boolean has; Vec3 at, atO; }   // 1.0.5: tot = ticks desde que aparecio (fade in)   // 1.0.2j: at = posicion del servidor (si la entidad no esta en el cliente)
     private static final List<LPillar> LPILLARS = new ArrayList<>();
     /** 1.0.2h: onda de impacto de los dives (suelo + anillo vertical), distinta de la del Final Roar. */
     private static final class DWave { double x, y, z, maxR; float r; boolean big; int color, age, life; final it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap gh = new it.unimi.dsi.fastutil.longs.Long2IntOpenHashMap(); }
@@ -156,7 +178,7 @@ public final class ClientVfx {
     private static final class Sigil { double x, y, z; float r; int color, life, age, seed; }
     private static final List<Sigil> SIGILS = new ArrayList<>();
     /** Ender Grid: una oleada a la vez */
-    private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; boolean last; }
+    private static final class Grid { double o1, o2, top, floor; int variant, hold, fall, color, age; boolean last; List<float[]> segs; }   // 1.0.5: segs = huella sobre el relieve (se calcula al empezar a caer)
     /** huellas de ENDER GRID en el suelo (una por oleada): fijas "hold" ticks y luego se apagan en "fade" */
     private static final class Print { List<float[]> segs; int color, hold, fade, age; }
     private static final List<Print> PRINTS = new ArrayList<>();
@@ -346,6 +368,9 @@ public final class ClientVfx {
                 sp.start = p.count(); sp.life = sp.age + p.life(); sp.rewind = (long) p.x2();
                 spiral = sp;
             }
+            case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
+            case VfxPayload.PHIT -> PixelShots.hit(p.x(), p.y(), p.z(), p.color(), p.size());                    // 1.0.5
+            case VfxPayload.DRAIN -> { if (drainLeft <= 0) drainAge = 0; drainLeft = Math.max(drainLeft, p.life()); }   // 1.0.5
             case VfxPayload.COMET -> {
                 TRAILS.removeIf(t -> t.ent == p.ent());
                 Trail t = new Trail();
@@ -356,7 +381,8 @@ public final class ClientVfx {
             case VfxPayload.FIRETRAIL -> {
                 FTrail ft = null;
                 for (FTrail o : FTRAILS) if (o.ent == p.ent()) ft = o;
-                if (ft == null) { if (FTRAILS.size() >= 16) return; ft = new FTrail(); ft.ent = p.ent(); FTRAILS.add(ft); }
+                if (ft == null) { if (FTRAILS.size() >= 96) return; ft = new FTrail();   // 1.0.5: antes 16: solo los primeros laseres tenian fuego
+                     ft.ent = p.ent(); FTRAILS.add(ft); }
                 ft.life = ft.age + Math.max(2, p.life()); ft.size = Math.max(0.5f, p.size());
             }
             case VfxPayload.FOG -> {   // 1.0.3: count 2 = cielo limpio (skyclear)
@@ -369,6 +395,8 @@ public final class ClientVfx {
                 VFigure vf = new VFigure();
                 vf.pts = pts; vf.x = p.x(); vf.y = p.y(); vf.z = p.z(); vf.yaw = (float) p.x2(); vf.pitch = (float) p.y2();
                 vf.life = Math.max(1, p.life()); vf.nf = p.count() != 0; vf.ground = p.tex().startsWith("ra") || p.tex().startsWith("cdrop");
+                vf.eye = p.tex().startsWith("ea");   // 1.0.5: el ojo de VIRTUE-H lleva anillos y lineas animados
+                if (vf.eye) for (int i = 0; i < pts.length; i += 7) if (pts[i] == 0) vf.rad = Math.max(vf.rad, (float) Math.sqrt(pts[i + 1] * pts[i + 1] + pts[i + 2] * pts[i + 2]));
                 String key = p.tex().replaceAll("_.*", "") + Math.round(p.x()) + "," + Math.round(p.z());
                 VFIGS.put(key, vf);
             }
@@ -403,6 +431,12 @@ public final class ClientVfx {
                 for (GRing o : GRINGS) if (o.ent == p.ent()) g = o;
                 if (g == null) { if (GRINGS.size() >= 24) return; g = new GRing(); g.ent = p.ent(); GRINGS.add(g); }
                 g.life = g.age + Math.max(2, p.life()); g.color = p.color(); g.r = p.size();
+                // 1.0.5: posicion del servidor (si la entidad no esta en el cliente, p. ej. un marcador)
+                if (p.x() != 0 || p.z() != 0) {
+                    if (g.y != Integer.MIN_VALUE && (Math.abs(g.x - p.x()) > 0.01 || Math.abs(g.z - p.z()) > 0.01)) g.gh.clear();
+                    g.x = p.x(); g.z = p.z();
+                    g.y = mc().level == null ? Integer.MIN_VALUE : mc().level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(g.x), Mth.floor(g.z));
+                }
             }
             case VfxPayload.AURA -> {
                 AURAS.removeIf(a -> a.ent == p.ent());
@@ -585,10 +619,14 @@ public final class ClientVfx {
     }
 
     // ---------- tick ----------
+    private static net.minecraft.client.multiplayer.ClientLevel lastLevel2;   // 1.0.5
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); FTRAILS.clear(); GRINGS.clear(); SIGILS.clear(); grid = null; PRINTS.clear(); cage = null; shakeLife = 0; bgShake = 0; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; groundRow = Integer.MIN_VALUE; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); PENDING.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
+        if (mc.level != lastLevel2) { PixelShots.clear(); drainLeft = 0; lastLevel2 = mc.level; }   // 1.0.5
         if (mc.level == null || mc.isPaused()) return;
+        if (drainLeft > 0) { drainLeft--; drainAge++; }   // 1.0.5
+        if (!PixelShots.empty()) PixelShots.tick(mc);    // 1.0.5
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
             Entity en = t.dead ? null : mc.level.getEntity(t.ent);
@@ -622,14 +660,14 @@ public final class ClientVfx {
                     Vec3 r = d.cross(ref).normalize(), u = r.cross(d).normalize();
                     if ((++t.tk & 1) == 0) {
                         Vec3 c = b.subtract(d.scale(t.orb * 7));   // 2.8.0: mas atras de la cola de la gota
-                        P q = add(2, c.x, c.y, c.z, 0x0A0808, t.orb * (1.8f + RND.nextFloat() * 0.9f), 24 + RND.nextInt(12));   // 2.7.0: x1.8
+                        P q = add(2, c.x, c.y, c.z, t.color == 0xFF8A1A ? 0x0A0808 : 0x1C0A2A, Math.min(t.orb, 1.2f) * (1.8f + RND.nextFloat() * 0.9f)   /* 1.0.5: humo con tope (bolas grandes) */, 24 + RND.nextInt(12));   // 2.7.0: x1.8
                         q.vx = 0; q.vy = 0.01; q.vz = 0; q.drag = 0.9f; q.spin = (RND.nextFloat() - 0.5f) * 0.05f; q.rot = RND.nextFloat() * 6.28f;
                     }
                     for (int i = 0; i < 2; i++) {
                         double a = RND.nextDouble() * Math.PI * 2, rr = t.orb * (0.7 + RND.nextDouble() * 0.9), back = RND.nextDouble() * sp;
                         Vec3 c = b.subtract(d.scale(back)).add(r.scale(Math.cos(a) * rr)).add(u.scale(Math.sin(a) * rr));
                         double ln = 0.4 + RND.nextDouble() * 0.6;
-                        P q = add(6, c.x, c.y, c.z, 0xFF9A2A, 0.05f, 6 + RND.nextInt(6));
+                        P q = add(6, c.x, c.y, c.z, t.color == 0xFF8A1A ? 0xFF9A2A : mix(t.color, 0xFFFFFF, 0.3f), 0.05f, 6 + RND.nextInt(6));   // 1.0.5: morado
                         q.ex = d.x * ln; q.ey = d.y * ln; q.ez = d.z * ln; q.drag = 1f;
                     }
                 }
@@ -650,7 +688,7 @@ public final class ClientVfx {
         DWAVES.removeIf(w -> { diveWaveTick(mc, w); return ++w.age > w.life; });
         GRINGS.removeIf(g -> {
             Entity en = mc.level.getEntity(g.ent);
-            if (en != null) { g.x = en.getX(); g.z = en.getZ(); g.y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(g.x), Mth.floor(g.z)); }
+            if (en != null) { if (Math.abs(g.x - en.getX()) > 0.01 || Math.abs(g.z - en.getZ()) > 0.01) g.gh.clear(); g.x = en.getX(); g.z = en.getZ(); g.y = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(g.x), Mth.floor(g.z)); }
             return ++g.age >= g.life + 4 || g.y == Integer.MIN_VALUE;
         });
         if (fireRing != null && ++fireRing.age >= fireRing.life) fireRing = null;
@@ -692,7 +730,8 @@ public final class ClientVfx {
         });
         for (Spin sp : SPINS) spinTick(mc, sp);
         if (cage != null && (++cage.age >= cage.life || mc.level.getEntity(cage.ent) == null)) cage = null;
-        if (grid != null && ++grid.age == grid.hold + grid.fall + 1) gridLand(mc, grid);
+        if (grid != null && ++grid.age == grid.hold && mc.level != null && mc.player != null) grid.segs = gridPrint(mc, grid);   // 1.0.5
+        if (grid != null && grid.age == grid.hold + grid.fall + 1) gridLand(mc, grid);
         if (grid != null && grid.age > grid.hold + grid.fall + 3) grid = null;
         PRINTS.removeIf(pr -> ++pr.age >= pr.hold + pr.fade);
         if (fireRing != null) ringTick(mc, fireRing);
@@ -761,7 +800,7 @@ public final class ClientVfx {
     }
 
     private static void render(RenderLevelStageEvent e) {
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty()) return;
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty() && PixelShots.empty()) return;   // 1.0.5: + PixelShots
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -939,6 +978,14 @@ public final class ClientVfx {
             float f = (q.age + pt) / q.life;
             billboardUV(st, m, pos(q, pt, cp), left, up, q.size * (0.5f + 0.5f * (float) Math.sqrt(f)), q.color, 1f - f * f);
         }
+        // 1.0.5: destellos de 4 puntas (k 19) de los proyectiles pixelados: crecen, titilan y se apagan
+        VertexConsumer s4 = bs.getBuffer(spriteType("spark4", false));
+        for (P q : PARTS) {
+            if (q.k != 19 || q.age < q.delay) continue;
+            float f = (q.age - q.delay + pt) / Math.max(1, q.life - q.delay);
+            float sz = q.size * (f < 0.3f ? f / 0.3f : 1f - (f - 0.3f) * 0.6f) * (0.85f + 0.15f * Mth.sin((q.age + pt) * 2.1f));
+            billboard(s4, m, pos(q, pt, cp), left, up, sz, q.rot, q.color, f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f);
+        }
         VertexConsumer rp = bs.getBuffer(spriteType("ring_px", false));
         for (P q : PARTS) {
             if ((q.k != 16 && q.k != 18) || q.age < q.delay) continue;
@@ -1052,6 +1099,7 @@ public final class ClientVfx {
         if (!LASERS.isEmpty()) lasersDraw(bs, m, cp, mc, pt);
         if (!SIGILS.isEmpty()) sigilsDraw(bs, m, cp, left, up, pt);
         if (!VFIGS.isEmpty()) vfigsDraw(bs, m, cp, mc, left, up);   // 1.0.3
+        PixelShots.draw(bs, m, cp, pt, left, up);   // 1.0.5
         if (grid != null) gridDraw(bs, m, cp, pt);
         if (!PRINTS.isEmpty()) printsDraw(bs, m, cp, pt);
         if (cage != null) cageDraw(bs, m, cp, mc, pt);
@@ -1073,13 +1121,14 @@ public final class ClientVfx {
             side = side.lengthSqr() < 1e-8 ? new Vec3(0, 1, 0) : side.normalize().scale(W * 0.5);
             Vec3 fr = c.add(d.scale(W * 0.5)), bk = fr.subtract(d.scale(L));
             float ad = Mth.clamp((1f - k) * 3f, 0f, 1f);
-            VertexConsumer dc = bs.getBuffer(spriteType("drop", true));
+            boolean pur = t.color != 0xFF8A1A;   // 1.0.5: gota morada (tools/recolor_drop.py)
+            VertexConsumer dc = bs.getBuffer(spriteType(pur ? "drop_purple" : "drop", true));
             v(dc, m, fr.x - side.x, fr.y - side.y, fr.z - side.z, 0, 0, 0xFFFFFF, ad);
             v(dc, m, fr.x + side.x, fr.y + side.y, fr.z + side.z, 1, 0, 0xFFFFFF, ad);
             v(dc, m, bk.x + side.x, bk.y + side.y, bk.z + side.z, 1, 1, 0xFFFFFF, ad);
             v(dc, m, bk.x - side.x, bk.y - side.y, bk.z - side.z, 0, 1, 0xFFFFFF, ad);
             float ah = Mth.clamp((k - 0.55f) * 3f, 0f, 1f);
-            if (ah > 0) billboardUV(bs.getBuffer(spriteType("drop_head", true)), m, c, left, up, W, 0xFFFFFF, ah);
+            if (ah > 0) billboardUV(bs.getBuffer(spriteType(pur ? "drop_head_purple" : "drop_head", true)), m, c, left, up, W, 0xFFFFFF, ah);
         }
         bs.endBatch();
         bs.endBatch(T_TRAIL);
@@ -1146,10 +1195,28 @@ public final class ClientVfx {
         long k = net.minecraft.core.BlockPos.asLong(x, 0, z);
         if (w.gh.containsKey(k)) return w.gh.get(k);
         int h = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-        // 1.0.3: la onda grande sube por encima de todo (pilares, rocas, torres); solo fuera de la isla (sin suelo) va a su altura
-        if (w.big ? h <= mc.level.getMinBuildHeight() + 1 : (h < w.y - 10 || h > w.y + 10)) h = (int) Math.round(w.y);
+        // 1.0.5: la onda grande sigue solo el terreno de la isla (ignora torres, fuente y adornos: baja hasta la end stone);
+        // sin terreno debajo (fuera de la isla) no hay onda en esa columna (MIN_VALUE)
+        if (w.big) h = terrainY(mc, x, h, z);
+        else if (h < w.y - 10 || h > w.y + 10) h = (int) Math.round(w.y);
         w.gh.put(k, h);
         return h;
+    }
+
+    /** 1.0.5: altura del terreno natural (end stone, tierra, musgos) bajo (x, z) desde "top"; MIN_VALUE si no hay en 90 bloques. */
+    private static int terrainY(Minecraft mc, int x, int top, int z) {
+        net.minecraft.core.BlockPos.MutableBlockPos p = new net.minecraft.core.BlockPos.MutableBlockPos(x, top, z);
+        int min = Math.max(mc.level.getMinBuildHeight() + 1, top - 90);
+        for (int y = top; y > min; y--) {
+            net.minecraft.world.level.block.state.BlockState st = mc.level.getBlockState(p.setY(y));
+            if (st.isAir()) continue;
+            if (st.is(net.minecraft.world.level.block.Blocks.END_STONE) || st.is(net.minecraft.tags.BlockTags.DIRT) || st.is(net.minecraft.tags.BlockTags.NYLIUM)
+                    || st.is(net.minecraft.tags.BlockTags.SAND)) return y + 1;
+            var id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock());
+            if ("betterend".equals(id.getNamespace()) && (id.getPath().contains("moss") || id.getPath().contains("grass") || id.getPath().contains("mycelium")
+                    || id.getPath().contains("nylium") || id.getPath().contains("end_stone") || id.getPath().contains("sand"))) return y + 1;
+        }
+        return Integer.MIN_VALUE;
     }
 
     /** 1.0.2i: radio de la onda de dive en el tick t (misma velocidad que antes: frena al final). */
@@ -1167,6 +1234,7 @@ public final class ClientVfx {
         for (int i = 0, n = 3 + (int) (r1 / 15); i < n; i++) {   // 1.0.3: mas chispas cuanto mas grande es el anillo
             double a = RND.nextDouble() * Math.PI * 2, cs = Math.cos(a), sn = Math.sin(a);
             double x = w.x + cs * r1, z = w.z + sn * r1;
+            if (noGround(mc, w, x, z)) continue;   // 1.0.5
             P q = add(3, x, dwGround(mc, w, Mth.floor(x), Mth.floor(z)) + 0.15, z, RND.nextInt(3) == 0 ? 0xFFFFFF : RND.nextBoolean() ? 0xFF8CEC : w.color,
                     0.08f + RND.nextFloat() * 0.05f, 6 + RND.nextInt(5));
             q.vx = cs * (r1 - r0) * 1.1; q.vz = sn * (r1 - r0) * 1.1; q.vy = 0.02; q.drag = 0.97f;
@@ -1203,6 +1271,8 @@ public final class ClientVfx {
             double c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
             double xi0 = w.x + c0 * r0, zi0 = w.z + s0 * r0, xo0 = w.x + c0 * r1, zo0 = w.z + s0 * r1;
             double xi1 = w.x + c1 * r0, zi1 = w.z + s1 * r0, xo1 = w.x + c1 * r1, zo1 = w.z + s1 * r1;
+            // 1.0.5: en el borde de la isla la onda desaparece (sin terreno no se dibuja el tramo)
+            if (w.big && (noGround(mc, w, xi0, zi0) || noGround(mc, w, xi1, zi1) || noGround(mc, w, xo0, zo0) || noGround(mc, w, xo1, zo1))) continue;
             v(vc, m, xi0 - cp.x, gy(mc, w, xi0, zi0) - cp.y, zi0 - cp.z, 0.5f, vi, col, a);
             v(vc, m, xi1 - cp.x, gy(mc, w, xi1, zi1) - cp.y, zi1 - cp.z, 0.5f, vi, col, a);
             v(vc, m, xo1 - cp.x, gy(mc, w, xo1, zo1) - cp.y, zo1 - cp.z, 0.5f, vo, col, a);
@@ -1210,12 +1280,15 @@ public final class ClientVfx {
         }
     }
 
+    /** 1.0.5: la columna no tiene terreno (fuera de la isla). */
+    private static boolean noGround(Minecraft mc, DWave w, double x, double z) { return dwGround(mc, w, Mth.floor(x), Mth.floor(z)) == Integer.MIN_VALUE; }
+
     private static double gy(Minecraft mc, DWave w, double x, double z) { return dwGround(mc, w, Mth.floor(x), Mth.floor(z)) + 0.07; }
 
 
     // ---------- 1.0.3: figuras de VIRTUE-H/V (antes particulas vanilla) ----------
     /** Un fotograma: puntos (modo 0 local ^, 1 suelo ~x ~z sobre el bloque, 2 mundo ~), posicion y giro del marcador. */
-    private static final class VFigure { float[] pts; double x, y, z; float yaw, pitch; int life, age; boolean nf, ground; }
+    private static final class VFigure { float[] pts; double x, y, z; float yaw, pitch; int life, age; boolean nf, ground, eye; float rad; }   // 1.0.5: eye, rad
     private static final java.util.Map<String, VFigure> VFIGS = new java.util.HashMap<>();
     private static java.util.Map<String, float[]> vfigTable;
 
@@ -1283,14 +1356,56 @@ public final class ClientVfx {
                     billboardUV(gl, m, c, left, up, sz * 6, col, 0.2f * a);
                 }
             }
+            if (vf.eye && vf.rad > 0.5f) eyeLines(px, gl, m, cp, mc, vf, fw, upv, lf, left, up, a);   // 1.0.5
+        }
+    }
+
+    /**
+     * 1.0.5: lineas de pixeles animadas del ojo de VIRTUE-H en el plano (inclinado) de la figura: dos anillos discontinuos
+     * que giran en sentidos contrarios, 8 radios que se cierran hacia el centro y la linea de mira hacia delante (hacia el
+     * jugador) que avanza a trozos.
+     */
+    private static void eyeLines(VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, Minecraft mc, VFigure vf, Vec3 fw, Vec3 upv, Vec3 lf,
+                                 Vector3f left, Vector3f up, float a) {
+        float t = (mc.level.getGameTime() % 100000L);
+        Vec3 o = new Vec3(vf.x, vf.y, vf.z);
+        float s = 0.11f;
+        for (int ring = 0; ring < 2; ring++) {
+            double r = vf.rad * (ring == 0 ? 1.18 : 0.82), rot = t * (ring == 0 ? 0.045 : -0.07);
+            int n = Math.max(24, (int) (r * Math.PI * 2 / 0.32)), col = ring == 0 ? 0xFF4FD8 : 0xFFB0F4;
+            for (int i = 0; i < n; i++) {
+                if ((i / 3) % 2 == 1) continue;   // discontinuo: 3 pixeles si, 3 no
+                double an = rot + i * Math.PI * 2 / n;
+                Vec3 c = o.add(lf.scale(Math.cos(an) * r)).add(upv.scale(Math.sin(an) * r)).subtract(cp);
+                billboardUV(px, m, c, left, up, s * 1.6f, col, a);
+                if (i % 6 == 0) billboardUV(gl, m, c, left, up, s * 7, col, 0.18f * a);
+            }
+        }
+        float ph = (t % 20) / 20f;   // radios: un pulso que va del anillo de fuera al centro cada segundo
+        for (int k = 0; k < 8; k++) {
+            double an = k * Math.PI / 4 + t * 0.02;
+            Vec3 d = lf.scale(Math.cos(an)).add(upv.scale(Math.sin(an)));
+            for (int j = 0; j < 4; j++) {
+                double rr = vf.rad * (1.5 - 0.9 * ((ph + j * 0.08) % 1f));
+                Vec3 c = o.add(d.scale(rr)).subtract(cp);
+                billboardUV(px, m, c, left, up, s * (1.6f - j * 0.3f), 0xFFFFFF, a * (1f - j * 0.22f));
+            }
+        }
+        double reach = 4 + (t % 30) / 30.0 * 14;   // linea de mira hacia el jugador, por trozos
+        for (double d = 0.6; d < reach; d += 0.45) {
+            if (((int) (d / 0.45) + (int) (t / 2)) % 4 == 0) continue;
+            Vec3 c = o.add(fw.scale(d)).subtract(cp);
+            billboardUV(px, m, c, left, up, s * 1.3f, 0xFF13F8, a * (float) (1 - d / (reach + 2)));
         }
     }
 
     // ---------- pilares de luz de los beacons (1.0.2h) ----------
     /** Suelo bajo la entidad (o la propia altura si no hay suelo cerca). */
     private static double pillarGround(Minecraft mc, double x, double y, double z) {
+        // 1.0.5: el corte va siempre en lo que hay debajo (tambien la fuente y su pincho); antes, con suelo a mas de 8 bloques
+        // sobre la entidad, el haz se cortaba en el aire (techo invisible junto a la fuente)
         int h = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
-        return h > mc.level.getMinBuildHeight() + 1 && h <= y + 8 ? h : y;
+        return h > mc.level.getMinBuildHeight() + 1 && h <= y + 120 ? h : y;
     }
 
     /**
@@ -1299,6 +1414,7 @@ public final class ClientVfx {
      */
     private static boolean lightPillarTick(Minecraft mc, LPillar lp) {
         Entity en = mc.level.getEntity(lp.ent);
+        lp.tot++;   // 1.0.5
         if (++lp.age > lp.life) return true;
         if (en == null && (lp.at == null || lp.at.lengthSqr() == 0)) return lp.age > 2;
         Vec3 p = en != null ? en.position() : lp.at;   // 1.0.2j: sin la entidad en el cliente, con la posicion del servidor
@@ -1337,7 +1453,7 @@ public final class ClientVfx {
         for (LPillar lp : LPILLARS) {
             Vec3 c = lpPos(mc, lp, pt);   // 1.0.2j
             if (c == null) continue;
-            float a = Math.min(1f, (lp.life - lp.age + 1 - pt) / 2f);
+            float a = Math.min(1f, (lp.life - lp.age + 1 - pt) / 2f) * sm01((lp.tot + pt) / 20f);   // 1.0.5: fade in de 1 s
             if (a <= 0) continue;
             float pulse = 0.88f + 0.12f * Mth.sin(now * 0.3f + lp.ent);
             double g = pillarGround(mc, c.x, c.y, c.z);
@@ -1351,7 +1467,7 @@ public final class ClientVfx {
             Vec3 c = lpPos(mc, lp, pt);   // 1.0.2j
             if (c == null) continue;
             double g = pillarGround(mc, c.x, c.y, c.z) + 0.06;
-            float fl = 0.8f + 0.2f * Mth.sin(now * 1.7f + lp.ent);
+            float fl = (0.8f + 0.2f * Mth.sin(now * 1.7f + lp.ent)) * sm01((lp.tot + pt) / 20f);   // 1.0.5: fade in
             for (int k = 0; k < 2; k++) {   // charco de luz en el punto de corte (plano en el suelo)
                 double r = (k == 0 ? 2.6 : 1.1) * fl, x = c.x - cp.x, z = c.z - cp.z, y = g - cp.y + k * 0.01;
                 int col = k == 0 ? lp.color : 0xFFFFFF;
@@ -1371,6 +1487,11 @@ public final class ClientVfx {
         if (lp.at == null || lp.at.lengthSqr() == 0) return null;
         return lp.atO.lerp(lp.at, pt);
     }
+
+    private static Minecraft mc() { return Minecraft.getInstance(); }
+
+    /** 1.0.5: rampa suave 0..1. */
+    private static float sm01(float x) { x = Mth.clamp(x, 0f, 1f); return x * x * (3 - 2 * x); }
 
     private static void pillar(VertexConsumer vc, Matrix4f m, double x, double y0, double y1, double z, double w, int col, float a) {
         Vec3 side = new Vec3(z, 0, -x);
@@ -1424,7 +1545,7 @@ public final class ClientVfx {
             for (int k = 0; k < N - 1; k++) {
                 double[] b = at.get(k + 1).get(en.getKey());
                 if (b == null) break;
-                if ((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) > 64) break;   // salto: no es el mismo camino
+                if ((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) > 400) break;   // salto: no es el mismo camino (1.0.5: 20 bloques; los patrones rapidos se quedaban sin fuego)
                 int gb = groundAt(Mth.floor(b[0]), Mth.floor(b[1]), (int) sp.y);
                 float h0 = 6f * (1 - 0.8f * k / N), h1 = 6f * (1 - 0.8f * (k + 1) / N);
                 float a0 = fade * (1 - k / (float) N), a1 = fade * (1 - (k + 1) / (float) N);
@@ -1783,16 +1904,15 @@ public final class ClientVfx {
                 double y = gridY(g, tk) + 0.05;
                 float ak = a * (float) Math.pow(0.5, k);
                 int col = k == 0 ? g.color : mix(g.color, 0x6a00ff, Math.min(1f, k / 5f));
+                // 1.0.5: la red que cae se va posando sobre el relieve (cada tramo no baja de su bloque): llega al suelo ya con la
+                // forma de la huella, sin el plano plano que atravesaba el terreno y luego saltaba a la huella
+                if (k == 0 && falling && g.segs != null) {
+                    for (float[] sg : g.segs) ribbon(vc, m, cp, sg[0], Math.max(y, sg[1]), sg[2], sg[3], Math.max(y, sg[4]), sg[5], col, ak, 1.0);
+                    continue;
+                }
                 gridLines(g, cp.x, cp.z, GRID_WIN, (xa, za, xb, zb) -> ribbon(vc, m, cp, xa, y, za, xb, y, zb, col, ak, 1.0));
             }
             return;
-        }
-        float since = t - landT;
-        // el plano se apaga muy rapido (3 ticks) a ras de suelo
-        if (since < 3) {
-            double y = g.floor + 0.05;
-            float a = 1f - since / 3f;
-            gridLines(g, cp.x, cp.z, GRID_WIN, (xa, za, xb, zb) -> ribbon(vc, m, cp, xa, y, za, xb, y, zb, 0xFFFFFF, a, 1.4));
         }
     }
 
@@ -1806,9 +1926,21 @@ public final class ClientVfx {
         }
     }
 
-    /** Al tocar el suelo: calcula la huella (trozos de 0,5 bloques sobre el relieve) y suelta chispas en los cruces cercanos. */
+    /** Al tocar el suelo: deja la huella (la misma con la que ha caido) y suelta chispas en los cruces cercanos. */
     private static void gridLand(Minecraft mc, Grid g) {
         if (mc.level == null || mc.player == null) return;
+        var lv = mc.level;
+        double px = mc.player.getX(), pz = mc.player.getZ();
+        List<float[]> print = g.segs != null ? g.segs : gridPrint(mc, g);   // 1.0.5
+        Print pr = new Print();
+        pr.segs = print; pr.color = g.color; pr.hold = pr.fade = g.last ? GRID_PRINT_LAST : GRID_PRINT;
+        if (PRINTS.size() >= 16) PRINTS.remove(0);   // 1.0.2i: nunca se pierde la huella nueva
+        PRINTS.add(pr);
+        gridSparks(mc, g, px, pz);
+    }
+
+    /** 1.0.5: huella de la red sobre el relieve alrededor del jugador (trozos de 0,5 bloques; paredes en los escalones). */
+    private static List<float[]> gridPrint(Minecraft mc, Grid g) {
         var lv = mc.level;
         double px = mc.player.getX(), pz = mc.player.getZ();
         List<float[]> print = new ArrayList<>();
@@ -1834,10 +1966,12 @@ public final class ClientVfx {
                 py = y; lx = x; lz = z;
             }
         });
-        Print pr = new Print();
-        pr.segs = print; pr.color = g.color; pr.hold = pr.fade = g.last ? GRID_PRINT_LAST : GRID_PRINT;
-        if (PRINTS.size() >= 16) PRINTS.remove(0);   // 1.0.2i: nunca se pierde la huella nueva
-        PRINTS.add(pr);
+        return print;
+    }
+
+    /** Chispas en los cruces de la red a menos de 16 bloques del jugador. */
+    private static void gridSparks(Minecraft mc, Grid g, double px, double pz) {
+        var lv = mc.level;
         // chispas en los cruces a menos de 16 bloques
         double r2 = Math.sqrt(0.5);
         for (int i = -4; i <= 4; i++) for (int j = -4; j <= 4; j++) {
@@ -1897,12 +2031,14 @@ public final class ClientVfx {
     /** Apunta donde pisa la entidad (un punto cada tick, 16 como maximo) y suelta alguna llama; true = quitarla. */
     private static boolean fireTrailTick(Minecraft mc, FTrail ft) {
         Entity en = mc.level.getEntity(ft.ent);
-        if (++ft.age >= ft.life + 16 || (en == null && ft.pts.isEmpty())) return true;
-        if (en != null && ft.age < ft.life) {
-            int x = Mth.floor(en.getX()), z = Mth.floor(en.getZ());
-            int g = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            ft.pts.addFirst(new double[]{en.getX(), g, en.getZ()});
-            if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, en.getX() + RND.nextGaussian() * 0.5, g + 0.2, en.getZ() + RND.nextGaussian() * 0.5, 0, 0.05, 0);
+        // 1.0.5: sin la entidad en el cliente (lejos), el fuego sigue la posicion que manda el servidor para su pilar de luz
+        Vec3 ep = en != null ? en.position() : null;
+        if (ep == null) for (LPillar lp : LPILLARS) if (lp.ent == ft.ent && lp.at != null && lp.at.lengthSqr() > 0) { ep = lp.at; break; }
+        if (++ft.age >= ft.life + 16 || (ep == null && ft.pts.isEmpty())) return true;
+        if (ep != null && ft.age < ft.life) {
+            int g = (int) Math.round(pillarGround(mc, ep.x, ep.y, ep.z));
+            ft.pts.addFirst(new double[]{ep.x, g, ep.z});
+            if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, ep.x + RND.nextGaussian() * 0.5, g + 0.2, ep.z + RND.nextGaussian() * 0.5, 0, 0.05, 0);
         } else if (!ft.pts.isEmpty()) ft.pts.pollLast();   // al acabar se apaga de la cola hacia la cabeza
         while (ft.pts.size() > (int) (16 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano
         return false;
@@ -1947,7 +2083,7 @@ public final class ClientVfx {
         long k = net.minecraft.core.BlockPos.asLong(bx, 0, bz);
         if (!g.gh.containsKey(k)) {
             int h = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
-            g.gh.put(k, Math.abs(h - g.y) > 8 ? Integer.MIN_VALUE : h);
+            g.gh.put(k, Math.abs(h - g.y) > 8 || h <= mc.level.getMinBuildHeight() + 1 ? Integer.MIN_VALUE : h);
         }
         int h = g.gh.get(k);
         return h == Integer.MIN_VALUE ? g.y : h;
@@ -1959,6 +2095,8 @@ public final class ClientVfx {
         for (GRing g : GRINGS) {
             float t = g.age + pt, a = Math.min(1f, t / 4f) * Mth.clamp((g.life + 4 - t) / 4f, 0f, 1f);
             if (a <= 0) continue;
+            // 1.0.5: sobre el vacio (fuera de la isla) no hay anillo de aviso
+            if (mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(g.x), Mth.floor(g.z)) <= mc.level.getMinBuildHeight() + 1) continue;
             double px = 0.25, r = g.r, gy = g.y + 0.02 - cp.y, h = px * 0.5;
             double in = r * (1 - ((t * 0.06) % 1.0));
             int n = (int) Math.ceil(r / px) + 1;

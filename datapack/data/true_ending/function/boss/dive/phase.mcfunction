@@ -38,6 +38,8 @@ execute if score @s[tag=trueEnding_inattack_doubledive] trueEnding_bosstime matc
 execute positioned ~ ~-3 ~ if score @s trueEnding_bosstime matches 1040..1199 unless block ~ ~ ~ #true_ending:permeable run scoreboard players set @s trueEnding_bosstime 1200
 execute positioned ~ ~-3 ~ if score @s trueEnding_bosstime matches 1040..1199 if score @s trueEnding_y matches ..32 run scoreboard players set @s trueEnding_bosstime 1200
 
+# DPB mod 1.0.5: si el picado acaba fuera de la isla (por debajo de y33 sin suelo) no hay impacto en el vacio: sube sin onda / ejecutor: dragon / forzar: /function dke:force/dive_combo
+execute if score @s trueEnding_bosstime matches 1040..1200 if entity @s[y=-200,dy=233] run scoreboard players set @s trueEnding_bosstime 1201
 # BAM! dragon hit the ground
 
 execute if score @s trueEnding_bosstime matches 1200 run function true_ending:boss/dive/hit
