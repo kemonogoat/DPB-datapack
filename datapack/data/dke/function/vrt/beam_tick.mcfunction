@@ -20,7 +20,8 @@ execute if score $mf dke.vrt matches 13 as @e[type=minecraft:marker,tag=dke.vrt.
 scoreboard players operation $me dke.vrt = $t dke.vrt
 scoreboard players remove $me dke.vrt 41
 scoreboard players operation $me dke.vrt %= $20 dke.vrt
-execute if score $me dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/eye_fire
+# DPB mod 1.0.6: en FURIOUS VIRTUE-H salen ojos de TODAS las lineas (tambien de las 4 extra dke.vrt.fx), no solo de la del medio / forzar: /function dke:force/furious_virtue_h
+execute if score $me dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig] at @s run function dke:vrt/eye_fire
 # v86: particulas que convergen al centro de la figura durante el laser
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/conv
 # v91: 2a onda vertical completa (TE), 1 s despues de la primera, en el mismo plano

@@ -290,7 +290,7 @@ public final class FinalRoar {
             if (p.isSpectator()) continue;   // 1.0.2i: da igual donde estes
             Vec3 dir = dist < 0.5 ? new Vec3(1, 0, 0) : off.scale(1 / dist);
             // 1.0.2i: ~100 bloques hacia atras y ~50 hacia arriba (pushTick); el golpe contra el suelo no hace dano (onFall)
-            push(p, dir, 16, 1, 3.5);
+            push(p, dir, 11, 1, 2.45);   // 1.0.6: un 30 % menos (antes 16 ticks y 3.5 de subida); el de fallar sigue igual
             p.addTag(PUSHED);
         }
         for (int i = 0; i < 10; i++) {

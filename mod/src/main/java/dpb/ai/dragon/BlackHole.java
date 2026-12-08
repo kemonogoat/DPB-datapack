@@ -44,7 +44,7 @@ public final class BlackHole {
         if (age <= WARN || age > LIFE) return;
         IMMUNE.values().removeIf(t -> t < now);
         for (ServerPlayer p : lv.players()) {
-            if (p.isSpectator() || p.isCreative() || IMMUNE.containsKey(p.getUUID())) continue;
+            if (p.isSpectator() || IMMUNE.containsKey(p.getUUID())) continue;   // 1.0.6: tambien creativo
             Vec3 b = p.position().add(0, p.getBbHeight() * 0.5, 0);
             if (b.distanceTo(c) > HORIZON) continue;
             swallow(lv, p, c);
@@ -52,16 +52,26 @@ public final class BlackHole {
         }
     }
 
-    /** Cruzo el horizonte: destello, sonido y a y 200 justo encima, sin velocidad (cae desde ahi). */
+    /**
+     * 1.0.6: cruzo el horizonte: oscuridad (darkness + ceguera corta) y, a oscuras, aparece en y 200 sobre un punto al azar
+     * de la isla con suelo firme (nunca sobre el vacio); un poco de caida lenta mientras dura la ceguera, y cuando vuelve la
+     * vista ya esta cayendo.
+     */
     private static void swallow(ServerLevel lv, ServerPlayer p, Vec3 c) {
         lv.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 3f, 0.5f);
         lv.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2f, 1.6f);
         PacketDistributor.sendToPlayersInDimension(lv, new VfxPayload(VfxPayload.FLASH, 0, c.x, c.y, c.z, 0, 0, 0, 0xFF4FD8, 9f, 10, 0, 0f));
-        double a = lv.random.nextDouble() * Math.PI * 2;
-        p.teleportTo(lv, c.x + Math.cos(a) * 4, 200, c.z + Math.sin(a) * 4, p.getYRot(), p.getXRot());
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 70, 0, false, false));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 30, 0, false, false));
+        p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 30, 0, false, false));
+        net.minecraft.core.BlockPos at = null;
+        for (int k = 0; k < 12 && at == null; k++)
+            at = dpb.vfx.DeathBroadcast.safeSpot(lv, lv.random.nextDouble() * Math.PI * 2, 14 + lv.random.nextDouble() * 56);
+        double x = at != null ? at.getX() + 0.5 : 0.5 + 30, z = at != null ? at.getZ() + 0.5 : 0.5;
+        p.teleportTo(lv, x, 200, z, p.getYRot(), p.getXRot());
         p.setDeltaMovement(Vec3.ZERO);
         p.fallDistance = 0;
         p.hurtMarked = true;
-        lv.playSound(null, p.getX(), 200, p.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2f, 0.7f);
+        lv.playSound(null, x, 200, z, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 2f, 0.7f);
     }
 }

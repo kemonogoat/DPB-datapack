@@ -372,6 +372,8 @@ public final class ClientVfx {
             case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
             case VfxPayload.PHIT -> PixelShots.hit(p.x(), p.y(), p.z(), p.color(), p.size());                    // 1.0.5
             case VfxPayload.BLACKHOLE -> BlackHoles.sync(p.x(), p.y(), p.z(), p.life(), p.count());   // 1.0.6
+            case VfxPayload.DSLINE -> DeathVfx.line(p.x(), p.y(), p.z(), p.x2(), p.y2(), p.z2(), p.tex(), p.size(), p.life());   // 1.0.6
+            case VfxPayload.DSKANJI -> DeathVfx.kanji(p.x(), p.y(), p.z(), p.speed(), p.size(), p.life());
             case VfxPayload.DRAIN -> { if (drainLeft <= 0) drainAge = 0; drainLeft = Math.max(drainLeft, p.life()); }   // 1.0.5
             case VfxPayload.COMET -> {
                 TRAILS.removeIf(t -> t.ent == p.ent());
@@ -631,11 +633,12 @@ public final class ClientVfx {
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); FTRAILS.clear(); GRINGS.clear(); SIGILS.clear(); grid = null; PRINTS.clear(); cage = null; shakeLife = 0; bgShake = 0; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; groundRow = Integer.MIN_VALUE; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); PENDING.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
-        if (mc.level != lastLevel2) { PixelShots.clear(); BlackHoles.clear(); drainLeft = 0; lastLevel2 = mc.level; }   // 1.0.5
+        if (mc.level != lastLevel2) { PixelShots.clear(); BlackHoles.clear(); DeathVfx.clear(); drainLeft = 0; lastLevel2 = mc.level; }   // 1.0.5
         if (mc.level == null || mc.isPaused()) return;
         if (drainLeft > 0) { drainLeft--; drainAge++; }   // 1.0.5
         if (!PixelShots.empty()) PixelShots.tick(mc);    // 1.0.5
         if (!BlackHoles.empty()) BlackHoles.tick(mc);    // 1.0.6
+        if (!DeathVfx.empty()) DeathVfx.tick();
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
             Entity en = t.dead ? null : mc.level.getEntity(t.ent);
@@ -817,7 +820,7 @@ public final class ClientVfx {
     }
 
     private static void render(RenderLevelStageEvent e) {
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty() && PixelShots.empty() && BlackHoles.empty()) return;   // 1.0.5: + PixelShots
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty() && PixelShots.empty() && BlackHoles.empty() && DeathVfx.empty()) return;   // 1.0.5: + PixelShots
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -1118,6 +1121,7 @@ public final class ClientVfx {
         if (!VFIGS.isEmpty()) vfigsDraw(bs, m, cp, mc, left, up);   // 1.0.3
         PixelShots.draw(bs, m, cp, pt, left, up);   // 1.0.5
         if (!BlackHoles.empty()) BlackHoles.draw(bs, m, cp, pt, left, up);   // 1.0.6
+        if (!DeathVfx.empty()) DeathVfx.draw(bs, m, cp, pt, left, up);
         if (grid != null) gridDraw(bs, m, cp, pt);
         if (!PRINTS.isEmpty()) printsDraw(bs, m, cp, pt);
         if (cage != null) cageDraw(bs, m, cp, mc, pt);

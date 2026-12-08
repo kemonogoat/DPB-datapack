@@ -77,6 +77,8 @@ scoreboard players set $8 dke.f1 8
 scoreboard players set $2 dke.f1 2
 scoreboard players set $4 dke.f1 4
 scoreboard objectives add dke.hzang dummy
+scoreboard objectives add dke.vjx dummy
+scoreboard objectives add dke.vjz dummy
 scoreboard players set $100 dke.f1 100
 scoreboard players set $700 dke.f1 700
 scoreboard players set $36000 dke.f1 36000

@@ -1,0 +1,384 @@
+package dpb.vfx.client;
+
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.util.Mth;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.Vec3;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+
+/**
+ * DPB mod 1.0.6: efectos del DEATHSTRIKE.
+ * <ul>
+ *   <li>Lasers: rojo casi rosa intenso (nucleo blanco-rosa, cuerpo rojo-rosa, halo ultravioleta, helice de pixeles) y negro
+ *   (nucleo negro opaco con el mismo halo rojo/ultravioleta); chispas rojas y ultravioleta en el impacto.</li>
+ *   <li>Marcas de suelo: lineas rojas (por donde pasara el laser rojo) y negras (el negro) que siguen el terreno, con un
+ *   brillo que corre a lo largo de la linea.</li>
+ *   <li>Kanji 死 en el cielo dibujado trazo a trazo con lineas, dentro de dos anillos de runas que giran.</li>
+ * </ul>
+ */
+final class DeathVfx {
+    private DeathVfx() {}
+
+    static final int RED = 0xFF1F5A, PINK = 0xFF5C93, CORE = 0xFFD6E4, UV = 0x8A2BFF;
+    private static final Random RND = new Random();
+
+    private static final class Line { Vec3 a, b; int style, age, life; float w; List<Vec3> ground; }
+    private static final class Kanji { Vec3 c; float yaw, size; int age, life; long seed; }
+    private static final class P { Vec3 p, v; int age, life, col; float s; }
+    private static final Map<String, Line> LINES = new HashMap<>();
+    private static final List<Kanji> KANJI = new ArrayList<>();
+    private static final List<P> PARTS = new ArrayList<>();
+
+    static boolean empty() { return LINES.isEmpty() && KANJI.isEmpty() && PARTS.isEmpty(); }
+    static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); }
+
+    /** estilo: 0 cinta, 1 suelo, 2 laser (+ 4 si es negro) */
+    static void line(double x, double y, double z, double x2, double y2, double z2, String style, float w, int life) {
+        int st = (style.startsWith("black") ? 4 : 0) + (style.endsWith("ground") ? 1 : style.endsWith("laser") ? 2 : 0);
+        Vec3 a = new Vec3(x, y, z), b = new Vec3(x2, y2, z2);
+        String key = (st & 2) != 0 ? st + "@" + Math.round(x) + "," + Math.round(y) + "," + Math.round(z)
+                : st + "@" + Math.round(x * 2) + "," + Math.round(z * 2) + ">" + Math.round(x2 * 2) + "," + Math.round(z2 * 2);
+        Line l = LINES.get(key);
+        if (l == null) {
+            if (LINES.size() >= 96) return;
+            l = new Line();
+            l.style = st;
+            LINES.put(key, l);
+        } else if ((st & 1) != 0) { l.life = l.age + Math.max(2, life); return; }
+        l.a = a; l.b = b; l.w = w; l.life = l.age + Math.max(2, life);
+        if ((st & 1) != 0) l.ground = groundPath(a, b);
+    }
+
+    static void kanji(double x, double y, double z, float yaw, float size, int life) {
+        if (KANJI.size() >= 2) KANJI.remove(0);
+        Kanji k = new Kanji();
+        k.c = new Vec3(x, y, z); k.yaw = yaw; k.size = Math.max(4, size); k.life = Math.max(20, life); k.seed = RND.nextLong();
+        KANJI.add(k);
+    }
+
+    /** Puntos cada bloque a ras del terreno (altura del cliente), para que la marca no atraviese ni flote. */
+    private static List<Vec3> groundPath(Vec3 a, Vec3 b) {
+        Minecraft mc = Minecraft.getInstance();
+        List<Vec3> out = new ArrayList<>();
+        double len = Math.sqrt(Mth.square(b.x - a.x) + Mth.square(b.z - a.z));
+        int n = Math.max(1, (int) Math.ceil(len));
+        for (int i = 0; i <= n; i++) {
+            double t = i / (double) n, x = Mth.lerp(t, a.x, b.x), z = Mth.lerp(t, a.z, b.z);
+            double y = Mth.lerp(t, a.y, b.y);
+            if (mc.level != null) {
+                int h = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+                if (h > mc.level.getMinBuildHeight() + 1) y = h;
+            }
+            out.add(new Vec3(x, y + 0.07, z));
+        }
+        return out;
+    }
+
+    static void tick() {
+        LINES.values().removeIf(l -> ++l.age > l.life);
+        KANJI.removeIf(k -> ++k.age > k.life);
+        PARTS.removeIf(q -> {
+            q.p = q.p.add(q.v);
+            q.v = q.v.scale(0.9).add(0, 0.012, 0);
+            return ++q.age > q.life;
+        });
+        if (PARTS.size() > 900) return;
+        for (Line l : LINES.values()) {
+            if ((l.style & 2) == 0) continue;
+            for (int i = 0; i < 5; i++) {   // chispas rojas / ultravioleta en el impacto y a lo largo del laser
+                Vec3 at = i < 3 ? l.b : l.a.lerp(l.b, RND.nextDouble());
+                spark(at, new Vec3(RND.nextGaussian() * 0.22, 0.12 + RND.nextDouble() * 0.3, RND.nextGaussian() * 0.22),
+                        RND.nextInt(3) == 0 ? UV : (RND.nextBoolean() ? RED : PINK), 10 + RND.nextInt(12), 0.12f + RND.nextFloat() * 0.14f);
+            }
+        }
+        for (Kanji k : KANJI) {
+            if (k.age < 20) continue;
+            Vec3 r = right(k), u = new Vec3(0, 1, 0);
+            for (int i = 0; i < 2; i++) {
+                double[] s = STROKES[RND.nextInt(STROKES.length)];
+                int j = RND.nextInt(s.length / 2) * 2;
+                Vec3 p = k.c.add(r.scale((s[j] - 0.5) * k.size)).add(u.scale((s[j + 1] - 0.5) * k.size));
+                spark(p, new Vec3(RND.nextGaussian() * 0.04, 0.03 + RND.nextDouble() * 0.06, RND.nextGaussian() * 0.04),
+                        RND.nextBoolean() ? RED : UV, 24 + RND.nextInt(20), 0.18f);
+            }
+        }
+    }
+
+    private static void spark(Vec3 p, Vec3 v, int col, int life, float s) {
+        P q = new P();
+        q.p = p; q.v = v; q.col = col; q.life = life; q.s = s;
+        PARTS.add(q);
+    }
+
+    // kanji 死 en una caja 0..1 (x a la derecha vista por el jugador, y hacia arriba): polilineas por trazo
+    private static final double[][] STROKES = {
+            {0.04, 0.92, 0.96, 0.92},                                       // 一
+            {0.32, 0.92, 0.22, 0.70, 0.07, 0.48},                           // ノ de 夕
+            {0.19, 0.72, 0.46, 0.72, 0.38, 0.44, 0.22, 0.22, 0.05, 0.08},   // 夕 (gancho)
+            {0.16, 0.57, 0.31, 0.46},                                       // tilde de 夕
+            {0.92, 0.70, 0.75, 0.60, 0.60, 0.50},                           // 匕 (trazo que sube)
+            {0.60, 0.86, 0.60, 0.16, 0.66, 0.09, 0.95, 0.09, 0.96, 0.24},   // 匕 (vertical con gancho)
+    };
+
+    private static Vec3 right(Kanji k) {
+        double y = Math.toRadians(k.yaw);
+        return new Vec3(-Math.cos(y), 0, -Math.sin(y));   // la izquierda local (^x) es la derecha de quien mira de frente
+    }
+
+    static void draw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, float pt, Vector3f left, Vector3f up) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
+        float time = (mc.level.getGameTime() % 100000L) + pt;
+        RenderType tPx = ClientVfx.spriteType("px", false, false), tGl = ClientVfx.spriteType("glow", false, true),
+                tDark = ClientVfx.spriteType("px", true, false);
+        VertexConsumer px = bs.getBuffer(tPx), gl = bs.getBuffer(tGl);
+        // 1) pasada aditiva: brillo de todo
+        for (Line l : LINES.values()) {
+            float f = fade(l.age + pt, l.life);
+            boolean black = (l.style & 4) != 0;
+            if ((l.style & 1) != 0) {   // marca de suelo
+                float pulse = 0.75f + 0.25f * Mth.sin(time * 0.35f);
+                int col = black ? UV : RED;
+                strip(gl, m, cp, l.ground, l.w * 3.2f, col, f * (black ? 0.22f : 0.3f) * pulse);
+                if (!black) {
+                    strip(px, m, cp, l.ground, l.w, RED, f * 0.9f * pulse);
+                    strip(px, m, cp, l.ground, l.w * 0.3f, CORE, f * 0.55f);
+                } else {   // bordes ultravioleta finos para que la linea negra se lea sobre la piedra oscura
+                    strip(px, m, cp, offset(l.ground, l.w * 0.62), l.w * 0.14f, UV, f * 0.7f);
+                    strip(px, m, cp, offset(l.ground, -l.w * 0.62), l.w * 0.14f, UV, f * 0.7f);
+                }
+                // destello que corre por la linea en el sentido del laser
+                int n = l.ground.size();
+                double head = ((time * 0.9) % (n + 8)) - 4;
+                for (int i = Math.max(0, (int) head - 4); i < Math.min(n, (int) head + 1); i++) {
+                    float a = f * (1f - (float) (head - i) / 5f);
+                    BlackHolesBridge.quad(gl, m, l.ground.get(i).subtract(cp), left, up, l.w * 3f, black ? UV : PINK, a * 0.6f);
+                }
+                continue;
+            }
+            Vec3 a = l.a, b = l.b;
+            float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
+            ribbon(gl, m, cp, a, b, w * 6f, UV, f * 0.32f);
+            ribbon(gl, m, cp, a, b, w * 3.2f, RED, f * (black ? 0.42f : 0.55f));
+            if (!black) {
+                ribbon(px, m, cp, a, b, w * 1.15f, RED, f);
+                ribbon(px, m, cp, a, b, w * 0.7f, PINK, f);
+                ribbon(px, m, cp, a, b, w * 0.3f, CORE, f);
+            } else {
+                ribbon(px, m, cp, a, b, w * 1.5f, UV, f * 0.55f);
+            }
+            if ((l.style & 2) != 0) {
+                // helice de pixeles alrededor del laser (sustituye a la espiral de particulas)
+                Vec3 d = b.subtract(a);
+                double len = d.length();
+                if (len > 0.5) {
+                    Vec3 dn = d.scale(1 / len), ref = Math.abs(dn.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0);
+                    Vec3 e1 = dn.cross(ref).normalize(), e2 = dn.cross(e1).normalize();
+                    int steps = (int) Math.min(220, len * 2.2);
+                    for (int i = 0; i < steps; i++) {
+                        double t = i / (double) steps, ang = t * len * 0.9 - time * 0.6;
+                        for (int k = 0; k < 2; k++) {
+                            double an = ang + k * Math.PI;
+                            Vec3 p = a.add(d.scale(t)).add(e1.scale(Math.cos(an) * w * 1.6)).add(e2.scale(Math.sin(an) * w * 1.6));
+                            BlackHolesBridge.quad(px, m, p.subtract(cp), left, up, 0.16f, k == 0 ? PINK : UV, f * 0.85f);
+                        }
+                    }
+                }
+                BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 9f, RED, f * 0.5f);
+                BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 16f, UV, f * 0.25f);
+                BlackHolesBridge.quad(gl, m, a.subtract(cp), left, up, w * 7f, PINK, f * 0.5f);
+            }
+        }
+        for (P q : PARTS) {
+            float f = 1f - (q.age + pt) / q.life;
+            Vec3 p = q.p.add(q.v.scale(pt));
+            BlackHolesBridge.quad(px, m, p.subtract(cp), left, up, q.s, q.col, f);
+            if (q.age % 3 == 0) BlackHolesBridge.quad(gl, m, p.subtract(cp), left, up, q.s * 6, q.col, f * 0.15f);
+        }
+        for (Kanji k : KANJI) drawKanji(px, gl, m, cp, k, pt, time);
+        bs.endBatch(tPx);
+        bs.endBatch(tGl);
+        // 2) pasada con transparencia: lo negro (nucleo del laser negro y las marcas negras)
+        VertexConsumer dk = bs.getBuffer(tDark);
+        for (Line l : LINES.values()) {
+            if ((l.style & 4) == 0) continue;
+            float f = fade(l.age + pt, l.life);
+            if ((l.style & 1) != 0) strip(dk, m, cp, l.ground, l.w, 0x050008, f * 0.92f);
+            else {
+                float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
+                ribbon(dk, m, cp, l.a, l.b, w * 1.1f, 0x000000, f * 0.95f);
+                ribbon(dk, m, cp, l.a, l.b, w * 0.4f, 0x14001F, f);
+            }
+        }
+        bs.endBatch(tDark);
+    }
+
+    private static float fade(float age, int life) {
+        return Mth.clamp(Math.min(age / 3f, (life - age) / 3f + 0.0f), 0f, 1f);
+    }
+
+    private static void drawKanji(VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, Kanji k, float pt, float time) {
+        float age = k.age + pt;
+        float out = Mth.clamp((k.life - age) / 16f, 0f, 1f), in = Mth.clamp(age / 10f, 0f, 1f);
+        float a = in * out;
+        Vec3 r = right(k), u = new Vec3(0, 1, 0), n = r.cross(u);
+        double S = k.size;
+        // anillos de runas: aparecen girando y con el radio creciendo
+        float gt = Math.min(1f, age / 18f);
+        double grow = 0.6 + 0.4 * gt * gt * (3 - 2 * gt);
+        ring(px, m, cp, k.c, r, u, S * 0.74 * grow, 0.07f * (float) S / 14, UV, a * 0.9f, 120, time * 0.01);
+        ring(px, m, cp, k.c, r, u, S * 0.88 * grow, 0.09f * (float) S / 14, RED, a * 0.85f, 140, -time * 0.008);
+        ring(gl, m, cp, k.c, r, u, S * 0.81 * grow, 0.9f * (float) S / 14, UV, a * 0.18f, 60, 0);
+        Random rr = new Random(k.seed);
+        int runes = 20;
+        for (int i = 0; i < runes; i++) {
+            double ang = i * Math.PI * 2 / runes + time * 0.012;
+            Vec3 rc = k.c.add(r.scale(Math.cos(ang) * S * 0.81 * grow)).add(u.scale(Math.sin(ang) * S * 0.81 * grow));
+            rune(px, m, cp, rc, r, u, S * 0.055, rr, i % 2 == 0 ? PINK : UV, a * (0.7f + 0.3f * Mth.sin(time * 0.3f + i)));
+        }
+        // marcas de reloj del anillo interior, contrarias
+        for (int i = 0; i < 40; i++) {
+            double ang = i * Math.PI * 2 / 40 - time * 0.02;
+            double r0 = S * 0.66 * grow, r1 = r0 - S * (i % 5 == 0 ? 0.06 : 0.03);
+            Vec3 p0 = k.c.add(r.scale(Math.cos(ang) * r0)).add(u.scale(Math.sin(ang) * r0));
+            Vec3 p1 = k.c.add(r.scale(Math.cos(ang) * r1)).add(u.scale(Math.sin(ang) * r1));
+            planeLine(px, m, cp, p0, p1, n, 0.05f * (float) S / 14, RED, a * 0.8f);
+        }
+        // kanji: trazo a trazo en los primeros 30 ticks, luego late
+        float draw = Mth.clamp((age - 4) / 30f, 0f, 1f) * STROKES.length;
+        float beat = 0.85f + 0.15f * Mth.sin(time * 0.25f);
+        float wB = 0.32f * (float) S / 14;
+        for (int s = 0; s < STROKES.length; s++) {
+            float prog = Mth.clamp(draw - s, 0f, 1f);
+            if (prog <= 0) break;
+            double[] st = STROKES[s];
+            List<Vec3> pts = new ArrayList<>();
+            int segs = st.length / 2 - 1;
+            double total = 0;
+            double[] lens = new double[segs];
+            for (int i = 0; i < segs; i++) { lens[i] = Math.hypot(st[i * 2 + 2] - st[i * 2], st[i * 2 + 3] - st[i * 2 + 1]); total += lens[i]; }
+            double want = total * prog;
+            pts.add(kp(k, r, u, st[0], st[1]));
+            for (int i = 0; i < segs && want > 0; i++) {
+                double t = Math.min(1, want / lens[i]);
+                pts.add(kp(k, r, u, Mth.lerp(t, st[i * 2], st[i * 2 + 2]), Mth.lerp(t, st[i * 2 + 1], st[i * 2 + 3])));
+                want -= lens[i];
+            }
+            for (int i = 0; i + 1 < pts.size(); i++) {
+                Vec3 p0 = pts.get(i), p1 = pts.get(i + 1);
+                planeLine(gl, m, cp, p0, p1, n, wB * 4.5f, RED, a * 0.35f * beat);
+                planeLine(px, m, cp, p0, p1, n, wB, RED, a);
+                planeLine(px, m, cp, p0, p1, n, wB * 0.55f, PINK, a);
+                planeLine(px, m, cp, p0, p1, n, wB * 0.2f, CORE, a * beat);
+            }
+            if (prog < 1) BlackHolesBridge.quad(gl, m, pts.get(pts.size() - 1).subtract(cp), new Vector3f((float) r.x, 0, (float) r.z),
+                    new Vector3f(0, 1, 0), wB * 10, CORE, a);
+        }
+        BlackHolesBridge.quad(gl, m, k.c.subtract(cp), new Vector3f((float) r.x, 0, (float) r.z), new Vector3f(0, 1, 0), (float) S * 1.6f, 0x5A0A2A, a * 0.35f);
+    }
+
+    private static Vec3 kp(Kanji k, Vec3 r, Vec3 u, double x, double y) {
+        return k.c.add(r.scale((x - 0.5) * k.size)).add(u.scale((y - 0.5) * k.size));
+    }
+
+    /** Runa al azar (2-4 trazos entre los puntos de una rejilla de 3x3). */
+    private static void rune(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 c, Vec3 r, Vec3 u, double s, Random rr, int col, float a) {
+        Vec3 n = r.cross(u);
+        int strokes = 2 + rr.nextInt(3);
+        for (int i = 0; i < strokes; i++) {
+            int p0 = rr.nextInt(9), p1 = rr.nextInt(9);
+            if (p0 == p1) p1 = (p1 + 4) % 9;
+            Vec3 a0 = c.add(r.scale((p0 % 3 - 1) * s)).add(u.scale((p0 / 3 - 1) * s * 1.4));
+            Vec3 a1 = c.add(r.scale((p1 % 3 - 1) * s)).add(u.scale((p1 / 3 - 1) * s * 1.4));
+            planeLine(vc, m, cp, a0, a1, n, (float) s * 0.28f, col, a);
+        }
+    }
+
+    private static void ring(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 c, Vec3 r, Vec3 u, double rad, float w, int col, float a, int seg, double rot) {
+        Vec3 n = r.cross(u), prev = null;
+        for (int i = 0; i <= seg; i++) {
+            double ang = i * Math.PI * 2 / seg + rot;
+            Vec3 p = c.add(r.scale(Math.cos(ang) * rad)).add(u.scale(Math.sin(ang) * rad));
+            if (prev != null && (i / 6) % 4 != 3) planeLine(vc, m, cp, prev, p, n, w, col, a);
+            prev = p;
+        }
+    }
+
+    // ---------- primitivas ----------
+    /** Linea plana dentro del plano de normal n. */
+    private static void planeLine(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 a, Vec3 b, Vec3 n, float w, int col, float al) {
+        Vec3 d = b.subtract(a);
+        if (d.lengthSqr() < 1e-8) return;
+        Vec3 side = d.cross(n).normalize().scale(w * 0.5);
+        quad4(vc, m, cp, a.subtract(side), a.add(side), b.add(side), b.subtract(side), col, al);
+    }
+
+    /** Cinta que mira a la camara alrededor de su eje. */
+    private static void ribbon(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 a, Vec3 b, float w, int col, float al) {
+        Vec3 d = b.subtract(a), side = d.cross(a.lerp(b, 0.5).subtract(cp));
+        if (side.lengthSqr() < 1e-8) return;
+        side = side.normalize().scale(w * 0.5);
+        quad4(vc, m, cp, a.subtract(side), a.add(side), b.add(side), b.subtract(side), col, al);
+    }
+
+    /** Tira horizontal sobre los puntos del suelo. */
+    private static void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, List<Vec3> pts, float w, int col, float al) {
+        if (pts == null) return;
+        for (int i = 0; i + 1 < pts.size(); i++) {
+            Vec3 a = pts.get(i), b = pts.get(i + 1);
+            Vec3 d = new Vec3(b.x - a.x, 0, b.z - a.z);
+            if (d.lengthSqr() < 1e-8) continue;
+            Vec3 side = new Vec3(-d.z, 0, d.x).normalize().scale(w * 0.5);
+            quad4(vc, m, cp, a.subtract(side), a.add(side), b.add(side), b.subtract(side), col, al);
+        }
+    }
+
+    private static List<Vec3> offset(List<Vec3> pts, double o) {
+        List<Vec3> out = new ArrayList<>(pts.size());
+        for (int i = 0; i < pts.size(); i++) {
+            Vec3 a = pts.get(Math.max(0, i - 1)), b = pts.get(Math.min(pts.size() - 1, i + 1));
+            Vec3 d = new Vec3(b.x - a.x, 0, b.z - a.z);
+            Vec3 side = d.lengthSqr() < 1e-8 ? Vec3.ZERO : new Vec3(-d.z, 0, d.x).normalize().scale(o);
+            out.add(pts.get(i).add(side).add(0, 0.01, 0));
+        }
+        return out;
+    }
+
+    private static void quad4(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3, int col, float a) {
+        v(vc, m, p0.subtract(cp), 0, 0, col, a);
+        v(vc, m, p1.subtract(cp), 1, 0, col, a);
+        v(vc, m, p2.subtract(cp), 1, 1, col, a);
+        v(vc, m, p3.subtract(cp), 0, 1, col, a);
+    }
+
+    private static void v(VertexConsumer vc, Matrix4f m, Vec3 p, float uu, float vv, int c, float a) {
+        vc.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setUv(uu, vv)
+          .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, (int) (Mth.clamp(a, 0f, 1f) * 255)).setLight(0xF000F0);
+    }
+
+    /** Billboard cuadrado de cara a la camara (mismo formato que los de BlackHoles). */
+    private static final class BlackHolesBridge {
+        static void quad(VertexConsumer vc, Matrix4f m, Vec3 c, Vector3f l, Vector3f u, float s, int col, float a) {
+            float h = s * 0.5f;
+            vv(vc, m, c.x - l.x() * h - u.x() * h, c.y - l.y() * h - u.y() * h, c.z - l.z() * h - u.z() * h, 1, 1, col, a);
+            vv(vc, m, c.x + l.x() * h - u.x() * h, c.y + l.y() * h - u.y() * h, c.z + l.z() * h - u.z() * h, 0, 1, col, a);
+            vv(vc, m, c.x + l.x() * h + u.x() * h, c.y + l.y() * h + u.y() * h, c.z + l.z() * h + u.z() * h, 0, 0, col, a);
+            vv(vc, m, c.x - l.x() * h + u.x() * h, c.y - l.y() * h + u.y() * h, c.z - l.z() * h + u.z() * h, 1, 0, col, a);
+        }
+
+        private static void vv(VertexConsumer vc, Matrix4f m, double x, double y, double z, float uu, float vq, int c, float a) {
+            vc.addVertex(m, (float) x, (float) y, (float) z).setUv(uu, vq)
+              .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, (int) (Mth.clamp(a, 0f, 1f) * 255)).setLight(0xF000F0);
+        }
+    }
+}

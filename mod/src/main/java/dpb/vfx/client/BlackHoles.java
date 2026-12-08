@@ -26,7 +26,7 @@ final class BlackHoles {
     private BlackHoles() {}
 
     private static final int WARN = 40;
-    private static final double R = 2.6, PULL = 42, LIFT = 3.5;
+    private static final double R = 2.6, PULL = 20, LIFT = 3.5;   // 1.0.6: tiro constante en 20 bloques
     private static final Random RND = new Random();
 
     private static final class Streak { Vec3 p, v; int age, col; }
@@ -103,15 +103,17 @@ final class BlackHoles {
                 return false;
             });
             // atraccion del jugador local: cada vez mas fuerte al acercarse (el servidor lo traga en el horizonte)
-            if (active && s > 0.5f && pl != null && !pl.isSpectator() && !pl.isCreative()) {
+            // 1.0.6: tambien en creativo (antes no se notaba al probar); en el borde (20) un tiro leve que se escapa corriendo,
+            // a ~6 bloques iguala al sprint y mas cerca ya no se puede salir
+            if (active && s > 0.5f && pl != null && !pl.isSpectator()) {
                 Vec3 d = c.subtract(pl.position().add(0, pl.getBbHeight() * 0.5, 0));
                 double dist = d.length();
                 if (dist < PULL && dist > 0.3) {
                     double f = 1 - dist / PULL;
-                    double acc = 0.006 + 0.095 * Math.pow(f, 2.6);
+                    double acc = 0.025 + 0.2 * f * f;
                     Vec3 dn = d.scale(1 / dist);
                     Vec3 add = dn.scale(acc);
-                    if (dist < 14) add = add.add(0, 0.03 * (1 - dist / 14), 0);   // menos gravedad cerca: te levanta
+                    if (dist < 10) add = add.add(0, 0.05 * (1 - dist / 10), 0);   // menos gravedad cerca: te levanta
                     pl.setDeltaMovement(pl.getDeltaMovement().add(add));
                     if (dist < 12 && h.age % 8 == 0) ClientVfx.shake((float) (0.15 + 0.35 * (1 - dist / 12)), 10);
                 }

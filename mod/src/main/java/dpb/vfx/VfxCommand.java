@@ -362,6 +362,21 @@ public final class VfxCommand {
                 .then(f("damage").executes(c -> diveWave(c, FloatArgumentType.getFloat(c, "damage")))))))))
             // DPB mod 1.0.3: /dpbvfx vfig <nombre> <nf>: un fotograma de las figuras de VIRTUE (puntos en dpb_vfig.txt) en la posicion y
             // giro del que lo ejecuta (los marcadores no llegan al cliente); nf 0 = sin los puntos que no salen en FURIOUS
+            // DPB mod 1.0.6: DEATHSTRIKE. /dpbvfx dsline <desde> <hasta> <estilo> <ancho> <vida> y dslineto <desde> <entidad> ...:
+            // estilo red|black (cinta), redground|blackground (marca pegada al suelo), redlaser|blacklaser (laser con brillo rojo/ultravioleta).
+            // Repetirlo con los mismos extremos (o, en los lasers, el mismo origen) lo mantiene. /dpbvfx dskanji <pos> <tam> <vida>:
+            // kanji 死 dibujado con lineas en el cielo, de cara al giro del que lo ejecuta, con dos anillos de runas.
+            .then(Commands.literal("dsline").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false))
+                .then(Commands.argument("style", StringArgumentType.word()).then(f("width").then(i("life").executes(c ->
+                    dsLine(c, Vec3Argument.getVec3(c, "from"), Vec3Argument.getVec3(c, "to")))))))))
+            .then(Commands.literal("dslineto").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("target", EntityArgument.entity())
+                .then(Commands.argument("style", StringArgumentType.word()).then(f("width").then(i("life").executes(c ->
+                    dsLine(c, Vec3Argument.getVec3(c, "from"), EntityArgument.getEntity(c, "target").position()))))))))
+            .then(Commands.literal("dskanji").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(f("size").then(i("life").executes(c -> {
+                Vec3 p = Vec3Argument.getVec3(c, "pos");
+                return send(c, p, new VfxPayload(VfxPayload.DSKANJI, 0, p.x, p.y, p.z, 0, 0, 0, 0, FloatArgumentType.getFloat(c, "size"),
+                        IntegerArgumentType.getInteger(c, "life"), 0, c.getSource().getRotation().y), true);
+            })))))
             .then(Commands.literal("vfig").then(Commands.argument("name", StringArgumentType.word()).then(i("nf").executes(c -> {
                 Vec3 p = c.getSource().getPosition();
                 net.minecraft.world.phys.Vec2 r = c.getSource().getRotation();
@@ -460,6 +475,12 @@ public final class VfxCommand {
             n++;
         }
         return n;
+    }
+
+    /** 1.0.6: DEATHSTRIKE: linea / marca de suelo / laser (estilo en tex). */
+    private static int dsLine(CommandContext<CommandSourceStack> c, Vec3 a, Vec3 b) {
+        return send(c, a, new VfxPayload(VfxPayload.DSLINE, 0, a.x, a.y, a.z, b.x, b.y, b.z, 0, FloatArgumentType.getFloat(c, "width"),
+                IntegerArgumentType.getInteger(c, "life"), 0, 0f, 0f, StringArgumentType.getString(c, "style")), true);
     }
 
     private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {

@@ -69,6 +69,11 @@ public final class DragonBrain {
         double hurt;
         int rageCd, vert;
         boolean rage;
+        /** 1.0.6: EMBESTIDA a un jugador: ticks que faltan (carga + carrera), objetivo, direccion y si ya golpeo */
+        int ram;
+        ServerPlayer ramTgt;
+        Vec3 ramDir;
+        boolean ramHit;
     }
 
     private static boolean prime(EnderDragon d) {
@@ -151,7 +156,7 @@ public final class DragonBrain {
         }
         // 1.0.6: RABIA: si en Prime recibe mucho dano seguido, hace 3-4 embestidas rapidas seguidas, sube en vertical y
         // remata con un mega picado (SUPER DIVE del datapack, dke:sdv/start)
-        if (prime(d) && s.dashes == 0 && s.vert == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
+        if (prime(d) && s.dashes == 0 && s.vert == 0 && s.ram == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
             s.rage = true;
             s.dashes = 3 + d.getRandom().nextInt(2);
             s.dashT = 0;
@@ -160,7 +165,9 @@ public final class DragonBrain {
             s.rageCd = 700;
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.7f);
         }
-        if (s.vert > 0) {
+        if (s.ram > 0) {
+            ramTick(l, d, s);
+        } else if (s.vert > 0) {
             vertTick(l, d, s);
         } else if (s.dashes > 0) {
             dashTick(l, d, s);
@@ -179,7 +186,7 @@ public final class DragonBrain {
             s.target = new Vec3(x, s.ty, z);
         }
         avoidTerrain(d, s);
-        if (s.dashes == 0 && s.vert == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
+        if (s.dashes == 0 && s.vert == 0 && s.ram == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
     }
 
     public static Vec3 holdTarget(EnderDragon d) {
@@ -223,7 +230,14 @@ public final class DragonBrain {
         if (roll < 3) {
             s.dashes = 2 + r.nextInt(3);
             s.dashT = 0;
-        } else if (roll < 5) {
+        } else if (roll < 5 && nearestFighter(l, d) instanceof ServerPlayer rp && rp.distanceToSqr(d) < 80 * 80) {
+            // 1.0.6: EMBESTIDA: elige a un jugador, se para a cargar y va directo a por el para empujarlo
+            s.ram = RAM_WIND + RAM_RUN;
+            s.ramTgt = rp;
+            s.ramHit = false;
+            s.ramDir = null;
+            l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 1.2f);
+        } else if (roll < 7) {
             Player swoop = nearestFighter(l, d);
             if (swoop != null) {
                 double a = r.nextDouble() * Math.PI * 2, off = 6 + r.nextDouble() * 6;
@@ -277,6 +291,62 @@ public final class DragonBrain {
                 s.age = 0;
             }
         }
+    }
+
+    private static final int RAM_WIND = 22, RAM_RUN = 34;
+    private static final double RAM_SPEED = 2.9;
+
+    /**
+     * 1.0.6: EMBESTIDA: 22 ticks frenando y mirando al jugador (rugido, linea de aviso del mod hacia el), luego carrera recta
+     * a donde estara (posicion + velocidad x 8) a 2.9 b/tick; si lo toca: empujon fuerte (2.6 horizontal, 0.9 hacia arriba)
+     * y 8 de dano. Acaba al pasar de largo, al tocar suelo o a los 34 ticks.
+     */
+    private static void ramTick(ServerLevel l, EnderDragon d, State s) {
+        s.ram--;
+        ServerPlayer p = s.ramTgt;
+        if (p == null || !p.isAlive() || p.isSpectator() || p.level() != l) { s.ram = 0; endRam(d, s); return; }
+        if (s.ram >= RAM_RUN) {   // carga
+            d.setDeltaMovement(d.getDeltaMovement().scale(0.8));
+            Vec3 to = p.position().subtract(d.position());
+            s.target = p.position().add(0, 2, 0);
+            float want = (float) (180.0 - Mth.atan2(to.x, to.z) * Mth.RAD_TO_DEG);
+            d.setYRot(Mth.approachDegrees(d.getYRot(), want, 12f));
+            if (s.ram % 4 == 0)
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(l, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.BEAM, 0,
+                        d.getX(), d.getY() + 2, d.getZ(), p.getX(), p.getY() + 1, p.getZ(), 0xFF3B6B, 0.18f, 5, 0, 0f));
+            if (s.ram == RAM_RUN) {
+                Vec3 aim = p.position().add(p.getDeltaMovement().multiply(8, 0, 8)).add(0, 1, 0);
+                s.ramDir = aim.subtract(d.position()).normalize();
+                dpb.vfx.DragonAura.boost(d, RAM_RUN);
+                l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.8f);
+                l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.6f);
+            }
+            return;
+        }
+        d.setDeltaMovement(s.ramDir.scale(RAM_SPEED));
+        s.target = d.position().add(s.ramDir.scale(20));
+        float want = (float) (180.0 - Mth.atan2(s.ramDir.x, s.ramDir.z) * Mth.RAD_TO_DEG);
+        d.setYRot(Mth.approachDegrees(d.getYRot(), want, 20f));
+        if (!s.ramHit && d.getBoundingBox().inflate(3).intersects(p.getBoundingBox())) {
+            s.ramHit = true;
+            Vec3 k = new Vec3(s.ramDir.x, 0, s.ramDir.z).normalize().scale(2.6);
+            p.hurt(d.damageSources().mobAttack(d), 8f);
+            p.setDeltaMovement(k.x, 0.9, k.z);
+            p.hurtMarked = true;
+            l.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_KNOCKBACK, net.minecraft.sounds.SoundSource.HOSTILE, 4f, 0.6f);
+            l.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.MACE_SMASH_GROUND_HEAVY, net.minecraft.sounds.SoundSource.HOSTILE, 3f, 0.8f);
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(l, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.FLASH, 0,
+                    p.getX(), p.getY() + 1, p.getZ(), 0, 0, 0, 0xFF3B6B, 5f, 8, 0, 0f));
+        }
+        boolean past = s.ramDir.dot(p.position().subtract(d.position())) < -14;
+        if (s.ram <= 0 || past || d.getY() < clearance(l, d.getX(), d.getZ()) + 3) { s.ram = 0; endRam(d, s); }
+    }
+
+    private static void endRam(EnderDragon d, State s) {
+        s.ramTgt = null;
+        s.ty = d.getY();
+        s.orbitR = orbitClamp(d, Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()));
+        s.age = 0;
     }
 
     /** 1.0.6: embestida vertical de la rabia (sube recto ~40 bloques) y al acabar lanza el mega picado (SUPER DIVE). */

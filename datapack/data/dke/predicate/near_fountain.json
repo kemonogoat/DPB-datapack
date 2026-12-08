@@ -1,0 +1,9 @@
+{
+  "condition": "minecraft:location_check",
+  "predicate": {
+    "position": {
+      "x": {"min": -11, "max": 11},
+      "z": {"min": -11, "max": 11}
+    }
+  }
+}

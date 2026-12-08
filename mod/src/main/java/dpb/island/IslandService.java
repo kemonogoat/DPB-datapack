@@ -47,8 +47,6 @@ public final class IslandService {
         Pillars.clearAll(end, true);
         Scores.set(end.getServer(), "$init", "dke.isl", 4);
         Garden.start(end, Garden.Mode.RESET, true);
-        end.getServer().getPlayerList().broadcastSystemMessage(
-                Component.literal("Isla: reiniciando (unos 10 s)").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE)), false);
         Dpb.LOG.info("[DPB] isla reiniciada");
     }
 
