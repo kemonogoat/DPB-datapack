@@ -1,4 +1,6 @@
 # Ultimate v184: empieza la animacion de invocacion: intro theme parte 1 (327 ticks) y espiral hacia el centro / ejecutor: servidor / forzar: function dke:force/summon_intro
+# DPB mod 1.0.4: fuera cualquier dragon de vanilla (con el si/run abortaba y la animacion no se veia) y vanilla ya no lo vuelve a sacar
+dpbhook nofight
 function dke:si/kill
 scoreboard players set $si dke.si 1
 scoreboard players set $t dke.si 0

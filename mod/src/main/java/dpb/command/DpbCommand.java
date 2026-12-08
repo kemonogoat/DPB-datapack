@@ -68,6 +68,8 @@ public final class DpbCommand {
                         .then(Commands.literal("wreck").executes(c -> { dpb.island.Pillars.wreckAll(end(c)); return 1; }))
                         .then(Commands.literal("barren").executes(c -> { Garden.start(end(c), Garden.Mode.BARREN, false); return 1; }))
                         .then(Commands.literal("sof").executes(c -> { Garden.setOfFools(end(c)); return 1; }))
+                        // DPB mod 1.0.4: /dpbhook island heal: rellena de end stone los hoyos y escalones de la isla arrasada (Garden.healStart)
+                        .then(Commands.literal("heal").executes(c -> { Garden.healStart(); return 1; }))
                         .then(Commands.literal("bloom").executes(c -> { dpb.island.TowerBloom.start(end(c)); return 1; }))
                         .then(Commands.literal("damage").then(Commands.argument("level", IntegerArgumentType.integer(1, 7))
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
@@ -77,6 +79,9 @@ public final class DpbCommand {
                 // cada uno); sin ese mod, ojo de ender
                 .then(Commands.literal("endeyes").then(Commands.argument("targets", net.minecraft.commands.arguments.EntityArgument.entities())
                         .executes(c -> endEyes(net.minecraft.commands.arguments.EntityArgument.getEntities(c, "targets")))))
+                // DPB mod 1.0.4: /dpbhook nofight: quita el dragon que no salio de la invocacion (el de vanilla la primera vez) y deja el
+                // combate como ganado para que vanilla no lo vuelva a sacar: la pelea empieza solo con las 4 perlas
+                .then(Commands.literal("nofight").executes(c -> { dpb.island.IslandService.noFight(c.getSource().getServer().getLevel(net.minecraft.world.level.Level.END)); return 1; }))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {

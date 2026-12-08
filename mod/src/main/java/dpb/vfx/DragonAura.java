@@ -19,7 +19,7 @@ public final class DragonAura {
         for (EnderDragon d : end.getDragons()) {
             if (!d.isAlive() || !d.getTags().contains("dke.started")) continue;
             int ph = Scores.get(d, "dke.phase", -1);
-            int mode = ph == 3 || ph == 4 ? PRIME : ph == 1 && d.getTags().contains("dke.freed") ? FREED : 0;
+            int mode = ph == 3 || ph == 4 ? PRIME : 0;   // 1.0.4: en Chaos Prison el dragon no lleva aura ni estela (solo en Prime / Final Roar)
             if (mode != 0) send(d, mode, 10);
             // 1.0.2g: en los picados y embestidas (va a mas de 1,6 bloques/tick) las 3 estelas se intensifican solas
             net.minecraft.world.phys.Vec3 last = LAST.put(d.getId(), d.position());
@@ -32,6 +32,8 @@ public final class DragonAura {
 
     /** Destello del aura durante "ticks" ticks. */
     public static void boost(EnderDragon d, int ticks) {
+        int ph = Scores.get(d, "dke.phase", -1);
+        if (ph != 3 && ph != 4) return;   // 1.0.4: solo en Prime / Final Roar
         send(d, BOOST, ticks);
     }
 

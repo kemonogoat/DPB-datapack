@@ -280,6 +280,12 @@ public final class VfxCommand {
                 return send(c, a, new VfxPayload(VfxPayload.BOLT, 0, a.x, a.y, a.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "height"), 14,
                         c.getSource().getLevel().getRandom().nextInt(1 << 30), 0, 0f, ""), false);
             })))))
+            // DPB mod 1.0.4: /dpbvfx boltline <desde> <hasta> <color> <vida>: mini rayo de neon entre dos puntos (cables de los tridentes)
+            .then(Commands.literal("boltline").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().then(i("life").executes(c -> {
+                Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+                return send(c, a, new VfxPayload(VfxPayload.BOLT, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c), 0, IntegerArgumentType.getInteger(c, "life"),
+                        c.getSource().getLevel().getRandom().nextInt(1 << 30), 1f, 0f, ""), false);
+            }))))))
             // Ender Grid: red de lineas cada 5 bloques (desfase o1/o2, variante 1 = girada 45) quieta arriba "hold" ticks y cayendo "fall"
             .then(Commands.literal("grid").then(Commands.argument("offset", Vec3Argument.vec3(false)).then(f("floor").then(i("variant").then(i("hold").then(i("fall")
                 .then(color().executes(c -> grid(c, false)).then(i("last").executes(c -> grid(c, IntegerArgumentType.getInteger(c, "last") == 1))))))))))
@@ -329,11 +335,9 @@ public final class VfxCommand {
             // 1.0.2b: onda expansiva: anillos concentricos hasta "radius" (ground ya no se usa)
             // DPB mod 1.0.2h: /dpbvfx divewave <pos> <color> <radio> <vida>: onda de impacto de los dives (pixel art por el suelo con
             // cola de colores + anillo vertical que sube); solo visual: el dano y el empuje siguen en el datapack
-            .then(Commands.literal("divewave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("radius").then(i("life").executes(c -> {
-                Vec3 p = Vec3Argument.getVec3(c, "pos");
-                return send(c, p, new VfxPayload(VfxPayload.DIVEWAVE, 0, p.x, p.y, p.z, 0, 0, 0, col(c),
-                        FloatArgumentType.getFloat(c, "radius"), IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
-            }))))))
+            // DPB mod 1.0.4: [damage] opcional: la onda grande lleva el dano por toda la isla (dpb.ai.dragon.DiveWave; se esquiva saltando)
+            .then(Commands.literal("divewave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("radius").then(i("life").executes(c -> diveWave(c, 0))
+                .then(f("damage").executes(c -> diveWave(c, FloatArgumentType.getFloat(c, "damage")))))))))
             // DPB mod 1.0.3: /dpbvfx vfig <nombre> <nf>: un fotograma de las figuras de VIRTUE (puntos en dpb_vfig.txt) en la posicion y
             // giro del que lo ejecuta (los marcadores no llegan al cliente); nf 0 = sin los puntos que no salen en FURIOUS
             .then(Commands.literal("vfig").then(Commands.argument("name", StringArgumentType.word()).then(i("nf").executes(c -> {
@@ -416,8 +420,22 @@ public final class VfxCommand {
         return 1;
     }
 
+    /** 1.0.4: /dpbvfx divewave: dibujo en todo el End y, con dano > 0, la onda que golpea (solo las grandes, radio >= 14). */
+    private static int diveWave(CommandContext<CommandSourceStack> c, float dmg) throws CommandSyntaxException {
+        Vec3 p = Vec3Argument.getVec3(c, "pos");
+        float r = FloatArgumentType.getFloat(c, "radius");
+        if (dmg > 0 && r >= 14) dpb.ai.dragon.DiveWave.start(p, dmg);
+        return send(c, p, new VfxPayload(VfxPayload.DIVEWAVE, 0, p.x, p.y, p.z, 0, 0, 0, col(c),
+                r, IntegerArgumentType.getInteger(c, "life"), 0, 0f), true);
+    }
+
     private static int send(CommandContext<CommandSourceStack> c, Vec3 at, VfxPayload p, boolean wholeLevel) {
         ServerLevel level = c.getSource().getLevel();
+        // 1.0.4: si el efecto va pegado a una entidad, va a la dimension de esa entidad (antes "execute as ... run dpbvfx" sin
+        // "at" mandaba el paquete al Overworld y en el End no se veia: pilares y fuego de la invocacion de Prime invisibles)
+        if (p.ent() != 0 && level.getEntity(p.ent()) == null)
+            for (ServerLevel lv : level.getServer().getAllLevels()) if (lv.getEntity(p.ent()) != null) { level = lv; break; }
+        if (p.ent() == 0 && c.getSource().getEntity() != null) level = (ServerLevel) c.getSource().getEntity().level();
         // 1.0.2h: en el End todas las animaciones llegan a todos los jugadores (aunque las provoque uno y esten lejos)
         if (wholeLevel || level.dimension() == net.minecraft.world.level.Level.END) PacketDistributor.sendToPlayersInDimension(level, p);
         else PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, 256, p);

@@ -1,6 +1,7 @@
 # linea 3D hasta la torre: wax_off (1 por bloque, solo en los ticks de renovacion $pr=1) y dano 2 (dke:cable) cada 10 ticks por jugador
 scoreboard players add $n dke.tt 1
-execute if score $pr dke.tt matches 1 run particle minecraft:wax_off ~ ~ ~ 0 0 0 0 1 force @a[distance=..96]
+# DPB mod 1.0.4: el cable son mini rayos de neon del mod (boltline, un tramo por bloque, se renueva cada 6 ticks) en vez de particulas / forzar: /function dke:force/towertrident
+execute if score $pr dke.tt matches 1 run dpbvfx boltline ~ ~ ~ ^ ^ ^1 c14cff 7
 # Ultimate v119: pulsos que viajan por el cable (cada 12 bloques). Forzar: /function dke:force/towertrident
 scoreboard players operation $cq dke.tt = $n dke.tt
 scoreboard players operation $cq dke.tt %= $12 dke.tt

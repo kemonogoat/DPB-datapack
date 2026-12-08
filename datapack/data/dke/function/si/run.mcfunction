@@ -7,7 +7,7 @@ execute if score $t dke.si matches 43..326 as @e[type=minecraft:block_display,ta
 execute if score $t dke.si matches 268 run function dke:si/wing_fx
 execute if score $t dke.si matches 327 run function dke:si/p2
 execute if score $t dke.si matches 327..340 run function dke:si/up_mv
-execute if score $t dke.si matches 42..340 run function dke:si/hit_chk
+# DPB mod 1.0.4: la animacion ya no se salta golpeando o disparando al huevo (se saltaba sola con cualquier flecha cerca) / forzar: function dke:si/skip
 execute unless score $si dke.si matches 1 run return 0
 execute if score $t dke.si matches 230 run function dke:si/wings
 execute if score $t dke.si matches 341 run function dke:si/boom

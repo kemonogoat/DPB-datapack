@@ -1,6 +1,7 @@
 scoreboard players add $n dke.omt 1
 # cable = una linea de particulas wax_off (no caen), 1 por bloque, solo en los ticks de renovacion ($pr=1)
-execute if score $pr dke.omt matches 1 run particle minecraft:wax_off ~ ~0.3 ~ 0 0 0 0 1 force @a[distance=..96]
+# DPB mod 1.0.4: el cable son mini rayos de neon del mod (boltline, un tramo por bloque, se renueva cada 6 ticks) en vez de particulas / forzar: /function dke:force/omnitrident
+execute if score $pr dke.omt matches 1 run dpbvfx boltline ~ ~0.3 ~ ^ ^0.3 ^1 c14cff 7
 # danio: 6 (dke:cable) cada 10 ticks por jugador (cooldown en su score dke.omt), una vez por jugador y tick
 execute if score $lethal dke.omt matches 1 as @a[gamemode=!spectator,distance=..1.3] unless score @s dke.omt matches 1.. run function dke:omt/zap
 # llegada: el extremo del dorado esta en horizontal (cualquier altura)

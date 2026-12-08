@@ -36,7 +36,7 @@ public final class IslandService {
             EndDragonFightAccess acc = (EndDragonFightAccess) fight;
             acc.dpb$setDragonUUID(null);
             acc.dpb$setDragonKilled(true);
-            acc.dpb$setPreviouslyKilled(false);
+            acc.dpb$setPreviouslyKilled(true);   // 1.0.4: con false vanilla volvia a sacar su dragon al revisar el combate (y la pelea empezaba sin raid)
             acc.dpb$spawnExitPortal(false);
         } else {
             CenterSpike.place(end, portal(), false);
@@ -49,6 +49,18 @@ public final class IslandService {
         end.getServer().getPlayerList().broadcastSystemMessage(
                 Component.literal("Isla: reiniciando (unos 10 s)").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE)), false);
         Dpb.LOG.info("[DPB] isla reiniciada");
+    }
+
+    /** 1.0.4: quita los dragones y marca el combate como terminado (sin portal nuevo ni huevo): espera a las perlas. */
+    public static void noFight(ServerLevel end) {
+        if (end == null) return;
+        for (EnderDragon d : new ArrayList<>(end.getDragons())) d.discard();
+        EndDragonFight fight = end.getDragonFight();
+        if (fight == null) return;
+        EndDragonFightAccess acc = (EndDragonFightAccess) fight;
+        acc.dpb$setDragonUUID(null);
+        acc.dpb$setDragonKilled(true);
+        acc.dpb$setPreviouslyKilled(true);
     }
 
     /** Final de la invocacion (dke:si/finish): pilares rotos de YUNG con cristales y dragon nuevo del combate de vanilla. */

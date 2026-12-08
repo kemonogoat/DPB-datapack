@@ -116,12 +116,40 @@ public final class ArrivalPlatform {
     private static void support(ServerLevel end, int x, int top, int z) {
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         int y = top, min = Math.max(end.getMinBuildHeight() + 1, top - 70);
-        while (y > min && end.getBlockState(p.set(x, y, z)).isAir()) y--;
+        // 1.0.4: baja tambien a traves de plantas y bloques blandos (antes el pilar se apoyaba en una flor y quedaba colgando)
+        while (y > min && (end.getBlockState(p.set(x, y, z)).isAir() || IslandLayout.isSoft(end.getBlockState(p)))) y--;
         if (y <= min || isStair(end.getBlockState(p.set(x, y, z)))) return;
         BlockState col = Blocks.PURPUR_PILLAR.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
         for (int yy = y + 1; yy <= top; yy++) {
             boolean cap = yy == top || yy <= y + 1;
             end.setBlock(p.set(x, yy, z), cap ? Blocks.END_STONE_BRICKS.defaultBlockState() : col, 2);
+        }
+    }
+
+    /**
+     * 1.0.4: alarga hasta el suelo los pilares de soporte de la plataforma y de la escalera (esquinas y laterales cada 8
+     * pasos) que quedaron colgando porque el relieve de debajo cambio (reinicio, Set of Fools, Chaos Prison, regeneracion).
+     */
+    public static void reground(ServerLevel end) {
+        IslandData d = IslandData.get(end);
+        if (d.arrival != VERSION) return;
+        java.util.List<int[]> cols = new java.util.ArrayList<>();
+        for (int[] c : new int[][]{{HALF, HALF}, {HALF, -HALF}, {-HALF, HALF}, {-HALF, -HALF}}) cols.add(new int[]{X + c[0], c[1]});
+        for (int i = 4; X - HALF - 1 - i > d.stairEndX; i += 8) for (int dz = -2; dz <= 2; dz += 4) cols.add(new int[]{X - HALF - 1 - i, dz});
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState col = Blocks.PURPUR_PILLAR.defaultBlockState().setValue(RotatedPillarBlock.AXIS, Direction.Axis.Y);
+        for (int[] c : cols) {
+            int x = c[0], z = c[1];
+            if (!end.hasChunk(x >> 4, z >> 4)) continue;
+            // fondo del pilar: el bloque de escalera/pilar mas bajo de la columna bajo la plataforma
+            int y = FLOOR_Y;
+            while (y > end.getMinBuildHeight() + 1 && !isStair(end.getBlockState(p.set(x, y, z)))) y--;
+            while (y > end.getMinBuildHeight() + 1 && isStair(end.getBlockState(p.set(x, y - 1, z)))) y--;
+            if (!isStair(end.getBlockState(p.set(x, y, z)))) continue;
+            int g = y - 1, min = Math.max(end.getMinBuildHeight() + 1, y - 70);
+            while (g > min && (end.getBlockState(p.set(x, g, z)).isAir() || IslandLayout.isSoft(end.getBlockState(p)))) g--;
+            if (g <= min || g >= y - 1) continue;
+            for (int yy = g + 1; yy < y; yy++) end.setBlock(p.set(x, yy, z), yy == g + 1 ? Blocks.END_STONE_BRICKS.defaultBlockState() : col, 2);
         }
     }
 

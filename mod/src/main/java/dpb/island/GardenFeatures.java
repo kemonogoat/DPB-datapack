@@ -126,37 +126,54 @@ final class GardenFeatures {
             int[] ground = new int[n];
             for (int i = 0; i < n; i++) ground[i] = IslandLayout.groundY(l, Mth.floor(s[i][0]), Mth.floor(s[i][1]), 140);
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-            Long2IntOpenHashMap done = new Long2IntOpenHashMap();
+            // 1.0.4: altura suave en relieve fuerte: media de 33 pasos (16 bloques), pendiente maxima 1 bloque cada 3
+            // (pasadas hacia delante y hacia atras) y arcen de 4 bloques que mezcla el camino con la pradera (sin muros ni escalones)
+            double[] hs = new double[n];
             for (int i = 0; i < n; i++) {
-                // altura suavizada a lo largo del camino
-                int sum = 0, c = 0;
-                for (int k = Math.max(0, i - 9); k <= Math.min(n - 1, i + 9); k++) if (ground[k] != Integer.MIN_VALUE) { sum += ground[k]; c++; }
-                if (c == 0) continue;
-                int h = Math.round(sum / (float) c);
-                if (Math.hypot(s[i][0], s[i][1]) < 16) h = IslandLayout.CENTER_Y;
-                for (int dx = -3; dx <= 3; dx++) {
-                    for (int dz = -3; dz <= 3; dz++) {
-                        int x = Mth.floor(s[i][0]) + dx, z = Mth.floor(s[i][1]) + dz;
-                        double dd = Math.hypot(x + 0.5 - s[i][0], z + 0.5 - s[i][1]);
-                        if (dd > HALF + 1.0) continue;
-                        if (Math.hypot(x, z) <= CenterSpike.RIM + 1.5) continue; // la fuente
-                        long key = BlockPos.asLong(x, 0, z);
-                        boolean edge = dd > HALF;
-                        if (done.containsKey(key) && (done.get(key) == 0 || edge)) continue;
-                        done.put(key, edge ? 1 : 0);
-                        int g = IslandLayout.groundY(l, x, z, 140);
-                        if (g == Integer.MIN_VALUE) continue;
-                        int target = edge ? (g + h + 1) / 2 : h; // el borde rampa entre camino y pradera
-                        for (int y = g + 1; y <= target; y++) set(l, p.set(x, y, z), Blocks.END_STONE.defaultBlockState());
-                        for (int y = g; y > target; y--) set(l, p.set(x, y, z), Blocks.AIR.defaultBlockState());
-                        for (int y = target + 1; y <= target + 3; y++) {
-                            BlockState a = l.getBlockState(p.set(x, y, z));
-                            if (!a.isAir() && IslandLayout.isSoft(a)) set(l, p, Blocks.AIR.defaultBlockState());
-                        }
-                        set(l, p.set(x, target, z), edge ? edgeBlock(pal, r, x, z) : pathBlock(pal, r, x, z));
-                        if (IslandLayout.isSoft(l.getBlockState(p.set(x, target - 1, z)))) set(l, p, (pal.betterEnd ? Blocks.END_STONE : Blocks.DIRT).defaultBlockState());
-                    }
+                double sum = 0; int c = 0;
+                for (int k = Math.max(0, i - 16); k <= Math.min(n - 1, i + 16); k++) if (ground[k] != Integer.MIN_VALUE) { sum += ground[k]; c++; }
+                hs[i] = c == 0 ? Double.NaN : sum / c;
+                if (Math.hypot(s[i][0], s[i][1]) < 16) hs[i] = IslandLayout.CENTER_Y;
+            }
+            final double SLOPE = 0.5 / 3.0;
+            for (int i = 1; i < n; i++) if (!Double.isNaN(hs[i]) && !Double.isNaN(hs[i - 1])) hs[i] = Mth.clamp(hs[i], hs[i - 1] - SLOPE, hs[i - 1] + SLOPE);
+            for (int i = n - 2; i >= 0; i--) if (!Double.isNaN(hs[i]) && !Double.isNaN(hs[i + 1])) hs[i] = Mth.clamp(hs[i], hs[i + 1] - SLOPE, hs[i + 1] + SLOPE);
+            final double SHOULDER = 4.0;
+            int rad = (int) Math.ceil(HALF + SHOULDER) + 1;
+            it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap bestD = new it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap();
+            it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap bestH = new it.unimi.dsi.fastutil.longs.Long2DoubleOpenHashMap();
+            for (int i = 0; i < n; i++) {
+                if (Double.isNaN(hs[i])) continue;
+                for (int dx = -rad; dx <= rad; dx++) for (int dz = -rad; dz <= rad; dz++) {
+                    int x = Mth.floor(s[i][0]) + dx, z = Mth.floor(s[i][1]) + dz;
+                    double dd = Math.hypot(x + 0.5 - s[i][0], z + 0.5 - s[i][1]);
+                    if (dd > HALF + SHOULDER) continue;
+                    long key = BlockPos.asLong(x, 0, z);
+                    if (bestD.containsKey(key) && bestD.get(key) <= dd) continue;
+                    bestD.put(key, dd); bestH.put(key, hs[i]);
                 }
+            }
+            for (var e : bestD.long2DoubleEntrySet()) {
+                long key = e.getLongKey();
+                int x = BlockPos.getX(key), z = BlockPos.getZ(key);
+                double dd = e.getDoubleValue(), h = bestH.get(key);
+                if (Math.hypot(x, z) <= CenterSpike.RIM + 1.5) continue; // la fuente
+                int g = IslandLayout.groundY(l, x, z, 140);
+                if (g == Integer.MIN_VALUE) continue;
+                boolean path = dd <= HALF, edge = !path && dd <= HALF + 1.0;
+                double w = path ? 0 : Mth.clamp((dd - HALF) / SHOULDER, 0, 1);
+                w = w * w * (3 - 2 * w);
+                int target = (int) Math.round(h * (1 - w) + g * w);
+                if (target == g && !path && !edge) continue;
+                for (int y = g + 1; y <= target; y++) set(l, p.set(x, y, z), Blocks.END_STONE.defaultBlockState());
+                for (int y = g; y > target; y--) set(l, p.set(x, y, z), Blocks.AIR.defaultBlockState());
+                for (int y = target + 1; y <= target + 3; y++) {
+                    BlockState a = l.getBlockState(p.set(x, y, z));
+                    if (!a.isAir() && IslandLayout.isSoft(a)) set(l, p, Blocks.AIR.defaultBlockState());
+                }
+                BlockState top = path ? pathBlock(pal, r, x, z) : edge ? edgeBlock(pal, r, x, z) : pal.zoneAt(x, z, r).ground();
+                set(l, p.set(x, target, z), top);
+                if (IslandLayout.isSoft(l.getBlockState(p.set(x, target - 1, z)))) set(l, p, (pal.betterEnd ? Blocks.END_STONE : Blocks.DIRT).defaultBlockState());
             }
             // farolas a los lados cada ~14 bloques
             for (int i = 10, side = 1; i < n - 30; i += 28, side = -side) {

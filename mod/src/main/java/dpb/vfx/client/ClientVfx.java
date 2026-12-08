@@ -137,7 +137,7 @@ public final class ClientVfx {
     private static final class Frame { double x0, y0, z0, x1, y1, z1; int color, life, age; }
     private static final List<Frame> FRAMES = new ArrayList<>();
     /** rayos de neon: tramos (x0,y0,z0,x1,y1,z1,ancho) precalculados */
-    private static final class Bolt { final List<double[]> segs = new ArrayList<>(); int color, life, age; double x, y, z; }
+    private static final class Bolt { final List<double[]> segs = new ArrayList<>(); int color, life, age; double x, y, z; boolean line; }   // 1.0.4: line = mini rayo entre dos puntos (sin destello en el suelo)
     private static final List<Bolt> BOLTS = new ArrayList<>();
     /** aros giratorios (discos de obsidiana, ruedas del eye dash) */
     private static final class Spin { int ent, color, life, age, mode; float r, yaw; double x, y, z, ox, oy, oz; }
@@ -295,7 +295,8 @@ public final class ClientVfx {
                 sp.mode = (int) p.x2(); sp.yaw = (float) Math.toRadians(p.y2() + 90); sp.r = p.size(); sp.color = p.color(); sp.life = sp.age + Math.max(2, p.life());
             }
             case VfxPayload.BOLT -> {
-                if (BOLTS.size() < 24) BOLTS.add(boltMake(p.x(), p.y(), p.z(), p.size(), p.color(), p.life(), p.count()));
+                if (p.speed() > 0) { if (BOLTS.size() < 400) BOLTS.add(boltLine(p.x(), p.y(), p.z(), p.x2(), p.y2(), p.z2(), p.color(), p.life(), p.count())); }   // 1.0.4
+                else if (BOLTS.size() < 24) BOLTS.add(boltMake(p.x(), p.y(), p.z(), p.size(), p.color(), p.life(), p.count()));
             }
             case VfxPayload.FRAME -> {
                 Frame fr = new Frame();
@@ -2271,6 +2272,23 @@ public final class ClientVfx {
 
     // ---------- rayos de neon ----------
     /** Zigzag de tramos de 1,5-3 bloques desde arriba hasta el suelo; 1.0.2g: como mucho 2 ramas cortas (antes muchas), chispas al tocar. */
+    /** 1.0.4: mini rayo de neon de a a b: zigzag fino (1 quiebro cada ~0,7 bloques) que tiembla al renovarse; sin ramas ni destello. */
+    private static Bolt boltLine(double ax, double ay, double az, double bx, double by, double bz, int color, int life, int seed) {
+        Bolt b = new Bolt();
+        b.color = color; b.life = Math.max(3, life); b.x = bx; b.y = by; b.z = bz; b.line = true;
+        java.util.Random r = new java.util.Random(seed);
+        double len = Math.sqrt((bx - ax) * (bx - ax) + (by - ay) * (by - ay) + (bz - az) * (bz - az));
+        int n = Math.max(2, (int) (len / 0.7));
+        double px = ax, py = ay, pz = az;
+        for (int i = 1; i <= n; i++) {
+            double f = i / (double) n, j = i == n ? 0 : 0.35;
+            double nx = Mth.lerp(f, ax, bx) + (r.nextDouble() - 0.5) * j, ny = Mth.lerp(f, ay, by) + (r.nextDouble() - 0.5) * j, nz = Mth.lerp(f, az, bz) + (r.nextDouble() - 0.5) * j;
+            b.segs.add(new double[]{px, py, pz, nx, ny, nz, 0.3});
+            px = nx; py = ny; pz = nz;
+        }
+        return b;
+    }
+
     private static Bolt boltMake(double x, double y, double z, float h, int color, int life, int seed) {
         Bolt b = new Bolt();
         b.color = color; b.life = Math.max(6, life); b.x = x; b.y = y; b.z = z;
@@ -2319,6 +2337,7 @@ public final class ClientVfx {
                 edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a, cp, 1.6 * s[6]);
                 edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], mix(b.color, 0xFFFFFF, 0.6f), a * 0.9f, cp, 0.45 * s[6]);
             }
+            if (b.line) continue;   // 1.0.4: los mini rayos de los cables no llevan destello
             // destello plano en el suelo
             double rr = 1.5 + t * 0.35;
             for (int k = 0; k < 12; k++) {

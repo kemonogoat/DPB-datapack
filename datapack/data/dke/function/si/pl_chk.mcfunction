@@ -1,5 +1,7 @@
 # Ultimate v184: cada segundo: pone las 4 perlas si se puede invocar al dragon (sin dragon, sin Set of Fools, isla hecha, alguien cerca) y las quita si no / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_pearls
 scoreboard players set $pc dke.si 0
+# DPB mod 1.0.4: el dragon de vanilla (sin pelea empezada) se quita para que salgan las perlas
+execute unless score $p1s dke.compat matches 1.. unless score $go dke.si matches 1 if entity @e[type=minecraft:ender_dragon,tag=!dke.started,limit=1] unless entity @e[type=minecraft:ender_dragon,tag=dke.started,limit=1] run dpbhook nofight
 execute if entity @e[type=minecraft:ender_dragon,limit=1] run return run function dke:si/pl_off
 execute if score $p1s dke.compat matches 1.. run return run function dke:si/pl_off
 execute unless score $init dke.isl matches 4 run return 0

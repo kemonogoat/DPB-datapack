@@ -186,6 +186,7 @@ public final class DragonPrimeBattle {
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
+        dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);

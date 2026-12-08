@@ -7,7 +7,7 @@ execute as @e[type=minecraft:end_crystal,tag=dke.p1c] run data modify entity @s 
 # Ultimate v175: por si se salto la raid: quita la jaula de obsidiana / ejecutor: servidor / forzar: function dke:raid/victory
 execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off
 title @a[predicate=dke:dragon_lair] times 10 70 20
-title @a[predicate=dke:dragon_lair] subtitle {"text":"Destruye los cristales","color":"light_purple"}
+title @a[predicate=dke:dragon_lair] subtitle {"text":"Golpea el ojo del centro","color":"light_purple"}
 title @a[predicate=dke:dragon_lair] title {"text":"RAID SUPERADA","color":"gold","bold":true}
 effect give @a[predicate=dke:dragon_lair] minecraft:darkness 8 0 true
 
@@ -22,3 +22,5 @@ execute as @e[type=minecraft:end_crystal,tag=dke.sof3] at @s run summon minecraf
 execute store result score $rtot dke.raid if entity @e[type=minecraft:end_crystal,tag=dke.p1c]
 # Ultimate v174: sin barra de la raid (oculta: rosa y sin nombre); la de Set of Fools cuenta las torres / ejecutor: servidor / forzar: function dke:compat/raid_bar_hide
 function dke:compat/raid_bar_hide
+# DPB mod 1.0.4: ya no hay que romper los 4 cristales: se van solos y el ojo del centro espera el golpe para la Chaos Prison (p1s/s1 -> to_s2) / ejecutor: servidor / forzar: function dke:force/raid_skip
+execute as @e[type=minecraft:end_crystal,tag=dke.p1c] at @s run function dke:p1s/crystal_off

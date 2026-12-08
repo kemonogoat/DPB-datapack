@@ -2,6 +2,10 @@
 # FASE 1 "¿?" (id interno dke.phase=0; Chaos Prison = 2a fase, id 1; Prime = 3a, id 3; Final Roar = 4a, id 4). $p1s = 1 mientras dura; el dragon esta oculto (bajo la isla, como en el dialogo del interludio), invisible, callado y no ataca ni se mueve
 # DPB mod 1.0.2g: niebla morada del End: solo en la raid y la Chaos Prison (/dpbvfx fog) / ejecutor: servidor / forzar: /dpbvfx fog <0..1> <ticks>
 execute in minecraft:the_end run dpbvfx fog 1 100
+# DPB mod 1.0.4: fuera de Prime vuelve el cielo normal del End
+execute in minecraft:the_end run dpbvfx skyclear 0
+# DPB mod 1.0.4: un dragon que no viene de la invocacion (el de vanilla la primera vez) se quita: se empieza siempre rompiendo las 4 perlas (animacion + raid); ya no hay ojo de inicio que salte la raid / ejecutor: dragon
+execute unless score $go dke.si matches 1 run return run dpbhook nofight
 execute unless score $p1on dke.compat matches 1 run return 0
 scoreboard players set $p1s dke.compat 1
 function dke:raid/stop
@@ -43,7 +47,4 @@ function dke:isl/sof
 scoreboard players set $fpo dke.isl 0
 function dke:p1s/park
 # Ultimate v180: si la pelea viene de la invocacion nueva (perlas + animacion) no hay ojo del inicio: la raid empieza ya (si/sof) / ejecutor: dragon / forzar: function dke:p1s/begin
-execute if score $go dke.si matches 1 run return run function dke:si/sof
-function dke:p1s/gate_start
-# DPB mod 1.0.3: fuera de Prime vuelve el cielo normal del End
-execute in minecraft:the_end run dpbvfx skyclear 0
+function dke:si/sof

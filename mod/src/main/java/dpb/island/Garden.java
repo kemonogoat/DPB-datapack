@@ -131,12 +131,69 @@ public final class Garden {
     /** Llamado cada tick del servidor (seccion island, DragonPrimeBattle). */
     public static void tick(ServerLevel end) {
         Pillars.wreckTick(end);   // 1.0.2g: torres destrozandose (una por tick)
+        if (heal >= 0) healTick(end);   // 1.0.4
         if (job == null) return;
         if (job.tick(end)) {
             job.finishChunks(end);
+            Mode m = job.mode;
             job = null;
+            if (m == Mode.BARREN || m == Mode.DAMAGE) heal = 0;   // 1.0.4: rellenar los huecos que quedaron
+            ArrivalPlatform.reground(end);   // 1.0.4: los pilares de la escalera vuelven a llegar al suelo tras cada cambio del relieve
             Scores.set(end.getServer(), "$st", OBJ, 0);
         }
+    }
+
+    // ============================================================================================ 1.0.4: relleno de huecos
+
+    /** 1.0.4: fila (x + RR) por la que va el relleno de huecos; -1 = parado. */
+    private static int heal = -1;
+
+    /** 1.0.4: empieza a rellenar los huecos de la isla arrasada (lo llama tambien /dpbhook island heal). */
+    public static void healStart() { heal = 0; }
+
+    /**
+     * 1.0.4: 12 filas por tick: cada columna de la isla cuyo suelo quedo por debajo del relieve guardado del jardin (o,
+     * donde no hay relieve, como alrededor de las torres, de la media del relieve cercano) se rellena de end stone hasta
+     * esa altura. No baja nada ni toca grietas de lava, torres, escalera ni el centro: solo tapa hoyos y escalones.
+     */
+    private static void healTick(ServerLevel l) {
+        IslandData d = IslandData.get(l);
+        if (d.relief.length != RW * RW) { heal = -1; return; }
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState stone = Blocks.END_STONE.defaultBlockState();
+        int stairX = ArrivalPlatform.stairEndX();
+        for (int row = 0; row < 12 && heal < RW; row++, heal++) {
+            int x = heal - RR;
+            for (int z = -RR; z <= RR; z++) {
+                double dd = Math.sqrt(x * x + z * z);
+                if (dd > RR - 3 || dd <= CenterSpike.RIM + 1) continue;
+                if (x > stairX - 4 && Math.abs(z) < 7) continue;
+                if (!l.hasChunk(x >> 4, z >> 4)) continue;
+                int t = relief(d, x, z);
+                if (t == Integer.MIN_VALUE) {
+                    // sin relieve: media del relieve guardado en un radio de 6
+                    int sum = 0, c = 0;
+                    for (int ox = -6; ox <= 6; ox += 2) for (int oz = -6; oz <= 6; oz += 2) {
+                        int v = relief(d, x + ox, z + oz);
+                        if (v != Integer.MIN_VALUE) { sum += v; c++; }
+                    }
+                    if (c < 4) continue;
+                    t = Math.round(sum / (float) c);
+                }
+                int top = Math.min(140, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1);
+                BlockState surf = l.getBlockState(p.set(x, top, z));
+                if (surf.is(DpbBlocks.PURPLE_LAVA.get()) || Job.isScar(surf) || Pillars.isPillarJunk(surf) || ArrivalPlatform.isStair(surf)
+                        || surf.is(Blocks.BEDROCK) || surf.is(Blocks.END_PORTAL)) continue;
+                int g = IslandLayout.groundY(l, x, z, Math.max(top, t));
+                if (g == Integer.MIN_VALUE || g >= t || g < t - 40) continue;
+                for (int y = g + 1; y <= t; y++) {
+                    BlockState c = l.getBlockState(p.set(x, y, z));
+                    if (c.isAir() || IslandLayout.isSoft(c) || c.is(Blocks.WATER) || c.getBlock() instanceof net.minecraft.world.level.block.BaseFireBlock)
+                        l.setBlock(p, stone, 2 | 16);
+                }
+            }
+        }
+        if (heal >= RW) heal = -1;
     }
 
     // ============================================================================================ Set of Fools

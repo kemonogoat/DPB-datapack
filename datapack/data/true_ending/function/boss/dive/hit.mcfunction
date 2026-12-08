@@ -14,11 +14,8 @@ execute if score pearlbreaking trueEnding_settings matches 1 positioned ~ ~ ~ as
 
 
 particle dragon_breath ~ ~.5 ~ 6 .2 6 .2 60 force @a[distance=..64]
-# v138: sin onda vertical durante DRAGON SMITE (el ataque lanza su propia onda horizontal). v62: en la fase 2 (dke.phase=3) la onda expansiva es VERTICAL (dke:p2/vwave_start); en el resto sigue siendo la horizontal de TRU.E
-execute align y positioned ~ ~.2 ~ if entity @e[type=ender_dragon,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run function dke:p2/vwave_start
-execute align y positioned ~ ~.2 ~ unless entity @e[type=ender_dragon,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run function true_ending:boss/shockwave/summon2
-# v209: en Ender Dragon Prime TODOS los dives (simple, triple, super) lanzan tambien la onda HORIZONTAL, salvo el dive de ENDER GRID/DRAGON SMITE (que lleva su propia onda y no la vertical)
-execute align y positioned ~ ~.2 ~ if entity @e[type=ender_dragon,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4},limit=1] run function true_ending:boss/shockwave/summon2
+# DPB mod 1.0.4: la onda de todos los dives es la del mod: recorre toda la isla y lleva el dano (16, una vez por jugador; se esquiva saltando: dpb.ai.dragon.DiveWave); sin las ondas de particulas vertical y horizontal / ejecutor: dragon en el impacto / forzar: /function dke:force/dive_combo
+execute positioned over motion_blocking run dpbvfx divewave ~ ~ ~ d45cff 16 30 16
 
 # v189: SUPER DIVE
 execute if entity @s[tag=dke.sdv] run function dke:sdv/hit
