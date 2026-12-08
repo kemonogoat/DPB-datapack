@@ -43,7 +43,7 @@ import java.util.WeakHashMap;
  */
 public final class DragonBrain {
     private static final Map<EnderDragon, State> STATES = new WeakHashMap<>();
-    private static final double MAX_R = 150, MAX_Y = 175;
+    private static final double MAX_R = IslandLayout.PILLAR_RING + 22, MAX_Y = 175;   // 1.0.6: antes 150 (se iba muy lejos)
     /** Prime: radio maximo (un poco por fuera de las torres, que estan a 64) */
     private static final double PRIME_R = IslandLayout.PILLAR_RING + 12;
 
@@ -64,6 +64,11 @@ public final class DragonBrain {
         Vec3 last;
         int approachStage;
         int approachAge;
+        /** 1.0.6: dano reciente (ventana que se olvida sola), espera entre rabias, rabia en curso y subida vertical */
+        float lastHp = -1;
+        double hurt;
+        int rageCd, vert;
+        boolean rage;
     }
 
     private static boolean prime(EnderDragon d) {
@@ -72,7 +77,7 @@ public final class DragonBrain {
 
     /** Radio de orbita en [lo, hi]: en Prime el anillo de torres, si no el normal. */
     private static double orbitClamp(EnderDragon d, double r) {
-        return prime(d) ? Mth.clamp(r, 30, 56) : Mth.clamp(r, 40, 80);
+        return prime(d) ? Mth.clamp(r, 30, 56) : Mth.clamp(r, 36, 62);   // 1.0.6: antes 40-80
     }
 
     private static State state(EnderDragon d) {
@@ -101,6 +106,12 @@ public final class DragonBrain {
         State s = state(d);
         if (s.yield > 0) s.yield--;
         s.last = d.position();
+        // 1.0.6: dano recibido en los ultimos ~3 s (para la rabia de embestidas)
+        float hp = d.getHealth();
+        if (s.lastHp > 0 && hp < s.lastHp) s.hurt += s.lastHp - hp;
+        s.hurt *= 0.985;
+        s.lastHp = hp;
+        if (s.rageCd > 0) s.rageCd--;
         EnderBite.postTick(d);
     }
 
@@ -138,7 +149,20 @@ public final class DragonBrain {
             s.ty = d.getY();
             s.nextDecision = 120;
         }
-        if (s.dashes > 0) {
+        // 1.0.6: RABIA: si en Prime recibe mucho dano seguido, hace 3-4 embestidas rapidas seguidas, sube en vertical y
+        // remata con un mega picado (SUPER DIVE del datapack, dke:sdv/start)
+        if (prime(d) && s.dashes == 0 && s.vert == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
+            s.rage = true;
+            s.dashes = 3 + d.getRandom().nextInt(2);
+            s.dashT = 0;
+            s.swoop = null;
+            s.hurt = 0;
+            s.rageCd = 700;
+            l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.7f);
+        }
+        if (s.vert > 0) {
+            vertTick(l, d, s);
+        } else if (s.dashes > 0) {
             dashTick(l, d, s);
         } else if (s.swoop != null) {
             s.target = s.swoop;
@@ -155,7 +179,7 @@ public final class DragonBrain {
             s.target = new Vec3(x, s.ty, z);
         }
         avoidTerrain(d, s);
-        if (s.dashes == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
+        if (s.dashes == 0 && s.vert == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
     }
 
     public static Vec3 holdTarget(EnderDragon d) {
@@ -192,7 +216,7 @@ public final class DragonBrain {
             }
         }
         if (r.nextInt(pr ? 3 : 6) == 0) s.clockwise = !s.clockwise;
-        s.orbitGoal = pr ? 30 + r.nextDouble() * 26 : 40 + r.nextDouble() * 40;
+        s.orbitGoal = pr ? 30 + r.nextDouble() * 26 : 36 + r.nextDouble() * 26;   // 1.0.6: antes 40-80
         s.altGoal = pr ? 16 + r.nextDouble() * 18 : 20 + r.nextDouble() * 8;   // 1.0.2h: Chaos Prison sin subidas/bajadas bruscas
         if (!pr) return;
         int roll = r.nextInt(10);
@@ -218,31 +242,55 @@ public final class DragonBrain {
         if (s.dashT <= 0) {
             double a0 = Math.atan2(d.getZ(), d.getX()), a1 = a0 + (s.clockwise ? -1 : 1) * Math.toRadians(60 + d.getRandom().nextDouble() * 25);
             double hr = Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ());
-            double rad = prime(d) ? Mth.clamp(hr, 34, 58) : Mth.clamp(hr, 45, 85);
+            double rad = prime(d) ? Mth.clamp(hr, 34, 58) : Mth.clamp(hr, 40, 62);   // 1.0.6: antes 45-85
             double x = Math.cos(a1) * rad, z = Math.sin(a1) * rad;
             Vec3 end = new Vec3(x, Mth.clamp(clearance(l, x, z) + 18, 0, 140), z);
             Vec3 delta = end.subtract(d.position());
             s.dashDir = delta.normalize();
-            s.dashLen = Mth.clamp((int) Math.ceil(delta.length() / DASH_SPEED), 6, 32);
-            s.dashT = s.dashLen + DASH_GLIDE;
+            double sp = s.rage ? DASH_SPEED * 1.3 : DASH_SPEED;
+            s.dashLen = Mth.clamp((int) Math.ceil(delta.length() / sp), 6, 32);
+            s.dashT = s.dashLen + (s.rage ? 3 : DASH_GLIDE);
             s.target = end;
             dpb.vfx.DragonAura.boost(d, s.dashLen + 4);
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 0.5f);
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 1.3f);
         }
         s.dashT--;
-        if (s.dashT >= DASH_GLIDE) {
-            d.setDeltaMovement(s.dashDir.scale(DASH_SPEED));
+        int glide = s.rage ? 3 : DASH_GLIDE;
+        if (s.dashT >= glide) {
+            d.setDeltaMovement(s.dashDir.scale(s.rage ? DASH_SPEED * 1.3 : DASH_SPEED));
             float want = (float) (180.0 - Mth.atan2(s.dashDir.x, s.dashDir.z) * Mth.RAD_TO_DEG);
             d.setYRot(Mth.approachDegrees(d.getYRot(), want, 20f));
         }
         if (s.dashT == 0) {
             s.dashes--;
+            if (s.dashes == 0 && s.rage) {   // 1.0.6: fin de la rabia: embestida vertical
+                s.rage = false;
+                s.vert = 18;
+                dpb.vfx.DragonAura.boost(d, 30);
+                l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.6f);
+                l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, net.minecraft.sounds.SoundSource.HOSTILE, 6f, 0.7f);
+            }
             if (s.dashes == 0) {
                 s.ty = d.getY();
                 s.orbitR = orbitClamp(d, Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()));
                 s.age = 0;
             }
+        }
+    }
+
+    /** 1.0.6: embestida vertical de la rabia (sube recto ~40 bloques) y al acabar lanza el mega picado (SUPER DIVE). */
+    private static void vertTick(ServerLevel l, EnderDragon d, State s) {
+        s.vert--;
+        d.setDeltaMovement(d.getDeltaMovement().multiply(0.3, 0, 0.3).add(0, 2.3, 0));
+        s.target = d.position().add(d.getLookAngle().multiply(1, 0, 1).scale(10)).add(0, 20, 0);
+        if (d.getY() > 150) s.vert = Math.min(s.vert, 1);
+        if (s.vert == 0) {
+            s.ty = d.getY();
+            s.age = 0;
+            var src = l.getServer().createCommandSourceStack().withEntity(d).withPosition(d.position()).withLevel(l)
+                    .withPermission(4).withSuppressedOutput();
+            l.getServer().getCommands().performPrefixedCommand(src, "function dke:sdv/start");
         }
     }
 

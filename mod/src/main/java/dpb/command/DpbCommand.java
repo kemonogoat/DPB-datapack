@@ -36,7 +36,7 @@ public final class DpbCommand {
 
     private static final SuggestionProvider<CommandSourceStack> ATTACKS = (c, b) -> SharedSuggestionProvider.suggest(attacks(c.getSource().getServer()), b);
 
-    public static void register(CommandDispatcher<CommandSourceStack> d) {
+    public static void register(CommandDispatcher<CommandSourceStack> d, net.minecraft.commands.CommandBuildContext ctx) {
         d.register(Commands.literal("dpb").requires(s -> s.hasPermission(2))
                 .executes(c -> HelpBook.show(c.getSource(), attacks(c.getSource().getServer())))
                 .then(Commands.literal("help").executes(c -> HelpBook.show(c.getSource(), attacks(c.getSource().getServer()))))
@@ -82,6 +82,22 @@ public final class DpbCommand {
                 // DPB mod 1.0.4: /dpbhook nofight: quita el dragon que no salio de la invocacion (el de vanilla la primera vez) y deja el
                 // combate como ganado para que vanilla no lo vuelva a sacar: la pelea empieza solo con las 4 perlas
                 .then(Commands.literal("nofight").executes(c -> { dpb.island.IslandService.noFight(c.getSource().getServer().getLevel(net.minecraft.world.level.Level.END)); return 1; }))
+                // DPB mod 1.0.6: /dpbhook blackhole: un tick del agujero negro (ejecutor: nucleo tornado_core, edad = su tornado_t)
+                .then(Commands.literal("blackhole").executes(c -> {
+                    var en = c.getSource().getEntity();
+                    if (en == null) return 0;
+                    dpb.ai.dragon.BlackHole.tick(c.getSource().getLevel(), c.getSource().getPosition(), dpb.core.Scores.get(en, "tornado_t", 1));
+                    return 1;
+                }))
+                // DPB mod 1.0.6: /dpbhook tempblock <pos> <bloque> <ticks> | clear (magma/lava temporal de ruedas y discos)
+                .then(Commands.literal("tempblock")
+                        .then(Commands.literal("clear").executes(c -> { dpb.island.TempBlocks.restoreAll(end(c)); return 1; }))
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .then(Commands.argument("block", net.minecraft.commands.arguments.blocks.BlockStateArgument.block(ctx))
+                                        .then(Commands.argument("ticks", IntegerArgumentType.integer(1, 12000)).executes(c ->
+                                                dpb.island.TempBlocks.put(c.getSource().getLevel(), BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                                                        net.minecraft.commands.arguments.blocks.BlockStateArgument.getBlock(c, "block").getState(),
+                                                        IntegerArgumentType.getInteger(c, "ticks")) ? 1 : 0)))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {

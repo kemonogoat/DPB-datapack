@@ -13,4 +13,4 @@ execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run particle minecraf
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run particle minecraft:sweep_attack ~ ~ ~ 2 0 2 0 1 force @a[distance=..96]
 scoreboard players operation $m dke.osl = $t dke.osl
 scoreboard players operation $m dke.osl %= $6 dke.osl
-execute if score $m dke.osl matches 0 at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:block.grindstone.use hostile @a[distance=..48] ~ ~ ~ 1.5 0.6
+execute if score $m dke.osl matches 0 at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run playsound minecraft:item.trident.riptide_1 hostile @a[distance=..48] ~ ~ ~ 1.5 0.6

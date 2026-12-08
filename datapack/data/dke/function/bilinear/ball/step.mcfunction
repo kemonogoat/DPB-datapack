@@ -790,6 +790,27 @@ execute rotated 90 0 as @e[type=minecraft:item_display,tag=bl_b9,limit=1] run fu
 execute store result storage dke:bilinear i_b10.x double 0.01 run scoreboard players get #b10x ender_bil
 execute store result storage dke:bilinear i_b10.y double 0.01 run scoreboard players get #b10y ender_bil
 execute rotated 90 0 as @e[type=minecraft:item_display,tag=bl_b10,limit=1] run function dke:bilinear/ball/move with storage dke:bilinear i_b10
+# DPB mod 1.0.6: rebote contra el terreno (suelo, pilares, relieve): mira 1.8 bloques por delante en cada eje; si la bola ya esta dentro de un bloque no se comprueba (la deja salir)
+execute as @e[type=minecraft:item_display,tag=bl_a1,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a1
+execute as @e[type=minecraft:item_display,tag=bl_a2,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a2
+execute as @e[type=minecraft:item_display,tag=bl_a3,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a3
+execute as @e[type=minecraft:item_display,tag=bl_a4,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a4
+execute as @e[type=minecraft:item_display,tag=bl_a5,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a5
+execute as @e[type=minecraft:item_display,tag=bl_a6,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a6
+execute as @e[type=minecraft:item_display,tag=bl_a7,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a7
+execute as @e[type=minecraft:item_display,tag=bl_a8,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a8
+execute as @e[type=minecraft:item_display,tag=bl_a9,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a9
+execute as @e[type=minecraft:item_display,tag=bl_a10,limit=1] at @s rotated 0 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_a10
+execute as @e[type=minecraft:item_display,tag=bl_b1,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b1
+execute as @e[type=minecraft:item_display,tag=bl_b2,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b2
+execute as @e[type=minecraft:item_display,tag=bl_b3,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b3
+execute as @e[type=minecraft:item_display,tag=bl_b4,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b4
+execute as @e[type=minecraft:item_display,tag=bl_b5,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b5
+execute as @e[type=minecraft:item_display,tag=bl_b6,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b6
+execute as @e[type=minecraft:item_display,tag=bl_b7,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b7
+execute as @e[type=minecraft:item_display,tag=bl_b8,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b8
+execute as @e[type=minecraft:item_display,tag=bl_b9,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b9
+execute as @e[type=minecraft:item_display,tag=bl_b10,limit=1] at @s rotated 90 0 if block ~ ~ ~ #dke:nonsolid run function dke:bilinear/ball/terr_b10
 execute as @e[type=minecraft:item_display,tag=bl_ball] at @s run function dke:bilinear/ball/trail
 execute if score #a1b ender_bil matches 1 as @e[type=minecraft:item_display,tag=bl_a1] at @s run function dke:bilinear/ball/bounce
 execute if score #a1b ender_bil matches 2 as @e[type=minecraft:item_display,tag=bl_a1] at @s run function dke:bilinear/ball/clash

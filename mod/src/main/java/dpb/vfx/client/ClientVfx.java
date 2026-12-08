@@ -120,6 +120,7 @@ public final class ClientVfx {
     private static final class Trail {
         int ent, color, len, miss, tk; float width, orb; boolean dead, seen, comet, sonic;
         final ArrayDeque<Vec3> pts = new ArrayDeque<>();
+        Vec3 dir;   // 1.0.6: direccion suavizada (si dos posiciones llegan en el mismo tick, mv = 0 y la gota no se dibujaba: parpadeo)
     }
     private static final class Beam { Vec3 a, b; int color, life, age; float width; }
     /** 2.4.0: impacto 3D. Cada rayo: direccion unitaria, largo, ancho; las rayitas llevan ademas su punto de salida */
@@ -370,6 +371,7 @@ public final class ClientVfx {
             }
             case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
             case VfxPayload.PHIT -> PixelShots.hit(p.x(), p.y(), p.z(), p.color(), p.size());                    // 1.0.5
+            case VfxPayload.BLACKHOLE -> BlackHoles.sync(p.x(), p.y(), p.z(), p.life(), p.count());   // 1.0.6
             case VfxPayload.DRAIN -> { if (drainLeft <= 0) drainAge = 0; drainLeft = Math.max(drainLeft, p.life()); }   // 1.0.5
             case VfxPayload.COMET -> {
                 TRAILS.removeIf(t -> t.ent == p.ent());
@@ -398,6 +400,12 @@ public final class ClientVfx {
                 vf.eye = p.tex().startsWith("ea");   // 1.0.5: el ojo de VIRTUE-H lleva anillos y lineas animados
                 if (vf.eye) for (int i = 0; i < pts.length; i += 7) if (pts[i] == 0) vf.rad = Math.max(vf.rad, (float) Math.sqrt(pts[i + 1] * pts[i + 1] + pts[i + 2] * pts[i + 2]));
                 String key = p.tex().replaceAll("_.*", "") + Math.round(p.x()) + "," + Math.round(p.z());
+                // 1.0.6: sin parpadeo: los fotogramas de espera llegan cada 3 ticks y vivian 2 (un tick vacio cada vez).
+                // Ahora viven 6 y el anterior se funde con el nuevo (prev) en vez de desaparecer de golpe.
+                vf.life = Math.max(6, vf.life);
+                VFigure old = VFIGS.get(key);
+                if (old != null) { vf.prev = old.pts; vf.prevNf = old.nf; vf.born = old.born; vf.rad = Math.max(vf.rad, old.rad); }
+                else vf.born = mc().level == null ? 0 : mc().level.getGameTime();
                 VFIGS.put(key, vf);
             }
             case VfxPayload.DIVEWAVE -> {   // 1.0.2h
@@ -623,10 +631,11 @@ public final class ClientVfx {
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level != lastLevel) { fireRing = null; spiral = null; RAYS.clear(); ZONES.clear(); FRAMES.clear(); BOLTS.clear(); SPINS.clear(); LIGHTBEAMS.clear(); DAURAS.clear(); LASERS.clear(); FTRAILS.clear(); GRINGS.clear(); SIGILS.clear(); grid = null; PRINTS.clear(); cage = null; shakeLife = 0; bgShake = 0; LIFT.clear(); groundFaces = null; groundH = null; groundNext = null; groundRow = Integer.MIN_VALUE; AURAS.clear(); EMITS.clear(); TRAILS.clear(); BEAMS.clear(); PARTS.clear(); PENDING.clear(); SPRITES.clear(); IMPACTS.clear(); lastLevel = mc.level; }
-        if (mc.level != lastLevel2) { PixelShots.clear(); drainLeft = 0; lastLevel2 = mc.level; }   // 1.0.5
+        if (mc.level != lastLevel2) { PixelShots.clear(); BlackHoles.clear(); drainLeft = 0; lastLevel2 = mc.level; }   // 1.0.5
         if (mc.level == null || mc.isPaused()) return;
         if (drainLeft > 0) { drainLeft--; drainAge++; }   // 1.0.5
         if (!PixelShots.empty()) PixelShots.tick(mc);    // 1.0.5
+        if (!BlackHoles.empty()) BlackHoles.tick(mc);    // 1.0.6
         for (Iterator<Trail> it = TRAILS.iterator(); it.hasNext(); ) {
             Trail t = it.next();
             Entity en = t.dead ? null : mc.level.getEntity(t.ent);
@@ -641,6 +650,14 @@ public final class ClientVfx {
             t.seen = true;
             t.pts.addFirst(center(en, 1f));
             while (t.pts.size() > t.len) t.pts.pollLast();
+            if (t.comet && t.pts.size() >= 2) {   // 1.0.6
+                Vec3 mv0 = t.pts.peekFirst().subtract(t.pts.stream().skip(1).findFirst().get());
+                if (mv0.lengthSqr() > 0.0025) {
+                    Vec3 n = mv0.normalize();
+                    t.dir = t.dir == null ? n : t.dir.scale(0.35).add(n.scale(0.65));
+                    if (t.dir.lengthSqr() < 1e-4) t.dir = n; else t.dir = t.dir.normalize();
+                }
+            }
             if (t.sonic && t.pts.size() >= 2 && (++t.tk % 2) == 0) {   // onda sculk cada 2 ticks (grande + interior clara), de frente al recorrido
                 Vec3 h = t.pts.peekFirst(), mv = h.subtract(t.pts.stream().skip(1).findFirst().get());
                 if (mv.lengthSqr() > 0.0025) {
@@ -800,7 +817,7 @@ public final class ClientVfx {
     }
 
     private static void render(RenderLevelStageEvent e) {
-        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty() && PixelShots.empty()) return;   // 1.0.5: + PixelShots
+        if (TRAILS.isEmpty() && BEAMS.isEmpty() && PARTS.isEmpty() && SPRITES.isEmpty() && IMPACTS.isEmpty() && fireRing == null && RAYS.isEmpty() && spiral == null && ZONES.isEmpty() && FRAMES.isEmpty() && BOLTS.isEmpty() && SPINS.isEmpty() && LIGHTBEAMS.isEmpty() && DAURAS.isEmpty() && LASERS.isEmpty() && SIGILS.isEmpty() && grid == null && PRINTS.isEmpty() && cage == null && FTRAILS.isEmpty() && GRINGS.isEmpty() && LPILLARS.isEmpty() && DWAVES.isEmpty() && VFIGS.isEmpty() && PixelShots.empty() && BlackHoles.empty()) return;   // 1.0.5: + PixelShots
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         Camera cam = e.getCamera();
@@ -1100,6 +1117,7 @@ public final class ClientVfx {
         if (!SIGILS.isEmpty()) sigilsDraw(bs, m, cp, left, up, pt);
         if (!VFIGS.isEmpty()) vfigsDraw(bs, m, cp, mc, left, up);   // 1.0.3
         PixelShots.draw(bs, m, cp, pt, left, up);   // 1.0.5
+        if (!BlackHoles.empty()) BlackHoles.draw(bs, m, cp, pt, left, up);   // 1.0.6
         if (grid != null) gridDraw(bs, m, cp, pt);
         if (!PRINTS.isEmpty()) printsDraw(bs, m, cp, pt);
         if (cage != null) cageDraw(bs, m, cp, mc, pt);
@@ -1108,12 +1126,15 @@ public final class ClientVfx {
         bs.endBatch(spriteType("smoke_px", true));   // 2.8.0: el humo se dibuja antes: la gota queda encima
         bs.endBatch(T_SMOKE);
         for (Trail t : TRAILS) {
-            if (!t.comet || t.dead || t.pts.size() < 2) continue;
+            if (!t.comet || t.dead) continue;
             Entity en = mc.level.getEntity(t.ent);
             if (en == null) continue;
-            Vec3 hd = center(en, pt), mv = t.pts.peekFirst().subtract(t.pts.stream().skip(1).findFirst().get());
-            if (mv.lengthSqr() < 1e-6) continue;
-            Vec3 d = mv.normalize(), c = hd.subtract(cp);
+            Vec3 hd = center(en, pt), c = hd.subtract(cp);
+            if (t.dir == null) {   // 1.0.6: aun sin direccion: solo la cabeza (antes no se dibujaba nada)
+                billboardUV(bs.getBuffer(spriteType(t.color != 0xFF8A1A ? "drop_head_purple" : "drop_head", true)), m, c, left, up, t.orb * 2.4f, 0xFFFFFF, 1f);
+                continue;
+            }
+            Vec3 d = t.dir;
             double dl = c.length();
             float k = dl < 1e-4 ? 1f : (float) Math.abs(d.dot(c.scale(1 / dl)));
             float W = t.orb * 2.4f, L = W * 4f;   // 3.0.0: cola el doble de larga (textura 16x64)
@@ -1288,7 +1309,7 @@ public final class ClientVfx {
 
     // ---------- 1.0.3: figuras de VIRTUE-H/V (antes particulas vanilla) ----------
     /** Un fotograma: puntos (modo 0 local ^, 1 suelo ~x ~z sobre el bloque, 2 mundo ~), posicion y giro del marcador. */
-    private static final class VFigure { float[] pts; double x, y, z; float yaw, pitch; int life, age; boolean nf, ground, eye; float rad; }   // 1.0.5: eye, rad
+    private static final class VFigure { float[] pts, prev; double x, y, z; float yaw, pitch; int life, age; boolean nf, prevNf, ground, eye; float rad; long born; }   // 1.0.5: eye, rad / 1.0.6: prev, born
     private static final java.util.Map<String, VFigure> VFIGS = new java.util.HashMap<>();
     private static java.util.Map<String, float[]> vfigTable;
 
@@ -1331,10 +1352,21 @@ public final class ClientVfx {
             Vec3 fw = new Vec3(Math.cos(yr) * Math.cos(pr), Math.sin(pr), Math.sin(yr) * Math.cos(pr));
             Vec3 upv = new Vec3(Math.cos(yr) * Math.cos(pr2), Math.sin(pr2), Math.sin(yr) * Math.cos(pr2));
             Vec3 lf = fw.cross(upv).scale(-1);
-            float a = vf.age >= vf.life ? 0.6f : 1f;
-            float[] q = vf.pts;
+            // 1.0.6: alpha fija (antes bajaba a 0.6 justo antes de cada fotograma nuevo: parpadeo); fundido solo al final
+            float a = vf.age < vf.life - 3 ? 1f : Math.max(0f, (vf.life - vf.age) / 3f);
+            float pt = mc.getTimer().getGameTimeDeltaPartialTick(false), blend = Math.min(1f, (vf.age + pt) / 3f);
+            if (vf.prev != null && blend < 1f) vfigPoints(px, gl, m, cp, mc, vf, vf.prev, vf.prevNf, fw, upv, lf, left, up, a * (1f - blend) * 0.85f);
+            vfigPoints(px, gl, m, cp, mc, vf, vf.pts, vf.nf, fw, upv, lf, left, up, vf.prev != null ? a * (0.35f + 0.65f * blend) : a);
+            if (vf.eye && vf.rad > 0.5f) { eyeLines(px, gl, m, cp, mc, vf, fw, upv, lf, left, up, a); eyeExtras(bs, px, gl, m, cp, mc, vf, fw, upv, lf, left, up, a); }   // 1.0.5 / 1.0.6: extras
+        }
+    }
+
+    /** 1.0.6: dibuja los puntos de un fotograma (antes dentro de vfigsDraw). */
+    private static void vfigPoints(VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, Minecraft mc, VFigure vf, float[] q, boolean nf,
+                                   Vec3 fw, Vec3 upv, Vec3 lf, Vector3f left, Vector3f up, float a) {
+            if (a <= 0.01f) return;
             for (int i = 0; i < q.length; i += 7) {
-                if (q[i + 6] > 0 && !vf.nf) continue;
+                if (q[i + 6] > 0 && !nf) continue;
                 int col = Float.floatToRawIntBits(q[i + 4]);
                 float sz = 0.07f + q[i + 5] * 0.09f;
                 if (q[i] == 1) {
@@ -1356,8 +1388,6 @@ public final class ClientVfx {
                     billboardUV(gl, m, c, left, up, sz * 6, col, 0.2f * a);
                 }
             }
-            if (vf.eye && vf.rad > 0.5f) eyeLines(px, gl, m, cp, mc, vf, fw, upv, lf, left, up, a);   // 1.0.5
-        }
     }
 
     /**
@@ -1367,7 +1397,7 @@ public final class ClientVfx {
      */
     private static void eyeLines(VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, Minecraft mc, VFigure vf, Vec3 fw, Vec3 upv, Vec3 lf,
                                  Vector3f left, Vector3f up, float a) {
-        float t = (mc.level.getGameTime() % 100000L);
+        float t = (mc.level.getGameTime() % 100000L) + mc.getTimer().getGameTimeDeltaPartialTick(false);   // 1.0.6: suave entre ticks
         Vec3 o = new Vec3(vf.x, vf.y, vf.z);
         float s = 0.11f;
         for (int ring = 0; ring < 2; ring++) {
@@ -1396,6 +1426,68 @@ public final class ClientVfx {
             if (((int) (d / 0.45) + (int) (t / 2)) % 4 == 0) continue;
             Vec3 c = o.add(fw.scale(d)).subtract(cp);
             billboardUV(px, m, c, left, up, s * 1.3f, 0xFF13F8, a * (float) (1 - d / (reach + 2)));
+        }
+    }
+
+    /**
+     * 1.0.6: mas formas alrededor del ojo, sin perder el estilo de pixeles: rombos (pixel girado 45) en una orbita
+     * inclinada, cruces de 5 pixeles en los 4 puntos cardinales, estrellas de 4 puntas que titilan suave (seno, nunca
+     * apagado/encendido), lineas de energia que se cierran hacia el centro (carga) y un brillo central que crece hasta
+     * el disparo (3 s desde que aparece). Todo en el plano de la figura.
+     */
+    private static void eyeExtras(MultiBufferSource.BufferSource bs, VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, Minecraft mc, VFigure vf,
+                                  Vec3 fw, Vec3 upv, Vec3 lf, Vector3f left, Vector3f up, float a) {
+        float pt = mc.getTimer().getGameTimeDeltaPartialTick(false);
+        float t = (mc.level.getGameTime() % 100000L) + pt;
+        float since = Math.max(0f, mc.level.getGameTime() - vf.born + pt), charge = Math.min(1f, since / 60f);
+        Vec3 o = new Vec3(vf.x, vf.y, vf.z);
+        double R = vf.rad;
+        // brillo central: crece con la carga y late
+        float pulse = 0.75f + 0.25f * Mth.sin(t * 0.35f);
+        billboardUV(gl, m, o.subtract(cp), left, up, (float) (R * (0.6 + 0.9 * charge)) * pulse, 0xFF6FE0, a * (0.25f + 0.35f * charge));
+        billboardUV(gl, m, o.subtract(cp), left, up, (float) (R * 0.35) * pulse, 0xFFFFFF, a * (0.3f + 0.4f * charge));
+        // rombos en orbita (12), tamano que respira
+        for (int k = 0; k < 12; k++) {
+            double an = k * Math.PI / 6 + t * 0.03, r = R * 1.42 + Math.sin(t * 0.1 + k) * 0.25;
+            Vec3 c = o.add(lf.scale(Math.cos(an) * r)).add(upv.scale(Math.sin(an) * r)).subtract(cp);
+            float ss = 0.22f + 0.08f * Mth.sin(t * 0.25f + k * 1.3f);
+            billboard(px, m, c, left, up, ss, (float) Math.PI / 4, k % 2 == 0 ? 0xC68CFF : 0xFF72D8, a);
+            billboard(px, m, c, left, up, ss * 0.45f, (float) Math.PI / 4, 0xFFFFFF, a);
+            billboardUV(gl, m, c, left, up, ss * 4, 0xD833F2, 0.18f * a);
+        }
+        // cruces de pixeles en los 4 puntos cardinales (giran con el anillo exterior)
+        double rotC = t * 0.045;
+        for (int k = 0; k < 4; k++) {
+            double an = rotC + k * Math.PI / 2, r = R * 1.62;
+            Vec3 c0 = o.add(lf.scale(Math.cos(an) * r)).add(upv.scale(Math.sin(an) * r));
+            Vec3 rd = lf.scale(Math.cos(an)).add(upv.scale(Math.sin(an))), tg = lf.scale(-Math.sin(an)).add(upv.scale(Math.cos(an)));
+            for (int j = -2; j <= 2; j++) {
+                billboardUV(px, m, c0.add(rd.scale(j * 0.16)).subtract(cp), left, up, 0.15f, 0xFFE5FF, a);
+                if (j != 0) billboardUV(px, m, c0.add(tg.scale(j * 0.16)).subtract(cp), left, up, 0.15f, 0xFFE5FF, a);
+            }
+            billboardUV(gl, m, c0.subtract(cp), left, up, 1.4f, 0xFF4FD8, 0.25f * a);
+        }
+        // estrellas de 4 puntas que titilan (posiciones fijas por figura)
+        VertexConsumer st = bs.getBuffer(spriteType("spark4", false));
+        for (int k = 0; k < 10; k++) {
+            int h = (int) (vf.born * 31 + k * 7919);
+            double an = (h & 1023) / 1023.0 * Math.PI * 2, r = R * (0.5 + ((h >> 10) & 255) / 255.0 * 1.3);
+            float tw = 0.5f + 0.5f * Mth.sin(t * 0.22f + k * 2.1f);
+            Vec3 c = o.add(lf.scale(Math.cos(an) * r)).add(upv.scale(Math.sin(an) * r)).subtract(cp);
+            billboard(st, m, c, left, up, 0.35f + 0.45f * tw, t * 0.05f + k, 0xFFD6F8, a * (0.35f + 0.65f * tw));
+        }
+        // lineas de energia que entran al centro (cada una va de fuera adentro en 20 ticks, desfasadas)
+        VertexConsumer ln = bs.getBuffer(spriteType("px", false));
+        int nl = 10 + (int) (charge * 8);
+        for (int k = 0; k < nl; k++) {
+            float ph = ((t + k * 37f / nl * 20f / 3f) % 20f) / 20f;
+            double an = k * 2.399 + Math.floor((t + k * 37f / nl * 20f / 3f) / 20f) * 0.9;
+            Vec3 d = lf.scale(Math.cos(an)).add(upv.scale(Math.sin(an)));
+            double r0 = R * (2.4 - 2.0 * ph), r1 = r0 + R * 0.45 * (1 - ph * 0.6);
+            Vec3 p0 = o.add(d.scale(r0)), p1 = o.add(d.scale(r1));
+            float la = a * (float) Math.sin(ph * Math.PI) * (0.55f + 0.45f * charge);
+            edge(ln, m, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, k % 3 == 0 ? 0xFFFFFF : 0xFF72D8, la, cp, 0.22);
+            edge(gl, m, p0.x, p0.y, p0.z, p1.x, p1.y, p1.z, 0xD833F2, la * 0.35f, cp, 0.7);
         }
     }
 
@@ -2314,6 +2406,15 @@ public final class ClientVfx {
                 q.vy = 0.2 + RND.nextDouble() * 0.25; q.drag = 0.9f;
             }
         }
+        // 1.0.6: brasas pixeladas (cadena de pixeles) que saltan del borde en la direccion del giro
+        for (int k = 0; k < 2; k++) {
+            double a = RND.nextDouble() * Math.PI * 2;
+            double ux = sp.mode == 0 ? 1 : Math.cos(sp.yaw), uz = sp.mode == 0 ? 0 : Math.sin(sp.yaw), vy = sp.mode == 0 ? 0 : 1, vz = sp.mode == 0 ? 1 : 0;
+            double px = en.x + Math.cos(a) * ux * sp.r, py = en.y + Math.sin(a) * vy * sp.r, pz = en.z + Math.cos(a) * uz * sp.r + Math.sin(a) * vz * sp.r;
+            P q = add(11, px, py, pz, RND.nextInt(3) == 0 ? 0xFFFFFF : mix(sp.color, 0xFFFFFF, 0.4f), 0.08f + RND.nextFloat() * 0.05f, 8 + RND.nextInt(8));
+            double tx = -Math.sin(a) * ux, ty = Math.cos(a) * vy, tz = -Math.sin(a) * uz + Math.cos(a) * vz, sgn = sp.mode == 0 ? 1 : -1;
+            q.vx = tx * 0.5 * sgn; q.vy = ty * 0.5 * sgn + 0.05; q.vz = tz * 0.5 * sgn; q.drag = 0.88f;
+        }
     }
 
     /** Aro de 2 capas, 3 arcos brillantes que giran rapido con estela que se apaga detras, y radios tenues. */
@@ -2346,7 +2447,53 @@ public final class ClientVfx {
                 double ex = c.x + (Math.cos(ak) * ux + Math.sin(ak) * vx) * r * 0.92, ey = c.y + (Math.cos(ak) * uy + Math.sin(ak) * vy) * r * 0.92, ez = c.z + (Math.cos(ak) * uz + Math.sin(ak) * vz) * r * 0.92;
                 edge(vc, m, c.x, c.y, c.z, ex, ey, ez, mix(sp.color, 0xFFFFFF, 0.3f), a * 0.3f, cp, 0.25);
             }
+            spinExtras(bs, vc, m, cp, mc, sp, c, ux, uy, uz, vx, vy, vz, t, a);   // 1.0.6
         }
+    }
+
+    /**
+     * 1.0.6: mas animacion en discos (shurikens) y ruedas, en pixeles: 4 cuchillas curvas de pixeles que giran fuera del
+     * aro, eco del aro (anillo fantasma que se abre y se apaga), nucleo con brillo que late y rombos en el borde.
+     */
+    private static void spinExtras(MultiBufferSource.BufferSource bs, VertexConsumer px, Matrix4f m, Vec3 cp, Minecraft mc, Spin sp, Vec3 c,
+                                   double ux, double uy, double uz, double vx, double vy, double vz, float t, float a) {
+        Vector3f left = new Vector3f(), up = new Vector3f();
+        camAxes(mc, left, up);
+        double r = sp.r, spin = t * (sp.mode == 0 ? 0.55 : -0.45);
+        int light = mix(sp.color, 0xFFFFFF, 0.55f);
+        // cuchillas: arcos de pixeles que salen del aro y se curvan hacia atras
+        for (int b = 0; b < 4; b++) for (int j = 0; j < 9; j++) {
+            double f = j / 8.0, an = spin + b * Math.PI / 2 - f * 0.9 * (sp.mode == 0 ? 1 : -1), rr = r * (0.75 + 0.6 * f);
+            double x = c.x + (Math.cos(an) * ux + Math.sin(an) * vx) * rr, y = c.y + (Math.cos(an) * uy + Math.sin(an) * vy) * rr, z = c.z + (Math.cos(an) * uz + Math.sin(an) * vz) * rr;
+            billboardUV(px, m, new Vec3(x - cp.x, y - cp.y, z - cp.z), left, up, (float) (0.34 - 0.2 * f), j < 3 ? 0xFFFFFF : j < 6 ? light : sp.color, a * (float) (1 - f * 0.6));
+        }
+        // eco del aro: cada 10 ticks un anillo que se abre un 40 % y se apaga
+        float ep = (t % 10f) / 10f;
+        double er = r * (1 + 0.4 * ep);
+        for (int i = 0; i < 32; i++) {
+            if (i % 2 == 1) continue;
+            double an = i * Math.PI * 2 / 32 - spin * 0.3;
+            double x = c.x + (Math.cos(an) * ux + Math.sin(an) * vx) * er, y = c.y + (Math.cos(an) * uy + Math.sin(an) * vy) * er, z = c.z + (Math.cos(an) * uz + Math.sin(an) * vz) * er;
+            billboardUV(px, m, new Vec3(x - cp.x, y - cp.y, z - cp.z), left, up, 0.2f, light, a * (1 - ep) * 0.8f);
+        }
+        // rombos en el borde (8, giran con el aro)
+        for (int k = 0; k < 8; k++) {
+            double an = spin + k * Math.PI / 4 + Math.PI / 8;
+            double x = c.x + (Math.cos(an) * ux + Math.sin(an) * vx) * r, y = c.y + (Math.cos(an) * uy + Math.sin(an) * vy) * r, z = c.z + (Math.cos(an) * uz + Math.sin(an) * vz) * r;
+            billboard(px, m, new Vec3(x - cp.x, y - cp.y, z - cp.z), left, up, 0.42f, (float) Math.PI / 4, 0xFFFFFF, a);
+        }
+        // nucleo con brillo
+        VertexConsumer gl = bs.getBuffer(spriteType("glow", false, true));
+        float pl = 0.8f + 0.2f * Mth.sin(t * 0.5f);
+        billboardUV(gl, m, c.subtract(cp), left, up, (float) (r * 1.6) * pl, sp.color, 0.35f * a);
+        billboardUV(gl, m, c.subtract(cp), left, up, (float) (r * 0.6) * pl, 0xFFFFFF, 0.35f * a);
+    }
+
+    /** 1.0.6: ejes de la camara (para billboards fuera de render()). */
+    private static void camAxes(Minecraft mc, Vector3f left, Vector3f up) {
+        var cam = mc.gameRenderer.getMainCamera();
+        left.set(cam.getLeftVector());
+        up.set(cam.getUpVector());
     }
 
     // ---------- tornado ----------

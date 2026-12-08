@@ -25,3 +25,4 @@ function dke:cb/reset
 execute in minecraft:the_end run dpbvfx fog 0 40
 # DPB mod 1.0.3: fuera de Prime vuelve el cielo normal del End
 execute in minecraft:the_end run dpbvfx skyclear 0
+dpbhook tempblock clear

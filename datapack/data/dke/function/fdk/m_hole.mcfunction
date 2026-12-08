@@ -3,10 +3,8 @@ execute if block ~ ~ ~ #dke:osl_soft run return 0
 execute if block ~ ~ ~ #dke:fdr_bad run return 0
 execute if block ~ ~ ~ minecraft:lava run return 0
 execute if entity @e[type=minecraft:marker,tag=dke.fdk.rb,distance=..0.6,limit=1] run return 0
-execute unless block ~ 2 ~ minecraft:air run return 0
-execute if entity @s[y=0,dy=6] run return 0
-clone ~ ~ ~ ~ ~ ~ ~ 2 ~
-setblock ~ ~ ~ minecraft:lava
+# DPB mod 1.0.6: el bloque lo guarda el mod (TempBlocks) y vuelve a los 15 s o con el reset
+dpbhook tempblock ~ ~ ~ minecraft:lava 300
 summon minecraft:marker ~ ~ ~ {Tags:["dke.fdk.rb","dke.fdk.rbn"]}
-scoreboard players set @e[type=minecraft:marker,tag=dke.fdk.rbn] dke.fdk 400
+scoreboard players set @e[type=minecraft:marker,tag=dke.fdk.rbn] dke.fdk 300
 tag @e[type=minecraft:marker,tag=dke.fdk.rbn] remove dke.fdk.rbn

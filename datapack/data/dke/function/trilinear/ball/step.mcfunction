@@ -339,6 +339,15 @@ execute store result storage dke:trilinear i_t8.x double 0.01 run scoreboard pla
 execute store result storage dke:trilinear i_t8.y double 0.01 run scoreboard players get #t8y ender_tri
 execute store result storage dke:trilinear i_t8.z double 0.01 run scoreboard players get #t8z ender_tri
 execute as @e[type=minecraft:item_display,tag=tl_t8,limit=1] run function dke:trilinear/ball/move with storage dke:trilinear i_t8
+# DPB mod 1.0.6: rebote contra el terreno (suelo, pilares, relieve): mira 1.8 bloques por delante en cada eje; si la bola ya esta dentro de un bloque no se comprueba (la deja salir)
+execute as @e[type=minecraft:item_display,tag=tl_t1,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t1
+execute as @e[type=minecraft:item_display,tag=tl_t2,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t2
+execute as @e[type=minecraft:item_display,tag=tl_t3,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t3
+execute as @e[type=minecraft:item_display,tag=tl_t4,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t4
+execute as @e[type=minecraft:item_display,tag=tl_t5,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t5
+execute as @e[type=minecraft:item_display,tag=tl_t6,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t6
+execute as @e[type=minecraft:item_display,tag=tl_t7,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t7
+execute as @e[type=minecraft:item_display,tag=tl_t8,limit=1] at @s if block ~ ~ ~ #dke:nonsolid run function dke:trilinear/ball/terr_t8
 execute as @e[type=minecraft:item_display,tag=tl_ball] at @s run function dke:trilinear/ball/trail
 execute if score #t1b ender_tri matches 1 as @e[type=minecraft:item_display,tag=tl_t1] at @s run function dke:trilinear/ball/bounce
 execute if score #t1b ender_tri matches 2 as @e[type=minecraft:item_display,tag=tl_t1] at @s run function dke:trilinear/ball/clash

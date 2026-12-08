@@ -3,5 +3,5 @@ particle minecraft:electric_spark ~ ~ ~ 0.2 0.3 0.2 0.5 4 force @a[distance=..96
 particle minecraft:flame ~ ~ ~ 0.2 0.2 0.2 0.1 3 force @a[distance=..96]
 particle minecraft:block{block_state:"minecraft:obsidian"} ~ ~ ~ 0.3 0.3 0.3 0.3 3 force @a[distance=..96]
 execute if predicate dke:chance40 run particle minecraft:lava ~ ~ ~ 0.2 0.2 0.2 0 1 force @a[distance=..96]
-execute if score $m4 dke.fdk matches 0 if predicate dke:chance40 run playsound minecraft:block.grindstone.use hostile @a[distance=..48] ~ ~ ~ 1.5 0.7
-execute if score $m4 dke.fdk matches 2 if predicate dke:chance40 run playsound minecraft:entity.iron_golem.damage hostile @a[distance=..48] ~ ~ ~ 0.6 1.6
+execute if score $m4 dke.fdk matches 0 if predicate dke:chance40 run playsound minecraft:item.trident.riptide_1 hostile @a[distance=..48] ~ ~ ~ 1.5 0.7
+execute if score $m4 dke.fdk matches 2 if predicate dke:chance40 run playsound minecraft:block.amethyst_block.resonate hostile @a[distance=..48] ~ ~ ~ 0.6 1.6

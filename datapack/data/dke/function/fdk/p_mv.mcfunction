@@ -5,7 +5,7 @@ function dke:fdk/mv_one {i:2}
 function dke:fdk/mv_one {i:3}
 scoreboard players operation $m dke.fdk = $t dke.fdk
 scoreboard players operation $m dke.fdk %= $6 dke.fdk
-execute if score $m dke.fdk matches 0 at @e[type=minecraft:marker,tag=dke.fdk.c] run playsound minecraft:block.grindstone.use hostile @a[distance=..48] ~ ~ ~ 1.5 0.6
+execute if score $m dke.fdk matches 0 at @e[type=minecraft:marker,tag=dke.fdk.c] run playsound minecraft:item.trident.riptide_1 hostile @a[distance=..48] ~ ~ ~ 1.5 0.6
 scoreboard players operation $m4 dke.fdk = $t dke.fdk
 scoreboard players operation $m4 dke.fdk %= $4 dke.fdk
 function dke:fdk/wait_cut {i:1}

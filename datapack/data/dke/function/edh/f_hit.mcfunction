@@ -10,5 +10,5 @@ scoreboard players set @s dke.fmx 0
 scoreboard players set @s dke.fmz 0
 scoreboard players set @s dke.fmvy 127
 execute store result score @s dke.fmy run data get entity @s Pos[1] 100
-playsound minecraft:block.anvil.land hostile @a[distance=..64] ~ ~ ~ 1.5 0.5
+playsound minecraft:item.mace.smash_ground_heavy hostile @a[distance=..64] ~ ~ ~ 1.5 0.7
 particle minecraft:block{block_state:"minecraft:crying_obsidian"} ~ ~ ~ 1.5 1.5 1.5 0.3 60 force @a[distance=..96]

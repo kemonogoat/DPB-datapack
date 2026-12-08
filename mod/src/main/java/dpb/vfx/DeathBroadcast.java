@@ -36,15 +36,42 @@ public final class DeathBroadcast {
     public static void tick(ServerLevel end) {
         rain(end);
         hold(end);
-        for (EnderDragon d : end.getDragons()) {
+        guard(end);
+        // 1.0.6: getDragons() solo da dragones VIVOS (vida > 0): el moribundo nunca salia y no habia tp ni cinematica
+        for (EnderDragon d : end.getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> !e.isRemoved())) {
             if (d.dragonDeathTime <= 0) { SENT.remove(d.getId()); continue; }
             if (!SENT.add(d.getId())) continue;
             spread(end);
             holdUntil = end.getGameTime() + 300;   // 1.0.3: quietos en el anillo hasta que pasa el fogonazo
+            guardUntil = end.getGameTime() + 300 + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
             rainAt = end.getGameTime() + 280;   // muerte (200) + fogonazo: ya estan en el suelo
             rainLeft = ORBS;
             PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
                     0, 0, 0, 0, 0, 0, 0, 0));
+        }
+    }
+
+    /** 1.0.6: hasta cuando se protege la fuente (nadie entra al portal de salida justo al acabar). */
+    private static long guardUntil = -1;
+
+    /**
+     * 1.0.6: tras la muerte, si un jugador se acerca a la fuente (radio 10) o cae hacia el portal, se le saca a 30 bloques
+     * en su lado, sobre suelo firme. Asi nadie cae al portal (creditos) al acabar la pelea.
+     */
+    private static void guard(ServerLevel end) {
+        if (guardUntil < 0) return;
+        if (end.getGameTime() > guardUntil) { guardUntil = -1; return; }
+        if (holdUntil >= 0) return;
+        for (ServerPlayer p : end.players()) {
+            if (p.isSpectator() || p.isCreative()) continue;
+            if (p.getX() * p.getX() + p.getZ() * p.getZ() > 100) continue;
+            double a = Math.atan2(p.getZ(), p.getX());
+            if (p.getX() * p.getX() + p.getZ() * p.getZ() < 1) a = end.random.nextDouble() * Math.PI * 2;
+            BlockPos at = safeSpot(end, a, 30);
+            if (at == null) continue;
+            p.fallDistance = 0;
+            p.setDeltaMovement(0, 0, 0);
+            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), p.getYRot(), p.getXRot());
         }
     }
 

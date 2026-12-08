@@ -30,6 +30,7 @@ public final class IslandService {
      * listo para la invocacion, pone el pincho con el portal apagado y rehace relieve, pilares enteros, llegada y jardin (Garden RESET).
      */
     public static void reset(ServerLevel end) {
+        TempBlocks.restoreAll(end);   // 1.0.6: el magma/lava de los ataques no se queda tras el reset
         for (EnderDragon d : new ArrayList<>(end.getDragons())) d.discard();
         EndDragonFight fight = end.getDragonFight();
         if (fight != null) {

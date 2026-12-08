@@ -94,7 +94,7 @@ public final class Garden {
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
-        if (mode == Mode.DAMAGE && level >= 5) lavaRing(end);   // 1.0.2i
+        lavaRing(end);   // 1.0.2i (1.0.6: siempre, en todos los modos: el anillo junto a la fuente nunca queda vacio)
         if (mode == Mode.BARREN || (mode == Mode.DAMAGE && level >= 3)) {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
@@ -139,6 +139,7 @@ public final class Garden {
             Mode m = job.mode;
             job = null;
             if (m == Mode.BARREN || m == Mode.DAMAGE) { heal = 0; healPass = 0; }   // 1.0.4: rellenar los huecos que quedaron (1.0.5: 2 pasadas)
+            lavaRing(end);   // 1.0.6: al acabar cada cambio del relieve vuelve la lava del anillo de la fuente
             ArrivalPlatform.reground(end);   // 1.0.4: los pilares de la escalera vuelven a llegar al suelo tras cada cambio del relieve
             Scores.set(end.getServer(), "$st", OBJ, 0);
         }
@@ -213,7 +214,7 @@ public final class Garden {
         }
         if (heal >= RW) {
             if (++healPass < 2) heal = 0;   // 1.0.5: segunda pasada (los surcos anchos se cierran del todo)
-            else heal = -1;
+            else { heal = -1; lavaRing(l); }   // 1.0.6
         }
     }
 

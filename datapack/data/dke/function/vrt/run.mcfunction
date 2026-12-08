@@ -112,6 +112,11 @@ execute if score $aj dke.vrt matches 171 if score $v dke.vrt matches 0 as @e[typ
 execute if score $aj dke.vrt matches 174 if score $v dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ea_174
 execute if score $aj dke.vrt matches 177 if score $v dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ea_177
 execute if score $aj dke.vrt matches 180 if score $v dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ea_180
+# DPB mod 1.0.6: VIRTUE-V amaga 3 veces (ai 14, 27, 41) por delante del jugador; en el ultimo se alza el pilar de luz 1 s antes del beacon
+execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 14 run function dke:vrt/feint_v
+execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 27 run function dke:vrt/feint_v
+execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 41 run function dke:vrt/feint_v
+execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 41..60 as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] run dpbvfx pillar @s ff4fd8
 execute if score $aj dke.vrt matches 0 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_0
 execute if score $aj dke.vrt matches 1 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_1
 execute if score $aj dke.vrt matches 2 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_2

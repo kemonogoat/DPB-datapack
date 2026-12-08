@@ -68,7 +68,7 @@ public final class DragonPrimeBattle {
     // ============================================================================================ comandos y red
 
     private static void onCommands(RegisterCommandsEvent e) {
-        DpbCommand.register(e.getDispatcher());
+        DpbCommand.register(e.getDispatcher(), e.getBuildContext());
         BlazeAiCommand.register(e.getDispatcher());
         VfxCommand.register(e.getDispatcher());
     }
@@ -187,6 +187,7 @@ public final class DragonPrimeBattle {
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
+        dpb.island.TempBlocks.tick(end);   // 1.0.6: magma/lava temporal de ruedas y discos
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);

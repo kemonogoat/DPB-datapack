@@ -4,10 +4,9 @@ execute if block ~ ~ ~ #dke:fdr_bad run return 0
 execute if block ~ ~ ~ minecraft:magma_block run return 0
 execute if block ~ ~ ~ minecraft:lava run return 0
 execute if entity @e[type=minecraft:marker,tag=dke.fdk.rb,distance=..0.6,limit=1] run return 0
-execute unless block ~ 2 ~ minecraft:air run return 0
-clone ~ ~ ~ ~ ~ ~ ~ 2 ~
-setblock ~ ~ ~ minecraft:magma_block
+# DPB mod 1.0.6: el bloque lo guarda el mod (dpb.island.TempBlocks) y lo devuelve a los 15 s o al hacer reset (antes clone en y=2: si el marcador moria, el magma se quedaba)
+dpbhook tempblock ~ ~ ~ minecraft:magma_block 300
 summon minecraft:marker ~ ~ ~ {Tags:["dke.edh.mg","dke.edh.mgn"]}
-scoreboard players set @e[type=minecraft:marker,tag=dke.edh.mgn] dke.edht 400
+scoreboard players set @e[type=minecraft:marker,tag=dke.edh.mgn] dke.edht 300
 tag @e[type=minecraft:marker,tag=dke.edh.mgn] remove dke.edh.mgn
 particle minecraft:lava ~ ~0.6 ~ 0.2 0 0.2 0 1 force @a[distance=..96]
