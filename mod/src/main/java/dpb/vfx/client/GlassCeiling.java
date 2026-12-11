@@ -23,7 +23,8 @@ import java.util.function.DoubleBinaryOperator;
  * DPB mod 1.0.10: techo de cristal invisible que el huevo rompe al explotar en el cielo (/dpbvfx figure <ent> ceiling
  * <radio> 0 <vida>, desde si/boom). Las grietas se extienden desde el golpe, el techo se parte en trozos que caen girando
  * por la isla y al tocar el suelo se hacen anicos que rebotan y se apagan. Solo visual: ni dano ni bloques. Todo el
- * movimiento se calcula con el tiempo (sin estado por trozo). Forzar: /function dke:force/summon_intro
+ * movimiento se calcula con el tiempo (sin estado por trozo). 1.0.11: mas grande, con menos trozos y mayores, y
+ * bloom en los contornos. Forzar: /function dke:force/summon_intro
  */
 final class GlassCeiling {
     private GlassCeiling() {}
@@ -35,6 +36,7 @@ final class GlassCeiling {
     private static final List<Shard> SHARDS = new ArrayList<>();
     private static final float BREAK = 15;                // ticks de grietas antes de romperse
     private static final int[] TINT = {0xFFFFFF, 0xE4F4FF, 0x8CF4F0, 0xFF8CF6, 0xD8B4FF, 0xFFFFFF};
+    private static final int[] HALO = {0x8CE8FF, 0xF0A0FF, 0xB8A0FF};   // halo de los trozos blancos
     private static boolean on;
     private static Vec3 at;
     private static float radius;
@@ -62,7 +64,7 @@ final class GlassCeiling {
     static void build(Vec3 pos, float r, int ticks, DoubleBinaryOperator height) {
         SHARDS.clear();
         at = pos; radius = r; life = ticks; age = 0; on = true;
-        int[] n = {7, 7, 14, 14, 28, 28, 28, 56};      // gajos de cada anillo
+        int[] n = {7, 7, 14, 14, 28, 28, 28};      // gajos de cada anillo
         int rings = n.length, id = 0;
         for (int k = 0; k < rings; k++) for (int i = 0; i < n[k]; i++) {
             int out = k + 1 < rings ? n[k + 1] : n[k];
@@ -78,8 +80,8 @@ final class GlassCeiling {
                 add(id++, b, c, e, height);
             }
         }
-        for (int i = 0; i < 300; i++) {
-            float d = r * Mth.sqrt(rnd(i, 61)), an = rnd(i, 62) * Mth.TWO_PI, s = 0.5f + 1.1f * rnd(i, 63);
+        for (int i = 0; i < 150; i++) {
+            float d = r * Mth.sqrt(rnd(i, 61)), an = rnd(i, 62) * Mth.TWO_PI, s = 1 + 2 * rnd(i, 63);
             Vec3 c = new Vec3(Mth.cos(an) * d, 0, Mth.sin(an) * d);
             make(5000 + i, c, new Vector3f[]{new Vector3f(s, 0, 0), new Vector3f(-s * 0.6f, 0, s * 0.5f), new Vector3f(-s * 0.4f, 0, -s * 0.7f)}, true, height);
         }
@@ -108,7 +110,7 @@ final class GlassCeiling {
         float land = (float) ((vy + Math.sqrt(vy * vy + 2 * g * fall)) / g);
         Vector3f ax = new Vector3f(rnd(id, 76) - 0.5f, (rnd(id, 77) - 0.5f) * 0.5f, rnd(id, 78) - 0.5f);
         if (ax.lengthSquared() < 1e-3f) ax.set(1, 0, 0);
-        SHARDS.add(new Shard(c, v, r, r * 0.16f + 7 * rnd(id, 79), g, vy, ox, oz, ax.normalize(), (0.05f + 0.16f * rnd(id, 80)) * (small ? 1.8f : 1),
+        SHARDS.add(new Shard(c, v, r, r * 0.11f + 7 * rnd(id, 79), g, vy, ox, oz, ax.normalize(), (0.05f + 0.16f * rnd(id, 80)) * (small ? 1.8f : 1),
                 at.y - fall, land, TINT[(int) (rnd(id, 81) * 5.99f)], small, solid));
     }
 
@@ -192,6 +194,7 @@ final class GlassCeiling {
                     double ex = y.x - x.x, ez = y.z - x.z, rad = Math.abs(ex * s.c.x + ez * s.c.z) / Math.max(1e-3, Math.hypot(ex, ez) * s.r);
                     k = rad > 0.86 ? 2.6f : rnd(i * 3 + j, 98) < 0.45f ? 0.15f : 0.7f;
                 }
+                bloom(g, m, p.add(x.x, x.y, x.z), p.add(y.x, y.y, y.z), Math.max(f > 0 ? 1.1f : 1.6f, (float) d * 0.016f) * (s.small ? 0.5f : 1) * Math.min(1.4f, Math.max(0.6f, k)), s.color == 0xFFFFFF ? HALO[i % 3] : s.color, la * Math.min(1, k) * (f > 0 ? 0.6f : 0.4f));
                 Intro.ribbon(g, m, p.add(x.x, x.y, x.z), p.add(y.x, y.y, y.z), lw * Math.max(0.7f, k), j == 0 || k > 2 ? 0xFFFFFF : s.color, la * Math.min(1, k));
             }
         }
@@ -213,17 +216,37 @@ final class GlassCeiling {
             int id = i * 8 + j;
             float an = rnd(id, 92) * Mth.TWO_PI, v = 0.08f + 0.2f * rnd(id, 93), up = 0.22f + 0.28f * rnd(id, 94), gr = 0.045f, t1 = 2 * up / gr;
             float y = f < t1 ? up * f - 0.5f * gr * f * f : Math.max(0, up * 0.4f * (f - t1) - 0.5f * gr * (f - t1) * (f - t1));
-            float run = (1 - (float) Math.exp(-f / 14f)) * 14 * v, sz = (s.small ? 0.16f : 0.22f + 0.4f * rnd(id, 95));
+            float run = (1 - (float) Math.exp(-f / 14f)) * 14 * v, sz = (s.small ? 0.16f : 0.35f + 0.6f * rnd(id, 95));
             Vec3 p = b.add(Mth.cos(an) * run, y + 0.08, Mth.sin(an) * run);
             if (p.lengthSqr() < 1) continue;
             q.identity().rotateAxis(Math.min(f, t1 * 1.6f) * (0.2f + 0.3f * rnd(id, 96)), s.axis.z, s.axis.x, s.axis.y);
             q.transform(w[0].set(sz, 0, 0)); q.transform(w[1].set(-sz * 0.7f, 0, sz * 0.6f)); q.transform(w[2].set(-sz * 0.4f, 0, -sz * 0.8f));
-            tri(g, m, p, w, j % 3 == 0 ? 0xFFFFFF : s.color, a * (0.55f + 0.45f * Mth.sin(f * 0.9f + id)));
+            tri(g, m, p, w, j % 3 == 0 ? 0xFFFFFF : s.color, a * (0.35f + 0.35f * Mth.sin(f * 0.9f + id)));
             for (int k = 0; k < 3; k++) {
                 Vector3f x = w[k], z = w[(k + 1) % 3];
+                if (!s.small) bloom(g, m, p.add(x.x, x.y, x.z), p.add(z.x, z.y, z.z), 0.3f, s.color, a * 0.28f);
                 Intro.ribbon(g, m, p.add(x.x, x.y, x.z), p.add(z.x, z.y, z.z), 0.05f, 0xFFFFFF, a * 0.8f);
             }
         }
+    }
+
+    /** Halo de un borde: luz en la linea que se degrada a los lados hasta nada (2 capas: resplandor ancho y otro mas junto). */
+    private static void bloom(VertexConsumer g, Matrix4f m, Vec3 a, Vec3 b, float w, int c, float al) {
+        Vec3 d = b.subtract(a), n = d.cross(a.add(b).scale(0.5));
+        if (n.lengthSqr() < 1e-8) return;
+        n = n.normalize();
+        for (int k = 0; k < 2; k++) {
+            int aa = (int) (Mth.clamp(al * (k == 0 ? 0.45f : 0.8f), 0, 1) * 255);
+            if (aa <= 0) continue;
+            for (int s = -1; s <= 1; s += 2) {
+                Vec3 o = n.scale(s * w * (k == 0 ? 1 : 0.4));
+                vert(g, m, a, c, aa); vert(g, m, b, c, aa); vert(g, m, b.add(o), c, 0); vert(g, m, a.add(o), c, 0);
+            }
+        }
+    }
+
+    private static void vert(VertexConsumer g, Matrix4f m, Vec3 p, int c, int al) {
+        g.addVertex(m, (float) p.x, (float) p.y, (float) p.z).setUv(0.5f, 0.5f).setColor(c >> 16 & 255, c >> 8 & 255, c & 255, al).setLight(ClientVfx.FULL_LIGHT);
     }
 
     private static void tri(VertexConsumer g, Matrix4f m, Vec3 p, Vector3f[] w, int c, float a) {

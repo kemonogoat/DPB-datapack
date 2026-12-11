@@ -14,15 +14,17 @@ import net.neoforged.neoforge.common.NeoForge;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
+import java.util.function.DoubleBinaryOperator;
+
 /**
  * DPB mod 1.0.9: partes nuevas de la intro de la invocacion, con las siluetas de los dibujos del usuario (texturas
  * intro_*.png, generadas por kit/tools/gen_intro.py: cada etapa dibujada se interpola con la siguiente):
  * - "dragons" (1.0.10: t-28 a 41, 70 ticks; en lugar de la espiral de particulas): 2 dragones de luz, uno a cada lado, que brotan del suelo, se
  *   forman por etapas y vuelan en arco al punto negro del centro, donde sale el huevo;
- * - "eggfx" (t42-341): resplandor magenta con haces y rayos bajo el huevo (1.0.10: entero desde que sale el huevo, sin la V
- *   del dibujo) y 2 esferas sin estela que caen en espiral (t178) y lo orbitan;
- * - alas de plumas (sustituyen a las de puntos): crecen por fotogramas, climax con venas y bordes de color, haces de luz
+ * - "eggfx" (t42-341): resplandor celeste, naranja, verde y amarillo con haces y rayos (1.0.11: fijo en la punta de bedrock) y 2 esferas sin estela que caen en espiral (t178) y lo orbitan;
+ * - alas de plumas (1.0.11: redibujadas pluma a pluma; intro_wing_hi = ala abierta en alta resolucion): crecen por fotogramas, climax con venas y bordes de color, haces de luz
  *   como el sol entre las nubes, y gran aletazo al subir.
+ * - "rays" (1.0.11: t-28 a 341): rayos finos de colores que brotan del suelo por toda la isla.
  * Forzar: /function dke:force/summon_intro
  */
 final class IntroFx {
@@ -45,14 +47,16 @@ final class IntroFx {
 
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { drOn = false; egOn = false; return; }
+        if (mc.level == null) { drOn = false; egOn = false; ryOn = false; return; }
         if (mc.isPaused()) return;
         if (drOn) { dragonSparks(); if (++drAge >= drLife) drOn = false; }
         if (egOn && ++egAge >= egLife) egOn = false;
+        // el huevo ya deberia estar y no esta: se aborto la invocacion o exploto
+        if (ryOn && (++ryAge >= ryLife || ryAge > 100 && !egOn)) ryOn = false;
     }
 
     private static void onRender(RenderLevelStageEvent e) {
-        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || (!drOn && !egOn && !Intro.wingOn)) return;
+        if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || (!drOn && !egOn && !ryOn && !Intro.wingOn)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -72,6 +76,7 @@ final class IntroFx {
             last[0] = t;
             return bs.getBuffer(t);
         };
+        if (ryOn) drawRays(s, m, cp, ryAge + pt);
         if (drOn) drawDragons(s, m, cp, drAge + pt);
         if (egOn) drawEgg(s, m, cp, e.getCamera().getLeftVector(), e.getCamera().getUpVector(), egAge + pt, time);
         if (Intro.wingOn) drawWings(s, m, Intro.wingPos, cp, Intro.wingAge + pt, time);
@@ -98,7 +103,7 @@ final class IntroFx {
     private static final float NX = 38, NY = 90;          // cuello de la cabeza respecto a la base, en pixeles del dibujo
     private static final float OX = 150, OY = 398;        // base del dragon en el lienzo de 420
 
-    /** at = punta del pincho; los dragones salen al fondo de la vista del jugador local, 17 bloques a cada lado. */
+    /** at = punta del pincho; 1.0.11: salen a los lados del pincho, centrados en el tal como lo ve el jugador local (17 bloques; si esta muy cerca, 11). */
     static void dragons(Vec3 at, int life) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || life <= 0) { drOn = false; return; }
@@ -116,10 +121,11 @@ final class IntroFx {
         f = new Vec3(f.x, 0, f.z);
         double d = f.length();
         f = d < 0.01 ? new Vec3(1, 0, 0) : f.scale(1 / d);
-        Vec3 left = new Vec3(f.z, 0, -f.x), mid = at.add(f.scale(Mth.clamp(30 - d, 0, 30)));   // cerca del pincho salen mas al fondo: caben en pantalla
+        Vec3 left = new Vec3(f.z, 0, -f.x);
+        double w = Mth.clamp(d * 0.75, 11, 17);
         drC = up(at, 4);
-        drBase[0] = mid.add(left.scale(17)).add(0, -16, 0);
-        drBase[1] = mid.add(left.scale(-17)).add(0, -16, 0);
+        drBase[0] = at.add(left.scale(w)).add(0, -16, 0);
+        drBase[1] = at.add(left.scale(-w)).add(0, -16, 0);
         drAge = 0; drLife = life; drOn = true;
     }
 
@@ -287,40 +293,49 @@ final class IntroFx {
 
     private static boolean egOn, egSeen;
     private static int egEnt = -1, egAge, egLife;
-    private static Vec3 egPos;
+    private static Vec3 egPos, egBase;                     // huevo / punta de bedrock (4 bloques debajo de donde sale)
     /** Ticks desde que sale el huevo (t42): caen las esferas (1.0.10: t178), llegan (t214) y nacen las alas (t230). */
     private static final float ORB0 = 136, ORB1 = 172, WING = 188;
 
     static void egg(int ent, Vec3 at, int life) {
-        egEnt = ent; egPos = at; egLife = life; egAge = 0; egOn = life > 0; egSeen = false;
+        egEnt = ent; egPos = at; egBase = up(at, -4); egLife = life; egAge = 0; egOn = life > 0; egSeen = false;
     }
 
     static void drawEgg(Sink s, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, float t, float time) {
         Vec3 o = egPos.subtract(cp);
-        // 1.0.10: sale ya entero con el huevo (con un golpe de luz) y se va cuando crecen las alas
+        // 1.0.11: la luz nace en la punta de bedrock y se queda ahi (el huevo sube solo); celeste, naranja, verde y amarillo
         float fade = sm(t / 2.5f) * (1 - sm((t - WING - 34) / 16f)), hit = 1 - sm(t / 14f);
         if (fade > 0.01f) {
             float breathe = 1 + 0.06f * Mth.sin(time * 0.09f);
-            Intro.Plane p = new Intro.Plane(s.get("glow", false), m, o.subtract(new Vec3(u).scale(7.5)), l, u);   // foco de luz bajo el huevo
-            p.quad(0, 0, 17 * breathe, 0, 0, 6.5f * breathe, 0, 1, PINK, (0.5f + 0.4f * hit) * fade);      // charco de luz ancho
-            p.quad(0, 0, 9 * breathe, 0, 0, 3.2f * breathe, 0, 1, 0xFFB0FB, (0.6f + 0.4f * hit) * fade);
-            p.sprite(0, 3, 26 * breathe, 0, 1, 0xC040FF, 0.35f * fade);
-            p.sprite(0, 0, 5.5f + 8 * hit, 0, 1, WHITE, 0.75f * fade);
-            for (int i = 0; i < 15; i++) {                 // haces suaves que se abren hacia arriba y parpadean
-                float an = Mth.HALF_PI + ((i + rnd(i, 51)) / 15f * 2 - 1) * 1.25f + Mth.sin(time * 0.017f + i * 1.9f) * 0.07f;
-                float tw = 0.55f + 0.45f * Mth.sin(time * (0.06f + 0.07f * rnd(i, 52)) + i * 2.7f);
-                float len = (15 + 13 * rnd(i, 53)) * (1 + 0.25f * hit);
-                beam(p, an, len, len * (0.05f + 0.07f * rnd(i, 54)), i % 3 == 0 ? 0xFFB8FC : i % 3 == 1 ? PINK : LILAC, fade * tw * (0.42f + 0.4f * hit));
+            Vec3 b = egBase.subtract(cp), n = b.lengthSqr() < 1e-6 ? Vec3.ZERO : b.normalize().scale(-1.2);
+            VertexConsumer g = s.get("glow", false);
+            for (int i = 0; i < 3; i++) {                  // ondas de color que se abren sobre la punta
+                float q = (t / 46f + i / 3f) % 1f;
+                Intro.annulus(g, m, (float) b.x, (float) b.y + 0.12f, (float) b.z, 0.5f + 7.5f * q, 1.6f, 36, HUES[((int) (t / 46f + i / 3f) + i) & 3], 0.7f * fade * Mth.sin(q * Mth.PI));
             }
-            for (int i = 0; i < 30; i++) {                 // rayos finos que salen disparados del foco
+            Vector3f[] ax = face(b, 0.25f);
+            Intro.Plane p = new Intro.Plane(g, m, b.add(n), ax[0], ax[1]);
+            int now = hue(time / 34f), next = hue(time / 34f + 1.6f);      // el charco cambia de color despacio
+            p.quad(0, 0.4f, 13 * breathe, 0, 0, 4.6f * breathe, 0, 1, now, (0.5f + 0.35f * hit) * fade);
+            p.quad(0, 0.4f, 6 * breathe, 0, 0, 2.2f * breathe, 0, 1, next, (0.5f + 0.4f * hit) * fade);
+            p.sprite(0, 3, 22 * breathe, 0, 1, next, 0.28f * fade);
+            p.sprite(0, 0.3f, 2.6f + 7 * hit, 0, 1, WHITE, (0.45f + 0.4f * hit) * fade);
+            float tall = 1 + 0.45f * sm(t / 190f);         // los haces se alargan mientras el huevo se aleja
+            for (int i = 0; i < 16; i++) {                 // haces suaves que se abren hacia arriba y parpadean
+                float an = Mth.HALF_PI + ((i + rnd(i, 51)) / 16f * 2 - 1) * 1.15f + Mth.sin(time * 0.017f + i * 1.9f) * 0.07f;
+                float tw = 0.55f + 0.45f * Mth.sin(time * (0.06f + 0.07f * rnd(i, 52)) + i * 2.7f);
+                float len = (14 + 12 * rnd(i, 53)) * (1 + 0.25f * hit) * tall;
+                beam(p, an, len, len * (0.04f + 0.05f * rnd(i, 54)), HUES[i & 3], fade * tw * (0.55f + 0.35f * hit));
+            }
+            for (int i = 0; i < 30; i++) {                 // rayos finos que salen disparados de la punta
                 float per = 18 + 26 * rnd(i, 1), ph = t / per + rnd(i, 2);
-                int cyc = (int) ph;
+                int cyc = (int) ph, c = HUES[(i + cyc) & 3];
                 float q = ph - cyc, env = Mth.sin(q * Mth.PI) * (0.65f + 0.35f * Mth.sin(time * 1.3f + i * 2.1f));
-                float an = rnd(i, cyc * 3 + 11) * 2 - 1, dir = an * (0.6f + 0.6f * Math.abs(an));
-                float st = 1 + 8 * rnd(i, cyc * 3 + 12) * (0.4f + q), len = (4 + 10 * rnd(i, cyc * 3 + 13)) * sm(q * 2.2f);
+                float an = rnd(i, cyc * 3 + 11) * 2 - 1, dir = an * (0.5f + 0.6f * Math.abs(an));
+                float st = 1 + 8 * rnd(i, cyc * 3 + 12) * (0.4f + q), len = (4 + 10 * rnd(i, cyc * 3 + 13)) * sm(q * 2.2f) * tall;
                 float dx = Mth.sin(dir), dy = Mth.cos(dir);
-                p.line(dx * st, dy * st, dx * (st + len), dy * (st + len), 0.6f, PINK, env * fade * 0.4f);
-                p.line(dx * st, dy * st, dx * (st + len), dy * (st + len), 0.14f, 0xFFC4FD, env * fade);
+                p.line(dx * st, dy * st, dx * (st + len), dy * (st + len), 0.7f, c, env * fade * 0.5f);
+                p.line(dx * st, dy * st, dx * (st + len), dy * (st + len), 0.14f, mix(c, WHITE, 0.45f), env * fade);
             }
         }
         if (t > ORB0) orbs(s, m, o, t, l, u, time);
@@ -346,6 +361,86 @@ final class IntroFx {
             p.sprite(0, 0, 6f * sz, 0, 1, LILAC, 0.6f * in);
             p.sprite(0, 0, 2.6f * sz, 0, 1, WHITE, in);
             p.sprite(0, 0, 1.4f * sz, 0, 1, WHITE, in);
+        }
+    }
+
+    // ============================================================================================ rayos de luz del suelo
+
+    /** 1.0.11: celeste, naranja, verde y amarillo: los colores de la luz de la punta y de los rayos del suelo. */
+    private static final int[] HUES = {0x3DB8FF, 0xFF8A24, 0x3DFF7A, 0xFFDC2E};
+    private static final int RAYS = 240;
+    private static boolean ryOn;
+    private static int ryAge, ryLife;
+    private static float ryR;
+    private static Vec3 ryC;
+    private static DoubleBinaryOperator ryH;
+    private static final int[] RY_CYC = new int[RAYS];     // ciclo al que pertenece el sitio guardado de cada rayo
+    private static final Vec3[] RY_AT = new Vec3[RAYS];    // pie del rayo (null = cae fuera de la isla: no sale)
+
+    private static int mix(int a, int b, float k) {
+        int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), l = (int) Mth.lerp(k, a & 255, b & 255);
+        return r << 16 | g << 8 | l;
+    }
+
+    /** Color que recorre HUES: una unidad de x por color, con la mitad del tiempo quieto en cada uno. */
+    private static int hue(float x) {
+        int i = Mth.floor(x);
+        return mix(HUES[i & 3], HUES[i + 1 & 3], sm((x - i) * 2 - 1));
+    }
+
+    /** "rays" (t-28 a 341): rayos finos que brotan del suelo en un radio r, suben un poco y se apagan. */
+    static void rays(Vec3 at, float r, int life) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || life <= 0) { ryOn = false; return; }
+        int min = mc.level.getMinBuildHeight();
+        rays(at, r, life, (x, z) -> {
+            int h = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Mth.floor(x), Mth.floor(z));
+            return h <= min + 1 ? Double.NaN : h;
+        });
+    }
+
+    static void rays(Vec3 at, float r, int life, DoubleBinaryOperator height) {
+        ryC = at; ryR = r; ryLife = life; ryAge = 0; ryH = height; ryOn = true;
+        java.util.Arrays.fill(RY_CYC, -1);
+    }
+
+    static void drawRays(Sink s, Matrix4f m, Vec3 cp, float t) {
+        float all = sm(t / 16f) * Mth.clamp((ryLife - t) / 8f, 0, 1);
+        VertexConsumer g = s.get("glow", false);
+        for (int i = 0; i < RAYS; i++) {
+            float per = 34 + 40 * rnd(i, 101), ph = t / per + rnd(i, 102);
+            int cyc = (int) ph;
+            if (RY_CYC[i] != cyc) {                        // ciclo nuevo: otro sitio de la isla
+                RY_CYC[i] = cyc;
+                float d = ryR * Mth.sqrt(0.004f + 0.996f * rnd(i, cyc * 5 + 103)), an = rnd(i, cyc * 5 + 104) * Mth.TWO_PI;
+                double x = ryC.x + Mth.cos(an) * d, z = ryC.z + Mth.sin(an) * d, h = ryH.applyAsDouble(x, z);
+                RY_AT[i] = Double.isNaN(h) || h > ryC.y - 4 ? null : new Vec3(x, h, z);   // ni en el vacio ni encima de las torres
+            }
+            if (RY_AT[i] == null) continue;
+            Vec3 b = RY_AT[i].subtract(cp);
+            double hd = Math.sqrt(b.x * b.x + b.z * b.z);
+            float q = ph - cyc, a = all * sm(q / 0.15f) * (1 - sm((q - 0.45f) / 0.55f)) * Mth.clamp(((float) hd - 1.5f) / 3f, 0, 1);
+            if (a <= 0.01f) continue;
+            int c = HUES[(i + cyc) & 3];
+            float top = (3 + 6.5f * rnd(i, cyc * 5 + 105)) * sm(q / 0.5f), w = 0.5f + 0.5f * rnd(i, cyc * 5 + 106), low = top * 0.45f * sm((q - 0.5f) / 0.5f);
+            float lx = (float) (b.z / hd), lz = (float) (-b.x / hd), thin = Math.max(0.09f, (float) hd * 0.0016f);   // de lejos no baja de un pixel y pico
+            shaft(g, m, b, lx, lz, low, top, w, c, a * 0.75f);
+            shaft(g, m, b, lx, lz, low, top * 0.8f, thin, mix(c, WHITE, 0.5f), a);
+            Intro.annulus(g, m, (float) b.x, (float) b.y + 0.1f, (float) b.z, 0.35f + 0.7f * q, 1.1f, 12, c, a * 0.8f);
+        }
+    }
+
+    /** Rayo vertical de low a top: luz en el eje, nada en los bordes y se apaga hacia arriba. */
+    private static void shaft(VertexConsumer g, Matrix4f m, Vec3 b, float lx, float lz, float low, float top, float w, int c, float a) {
+        float[] y = {low, Mth.lerp(0.35f, low, top), top}, al = {a * 0.85f, a * 0.6f, 0}, hw = {w, w * 0.8f, w * 0.25f};
+        int r = c >> 16 & 255, gg = c >> 8 & 255, bl = c & 255;
+        for (int i = 0; i < 2; i++) for (int s = -1; s <= 1; s += 2) {
+            int a0 = (int) (Mth.clamp(al[i], 0, 1) * 255), a1 = (int) (Mth.clamp(al[i + 1], 0, 1) * 255);
+            float x = (float) b.x, z = (float) b.z, y0 = (float) b.y + y[i], y1 = (float) b.y + y[i + 1], w0 = s * hw[i], w1 = s * hw[i + 1];
+            g.addVertex(m, x, y0, z).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x, y1, z).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x + lx * w1, y1, z + lz * w1).setUv(0.5f, 0.5f).setColor(r, gg, bl, 0).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x + lx * w0, y0, z + lz * w0).setUv(0.5f, 0.5f).setColor(r, gg, bl, 0).setLight(ClientVfx.FULL_LIGHT);
         }
     }
 
@@ -378,7 +473,7 @@ final class IntroFx {
         return new float[]{q[0] * px(scale), q[1] * px(scale)};
     }
 
-    /** Un fotograma o capa del ala en malla de 10x10. r < 0: entera; si no, se revela desde la raiz hacia las puntas. */
+    /** Un fotograma o capa del ala en malla de 10x10. r -1: entera; -2: solo una banda de luz que corre de la raiz a las puntas; si no, se revela desde la raiz. */
     private static void wingCell(Intro.Plane p, int i, int cols, int rows, float side, float k, float fl, float a, float r, float time) {
         if (a <= 0.004f) return;
         final int G = 10;
@@ -386,7 +481,7 @@ final class IntroFx {
         int[] al = new int[pt.length];
         for (int y = 0; y <= G; y++) for (int x = 0; x <= G; x++) {
             float dx = WX - 420f * x / G, dy = WY - 420f * y / G, d = Mth.sqrt(dx * dx + dy * dy) / 330f;
-            float b = r < 0 ? 1 : sm((r * 1.7f - d) / 0.4f) * (0.82f + 0.18f * Mth.sin(time * 0.35f - d * 9));
+            float b = r == -2 ? pulse(d, time) : r < 0 ? 1 : sm((r * 1.7f - d) / 0.4f) * (0.82f + 0.18f * Mth.sin(time * 0.35f - d * 9));
             int j = y * (G + 1) + x;
             pt[j] = bend(dx, dy, fl); al[j] = (int) (Mth.clamp(a * b, 0, 1) * 255);
         }
@@ -396,6 +491,12 @@ final class IntroFx {
             int j = (y + q[1]) * (G + 1) + x + q[0];
             p.v(side * pt[j][0] * k, pt[j][1] * k, u0 + (x + q[0]) / (float) (G * cols), v0 + (y + q[1]) / (float) (G * rows), WHITE, al[j]);
         }
+    }
+
+    /** Pulso de las venas: banda estrecha que sale de la raiz cada 1,4 s. */
+    private static float pulse(float d, float time) {
+        float q = (time / 28f) % 1f * 1.5f - 0.15f;
+        return sm(1 - Math.abs(d - q) / 0.2f);
     }
 
     /** Plano de las alas (c = centro relativo a la camara): fijo al este; al subir se vuelve hacia quien mira desde abajo. */
@@ -426,6 +527,11 @@ final class IntroFx {
             wingCell(p, a, 8, 8, side, k * pop, fl, end, -1, time);
             wingCell(p, a + 1, 8, 8, side, k * pop, fl, end * (f - a), -1, time);
         }
+        float hi = sm((g - 0.88f) / 0.12f);               // ya abiertas: la textura grande, con todo el detalle
+        if (hi > 0) {
+            p = new Intro.Plane(s.get("intro_wing_hi", true), m, c.subtract(fwd.scale(0.02)), l, u);
+            for (int side = -1; side <= 1; side += 2) wingCell(p, 0, 1, 1, side, k * pop, fl, end * hi, -1, time);
+        }
         float r = Mth.clamp((w - CLIMAX + 3) / 9f, 0, 1);
         if (r <= 0) return;
         p = new Intro.Plane(s.get("intro_wing_fx", true), m, c.subtract(fwd.scale(0.05)), l, u);
@@ -433,6 +539,8 @@ final class IntroFx {
             wingCell(p, 1, 2, 1, side, k * pop, fl, end, r, time);
             wingCell(p, 0, 2, 1, side, k * pop, fl, end, r, time);
         }
+        p = new Intro.Plane(s.get("intro_wing_fx", false), m, c.subtract(fwd.scale(0.08)), l, u);
+        for (int side = -1; side <= 1; side += 2) wingCell(p, 0, 2, 1, side, k * pop, fl, 0.8f * end * r, -2, time);
     }
 
     /** Luz del climax, como el sol entre las nubes: brillo previo, haces en abanico hacia los lados y arriba, y resplandor que queda. */

@@ -70,11 +70,12 @@ public final class Intro {
         eyeEnt = ent; eyePos = at; eyeSize = size; eyeLife = Math.max(1, life); eyeAge = 0; eyeOn = life > 0; eyeSeen = false;
     }
 
-    /** /dpbvfx figure: "wing" = alas ("scale" = tamano, "life" ticks); 1.0.9: "dragons" = 2 dragones del inicio, "eggfx" = luz bajo el huevo y esferas; 1.0.10: "ceiling" = techo de cristal de radio "scale". */
+    /** /dpbvfx figure: "wing" = alas ("scale" = tamano, "life" ticks); 1.0.9: "dragons" = 2 dragones del inicio, "eggfx" = luz bajo el huevo y esferas; 1.0.10: "ceiling" = techo de cristal de radio "scale"; 1.0.11: "rays" = rayos de luz del suelo en un radio "scale". */
     static void figure(int ent, Vec3 at, String name, float scale, boolean fill, int life) {
         if ("prison".equals(name)) { prison(at, scale, life); return; }
         if ("dragons".equals(name)) { IntroFx.dragons(at, life); return; }
         if ("eggfx".equals(name)) { IntroFx.egg(ent, at, life); return; }
+        if ("rays".equals(name)) { IntroFx.rays(at, scale, life); return; }
         if ("ceiling".equals(name)) { GlassCeiling.start(at, scale, life); return; }
         if (!"wing".equals(name)) return;
         wingEnt = ent; wingPos = at; wingScale = scale; wingLife = Math.max(1, life); wingAge = 0; wingOn = life > 0; wingSeen = false;

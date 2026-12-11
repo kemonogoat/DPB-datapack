@@ -47,12 +47,12 @@ Proyecto compartido: el usuario es Alined-henaid; el otro colaborador es Ender (
   - `DragonPrimeBattle` (eventos y ticks), `core.Scores` (puente con el scoreboard), `command.DpbCommand` (`/dpb`, `/dpbhook`).
   - `ai.dragon`: `DragonBrain` (vuelo), `EnderBite`, `FinalRoar` + `RoarSpiral`, `ChaosRays`, `DiveWave` (onda; se salta), `BlackHole`. `ai.blaze.BlazeFlight` (`/dpbai`, Chimera).
   - `island`: `IslandService` (reset, invocar), `Garden*`/`Palette`/`Terrain` (jardín), `Pillars`, `CenterSpike`, `ArrivalPlatform`, `ArenaGuard` (nadie rompe bloques; lo puesto dura 30 s), `TempBlocks`, `TowerBloom`, `FireTrail`, `ProjectileSweep`.
-  - `vfx`: `VfxCommand` (`/dpbvfx`: sintaxis en su comentario de cabecera), `DragonAura`. `vfx.client`: `ClientVfx` (casi todos los efectos), `Intro`, `IntroFx` (invocación: dragones de luz, luz y esferas del huevo, alas; texturas `intro_*.png` hechas con `kit/tools/gen_intro.py` desde `capturas/`), `GlassCeiling` (techo de cristal que rompe el huevo), `Cinema`, `DeathCine` (muerte), `DeathVfx` (DEATHSTRIKE), `DragonSkins`, `MusicLoops`, `PixelShots` (blazes), `BlackHoles`, `VfxBuffers` (Iris).
+  - `vfx`: `VfxCommand` (`/dpbvfx`: sintaxis en su comentario de cabecera), `DragonAura`. `vfx.client`: `ClientVfx` (casi todos los efectos), `Intro`, `IntroFx` (invocación: dragones de luz, luz de la punta de bedrock, esferas, rayos del suelo, alas; texturas `intro_*.png` hechas con `kit/tools/gen_intro.py`: dragones desde `capturas/`, alas dibujadas pluma a pluma), `GlassCeiling` (techo de cristal que rompe el huevo), `Cinema`, `DeathCine` (muerte), `DeathVfx` (DEATHSTRIKE), `DragonSkins`, `MusicLoops`, `PixelShots` (blazes), `BlackHoles`, `VfxBuffers` (Iris).
   - Texturas de VFX: `mod/src/main/resources/assets/dpb_ai/textures/vfx/`.
 - **`/dpbhook` (datapack -> mod):** `island green|green_fast|wreck|barren|sof|heal|bloom|damage <1-7>|reset`, `summon`, `nofight`, `endeyes <ent>`, `blackhole`, `tempblock <pos> <bloque> <ticks>|clear`, `pillarhit <radio> <daño>`, `enderbite`, `roar`, `fire <pos> <ticks>`.
 
 ## Flujo de la pelea (`dke.phase`)
-- **Inicio:** primera entrada al End: crea la isla (`isl/init`) y 4 perlas (`si/pl_*`). Al cogerlas, invocación `si/run` (`$t` de -28 a 549; t-28 `si/dragons`, t0 música, t42 `si/eye_on`, t230 `si/wings`, t276 clímax `si/wing_fx`, t327 subida `si/p2`, t341 `si/boom` con el techo de cristal; sonidos en `si/snd`) -> `si/finish` -> `p1s/begin` -> `si/sof` -> raid. Muerto el dragón, se revive con 4 cristales del End (`si/cr_chk`).
+- **Inicio:** primera entrada al End: crea la isla (`isl/init`) y 4 perlas (`si/pl_*`). Al cogerlas, invocación `si/run` (`$t` de -28 a 549; t-28 `si/dragons` (dragones y rayos del suelo), t0 música, t42 `si/eye_on`, t230 `si/wings`, t276 clímax `si/wing_fx`, t327 subida `si/p2`, t341 `si/boom` con el techo de cristal; sonidos en `si/snd`) -> `si/finish` -> `p1s/begin` -> `si/sof` -> raid. Muerto el dragón, se revive con 4 cristales del End (`si/cr_chk`).
 - **0 Set of Fools** (`$p1s dke.compat` ≥ 1): dragón oculto, 4 cristales enjaulados con ataques de torre, raid de 7 oleadas (`raid/*`; descansos de 15 s tras la 3 y la 5), el jardín se destroza. Cristales rotos -> `p1s/to_s2` (golpear el ojo) -> `p1s/s3` (intro) -> `p1s/chaos_begin`.
 - **1 Chaos Prison** (1024 HP): dragón fijo a 12 bloques del suelo, en la jaula, invulnerable mientras queden cristales. A 512 HP se libera (`compat/phase_free`, tag `dke.freed`). A 60 HP, huevo y monólogo (`compat/seq_run`).
 - **3 Prime** (1024 HP): planificador `p2/sched` + `p2/sq_pick`. FURIOUS al romper un cristal; DEATHSTRIKE al 66 % y 33 %.
@@ -81,7 +81,7 @@ Proyecto compartido: el usuario es Alined-henaid; el otro colaborador es Ender (
 - Música: volumen siempre 1 (más se salta la barra de Música); `predicate=dke:music_zone`, no `dragon_lair`; nunca `stopsound X` + `playsound X` en el mismo tick.
 
 ## Estado actual
-- **Versión: DPB mod 1.0.10** (Alined-henaid, 11-12-2026: intro de la invocación, 1.0.9 + 1.0.10): rama `intro-invocacion`, PR contra `dpb-mod` sin juntar, única release `dpb-mod-1.0.10`. Instalada en la instancia, **sin probar en el juego**. `dpb-mod` sigue en la 1.0.8 de Ender. `pack.mcmeta` sigue en "Ultimate v235".
+- **Versión: DPB mod 1.0.11** (Alined-henaid, 11-12-2026: intro de la invocación, 1.0.9 a 1.0.11): rama `intro-invocacion`, PR #2 contra `dpb-mod` sin juntar, única release `dpb-mod-1.0.11`. Instalada en la instancia. La intro de la 1.0.10 la dio por buena el usuario; la 1.0.11 está **sin probar en el juego**. `dpb-mod` sigue en la 1.0.8 de Ender. `pack.mcmeta` sigue en "Ultimate v235".
 - No consta qué partes de 1.0.x ha probado el usuario en el juego: preguntar antes de dar algo por bueno.
 
 ## Pendiente

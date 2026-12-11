@@ -1,5 +1,13 @@
-Dragon Prime Battle - DPB mod 1.0.10 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.11 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.11]
+- Intro: los dragones de luz salen a los lados del pincho central, centrados en el (antes, de cerca, salian mas al fondo).
+- La luz del huevo se queda en la punta de bedrock y es celeste, naranja, verde y amarilla (antes subia con el huevo y era magenta).
+- NUEVO: pequenos rayos de luz de esos 4 colores brotan del suelo de la isla durante toda la intro, hasta la explosion.
+- Alas redibujadas pluma a pluma: capas, ejes, sombras, venas finas con un pulso de luz y contornos cian y dorados.
+- Techo de cristal mas grande (radio 150, antes 95), con menos trozos y mayores, y bloom en los contornos.
+  Probar: /function dke:force/summon_intro
 
 [DPB mod 1.0.10]
 - Intro: los dragones de luz duran 3,5 s (antes 2,1); la musica entra 1,4 s despues y todo lo demas sigue en sus golpes.
@@ -28,10 +36,3 @@ LOG DE CAMBIOS (ultimos 5)
 - ICE BREEZE: nevada suave (bolitas redondas sin pixelar) que cae debajo de el; la nieve de la estela tambien es suave.
 - Mod DPB AI 3.1.0 (todos lo instalan; quitar el 3.0.0).
   Probar: /function dke:force/crystal_raid_mob_v {v:0}, {v:4} y {v:1}
-
-[Ultimate v233]
-- BLAZE BLAST: cola de la gota el doble de larga; 6 ondas cuadradas en la explosion (antes 3).
-- FIRE BLAZE: arreglo: el rayo acababa en los pies y no aplicaba el golpe ni el impacto (cr/ray llamaba a ray_end 0,9 mas abajo); ahora acaba en el pecho con impacto 3D + estrella 2D.
-- ICE BREEZE: bolitas de nieve pixeladas que caen despacio de la estela del disparo (/dpbvfx snowto).
-- Mod DPB AI 3.0.0 (todos lo instalan; quitar el 2.9.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}, {v:0} y {v:1}
