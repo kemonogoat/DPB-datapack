@@ -36,7 +36,8 @@ execute store result score $rq dke.raid run data get storage dke:raid q
 # Ultimate v173: barra: total = cola + jefe (oleadas 5 y 7); $ra empieza en 0 (antes = total y la barra arrancaba al doble -> a la mitad) / ejecutor: servidor / forzar: function dke:raid/next
 scoreboard players operation $rtot dke.raid = $rq dke.raid
 execute if entity @e[tag=dke.rboss,limit=1] run scoreboard players add $rtot dke.raid 1
-scoreboard players set $rsp dke.raid 1
+# DPB mod 1.0.13: el primer mob espera 12 ticks a que el cofre de ender abra la tapa (Java: dpb.island.RaidChest) / ejecutor: servidor / forzar: /function dke:force/wave_skip
+scoreboard players set $rsp dke.raid 12
 scoreboard players set $ra dke.raid 0
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 0.6 1.2
 # Ultimate v160: musica de la oleada (music/rm_set: tema 1-3; intro 4-6 + tema 4-5 en la 4; intro 4-6 + finals en la 6) / ejecutor: servidor / forzar: function dke:raid/next

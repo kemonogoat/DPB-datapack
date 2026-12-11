@@ -54,6 +54,7 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDeath);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onLeave);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onJoin);
+        NeoForge.EVENT_BUS.addListener(dpb.island.RaidChest::onJoin);   // 1.0.13
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onNaturalSpawn);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEffect);
@@ -187,6 +188,7 @@ public final class DragonPrimeBattle {
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
+        dpb.island.RaidChest.tick(end);   // 1.0.13: cofre de ender de la raid
         dpb.island.TempBlocks.tick(end);   // 1.0.6: magma/lava temporal de ruedas y discos
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h

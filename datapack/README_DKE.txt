@@ -1,34 +1,37 @@
-Dragon Prime Battle - Ultimate v235 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.13 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
 
-[Ultimate v235]
-- LIFE STEAL: cada robo de vida hace 1 de dano al jugador (player_attack); la particula es un corazon pixelado con un orbe rojo dentro que deja una estela de corazones que se apagan.
-- FIRE BLAZE: el aura de fuego sigue desde la recarga hasta que deja de disparar (se apaga tras el ultimo disparo).
-- Mod DPB AI 3.2.0 (texturas ls_heart, ls_orb; todos lo instalan; quitar el 3.1.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:7} y {v:0}
+[DPB mod 1.0.13]
+- Intro: la onda expansiva suelta un impacto hacia abajo: chorros y fragmentos de luz que caen y estallan contra el suelo, y 3 anillos de choque que bajan (solo visual, sin dano).
+- NUEVO en la raid: el cofre de ender de la intro vuela como un hada por toda la isla. Al empezar cada oleada frena, se abre y de dentro salen las chispas que invocan a los mobs (ya no salen del pincho). Los mobs aparecen en los mismos sitios; el primero de cada oleada sale 0,5 s mas tarde, cuando la tapa ya esta abierta.
+- Al acabar la raid el cofre tiembla y se rompe.
+  Probar: /function dke:force/summon_intro, /function dke:force/wave_skip (oleadas) y /function dke:force/raid_skip (muerte del cofre)
 
-[Ultimate v234]
-- Blazes sin el humo vanilla (lo quita el mod, en el cliente).
-- FIRE BLAZE: aura de fuego ovalada y animada (sin pixelar) mientras recarga (5 s).
-- SONIC BREEZE: proyectil = bola cian pixelada + linea blanca + ondas sculk que se desvanecen; disparo e impacto = estrella cian de puntas + ondas + rayitas.
-- ICE BREEZE: nevada suave (bolitas redondas sin pixelar) que cae debajo de el; la nieve de la estela tambien es suave.
-- Mod DPB AI 3.1.0 (todos lo instalan; quitar el 3.0.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:0}, {v:4} y {v:1}
+[DPB mod 1.0.12]
+- Intro: los rayos de luz del suelo son rectangulos del mismo ancho de abajo a arriba (antes se estrechaban y parecian rotos).
+- NUEVO: las 2 llaves (naranja y celeste) y un cofre de ender aparecen junto al huevo, suben con el y desaparecen en la explosion que rompe el techo.
+- NUEVO efecto de cine 3D (rojo, celeste y blanco) en el huevo, las alas, las llaves y el cofre al subir, y en las grietas y trozos del techo de cristal.
+- Raid: la chispa del pincho, el rayo que cae y el impacto al aparecer cada mob los dibuja el mod, sin particulas vanilla.
+  Probar: /function dke:force/summon_intro y /function dke:force/wave_skip
 
-[Ultimate v233]
-- BLAZE BLAST: cola de la gota el doble de larga; 6 ondas cuadradas en la explosion (antes 3).
-- FIRE BLAZE: arreglo: el rayo acababa en los pies y no aplicaba el golpe ni el impacto (cr/ray llamaba a ray_end 0,9 mas abajo); ahora acaba en el pecho con impacto 3D + estrella 2D.
-- ICE BREEZE: bolitas de nieve pixeladas que caen despacio de la estela del disparo (/dpbvfx snowto).
-- Mod DPB AI 3.0.0 (todos lo instalan; quitar el 2.9.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}, {v:0} y {v:1}
+[DPB mod 1.0.11]
+- Intro: los dragones de luz salen a los lados del pincho central, centrados en el (antes, de cerca, salian mas al fondo).
+- La luz del huevo se queda en la punta de bedrock y es celeste, naranja, verde y amarilla (antes subia con el huevo y era magenta).
+- NUEVO: pequenos rayos de luz de esos 4 colores brotan del suelo de la isla durante toda la intro, hasta la explosion.
+- Alas redibujadas pluma a pluma: capas, ejes, sombras, venas finas con un pulso de luz y contornos cian y dorados.
+- Techo de cristal mas grande (radio 150, antes 95), con menos trozos y mayores, y bloom en los contornos.
+  Probar: /function dke:force/summon_intro
 
-[Ultimate v232]
-- Explosion de BLAST: las 3 ondas expansivas son cuadrados perfectos de linea fina (alineados con los bloques, buena resolucion) que se expanden.
-- Mod DPB AI 2.9.0 (todos lo instalan; quitar el 2.8.0). Solo cambia el mod.
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
+[DPB mod 1.0.10]
+- Intro: los dragones de luz duran 3,5 s (antes 2,1); la musica entra 1,4 s despues y todo lo demas sigue en sus golpes.
+- La luz bajo el huevo sale con el huevo y ya no es una V: resplandor magenta con haces suaves y rayos que parpadean.
+- Las 2 esferas caen casi 2 s mas tarde y sin estela.
+- NUEVO techo de cristal: al explotar el huevo en el cielo se agrieta, se rompe y los trozos caen girando y se hacen anicos en el suelo (solo visual).
+  Probar: /function dke:force/summon_intro
 
-[Ultimate v231]
-- BLAZE BLAST: humo negro 75 % menos opaco; el humo ya no tapa la gota del proyectil (se dibuja debajo y nace mas atras).
-- Explosion de BLAST mas pixelada: destellos de disco pixelado, ondas hechas de cuadraditos, bolitas cuadradas, chispas en cadena de cuadraditos y llamitas de 16 px.
-- Mod DPB AI 2.8.0 (todos lo instalan; quitar el 2.7.0). Solo cambia el mod (datapack igual que v230).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
+[DPB mod 1.0.9]
+- Intro de la invocacion: 2 dragones de luz, uno a cada lado, brotan del suelo, se forman y vuelan al centro (sustituyen a la espiral de particulas; misma duracion).
+- El huevo levita sobre una V magenta con rayos de luz; 2 esferas caen en espiral, lo orbitan y de ellas nacen las alas.
+- Alas nuevas de plumas dibujadas por fotogramas: climax con venas magenta, bordes cian y amarillo y haces de luz; gran aletazo al subir.
+- Onda de la explosion con mas colores y sonidos vanilla por capas en toda la intro (si/snd).
+  Probar: /function dke:force/summon_intro
