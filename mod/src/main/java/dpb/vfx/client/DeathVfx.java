@@ -21,8 +21,7 @@ import java.util.Random;
  * <ul>
  *   <li>Lasers: rojo casi rosa intenso (nucleo blanco-rosa, cuerpo rojo-rosa, halo ultravioleta, helice de pixeles) y negro
  *   (nucleo negro opaco con el mismo halo rojo/ultravioleta); chispas rojas y ultravioleta en el impacto.</li>
- *   <li>Marcas de suelo: lineas rojas (por donde pasara el laser rojo) y negras (el negro) que siguen el terreno, con un
- *   brillo que corre a lo largo de la linea.</li>
+ *   <li>Marcas de suelo (1.0.17, Route): la ruta exacta de cada laser pegada al relieve; se borra por donde ya paso.</li>
  *   <li>Kanji 死 en el cielo dibujado trazo a trazo con lineas, dentro de dos anillos de runas que giran.</li>
  * </ul>
  */
@@ -33,10 +32,13 @@ final class DeathVfx {
     private static final Random RND = new Random();
 
     /** 1.0.8: paletas (principal, medio, nucleo, halo): rojo/ultravioleta del DEATHSTRIKE y violeta de las minas (ghasts) */
-    private static final int[][] PAL = {{RED, PINK, CORE, UV}, {0xB04CFF, 0xD68CFF, 0xF4E2FF, 0x5A1FB0}};
+    private static final int[][] PAL = {{RED, PINK, CORE, UV}, {0xB04CFF, 0xD68CFF, 0xF4E2FF, 0x5A1FB0},
+            {0xFF13F8, 0xFF8AFB, 0xFFE6FF, 0x7A18E0}};   // 1.0.17: magenta del laser de barrido
 
-    /** gone = puntos de la marca de suelo por los que ya paso el laser (se borran); hit = el laser toca superficie */
-    private static final class Line { Vec3 a, b, pa, pb; int upd; int style, age, life; float w; List<Vec3> ground; boolean[] gone; boolean hit;
+    private static int[] pal(Line l) { return PAL[(l.style & 8) != 0 ? 1 : (l.style & 16) != 0 ? 2 : 0]; }
+
+    /** hit = el laser toca superficie; 1.0.17: vis = 1 sobre la isla y baja poco a poco a 0 al salir de ella */
+    private static final class Line { Vec3 a, b, pa, pb; int upd; int style, age, life; float w, vis = 1, visO = 1; boolean hit;
         /** 1.0.16: extremo interpolado (solo los laseres ligados a una entidad, que llegan una vez por tick). */
         Vec3 at(boolean end, float pt) {
             Vec3 now = end ? b : a, old = end ? pb : pa;
@@ -51,12 +53,12 @@ final class DeathVfx {
     private static final List<Kanji> KANJI = new ArrayList<>();
     private static final List<P> PARTS = new ArrayList<>();
 
-    static boolean empty() { return LINES.isEmpty() && KANJI.isEmpty() && PARTS.isEmpty() && DEBRIS.isEmpty(); }
-    static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); DEBRIS.clear(); }
+    static boolean empty() { return LINES.isEmpty() && KANJI.isEmpty() && PARTS.isEmpty() && DEBRIS.isEmpty() && ROUTES.isEmpty(); }
+    static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); DEBRIS.clear(); ROUTES.clear(); }
 
-    /** estilo: 0 cinta, 1 suelo, 2 laser (+ 4 si es negro, + 8 violeta) */
+    /** estilo: 0 cinta, 2 laser (+ 4 si es negro, + 8 violeta, + 16 magenta); ent liga el laser a una entidad o ruta (interpolado) */
     static void line(int ent, double x, double y, double z, double x2, double y2, double z2, String style, float w, int life) {
-        int st = (style.startsWith("black") ? 4 : style.startsWith("violet") ? 8 : 0) + (style.endsWith("ground") ? 1 : style.endsWith("laser") ? 2 : 0);
+        int st = (style.startsWith("black") ? 4 : style.startsWith("violet") ? 8 : style.startsWith("magenta") ? 16 : 0) + (style.endsWith("laser") ? 2 : 0);
         Vec3 a = new Vec3(x, y, z), b = new Vec3(x2, y2, z2);
         String key = ent != 0 ? "e" + ent : (st & 2) != 0 ? st + "@" + Math.round(x) + "," + Math.round(y) + "," + Math.round(z)
                 : st + "@" + Math.round(x * 2) + "," + Math.round(z * 2) + ">" + Math.round(x2 * 2) + "," + Math.round(z2 * 2);
@@ -66,10 +68,9 @@ final class DeathVfx {
             l = new Line();
             l.style = st;
             LINES.put(key, l);
-        } else if ((st & 1) != 0) { l.life = l.age + Math.max(2, life); return; }
+        }
         if (ent != 0) { l.pa = l.a; l.pb = l.b; l.upd = l.age; }   // 1.0.16: se dibuja entre el estado anterior y este
         l.a = a; l.b = b; l.w = w; l.life = l.age + Math.max(2, life);
-        if ((st & 1) != 0) { l.ground = groundPath(a, b); l.gone = new boolean[l.ground.size()]; }
         if ((st & 2) != 0) surface(l);
     }
 
@@ -80,22 +81,99 @@ final class DeathVfx {
         KANJI.add(k);
     }
 
-    /** Puntos cada bloque a ras del terreno (altura del cliente), para que la marca no atraviese ni flote. */
-    private static List<Vec3> groundPath(Vec3 a, Vec3 b) {
-        Minecraft mc = Minecraft.getInstance();
-        List<Vec3> out = new ArrayList<>();
-        double len = Math.sqrt(Mth.square(b.x - a.x) + Mth.square(b.z - a.z));
-        int n = Math.max(1, (int) Math.ceil(len));
-        for (int i = 0; i <= n; i++) {
-            double t = i / (double) n, x = Mth.lerp(t, a.x, b.x), z = Mth.lerp(t, a.z, b.z);
-            double y = Mth.lerp(t, a.y, b.y);
-            if (mc.level != null) {
-                int h = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
-                if (h > mc.level.getMinBuildHeight() + 1) y = h;
+    // ============================================================================================ 1.0.17: rutas del DEATHSTRIKE
+
+    private static final Map<Integer, Route> ROUTES = new HashMap<>();
+    private static final int DRAW = 20;   // ticks que tarda en dibujarse entera
+
+    static void route(dpb.vfx.RoutePayload p) {
+        if (p.kind() == 2) { ROUTES.clear(); return; }
+        if (p.kind() == 0) { if (p.pts().length > 1) ROUTES.put(p.id(), new Route(p.pts(), p.id() == 1)); return; }
+        Route r = ROUTES.get(p.id());
+        if (r == null || p.pts().length == 0) return;
+        r.old = r.done; r.done = p.progress(); r.upd = r.age;
+        int i = Mth.clamp((int) p.progress(), 0, r.src.length - 2);
+        Vec3 b = r.src[i].lerp(r.src[i + 1], Mth.clamp(p.progress() - i, 0f, 1f)), a = p.pts()[0];
+        line(-1 - p.id(), a.x, a.y, a.z, b.x, b.y + 0.3, b.z, r.black ? "blacklaser" : "redlaser", r.black ? 0.7f : 0.6f, 4);
+    }
+
+    /**
+     * Marca completa de una ruta: se toma el relieve cada cuarto de bloque y en los escalones la linea sube y baja pegada a la
+     * pared, asi nunca queda enterrada ni cortada. {@code at} = bloques recorridos en cada vertice: lo que queda por detras del
+     * laser deja de dibujarse (en los cruces no se borra el tramo que falta por recorrer).
+     */
+    private static final class Route {
+        final Vec3[] src; final boolean black; final List<Vec3> v = new ArrayList<>(), side = new ArrayList<>(); final List<Float> at = new ArrayList<>();
+        float done = -1, old = -1; int age, upd;
+
+        Route(Vec3[] src, boolean black) {
+            this.src = src; this.black = black;
+            double y = Double.NaN;
+            int n = (src.length - 1) * 4;
+            for (int i = 0; i <= n; i++) {
+                int k = Math.min(i / 4, src.length - 2);
+                float q = i / 4f - k;
+                Vec3 p = src[k].lerp(src[k + 1], q), d = src[Math.min(src.length - 1, k + 1)].subtract(src[k]);
+                Vec3 s = new Vec3(-d.z, 0, d.x).normalize();
+                double h = Math.max(top(p, src[k].y), Math.max(top(p.add(s.scale(0.35)), src[k].y), top(p.subtract(s.scale(0.35)), src[k].y))) + 0.08;
+                if (h > y) put(prev(p), s, h, i / 4f);             // sube: la pared queda un cuarto de bloque antes
+                else if (h < y) put(p, s, y, i / 4f);              // baja: sigue arriba hasta pasar el borde
+                if (h != y || i % 4 == 0) put(p, s, h, i / 4f);
+                y = h; last = p;
             }
-            out.add(new Vec3(x, y + 0.07, z));
         }
-        return out;
+
+        private Vec3 last;
+        private Vec3 prev(Vec3 p) {
+            if (last != null && !v.isEmpty()) put(last, side.get(side.size() - 1), v.get(v.size() - 1).y, at.get(at.size() - 1));
+            return last == null ? p : last;
+        }
+
+        private void put(Vec3 p, Vec3 s, double y, float a) { v.add(new Vec3(p.x, y, p.z)); side.add(s); at.add(a); }
+
+        private static double top(Vec3 p, double fallback) {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.level == null) return fallback;
+            int h = mc.level.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(p.x), Mth.floor(p.z));
+            return h > mc.level.getMinBuildHeight() + 4 && Math.abs(h - fallback) < 24 ? h : fallback;
+        }
+
+        void draw(VertexConsumer px, VertexConsumer gl, VertexConsumer dk, Matrix4f m, Vec3 cp, float pt, float time, Vector3f left, Vector3f up) {
+            float t = age + pt, len = src.length - 1, shown = BattleFx.sm(t / DRAW) * len;
+            float from = done < 0 ? -1 : Mth.lerp(Mth.clamp(age - upd - 1 + pt, 0f, 1f), Math.max(0, old), done);
+            float pulse = 0.8f + 0.2f * Mth.sin(time * 0.35f), w = black ? 0.75f : 0.6f;
+            if (dk != null) { if (black) strip(dk, m, cp, 0, w, 0x050008, 0.95f, from, shown); return; }
+            int col = black ? UV : RED;
+            strip(gl, m, cp, 0, w * 3.4f, col, (black ? 0.3f : 0.36f) * pulse, from, shown);
+            if (black) {
+                strip(px, m, cp, w * 0.6, w * 0.18f, UV, 0.9f, from, shown);
+                strip(px, m, cp, -w * 0.6, w * 0.18f, UV, 0.9f, from, shown);
+            } else {
+                strip(px, m, cp, 0, w, RED, 0.95f * pulse, from, shown);
+                strip(px, m, cp, 0, w * 0.3f, CORE, 0.7f, from, shown);
+            }
+            if (shown < len) head(gl, px, m, cp, shown, left, up, 1f);
+            else for (int k = 0; k < 4; k++) {   // destellos que corren en el sentido del laser
+                float s = (time * 1.6f + k * len / 4) % len;
+                if (s > from) head(gl, px, m, cp, s, left, up, 0.45f);
+            }
+        }
+
+        private void head(VertexConsumer gl, VertexConsumer px, Matrix4f m, Vec3 cp, float s, Vector3f left, Vector3f up, float a) {
+            int i = Mth.clamp((int) s, 0, src.length - 2);
+            Vec3 p = src[i].lerp(src[i + 1], s - i).add(0, 0.25, 0).subtract(cp);
+            BlackHolesBridge.quad(gl, m, p, left, up, 3.2f * (0.5f + a), black ? UV : PINK, 0.9f * a);
+            BlackHolesBridge.quad(px, m, p, left, up, 0.4f, CORE, a);
+        }
+
+        private void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, double off, float w, int col, float a, float from, float to) {
+            for (int i = 0; i + 1 < v.size(); i++) {
+                if (at.get(i + 1) <= from || at.get(i) >= to) continue;
+                Vec3 s0 = side.get(i), s1 = side.get(i + 1), p0 = v.get(i).add(s0.scale(off)), p1 = v.get(i + 1).add(s1.scale(off));
+                double h = w * 0.5;
+                quad4(vc, m, cp, p0.subtract(s0.scale(h)), p0.add(s0.scale(h)), p1.add(s1.scale(h)), p1.subtract(s1.scale(h)), col, a);
+            }
+        }
     }
 
     /**
@@ -134,18 +212,13 @@ final class DeathVfx {
             q.v = new Vec3(q.v.x * 0.94, q.v.y - 0.045, q.v.z * 0.94);
             return ++q.age > q.life;
         });
-        // 1.0.8: por donde ya paso un laser se borra su marca del suelo (rojo borra rojo, negro borra negro)
+        ROUTES.values().removeIf(r -> ++r.age > 600);
         for (Line lz : LINES.values()) {
             if ((lz.style & 2) == 0) continue;
-            for (Line g : LINES.values()) {
-                if ((g.style & 1) == 0 || (g.style & 12) != (lz.style & 12) || g.gone == null) continue;
-                for (int i = 0; i < g.ground.size(); i++) {
-                    Vec3 q = g.ground.get(i);
-                    if (Mth.square(q.x - lz.b.x) + Mth.square(q.z - lz.b.z) < 6.5) g.gone[i] = true;
-                }
-            }
+            lz.visO = lz.vis;
+            lz.vis = Mth.clamp(lz.vis + (lz.hit ? 0.25f : -1f / 14), 0f, 1f);
             if (lz.hit && DEBRIS.size() < 600) {   // impacto pixelado: trozos que saltan con gravedad y anillos planos
-                int[] pal = PAL[(lz.style & 8) != 0 ? 1 : 0];
+                int[] pal = pal(lz);
                 for (int i = 0; i < 4; i++) {
                     Debris q = new Debris();
                     q.p = lz.b.add(0, 0.2, 0);
@@ -164,9 +237,9 @@ final class DeathVfx {
         });
         if (PARTS.size() > 900) return;
         for (Line l : LINES.values()) {
-            if ((l.style & 2) == 0) continue;
-            int[] pal = PAL[(l.style & 8) != 0 ? 1 : 0];
-            for (int i = 0; i < 5; i++) {   // chispas rojas / ultravioleta en el impacto y a lo largo del laser
+            if ((l.style & 2) == 0 || l.vis < 0.4f) continue;
+            int[] pal = pal(l);
+            for (int i = l.hit ? 0 : 3; i < 5; i++) {   // chispas rojas / ultravioleta en el impacto y a lo largo del laser
                 Vec3 at = i < 3 ? l.b : l.a.lerp(l.b, RND.nextDouble());
                 spark(at, new Vec3(RND.nextGaussian() * 0.22, 0.12 + RND.nextDouble() * 0.3, RND.nextGaussian() * 0.22),
                         RND.nextInt(3) == 0 ? pal[3] : (RND.nextBoolean() ? pal[0] : pal[1]), 10 + RND.nextInt(12), 0.12f + RND.nextFloat() * 0.14f);
@@ -214,32 +287,14 @@ final class DeathVfx {
                 tDark = ClientVfx.spriteType("px", true, false);
         VertexConsumer px = bs.getBuffer(tPx), gl = bs.getBuffer(tGl);
         // 1) pasada aditiva: brillo de todo
+        for (Route r : ROUTES.values()) r.draw(px, gl, null, m, cp, pt, time, left, up);
         for (Line l : LINES.values()) {
             float f = fade(l.age + pt, l.life);
             boolean black = (l.style & 4) != 0;
-            if ((l.style & 1) != 0) {   // marca de suelo
-                float pulse = 0.75f + 0.25f * Mth.sin(time * 0.35f);
-                int col = black ? UV : RED;
-                strip(gl, m, cp, l.ground, l.gone, l.w * 3.2f, col, f * (black ? 0.22f : 0.3f) * pulse);
-                if (!black) {
-                    strip(px, m, cp, l.ground, l.gone, l.w, RED, f * 0.9f * pulse);
-                    strip(px, m, cp, l.ground, l.gone, l.w * 0.3f, CORE, f * 0.55f);
-                } else {   // bordes ultravioleta finos para que la linea negra se lea sobre la piedra oscura
-                    strip(px, m, cp, offset(l.ground, l.w * 0.62), l.gone, l.w * 0.14f, UV, f * 0.7f);
-                    strip(px, m, cp, offset(l.ground, -l.w * 0.62), l.gone, l.w * 0.14f, UV, f * 0.7f);
-                }
-                // destello que corre por la linea en el sentido del laser
-                int n = l.ground.size();
-                double head = ((time * 0.9) % (n + 8)) - 4;
-                for (int i = Math.max(0, (int) head - 4); i < Math.min(n, (int) head + 1); i++) {
-                    if (l.gone[i]) continue;
-                    float a = f * (1f - (float) (head - i) / 5f);
-                    BlackHolesBridge.quad(gl, m, l.ground.get(i).subtract(cp), left, up, l.w * 3f, black ? UV : PINK, a * 0.6f);
-                }
-                continue;
-            }
+            if ((l.style & 2) != 0) f *= Mth.lerp(pt, l.visO, l.vis);
+            if (f <= 0.004f) continue;
             Vec3 a = l.at(false, pt), b = l.at(true, pt);
-            int[] pal = PAL[(l.style & 8) != 0 ? 1 : 0];
+            int[] pal = pal(l);
             int RED = pal[0], PINK = pal[1], CORE = pal[2], UV = pal[3];
             float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
             ribbon(gl, m, cp, a, b, w * 6f, UV, f * 0.32f);
@@ -260,6 +315,7 @@ final class DeathVfx {
                 }
                 BlackHolesBridge.quad(gl, m, g.add(0, 0.6, 0).subtract(cp), left, up, w * 12f * beat, CORE, f * 0.55f);
                 BlackHolesBridge.quad(px, m, g.add(0, 0.4, 0).subtract(cp), left, up, w * 2.2f * beat, CORE, f);
+                pixelHit(px, m, cp, g, time, pal, f);
                 planeLine(px, m, cp, g.add(-1.8 * beat, 0, 0), g.add(1.8 * beat, 0, 0), new Vec3(0, 1, 0), 0.14f, PINK, f);
                 planeLine(px, m, cp, g.add(0, 0, -1.8 * beat), g.add(0, 0, 1.8 * beat), new Vec3(0, 1, 0), 0.14f, PINK, f);
             }
@@ -280,8 +336,10 @@ final class DeathVfx {
                         }
                     }
                 }
-                BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 9f, RED, f * 0.5f);
-                BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 16f, UV, f * 0.25f);
+                if (l.hit) {
+                    BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 9f, RED, f * 0.5f);
+                    BlackHolesBridge.quad(gl, m, b.subtract(cp), left, up, w * 16f, UV, f * 0.25f);
+                }
                 BlackHolesBridge.quad(gl, m, a.subtract(cp), left, up, w * 7f, PINK, f * 0.5f);
             }
         }
@@ -303,13 +361,13 @@ final class DeathVfx {
         for (Line l : LINES.values()) {
             if ((l.style & 4) == 0) continue;
             float f = fade(l.age + pt, l.life);
-            if ((l.style & 1) != 0) strip(dk, m, cp, l.ground, l.gone, l.w, 0x050008, f * 0.92f);
-            else {
-                float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
-                ribbon(dk, m, cp, l.a, l.b, w * 1.1f, 0x000000, f * 0.95f);
-                ribbon(dk, m, cp, l.a, l.b, w * 0.4f, 0x14001F, f);
-            }
+            if ((l.style & 2) != 0) f *= Mth.lerp(pt, l.visO, l.vis);
+            Vec3 a = l.at(false, pt), b = l.at(true, pt);
+            float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
+            ribbon(dk, m, cp, a, b, w * 1.1f, 0x000000, f * 0.95f);
+            ribbon(dk, m, cp, a, b, w * 0.4f, 0x14001F, f);
         }
+        for (Route r : ROUTES.values()) r.draw(null, null, dk, m, cp, pt, time, left, up);
         bs.endBatch(tDark);
     }
 
@@ -430,28 +488,25 @@ final class DeathVfx {
         }
     }
 
-    /** Tira horizontal sobre los puntos del suelo (sin los tramos ya borrados). */
-    private static void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, List<Vec3> pts, boolean[] gone, float w, int col, float al) {
-        if (pts == null) return;
-        for (int i = 0; i + 1 < pts.size(); i++) {
-            if (gone != null && (gone[i] || gone[i + 1])) continue;
-            Vec3 a = pts.get(i), b = pts.get(i + 1);
-            Vec3 d = new Vec3(b.x - a.x, 0, b.z - a.z);
-            if (d.lengthSqr() < 1e-8) continue;
-            Vec3 side = new Vec3(-d.z, 0, d.x).normalize().scale(w * 0.5);
-            quad4(vc, m, cp, a.subtract(side), a.add(side), b.add(side), b.subtract(side), col, al);
+    /**
+     * 1.0.17: impacto pixelado: celdas de 0,3 bloques pegadas a la rejilla del mundo que saltan de color 10 veces por segundo, con una
+     * onda cuadrada que sale del centro.
+     */
+    private static void pixelHit(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 g, float time, int[] pal, float f) {
+        final double c = 0.3;
+        int n = 11, step = (int) (time / 2);
+        double x0 = Math.floor(g.x / c) * c, z0 = Math.floor(g.z / c) * c;
+        float wave = (time * 0.09f % 1f) * n;
+        for (int i = -n; i <= n; i++) for (int j = -n; j <= n; j++) {
+            float d = Mth.sqrt(i * i + j * j);
+            if (d > n) continue;
+            float k = 1 - d / n, noise = BattleFx.rnd((int) Math.round(x0 / c) + i + step * 31, (int) Math.round(z0 / c) + j);
+            float a = Math.max(noise < k * 0.75f ? 0.35f + 0.65f * k : 0, Math.abs(Math.max(Math.abs(i), Math.abs(j)) - wave) < 0.8f ? k : 0);
+            if (a <= 0) continue;
+            int col = noise < k * 0.2f ? pal[2] : noise < k * 0.4f ? pal[1] : (i + j + step & 1) == 0 ? pal[0] : pal[3];
+            double x = x0 + i * c, z = z0 + j * c, y = g.y + 0.03 + (noise < 0.12f ? k * 0.5 : 0);
+            quad4(vc, m, cp, new Vec3(x, y, z), new Vec3(x + c, y, z), new Vec3(x + c, y, z + c), new Vec3(x, y, z + c), col, a * f);
         }
-    }
-
-    private static List<Vec3> offset(List<Vec3> pts, double o) {
-        List<Vec3> out = new ArrayList<>(pts.size());
-        for (int i = 0; i < pts.size(); i++) {
-            Vec3 a = pts.get(Math.max(0, i - 1)), b = pts.get(Math.min(pts.size() - 1, i + 1));
-            Vec3 d = new Vec3(b.x - a.x, 0, b.z - a.z);
-            Vec3 side = d.lengthSqr() < 1e-8 ? Vec3.ZERO : new Vec3(-d.z, 0, d.x).normalize().scale(o);
-            out.add(pts.get(i).add(side).add(0, 0.01, 0));
-        }
-        return out;
     }
 
     private static void quad4(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 p0, Vec3 p1, Vec3 p2, Vec3 p3, int col, float a) {

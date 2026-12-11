@@ -79,7 +79,9 @@ public final class DragonPrimeBattle {
 
     private static void onPayloads(RegisterPayloadHandlersEvent e) {
         e.registrar("1").optional().playToClient(VfxPayload.TYPE, VfxPayload.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.handle(p)));
+                (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.handle(p)))
+                .playToClient(dpb.vfx.RoutePayload.TYPE, dpb.vfx.RoutePayload.CODEC,   // 1.0.17: rutas del DEATHSTRIKE
+                        (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.route(p)));
     }
 
     // ============================================================================================ IA

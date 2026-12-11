@@ -195,6 +195,9 @@ public final class ClientVfx {
         int k, color, life, age, delay; double x, y, z, vx, vy, vz, ex, ey, ez; float size, grav, drag, spin, rot;
     }
 
+    /** 1.0.17: rutas del DEATHSTRIKE. */
+    public static void route(dpb.vfx.RoutePayload p) { DeathVfx.route(p); }
+
     public static void handle(VfxPayload p) {
         switch (p.kind()) {
             case VfxPayload.TRAIL -> {

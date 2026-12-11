@@ -1,5 +1,13 @@
-Dragon Prime Battle - DPB mod 1.0.16 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.17 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.17]
+- DEATHSTRIKE: antes de cada pasada se dibuja en el suelo y el relieve la ruta completa; las rutas son simetricas y al azar (8 patrones), nunca tocan las torres, el laser va algo mas lento y borra la marca al pasar.
+- Laser de barrido de las torres y del dragon: laser propio morado con impacto pixelado en el suelo.
+- Los laseres (DEATHSTRIKE, barrido y Ghast mina) se desvanecen al salir de la isla.
+- Sculk de las torres: la marca se dibuja en el suelo, sale antes y dispara un laser hacia arriba con ondas de Warden que suben a la vez.
+- Liberacion de la Chaos Prison: rehecha sin particulas, con la misma duracion: cargan las llaves, dos tajos en X, la jaula revienta y salen 2 ondas.
+  Probar: /dpb attack deathstrike, ghastmine, cp/t15, cp/t17, cp/t31, cp/a23 y /dpb skip chaos
 
 [DPB mod 1.0.16]
 - NUEVO ataque de Prime: MEGADIVE (id 38). Sube muy alto, marca el suelo 2 s y cae en vertical con barrera del sonido, onda expansiva, explosion y temblor.
@@ -30,10 +38,3 @@ LOG DE CAMBIOS (ultimos 5)
 - NUEVO en la raid: el cofre de ender de la intro vuela como un hada por toda la isla. Al empezar cada oleada frena, se abre y de dentro salen las chispas que invocan a los mobs (ya no salen del pincho). Los mobs aparecen en los mismos sitios; el primero de cada oleada sale 0,5 s mas tarde, cuando la tapa ya esta abierta.
 - Al acabar la raid el cofre tiembla y se rompe.
   Probar: /function dke:force/summon_intro, /function dke:force/wave_skip (oleadas) y /function dke:force/raid_skip (muerte del cofre)
-
-[DPB mod 1.0.12]
-- Intro: los rayos de luz del suelo son rectangulos del mismo ancho de abajo a arriba (antes se estrechaban y parecian rotos).
-- NUEVO: las 2 llaves (naranja y celeste) y un cofre de ender aparecen junto al huevo, suben con el y desaparecen en la explosion que rompe el techo.
-- NUEVO efecto de cine 3D (rojo, celeste y blanco) en el huevo, las alas, las llaves y el cofre al subir, y en las grietas y trozos del techo de cristal.
-- Raid: la chispa del pincho, el rayo que cae y el impacto al aparecer cada mob los dibuja el mod, sin particulas vanilla.
-  Probar: /function dke:force/summon_intro y /function dke:force/wave_skip

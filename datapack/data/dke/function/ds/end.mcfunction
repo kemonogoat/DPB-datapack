@@ -1,6 +1,7 @@
 stopsound @a hostile dke:deathstrike.charge
 stopsound @a hostile dke:deathstrike.laser
 kill @e[type=minecraft:marker,tag=dke.ds]
+dpbhook deathstrike clear
 function dke:gsp/clear
 tag @a remove dke.ds.t
 scoreboard players set $sg dke.ds 0

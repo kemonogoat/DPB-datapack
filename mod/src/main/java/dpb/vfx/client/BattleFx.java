@@ -115,6 +115,9 @@ final class BattleFx {
                 case Fx.MINE -> mine(g, px, m, l, u, f, a.add(0, en.getBbHeight() * 0.5, 0), f.b.y - cp.y, t);
                 case Fx.MARK -> mark(g, px, m, l, u, f, a, t);
                 case Fx.SLAM -> slam(g, px, m, l, u, f, a, t);
+                case Fx.SCULKMARK -> sculkMark(g, px, m, l, u, f, a, t);
+                case Fx.SCULKBEAM -> sculkBeam(g, px, m, l, u, f, a, t);
+                case Fx.PRISON -> prison(g, px, m, l, u, f, a, f.size > 1.5f ? t + CUT : t);
                 default -> { }
             }
         }
@@ -400,6 +403,166 @@ final class BattleFx {
             double y = vy * t - 0.026 * t * t;
             if (y < -0.4) continue;
             ember(px, g, m, l, u, a.add(Mth.cos(an) * v * t, y, Mth.sin(an) * v * t), (0.4f + 0.4f * rnd(id, 5)) * (1 - 0.6f * q), 0.25f + q * 0.75f, Math.min(1, (1 - q) * 2));
+        }
+    }
+
+    // ============================================================================================ 1.0.17: sculk vertical
+
+    private static final int SCULK = 0x1FC8C0, SCULK_HI = 0x8CFFF4, SCULK_LO = 0x0A5560;
+
+    /** Arco de anillo horizontal (desde "from", "sweep" radianes). */
+    private static void arc(VertexConsumer vc, Matrix4f m, Vec3 a, double y, float r, float w, float from, float sweep, int c, float al) {
+        Intro.Plane p = new Intro.Plane(vc, m, a.add(0, y, 0), new Vector3f(1, 0, 0), new Vector3f(0, 0, 1));
+        int seg = Math.max(2, (int) (Math.abs(sweep) * 9)), k = (int) (Mth.clamp(al, 0, 1) * 255);
+        if (k <= 0) return;
+        for (int i = 0; i < seg; i++) {
+            float a0 = from + sweep * i / seg, a1 = from + sweep * (i + 1) / seg, r0 = r - w / 2, r1 = r + w / 2;
+            p.v(Mth.cos(a0) * r0, Mth.sin(a0) * r0, 0.5f, 0.5f, c, k); p.v(Mth.cos(a1) * r0, Mth.sin(a1) * r0, 0.5f, 0.5f, c, k);
+            p.v(Mth.cos(a1) * r1, Mth.sin(a1) * r1, 0.5f, 0.5f, c, k); p.v(Mth.cos(a0) * r1, Mth.sin(a0) * r1, 0.5f, 0.5f, c, k);
+        }
+    }
+
+    /** El circulo se traza en el suelo durante el 80 % de la vida; al cerrarse destella y sale el laser. */
+    private static void sculkMark(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        float k = sm(t / (f.life * 0.8f)), s = f.size, al = Math.min(1, t / 2f), end = sm((t - f.life * 0.8f) / (f.life * 0.2f)), rot = rnd(f.seed, 1) * 6;
+        for (int h = 0; h < 2; h++) {   // dos trazos opuestos que se encuentran
+            float st = rot + h * Mth.PI;
+            arc(g, m, a, 0.10, s, 1.1f, st, Mth.PI * k, SCULK, 0.35f * al);
+            arc(px, m, a, 0.11, s, 0.2f, st, Mth.PI * k, lit(SCULK, end), al);
+            arc(px, m, a, 0.11, s * 0.62f, 0.12f, -st, -Mth.PI * k, SCULK_HI, 0.8f * al);
+            if (k < 1) spark(px, g, m, l, u, a.add(Mth.cos(st + Mth.PI * k) * s, 0.25, Mth.sin(st + Mth.PI * k) * s), 0.26f, 0xFFFFFF, 1);
+        }
+        for (int i = 0; i < 8; i++) {   // grietas de sculk hacia el centro
+            float q = sm(k * 8 - i);
+            if (q <= 0) continue;
+            float an = rot + i * Mth.PI / 4, bend = (rnd(f.seed, 10 + i) - 0.5f) * 0.5f;
+            Vec3 p0 = a.add(Mth.cos(an) * s * 0.95, 0.12, Mth.sin(an) * s * 0.95), p1 = a.add(Mth.cos(an + bend) * s * 0.5, 0.12, Mth.sin(an + bend) * s * 0.5);
+            Intro.ribbon(px, m, p0, p0.lerp(p1, q), 0.13f, SCULK_HI, 0.85f * al);
+        }
+        new Intro.Plane(g, m, a.add(0, 0.14, 0), new Vector3f(1, 0, 0), new Vector3f(0, 0, 1)).sprite(0, 0, s * (0.6f + 1.8f * end), 0, 1, lit(SCULK, end), (0.25f + 0.65f * end) * al);
+        for (int i = 0; i < 10; i++) {
+            int id = f.seed + i * 5;
+            float q = (t * 0.05f + rnd(id, 1)) % 1f, an = rnd(id, 2) * Mth.TWO_PI;
+            spark(px, g, m, l, u, a.add(Mth.cos(an) * s * (1 - q), 0.2 + q * 1.6, Mth.sin(an) * s * (1 - q)), 0.13f, i % 2 == 0 ? SCULK_HI : SCULK_LO, al * (1 - q) * k);
+        }
+    }
+
+    /** Laser que sale del suelo hacia arriba con ondas del warden que suben muy rapido pegadas a el. */
+    private static void sculkBeam(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        float out = 1 - sm((t - f.life * 0.5f) / (f.life * 0.5f)), s = f.size, top = Math.min(120, t * 22), w = s * (0.55f + 0.45f * out) * (1 + 0.08f * Mth.sin(t * 2.7f));
+        Vec3 hi = a.add(0, top, 0);
+        Intro.ribbon(g, m, a, hi, w * 5.5f, SCULK_LO, 0.5f * out);
+        Intro.ribbon(g, m, a, hi, w * 2.6f, SCULK, 0.8f * out);
+        Intro.ribbon(px, m, a, hi, w * 0.95f, SCULK, out);
+        Intro.ribbon(px, m, a, hi, w * 0.5f, SCULK_HI, out);
+        Intro.ribbon(px, m, a, hi, w * 0.2f, 0xFFFFFF, out);
+        for (int i = 0; i < 16; i++) {   // ondas del warden: tres anillos juntos que se abren al subir
+            float b = t - i * 0.7f;
+            if (b <= 0) continue;
+            float y = b * 11, q = b / 11f;
+            if (q >= 1) continue;
+            float r = s * (0.9f + 2.6f * sm(q * 1.4f)), al = (1 - q) * Math.min(1, out + 0.35f);
+            for (int k = 0; k < 3; k++) {
+                float rr = r * (1 - 0.24f * k), yy = y - k * 0.9f;
+                if (yy < 0) continue;
+                arc(g, m, a, yy, rr, s * 0.8f, 0, Mth.TWO_PI, k == 1 ? SCULK_HI : SCULK, 0.5f * al);
+                arc(px, m, a, yy, rr, s * 0.14f, 0, Mth.TWO_PI, k == 0 ? SCULK_HI : SCULK, 0.9f * al);
+            }
+        }
+        for (int k = 0; k < 3; k++) {   // golpe en el suelo
+            float q = (t - k * 2) / 12f;
+            if (q > 0 && q < 1) arc(g, m, a, 0.15 + k * 0.1, s * (1 + 5f * sm(q)), s * 1.2f * (1 - q), 0, Mth.TWO_PI, k == 1 ? 0xFFFFFF : SCULK, 0.9f * (1 - q));
+        }
+        new Intro.Plane(g, m, a.add(0, 0.6, 0), l, u).sprite(0, 0, s * 5 * out, 0, 1, SCULK_HI, 0.9f * out);
+        for (int i = 0; i < 46; i++) {   // trozos de sculk que arrastra hacia arriba
+            int id = f.seed + i * 7;
+            float b = t - rnd(id, 1) * f.life * 0.4f, lf = 8 + 10 * rnd(id, 2);
+            if (b <= 0 || b >= lf) continue;
+            float an = rnd(id, 3) * Mth.TWO_PI + b * 0.5f, r = s * (0.7f + 1.4f * rnd(id, 4)) * (1 + b * 0.04f);
+            spark(px, g, m, l, u, a.add(Mth.cos(an) * r, b * (1.2 + 2.6 * rnd(id, 5)), Mth.sin(an) * r), 0.16f + 0.2f * rnd(id, 6), i % 3 == 0 ? SCULK_LO : i % 3 == 1 ? SCULK : SCULK_HI, 1 - b / lf);
+        }
+    }
+
+    // ============================================================================================ 1.0.17: liberacion de la Chaos Prison
+
+    private static final int CUT = 45, GOLD = 0xFF9E38, CYAN = 0x54EDFF, CAGE = 0xB04CFF;
+
+    /**
+     * Secuencia de p1s/pk_seq (mismos tiempos): 18-35 las llaves cargan, 35-45 dos tajos en X, 45 la jaula revienta y la X se apaga
+     * hasta el 61. a = centro del dragon; b = hacia donde mira la X.
+     */
+    private static void prison(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        Vec3 d = new Vec3(f.b.x, 0, f.b.z).lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : new Vec3(f.b.x, 0, f.b.z).normalize(), r = new Vec3(d.z, 0, -d.x);
+        Vec3 c = a.add(0, 1, 0);
+        if (f.size < 1.5f) for (int k = 0; k < 2; k++) {
+            int col = k == 0 ? GOLD : CYAN;
+            double sd = k == 0 ? -1 : 1;
+            Vec3 key = a.add(r.scale(8 * sd)).add(0, 7, 0), far = a.add(r.scale(-13 * sd)).add(0, -9, 0);
+            float ch = sm((t - 14) / 20f) * (1 - sm((t - CUT) / 4f));
+            if (ch > 0) {   // carga: luz que late, anillos que se cierran y energia que converge
+                Intro.Plane p = new Intro.Plane(g, m, key, l, u);
+                p.sprite(0, 0, 5f * ch * (1 + 0.15f * Mth.sin(t * 1.9f)), 0, 1, col, 0.8f * ch);
+                p.sprite(0, 0, 2f * ch, 0, 1, 0xFFFFFF, 0.9f * ch);
+                for (int i = 0; i < 3; i++) { float q = 1 - (t * 0.09f + i / 3f) % 1f; band(p, 0.6f + 5 * q, 0.5f, 40, col, 0.7f * ch * (1 - q)); }
+                for (int i = 0; i < 26; i++) {
+                    int id = f.seed + i * 3 + k * 997;
+                    float q = (t * (0.05f + 0.05f * rnd(id, 1)) + rnd(id, 2)) % 1f, an = rnd(id, 3) * Mth.TWO_PI, el = rnd(id, 4) * 2 - 1, h = Mth.sqrt(1 - el * el), dist = 7 * (1 - q);
+                    Vec3 o = new Vec3(Mth.cos(an) * h, el, Mth.sin(an) * h);
+                    Intro.ribbon(g, m, key.add(o.scale(dist)), key.add(o.scale(dist * 0.82 + 0.1)), 0.3f, i % 3 == 0 ? 0xFFFFFF : col, ch * q);
+                }
+                Intro.ribbon(g, m, key, c, 0.35f + 0.5f * ch, col, 0.35f * ch * (0.7f + 0.3f * Mth.sin(t * 2.4f + k)));
+            }
+            float go = sm((t - 35 - k * 3) / 6f), fade = 1 - sm((t - CUT - 4) / 12f);
+            if (go > 0 && fade > 0) slash(g, px, m, key.lerp(far, -0.35), key.lerp(far, -0.35 + 1.7 * go), d, 2.6f * (0.35f + 0.65f * fade), col, fade);
+        }
+        float b = t - CUT;
+        if (b < 0) return;
+        // rotura: fogonazo, tres anillos en planos distintos, onda en el suelo, rayos de luz y barrotes que salen girando
+        float fl = 1 - sm(b / 12f);
+        Intro.Plane p = new Intro.Plane(g, m, c, l, u);
+        p.sprite(0, 0, 44 * (1.15f - 0.4f * fl), 0, 1, CAGE, 0.9f * fl);
+        p.sprite(0, 0, 22 * fl, 0, 1, 0xFFFFFF, fl);
+        for (int k = 0; k < 4; k++) {
+            float q = (b - k * 2.5f) / 26f;
+            if (q <= 0 || q >= 1) continue;
+            Vector3f[] ax = axes(k == 3 ? new Vec3(0, 1, 0) : new Vec3(Math.cos(k * 2.1), 0.7, Math.sin(k * 2.1)));
+            Intro.Plane rp = new Intro.Plane(g, m, c, ax[0], ax[1]);
+            float rr = 6 + 52 * sm(q);
+            band(rp, rr, 6 * (1 - 0.6f * q), 72, CAGE, 0.55f * (1 - q));
+            band(rp, rr, 1.2f, 72, k == 3 ? GOLD : k == 1 ? CYAN : 0xFFFFFF, 0.95f * (1 - q));
+        }
+        if (b < 24) for (int i = 0; i < 22; i++) {
+            int id = f.seed + i * 11;
+            float an = rnd(id, 1) * Mth.TWO_PI, el = rnd(id, 2) * 2 - 1, h = Mth.sqrt(1 - el * el), q = b / (12 + 12 * rnd(id, 3));
+            if (q >= 1) continue;
+            Vec3 o = new Vec3(Mth.cos(an) * h, el, Mth.sin(an) * h);
+            Intro.ribbon(g, m, c.add(o.scale(4 + 20 * q)), c.add(o.scale(10 + 46 * sm(q * 1.5f))), 1.6f * (1 - q), i % 3 == 0 ? GOLD : i % 3 == 1 ? CYAN : 0xFFFFFF, 0.8f * (1 - q));
+        }
+        for (int i = 0; i < 110; i++) {   // barrotes y esquirlas de la jaula (cubo de 10 de medio lado)
+            int id = f.seed + i * 13;
+            float lf = 26 + 22 * rnd(id, 1);
+            if (b >= lf) continue;
+            int face = i % 6;
+            float x = rnd(id, 2) * 20 - 10, y = rnd(id, 3) * 20 - 10, z = face % 2 == 0 ? 10 : -10;
+            Vec3 o = face < 2 ? new Vec3(z, y, x) : face < 4 ? new Vec3(x, y, z) : new Vec3(x, z, y), dir = o.normalize();
+            float sp = 0.9f + 1.5f * rnd(id, 4), drag = (1 - (float) Math.pow(0.93, b)) / 0.07f;
+            Vec3 at = c.add(o).add(dir.scale(sp * drag)).add(0, -0.022 * b * b, 0);
+            float sz = i % 4 == 0 ? 3.2f : 1.1f + rnd(id, 5), sa = rnd(id, 6) * 6 + b * (0.15f + 0.3f * rnd(id, 7)), sb = rnd(id, 8) * 6 + b * 0.2f, al = Math.min(1, (1 - b / lf) * 2.2f);
+            Vec3 ln = new Vec3(Mth.cos(sa) * Mth.cos(sb), Mth.sin(sb), Mth.sin(sa) * Mth.cos(sb)).scale(sz * 0.5);
+            Intro.ribbon(g, m, at.subtract(ln), at.add(ln), 1.3f, CAGE, 0.5f * al);
+            Intro.ribbon(px, m, at.subtract(ln), at.add(ln), i % 4 == 0 ? 0.42f : 0.28f, i % 5 == 0 ? 0xFFFFFF : lit(CAGE, 0.25f), al);
+        }
+    }
+
+    /** Tajo: hoja ancha en el medio y afilada en las puntas, con filo blanco. */
+    private static void slash(VertexConsumer g, VertexConsumer px, Matrix4f m, Vec3 p0, Vec3 p1, Vec3 n, float w, int c, float al) {
+        int seg = 14;
+        for (int i = 0; i < seg; i++) {
+            float q0 = i / (float) seg, q1 = (i + 1f) / seg, k = Mth.sin(Mth.PI * (q0 + q1) / 2);
+            Vec3 a = p0.lerp(p1, q0), b = p0.lerp(p1, q1);
+            Intro.ribbon(g, m, a, b, w * 3.2f * k, c, 0.45f * al);
+            Intro.ribbon(g, m, a, b, w * 1.3f * k, c, 0.95f * al);
+            Intro.ribbon(px, m, a, b, w * 0.42f * k, 0xFFFFFF, al);
         }
     }
 

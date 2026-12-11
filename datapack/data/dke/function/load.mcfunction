@@ -264,11 +264,6 @@ scoreboard players set $30 dke.p1s 30
 scoreboard players set $60 dke.p1s 60
 scoreboard players set $720 dke.p1s 720
 execute unless score $rq dke.raid matches 0.. run scoreboard players set $rq dke.raid 0
-# Ultimate v95: constantes de la animacion de la liberacion (p1s/free_fx). Ejecutor: global. Forzar: /reload
-scoreboard players set $6 dke.p1s 6
-scoreboard players set $8 dke.p1s 8
-scoreboard players set $15 dke.p1s 15
-scoreboard players set $18 dke.p1s 18
 scoreboard players set $6 dke.p1s 6
 scoreboard players set $200 dke.p1s 200
 scoreboard players set $360 dke.p1s 360
@@ -381,6 +376,7 @@ scoreboard players set $p2trn dke.compat 1
 
 # v195: GHASTMINE, DODGE (pasivo), ENDER FISSION
 scoreboard objectives add dke.gm dummy
+scoreboard objectives add dke.gmo dummy
 scoreboard objectives add dke.dg dummy
 scoreboard objectives add dke.fi dummy
 scoreboard players set $gta dke.gm 0
