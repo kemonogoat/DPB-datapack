@@ -134,7 +134,7 @@ public final class DeathBroadcast {
             if (y <= end.getMinBuildHeight() + 1 || y > 120) continue;
             BlockPos fl = new BlockPos(x, y - 1, z);
             var st = end.getBlockState(fl);
-            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.PURPLE_LAVA.get())) continue;
+            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.DRAGON_BLOOD.get())) continue;
             return new BlockPos(x, y, z);
         }
         return null;

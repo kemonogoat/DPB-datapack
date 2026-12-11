@@ -21,11 +21,11 @@ import org.joml.Vector3f;
  * con fuego morado al que entra (entityInside). Antes: lava morada de las grietas: no fluye ni se rompe. Al pisarla prende al que la pisa y deja encima el fuego magico morado
  * de Illager Invasion (si esta instalado), que se apaga solo. De vez en cuando burbujea con chispas moradas.
  */
-public final class PurpleLavaBlock extends net.minecraft.world.level.block.LiquidBlock {
+public final class DragonBloodBlock extends net.minecraft.world.level.block.LiquidBlock {
     private static final DustParticleOptions SPARK = new DustParticleOptions(new Vector3f(0.75f, 0.25f, 1f), 0.9f);
     private static Block magicFire;
 
-    public PurpleLavaBlock(net.minecraft.world.level.material.FlowingFluid fluid, Properties p) {
+    public DragonBloodBlock(net.minecraft.world.level.material.FlowingFluid fluid, Properties p) {
         super(fluid, p);
     }
 

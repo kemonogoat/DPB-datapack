@@ -39,7 +39,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *  dpb.ai        IA de vuelo: dragon (DragonBrain) y jefes blaze (BlazeFlight, /dpbai)
  *  dpb.vfx       efectos visuales propios (/dpbvfx, render en el cliente)
  *  dpb.island    pilares, portal central, llegada al End, la isla jardin y su proteccion
- *  dpb.block     lava morada de las grietas
+ *  dpb.block     Dragon Blood (fluido de las grietas) y su cubo
  *  dpb.mixin     enganches con el codigo de vanilla
  *  data/dke...   el datapack (Set of Fools, Chaos Prison, Prime, musica, monologos, raid, barras): va dentro del .jar
  * </pre>
@@ -62,6 +62,9 @@ public final class DragonPrimeBattle {
         dpb.block.DpbFluids.TYPES.register(modBus);   // 1.0.2g: lava morada como fluido
         dpb.block.DpbFluids.FLUIDS.register(modBus);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
+        dpb.block.DpbBlocks.ITEMS.register(modBus);   // 1.0.15: cubo de Dragon Blood
+        modBus.addListener(dpb.block.DpbBlocks::creative);
+        modBus.addListener(dpb.block.DpbFluids::setup);
         ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
@@ -181,6 +184,7 @@ public final class DragonPrimeBattle {
         pregen(server);
         Garden.tick(end);
         FireTrail.tick(end);
+        dpb.island.CrackFlares.tick(end);   // 1.0.15: llamaradas de las grietas
         dpb.island.TowerBloom.tick(end);
         dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.SpinTracker.tick();

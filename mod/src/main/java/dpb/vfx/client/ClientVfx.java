@@ -369,6 +369,7 @@ public final class ClientVfx {
                 sp.start = p.count(); sp.life = sp.age + p.life(); sp.rewind = (long) p.x2();
                 spiral = sp;
             }
+            case VfxPayload.BATTLEFX -> BattleFx.add(p);   // 1.0.15
             case VfxPayload.RAIDFX -> {
                 if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life());   // 1.0.13: cofre de la raid
                 else RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12

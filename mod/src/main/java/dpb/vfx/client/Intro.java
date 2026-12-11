@@ -64,6 +64,7 @@ public final class Intro {
         IntroFx.init();
         GlassCeiling.init();
         RaidFx.init();
+        BattleFx.init();   // 1.0.15
         ChestFairy.init();
         ShockFall.init();
     }

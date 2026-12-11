@@ -1,5 +1,11 @@
-Dragon Prime Battle - DPB mod 1.0.14 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.15 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.15]
+- La lava morada es ahora Dragon Blood: fluido con las reglas de la lava vanilla y cubo propio (Dragon Blood Bucket, pestana Herramientas).
+- Arreglado el corte de la lava en las pendientes de las grietas: cae en cascada sin huecos.
+- Llamaradas al azar en las grietas durante la raid: verticales, de una grieta a otra y a lo largo de la misma. Prenden 4 s.
+  Probar: /dpb skip wave hasta la oleada 6 o 7; /give @s dpb:dragon_blood_bucket
 
 [DPB mod 1.0.14]
 - VIRTUE-V sin amagos: la figura no se teletransporta y el beacon sale recto hacia el jugador, con su pilar de luz.
@@ -29,11 +35,4 @@ LOG DE CAMBIOS (ultimos 5)
 - NUEVO: pequenos rayos de luz de esos 4 colores brotan del suelo de la isla durante toda la intro, hasta la explosion.
 - Alas redibujadas pluma a pluma: capas, ejes, sombras, venas finas con un pulso de luz y contornos cian y dorados.
 - Techo de cristal mas grande (radio 150, antes 95), con menos trozos y mayores, y bloom en los contornos.
-  Probar: /function dke:force/summon_intro
-
-[DPB mod 1.0.10]
-- Intro: los dragones de luz duran 3,5 s (antes 2,1); la musica entra 1,4 s despues y todo lo demas sigue en sus golpes.
-- La luz bajo el huevo sale con el huevo y ya no es una V: resplandor magenta con haces suaves y rayos que parpadean.
-- Las 2 esferas caen casi 2 s mas tarde y sin estela.
-- NUEVO techo de cristal: al explotar el huevo en el cielo se agrieta, se rompe y los trozos caen girando y se hacen anicos en el suelo (solo visual).
   Probar: /function dke:force/summon_intro
