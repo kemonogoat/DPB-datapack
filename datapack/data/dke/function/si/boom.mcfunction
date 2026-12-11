@@ -4,3 +4,5 @@ execute as @e[type=minecraft:block_display,tag=dke.si.e] at @s run summon minecr
 execute as @e[type=minecraft:marker,tag=dke.si.x] at @s run function dke:si/boom_fx
 kill @e[type=minecraft:block_display,tag=dke.si.e]
 kill @e[type=minecraft:interaction,tag=dke.si.ei]
+# DPB mod 1.0.10: techo de cristal (radio 95) en el punto de la explosion: se agrieta 15 ticks, se rompe y los trozos caen girando y se hacen anicos en el suelo; solo visual, lo dibuja el mod (GlassCeiling, con el sonido de cada trozo al caer cerca) / ejecutor: servidor (si/run, t341) / forzar: function dke:force/summon_intro
+execute as @e[type=minecraft:marker,tag=dke.si.x,limit=1] run dpbvfx figure @s ceiling 95 0 200

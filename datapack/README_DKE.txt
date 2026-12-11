@@ -1,5 +1,19 @@
-Dragon Prime Battle - Ultimate v235 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.10 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.10]
+- Intro: los dragones de luz duran 3,5 s (antes 2,1); la musica entra 1,4 s despues y todo lo demas sigue en sus golpes.
+- La luz bajo el huevo sale con el huevo y ya no es una V: resplandor magenta con haces suaves y rayos que parpadean.
+- Las 2 esferas caen casi 2 s mas tarde y sin estela.
+- NUEVO techo de cristal: al explotar el huevo en el cielo se agrieta, se rompe y los trozos caen girando y se hacen anicos en el suelo (solo visual).
+  Probar: /function dke:force/summon_intro
+
+[DPB mod 1.0.9]
+- Intro de la invocacion: 2 dragones de luz, uno a cada lado, brotan del suelo, se forman y vuelan al centro (sustituyen a la espiral de particulas; misma duracion).
+- El huevo levita sobre una V magenta con rayos de luz; 2 esferas caen en espiral, lo orbitan y de ellas nacen las alas.
+- Alas nuevas de plumas dibujadas por fotogramas: climax con venas magenta, bordes cian y amarillo y haces de luz; gran aletazo al subir.
+- Onda de la explosion con mas colores y sonidos vanilla por capas en toda la intro (si/snd).
+  Probar: /function dke:force/summon_intro
 
 [Ultimate v235]
 - LIFE STEAL: cada robo de vida hace 1 de dano al jugador (player_attack); la particula es un corazon pixelado con un orbe rojo dentro que deja una estela de corazones que se apagan.
@@ -21,14 +35,3 @@ LOG DE CAMBIOS (ultimos 5)
 - ICE BREEZE: bolitas de nieve pixeladas que caen despacio de la estela del disparo (/dpbvfx snowto).
 - Mod DPB AI 3.0.0 (todos lo instalan; quitar el 2.9.0).
   Probar: /function dke:force/crystal_raid_mob_v {v:3}, {v:0} y {v:1}
-
-[Ultimate v232]
-- Explosion de BLAST: las 3 ondas expansivas son cuadrados perfectos de linea fina (alineados con los bloques, buena resolucion) que se expanden.
-- Mod DPB AI 2.9.0 (todos lo instalan; quitar el 2.8.0). Solo cambia el mod.
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
-
-[Ultimate v231]
-- BLAZE BLAST: humo negro 75 % menos opaco; el humo ya no tapa la gota del proyectil (se dibuja debajo y nace mas atras).
-- Explosion de BLAST mas pixelada: destellos de disco pixelado, ondas hechas de cuadraditos, bolitas cuadradas, chispas en cadena de cuadraditos y llamitas de 16 px.
-- Mod DPB AI 2.8.0 (todos lo instalan; quitar el 2.7.0). Solo cambia el mod (datapack igual que v230).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}

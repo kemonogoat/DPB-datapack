@@ -9,3 +9,5 @@ execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx eye 
 execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx cinefollow @s @a[predicate=dke:music_zone] 285 10 34 188
 # DPB mod 1.0.2g: quita el huevo de dragon de bloque de la punta del pincho central (lo deja la pelea anterior y se veia junto al de la invocacion) / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro
 execute as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run fill ~-4 ~-10 ~-4 ~4 ~6 ~4 minecraft:air replace minecraft:dragon_egg
+# DPB mod 1.0.10: resplandor magenta con haces y rayos bajo el huevo desde que aparece, y 2 esferas sin estela que caen en t178 y lo orbitan, hasta la explosion (299 ticks) / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro
+execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx figure @s eggfx 1 0 299
