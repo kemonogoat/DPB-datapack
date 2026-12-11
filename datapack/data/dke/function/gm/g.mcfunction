@@ -1,11 +1,10 @@
 # ejecutor: cada ghast de GHASTMINE (siempre, aunque el ataque ya haya terminado). dke.gm = ticks de vida
 scoreboard players add @s dke.gm 1
-execute if score @s dke.gm matches 1..299 if predicate true_ending:chance/10_percent run particle minecraft:dust{color:[1.0,0.075,0.973],scale:1} ~ ~1.5 ~ 1.2 1.2 1.2 0 2 force @a[distance=..96]
+# DPB mod 1.0.16: aura unica del mod desde que nace hasta que dispara (latidos fluidos cada vez mas seguidos; los ultimos 40 ticks, energia y zona en el suelo): sustituye a gm/fx, gm/pulse y gm/zone / ejecutor: ghast / forzar: /function dke:force/ghastmine
+execute if score @s dke.gm matches 1 positioned over motion_blocking run dpbvfx fx mine ~ ~ ~ ~ ~ ~ ff13f8 1 340
 # a los 15 s (300): inmortal (y sigue asi hasta que termina el laser), aviso de laser
 execute if score @s dke.gm matches 300 run data modify entity @s Invulnerable set value 1b
 execute if score @s dke.gm matches 300 run tag @s add dke.gm.im
-execute if score @s dke.gm matches 300..339 run particle minecraft:end_rod ~ ~1.5 ~ 1.5 1.5 1.5 0.05 3 force @a[distance=..96]
-execute if score @s dke.gm matches 300..339 run particle minecraft:dust{color:[1.0,0.075,0.973],scale:2} ~ ~1.5 ~ 1.5 1.5 1.5 0 6 force @a[distance=..96]
 # apunta al jugador mas cercano
 execute if score @s dke.gm matches 300..340 if entity @p[gamemode=!spectator,predicate=dke:dragon_lair] facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] eyes run tp @s ~ ~ ~ ~ ~
 # 340..663: UN solo laser en ESPIRAL del dragon TE (true_ending:boss/phase_laser, bosstime 2251..2574 = k 0..323): empieza apuntando hacia abajo, gira en yaw 4.5/9/4.5/2.25/1.125 por tick y sube el pitch -1/-0.43/-0.25 por tick
@@ -34,5 +33,4 @@ execute if score @s dke.gmi matches 3 if score @s dke.gm matches 247 run functio
 execute if score @s dke.gmi matches 1..3 if score @s dke.gm matches 340 run function dke:gm/ex
 # 665: muere
 # Ultimate v119: aura que late y zona de peligro. Forzar: /function dke:force/ghastmine
-function dke:gm/fx
 execute if score @s dke.gm matches 665.. run function dke:gm/die

@@ -60,5 +60,7 @@ execute if score $pk dke.sq matches 35 if score $p2edh dke.compat matches 1 unle
 execute if score $pk dke.sq matches 36 if score $p2fedh dke.compat matches 1 unless score $ufedh dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:edh/fstart
 # DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
 execute if score $pk dke.sq matches 37 if score $p2ebt dke.compat matches 1 unless score $uebt dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:ebt/start
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+execute if score $pk dke.sq matches 38 if score $p2mgd dke.compat matches 1 unless score $umgd dke.sq matches 1 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3..4,dke.seq=0},limit=1] at @s run function dke:mgd/start
 # Ultimate v199: el ataque elegido queda usado
 function dke:p2/sq_mark

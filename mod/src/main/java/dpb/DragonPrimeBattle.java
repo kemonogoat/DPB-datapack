@@ -113,6 +113,13 @@ public final class DragonPrimeBattle {
     /** Al aparecer: item_display del datapack con interpolacion; creepers de efecto (Fuse 0, el creeper mutante de la gravedad) invisibles. */
     private static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide()) return;
+        // 1.0.16: las cargas que escupe el dragon son atomos (Fx.ATOM): las suyas de vanilla y las igneas de Chaos Prison (dke.atom)
+        if (e.getLevel().dimension() == Level.END && e.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractHurtingProjectile pr
+                && (pr instanceof net.minecraft.world.entity.projectile.DragonFireball || pr.getTags().contains("dke.atom"))) {
+            dpb.vfx.Fx.send((ServerLevel) e.getLevel(), dpb.vfx.Fx.ATOM, pr, pr.position(), net.minecraft.world.phys.Vec3.ZERO, 0xB04CFF,
+                    pr instanceof net.minecraft.world.entity.projectile.DragonFireball ? 2.2f : 1.5f, 400);
+            return;
+        }
         // item_display del datapack (reliquias, perlas, rocas, proyectiles...): se mueven con tp cada tick; sin interpolacion
         // el cliente los ve a saltos y desfasados. 1 tick de interpolacion los deja suaves y en su sitio.
         if (e.getEntity() instanceof net.minecraft.world.entity.Display.ItemDisplay disp && e.getLevel().dimension() == Level.END
@@ -191,6 +198,7 @@ public final class DragonPrimeBattle {
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
+        dpb.ai.dragon.PlaneWave.tick(end);   // 1.0.16: ondas de VIRTUE
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
         dpb.island.RaidChest.tick(end);   // 1.0.13: cofre de ender de la raid
         dpb.island.TempBlocks.tick(end);   // 1.0.6: magma/lava temporal de ruedas y discos

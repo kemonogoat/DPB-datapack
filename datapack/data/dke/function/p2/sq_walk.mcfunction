@@ -75,4 +75,6 @@ execute if score $sqk dke.sq matches 1.. if score $p2fedh dke.compat matches 1 u
 execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 36
 # DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
 execute if score $sqk dke.sq matches 1.. if score $p2ebt dke.compat matches 1 unless score $uebt dke.sq matches 1 unless score $sqx dke.sq matches 37 run scoreboard players remove $sqk dke.sq 1
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+execute if score $sqk dke.sq matches 1.. if score $p2mgd dke.compat matches 1 unless score $umgd dke.sq matches 1 unless score $sqx dke.sq matches 38 run scoreboard players remove $sqk dke.sq 1
 execute if score $sqk dke.sq matches 0 if score $pk dke.sq matches 0 run scoreboard players set $pk dke.sq 37

@@ -289,6 +289,25 @@ public final class VfxCommand {
                         SpinTracker.put(t, mode, FloatArgumentType.getFloat(c, "radius"), col(c), IntegerArgumentType.getInteger(c, "life"));
                     return 1;
                 })))))))
+            // DPB mod 1.0.16: /dpbvfx fx <efecto> <desde> <hasta> <color> <tamano> <vida> (efectos: dpb.vfx.Fx; los que siguen a una entidad usan el ejecutor)
+            .then(Commands.literal("fx").then(Commands.argument("name", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Fx.NAMES.keySet(), b))
+                .then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").executes(c -> {
+                    Integer kind = Fx.NAMES.get(StringArgumentType.getString(c, "name"));
+                    Entity src = c.getSource().getEntity();
+                    if (kind == null || Fx.follows(kind) && src == null) return 0;
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+                    if (kind == Fx.WAVE || kind == Fx.SONIC) b = b.subtract(a);   // direccion
+                    if (kind == Fx.FLAME) b = Vec3.ZERO;
+                    return send(c, a, Fx.payload(kind, Fx.follows(kind) ? src.getId() : 0, a, b, col(c), FloatArgumentType.getFloat(c, "size"),
+                            IntegerArgumentType.getInteger(c, "life")), false);
+                }))))))))
+            // DPB mod 1.0.16: /dpbvfx planewave <centro> <hacia> <color> <dano>: onda de VIRTUE en el plano perpendicular a centro->hacia, con dano (dpb.ai.dragon.PlaneWave)
+            .then(Commands.literal("planewave").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().then(f("damage").executes(c -> {
+                Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to").subtract(a);
+                dpb.ai.dragon.PlaneWave.start(a, b, FloatArgumentType.getFloat(c, "damage"));
+                return send(c, a, Fx.payload(Fx.WAVE, 0, a, b, col(c), 1f, dpb.ai.dragon.PlaneWave.LIFE), false);
+            }))))))
             // destello del aura del dragon (picados fuertes)
             .then(Commands.literal("auraboost").then(Commands.argument("targets", EntityArgument.entities()).then(i("ticks").executes(c -> {
                 int n = 0;
@@ -496,7 +515,9 @@ public final class VfxCommand {
 
     /** 1.0.6: DEATHSTRIKE: linea / marca de suelo / laser (estilo en tex). */
     private static int dsLine(CommandContext<CommandSourceStack> c, Vec3 a, Vec3 b) {
-        return send(c, a, new VfxPayload(VfxPayload.DSLINE, 0, a.x, a.y, a.z, b.x, b.y, b.z, 0, FloatArgumentType.getFloat(c, "width"),
+        // 1.0.16: laser de un ghast mina: va ligado a el para que el cliente lo interpole al girar
+        int ent = c.getSource().getEntity() instanceof net.minecraft.world.entity.monster.Ghast gh ? gh.getId() : 0;
+        return send(c, a, new VfxPayload(VfxPayload.DSLINE, ent, a.x, a.y, a.z, b.x, b.y, b.z, 0, FloatArgumentType.getFloat(c, "width"),
                 IntegerArgumentType.getInteger(c, "life"), 0, 0f, 0f, StringArgumentType.getString(c, "style")), true);
     }
 

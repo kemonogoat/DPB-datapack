@@ -1,10 +1,12 @@
 package dpb.vfx.client;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dpb.vfx.Fx;
 import dpb.vfx.VfxPayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
@@ -13,19 +15,22 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * DPB mod 1.0.15: efectos de combate sin particulas vanilla (VfxPayload.BATTLEFX, count = efecto). Se dibujan con la edad, sin
  * estado por chispa.
- *   0 FLARE: llamarada de una grieta: a = salida, b = llegada, size = alto, life = ticks de viaje (0 = vertical).
+ *   FLARE: llamarada de una grieta: a = salida, b = llegada, size = alto, life = ticks de viaje (0 = vertical).
+ * DPB mod 1.0.16: el resto de efectos estan descritos en dpb.vfx.Fx.
  */
 final class BattleFx {
-    static final int FLARE = 0;
+    private static final class One { int kind, ent, color, age, life, seed, miss; boolean seen; Vec3 a, b, pa; float size, go; }
 
-    static final class Fx { int kind, color, age, life, seed; Vec3 a, b; float size, go; }
-
-    private static final List<Fx> LIST = new ArrayList<>();
+    private static final List<One> LIST = new ArrayList<>();
+    /** tramos de linea del suelo por bloque: repetirlos solo los renueva */
+    private static final Map<Long, One> SEGS = new HashMap<>();
     private static int seeds;
 
     private BattleFx() {}
@@ -36,12 +41,30 @@ final class BattleFx {
     }
 
     static void add(VfxPayload p) {
-        if (LIST.size() > 160) return;
-        Fx f = new Fx();
-        f.kind = p.count(); f.color = p.color(); f.size = p.size(); f.seed = ++seeds * 131;
-        f.a = new Vec3(p.x(), p.y(), p.z()); f.b = new Vec3(p.x2(), p.y2(), p.z2());
+        int kind = p.count();
+        One f = new One();
+        f.kind = kind; f.ent = p.ent(); f.color = p.color(); f.size = p.size(); f.seed = ++seeds * 131;
+        f.a = f.pa = new Vec3(p.x(), p.y(), p.z()); f.b = new Vec3(p.x2(), p.y2(), p.z2());
         f.go = p.life();
-        f.life = f.kind == FLARE ? (f.go > 0 ? (int) f.go + 40 : 56) : p.life();
+        f.life = kind == Fx.FLARE ? (f.go > 0 ? (int) f.go + 40 : 56) : Math.max(1, p.life());
+        if (kind == Fx.SEG) {
+            long k = net.minecraft.core.BlockPos.asLong(Mth.floor(p.x()), Mth.floor(p.y()), Mth.floor(p.z()));
+            One o = SEGS.get(k);
+            if (o != null) { o.life = o.age + f.life; o.a = f.a; o.b = f.b; o.color = f.color; }
+            else if (SEGS.size() < 900) SEGS.put(k, f);
+            return;
+        }
+        if (LIST.size() > 400) return;
+        if (kind == Fx.ATOM) dpb.vfx.Atoms.IDS.add(f.ent);
+        LIST.add(f);
+    }
+
+    /** Fuego morado suelto que crea otro efecto del cliente (discos y ruedas). */
+    static void flame(Vec3 at, Vec3 drift, float size, int life, int color) {
+        if (LIST.size() > 360) return;
+        One f = new One();
+        f.kind = Fx.FLAME; f.color = color; f.size = size; f.seed = ++seeds * 131;
+        f.a = f.pa = at; f.b = drift; f.go = f.life = life;
         LIST.add(f);
     }
 
@@ -49,36 +72,348 @@ final class BattleFx {
     static float rnd(int a, int b) { return (Intro.hash(a, b) >>> 8 & 0xFFFF) / 65535f; }
 
     private static void onTick(ClientTickEvent.Post e) {
-        if (LIST.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { LIST.clear(); return; }
-        if (!mc.isPaused()) LIST.removeIf(f -> ++f.age >= f.life);
+        if (mc.level == null) { LIST.clear(); SEGS.clear(); dpb.vfx.Atoms.IDS.clear(); return; }
+        if (LIST.isEmpty() && SEGS.isEmpty() || mc.isPaused()) return;
+        SEGS.values().removeIf(f -> ++f.age >= f.life);
+        LIST.removeIf(f -> {
+            boolean end = ++f.age >= f.life;
+            if (!end && Fx.follows(f.kind)) {   // el paquete puede llegar antes que la entidad: se esperan 20 ticks
+                boolean here = mc.level.getEntity(f.ent) != null;
+                if (here) { f.seen = true; f.miss = 0; }
+                end = !here && (f.seen || ++f.miss > 20);
+            }
+            if (end && f.kind == Fx.ATOM) dpb.vfx.Atoms.IDS.remove((Integer) f.ent);
+            return end;
+        });
     }
 
     private static void onRender(RenderLevelStageEvent e) {
-        if (LIST.isEmpty() || e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        if (LIST.isEmpty() && SEGS.isEmpty() || e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) return;
         MultiBufferSource.BufferSource bs = VfxBuffers.get();
         Matrix4f m = e.getPoseStack().last().pose();
         Vec3 cp = e.getCamera().getPosition();
         Vector3f l = e.getCamera().getLeftVector(), u = e.getCamera().getUpVector();
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
-        for (Fx f : LIST) {
+        VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("px", false, false));
+        for (One f : SEGS.values()) seg(g, px, m, f, f.a.subtract(cp), f.b.subtract(cp), f.age + pt);
+        for (One f : LIST) {
             float t = f.age + pt;
             Vec3 a = f.a.subtract(cp), b = f.b.subtract(cp);
-            if (f.kind == FLARE) flare(bs, m, l, u, f, a, b, t);
+            Entity en = Fx.follows(f.kind) ? mc.level.getEntity(f.ent) : null;
+            if (en != null) a = en.getPosition(pt).subtract(cp);
+            else if (Fx.follows(f.kind)) continue;
+            switch (f.kind) {
+                case Fx.FLARE -> flare(bs, m, l, u, f, a, b, t);
+                case Fx.WAVE -> wave(g, px, m, l, u, f, a, t);
+                case Fx.SONIC -> sonic(g, px, m, l, u, f, a.add(0, en.getBbHeight() * 0.35, 0), t);
+                case Fx.ATOM -> atom(g, px, m, l, u, f, a.add(0, en.getBbHeight() * 0.5, 0), en.getDeltaMovement(), t);
+                case Fx.CHARGE -> charge(g, px, m, l, u, f, a, t, f.life, f.size);
+                case Fx.FLAME -> flames(g, px, m, l, u, f, a, t);
+                case Fx.MINE -> mine(g, px, m, l, u, f, a.add(0, en.getBbHeight() * 0.5, 0), f.b.y - cp.y, t);
+                case Fx.MARK -> mark(g, px, m, l, u, f, a, t);
+                case Fx.SLAM -> slam(g, px, m, l, u, f, a, t);
+                default -> { }
+            }
         }
         VfxBuffers.flush();
     }
 
+    // ============================================================================================ 1.0.16: piezas comunes
+
+    /** Dos ejes unitarios perpendiculares a n. */
+    private static Vector3f[] axes(Vec3 n) {
+        Vec3 d = n.lengthSqr() < 1e-6 ? new Vec3(0, 1, 0) : n.normalize();
+        Vec3 e1 = d.cross(Math.abs(d.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0)).normalize();
+        return new Vector3f[]{e1.toVector3f(), d.cross(e1).toVector3f()};
+    }
+
+    /** Anillo plano (banda de ancho w) en el plano p. */
+    private static void band(Intro.Plane p, float r, float w, int seg, int c, float a) {
+        int al = (int) (Mth.clamp(a, 0f, 1f) * 255);
+        if (al <= 0 || r <= 0) return;
+        float r0 = Math.max(0, r - w * 0.5f), r1 = r + w * 0.5f;
+        for (int i = 0; i < seg; i++) {
+            float a0 = i * Mth.TWO_PI / seg, a1 = (i + 1) * Mth.TWO_PI / seg;
+            float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
+            p.v(c0 * r0, s0 * r0, 0.5f, 0, c, al); p.v(c1 * r0, s1 * r0, 0.5f, 0, c, al);
+            p.v(c1 * r1, s1 * r1, 0.5f, 1, c, al); p.v(c0 * r1, s0 * r1, 0.5f, 1, c, al);
+        }
+    }
+
+    private static Vec3 on(Vec3 o, Vector3f[] ax, double x, double y) {
+        return o.add(ax[0].x * x + ax[1].x * y, ax[0].y * x + ax[1].y * y, ax[0].z * x + ax[1].z * y);
+    }
+
+    private static void spark(VertexConsumer px, VertexConsumer g, Matrix4f m, Vector3f l, Vector3f u, Vec3 p, float s, int c, float al) {
+        new Intro.Plane(g, m, p, l, u).sprite(0, 0, s * 3.6f, 0, 1, c, 0.28f * al);
+        new Intro.Plane(px, m, p, l, u).sprite(0, 0, s, 0, 1, c, al);
+    }
+
+    private static int lit(int c, float k) { return IntroFx.mix(c, 0xFFFFFF, k); }
+
+    // ============================================================================================ 1.0.16: ondas de VIRTUE
+
+    /** Tres anillos paralelos al plano del ojo que se abren 1 bloque por tick (el dano lo lleva dpb.ai.dragon.PlaneWave). */
+    private static void wave(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        Vector3f[] ax = axes(f.b);
+        Vec3 n = f.b.normalize();
+        float fade = Math.min(1, t / 3f) * (1 - sm((t - f.life * 0.75f) / (f.life * 0.25f)));
+        for (int k = -1; k <= 1; k++) {
+            float r = t - Math.abs(k) * 3.5f;
+            if (r <= 0) continue;
+            float al = fade * (k == 0 ? 1f : 0.45f);
+            int seg = (int) Mth.clamp(24 + r * 1.1f, 24, 110);
+            Vec3 o = a.add(n.scale(k * 2.2));
+            Intro.Plane gp = new Intro.Plane(g, m, o, ax[0], ax[1]);
+            band(gp, r - 1.6f, 5.5f, seg, f.color, 0.34f * al);
+            band(gp, r, 1.5f, seg, f.color, 0.9f * al);
+            band(gp, r, 0.5f, seg, 0xFFFFFF, 0.9f * al);
+            if (k == 0) for (int e = 1; e <= 3; e++) band(gp, r - e * 3.2f, 0.8f, seg, lit(f.color, 0.25f), 0.4f * al / e);
+        }
+        int n2 = (int) Math.min(90, 20 + t);
+        for (int i = 0; i < n2; i++) {
+            int id = f.seed + i;
+            float an = rnd(id, 1) * Mth.TWO_PI, back = ((t * (0.5f + rnd(id, 2)) + rnd(id, 3) * 9) % 9f), r = t - back;
+            if (r <= 0) continue;
+            Vec3 p = on(a, ax, Mth.cos(an) * r, Mth.sin(an) * r).add(n.scale((rnd(id, 4) - 0.5) * back * 0.5));
+            spark(px, g, m, l, u, p, 0.22f + 0.3f * rnd(id, 5), i % 3 == 0 ? 0xFFFFFF : f.color, fade * (1 - back / 9f));
+        }
+    }
+
+    // ============================================================================================ 1.0.16: barrera del sonido
+
+    /** Disco de choque delante de la entidad, perpendicular a su direccion, y cono de anillos que se quedan atras. */
+    private static void sonic(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        Vector3f[] ax = axes(f.b);
+        Vec3 d = f.b.normalize();
+        float al = sm(t / 3f) * (1 - sm((t - f.life + 7) / 7f)), s = f.size;
+        Vec3 o = a.add(d.scale(s * 1.15));
+        Intro.Plane disc = new Intro.Plane(g, m, o, ax[0], ax[1]);
+        float beat = 1 + 0.05f * Mth.sin(t * 2.3f);
+        band(disc, s * 0.5f, s, 40, f.color, 0.16f * al);
+        band(disc, s * beat, s * 0.34f, 48, f.color, 0.85f * al);
+        band(disc, s * beat, s * 0.1f, 48, 0xFFFFFF, al);
+        // anillos del cono: nacen en el disco, se abren y quedan atras
+        for (int k = 0; k < 5; k++) {
+            float q = (t * 0.16f + k / 5f) % 1f;
+            Intro.Plane p = new Intro.Plane(g, m, o.subtract(d.scale(q * s * 3.2)), ax[0], ax[1]);
+            band(p, s * (1 + 0.75f * q), s * 0.22f * (1 - 0.5f * q), 44, lit(f.color, 0.3f), 0.6f * al * (1 - q));
+        }
+        // onda de arranque al romper la barrera
+        if (t < 10) band(disc, s * (1 + 2.6f * sm(t / 10f)), s * 0.4f, 52, 0xFFFFFF, 0.8f * (1 - t / 10f));
+        // aire que se parte: rayas que van del borde hacia atras
+        for (int i = 0; i < 46; i++) {
+            int id = f.seed + i;
+            float q = (t * (0.07f + 0.07f * rnd(id, 1)) + rnd(id, 2)) % 1f, an = rnd(id, 3) * Mth.TWO_PI;
+            float r0 = s * (0.75f + 0.45f * rnd(id, 4)), r = r0 * (1 + 0.8f * q);
+            Vec3 p = on(o, ax, Mth.cos(an) * r, Mth.sin(an) * r).subtract(d.scale(q * s * 4));
+            Intro.ribbon(g, m, p, p.subtract(d.scale(s * (0.5 + rnd(id, 5)))), 0.35f, i % 2 == 0 ? 0xFFFFFF : f.color, 0.75f * al * (1 - q));
+        }
+        Intro.Plane c = new Intro.Plane(g, m, o, l, u);
+        c.sprite(0, 0, s * 2.6f, 0, 1, f.color, 0.35f * al);
+    }
+
+    // ============================================================================================ 1.0.16: atomo
+
+    /** Nucleo de protones y neutrones, 3 orbitas con sus electrones y estela. */
+    private static void atom(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, Vec3 v, float t) {
+        float s = f.size * sm(t / 4f), R = 1.05f * s;
+        Intro.Plane c = new Intro.Plane(g, m, a, l, u);
+        c.sprite(0, 0, s * 3.4f * (1 + 0.08f * Mth.sin(t * 0.9f)), 0, 1, f.color, 0.55f);
+        c.sprite(0, 0, s * 0.9f, 0, 1, 0xFFC8FF, 0.3f);
+        for (int i = 0; i < 9; i++) {   // nucleo volumetrico: puntos de una esfera que gira
+            double y = 1 - 2 * (i + 0.5) / 9, rr = Math.sqrt(1 - y * y), an = i * 2.39996 + t * 0.25;
+            Vec3 p = a.add(Math.cos(an) * rr * 0.24 * s, y * 0.24 * s, Math.sin(an) * rr * 0.24 * s);
+            new Intro.Plane(px, m, p, l, u).sprite(0, 0, 0.26f * s, 0, 1, i % 2 == 0 ? 0xFF3FA8 : lit(f.color, 0.25f), 1f);
+        }
+        for (int k = 0; k < 3; k++) {   // orbitas: 3 planos a 60 grados que precesan
+            double w = k * Math.PI / 3 + t * 0.03;
+            Vector3f[] ax = axes(new Vec3(Math.cos(w), 0.55, Math.sin(w)));
+            Vec3 prev = null;
+            for (int i = 0; i <= 30; i++) {
+                float an = i * Mth.TWO_PI / 30;
+                Vec3 p = on(a, ax, Mth.cos(an) * R, Mth.sin(an) * R);
+                if (prev != null) {
+                    Intro.ribbon(g, m, prev, p, 0.2f * s, f.color, 0.4f);
+                    Intro.ribbon(g, m, prev, p, 0.06f * s, lit(f.color, 0.6f), 0.9f);
+                }
+                prev = p;
+            }
+            float an = t * 0.55f + k * 2.1f;
+            for (int j = 0; j < 7; j++) {
+                float q = an - j * 0.16f;
+                Vec3 p = on(a, ax, Mth.cos(q) * R, Mth.sin(q) * R);
+                spark(px, g, m, l, u, p, (0.24f - j * 0.028f) * s, j == 0 ? 0xFFFFFF : lit(f.color, 0.5f - j * 0.06f), 1 - j / 7f);
+            }
+        }
+        for (int i = 0; i < 14; i++) {   // estela
+            int id = f.seed + i;
+            float q = (t * 0.12f + rnd(id, 1)) % 1f;
+            Vec3 p = a.subtract(v.scale(q * 7)).add((rnd(id, 2) - 0.5) * q * s, (rnd(id, 3) - 0.5) * q * s, (rnd(id, 4) - 0.5) * q * s);
+            spark(px, g, m, l, u, p, 0.2f * s * (1 - 0.6f * q), i % 3 == 0 ? 0xFFB7F2 : f.color, 0.9f * (1 - q));
+        }
+    }
+
+    // ============================================================================================ 1.0.16: energia que converge
+
+    /** Chispas y rayas que caen en espiral hacia el centro, cada vez mas y mas rapido, y un nucleo que crece. */
+    private static void charge(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t, float life, float size) {
+        float k = Mth.clamp(t / life, 0, 1), al = Math.min(1, t / 6f) * (1 - sm((t - life + 4) / 4f));
+        int n = (int) (26 + 60 * k);
+        for (int i = 0; i < n; i++) {
+            int id = f.seed + i;
+            float dur = (26 - 14 * k) * (0.7f + 0.6f * rnd(id, 1)), q = (t / dur + rnd(id, 2)) % 1f;
+            float far = size * (2.2f + 1.8f * rnd(id, 3)), r = far * (1 - q * q), r2 = far * (1 - (q - 0.09f) * (q - 0.09f));
+            float an = rnd(id, 4) * Mth.TWO_PI + q * 1.6f, el = (rnd(id, 5) - 0.5f) * 2.4f, ce = Mth.cos(el);
+            Vec3 p = a.add(Mth.cos(an) * ce * r, Mth.sin(el) * r, Mth.sin(an) * ce * r);
+            Vec3 p2 = a.add(Mth.cos(an - 0.14f) * ce * r2, Mth.sin(el) * r2, Mth.sin(an - 0.14f) * ce * r2);
+            float w = al * Math.min(1, q * 5);
+            int c = i % 4 == 0 ? 0xFFFFFF : i % 4 == 1 ? 0xFF7CE6 : f.color;
+            Intro.ribbon(g, m, p2, p, 0.3f, c, 0.7f * w);
+            new Intro.Plane(px, m, p, l, u).sprite(0, 0, 0.16f + 0.16f * rnd(id, 6), 0, 1, c, w);
+        }
+        Intro.Plane c = new Intro.Plane(g, m, a, l, u);
+        float beat = 1 + 0.12f * Mth.sin(t * (0.5f + k));
+        c.sprite(0, 0, size * (1.2f + 2.2f * k) * beat, 0, 1, f.color, 0.55f * al);
+        c.sprite(0, 0, size * (0.3f + 0.9f * k) * beat, 0, 1, 0xFFFFFF, 0.6f * al * k);
+        float q = (t * (0.05f + 0.06f * k)) % 1f;   // anillo que se cierra
+        band(new Intro.Plane(g, m, a, l, u), size * 2.6f * (1 - q), 0.35f, 36, f.color, 0.6f * al * q);
+    }
+
+    // ============================================================================================ 1.0.16: fuego suelto
+
+    private static void flames(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        int[] pal = (f.color & 255) < 80 ? FIRE2 : FIRE;   // naranja solo si el color lo es
+        Vector3f up = new Vector3f(0, 1, 0);
+        for (int i = 0; i < 7; i++) {
+            int id = f.seed + i * 5;
+            float born = i * 0.8f, lf = f.life * (0.55f + 0.4f * rnd(id, 1)) - born, q = (t - born) / lf;
+            if (q <= 0 || q >= 1) continue;
+            Vec3 p = a.add(f.b.scale(t - born)).add((rnd(id, 2) - 0.5) * f.size * 1.3 + Mth.sin(t * 0.4f + i) * 0.08, q * f.size * (0.9 + rnd(id, 3)), (rnd(id, 4) - 0.5) * f.size * 1.3);
+            float s = f.size * (0.55f - 0.4f * q) * (0.7f + 0.6f * rnd(id, 6)), al = Math.min(1, q * 6) * Math.min(1, (1 - q) * 1.8f);
+            if (i >= 5) { spark(px, g, m, l, u, p.add(0, q * f.size * 0.6, 0), 0.12f * f.size, pal[2], al); continue; }   // 2 pavesas
+            // lengua: 3 capas de brillo alargadas hacia arriba que se estrechan y tiemblan
+            Intro.Plane o = new Intro.Plane(g, m, p, l, up);
+            float lean = 0.25f * Mth.sin(t * 0.7f + i * 2.1f);
+            o.quad(0, 0, s * 0.85f, 0, s * lean, s * 1.3f, 0, 1, fire(0.55f + 0.45f * q, pal), 0.6f * al);
+            o.quad(0, -s * 0.2f, s * 0.55f, 0, s * lean, s * 0.95f, 0, 1, fire(0.35f + 0.4f * q, pal), 0.8f * al);
+            o.quad(0, -s * 0.4f, s * 0.28f, 0, s * lean * 0.5f, s * 0.5f, 0, 1, fire(0.1f + 0.3f * q, pal), 0.8f * al);
+        }
+    }
+
+    // ============================================================================================ 1.0.16: linea del suelo
+
+    private static void seg(VertexConsumer g, VertexConsumer px, Matrix4f m, One f, Vec3 a, Vec3 b, float t) {
+        float al = Math.min(1, t / 3f) * Math.min(1, (f.life - t) / 3f);
+        if (al <= 0) return;
+        Vec3 d = b.subtract(a);
+        double h = Math.sqrt(d.x * d.x + d.z * d.z);
+        if (h < 1e-4) return;
+        Vector3f dir = new Vector3f((float) (d.x / h), 0, (float) (d.z / h)), side = new Vector3f(-dir.z, 0, dir.x);
+        Intro.Plane p = new Intro.Plane(g, m, a, dir, side);
+        float run = 0.5f + 0.5f * Mth.sin((float) (f.a.x * dir.x + f.a.z * dir.z) * 0.7f - t * 0.55f);   // pulso que corre por la linea
+        float len = (float) h * 1.02f;
+        p.line(0, 0, len, 0, 1.5f, f.color, (0.22f + 0.2f * run) * al);
+        p.line(0, 0, len, 0, 0.42f, f.color, 0.8f * al);
+        p.line(0, 0, len, 0, 0.14f + 0.12f * run, lit(f.color, 0.75f), al);
+        int id = net.minecraft.util.Mth.floor(f.a.x) * 31 + net.minecraft.util.Mth.floor(f.a.z) * 17;
+        float q = (t * 0.06f + rnd(id, 1)) % 1f;
+        new Intro.Plane(px, m, a.add(0, q * 0.9, 0), dir, new Vector3f(0, 1, 0)).sprite((rnd(id, 2)) * len, 0, 0.12f, 0, 1, lit(f.color, 0.4f), al * (1 - q));
+    }
+
+    // ============================================================================================ 1.0.16: ghast mina
+
+    /** Aura del ghast desde que aparece hasta que dispara: latidos cada vez mas seguidos y, los ultimos 40 ticks, zona en el suelo. */
+    private static void mine(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, double ground, float t) {
+        float k = Mth.clamp(t / f.life, 0, 1), in = sm(t / 15f);
+        float ph = t / 45f + k * k * k * 20f;
+        Intro.Plane c = new Intro.Plane(g, m, a, l, u);
+        c.sprite(0, 0, 7.5f + 4 * k + 0.8f * Mth.sin(ph * Mth.TWO_PI), 0, 1, f.color, (0.18f + 0.35f * k) * in);
+        for (int i = 0; i < 3; i++) {   // latidos: 3 anillos en planos que giran
+            float q = (ph + i / 3f) % 1f;
+            double w = t * 0.02 + i * 2.1;
+            Vector3f[] ax = axes(new Vec3(Math.cos(w) * 0.8, 1, Math.sin(w) * 0.8));
+            Intro.Plane p = new Intro.Plane(g, m, a, ax[0], ax[1]);
+            band(p, 2.6f + 2.6f * sm(q), 0.55f, 40, f.color, (0.35f + 0.6f * k) * (1 - q) * in);
+            band(p, 2.6f + 2.6f * sm(q), 0.16f, 40, 0xFFFFFF, (0.2f + 0.7f * k) * (1 - q) * in);
+        }
+        for (int i = 0; i < 22; i++) {   // pixeles en orbita
+            int id = f.seed + i;
+            float an = rnd(id, 1) * Mth.TWO_PI + t * (0.03f + 0.05f * k) * (i % 2 == 0 ? 1 : -1), el = (rnd(id, 2) - 0.5f) * 2.6f, r = 2.9f + 0.9f * rnd(id, 3);
+            Vec3 p = a.add(Mth.cos(an) * Mth.cos(el) * r, Mth.sin(el) * r, Mth.sin(an) * Mth.cos(el) * r);
+            spark(px, g, m, l, u, p, 0.16f + 0.14f * rnd(id, 4), i % 3 == 0 ? 0xFFFFFF : f.color, in * (0.5f + 0.5f * Mth.sin(t * 0.2f + i)));
+        }
+        float z = t - (f.life - 40);
+        if (z <= 0) return;
+        charge(g, px, m, l, u, f, a, z, 40, 2.6f);
+        float za = sm(z / 6f), gy = (float) ground + 0.12f, q = (z * 0.06f) % 1f;
+        Intro.annulus(g, m, (float) a.x, gy, (float) a.z, 8, 1.4f, 56, f.color, 0.8f * za);
+        Intro.annulus(g, m, (float) a.x, gy, (float) a.z, 8, 0.4f, 56, 0xFFFFFF, 0.8f * za);
+        Intro.annulus(g, m, (float) a.x, gy, (float) a.z, 4, 1f, 40, lit(f.color, 0.3f), 0.7f * za);
+        Intro.annulus(g, m, (float) a.x, gy, (float) a.z, 8 * (1 - q), 1.2f, 48, f.color, 0.8f * za * q);
+        Intro.ribbon(g, m, new Vec3(a.x, gy, a.z), a, 0.5f + 1.6f * z / 40f, f.color, 0.5f * za);
+    }
+
+    // ============================================================================================ 1.0.16: MEGADIVE
+
+    /** Marca del suelo: circulo fijo, anillo que se cierra hasta el impacto y columna de luz. */
+    private static void mark(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        float k = Mth.clamp(t / f.life, 0, 1), al = sm(t / 5f) * (1 - sm((t - f.life + 4) / 4f)), s = f.size;
+        float x = (float) a.x, y = (float) a.y + 0.12f, z = (float) a.z, blink = 0.7f + 0.3f * Mth.sin(t * (0.4f + 1.1f * k));
+        Intro.annulus(g, m, x, y, z, s * 0.5f, s, 56, f.color, 0.2f * al * blink);
+        Intro.annulus(g, m, x, y, z, s, 1.5f, 72, f.color, 0.9f * al);
+        Intro.annulus(g, m, x, y, z, s, 0.4f, 72, 0xFFFFFF, al);
+        Intro.annulus(g, m, x, y, z, s * (1 - k), 1.1f, 56, 0xFFFFFF, 0.9f * al);
+        for (int i = 0; i < 4; i++) {   // 4 flechas que apuntan al centro y giran
+            float an = i * Mth.HALF_PI + t * 0.03f, r = s * (1.12f - 0.25f * ((t * 0.07f) % 1f));
+            Vector3f in = new Vector3f(-Mth.cos(an), 0, -Mth.sin(an)), side = new Vector3f(-in.z, 0, in.x);
+            new Intro.Plane(g, m, new Vec3(x - in.x * r, y, z - in.z * r), in, side).tri(0, -s * 0.12f, 0, s * 0.12f, s * 0.22f, 0, f.color, 0.9f * al);
+        }
+        Vec3 o = new Vec3(x, y, z);
+        Intro.ribbon(g, m, o, o.add(0, 120, 0), 1.2f + 3.5f * k, f.color, (0.2f + 0.4f * k) * al * blink);
+        Intro.ribbon(g, m, o, o.add(0, 120, 0), 0.3f + 0.7f * k, 0xFFFFFF, (0.3f + 0.6f * k) * al);
+    }
+
+    /** Impacto: destello, columna, anillos, cascotes y fuego morado. */
+    private static void slam(VertexConsumer g, VertexConsumer px, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, float t) {
+        float s = f.size, fl = 1 - sm(t / 14f);
+        Intro.Plane c = new Intro.Plane(g, m, a.add(0, 2, 0), l, u);
+        c.sprite(0, 0, s * 3.4f * (1.2f - 0.5f * fl), 0, 1, f.color, 0.95f * fl);
+        c.sprite(0, 0, s * 1.8f * fl, 0, 1, 0xFFFFFF, fl);
+        Intro.ribbon(g, m, a, a.add(0, s * 5 * sm(t / 6f), 0), s * 0.9f * fl, f.color, 0.8f * fl);
+        Intro.ribbon(g, m, a, a.add(0, s * 4 * sm(t / 6f), 0), s * 0.3f * fl, 0xFFFFFF, fl);
+        for (int k = 0; k < 3; k++) {
+            float q = (t - k * 4) / 22f;
+            if (q <= 0 || q >= 1) continue;
+            Intro.annulus(g, m, (float) a.x, (float) a.y + 0.15f + k * 0.5f, (float) a.z, s * (0.3f + 2.6f * sm(q)), s * 0.35f * (1 - 0.6f * q), 64, k == 1 ? 0xFFFFFF : f.color, 0.9f * (1 - q));
+            Vector3f[] ax = axes(new Vec3(Math.cos(k * 2.1), 1.6, Math.sin(k * 2.1)));
+            band(new Intro.Plane(g, m, a.add(0, 2, 0), ax[0], ax[1]), s * (0.3f + 1.7f * sm(q)), s * 0.18f, 52, f.color, 0.6f * (1 - q));
+        }
+        for (int i = 0; i < 130; i++) {
+            int id = f.seed + i * 3;
+            float lf = f.life * (0.45f + 0.55f * rnd(id, 1));
+            if (t >= lf) continue;
+            float an = rnd(id, 2) * Mth.TWO_PI, v = s * (0.015f + 0.06f * rnd(id, 3)), vy = s * (0.04f + 0.085f * rnd(id, 4)), q = t / lf;
+            double y = vy * t - 0.026 * t * t;
+            if (y < -0.4) continue;
+            ember(px, g, m, l, u, a.add(Mth.cos(an) * v * t, y, Mth.sin(an) * v * t), (0.4f + 0.4f * rnd(id, 5)) * (1 - 0.6f * q), 0.25f + q * 0.75f, Math.min(1, (1 - q) * 2));
+        }
+    }
+
     // ============================================================================================ llamaradas de las grietas
 
-    private static final int[] FIRE = {0xFFFFFF, 0xFFC8FF, 0xE070FF, 0xA030FF, 0x5A12B0};
+    private static final int[] FIRE = {0xFFFFFF, 0xFFC8FF, 0xE070FF, 0xA030FF, 0x5A12B0}, FIRE2 = {0xFFFFFF, 0xFFE9A0, 0xFFA030, 0xFF5A1A, 0x8A1E08};
 
     /** Color de una llama segun lo quemada que esta (0 recien salida, 1 apagandose). */
-    static int fire(float k) {
-        float x = Mth.clamp(k, 0f, 0.999f) * (FIRE.length - 1);
+    static int fire(float k) { return fire(k, FIRE); }
+
+    static int fire(float k, int[] pal) {
+        float x = Mth.clamp(k, 0f, 0.999f) * (pal.length - 1);
         int i = (int) x;
-        return IntroFx.mix(FIRE[i], FIRE[i + 1], x - i);
+        return IntroFx.mix(pal[i], pal[i + 1], x - i);
     }
 
     /** Cuadrado de fuego de cara a la camara con su halo. */
@@ -88,7 +423,7 @@ final class BattleFx {
         new Intro.Plane(px, m, p, l, u).sprite(0, 0, s, 0, 1, c, al);
     }
 
-    private static void flare(MultiBufferSource.BufferSource bs, Matrix4f m, Vector3f l, Vector3f u, Fx f, Vec3 a, Vec3 b, float t) {
+    private static void flare(MultiBufferSource.BufferSource bs, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, Vec3 b, float t) {
         VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("px", false, false));
         boolean up = f.go <= 0;
         // erupcion en la boca: resplandor sobre la grieta y gotas que saltan y vuelven a caer

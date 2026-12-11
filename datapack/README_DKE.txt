@@ -1,5 +1,14 @@
-Dragon Prime Battle - DPB mod 1.0.15 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.16 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.16]
+- NUEVO ataque de Prime: MEGADIVE (id 38). Sube muy alto, marca el suelo 2 s y cae en vertical con barrera del sonido, onda expansiva, explosion y temblor.
+- Dives normales y pasadas en picado: antes ganan mucha mas altura. Dash: vuelve a sonar y lleva un disco de barrera del sonido delante.
+- EYE DASH: junta energia en la rueda, corre al doble, deja fuego morado, no se para al golpear y solo se parte al chocar con un bloque (tambien la furiosa).
+- VIRTUE: ondas del mod paralelas al plano del ojo. Cables entre tridentes mas finos. El dragon escupe atomos en vez de bolas de fuego.
+- Ghast mina: aura fluida. Discos: llamas y linea del suelo dibujadas por el mod.
+- Agujero negro: mas grande, atrae desde 30 bloques, tarda 1,5 s mas en formarse, ondas hacia dentro en el suelo y persigue a 1 bloque/s.
+  Probar: /dpb attack megadive, eye_dash, furious_eye_dash, virtue_h, towertrident, obsidian_disk, furious_disk, ghastmine, blackhole, cp/a2
 
 [DPB mod 1.0.15]
 - La lava morada es ahora Dragon Blood: fluido con las reglas de la lava vanilla y cubo propio (Dragon Blood Bucket, pestana Herramientas).
@@ -28,11 +37,3 @@ LOG DE CAMBIOS (ultimos 5)
 - NUEVO efecto de cine 3D (rojo, celeste y blanco) en el huevo, las alas, las llaves y el cofre al subir, y en las grietas y trozos del techo de cristal.
 - Raid: la chispa del pincho, el rayo que cae y el impacto al aparecer cada mob los dibuja el mod, sin particulas vanilla.
   Probar: /function dke:force/summon_intro y /function dke:force/wave_skip
-
-[DPB mod 1.0.11]
-- Intro: los dragones de luz salen a los lados del pincho central, centrados en el (antes, de cerca, salian mas al fondo).
-- La luz del huevo se queda en la punta de bedrock y es celeste, naranja, verde y amarilla (antes subia con el huevo y era magenta).
-- NUEVO: pequenos rayos de luz de esos 4 colores brotan del suelo de la isla durante toda la intro, hasta la explosion.
-- Alas redibujadas pluma a pluma: capas, ejes, sombras, venas finas con un pulso de luz y contornos cian y dorados.
-- Techo de cristal mas grande (radio 150, antes 95), con menos trozos y mayores, y bloom en los contornos.
-  Probar: /function dke:force/summon_intro

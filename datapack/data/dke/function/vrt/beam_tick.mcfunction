@@ -24,5 +24,5 @@ scoreboard players operation $me dke.vrt %= $20 dke.vrt
 execute if score $me dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig] at @s run function dke:vrt/eye_fire
 # v86: particulas que convergen al centro de la figura durante el laser
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/conv
-# v91: 2a onda vertical completa (TE), 1 s despues de la primera, en el mismo plano
-execute if score $t dke.vrt matches 61 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s positioned ~ ~0.2 ~ run function dke:vrt/wave_at
+# DPB mod 1.0.16: 2a onda 1 s despues; ondas del mod (anillos paralelos al plano del ojo, con su inclinacion; dano 16, dpb.ai.dragon.PlaneWave) en vez de marcadores con particulas / ejecutor: marcador dke.vrt.fig / forzar: /function dke:force/virtue_h
+execute if score $t dke.vrt matches 61 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run dpbvfx planewave ~ ~ ~ ^ ^ ^1 ff4fd8 16

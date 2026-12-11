@@ -98,6 +98,8 @@ scoreboard players set $uedh dke.sq 0
 scoreboard players set $ufedh dke.sq 0
 # DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
 scoreboard players set $uebt dke.sq 0
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+scoreboard players set $umgd dke.sq 0
 scoreboard players set $sqn dke.sq 0
 function dke:ui/stop
 scoreboard players set $usk dke.sq 0

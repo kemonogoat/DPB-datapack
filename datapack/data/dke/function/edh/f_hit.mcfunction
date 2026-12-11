@@ -1,4 +1,6 @@
+# DPB mod 1.0.16: tras el tercer golpe (volcan, edh/f_hit3) la rueda sigue corriendo / ejecutor: rueda dke.edh.f / forzar: /function dke:force/furious_eye_dash
 # Ultimate v216: FURIOUS EYE DASH: choque de la rueda furiosa: 1o explosion de creeper, 2o de creeper cargado (frena, salta 10 bloques, rebota y vuelve a cargar: edh/f_air); 3o mini volcan con 3 cargas magicas (edh/v_new) y se rompe / ejecutor: rueda dke.edh.w (dke.edh.f) / forzar: /function dke:force/furious_eye_dash
+execute if entity @s[tag=dke.edh.h3] run return 0
 execute if entity @s[tag=dke.edh.h2] run return run function dke:edh/f_hit3
 execute if entity @s[tag=dke.edh.h1] run summon minecraft:creeper ~ ~-2.6 ~ {Fuse:0s,ignited:1b,powered:1b,NoAI:1b,Silent:1b,Invulnerable:1b,Tags:["dke.edh.cr"]}
 execute unless entity @s[tag=dke.edh.h1] run summon minecraft:creeper ~ ~-2.6 ~ {Fuse:0s,ignited:1b,NoAI:1b,Silent:1b,Invulnerable:1b,Tags:["dke.edh.cr"]}

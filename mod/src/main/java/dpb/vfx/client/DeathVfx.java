@@ -36,7 +36,13 @@ final class DeathVfx {
     private static final int[][] PAL = {{RED, PINK, CORE, UV}, {0xB04CFF, 0xD68CFF, 0xF4E2FF, 0x5A1FB0}};
 
     /** gone = puntos de la marca de suelo por los que ya paso el laser (se borran); hit = el laser toca superficie */
-    private static final class Line { Vec3 a, b; int style, age, life; float w; List<Vec3> ground; boolean[] gone; boolean hit; }
+    private static final class Line { Vec3 a, b, pa, pb; int upd; int style, age, life; float w; List<Vec3> ground; boolean[] gone; boolean hit;
+        /** 1.0.16: extremo interpolado (solo los laseres ligados a una entidad, que llegan una vez por tick). */
+        Vec3 at(boolean end, float pt) {
+            Vec3 now = end ? b : a, old = end ? pb : pa;
+            return old == null ? now : old.lerp(now, Mth.clamp(age - upd - 1 + pt, 0f, 1f));
+        }
+    }
     private static final class Debris { Vec3 p, v; int age, life, col; float s; }
     private static final List<Debris> DEBRIS = new ArrayList<>();
     private static final class Kanji { Vec3 c; float yaw, size; int age, life; long seed; }
@@ -49,10 +55,10 @@ final class DeathVfx {
     static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); DEBRIS.clear(); }
 
     /** estilo: 0 cinta, 1 suelo, 2 laser (+ 4 si es negro, + 8 violeta) */
-    static void line(double x, double y, double z, double x2, double y2, double z2, String style, float w, int life) {
+    static void line(int ent, double x, double y, double z, double x2, double y2, double z2, String style, float w, int life) {
         int st = (style.startsWith("black") ? 4 : style.startsWith("violet") ? 8 : 0) + (style.endsWith("ground") ? 1 : style.endsWith("laser") ? 2 : 0);
         Vec3 a = new Vec3(x, y, z), b = new Vec3(x2, y2, z2);
-        String key = (st & 2) != 0 ? st + "@" + Math.round(x) + "," + Math.round(y) + "," + Math.round(z)
+        String key = ent != 0 ? "e" + ent : (st & 2) != 0 ? st + "@" + Math.round(x) + "," + Math.round(y) + "," + Math.round(z)
                 : st + "@" + Math.round(x * 2) + "," + Math.round(z * 2) + ">" + Math.round(x2 * 2) + "," + Math.round(z2 * 2);
         Line l = LINES.get(key);
         if (l == null) {
@@ -61,6 +67,7 @@ final class DeathVfx {
             l.style = st;
             LINES.put(key, l);
         } else if ((st & 1) != 0) { l.life = l.age + Math.max(2, life); return; }
+        if (ent != 0) { l.pa = l.a; l.pb = l.b; l.upd = l.age; }   // 1.0.16: se dibuja entre el estado anterior y este
         l.a = a; l.b = b; l.w = w; l.life = l.age + Math.max(2, life);
         if ((st & 1) != 0) { l.ground = groundPath(a, b); l.gone = new boolean[l.ground.size()]; }
         if ((st & 2) != 0) surface(l);
@@ -231,7 +238,7 @@ final class DeathVfx {
                 }
                 continue;
             }
-            Vec3 a = l.a, b = l.b;
+            Vec3 a = l.at(false, pt), b = l.at(true, pt);
             int[] pal = PAL[(l.style & 8) != 0 ? 1 : 0];
             int RED = pal[0], PINK = pal[1], CORE = pal[2], UV = pal[3];
             float w = l.w * (0.9f + 0.1f * Mth.sin(time * 1.7f));
