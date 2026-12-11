@@ -37,6 +37,11 @@ public final class IslandData extends SavedData {
     /** Grietas del jardin destrozado: columna (BlockPos.asLong(x, 0, z)) -> y del suelo antes de abrirla. */
     public final Long2IntOpenHashMap cracks = new Long2IntOpenHashMap();
 
+    /** 1.0.18: columnas rotas por el Final Roar (IslandBreak): columna -> y del suelo antes de romperse. */
+    public final Long2IntOpenHashMap broken = new Long2IntOpenHashMap();
+    /** 1.0.18: bloques de las torres destrozadas (Pillars.wreck), para quitarlos exactos en el siguiente combate. */
+    public final it.unimi.dsi.fastutil.longs.LongArrayList wreck = new it.unimi.dsi.fastutil.longs.LongArrayList();
+
     public record Decor(int kind, BlockPos pos) {
         public static final int LAMP = 0, BENCH_N = 1, BENCH_S = 2, BENCH_E = 3, BENCH_W = 4;
     }
@@ -61,6 +66,10 @@ public final class IslandData extends SavedData {
         long[] ck = tag.getLongArray("crackCols");
         int[] cy = tag.getIntArray("crackY");
         for (int i = 0; i < Math.min(ck.length, cy.length); i++) d.cracks.put(ck[i], cy[i]);
+        long[] bk = tag.getLongArray("brokenCols");
+        int[] by = tag.getIntArray("brokenY");
+        for (int i = 0; i < Math.min(bk.length, by.length); i++) d.broken.put(bk[i], by[i]);
+        d.wreck.addElements(0, tag.getLongArray("wreck"));
         return d;
     }
 
@@ -82,6 +91,9 @@ public final class IslandData extends SavedData {
         tag.putInt("stairEndX", stairEndX);
         tag.putLongArray("crackCols", cracks.keySet().toLongArray());
         tag.putIntArray("crackY", cracks.values().toIntArray());
+        tag.putLongArray("brokenCols", broken.keySet().toLongArray());
+        tag.putIntArray("brokenY", broken.values().toIntArray());
+        tag.putLongArray("wreck", wreck.toLongArray());
         return tag;
     }
 }

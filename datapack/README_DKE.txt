@@ -1,34 +1,36 @@
-Dragon Prime Battle - Ultimate v235 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.19 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
 
-[Ultimate v235]
-- LIFE STEAL: cada robo de vida hace 1 de dano al jugador (player_attack); la particula es un corazon pixelado con un orbe rojo dentro que deja una estela de corazones que se apagan.
-- FIRE BLAZE: el aura de fuego sigue desde la recarga hasta que deja de disparar (se apaga tras el ultimo disparo).
-- Mod DPB AI 3.2.0 (texturas ls_heart, ls_orb; todos lo instalan; quitar el 3.1.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:7} y {v:0}
+[DPB mod 1.0.19]
+- Blazes de la raid con nombre flotante "V<n> NOMBRE" segun su variante (V0 FIRE BLAZE ... V10 MINES BLAZE; V2 SOUND SHULKER).
+- BLAST vuelve a su cometa VFX (bola de fuego, cola, humo y rayitas), sin el proyectil pixelado.
+  Probado en cliente de prueba. Forzar: /function dke:force/crystal_raid_mob_v {v:N}
 
-[Ultimate v234]
-- Blazes sin el humo vanilla (lo quita el mod, en el cliente).
-- FIRE BLAZE: aura de fuego ovalada y animada (sin pixelar) mientras recarga (5 s).
-- SONIC BREEZE: proyectil = bola cian pixelada + linea blanca + ondas sculk que se desvanecen; disparo e impacto = estrella cian de puntas + ondas + rayitas.
-- ICE BREEZE: nevada suave (bolitas redondas sin pixelar) que cae debajo de el; la nieve de la estela tambien es suave.
-- Mod DPB AI 3.1.0 (todos lo instalan; quitar el 3.0.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:0}, {v:4} y {v:1}
+[DPB mod 1.0.18]
+- Final Roar: la isla se rompe poco a poco con fracturas secas (sin Dragon Blood) y crateres, cada vez mas; trozos de suelo saltan. Al acabar el suelo vuelve entero.
+- Muerte: la camara gira junto al dragon desde el primer frame; con la pantalla en blanco el jugador pasa al suelo mirando al cielo.
+- Al empezar la muerte la isla se regenera y las torres revientan desde el centro: inclinadas (Pisa), partidas con la punta en el suelo o hechas pedazos, con trozos flotando hacia fuera.
+  Probado en cliente de prueba. Forzar: /dpb skip roar y matar al dragon; /dpbhook island wreck
 
-[Ultimate v233]
-- BLAZE BLAST: cola de la gota el doble de larga; 6 ondas cuadradas en la explosion (antes 3).
-- FIRE BLAZE: arreglo: el rayo acababa en los pies y no aplicaba el golpe ni el impacto (cr/ray llamaba a ray_end 0,9 mas abajo); ahora acaba en el pecho con impacto 3D + estrella 2D.
-- ICE BREEZE: bolitas de nieve pixeladas que caen despacio de la estela del disparo (/dpbvfx snowto).
-- Mod DPB AI 3.0.0 (todos lo instalan; quitar el 2.9.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}, {v:0} y {v:1}
+[DPB mod 1.0.17]
+- DEATHSTRIKE: antes de cada pasada se dibuja en el suelo y el relieve la ruta completa; las rutas son simetricas y al azar (8 patrones), nunca tocan las torres, el laser va algo mas lento y borra la marca al pasar.
+- Laser de barrido de las torres y del dragon: laser propio morado con impacto pixelado en el suelo.
+- Los laseres (DEATHSTRIKE, barrido y Ghast mina) se desvanecen al salir de la isla.
+- Sculk de las torres: la marca se dibuja en el suelo, sale antes y dispara un laser hacia arriba con ondas de Warden que suben a la vez.
+- Liberacion de la Chaos Prison: rehecha sin particulas, con la misma duracion: cargan las llaves, dos tajos en X, la jaula revienta y salen 2 ondas.
+  Probar: /dpb attack deathstrike, ghastmine, cp/t15, cp/t17, cp/t31, cp/a23 y /dpb skip chaos
 
-[Ultimate v232]
-- Explosion de BLAST: las 3 ondas expansivas son cuadrados perfectos de linea fina (alineados con los bloques, buena resolucion) que se expanden.
-- Mod DPB AI 2.9.0 (todos lo instalan; quitar el 2.8.0). Solo cambia el mod.
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
+[DPB mod 1.0.16]
+- NUEVO ataque de Prime: MEGADIVE (id 38). Sube muy alto, marca el suelo 2 s y cae en vertical con barrera del sonido, onda expansiva, explosion y temblor.
+- Dives normales y pasadas en picado: antes ganan mucha mas altura. Dash: vuelve a sonar y lleva un disco de barrera del sonido delante.
+- EYE DASH: junta energia en la rueda, corre al doble, deja fuego morado, no se para al golpear y solo se parte al chocar con un bloque (tambien la furiosa).
+- VIRTUE: ondas del mod paralelas al plano del ojo. Cables entre tridentes mas finos. El dragon escupe atomos en vez de bolas de fuego.
+- Ghast mina: aura fluida. Discos: llamas y linea del suelo dibujadas por el mod.
+- Agujero negro: mas grande, atrae desde 30 bloques, tarda 1,5 s mas en formarse, ondas hacia dentro en el suelo y persigue a 1 bloque/s.
+  Probar: /dpb attack megadive, eye_dash, furious_eye_dash, virtue_h, towertrident, obsidian_disk, furious_disk, ghastmine, blackhole, cp/a2
 
-[Ultimate v231]
-- BLAZE BLAST: humo negro 75 % menos opaco; el humo ya no tapa la gota del proyectil (se dibuja debajo y nace mas atras).
-- Explosion de BLAST mas pixelada: destellos de disco pixelado, ondas hechas de cuadraditos, bolitas cuadradas, chispas en cadena de cuadraditos y llamitas de 16 px.
-- Mod DPB AI 2.8.0 (todos lo instalan; quitar el 2.7.0). Solo cambia el mod (datapack igual que v230).
-  Probar: /function dke:force/crystal_raid_mob_v {v:3}
+[DPB mod 1.0.15]
+- La lava morada es ahora Dragon Blood: fluido con las reglas de la lava vanilla y cubo propio (Dragon Blood Bucket, pestana Herramientas).
+- Arreglado el corte de la lava en las pendientes de las grietas: cae en cascada sin huecos.
+- Llamaradas al azar en las grietas durante la raid: verticales, de una grieta a otra y a lo largo de la misma. Prenden 4 s.
+  Probar: /dpb skip wave hasta la oleada 6 o 7; /give @s dpb:dragon_blood_bucket

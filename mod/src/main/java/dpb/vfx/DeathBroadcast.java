@@ -41,13 +41,20 @@ public final class DeathBroadcast {
         for (EnderDragon d : end.getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> !e.isRemoved())) {
             if (d.dragonDeathTime <= 0) { SENT.remove(d.getId()); continue; }
             if (!SENT.add(d.getId())) continue;
+            PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
+                    0, 0, 0, 0, 0, 0, 0, 0));   // 1.0.18: antes que el tp: la camara ya esta junto al dragon en el primer frame
             spread(end);
+            // DPB mod 1.0.18: al empezar la camara de muerte la isla vuelve entera (sin grietas ni Dragon Blood) y las torres
+            // revientan / ejecutor: servidor / forzar: matar al dragon (/dpb skip roar y golpearlo)
+            if (!d.getTags().contains("trueEnding_mirrordragon")) {
+                dpb.island.Garden.startFast(end);
+                dpb.island.Pillars.wreckAll(end);
+            }
+            groundAt = end.getGameTime() + 204;   // 1.0.18: con la pantalla ya blanca, al suelo mirando al cielo
             holdUntil = end.getGameTime() + 300;   // 1.0.3: quietos en el anillo hasta que pasa el fogonazo
             guardUntil = end.getGameTime() + 300 + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
             rainAt = end.getGameTime() + 280;   // muerte (200) + fogonazo: ya estan en el suelo
             rainLeft = ORBS;
-            PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
-                    0, 0, 0, 0, 0, 0, 0, 0));
         }
     }
 
@@ -107,21 +114,24 @@ public final class DeathBroadcast {
         }
     }
 
+    private static long groundAt = -1;
+
     /**
-     * 1.0.5: al acabar la pelea cada jugador aparece en la arena, a 40 bloques de la fuente (en su lado), sobre el suelo:
-     * nunca dentro de la fuente ni junto al portal.
+     * DPB mod 1.0.18: con la pantalla en blanco cada jugador pasa a un sitio firme a 40 bloques de la fuente, tumbado mirando
+     * al cielo; ahi se queda hasta que se va el blanco (hold) / ejecutor: servidor / forzar: matar al dragon
      */
-    private static void release(ServerLevel end) {
+    private static void toGround(ServerLevel end) {
         for (ServerPlayer p : end.players()) {
             if (p.isSpectator()) continue;
             double a = Math.atan2(p.getZ(), p.getX());
             if (p.getX() * p.getX() + p.getZ() * p.getZ() < 1) a = end.random.nextDouble() * Math.PI * 2;
             BlockPos at = safeSpot(end, a, 40);
             if (at == null) continue;
-            float yaw = (float) Math.toDegrees(Math.atan2(at.getX(), -at.getZ()));   // mirando a la fuente
+            float yaw = (float) Math.toDegrees(Math.atan2(at.getX(), -at.getZ()));
             p.fallDistance = 0;
             p.setDeltaMovement(0, 0, 0);
-            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0f);
+            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, -88f);
+            SPOTS.put(p.getUUID(), new net.minecraft.world.phys.Vec3(at.getX() + 0.5, at.getY(), at.getZ() + 0.5));
         }
     }
 
@@ -134,7 +144,7 @@ public final class DeathBroadcast {
             if (y <= end.getMinBuildHeight() + 1 || y > 120) continue;
             BlockPos fl = new BlockPos(x, y - 1, z);
             var st = end.getBlockState(fl);
-            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.PURPLE_LAVA.get())) continue;
+            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.DRAGON_BLOOD.get())) continue;
             return new BlockPos(x, y, z);
         }
         return null;
@@ -147,7 +157,8 @@ public final class DeathBroadcast {
      */
     private static void hold(ServerLevel end) {
         if (holdUntil < 0) return;
-        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); release(end); return; }
+        if (groundAt >= 0 && end.getGameTime() >= groundAt) { groundAt = -1; toGround(end); }
+        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); return; }   // 1.0.18: ya estan en su sitio del suelo
         for (ServerPlayer p : end.players()) {
             if (p.isSpectator()) continue;
             net.minecraft.world.phys.Vec3 at = SPOTS.get(p.getUUID());

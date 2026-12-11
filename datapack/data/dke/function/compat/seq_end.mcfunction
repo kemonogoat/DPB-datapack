@@ -24,5 +24,3 @@ dpbhook island heal
 execute in minecraft:the_end run dpbvfx fog 0 1
 execute in minecraft:the_end run dpbvfx skyclear 1
 effect clear @a minecraft:darkness
-# DPB mod 1.0.8: se corta el bucle del terremoto de la invocacion
-stopsound @a hostile dke:fx.earthquake

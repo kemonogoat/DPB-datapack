@@ -195,6 +195,11 @@ public final class ClientVfx {
         int k, color, life, age, delay; double x, y, z, vx, vy, vz, ex, ey, ez; float size, grav, drag, spin, rot;
     }
 
+    /** 1.0.17: rutas del DEATHSTRIKE. */
+    public static void debris(dpb.vfx.DebrisPayload p) { Debris.add(p); }
+
+    public static void route(dpb.vfx.RoutePayload p) { DeathVfx.route(p); }
+
     public static void handle(VfxPayload p) {
         switch (p.kind()) {
             case VfxPayload.TRAIL -> {
@@ -369,10 +374,15 @@ public final class ClientVfx {
                 sp.start = p.count(); sp.life = sp.age + p.life(); sp.rewind = (long) p.x2();
                 spiral = sp;
             }
+            case VfxPayload.BATTLEFX -> BattleFx.add(p);   // 1.0.15
+            case VfxPayload.RAIDFX -> {
+                if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life());   // 1.0.13: cofre de la raid
+                else RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12
+            }
             case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
             case VfxPayload.PHIT -> PixelShots.hit(p.x(), p.y(), p.z(), p.color(), p.size());                    // 1.0.5
-            case VfxPayload.BLACKHOLE -> BlackHoles.sync(p.x(), p.y(), p.z(), p.life(), p.count());   // 1.0.6
-            case VfxPayload.DSLINE -> DeathVfx.line(p.x(), p.y(), p.z(), p.x2(), p.y2(), p.z2(), p.tex(), p.size(), p.life());   // 1.0.6
+            case VfxPayload.BLACKHOLE -> BlackHoles.sync(p.ent(), p.x(), p.y(), p.z(), p.life(), p.count());   // 1.0.6
+            case VfxPayload.DSLINE -> DeathVfx.line(p.ent(), p.x(), p.y(), p.z(), p.x2(), p.y2(), p.z2(), p.tex(), p.size(), p.life());   // 1.0.6
             case VfxPayload.DSKANJI -> DeathVfx.kanji(p.x(), p.y(), p.z(), p.speed(), p.size(), p.life());
             case VfxPayload.DRAIN -> { if (drainLeft <= 0) drainAge = 0; drainLeft = Math.max(drainLeft, p.life()); }   // 1.0.5
             case VfxPayload.COMET -> {
@@ -2397,6 +2407,13 @@ public final class ClientVfx {
         Vec3 en = new Vec3(sp.x, sp.y, sp.z);
         if (sp.mode >= 2) { tornadoTick(sp, en); return; }
         double t = sp.age * 0.55;
+        // 1.0.16: fuego morado del mod: los discos lo sueltan por el borde al girar (en lugar de las llamas y la estela roja de
+        // particulas) y las ruedas del eye dash lo dejan por donde pasan
+        boolean moves = sp.age > 0 && en.distanceToSqr(sp.ox, sp.oy, sp.oz) > 0.01;
+        if (sp.mode == 0) for (int k = 0; k < 3; k++) {
+            double a = t + k * Math.PI * 2 / 3;
+            BattleFx.flame(en.add(Math.cos(a) * sp.r, 0, Math.sin(a) * sp.r), new Vec3(-Math.sin(a) * 0.12, 0, Math.cos(a) * 0.12), 2f, 14, sp.color);
+        } else if (moves) BattleFx.flame(en.add(0, 0.1 - sp.r, 0), Vec3.ZERO, sp.r > 2 ? 1.9f : sp.r > 1 ? 1.4f : 0.9f, 34, 0xB04CFF);   // la furiosa tambien en morado
         for (int k = 0; k < (sp.mode == 0 ? 4 : 3); k++) {
             if (sp.mode == 0) {
                 double a = t + k * Math.PI / 2 + RND.nextDouble() * 0.4;
@@ -2620,11 +2637,12 @@ public final class ClientVfx {
             float t = b.age + pt;
             float a = t < 4 ? (((int) t & 1) == 0 ? 1f : 0.45f) : Math.max(0f, 1f - (t - 4) / (b.life - 4));
             if (a <= 0) continue;
+            double th = b.line ? 0.38 : 1;   // 1.0.16: los cables entre tridentes, mucho mas finos
             for (double[] s : b.segs) {
                 // 1.0.2g: halo ancho y suave + cuerpo + nucleo blanco (neon)
-                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a * 0.22f, cp, 4.0 * s[6]);
-                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a, cp, 1.6 * s[6]);
-                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], mix(b.color, 0xFFFFFF, 0.6f), a * 0.9f, cp, 0.45 * s[6]);
+                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a * 0.22f, cp, 4.0 * s[6] * th);
+                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], b.color, a, cp, 1.6 * s[6] * th);
+                edge(vc, m, s[0], s[1], s[2], s[3], s[4], s[5], mix(b.color, 0xFFFFFF, 0.6f), a * 0.9f, cp, 0.45 * s[6] * th);
             }
             if (b.line) continue;   // 1.0.4: los mini rayos de los cables no llevan destello
             // destello plano en el suelo

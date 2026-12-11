@@ -4,5 +4,6 @@ execute facing 0.0 ~ 0.0 positioned ^ ^ ^5 positioned ~ ~5 ~ run summon minecraf
 execute at @e[type=minecraft:end_crystal,tag=dke.f1lc,limit=1] run summon minecraft:marker ~ ~ ~ {Tags:["dke.f1lr","dke.f1bto"]}
 execute as @e[type=minecraft:marker,tag=dke.f1lr,limit=1] at @s facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] feet run tp @s ~ ~ ~ ~ 90
 function dke:f1/beam_to
-execute at @e[type=minecraft:end_crystal,tag=dke.f1lc,limit=1] run particle minecraft:end_rod ~ ~ ~ 0.4 0.4 0.4 0.15 40 force @a[distance=..128]
+execute at @e[type=minecraft:end_crystal,tag=dke.f1lc,limit=1] run dpbvfx fx charge ~ ~1 ~ ~ ~2 ~ ff13f8 2.2 20
+scoreboard players set $lcx dke.f1 0
 playsound minecraft:block.bell.resonate hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5.6 1.2

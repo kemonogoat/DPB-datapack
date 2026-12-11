@@ -41,10 +41,8 @@ execute if score $qt dke.compat matches 1936 run title @a[predicate=dke:dragon_l
 execute if score $qt dke.compat matches 1936 as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:entity.lightning_bolt.thunder hostile @s ~ ~ ~ 3 0.6
 execute if score $qt dke.compat matches 1549..1975 run function dke:compat/sp_emit
 execute if score $qt dke.compat matches 1976 run function dke:compat/sp_drop
-# DPB mod 1.0.8: onda expansiva gigante al aparecer el dragon (compat/sp_wave) y la isla que se agrieta el ultimo minuto (compat/seq_quake)
+# DPB mod 1.0.14: en la invocacion de Prime ya no hay terremoto ni grietas (compat/seq_quake eliminado); queda la onda expansiva al aparecer el dragon (compat/sp_wave) / ejecutor: global / forzar: /dpb skip monologue
 execute if score $qt dke.compat matches 1976 run function dke:compat/sp_wave
-execute if score $qt dke.compat matches 1 run scoreboard players set $crk dke.compat 0
-execute if score $qt dke.compat matches 776..1975 run function dke:compat/seq_quake
 # v362: rayos aleatorios (caos) desde que empieza la musica, y varios mas seguidos en la invocacion
 execute if score $qt dke.compat matches 1549..1975 if score 10tick trueEnding_clock matches 1 if predicate dke:chance40 run function dke:compat/seq_bolt
 execute if score $qt dke.compat matches 1549..1975 if score 20tick trueEnding_clock matches 1 if predicate true_ending:chance/33_percent run function dke:compat/seq_bolt

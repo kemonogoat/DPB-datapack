@@ -1,12 +1,3 @@
-# aviso (v318): TODO el recorrido se marca de golpe (las 8 torres, sus lineas y las torres extra) y a 1 s (20 ticks) sale el laser. Antes: 106 ticks (sonido de carga) con una torre cada 9 ticks. El barrido (ph4, 140 ticks/7 s) no cambia.
+# DPB mod 1.0.17: DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: aviso: la marca se dibuja entera en 1 s y 0,8 s despues salen los lasers / ejecutor: global / forzar: /function dke:force/deathstrike
 scoreboard players add $w dke.ds 1
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal
-execute if score $w dke.ds matches 1 run function dke:ds/reveal_x
-execute if score $w dke.ds matches 20.. run function dke:ds/to_fire
+execute if score $w dke.ds matches 36.. run function dke:ds/to_fire

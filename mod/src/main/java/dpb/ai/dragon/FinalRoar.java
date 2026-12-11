@@ -130,6 +130,7 @@ public final class FinalRoar {
         lift(l, d);
         if (s.rewind < 0) spiralHits(l, d, st);   // al volver atras ya no hacen dano
         storm(l, s, h);
+        dpb.island.IslandBreak.tick(l, h, LIMIT);   // 1.0.18: la isla se va rompiendo
         if (s.t % 60 == 0) l.playSound(null, d.blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 5f, 0.55f);
         // la explosion de la muerte del dragon suena en bucle y la luz de dentro no se apaga
         if (h % 170 == 1) for (ServerPlayer p : l.players())
@@ -387,6 +388,7 @@ public final class FinalRoar {
         if (st == null) return;
         for (Meteor m : st.meteors) m.e.discard();   // 1.0.2g: meteoritos que quedaban en el aire
         d.removeTag(TAG);
+        dpb.island.IslandBreak.restore((ServerLevel) d.level());   // 1.0.18: muerto, perdido o parado: el suelo vuelve
         send((ServerLevel) d.level(), new VfxPayload(VfxPayload.SPIRAL, 0, 0, 0, 0, 0, 0, 0, 0, 0f, 0, 0, 0));
     }
 

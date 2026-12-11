@@ -77,8 +77,6 @@ scoreboard players set $8 dke.f1 8
 scoreboard players set $2 dke.f1 2
 scoreboard players set $4 dke.f1 4
 scoreboard objectives add dke.hzang dummy
-scoreboard objectives add dke.vjx dummy
-scoreboard objectives add dke.vjz dummy
 scoreboard players set $100 dke.f1 100
 scoreboard players set $700 dke.f1 700
 scoreboard players set $36000 dke.f1 36000
@@ -266,11 +264,6 @@ scoreboard players set $30 dke.p1s 30
 scoreboard players set $60 dke.p1s 60
 scoreboard players set $720 dke.p1s 720
 execute unless score $rq dke.raid matches 0.. run scoreboard players set $rq dke.raid 0
-# Ultimate v95: constantes de la animacion de la liberacion (p1s/free_fx). Ejecutor: global. Forzar: /reload
-scoreboard players set $6 dke.p1s 6
-scoreboard players set $8 dke.p1s 8
-scoreboard players set $15 dke.p1s 15
-scoreboard players set $18 dke.p1s 18
 scoreboard players set $6 dke.p1s 6
 scoreboard players set $200 dke.p1s 200
 scoreboard players set $360 dke.p1s 360
@@ -383,6 +376,7 @@ scoreboard players set $p2trn dke.compat 1
 
 # v195: GHASTMINE, DODGE (pasivo), ENDER FISSION
 scoreboard objectives add dke.gm dummy
+scoreboard objectives add dke.gmo dummy
 scoreboard objectives add dke.dg dummy
 scoreboard objectives add dke.fi dummy
 scoreboard players set $gta dke.gm 0
@@ -829,6 +823,9 @@ scoreboard players set $uedh dke.sq 0
 # DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
 scoreboard players set $p2ebt dke.compat 1
 scoreboard players set $uebt dke.sq 0
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+scoreboard players set $p2mgd dke.compat 1
+scoreboard players set $umgd dke.sq 0
 function dke:edh/k
 function dke:edh/tbl
 scoreboard players set $2 dke.fdk 2

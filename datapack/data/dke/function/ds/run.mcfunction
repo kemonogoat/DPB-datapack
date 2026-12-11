@@ -8,10 +8,8 @@ execute if score $ph dke.ds matches 1 if score $t dke.ds matches 40.. run functi
 execute if score $ph dke.ds matches 2 run function dke:ds/ph2
 execute if score $ph dke.ds matches 4 run function dke:ds/ph4
 execute if score $ph dke.ds matches 5 run function dke:ds/ph5
-# lineas y torres marcadas (cada 2 ticks)
 scoreboard players operation $m dke.ds = $t dke.ds
 scoreboard players operation $m dke.ds %= $2 dke.ds
-execute if score $ph dke.ds matches 2..5 if score $m dke.ds matches 0 run function dke:ds/draw
 # v148: lanzas (cada 5 s sobre cada jugador)
 scoreboard players add $sp dke.ds 1
 execute if score $sp dke.ds matches 100.. run function dke:ds/sp_wave

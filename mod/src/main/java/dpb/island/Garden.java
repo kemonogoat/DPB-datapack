@@ -87,18 +87,18 @@ public final class Garden {
 
     private static void start(ServerLevel end, Mode mode, boolean first, int level) {
         if (job != null) job.finishChunks(end);
-        if (mode == Mode.GREEN || mode == Mode.RESET) Job.lavaTop.clear();   // 1.0.5: rio de lava nuevo
+        IslandBreak.restore(end);   // 1.0.18
+        if (mode == Mode.GREEN || mode == Mode.RESET) { Job.lavaTop.clear(); Job.lavaPath.clear(); }   // 1.0.5: rio de lava nuevo
         job = new Job(mode, first, end.getRandom(), level);
         job.forceChunks(end, true);
         Scores.set(end.getServer(), "$st", OBJ, 1);
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
-        // 1.0.6: lava solo desde la Chaos Prison (barren); jardin y reset: ladrillo. 1.0.8: las grietas (DAMAGE) dejan el anillo como
-        // estaba (la raid antes de Chaos Prison: ladrillo; las grietas antes de Prime: lava)
-        if (mode == Mode.DAMAGE) ringLava = end.getBlockState(new BlockPos(Mth.floor(CenterSpike.RIM + 0.9), IslandLayout.CENTER_Y, 0)).is(DpbBlocks.PURPLE_LAVA.get());
-        else ringLava = mode == Mode.BARREN;
-        lavaRing(end);   // 1.0.2i (1.0.6: siempre, en todos los modos: el anillo junto a la fuente nunca queda vacio)
+        // 1.0.14: en la raid el anillo de la fuente no se rehace: se rompe oleada a oleada (breakRing, al acabar las grietas).
+        // Desde la Chaos Prison (barren) lleva sangre de dragon entero; jardin y reset: ladrillo.
+        ringLevel = mode == Mode.DAMAGE ? level : 0;
+        if (mode != Mode.DAMAGE) { ringLava = mode == Mode.BARREN; lavaRing(end); }
         if (mode == Mode.BARREN || (mode == Mode.DAMAGE && level >= 3)) {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
@@ -118,9 +118,10 @@ public final class Garden {
      * (RIM+1.8..RIM+3.6) se tapa con ladrillo de end stone.
      */
     static void lavaRing(ServerLevel l) {
+        if (ringLevel > 0) { breakRing(l, ringLevel); return; }
         int py = IslandLayout.CENTER_Y;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
-        BlockState top = ringLava ? DpbBlocks.PURPLE_LAVA.get().defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState();
+        BlockState top = ringLava ? DpbBlocks.DRAGON_BLOOD.get().defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState();
         BlockState air = Blocks.AIR.defaultBlockState();
         for (int dx = -12; dx <= 12; dx++) for (int dz = -12; dz <= 12; dz++) {
             double d = Math.sqrt(dx * dx + dz * dz);
@@ -141,6 +142,39 @@ public final class Garden {
                         l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
                 }
             }
+        }
+    }
+
+    /** 1.0.14: nivel de la raid (1..7) mientras el anillo de la fuente esta rompiendose; 0 = fuera de la raid. */
+    private static int ringLevel;
+
+    /**
+     * 1.0.14: raid: el anillo de la fuente se rompe en trozos cada vez mayores (ruido fijo por mundo, asi lo roto sigue roto) y
+     * siempre donde llega una grieta; cada hueco queda lleno de lava morada a ras del suelo, que cae hacia las grietas. Lo que
+     * aun no se ha roto no se toca ni se rehace. Forzar: /dpbhook island damage 1..7
+     */
+    private static void breakRing(ServerLevel l, int level) {
+        int py = IslandLayout.CENTER_Y;
+        SimplexNoise n = new SimplexNoise(new LegacyRandomSource(l.getSeed() ^ 0xD4A6EL));
+        Long2IntOpenHashMap cr = IslandData.get(l).cracks;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState lava = DpbBlocks.DRAGON_BLOOD.get().defaultBlockState();
+        for (int dx = -10; dx <= 10; dx++) for (int dz = -10; dz <= 10; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d <= CenterSpike.RIM || d > CenterSpike.RIM + 1.8) continue;
+            boolean open = 0.5 + 0.5 * n.getValue(dx / 4.0 + 90, dz / 4.0) < 0.1 + level * 0.115;
+            for (int ox = -1; ox <= 1 && !open; ox++) for (int oz = -1; oz <= 1 && !open; oz++)
+                open = cr.getOrDefault(BlockPos.asLong(dx + ox, 0, dz + oz), -1) >= 0;
+            if (!open || l.getBlockState(p.set(dx, py, dz)).is(DpbBlocks.DRAGON_BLOOD.get())) continue;
+            BlockState old = l.getBlockState(p);
+            if (old.is(Blocks.BEDROCK) || old.is(Blocks.END_PORTAL)) continue;
+            if (!old.isAir()) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, old), dx + .5, py + 1.1, dz + .5, 8, .3, .2, .3, 0);
+            for (int y = py + 3; y > py; y--) {
+                BlockState up = l.getBlockState(p.set(dx, y, dz));
+                if (!up.isAir() && !up.is(Blocks.BEDROCK)) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+            if (!l.getBlockState(p.set(dx, py - 1, dz)).is(Blocks.BEDROCK)) l.setBlock(p, Blocks.OBSIDIAN.defaultBlockState(), 2);
+            l.setBlock(p.set(dx, py, dz), lava, 3);
         }
     }
 
@@ -195,7 +229,7 @@ public final class Garden {
                 if (!l.hasChunk(x >> 4, z >> 4)) continue;
                 int top = Math.min(140, l.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1);
                 BlockState surf = l.getBlockState(p.set(x, top, z));
-                if (surf.is(DpbBlocks.PURPLE_LAVA.get()) || Job.isScar(surf) || Pillars.isPillarJunk(surf) || ArrivalPlatform.isStair(surf)
+                if (surf.is(DpbBlocks.DRAGON_BLOOD.get()) || Job.isScar(surf) || Pillars.isPillarJunk(surf) || ArrivalPlatform.isStair(surf)
                         || surf.is(Blocks.BEDROCK) || surf.is(Blocks.END_PORTAL)) continue;
                 int t = rel ? relief(d, x, z) : Integer.MIN_VALUE;
                 if (rel && t == Integer.MIN_VALUE) {
@@ -214,7 +248,7 @@ public final class Garden {
                 for (int ox = -1; ox <= 1; ox++) for (int oz = -1; oz <= 1; oz++) {
                     if (ox == 0 && oz == 0) continue;
                     BlockState ns = l.getBlockState(p.set(x + ox, l.getHeight(Heightmap.Types.WORLD_SURFACE, x + ox, z + oz) - 1, z + oz));
-                    if (ns.is(DpbBlocks.PURPLE_LAVA.get()) || Job.isScar(ns) || Pillars.isPillarJunk(ns)) continue;
+                    if (ns.is(DpbBlocks.DRAGON_BLOOD.get()) || Job.isScar(ns) || Pillars.isPillarJunk(ns)) continue;
                     int v = IslandLayout.groundY(l, x + ox, z + oz, g + 12);
                     if (v != Integer.MIN_VALUE && v > g - 12) nb[n++] = v;
                 }
@@ -322,7 +356,7 @@ public final class Garden {
 
     // ============================================================================================ trabajo por ticks
 
-    private static final class Job {
+    static final class Job {
         final Mode mode;
         final boolean first;
         final RandomSource rnd;
@@ -375,7 +409,7 @@ public final class Garden {
                     if (idx >= COLS.length) resetNext(l);
                     return false;
                 }
-                radius += effective() == Mode.DAMAGE ? 3f : fast ? 4f : 0.5f;
+                radius += effective() == Mode.DAMAGE ? 3f : fast ? 6f : 0.5f;
                 while (idx < COLS.length && DIST[idx] <= radius) column(l, idx++);
                 return false;
             }
@@ -445,7 +479,8 @@ public final class Garden {
             int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
             // bajo la escalera de llegada el jardin sigue: se baja por la escalera y el aire hasta el suelo
-            while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir())) p.setY(--top);
+            while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir()
+                    || !nearPillar(l, x, z) && (l.getBlockState(p).is(Blocks.OBSIDIAN) || l.getBlockState(p).is(Blocks.CRYING_OBSIDIAN)))) p.setY(--top);   // 1.0.18: bajo los trozos de torre tambien
             if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
             Palette pal = Palette.get();
             l.setBlock(p, pal.zoneAt(x, z, rnd).ground(), 2);
@@ -491,7 +526,7 @@ public final class Garden {
                 } else {
                     for (int y = g0 - CRACK_MAX_DEPTH; y <= g0; y++) {
                         BlockState c = l.getBlockState(p.setY(y));
-                        if (c.isAir() || c.is(DpbBlocks.PURPLE_LAVA.get()) || IslandLayout.isSoft(c) || isScar(c)) l.setBlock(p, stone, 2 | 16);
+                        if (c.isAir() || c.is(DpbBlocks.DRAGON_BLOOD.get()) || IslandLayout.isSoft(c) || isScar(c)) l.setBlock(p, stone, 2 | 16);
                     }
                 }
             }
@@ -520,7 +555,7 @@ public final class Garden {
                     continue;
                 }
                 if (Pillars.isPillarJunk(s) || s.is(Blocks.END_PORTAL) || s.is(Blocks.PURPUR_BLOCK)) { inGround = false; continue; }
-                if (pal.isGardenGround(s) || s.is(pal.stoneBrick.getBlock()) || s.is(DpbBlocks.PURPLE_LAVA.get())
+                if (pal.isGardenGround(s) || s.is(pal.stoneBrick.getBlock()) || s.is(DpbBlocks.DRAGON_BLOOD.get())
                         || ((s.is(Blocks.WATER) || s.is(Blocks.BLUE_STAINED_GLASS)) && y >= 45)) {
                     l.setBlock(p, stone, 2 | 16);
                     inGround = true;
@@ -558,7 +593,7 @@ public final class Garden {
             for (int y = t; y >= t - CRACK_MAX_DEPTH - 2; y--) {
                 BlockState c = l.getBlockState(p.setY(y));
                 if (c.is(Blocks.END_STONE)) continue;
-                if (c.isAir() || IslandLayout.isSoft(c) || isScar(c) || c.is(DpbBlocks.PURPLE_LAVA.get()) || c.is(Blocks.WATER)
+                if (c.isAir() || IslandLayout.isSoft(c) || isScar(c) || c.is(DpbBlocks.DRAGON_BLOOD.get()) || c.is(Blocks.WATER)
                         || c.is(Blocks.BLUE_STAINED_GLASS) || IslandLayout.isGround(c) || isPathBlock(c)) l.setBlock(p, stone, 2 | 16);
             }
             return true;
@@ -653,7 +688,7 @@ public final class Garden {
                     if (g != s) { l.setBlock(p, g, 2 | 16); changed = true; }
                     break;
                 }
-                if (Pillars.isPillarJunk(s) || s.is(Blocks.END_PORTAL) || s.is(Blocks.PURPUR_BLOCK) || s.is(DpbBlocks.PURPLE_LAVA.get())) return;
+                if (Pillars.isPillarJunk(s) || s.is(Blocks.END_PORTAL) || s.is(Blocks.PURPUR_BLOCK) || s.is(DpbBlocks.DRAGON_BLOOD.get())) return;
                 if (s.is(Blocks.END_STONE)) break;
                 if (pal.isGardenGround(s) || s.is(Blocks.BLUE_STAINED_GLASS)) {
                     BlockState g = s;
@@ -689,7 +724,9 @@ public final class Garden {
         /** 1.0.2g: grieta que se esta abriendo: columnas en orden desde la fuente (asi se ve avanzar) y su valor. */
         private final LongArrayList crackOrder = new LongArrayList();
         /** 1.0.5: altura de la superficie de lava de cada columna de grieta (baja del centro hacia fuera, sin escalones hacia arriba). */
-        private static final Long2IntOpenHashMap lavaTop = new Long2IntOpenHashMap();
+        static final Long2IntOpenHashMap lavaTop = new Long2IntOpenHashMap();
+        /** 1.0.15: grieta (0..8) de cada columna con Dragon Blood: la usan las llamaradas (CrackFlares). */
+        static final Long2IntOpenHashMap lavaPath = new Long2IntOpenHashMap();
         private Long2IntOpenHashMap crackWant;
         private int crackIdx;
         private RandomSource crackRnd;
@@ -706,6 +743,7 @@ public final class Garden {
                 int paths = Math.min(CRACK_PATHS, 2 + level);
                 if (crackPath >= paths) {
                     if (level >= 5) for (int k = 0; k < 4; k++) lavaIslands(l);   // 1.0.2j (1.0.5: 4 pasadas: la orilla se rebaja por capas)
+                    flow(l);
                     IslandData.get(l).setDirty();
                     return true;
                 }
@@ -732,7 +770,7 @@ public final class Garden {
          */
         private void lavaIslands(ServerLevel l) {
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), n = new BlockPos.MutableBlockPos();
-            BlockState lava = DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), air = Blocks.AIR.defaultBlockState();
+            BlockState lava = DpbBlocks.DRAGON_BLOOD.get().defaultBlockState(), air = Blocks.AIR.defaultBlockState();
             var spikes = Pillars.spikes(l);
             for (var en : cracks.long2IntEntrySet()) {
                 int g0 = en.getIntValue();
@@ -741,7 +779,7 @@ public final class Garden {
                 int bx = BlockPos.getX(col), bz = BlockPos.getZ(col);
                 if (!crackable(spikes, bx, bz)) continue;
                 int ly = lavaTop.getOrDefault(col, g0 - 1);   // 1.0.5: superficie del rio
-                boolean isLava = lavaTop.containsKey(col) && l.getBlockState(p.set(bx, ly, bz)).is(DpbBlocks.PURPLE_LAVA.get());
+                boolean isLava = lavaTop.containsKey(col) && l.getBlockState(p.set(bx, ly, bz)).is(DpbBlocks.DRAGON_BLOOD.get());
                 if (!isLava) {
                     // 1.0.5: columna de la grieta sin lava junto al rio: si tiene 2+ vecinas con lava pasa a ser lava a su altura;
                     // si no, se rebaja hasta la superficie de la lava (orilla de obsidiana): no quedan bloques sueltos dentro
@@ -750,7 +788,7 @@ public final class Garden {
                         long nc = BlockPos.asLong(bx + o[0], 0, bz + o[1]);
                         if (!lavaTop.containsKey(nc)) continue;
                         int nt = lavaTop.get(nc);
-                        if (!l.getBlockState(n.set(bx + o[0], nt, bz + o[1])).is(DpbBlocks.PURPLE_LAVA.get())) continue;
+                        if (!l.getBlockState(n.set(bx + o[0], nt, bz + o[1])).is(DpbBlocks.DRAGON_BLOOD.get())) continue;
                         around++;
                         top = Math.max(top, nt);
                     }
@@ -770,8 +808,24 @@ public final class Garden {
                 // nada encima de la lava
                 for (int y = ly + 1; y <= ly + 8; y++) {
                     BlockState c = l.getBlockState(p.set(bx, y, bz));
+                    // 1.0.15: la corriente que cae por los escalones del rio se respeta: antes se borraba aqui sin avisar a la
+                    // fuente de arriba y la lava quedaba cortada para siempre
+                    if (c.is(DpbBlocks.DRAGON_BLOOD.get())) continue;
                     if (c.isAir() || c.is(Blocks.END_PORTAL) || c.is(Blocks.BEDROCK) || ArrivalPlatform.isStair(c) || Pillars.isPillarJunk(c) && !isScar(c)) continue;
                     l.setBlock(p, air, 2 | 16);
+                }
+            }
+        }
+
+        /** 1.0.15: al acabar las grietas toda la sangre de dragon vuelve a calcular su corriente (cascadas continuas en las pendientes). */
+        private void flow(ServerLevel l) {
+            BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+            for (var en : lavaTop.long2IntEntrySet()) {
+                int bx = BlockPos.getX(en.getLongKey()), bz = BlockPos.getZ(en.getLongKey());
+                for (int y = en.getIntValue(); y > en.getIntValue() - CRACK_MAX_DEPTH; y--) {
+                    var fs = l.getFluidState(p.set(bx, y, bz));
+                    if (fs.isEmpty()) break;
+                    l.scheduleTick(p.immutable(), fs.getType(), 2 + rnd.nextInt(20));
                 }
             }
         }
@@ -980,13 +1034,14 @@ public final class Garden {
             }
             for (int y = floor + 1; y <= g0; y++) {
                 BlockState st = l.getBlockState(p.set(bx, y, bz));
-                if (!st.isAir() && !st.is(DpbBlocks.PURPLE_LAVA.get())) l.setBlock(p, air, 2);
+                if (!st.isAir() && !st.is(DpbBlocks.DRAGON_BLOOD.get())) l.setBlock(p, air, 2);
             }
             boolean lava = level >= 5 && depth >= 2;   // toda la grieta abierta (hondo 2+) se llena; la orilla no tiene hueco
             if (lava) {   // lava hasta la superficie del rio (1.0.5: lavaTop)
                 lavaTop.put(col, Math.max(floor + 1, top));
+                lavaPath.put(col, crackPath - 1);
                 for (int y = floor + 1; y <= Math.max(floor + 1, top); y++) {
-                    l.setBlock(p.set(bx, y, bz), DpbBlocks.PURPLE_LAVA.get().defaultBlockState(), 2);
+                    l.setBlock(p.set(bx, y, bz), DpbBlocks.DRAGON_BLOOD.get().defaultBlockState(), 2);
                     // 1.0.2i: si al lado hay una caida (aire o plantas), se cierra con piedra: la lava no queda colgando en el borde
                     for (int[] o : new int[][]{{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
                         BlockPos.MutableBlockPos n = new BlockPos.MutableBlockPos(bx + o[0], y, bz + o[1]);
@@ -995,14 +1050,14 @@ public final class Garden {
                         long ncol = BlockPos.asLong(bx + o[0], 0, bz + o[1]);
                         if (lavaTop.containsKey(ncol) || (crackWant != null && crackWant.containsKey(ncol) && (crackWant.get(ncol) >> 4) >= 2)) continue;
                         BlockState ns = l.getBlockState(n);
-                        if (ns.is(DpbBlocks.PURPLE_LAVA.get())) continue;
+                        if (ns.is(DpbBlocks.DRAGON_BLOOD.get())) continue;
                         if (ns.isAir() || IslandLayout.isSoft(ns) || !ns.isCollisionShapeFullBlock(l, n))
                             l.setBlock(n, (r.nextInt(3) == 0 ? Blocks.CRYING_OBSIDIAN : Blocks.OBSIDIAN).defaultBlockState(), 2);
                     }
                 }
             }
             BlockState fl = l.getBlockState(p.set(bx, floor, bz));
-            if (!fl.is(DpbBlocks.PURPLE_LAVA.get())) l.setBlock(p, lava ? Blocks.END_STONE.defaultBlockState() : scar(heat, r), 2);
+            if (!fl.is(DpbBlocks.DRAGON_BLOOD.get())) l.setBlock(p, lava ? Blocks.END_STONE.defaultBlockState() : scar(heat, r), 2);
             cracks.put(col, g0);
             if (rnd.nextInt(30) == 0) l.sendParticles(ParticleTypes.LARGE_SMOKE, bx + .5, g0 + .5, bz + .5, 3, .3, .3, .3, .02);
         }
@@ -1022,7 +1077,7 @@ public final class Garden {
                 if (!seen.add(p.asLong()) || Math.abs(p.getX() - bx) > 10 || Math.abs(p.getZ() - bz) > 10 || p.getY() > g0 + 30 || p.getY() < g0 - 1) continue;
                 BlockState st = l.getBlockState(p);
                 if (st.isAir() || st.is(Blocks.END_STONE) || pal.isGardenGround(st) || Pillars.isPillarJunk(st) || isScar(st)
-                        || st.is(Blocks.END_PORTAL) || st.is(Blocks.BEDROCK) || ArrivalPlatform.isStair(st) || st.is(DpbBlocks.PURPLE_LAVA.get())
+                        || st.is(Blocks.END_PORTAL) || st.is(Blocks.BEDROCK) || ArrivalPlatform.isStair(st) || st.is(DpbBlocks.DRAGON_BLOOD.get())
                         || st.is(Blocks.WATER) || st.is(Blocks.BLUE_STAINED_GLASS)) continue;
                 if (p.getY() <= g0 && !(st.is(net.minecraft.tags.BlockTags.LOGS) || st.is(net.minecraft.tags.BlockTags.LEAVES))) continue;
                 l.setBlock(p, Blocks.AIR.defaultBlockState(), 2 | 16);

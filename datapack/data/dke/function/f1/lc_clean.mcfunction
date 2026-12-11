@@ -2,3 +2,4 @@
 kill @e[type=minecraft:end_crystal,tag=dke.f1lc]
 kill @e[type=minecraft:marker,tag=dke.f1lr]
 kill @e[type=minecraft:marker,tag=dke.f1lq]
+kill @e[type=minecraft:marker,tag=dke.f1le]

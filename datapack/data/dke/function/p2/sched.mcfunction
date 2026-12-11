@@ -99,6 +99,8 @@ execute if score $fka dke.fdk matches 1.. run scoreboard players set $busy dke.s
 execute if score $eha dke.edh matches 1.. run scoreboard players set $busy dke.sq 1
 # DPB mod 1.0: ENDERBITE (id 37, interruptor $p2ebt dke.compat, usado $uebt dke.sq; lo hace el mod, el dragon lleva tag dke.ebt mientras dura) / ejecutor: global / forzar: /function dke:force/enderbite
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.ebt,limit=1] run scoreboard players set $busy dke.sq 1
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+execute if entity @e[type=minecraft:ender_dragon,tag=dke.mgd,limit=1] run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $busy dke.sq 1
 execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3..4,trueEnding_bosstime=900..1999},limit=1] run scoreboard players set $dvb dke.sq 0
@@ -184,6 +186,8 @@ scoreboard players operation $un dke.sq += $ufdk dke.sq
 scoreboard players operation $un dke.sq += $uedh dke.sq
 scoreboard players operation $un dke.sq += $ufedh dke.sq
 scoreboard players operation $un dke.sq += $uebt dke.sq
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+scoreboard players operation $un dke.sq += $umgd dke.sq
 scoreboard players operation $un dke.sq += $usk dke.sq
 scoreboard players operation $un dke.sq += $umb dke.sq
 scoreboard players operation $un dke.sq += $ura dke.sq
@@ -238,6 +242,8 @@ execute if score $p2fdk dke.compat matches 1 run scoreboard players add $ntot dk
 execute if score $p2edh dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2fedh dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2ebt dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+execute if score $p2mgd dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2sk dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2mb dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
 execute if score $p2ra dke.compat matches 1 run scoreboard players add $ntot dke.sq 1
@@ -272,6 +278,8 @@ scoreboard players operation $pu dke.sq += $ufdk dke.sq
 scoreboard players operation $pu dke.sq += $uedh dke.sq
 scoreboard players operation $pu dke.sq += $ufedh dke.sq
 scoreboard players operation $pu dke.sq += $uebt dke.sq
+# DPB mod 1.0.16: MEGADIVE (id 38, interruptor $p2mgd dke.compat, usado $umgd dke.sq; lo hace el mod, el dragon lleva tag dke.mgd mientras dura) / ejecutor: global / forzar: /function dke:force/megadive
+scoreboard players operation $pu dke.sq += $umgd dke.sq
 scoreboard players operation $pu dke.sq += $usk dke.sq
 scoreboard players operation $pu dke.sq += $umb dke.sq
 scoreboard players operation $pu dke.sq += $ura dke.sq

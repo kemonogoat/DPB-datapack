@@ -27,7 +27,7 @@ public final class MusicLoops {
 
     /** Bucle continuo sin atenuacion; con fade baja el volumen hasta pararse. */
     private static final class Loop extends AbstractTickableSoundInstance {
-        private final float base;
+        private final float base, basePitch;
         private int fade, fadeLeft;
 
         Loop(ResourceLocation id, SoundSource src, float vol, float pitch) {
@@ -35,6 +35,7 @@ public final class MusicLoops {
             base = vol;
             volume = vol;
             this.pitch = pitch;
+            basePitch = pitch;
             looping = true;
             relative = true;
             attenuation = Attenuation.NONE;
@@ -54,11 +55,44 @@ public final class MusicLoops {
         if (!id.getNamespace().equals("dke") || !LOOPS.contains(id.getPath())) return false;
         var sm = Minecraft.getInstance().getSoundManager();
         Loop cur = PLAYING.get(id);
-        if (cur != null && cur.fade == 0 && sm.isActive(cur)) return true;   // ya suena en bucle
+        if (cur != null && cur.fade == 0 && sm.isActive(cur)) return true;   // ya suena en bucle (1.0.14: un stopsound la quita de PLAYING)
         Loop s = new Loop(id, src, vol, pitch);
         PLAYING.put(id, s);
         sm.play(s);
         return true;
+    }
+
+    public static void init() {
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MusicLoops::onTick);
+    }
+
+    /**
+     * 1.0.14: llega un stopsound (id o src null = todos). El motor sigue dando por activo un tema parado hasta el tick siguiente:
+     * si en el mismo tick llegaba su playsound se ignoraba y la musica se quedaba cortada (entrada a Prime). Se olvida ya aqui.
+     */
+    public static void stopped(ResourceLocation id, SoundSource src) {
+        PLAYING.values().removeIf(s -> (id == null || s.getLocation().equals(id)) && (src == null || s.getSource() == src));
+    }
+
+    private static int check;
+
+    /**
+     * 1.0.14: un tiron largo (al aparecer Prime) vacia el stream y Minecraft suelta el canal: el tema quedaba mudo hasta el
+     * siguiente relanzamiento (minutos). Cada segundo se vuelve a abrir el que deberia sonar y no suena.
+     */
+    private static void onTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post e) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null) { PLAYING.clear(); return; }
+        if (mc.isPaused() || ++check % 20 != 0 || PLAYING.isEmpty()) return;
+        var sm = mc.getSoundManager();
+        PLAYING.values().removeIf(s -> s.isStopped() || (s.fade > 0 && !sm.isActive(s)));
+        for (var en : PLAYING.entrySet()) {
+            Loop s = en.getValue();
+            if (sm.isActive(s)) continue;
+            Loop again = new Loop(en.getKey(), s.getSource(), s.base, s.basePitch);
+            en.setValue(again);
+            sm.play(again);
+        }
     }
 
     /** Apaga el tema "path" (dke) bajando el volumen en "ticks" ticks. */

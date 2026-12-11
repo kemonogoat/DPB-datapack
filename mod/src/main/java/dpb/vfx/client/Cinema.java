@@ -69,7 +69,17 @@ public final class Cinema {
      * acercandose poco a poco y algo por debajo; los ultimos O_OUT ticks vuelve a los ojos del jugador.
      */
     /** 1.0.2h: como orbit pero con una posicion de respaldo si el cliente aun no tiene la entidad (jugadores lejos). */
+    /** 1.0.18: muerte del dragon: sin entrar ni volver (corta), a la altura del dragon y girando a su alrededor. */
+    private static boolean oCut;
+
+    /** DPB mod 1.0.18: camara de muerte: desde el primer frame junto al dragon; acaba con la pantalla ya en blanco. */
+    static void orbitCut(int ent, int life, Vec3 at) {
+        orbit(ent, life, at);
+        oCut = true;
+    }
+
     static void orbit(int ent, int life, Vec3 at) {
+        oCut = false;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         Entity en = mc.level == null ? null : mc.level.getEntity(ent);
@@ -80,6 +90,7 @@ public final class Cinema {
     }
 
     static void orbit(int ent, int life) {
+        oCut = false;
         Minecraft mc = Minecraft.getInstance();
         Entity en = mc.level == null ? null : mc.level.getEntity(ent);
         if (en == null || mc.player == null) return;
@@ -99,6 +110,14 @@ public final class Cinema {
         if (en != null) oLast = en.getPosition(pt).add(0, 2.5, 0);
         float u = t / oLife;
         double a = oA0 + 2.6 * smooth(u) - 1.3, r = 34 - 12 * u, h = -3 + 9 * Math.sin(u * Math.PI);
+        if (oCut) {   // 1.0.18: vuelta constante desde el primer frame, a la altura del dragon (algo por encima al final)
+            a = oA0 + 4.2 * u; r = 30 - 8 * u; h = 1 + 5 * u;
+            Vec3 cut = oLast.add(Math.cos(a) * r, h, Math.sin(a) * r), dc = oLast.subtract(cut);
+            e.setYaw(yawTo(dc));
+            e.setPitch(pitchTo(dc));
+            oPos = cut;
+            return true;
+        }
         Vec3 cin = oLast.add(Math.cos(a) * r, h, Math.sin(a) * r);
         Vec3 pos;
         if (t < O_IN) pos = eye.lerp(cin, smooth(t / O_IN));

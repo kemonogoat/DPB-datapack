@@ -86,7 +86,7 @@ public final class DpbCommand {
                 .then(Commands.literal("blackhole").executes(c -> {
                     var en = c.getSource().getEntity();
                     if (en == null) return 0;
-                    dpb.ai.dragon.BlackHole.tick(c.getSource().getLevel(), c.getSource().getPosition(), dpb.core.Scores.get(en, "tornado_t", 1));
+                    dpb.ai.dragon.BlackHole.tick(c.getSource().getLevel(), en, dpb.core.Scores.get(en, "tornado_t", 1));
                     return 1;
                 }))
                 // DPB mod 1.0.6: /dpbhook tempblock <pos> <bloque> <ticks> | clear (magma/lava temporal de ruedas y discos)
@@ -120,6 +120,16 @@ public final class DpbCommand {
                         }))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
+                // DPB mod 1.0.17: /dpbhook deathstrike warn|fire|step|clear: rutas de los 2 lasers (dpb.ai.dragon.DeathRoutes);
+                // step: la posicion es el origen del haz; devuelve 0 al acabar la ruta
+                .then(Commands.literal("deathstrike")
+                        .then(Commands.literal("warn").executes(c -> dpb.ai.dragon.DeathRoutes.warn(end(c))))
+                        .then(Commands.literal("fire").executes(c -> dpb.ai.dragon.DeathRoutes.fire(end(c))))
+                        .then(Commands.literal("step").executes(c -> dpb.ai.dragon.DeathRoutes.step(end(c), c.getSource().getPosition())))
+                        .then(Commands.literal("clear").executes(c -> dpb.ai.dragon.DeathRoutes.clear(end(c)))))
+                // DPB mod 1.0.16: /dpbhook megadive: MEGADIVE (id 38, dpb.ai.dragon.MegaDive); ejecutor: dragon
+                .then(Commands.literal("megadive").executes(c ->
+                        c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.MegaDive.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {
                     if (!(c.getSource().getEntity() instanceof EnderDragon dragon)) return 0;
                     FinalRoar.begin(dragon);

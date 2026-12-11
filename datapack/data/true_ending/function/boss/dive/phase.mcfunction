@@ -8,9 +8,10 @@ execute if score @s trueEnding_bosstime matches 961 run tag @s add trueEnding_in
 
 
 
-execute if score @s trueEnding_bosstime matches 1001..1010 run tp @s ~ ~.5 ~
-execute if score @s trueEnding_bosstime matches 1011..1020 run tp @s ~ ~1 ~
-execute if score @s trueEnding_bosstime matches 1021..1030 run tp @s ~ ~.5 ~
+# DPB mod 1.0.16: antes de cada picado gana mas del doble de altura (44 bloques en vez de 20) / ejecutor: dragon / forzar: /function dke:force/dive_combo
+execute if score @s trueEnding_bosstime matches 1001..1010 run tp @s ~ ~1.2 ~
+execute if score @s trueEnding_bosstime matches 1011..1020 run tp @s ~ ~2 ~
+execute if score @s trueEnding_bosstime matches 1021..1030 run tp @s ~ ~1.2 ~
 
 
 execute if entity @s[tag=trueEnding_inattack_doubledive] if score @s trueEnding_bosstime matches 960..1080 positioned 0 90 0 as @n[type=marker,tag=trueEnding_pivot] at @s positioned over motion_blocking positioned ~ ~-6 ~ run function true_ending:boss/dive/circle_ring_warn

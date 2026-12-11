@@ -8,6 +8,6 @@ execute store result score $lcy dke.f1 run data get entity @e[type=minecraft:mar
 execute store result storage dke:f1 lc.y float 0.1 run scoreboard players get $lcy dke.f1
 execute store result storage dke:f1 lc.p float 0.1 run scoreboard players get $lcp dke.f1
 execute as @e[type=minecraft:marker,tag=dke.f1lr,limit=1] run function dke:f1/lc_rot with storage dke:f1 lc
-# laser (copia del de TRU.E sin particulas en el impacto)
-execute as @e[type=minecraft:marker,tag=dke.f1lr,limit=1] at @s rotated as @s positioned ^ ^ ^1.5 run function dke:f1/lc_ray
-execute at @e[type=minecraft:end_crystal,tag=dke.f1lc,limit=1] run particle minecraft:dust{color:[1.0,0.075,0.973],scale:1.5} ~ ~ ~ 0.5 0.5 0.5 0 3 force @a[distance=..128]
+# DPB mod 1.0.17: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo); al salir de la isla se desvanece y el ataque acaba (no sigue subiendo hacia el cielo)
+execute as @e[type=minecraft:marker,tag=dke.f1lr,limit=1] at @s rotated as @s positioned ^ ^ ^1.5 run function dke:f1/lc_beam
+execute if score $lcx dke.f1 matches 14.. run scoreboard players set $tt dke.f1 120

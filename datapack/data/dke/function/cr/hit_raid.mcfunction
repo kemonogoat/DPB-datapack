@@ -43,5 +43,17 @@ team join dke_cr_spark @e[tag=dke.cr.nsh,scores={dke.crv=9}]
 team join dke_cr_mine @e[tag=dke.cr.nsh,scores={dke.crv=10}]
 team join dke_cr_sound @e[tag=dke.cr.nsh,scores={dke.crv=2}]
 data modify entity @e[tag=dke.cr.nsh,scores={dke.crv=2},limit=1] Invulnerable set value 0b
+# DPB mod 1.0.19: nombre flotante "V<variante> <NOMBRE>" encima de cada mob de la raid (numeracion de dke.crv) / ejecutor: cristal golpeado / forzar: /function dke:force/crystal_raid_mob_v {v:N}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=0},limit=1] {CustomName:'{"text":"V0 FIRE BLAZE","color":"gold","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=1},limit=1] {CustomName:'{"text":"V1 ICE BREEZE","color":"aqua","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=2},limit=1] {CustomName:'{"text":"V2 SOUND SHULKER","color":"dark_aqua","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=3},limit=1] {CustomName:'{"text":"V3 BLAST","color":"gold","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=4},limit=1] {CustomName:'{"text":"V4 SONIC","color":"aqua","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=5},limit=1] {CustomName:'{"text":"V5 BREEZE GUARDIAN","color":"white","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=6},limit=1] {CustomName:'{"text":"V6 BLAZE FANG","color":"red","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=7},limit=1] {CustomName:'{"text":"V7 LIFE STEAL","color":"dark_red","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=8},limit=1] {CustomName:'{"text":"V8 NECROBREEZE","color":"dark_purple","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=9},limit=1] {CustomName:'{"text":"V9 SPARK BREEZE","color":"dark_gray","bold":true}',CustomNameVisible:1b}
+data merge entity @e[tag=dke.cr.nsh,scores={dke.crv=10},limit=1] {CustomName:'{"text":"V10 MINES BLAZE","color":"light_purple","bold":true}',CustomNameVisible:1b}
 tag @e[tag=dke.cr.nsh] remove dke.cr.nsh
 kill @e[type=minecraft:item_display,tag=dke.cr.s,scores={dke.crk=0}]
