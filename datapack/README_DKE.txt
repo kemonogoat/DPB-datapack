@@ -5,7 +5,7 @@ LOG DE CAMBIOS (ultimos 5)
 - Final Roar: la isla se rompe poco a poco con fracturas secas (sin Dragon Blood) y crateres, cada vez mas; trozos de suelo saltan. Al acabar el suelo vuelve entero.
 - Muerte: la camara gira junto al dragon desde el primer frame; con la pantalla en blanco el jugador pasa al suelo mirando al cielo.
 - Al empezar la muerte la isla se regenera y las torres revientan desde el centro: inclinadas (Pisa), partidas con la punta en el suelo o hechas pedazos, con trozos flotando hacia fuera.
-  SIN PROBAR EN EL JUEGO. Probar: /dpb skip roar y matar al dragon; /dpbhook island wreck
+  Probado en cliente de prueba. Forzar: /dpb skip roar y matar al dragon; /dpbhook island wreck
 
 [DPB mod 1.0.17]
 - DEATHSTRIKE: antes de cada pasada se dibuja en el suelo y el relieve la ruta completa; las rutas son simetricas y al azar (8 patrones), nunca tocan las torres, el laser va algo mas lento y borra la marca al pasar.

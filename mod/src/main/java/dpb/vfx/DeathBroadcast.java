@@ -48,7 +48,6 @@ public final class DeathBroadcast {
             // revientan / ejecutor: servidor / forzar: matar al dragon (/dpb skip roar y golpearlo)
             if (!d.getTags().contains("trueEnding_mirrordragon")) {
                 dpb.island.Garden.startFast(end);
-                dpb.island.Garden.healStart();
                 dpb.island.Pillars.wreckAll(end);
             }
             groundAt = end.getGameTime() + 204;   // 1.0.18: con la pantalla ya blanca, al suelo mirando al cielo
