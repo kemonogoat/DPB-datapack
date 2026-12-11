@@ -1,5 +1,14 @@
-Dragon Prime Battle - DPB mod 1.0.13 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.14 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.14]
+- VIRTUE-V sin amagos: la figura no se teletransporta y el beacon sale recto hacia el jugador, con su pilar de luz.
+- VIRTUE-H: la mitad de las veces la figura sale mas alta y apunta 4 bloques por detras del jugador.
+- Eliminado el ataque de torre t18 (5 puntos sculk que seguian al jugador): aun salia en la primera ronda.
+- Musica: ya no se queda muda si se para y relanza en el mismo tick, y si un tiron la corta vuelve sola en 1 s.
+- Invocacion de Prime sin terremoto ni grietas.
+- Raid: el anillo de la fuente no se rehace; se rompe oleada a oleada y se llena de lava morada.
+  Probar: /function dke:force/virtue_v, /function dke:force/virtue_h, /dpb skip monologue y /dpb skip wave
 
 [DPB mod 1.0.13]
 - Intro: la onda expansiva suelta un impacto hacia abajo: chorros y fragmentos de luz que caen y estallan contra el suelo, y 3 anillos de choque que bajan (solo visual, sin dano).
@@ -27,11 +36,4 @@ LOG DE CAMBIOS (ultimos 5)
 - La luz bajo el huevo sale con el huevo y ya no es una V: resplandor magenta con haces suaves y rayos que parpadean.
 - Las 2 esferas caen casi 2 s mas tarde y sin estela.
 - NUEVO techo de cristal: al explotar el huevo en el cielo se agrieta, se rompe y los trozos caen girando y se hacen anicos en el suelo (solo visual).
-  Probar: /function dke:force/summon_intro
-
-[DPB mod 1.0.9]
-- Intro de la invocacion: 2 dragones de luz, uno a cada lado, brotan del suelo, se forman y vuelan al centro (sustituyen a la espiral de particulas; misma duracion).
-- El huevo levita sobre una V magenta con rayos de luz; 2 esferas caen en espiral, lo orbitan y de ellas nacen las alas.
-- Alas nuevas de plumas dibujadas por fotogramas: climax con venas magenta, bordes cian y amarillo y haces de luz; gran aletazo al subir.
-- Onda de la explosion con mas colores y sonidos vanilla por capas en toda la intro (si/snd).
   Probar: /function dke:force/summon_intro

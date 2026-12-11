@@ -63,7 +63,7 @@ public final class DragonPrimeBattle {
         dpb.block.DpbFluids.FLUIDS.register(modBus);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
 
     // ============================================================================================ comandos y red

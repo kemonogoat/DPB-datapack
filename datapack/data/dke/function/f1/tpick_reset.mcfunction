@@ -14,8 +14,7 @@ scoreboard players set $qu14 dke.f1 0
 scoreboard players set $qu15 dke.f1 0
 scoreboard players set $qu16 dke.f1 0
 scoreboard players set $qu17 dke.f1 0
-# DPB mod 1.0.8: t18 (5 puntos sculk que siguen al jugador) quitado: siempre "usado". Queda t15 (solo marca el suelo)
-scoreboard players set $qu18 dke.f1 1
+# DPB mod 1.0.14: t18 (5 puntos sculk que seguian al jugador) eliminado del todo / ejecutor: global / forzar: automatico (torres)
 scoreboard players set $qu19 dke.f1 0
 scoreboard players set $qu20 dke.f1 0
 scoreboard players set $qu21 dke.f1 0

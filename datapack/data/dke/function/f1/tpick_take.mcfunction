@@ -15,7 +15,6 @@ execute if score $qr dke.f1 matches 14 run scoreboard players set $qu14 dke.f1 1
 execute if score $qr dke.f1 matches 15 run scoreboard players set $qu15 dke.f1 1
 execute if score $qr dke.f1 matches 16 run scoreboard players set $qu16 dke.f1 1
 execute if score $qr dke.f1 matches 17 run scoreboard players set $qu17 dke.f1 1
-execute if score $qr dke.f1 matches 18 run scoreboard players set $qu18 dke.f1 1
 execute if score $qr dke.f1 matches 19 run scoreboard players set $qu19 dke.f1 1
 execute if score $qr dke.f1 matches 20 run scoreboard players set $qu20 dke.f1 1
 execute if score $qr dke.f1 matches 21 run scoreboard players set $qu21 dke.f1 1

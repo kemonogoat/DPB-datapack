@@ -22,6 +22,7 @@
     "client.DragonRendererMixin",
     "client.LoopMusicMixin",
     "client.SoundChannelsMixin",
+    "client.StopMusicMixin",
     "client.WaterColorMixin"
   ],
   "injectors": { "defaultRequire": 1 }

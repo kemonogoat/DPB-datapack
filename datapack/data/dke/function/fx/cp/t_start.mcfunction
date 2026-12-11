@@ -5,7 +5,6 @@ execute if score $ta dke.f1 matches 7 run function dke:fx/cp/sonic
 execute if score $ta dke.f1 matches 15 run function dke:fx/cp/sonic
 execute if score $ta dke.f1 matches 16 run function dke:fx/cp/sonic
 execute if score $ta dke.f1 matches 17 run function dke:fx/cp/sonic
-execute if score $ta dke.f1 matches 18 run function dke:fx/cp/sonic
 execute if score $ta dke.f1 matches 12 run function dke:fx/cp/grav
 execute if score $ta dke.f1 matches 13 run function dke:fx/cp/portal
 execute if score $ta dke.f1 matches 14 run function dke:fx/cp/fiery

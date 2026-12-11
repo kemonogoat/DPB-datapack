@@ -15,7 +15,6 @@ execute unless score $qu14 dke.f1 matches 1.. unless score $ql dke.f1 matches 14
 execute unless score $qu15 dke.f1 matches 1.. unless score $ql dke.f1 matches 15 run scoreboard players add $qn dke.f1 1
 execute unless score $qu16 dke.f1 matches 1.. unless score $ql dke.f1 matches 16 run scoreboard players add $qn dke.f1 1
 execute unless score $qu17 dke.f1 matches 1.. unless score $ql dke.f1 matches 17 if score $p1s dke.compat matches 1..3 run scoreboard players add $qn dke.f1 1
-execute unless score $qu18 dke.f1 matches 1.. unless score $ql dke.f1 matches 18 run scoreboard players add $qn dke.f1 1
 execute unless score $qu19 dke.f1 matches 1.. unless score $ql dke.f1 matches 19 run scoreboard players add $qn dke.f1 1
 execute unless score $qu20 dke.f1 matches 1.. unless score $ql dke.f1 matches 20 run scoreboard players add $qn dke.f1 1
 execute unless score $qu21 dke.f1 matches 1.. unless score $ql dke.f1 matches 21 unless score $p1s dke.compat matches 1..3 run scoreboard players add $qn dke.f1 1

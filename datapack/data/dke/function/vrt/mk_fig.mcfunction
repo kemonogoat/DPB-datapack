@@ -7,11 +7,18 @@ execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result entity
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] at @s rotated ~ 0 run tp @s ^ ^ ^12
 scoreboard players set $c100 dke.vrt 100
 execute store result score $h dke.vrt run random value 3..9
+# DPB mod 1.0.14: diagonal variable: la mitad de las veces como siempre ($dg 0) y la otra mitad ($dg 1) la figura sale mas alta
+# (9-12 bloques) y apunta 4 bloques por detras del jugador, por si retrocede / ejecutor: global / forzar: /function dke:force/virtue_h
+execute store result score $dg dke.vrt run random value 0..1
+execute if score $dg dke.vrt matches 1 store result score $h dke.vrt run random value 9..12
 scoreboard players operation $h dke.vrt *= $c100 dke.vrt
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result score $py dke.vrt run data get entity @s Pos[1] 100
 scoreboard players operation $py dke.vrt += $h dke.vrt
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result entity @s Pos[1] double 0.01 run scoreboard players get $py dke.vrt
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] at @s facing entity @a[tag=dke.vrt.t,limit=1] eyes run tp @s ~ ~ ~ ~ ~
+execute if score $dg dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] at @s rotated ~ 0 positioned as @a[tag=dke.vrt.t,limit=1] run summon minecraft:marker ^ ^1.6 ^4 {Tags:["dke.vrt.aim"]}
+execute if score $dg dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] at @s facing entity @e[type=minecraft:marker,tag=dke.vrt.aim,limit=1] feet run tp @s ~ ~ ~ ~ ~
+kill @e[type=minecraft:marker,tag=dke.vrt.aim]
 # sonido de carga del sonic boom del warden, a la vez que aparece la figura
 # v88: la direccion del laser se redondea a multiplos de 45 grados (solo recto o diagonal). $y = yaw redondeado; $vq = plano de la onda (perpendicular al laser, modulo 180)
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result score $y dke.vrt run data get entity @s Rotation[0] 1

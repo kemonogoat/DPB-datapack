@@ -94,11 +94,10 @@ public final class Garden {
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
-        // 1.0.6: lava solo desde la Chaos Prison (barren); jardin y reset: ladrillo. 1.0.8: las grietas (DAMAGE) dejan el anillo como
-        // estaba (la raid antes de Chaos Prison: ladrillo; las grietas antes de Prime: lava)
-        if (mode == Mode.DAMAGE) ringLava = end.getBlockState(new BlockPos(Mth.floor(CenterSpike.RIM + 0.9), IslandLayout.CENTER_Y, 0)).is(DpbBlocks.PURPLE_LAVA.get());
-        else ringLava = mode == Mode.BARREN;
-        lavaRing(end);   // 1.0.2i (1.0.6: siempre, en todos los modos: el anillo junto a la fuente nunca queda vacio)
+        // 1.0.14: en la raid el anillo de la fuente no se rehace: se rompe oleada a oleada (breakRing, al acabar las grietas).
+        // Desde la Chaos Prison (barren) lleva sangre de dragon entero; jardin y reset: ladrillo.
+        ringLevel = mode == Mode.DAMAGE ? level : 0;
+        if (mode != Mode.DAMAGE) { ringLava = mode == Mode.BARREN; lavaRing(end); }
         if (mode == Mode.BARREN || (mode == Mode.DAMAGE && level >= 3)) {
             float vol = mode == Mode.BARREN ? 1f : 0.35f + level * 0.08f;
             end.getServer().getPlayerList().getPlayers().stream().filter(p -> p.level() == end)
@@ -118,6 +117,7 @@ public final class Garden {
      * (RIM+1.8..RIM+3.6) se tapa con ladrillo de end stone.
      */
     static void lavaRing(ServerLevel l) {
+        if (ringLevel > 0) { breakRing(l, ringLevel); return; }
         int py = IslandLayout.CENTER_Y;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         BlockState top = ringLava ? DpbBlocks.PURPLE_LAVA.get().defaultBlockState() : Blocks.END_STONE_BRICKS.defaultBlockState();
@@ -141,6 +141,39 @@ public final class Garden {
                         l.setBlock(p, Blocks.END_STONE.defaultBlockState(), 2);
                 }
             }
+        }
+    }
+
+    /** 1.0.14: nivel de la raid (1..7) mientras el anillo de la fuente esta rompiendose; 0 = fuera de la raid. */
+    private static int ringLevel;
+
+    /**
+     * 1.0.14: raid: el anillo de la fuente se rompe en trozos cada vez mayores (ruido fijo por mundo, asi lo roto sigue roto) y
+     * siempre donde llega una grieta; cada hueco queda lleno de lava morada a ras del suelo, que cae hacia las grietas. Lo que
+     * aun no se ha roto no se toca ni se rehace. Forzar: /dpbhook island damage 1..7
+     */
+    private static void breakRing(ServerLevel l, int level) {
+        int py = IslandLayout.CENTER_Y;
+        SimplexNoise n = new SimplexNoise(new LegacyRandomSource(l.getSeed() ^ 0xD4A6EL));
+        Long2IntOpenHashMap cr = IslandData.get(l).cracks;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        BlockState lava = DpbBlocks.PURPLE_LAVA.get().defaultBlockState();
+        for (int dx = -10; dx <= 10; dx++) for (int dz = -10; dz <= 10; dz++) {
+            double d = Math.sqrt(dx * dx + dz * dz);
+            if (d <= CenterSpike.RIM || d > CenterSpike.RIM + 1.8) continue;
+            boolean open = 0.5 + 0.5 * n.getValue(dx / 4.0 + 90, dz / 4.0) < 0.1 + level * 0.115;
+            for (int ox = -1; ox <= 1 && !open; ox++) for (int oz = -1; oz <= 1 && !open; oz++)
+                open = cr.getOrDefault(BlockPos.asLong(dx + ox, 0, dz + oz), -1) >= 0;
+            if (!open || l.getBlockState(p.set(dx, py, dz)).is(DpbBlocks.PURPLE_LAVA.get())) continue;
+            BlockState old = l.getBlockState(p);
+            if (old.is(Blocks.BEDROCK) || old.is(Blocks.END_PORTAL)) continue;
+            if (!old.isAir()) l.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, old), dx + .5, py + 1.1, dz + .5, 8, .3, .2, .3, 0);
+            for (int y = py + 3; y > py; y--) {
+                BlockState up = l.getBlockState(p.set(dx, y, dz));
+                if (!up.isAir() && !up.is(Blocks.BEDROCK)) l.setBlock(p, Blocks.AIR.defaultBlockState(), 2);
+            }
+            if (!l.getBlockState(p.set(dx, py - 1, dz)).is(Blocks.BEDROCK)) l.setBlock(p, Blocks.OBSIDIAN.defaultBlockState(), 2);
+            l.setBlock(p.set(dx, py, dz), lava, 3);
         }
     }
 

@@ -59,7 +59,6 @@ scoreboard players set $qu14 dke.f1 0
 scoreboard players set $qu15 dke.f1 0
 scoreboard players set $qu16 dke.f1 0
 scoreboard players set $qu17 dke.f1 0
-scoreboard players set $qu18 dke.f1 0
 scoreboard players set $qu19 dke.f1 0
 scoreboard players set $qu20 dke.f1 0
 scoreboard players set $qu21 dke.f1 0
