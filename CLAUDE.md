@@ -81,10 +81,13 @@ Proyecto compartido: el usuario es Alined-henaid; el otro colaborador es Ender (
 - Música: volumen siempre 1 (más se salta la barra de Música); `predicate=dke:music_zone`, no `dragon_lair`; nunca `stopsound X` + `playsound X` en el mismo tick.
 
 ## Estado actual
-- **Versión: DPB mod 1.0.13** (Alined-henaid, 11-12-2026: intro de la invocación y aparición de los mobs de la raid, 1.0.9 a 1.0.13): rama `intro-invocacion`, PR #2 contra `dpb-mod` sin juntar, única release `dpb-mod-1.0.13`. Instalada en la instancia. La 1.0.13 está **sin probar en el juego**. `dpb-mod` sigue en la 1.0.8 de Ender. `pack.mcmeta` sigue en "Ultimate v235".
+- **Versión: DPB mod 1.0.19** (Alined-henaid, 11-12-2026): lista de 30 puntos de `message.txt` (1.0.14 a 1.0.19), rama `correcciones-1.0.14` sacada de `intro-invocacion` (PR #2 sin juntar). Instalada en la instancia. 1.0.17-1.0.19 probadas en un cliente de prueba, no por el usuario. `dpb-mod` sigue en la 1.0.8 de Ender.
+- Novedades a recordar: MEGADIVE (Prime id 38) y SUPER DIVE `sdv`; `t18` de torres borrado; Dragon Blood en las grietas de la raid; `BattleFx`/`Fx` (SCULKMARK, SCULKBEAM, PRISON), `DeathRoutes`/`RoutePayload` y `/dpbhook deathstrike` (rutas del DEATHSTRIKE dibujadas en el suelo); `island.IslandBreak` (grietas secas del Final Roar, `IslandData.broken`, se restaura al morir), `vfx.client.Debris` + `DebrisPayload` (trozos de bloque), `Pillars.wreckAll` nuevo (torres Pisa/partidas/en pedazos desde una explosión central; `/dpbhook island wreck`); `DeathBroadcast` regenera la isla, revienta torres y pone al jugador en el suelo mirando al cielo en la pantalla blanca; `Cinema.orbitCut` (deathcam sin subir). Blazes de la raid con nombre `V<crv> NOMBRE` (`cr/hit_raid`); BLAST vuelve a `comet`.
 - No consta qué partes de 1.0.x ha probado el usuario en el juego: preguntar antes de dar algo por bueno.
 
 ## Pendiente
+- Punto 26: shader de Shooting Star sobre toda la isla en el Final Roar, cuando el usuario tenga el mod.
+- Nombres "V" originales de los blazes: no aparecen en ningún sitio; se usan los del código (avisado).
 - Llevar el QTE a SOUL DRILL (`sd/stop` es el gancho para quitar el taladro antes de tiempo).
 - Sonido `dke:fx.ebl.parry` (bloqueo de espadas): falta el `.ogg` y el evento; luego usarlo en `ebl/parry_fx`.
 - Opcional: espada del castigo (`ebl/q_pen`) que crezca girando.
