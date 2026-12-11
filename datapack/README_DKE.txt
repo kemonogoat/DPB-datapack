@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.18 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.19 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.19]
+- Blazes de la raid con nombre flotante "V<n> NOMBRE" segun su variante (V0 FIRE BLAZE ... V10 MINES BLAZE; V2 SOUND SHULKER).
+- BLAST vuelve a su cometa VFX (bola de fuego, cola, humo y rayitas), sin el proyectil pixelado.
+  Probado en cliente de prueba. Forzar: /function dke:force/crystal_raid_mob_v {v:N}
 
 [DPB mod 1.0.18]
 - Final Roar: la isla se rompe poco a poco con fracturas secas (sin Dragon Blood) y crateres, cada vez mas; trozos de suelo saltan. Al acabar el suelo vuelve entero.
@@ -29,12 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Arreglado el corte de la lava en las pendientes de las grietas: cae en cascada sin huecos.
 - Llamaradas al azar en las grietas durante la raid: verticales, de una grieta a otra y a lo largo de la misma. Prenden 4 s.
   Probar: /dpb skip wave hasta la oleada 6 o 7; /give @s dpb:dragon_blood_bucket
-
-[DPB mod 1.0.14]
-- VIRTUE-V sin amagos: la figura no se teletransporta y el beacon sale recto hacia el jugador, con su pilar de luz.
-- VIRTUE-H: la mitad de las veces la figura sale mas alta y apunta 4 bloques por detras del jugador.
-- Eliminado el ataque de torre t18 (5 puntos sculk que seguian al jugador): aun salia en la primera ronda.
-- Musica: ya no se queda muda si se para y relanza en el mismo tick, y si un tiron la corta vuelve sola en 1 s.
-- Invocacion de Prime sin terremoto ni grietas.
-- Raid: el anillo de la fuente no se rehace; se rompe oleada a oleada y se llena de lava morada.
-  Probar: /function dke:force/virtue_v, /function dke:force/virtue_h, /dpb skip monologue y /dpb skip wave
