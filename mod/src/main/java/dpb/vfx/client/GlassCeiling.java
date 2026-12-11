@@ -24,7 +24,7 @@ import java.util.function.DoubleBinaryOperator;
  * <radio> 0 <vida>, desde si/boom). Las grietas se extienden desde el golpe, el techo se parte en trozos que caen girando
  * por la isla y al tocar el suelo se hacen anicos que rebotan y se apagan. Solo visual: ni dano ni bloques. Todo el
  * movimiento se calcula con el tiempo (sin estado por trozo). 1.0.11: mas grande, con menos trozos y mayores, y
- * bloom en los contornos. Forzar: /function dke:force/summon_intro
+ * bloom en los contornos. 1.0.12: efecto de cine 3D: cada contorno se separa en rojo y celeste, con hilo blanco donde coinciden. Forzar: /function dke:force/summon_intro
  */
 final class GlassCeiling {
     private GlassCeiling() {}
@@ -36,7 +36,7 @@ final class GlassCeiling {
     private static final List<Shard> SHARDS = new ArrayList<>();
     private static final float BREAK = 15;                // ticks de grietas antes de romperse
     private static final int[] TINT = {0xFFFFFF, 0xE4F4FF, 0x8CF4F0, 0xFF8CF6, 0xD8B4FF, 0xFFFFFF};
-    private static final int[] HALO = {0x8CE8FF, 0xF0A0FF, 0xB8A0FF};   // halo de los trozos blancos
+    private static final int RED = IntroRelics.RED, CYAN = IntroRelics.CYAN3;   // 1.0.12: cine 3D
     private static boolean on;
     private static Vec3 at;
     private static float radius;
@@ -139,12 +139,12 @@ final class GlassCeiling {
         MultiBufferSource.BufferSource bs = VfxBuffers.get();
         var type = ClientVfx.spriteType("glow", false, true);
         float pt = e.getPartialTick().getGameTimeDeltaPartialTick(false);
-        draw(bs.getBuffer(type), e.getPoseStack().last().pose(), e.getCamera().getPosition(), age + pt);
+        draw(bs.getBuffer(type), e.getPoseStack().last().pose(), e.getCamera().getPosition(), e.getCamera().getLeftVector(), age + pt);
         bs.endBatch(type);
         VfxBuffers.flush();
     }
 
-    static void draw(VertexConsumer g, Matrix4f m, Vec3 cp, float t) {
+    static void draw(VertexConsumer g, Matrix4f m, Vec3 cp, Vector3f left, float t) {
         Vec3 o = at.subtract(cp);
         float front = radius * 1.08f * sm(t / (BREAK - 1)), out = Mth.clamp((life - t) / 10f, 0, 1);
         // golpe: luz en el punto del choque y anillo que corre por el techo
@@ -159,7 +159,7 @@ final class GlassCeiling {
         for (int i = 0; i < SHARDS.size(); i++) {
             Shard s = SHARDS.get(i);
             float f = t - BREAK - s.delay;
-            if (f >= s.land) { if (s.solid) crumbs(g, m, o, s, i, f - s.land, out); continue; }
+            if (f >= s.land) { if (s.solid) crumbs(g, m, o, left, s, i, f - s.land, out); continue; }
             // el frente de grietas avanza mas por unas direcciones que por otras: borde roto, no un circulo
             float an = (float) Mth.atan2(s.c.z, s.c.x), reach = front * (0.72f + 0.16f * Mth.sin(an * 5 + 1) + 0.12f * Mth.sin(an * 11 + 2));
             if (f < 0 && (s.small || s.r > reach && t < BREAK)) continue;
@@ -185,8 +185,13 @@ final class GlassCeiling {
             float glint = f > 0 ? (float) Math.pow(Mth.clamp(0.5f + 0.5f * Mth.sin(ang * 2 + i * 1.7f), 0, 1), 10) * face : 0;
             float fresh = f > 0 ? 0 : 1 - sm((reach - s.r) / 26f);           // la grieta brilla al pasar
             float a = out * near * (f > 0 ? 1 : 1 - 0.75f * sm(s.r / radius * 1.25f - 0.25f));
-            tri(g, m, p, w, s.color, a * (f > 0 ? 0.2f + 0.65f * glint : 0.03f + 0.1f * rnd(i, 97) + 0.12f * fresh));
+            float fa = a * (f > 0 ? 0.2f + 0.65f * glint : 0.03f + 0.1f * rnd(i, 97) + 0.12f * fresh);
+            Vec3 fo = new Vec3(left).scale(d * 0.0045);      // caras: roja y celeste, casi blanco donde se juntan
+            tri(g, m, p.add(fo), w, RED, fa * 0.8f);
+            tri(g, m, p.subtract(fo), w, CYAN, fa * 0.8f);
             float lw = Math.max(0.07f, (float) d * 0.0026f), la = a * (f > 0 ? 0.6f + 0.4f * glint : 0.55f + 0.45f * fresh);
+            // separacion roja / celeste: tiron al romperse y luego fija segun la distancia
+            float sep = (float) d * (0.0045f + 0.008f * sm((t - BREAK + 3) / 3f) * (1 - sm((t - BREAK - 4) / 14f))) * (s.small ? 0.7f : 1);
             for (int j = 0; j < 3; j++) {
                 Vector3f x = w[j], y = w[(j + 1) % 3];
                 float k = 1;
@@ -194,14 +199,21 @@ final class GlassCeiling {
                     double ex = y.x - x.x, ez = y.z - x.z, rad = Math.abs(ex * s.c.x + ez * s.c.z) / Math.max(1e-3, Math.hypot(ex, ez) * s.r);
                     k = rad > 0.86 ? 2.6f : rnd(i * 3 + j, 98) < 0.45f ? 0.15f : 0.7f;
                 }
-                bloom(g, m, p.add(x.x, x.y, x.z), p.add(y.x, y.y, y.z), Math.max(f > 0 ? 1.1f : 1.6f, (float) d * 0.016f) * (s.small ? 0.5f : 1) * Math.min(1.4f, Math.max(0.6f, k)), s.color == 0xFFFFFF ? HALO[i % 3] : s.color, la * Math.min(1, k) * (f > 0 ? 0.6f : 0.4f));
-                Intro.ribbon(g, m, p.add(x.x, x.y, x.z), p.add(y.x, y.y, y.z), lw * Math.max(0.7f, k), j == 0 || k > 2 ? 0xFFFFFF : s.color, la * Math.min(1, k));
+                Vec3 va = p.add(x.x, x.y, x.z), vb = p.add(y.x, y.y, y.z);
+                float bw = Math.max(f > 0 ? 0.9f : 1.3f, (float) d * 0.013f) * (s.small ? 0.5f : 1) * Math.min(1.4f, Math.max(0.6f, k)), kk = Math.min(1, k);
+                for (int c = 0; c < 2; c++) {
+                    Vec3 of = new Vec3(left).scale((c == 0 ? 1 : -1) * sep);
+                    Vec3 ra = va.add(of), rb = vb.add(of);
+                    bloom(g, m, ra, rb, bw, c == 0 ? RED : CYAN, la * kk * (f > 0 ? 0.55f : 0.4f));
+                    Intro.ribbon(g, m, ra, rb, lw * 1.3f * Math.max(0.7f, k), c == 0 ? RED : CYAN, la * kk);
+                }
+                Intro.ribbon(g, m, va, vb, lw * 0.8f * Math.max(0.7f, k), 0xFFFFFF, la * kk * 0.9f);
             }
         }
     }
 
     /** Anicos del trozo i: saltan al romperse contra el suelo, rebotan una vez y se apagan. */
-    private static void crumbs(VertexConsumer g, Matrix4f m, Vec3 o, Shard s, int i, float f, float out) {
+    private static void crumbs(VertexConsumer g, Matrix4f m, Vec3 o, Vector3f left, Shard s, int i, float f, float out) {
         float end = 26 + 12 * rnd(i, 91);
         if (f >= end) return;
         Vec3 b = new Vec3(o.x + s.c.x + s.ox, o.y + s.ground - at.y, o.z + s.c.z + s.oz);
@@ -224,8 +236,13 @@ final class GlassCeiling {
             tri(g, m, p, w, j % 3 == 0 ? 0xFFFFFF : s.color, a * (0.35f + 0.35f * Mth.sin(f * 0.9f + id)));
             for (int k = 0; k < 3; k++) {
                 Vector3f x = w[k], z = w[(k + 1) % 3];
-                if (!s.small) bloom(g, m, p.add(x.x, x.y, x.z), p.add(z.x, z.y, z.z), 0.3f, s.color, a * 0.28f);
-                Intro.ribbon(g, m, p.add(x.x, x.y, x.z), p.add(z.x, z.y, z.z), 0.05f, 0xFFFFFF, a * 0.8f);
+                Vec3 va = p.add(x.x, x.y, x.z), vb = p.add(z.x, z.y, z.z);
+                for (int c = 0; c < 2; c++) {
+                    Vec3 of = new Vec3(left).scale((c == 0 ? 1 : -1) * Math.max(0.05, d * 0.004));
+                    if (!s.small) bloom(g, m, va.add(of), vb.add(of), 0.3f, c == 0 ? RED : CYAN, a * 0.28f);
+                    Intro.ribbon(g, m, va.add(of), vb.add(of), 0.08f, c == 0 ? RED : CYAN, a * 0.8f);
+                }
+                Intro.ribbon(g, m, va, vb, 0.05f, 0xFFFFFF, a * 0.7f);
             }
         }
     }

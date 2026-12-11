@@ -1,5 +1,12 @@
-Dragon Prime Battle - DPB mod 1.0.11 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.12 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.12]
+- Intro: los rayos de luz del suelo son rectangulos del mismo ancho de abajo a arriba (antes se estrechaban y parecian rotos).
+- NUEVO: las 2 llaves (naranja y celeste) y un cofre de ender aparecen junto al huevo, suben con el y desaparecen en la explosion que rompe el techo.
+- NUEVO efecto de cine 3D (rojo, celeste y blanco) en el huevo, las alas, las llaves y el cofre al subir, y en las grietas y trozos del techo de cristal.
+- Raid: la chispa del pincho, el rayo que cae y el impacto al aparecer cada mob los dibuja el mod, sin particulas vanilla.
+  Probar: /function dke:force/summon_intro y /function dke:force/wave_skip
 
 [DPB mod 1.0.11]
 - Intro: los dragones de luz salen a los lados del pincho central, centrados en el (antes, de cerca, salian mas al fondo).
@@ -28,11 +35,3 @@ LOG DE CAMBIOS (ultimos 5)
 - FIRE BLAZE: el aura de fuego sigue desde la recarga hasta que deja de disparar (se apaga tras el ultimo disparo).
 - Mod DPB AI 3.2.0 (texturas ls_heart, ls_orb; todos lo instalan; quitar el 3.1.0).
   Probar: /function dke:force/crystal_raid_mob_v {v:7} y {v:0}
-
-[Ultimate v234]
-- Blazes sin el humo vanilla (lo quita el mod, en el cliente).
-- FIRE BLAZE: aura de fuego ovalada y animada (sin pixelar) mientras recarga (5 s).
-- SONIC BREEZE: proyectil = bola cian pixelada + linea blanca + ondas sculk que se desvanecen; disparo e impacto = estrella cian de puntas + ondas + rayitas.
-- ICE BREEZE: nevada suave (bolitas redondas sin pixelar) que cae debajo de el; la nieve de la estela tambien es suave.
-- Mod DPB AI 3.1.0 (todos lo instalan; quitar el 3.0.0).
-  Probar: /function dke:force/crystal_raid_mob_v {v:0}, {v:4} y {v:1}

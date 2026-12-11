@@ -63,6 +63,7 @@ public final class Intro {
         NeoForge.EVENT_BUS.addListener(Intro::onGui);
         IntroFx.init();
         GlassCeiling.init();
+        RaidFx.init();
     }
 
     /** "at" = posicion de la entidad al mandar el paquete (en el cliente puede no existir aun). */

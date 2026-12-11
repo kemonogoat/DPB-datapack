@@ -47,6 +47,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx auraboost <dragon> <ticks>   (DPB 1.0) intensifica el aura del dragon un momento (picados fuertes)
  * /dpbvfx laser <entidad> <pos> <color> <ancho> <vida>   (DPB 1.0) laser desde la entidad; el final persigue el punto con retraso
  * /dpbvfx sigil <pos> <color> <radio> <vida>   (DPB 1.0) inscripcion pixelada en el suelo con resplandor (aparicion de los mobs de la raid)
+ * /dpbvfx raid shot <desde> <hasta> <color> | fall <desde> <hasta> <color> | hit <pos> <color> <tamano>   (1.0.12) aparicion de los
+ *     mobs de la raid: chispa que vuela a 8 bloques por tick, rayo que cae en 4 ticks e impacto en el suelo
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
@@ -234,6 +236,13 @@ public final class VfxCommand {
                         IntegerArgumentType.getInteger(c, "life"), IntegerArgumentType.getInteger(c, "count"), FloatArgumentType.getFloat(c, "speed")), false);
             })))))))
             .then(simple("flash", VfxPayload.FLASH))
+            // 1.0.12: aparicion de los mobs de la raid (RaidFx)
+            .then(Commands.literal("raid")
+                .then(raidLine("shot", 0)).then(raidLine("fall", 1))
+                .then(Commands.literal("hit").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    return send(c, p, new VfxPayload(VfxPayload.RAIDFX, 0, p.x, p.y, p.z, p.x, p.y, p.z, col(c), FloatArgumentType.getFloat(c, "size"), 0, 2, 0), false);
+                }))))))
             .then(simple("ring", VfxPayload.RING))
             .then(simple("sigil", VfxPayload.SIGIL))
             .then(Commands.literal("smoke").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("count").then(i("life").executes(c -> {
@@ -450,6 +459,14 @@ public final class VfxCommand {
             n++;
         }
         return n;
+    }
+
+    /** 1.0.12: /dpbvfx raid shot|fall <desde> <hasta> <color>. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> raidLine(String name, int kind) {
+        return Commands.literal(name).then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().executes(c -> {
+            Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+            return send(c, a, new VfxPayload(VfxPayload.RAIDFX, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c), 1, 0, kind, 0), false);
+        }))));
     }
 
     private static int sendTo(Entity t, VfxPayload p) {

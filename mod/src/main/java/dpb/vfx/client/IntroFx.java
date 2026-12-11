@@ -3,6 +3,7 @@ package dpb.vfx.client;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -25,12 +26,13 @@ import java.util.function.DoubleBinaryOperator;
  * - alas de plumas (1.0.11: redibujadas pluma a pluma; intro_wing_hi = ala abierta en alta resolucion): crecen por fotogramas, climax con venas y bordes de color, haces de luz
  *   como el sol entre las nubes, y gran aletazo al subir.
  * - "rays" (1.0.11: t-28 a 341): rayos finos de colores que brotan del suelo por toda la isla.
+ * 1.0.12: al subir, las alas se separan en rojo y celeste (cine 3D); huevo, llaves y cofre en IntroRelics.
  * Forzar: /function dke:force/summon_intro
  */
 final class IntroFx {
     private IntroFx() {}
 
-    /** De donde saca cada textura su buffer (alpha = transparencia normal; si no, luz aditiva). */
+    /** De donde saca cada textura su buffer (alpha = transparencia normal; si no, luz aditiva); 1.0.12: "minecraft:textures/..." = textura del juego. */
     interface Sink { VertexConsumer get(String tex, boolean alpha); }
 
     private static final int WHITE = 0xFFFFFF, PINK = 0xFF50F5, CYAN = 0x5CF0EA, YELLOW = 0xFFEE70, WARM = 0xFFF2D6, LILAC = 0xC79CFF;
@@ -71,7 +73,7 @@ final class IntroFx {
         // cada capa se cierra al cambiar de textura: se dibujan en el orden en que se piden
         net.minecraft.client.renderer.RenderType[] last = new net.minecraft.client.renderer.RenderType[1];
         Sink s = (tex, alpha) -> {
-            var t = ClientVfx.spriteType(tex, alpha, true);
+            var t = tex.indexOf(':') > 0 ? ClientVfx.textureType(ResourceLocation.parse(tex)) : ClientVfx.spriteType(tex, alpha, true);
             if (last[0] != null && last[0] != t) bs.endBatch(last[0]);
             last[0] = t;
             return bs.getBuffer(t);
@@ -79,7 +81,10 @@ final class IntroFx {
         if (ryOn) drawRays(s, m, cp, ryAge + pt);
         if (drOn) drawDragons(s, m, cp, drAge + pt);
         if (egOn) drawEgg(s, m, cp, e.getCamera().getLeftVector(), e.getCamera().getUpVector(), egAge + pt, time);
-        if (Intro.wingOn) drawWings(s, m, Intro.wingPos, cp, Intro.wingAge + pt, time);
+        if (Intro.wingOn) {
+            drawWings(s, m, Intro.wingPos, cp, e.getCamera().getLeftVector(), Intro.wingAge + pt, time);
+            IntroRelics.draw(s, m, Intro.wingPos, cp, e.getCamera().getLeftVector(), e.getCamera().getUpVector(), Intro.wingAge + pt, time);
+        }
         if (last[0] != null) bs.endBatch(last[0]);
         VfxBuffers.flush();
     }
@@ -377,7 +382,7 @@ final class IntroFx {
     private static final int[] RY_CYC = new int[RAYS];     // ciclo al que pertenece el sitio guardado de cada rayo
     private static final Vec3[] RY_AT = new Vec3[RAYS];    // pie del rayo (null = cae fuera de la isla: no sale)
 
-    private static int mix(int a, int b, float k) {
+    static int mix(int a, int b, float k) {
         int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), l = (int) Mth.lerp(k, a & 255, b & 255);
         return r << 16 | g << 8 | l;
     }
@@ -422,25 +427,26 @@ final class IntroFx {
             float q = ph - cyc, a = all * sm(q / 0.15f) * (1 - sm((q - 0.45f) / 0.55f)) * Mth.clamp(((float) hd - 1.5f) / 3f, 0, 1);
             if (a <= 0.01f) continue;
             int c = HUES[(i + cyc) & 3];
-            float top = (3 + 6.5f * rnd(i, cyc * 5 + 105)) * sm(q / 0.5f), w = 0.5f + 0.5f * rnd(i, cyc * 5 + 106), low = top * 0.45f * sm((q - 0.5f) / 0.5f);
-            float lx = (float) (b.z / hd), lz = (float) (-b.x / hd), thin = Math.max(0.09f, (float) hd * 0.0016f);   // de lejos no baja de un pixel y pico
-            shaft(g, m, b, lx, lz, low, top, w, c, a * 0.75f);
-            shaft(g, m, b, lx, lz, low, top * 0.8f, thin, mix(c, WHITE, 0.5f), a);
+            float top = (3 + 6.5f * rnd(i, cyc * 5 + 105)) * sm(q / 0.5f), w = 0.16f + 0.2f * rnd(i, cyc * 5 + 106), low = top * 0.45f * sm((q - 0.5f) / 0.5f);
+            float lx = (float) (b.z / hd), lz = (float) (-b.x / hd), thin = Math.max(w * 0.4f, (float) hd * 0.0016f);   // de lejos no baja de un pixel y pico
+            shaft(g, m, b, lx, lz, low, top, Math.max(w, thin * 2), c, a * 0.6f);
+            shaft(g, m, b, lx, lz, low, top, thin, mix(c, WHITE, 0.55f), a * 0.8f);
             Intro.annulus(g, m, (float) b.x, (float) b.y + 0.1f, (float) b.z, 0.35f + 0.7f * q, 1.1f, 12, c, a * 0.8f);
         }
     }
 
-    /** Rayo vertical de low a top: luz en el eje, nada en los bordes y se apaga hacia arriba. */
+    /** 1.0.12: rayo vertical de low a top: rectangulo del mismo ancho (2*w) de abajo a arriba y bordes limpios; solo se apaga hacia la punta. */
     private static void shaft(VertexConsumer g, Matrix4f m, Vec3 b, float lx, float lz, float low, float top, float w, int c, float a) {
-        float[] y = {low, Mth.lerp(0.35f, low, top), top}, al = {a * 0.85f, a * 0.6f, 0}, hw = {w, w * 0.8f, w * 0.25f};
+        float[] y = {low, Mth.lerp(0.55f, low, top), top}, al = {a, a * 0.85f, 0};
         int r = c >> 16 & 255, gg = c >> 8 & 255, bl = c & 255;
-        for (int i = 0; i < 2; i++) for (int s = -1; s <= 1; s += 2) {
+        float x0 = (float) b.x - lx * w, z0 = (float) b.z - lz * w, x1 = (float) b.x + lx * w, z1 = (float) b.z + lz * w;
+        for (int i = 0; i < 2; i++) {
             int a0 = (int) (Mth.clamp(al[i], 0, 1) * 255), a1 = (int) (Mth.clamp(al[i + 1], 0, 1) * 255);
-            float x = (float) b.x, z = (float) b.z, y0 = (float) b.y + y[i], y1 = (float) b.y + y[i + 1], w0 = s * hw[i], w1 = s * hw[i + 1];
-            g.addVertex(m, x, y0, z).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x, y1, z).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x + lx * w1, y1, z + lz * w1).setUv(0.5f, 0.5f).setColor(r, gg, bl, 0).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x + lx * w0, y0, z + lz * w0).setUv(0.5f, 0.5f).setColor(r, gg, bl, 0).setLight(ClientVfx.FULL_LIGHT);
+            float y0 = (float) b.y + y[i], y1 = (float) b.y + y[i + 1];
+            g.addVertex(m, x0, y0, z0).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x0, y1, z0).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x1, y1, z1).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, x1, y0, z1).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
         }
     }
 
@@ -474,7 +480,9 @@ final class IntroFx {
     }
 
     /** Un fotograma o capa del ala en malla de 10x10. r -1: entera; -2: solo una banda de luz que corre de la raiz a las puntas; si no, se revela desde la raiz. */
-    private static void wingCell(Intro.Plane p, int i, int cols, int rows, float side, float k, float fl, float a, float r, float time) {
+    private static void wingCell(Intro.Plane p, int i, int cols, int rows, float side, float k, float fl, float a, float r, float time) { wingCell(p, i, cols, rows, side, k, fl, a, r, time, WHITE); }
+
+    private static void wingCell(Intro.Plane p, int i, int cols, int rows, float side, float k, float fl, float a, float r, float time, int color) {
         if (a <= 0.004f) return;
         final int G = 10;
         float[][] pt = new float[(G + 1) * (G + 1)][];
@@ -489,7 +497,7 @@ final class IntroFx {
         int[][] c = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
         for (int y = 0; y < G; y++) for (int x = 0; x < G; x++) for (int[] q : c) {
             int j = (y + q[1]) * (G + 1) + x + q[0];
-            p.v(side * pt[j][0] * k, pt[j][1] * k, u0 + (x + q[0]) / (float) (G * cols), v0 + (y + q[1]) / (float) (G * rows), WHITE, al[j]);
+            p.v(side * pt[j][0] * k, pt[j][1] * k, u0 + (x + q[0]) / (float) (G * cols), v0 + (y + q[1]) / (float) (G * rows), color, al[j]);
         }
     }
 
@@ -510,7 +518,7 @@ final class IntroFx {
         return new Vector3f[]{l, u.lengthSquared() < 1e-4f ? f[1] : u.normalize()};
     }
 
-    static void drawWings(Sink s, Matrix4f m, Vec3 at, Vec3 cp, float w, float time) {
+    static void drawWings(Sink s, Matrix4f m, Vec3 at, Vec3 cp, Vector3f left, float w, float time) {
         Vec3 c = up(at, Intro.extraRise(w)).subtract(cp);
         float end = Mth.clamp((Intro.wingLife - w) / 3f, 0, 1), k = px(Intro.wingScale), fl = flap(w);
         Vector3f[] ax = wingAxes(c, w);
@@ -519,6 +527,12 @@ final class IntroFx {
         // la luz va medio bloque por detras: alas y huevo se recortan contra ella
         sun(new Intro.Plane(s.get("glow", false), m, c.add(fwd.scale(0.6)), l, u), w, time, end);
         if (w > 94) gusts(new Intro.Plane(s.get("glow", false), m, at.subtract(cp), l, Intro.WING_U), w);
+        float a3 = sm((w - IntroRelics.UP + 3) / 4f) * end;  // 1.0.12: cine 3D: copia roja a un lado y celeste al otro; el ala blanca queda en medio
+        if (a3 > 0) for (int i = 0; i < 2; i++) {
+            Vec3 of = IntroRelics.split(left, c.length(), w).scale(i == 0 ? 1 : -1);
+            Intro.Plane q = new Intro.Plane(s.get("intro_wing_hi", false), m, c.add(of), l, u);
+            for (int side = -1; side <= 1; side += 2) wingCell(q, 0, 1, 1, side, k, fl, a3, -1, time, i == 0 ? IntroRelics.RED : IntroRelics.CYAN3);
+        }
         float g = Mth.clamp(w / (CLIMAX - 1), 0, 1), f = Mth.lerp(0.55f, g, sm(g)) * 63;
         int a = Math.min(62, (int) f);
         float pop = 1 + 0.07f * sm((w - CLIMAX + 3) / 3f) * (1 - sm((w - CLIMAX) / 10f));   // se estiran un poco de mas en el climax
