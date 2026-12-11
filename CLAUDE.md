@@ -86,10 +86,18 @@ Proyecto compartido: el usuario es Alined-henaid; el otro colaborador es Ender (
 - No consta qué partes de 1.0.x ha probado el usuario en el juego: preguntar antes de dar algo por bueno.
 
 ## Pendiente
-- Punto 26: shader de Shooting Star sobre toda la isla en el Final Roar, cuando el usuario tenga el mod.
+- Punto 26: efecto de shader sobre toda la isla en el Final Roar: ver "Complemento DPB Island FX".
 - Nombres "V" originales de los blazes: no aparecen en ningún sitio; se usan los del código (avisado).
 - Llevar el QTE a SOUL DRILL (`sd/stop` es el gancho para quitar el taladro antes de tiempo).
 - Sonido `dke:fx.ebl.parry` (bloqueo de espadas): falta el `.ogg` y el evento; luego usarlo en `ebl/parry_fx`.
 - Opcional: espada del castigo (`ebl/q_pen`) que crezca girando.
 - Ataques del SPEC: Tiempo detenido, Parry, Punto débil, Eco, Mirada, Fractura, Intercambio.
 - Terminar Chimera Blaze, cuando el usuario lo pida.
+
+## Complemento DPB Island FX (por hacer; plan aprobado en lo general, confirmar antes de programar)
+- Punto 26 de `message.txt`: efecto de shader que cubre TODA la isla durante el minuto del Final Roar.
+- **Nada de copiar The Shooting Star** (rimuru.dev, "All Rights Reserved", ofuscado; está en la instancia con `rimulib`): ni código ni ideas visuales. Solo se miró la técnica, que es estándar (postproceso a pantalla completa con la profundidad -> posición del mundo con `InvProj`/`InvView`).
+- Con Iris/Complementary un shader propio puede no verse o verse mal (Iris sustituye el pipeline), por eso va en un **mod aparte, solo cliente**, que se apaga solo si hay un pack de shaders activo (Iris por reflexión, sin dependencia).
+- Plan: mod "DPB Island FX" en `repo/addon/` con su build (`build.sh` saca también su jar y va en cada release). Shader GLSL propio sobre una malla pegada a la superficie de la isla hasta el borde (calculada una vez en el cliente, cuadros de 2x2). Aspecto propio: vetas de energía morada/blanca que palpitan, ondas desde el centro, intensidad que sube durante el minuto (a la par que `IslandBreak`) y se apaga al morir el dragón.
+- Enlace: el mod principal no depende del complemento; expone un gancho de cliente mínimo (empieza/acaba el efecto de isla) que dispara `FinalRoar` al empezar y en `end`, y `/dpbvfx islandfx on|off` para forzarlo. Sin el complemento no pasa nada.
+- Versión prevista 1.0.20; probar en el cliente virtual con y sin Iris.
