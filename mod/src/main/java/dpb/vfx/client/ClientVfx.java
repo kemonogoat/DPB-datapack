@@ -369,7 +369,10 @@ public final class ClientVfx {
                 sp.start = p.count(); sp.life = sp.age + p.life(); sp.rewind = (long) p.x2();
                 spiral = sp;
             }
-            case VfxPayload.RAIDFX -> RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12
+            case VfxPayload.RAIDFX -> {
+                if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life());   // 1.0.13: cofre de la raid
+                else RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12
+            }
             case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
             case VfxPayload.PHIT -> PixelShots.hit(p.x(), p.y(), p.z(), p.color(), p.size());                    // 1.0.5
             case VfxPayload.BLACKHOLE -> BlackHoles.sync(p.x(), p.y(), p.z(), p.life(), p.count());   // 1.0.6

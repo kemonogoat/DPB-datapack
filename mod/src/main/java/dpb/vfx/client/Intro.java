@@ -64,6 +64,8 @@ public final class Intro {
         IntroFx.init();
         GlassCeiling.init();
         RaidFx.init();
+        ChestFairy.init();
+        ShockFall.init();
     }
 
     /** "at" = posicion de la entidad al mandar el paquete (en el cliente puede no existir aun). */
@@ -96,6 +98,7 @@ public final class Intro {
     static void shock(Vec3 at, float radius, int life) {
         shPos = at; shR = radius; shLife = Math.max(10, life); shAge = 0; flashAge = 0; flashPos = null;
         shIntro = wingOn || (trailAge >= 0 && trailAge < 20);
+        if (shIntro) ShockFall.start(at);                  // 1.0.13: impacto hacia abajo
     }
 
     private static void onTick(ClientTickEvent.Post e) {

@@ -22,7 +22,8 @@ final class IntroRelics {
     static final float POP = 90, UP = 97;
     static final int RED = 0xFF1430, CYAN3 = 0x00E6FF;
     private static final int ORANGE = 0xFF8A24, SKY = 0x3DB8FF, TEAL = 0x2CE0A8, PURPLE = 0xB040FF;
-    private static final String EGG = "minecraft:textures/block/dragon_egg.png", CHEST = "minecraft:textures/entity/chest/ender.png";
+    private static final String EGG = "minecraft:textures/block/dragon_egg.png";
+    static final String CHEST = "minecraft:textures/entity/chest/ender.png";
     private static final String[] KEY = {"minecraft:textures/item/trial_key.png", "minecraft:textures/item/ominous_trial_key.png"};
 
     /** Altura que ha subido ya la entidad en cada tick de la subida (si/up_mv), para dejar la estela en su sitio. */
@@ -37,13 +38,13 @@ final class IntroRelics {
     }
 
     /** Caja en pixeles con las uv de cada cara {abajo, arriba, norte, sur, oeste, este} = {u izquierda, v arriba, u derecha, v abajo} vistas desde fuera. */
-    private record Box(float[] b, float[][] uv) {}
+    record Box(float[] b, float[][] uv) {}
 
     private static final Box[] EGG_BOX = {
             egg(3, 0, 13, 1, 3, 13), egg(2, 1, 14, 3, 2, 14), egg(1, 3, 15, 8, 1, 15), egg(2, 8, 14, 11, 2, 14),
             egg(3, 11, 13, 13, 3, 13), egg(5, 13, 11, 14, 4, 12), egg(5, 14, 11, 15, 5, 11), egg(6, 15, 10, 16, 6, 10)};
-    private static final Box[] CHEST_BOX = {chest(1, 0, 1, 14, 10, 14, 0, 19), chest(1, 9, 1, 14, 5, 14, 0, 0)};
-    private static final Box LOCK = chest(7, 7, 15, 2, 4, 1, 0, 0);
+    static final Box[] CHEST_BOX = {chest(1, 0, 1, 14, 10, 14, 0, 19), chest(1, 9, 1, 14, 5, 14, 0, 0)};
+    static final Box LOCK = chest(7, 7, 15, 2, 4, 1, 0, 0);
 
     /** Capa del huevo (models/block/dragon_egg.json). */
     private static Box egg(float a, float y0, float b, float y1, float u0, float u1) {
@@ -75,10 +76,10 @@ final class IntroRelics {
         return new Vector3f[]{new Vector3f(x).mul(cs).sub(new Vector3f(z2).mul(sn)), y2, new Vector3f(x).mul(sn).add(new Vector3f(z2).mul(cs))};
     }
 
-    private static float dot(Vec3 c, Vector3f a) { return (float) (c.x * a.x + c.y * a.y + c.z * a.z); }
+    static float dot(Vec3 c, Vector3f a) { return (float) (c.x * a.x + c.y * a.y + c.z * a.z); }
 
     /** Una caja con ejes e, centrada en c (relativo a la camara); solo las caras que miran a la camara. color < 0: con su textura; si no, silueta lisa. */
-    private static void box(VertexConsumer g, Matrix4f m, Vec3 c, Box bx, float cy, Vector3f[] e, float size, int color, float a) {
+    static void box(VertexConsumer g, Matrix4f m, Vec3 c, Box bx, float cy, Vector3f[] e, float size, int color, float a) {
         float k = size / 16f;
         float[] eye = {-dot(c, e[0]) / k + 8, -dot(c, e[1]) / k + cy, -dot(c, e[2]) / k + 8};   // camara en pixeles del modelo
         int al = (int) (Mth.clamp(a, 0, 1) * 255);
@@ -100,7 +101,7 @@ final class IntroRelics {
     }
 
     /** Cajas apiladas en el eje y, de la mas lejana a la camara a la mas cercana (no se escribe profundidad). */
-    private static void stack(VertexConsumer g, Matrix4f m, Vec3 c, Box[] bs, float cy, Vector3f[] e, float size, int color, float a) {
+    static void stack(VertexConsumer g, Matrix4f m, Vec3 c, Box[] bs, float cy, Vector3f[] e, float size, int color, float a) {
         float eye = cy - dot(c, e[1]) * 16f / size;        // altura de la camara en pixeles del modelo
         int n = bs.length, mid = 0;
         while (mid < n - 1 && bs[mid].b[4] < eye) mid++;

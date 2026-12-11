@@ -15,7 +15,7 @@ import java.util.List;
 
 /**
  * DPB mod 1.0.12: aparicion de los mobs de la raid sin particulas vanilla (/dpbvfx raid shot|fall|hit, desde raid/so_vfx,
- * sp_go y sp_hit): la chispa que sale de la punta del pincho y vuela a 8 bloques por tick, el rayo que cae sobre el sitio
+ * sp_go y sp_hit): la chispa que sale del cofre de ender (1.0.13; antes de la punta del pincho) y vuela a 8 bloques por tick, el rayo que cae sobre el sitio
  * del mob (columna con nucleo blanco, halo y espiral) y el impacto (destello, ondas en el suelo y fragmentos de luz).
  * Todo se calcula con la edad, sin estado por chispa. Forzar: /function dke:force/wave_skip
  */
@@ -82,7 +82,7 @@ final class RaidFx {
 
     private static void shot(VertexConsumer g, Matrix4f m, org.joml.Vector3f l, org.joml.Vector3f u, Fx f, Vec3 a, Vec3 b, float t) {
         float q = Math.min(1, t / f.go), out = 1 - sm((t - f.go) / 8f), fl = 1 - t / 6f;
-        if (fl > 0) {                                      // destello de salida en la punta del pincho
+        if (fl > 0) {                                      // destello de salida en la boca del cofre
             Intro.Plane p = new Intro.Plane(g, m, a, l, u);
             p.sprite(0, 0, 8 * (1.2f - fl * 0.4f), 0, 1, f.color, 0.8f * fl);
             p.sprite(0, 0, 3.5f * fl, 0, 1, 0xFFFFFF, fl);
