@@ -87,6 +87,7 @@ public final class Garden {
 
     private static void start(ServerLevel end, Mode mode, boolean first, int level) {
         if (job != null) job.finishChunks(end);
+        IslandBreak.restore(end);   // 1.0.18
         if (mode == Mode.GREEN || mode == Mode.RESET) { Job.lavaTop.clear(); Job.lavaPath.clear(); }   // 1.0.5: rio de lava nuevo
         job = new Job(mode, first, end.getRandom(), level);
         job.forceChunks(end, true);
@@ -408,7 +409,7 @@ public final class Garden {
                     if (idx >= COLS.length) resetNext(l);
                     return false;
                 }
-                radius += effective() == Mode.DAMAGE ? 3f : fast ? 4f : 0.5f;
+                radius += effective() == Mode.DAMAGE ? 3f : fast ? 6f : 0.5f;
                 while (idx < COLS.length && DIST[idx] <= radius) column(l, idx++);
                 return false;
             }
@@ -478,7 +479,8 @@ public final class Garden {
             int top = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) - 1;
             BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, top, z);
             // bajo la escalera de llegada el jardin sigue: se baja por la escalera y el aire hasta el suelo
-            while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir())) p.setY(--top);
+            while (top > 40 && (ArrivalPlatform.isStair(l.getBlockState(p)) || l.getBlockState(p).isAir()
+                    || !nearPillar(l, x, z) && (l.getBlockState(p).is(Blocks.OBSIDIAN) || l.getBlockState(p).is(Blocks.CRYING_OBSIDIAN)))) p.setY(--top);   // 1.0.18: bajo los trozos de torre tambien
             if (!l.getBlockState(p).is(Blocks.END_STONE)) return;
             Palette pal = Palette.get();
             l.setBlock(p, pal.zoneAt(x, z, rnd).ground(), 2);

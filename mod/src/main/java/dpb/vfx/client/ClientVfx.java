@@ -196,6 +196,8 @@ public final class ClientVfx {
     }
 
     /** 1.0.17: rutas del DEATHSTRIKE. */
+    public static void debris(dpb.vfx.DebrisPayload p) { Debris.add(p); }
+
     public static void route(dpb.vfx.RoutePayload p) { DeathVfx.route(p); }
 
     public static void handle(VfxPayload p) {

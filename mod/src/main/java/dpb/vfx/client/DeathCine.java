@@ -54,7 +54,7 @@ public final class DeathCine {
     static void start(int id, Vec3 at) {
         if (!DONE.add(id) && ent == id) return;
         ent = id; age = 0; pos = at; WAVES.clear(); STARS.clear(); SHARDS.clear();
-        Cinema.orbit(ent, LIFE, at);
+        Cinema.orbitCut(ent, LIFE + 6, at);   // 1.0.18: corta en blanco (el servidor pone al jugador en el suelo)
     }
 
     /** Busca un dragon moribundo nuevo; mientras dura la muerte lanza ondas y sonidos. */
@@ -65,7 +65,7 @@ public final class DeathCine {
             for (Entity en : mc.level.entitiesForRendering()) {
                 if (en instanceof EnderDragon d && d.dragonDeathTime > 0 && d.dragonDeathTime < 40 && DONE.add(d.getId())) {
                     ent = d.getId(); age = 0; pos = d.position(); WAVES.clear(); STARS.clear(); SHARDS.clear();
-                    Cinema.orbit(ent, LIFE);
+                    Cinema.orbitCut(ent, LIFE + 6, d.position().add(0, 2.5, 0));
                     break;
                 }
             }

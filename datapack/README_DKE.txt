@@ -1,5 +1,11 @@
-Dragon Prime Battle - DPB mod 1.0.17 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.18 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.18]
+- Final Roar: la isla se rompe poco a poco con fracturas secas (sin Dragon Blood) y crateres, cada vez mas; trozos de suelo saltan. Al acabar el suelo vuelve entero.
+- Muerte: la camara gira junto al dragon desde el primer frame; con la pantalla en blanco el jugador pasa al suelo mirando al cielo.
+- Al empezar la muerte la isla se regenera y las torres revientan desde el centro: inclinadas (Pisa), partidas con la punta en el suelo o hechas pedazos, con trozos flotando hacia fuera.
+  SIN PROBAR EN EL JUEGO. Probar: /dpb skip roar y matar al dragon; /dpbhook island wreck
 
 [DPB mod 1.0.17]
 - DEATHSTRIKE: antes de cada pasada se dibuja en el suelo y el relieve la ruta completa; las rutas son simetricas y al azar (8 patrones), nunca tocan las torres, el laser va algo mas lento y borra la marca al pasar.
@@ -32,9 +38,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Invocacion de Prime sin terremoto ni grietas.
 - Raid: el anillo de la fuente no se rehace; se rompe oleada a oleada y se llena de lava morada.
   Probar: /function dke:force/virtue_v, /function dke:force/virtue_h, /dpb skip monologue y /dpb skip wave
-
-[DPB mod 1.0.13]
-- Intro: la onda expansiva suelta un impacto hacia abajo: chorros y fragmentos de luz que caen y estallan contra el suelo, y 3 anillos de choque que bajan (solo visual, sin dano).
-- NUEVO en la raid: el cofre de ender de la intro vuela como un hada por toda la isla. Al empezar cada oleada frena, se abre y de dentro salen las chispas que invocan a los mobs (ya no salen del pincho). Los mobs aparecen en los mismos sitios; el primero de cada oleada sale 0,5 s mas tarde, cuando la tapa ya esta abierta.
-- Al acabar la raid el cofre tiembla y se rompe.
-  Probar: /function dke:force/summon_intro, /function dke:force/wave_skip (oleadas) y /function dke:force/raid_skip (muerte del cofre)

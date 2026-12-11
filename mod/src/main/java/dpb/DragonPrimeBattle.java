@@ -66,7 +66,7 @@ public final class DragonPrimeBattle {
         modBus.addListener(dpb.block.DpbBlocks::creative);
         modBus.addListener(dpb.block.DpbFluids::setup);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
 
     // ============================================================================================ comandos y red
@@ -80,6 +80,8 @@ public final class DragonPrimeBattle {
     private static void onPayloads(RegisterPayloadHandlersEvent e) {
         e.registrar("1").optional().playToClient(VfxPayload.TYPE, VfxPayload.CODEC,
                 (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.handle(p)))
+                .playToClient(dpb.vfx.DebrisPayload.TYPE, dpb.vfx.DebrisPayload.CODEC,   // 1.0.18: trozos de bloque
+                        (p, c) -> c.enqueueWork(() -> dpb.vfx.client.ClientVfx.debris(p)))
                 .playToClient(dpb.vfx.RoutePayload.TYPE, dpb.vfx.RoutePayload.CODEC,   // 1.0.17: rutas del DEATHSTRIKE
                         (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.route(p)));
     }
