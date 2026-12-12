@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/a<N> o t<N>
 scoreboard players set $init dke.f1 1
 scoreboard players set $a dke.f1 0
@@ -45,6 +46,13 @@ scoreboard players set $pu22 dke.f1 0
 scoreboard players set $pu23 dke.f1 0
 scoreboard players set $pu24 dke.f1 0
 scoreboard players set $pu25 dke.f1 0
+scoreboard players set $pu26 dke.f1 0
+scoreboard players set $pu27 dke.f1 0
+scoreboard players set $pu28 dke.f1 0
+scoreboard players set $pu29 dke.f1 0
+scoreboard players set $pu30 dke.f1 0
+scoreboard players set $pu31 dke.f1 0
+scoreboard players set $pu32 dke.f1 0
 scoreboard players set $wbig dke.f1 0
 scoreboard players set $qu1 dke.f1 0
 scoreboard players set $qu2 dke.f1 0

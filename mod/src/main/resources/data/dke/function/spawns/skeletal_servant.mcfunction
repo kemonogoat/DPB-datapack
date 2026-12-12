@@ -1,4 +1,3 @@
+# DPB mod 1.0.40: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
 summon skeleton ~ ~ ~ {Tags: [dke.mob, dke.mob.skeletal_servant, dke.entity, dke.requires_dragon], CustomName:'{"text":"Skeletal Servant"}', attributes: [{id:"minecraft:generic.max_health", base: 20.0d}, {id:"minecraft:generic.knockback_resistance", base: 0.8d}, {id:"minecraft:generic.attack_damage", base: 6.0d}, {id:"minecraft:generic.follow_range", base: 150.0d}, {id:"minecraft:generic.movement_speed", base: 0.2d}], Health: 20.0f, DeathLootTable: "dke:empty"}
-particle soul_fire_flame ~ ~0.2 ~ 0.3 0.1 0.3 0.05 5 normal
-particle block{block_state: "minecraft:bone_block"} ~ ~0.2 ~ 0.1 0.3 0.1 0.01 10 normal
 playsound entity.skeleton.death hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 1.4 1.35

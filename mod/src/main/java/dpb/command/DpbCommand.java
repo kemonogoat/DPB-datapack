@@ -152,6 +152,17 @@ public final class DpbCommand {
                                             com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "dmg"),
                                             com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "grav"));
                                 }))))))
+                // DPB mod 1.0.40: /dpbhook cpx <slam|meteors|rods|servants|bounce|sonic|igloo|stop>: ataques 26-32 de la Chaos Prison (Java
+                // dpb.ai.dragon.PrisonAttacks) / ejecutor: cpn/a26..a32 / forzar: /dpb attack cp/a26
+                .then(Commands.literal("cpx").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(java.util.Arrays.stream(dpb.ai.dragon.PrisonAttacks.NAMES), java.util.stream.Stream.of("stop")), sb))
+                        .executes(c -> {
+                            var l = c.getSource().getServer().getLevel(net.minecraft.world.level.Level.END);
+                            if (l == null) return 0;
+                            String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                            if (n.equals("stop")) { dpb.ai.dragon.PrisonAttacks.clear(l); return 1; }
+                            return dpb.ai.dragon.PrisonAttacks.start(l, n);
+                        })))
                 .then(Commands.literal("uiblades").executes(c -> dpb.ai.dragon.UglyBlades.launch(c.getSource())))
                 // DPB mod 1.0.36: /dpbhook bouncing bi|tri|stop: BILINEAR / TRILINEAR BOUNCING en Java (dpb.ai.dragon.Bouncing) /
                 // ejecutor: p2/sq_pick (dragon), force/*_bouncing, p2/sq_reset / forzar: /dpb attack bilinear_bouncing

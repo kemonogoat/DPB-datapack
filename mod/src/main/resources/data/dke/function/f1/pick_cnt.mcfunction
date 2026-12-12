@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: automatico
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
 # Ultimate v87-v88: cuenta en $pn los ataques de DRAGON (a1..a19, sin el 9) que aun no salieron en la vuelta, no son el ultimo y son validos ahora
@@ -24,3 +25,10 @@ execute unless score $pu21 dke.f1 matches 1.. unless score $pl dke.f1 matches 21
 execute unless score $pu22 dke.f1 matches 1.. unless score $pl dke.f1 matches 22 run scoreboard players add $pn dke.f1 1
 execute unless score $pu23 dke.f1 matches 1.. unless score $pl dke.f1 matches 23 run scoreboard players add $pn dke.f1 1
 execute unless score $pu25 dke.f1 matches 1.. unless score $pl dke.f1 matches 25 run scoreboard players add $pn dke.f1 1
+execute unless score $pu26 dke.f1 matches 1.. unless score $pl dke.f1 matches 26 run scoreboard players add $pn dke.f1 1
+execute unless score $pu27 dke.f1 matches 1.. unless score $pl dke.f1 matches 27 run scoreboard players add $pn dke.f1 1
+execute unless score $pu28 dke.f1 matches 1.. unless score $pl dke.f1 matches 28 run scoreboard players add $pn dke.f1 1
+execute unless score $pu29 dke.f1 matches 1.. unless score $pl dke.f1 matches 29 run scoreboard players add $pn dke.f1 1
+execute unless score $pu30 dke.f1 matches 1.. unless score $pl dke.f1 matches 30 run scoreboard players add $pn dke.f1 1
+execute unless score $pu31 dke.f1 matches 1.. unless score $pl dke.f1 matches 31 run scoreboard players add $pn dke.f1 1
+execute unless score $pu32 dke.f1 matches 1.. unless score $pl dke.f1 matches 32 run scoreboard players add $pn dke.f1 1

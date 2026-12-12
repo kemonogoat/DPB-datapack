@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: /function dke:force/cp/all_a
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/all_a
 # Ultimate v88 PRUEBA: siguiente ataque de la lista de prueba ($cqa = posicion en la lista)
@@ -25,6 +26,12 @@ execute if score $cqa dke.f1 matches 20 run scoreboard players set $i dke.f1 21
 execute if score $cqa dke.f1 matches 21 run scoreboard players set $i dke.f1 22
 execute if score $cqa dke.f1 matches 22 run scoreboard players set $i dke.f1 23
 execute if score $cqa dke.f1 matches 23 run scoreboard players set $i dke.f1 25
-execute if score $cqa dke.f1 matches 24 run scoreboard players set $i dke.f1 25
+execute if score $cqa dke.f1 matches 24 run scoreboard players set $i dke.f1 26
+execute if score $cqa dke.f1 matches 25 run scoreboard players set $i dke.f1 27
+execute if score $cqa dke.f1 matches 26 run scoreboard players set $i dke.f1 28
+execute if score $cqa dke.f1 matches 27 run scoreboard players set $i dke.f1 29
+execute if score $cqa dke.f1 matches 28 run scoreboard players set $i dke.f1 30
+execute if score $cqa dke.f1 matches 29 run scoreboard players set $i dke.f1 31
+execute if score $cqa dke.f1 matches 30 run scoreboard players set $i dke.f1 32
 scoreboard players add $cqa dke.f1 1
-execute if score $cqa dke.f1 matches 25.. run scoreboard players set $cqa dke.f1 0
+execute if score $cqa dke.f1 matches 31.. run scoreboard players set $cqa dke.f1 0

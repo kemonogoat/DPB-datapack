@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: /function dke:force/cp/a<N>
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: /function dke:force/cp/a<N> o t<N>
@@ -26,3 +27,10 @@ execute if score $a dke.f1 matches 21 run function dke:cpn/a21
 execute if score $a dke.f1 matches 22 run function dke:cpn/a22
 execute if score $a dke.f1 matches 23 run function dke:cpn/a23
 execute if score $a dke.f1 matches 25 run function dke:cpn/a25
+execute if score $a dke.f1 matches 26 run function dke:cpn/a26
+execute if score $a dke.f1 matches 27 run function dke:cpn/a27
+execute if score $a dke.f1 matches 28 run function dke:cpn/a28
+execute if score $a dke.f1 matches 29 run function dke:cpn/a29
+execute if score $a dke.f1 matches 30 run function dke:cpn/a30
+execute if score $a dke.f1 matches 31 run function dke:cpn/a31
+execute if score $a dke.f1 matches 32 run function dke:cpn/a32

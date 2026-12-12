@@ -1,5 +1,9 @@
-Dragon Prime Battle - DPB mod 1.0.39 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.40 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.40]
+- Chaos Prison: 7 ataques nuevos sacados de las variantes de dragon del DKE viejo, adaptados al dragon enjaulado y con VFX del mod (Java dpb.ai.dragon.PrisonAttacks, /dpbhook cpx): 26 SLAM (3 ondas desde la jaula, se esquivan saltando), 27 METEORS, 28 END RODS (anillos de varas que brotan del suelo), 29 SIRVIENTES (tipo al azar: zombie, esqueleto, nether, tirano, desierto, musgo), 30 REBOTE, 31 SONIC BOOM, 32 IGLU. Entran en la bolsa de ataques.
+  Probar: /dpb attack cp/a26 ... cp/a32
 
 [DPB mod 1.0.39]
 - El tick del dragon y los cristales del End pasan de funciones a Java: inicio del dragon, limpieza de agua y camas/explosivos junto a el, marcadores de los cristales y su regeneracion, y el contador de las torres en Set of Fools.
@@ -21,12 +25,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Lo visual lo dibuja el mod en vez de miles de particulas: matriz de lineas que suben por los planos (y cruzan el techo del cubo), paredes moradas del cubo, rejilla del suelo que se extiende en el aviso, pulsos rosas, brillos en los cruces y chispas en rebotes, choques y golpes.
 - TRILINEAR: las paredes empujan al jugador hacia su lado sin wind charges.
   Probar: /dpb attack bilinear_bouncing | trilinear_bouncing; /dpb stop
-
-[DPB mod 1.0.35]
-- Chaos Prison: cuarta hilera de rayos orbitando el centro, unos 20 bloques mas lejos que la ultima.
-- Torre destruida: lenguas de fuego 2D de varios colores, alturas y tamanos salen de la torre durante 15 s.
-- La torre que se va a regenerar se marca antes: capa de colores complementarios (35 %) solo en las caras visibles de su obsidiana, que sube con el progreso, y motas que la orbitan.
-- Torres sin particulas vanilla; llamaradas VFX junto al cristal cuando empieza un ataque.
-- Flechas de las torres: atraviesan bloques y giran con estela. Ojos de ender de las torres dibujados por el mod con aura, aro y estela.
-- Jaula: mas transparente y late lento como un corazon; cadenas de eslabones de cada esquina hacia el dragon en vez de lineas. Llaves fuera de la jaula (radio 17), girando, flotando y con brillo y chispas.
-  Probar: /dpb skip chaos (o entrar en Chaos Prison); /dpb attack cp/t3 (ojos); /dpbhook tower broken|regen|charge|shot 2 4 0.05

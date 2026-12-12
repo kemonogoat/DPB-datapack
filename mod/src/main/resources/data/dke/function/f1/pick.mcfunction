@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v199: la bolsa del dragon (a1-a25) no se rellena mientras falten a11/a13 que solo esperan a las torres (f1/pick_wait). Ejecutor: dragon. Forzar: automatico en Chaos Prison
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: automatico
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
@@ -65,5 +66,19 @@ execute if score $pk dke.f1 matches 1.. unless score $pu23 dke.f1 matches 1.. un
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 23
 execute if score $pk dke.f1 matches 1.. unless score $pu25 dke.f1 matches 1.. unless score $pl dke.f1 matches 25 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 25
+execute if score $pk dke.f1 matches 1.. unless score $pu26 dke.f1 matches 1.. unless score $pl dke.f1 matches 26 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 26
+execute if score $pk dke.f1 matches 1.. unless score $pu27 dke.f1 matches 1.. unless score $pl dke.f1 matches 27 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 27
+execute if score $pk dke.f1 matches 1.. unless score $pu28 dke.f1 matches 1.. unless score $pl dke.f1 matches 28 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 28
+execute if score $pk dke.f1 matches 1.. unless score $pu29 dke.f1 matches 1.. unless score $pl dke.f1 matches 29 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 29
+execute if score $pk dke.f1 matches 1.. unless score $pu30 dke.f1 matches 1.. unless score $pl dke.f1 matches 30 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 30
+execute if score $pk dke.f1 matches 1.. unless score $pu31 dke.f1 matches 1.. unless score $pl dke.f1 matches 31 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 31
+execute if score $pk dke.f1 matches 1.. unless score $pu32 dke.f1 matches 1.. unless score $pl dke.f1 matches 32 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 32
 scoreboard players operation $pr dke.f1 = $i dke.f1
 execute if score $i dke.f1 matches 1.. run function dke:f1/pick_take

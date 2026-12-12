@@ -1,3 +1,4 @@
+# DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Al apagar Chaos Prison se borra todo lo de a20-a25, tambien las balas de shulker. Ejecutor: global. Forzar: /function dke:force/cp/stop
 # Ultimate v97: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: global. Forzar: /function dke:force/cp/a<N> o t<N>
@@ -46,5 +47,6 @@ dpbhook tower clear
 scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0
 kill @e[tag=dke.cpn]
+dpbhook cpx stop
 # Ultimate v199: sin espera de a11/a13 al apagar Chaos Prison
 scoreboard players set $wbig dke.f1 0

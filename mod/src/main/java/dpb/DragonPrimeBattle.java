@@ -229,6 +229,7 @@ public final class DragonPrimeBattle {
         dpb.ai.dragon.ChaosRays.tick(end);
         dpb.ai.dragon.UglyBlades.tick(end);   // DPB mod 1.0.32: espadas curvas de UGLY IMPACT
         dpb.ai.dragon.Bouncing.tick(end);   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
+        dpb.ai.dragon.PrisonAttacks.tick(end);   // DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (antes variantes del DKE)
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.vfx.CineSkip.tick(end);   // DPB mod 1.0.28: salto de cinematicas (dos clics)
