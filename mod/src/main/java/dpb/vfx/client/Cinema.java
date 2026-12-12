@@ -30,6 +30,9 @@ public final class Cinema {
 
     private Cinema() {}
 
+    /** DPB mod 1.0.28: corta cualquier camara de cine (seguir, orbita, guion y paneo) / ejecutor: cliente (CineSkip) / forzar: saltar una cinematica */
+    static void stopAll() { target = -1; fEnt = -1; oEnt = -1; sScript = null; }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Cinema::onCamera);
         NeoForge.EVENT_BUS.addListener(Cinema::onTick);   // DPB mod 1.0.25: fuera del repartidor: la camara de cine debe acabar aunque se salga del End

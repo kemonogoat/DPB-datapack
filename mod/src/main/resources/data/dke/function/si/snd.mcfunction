@@ -18,14 +18,12 @@ execute if score $t dke.si matches 74 as @e[type=minecraft:block_display,tag=dke
 execute if score $t dke.si matches 96 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 4 0.9
 execute if score $t dke.si matches 118 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.beacon.ambient hostile @a ~ ~ ~ 4 0.9
 # Esferas: el tono sube segun se acercan
-execute if score $t dke.si matches 178 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.firework_rocket.twinkle hostile @a ~ ~ ~ 4 0.7
 execute if score $t dke.si matches 184 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 5 0.7
 execute if score $t dke.si matches 190 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 5 0.9
 execute if score $t dke.si matches 196 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 5 1.1
 execute if score $t dke.si matches 201 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 6 1.3
 execute if score $t dke.si matches 206 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 6 1.5
 execute if score $t dke.si matches 210 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.amethyst_block.chime hostile @a ~ ~ ~ 6 1.8
-execute if score $t dke.si matches 214 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.firework_rocket.twinkle hostile @a ~ ~ ~ 6 1.3
 # Alas: capa tensa que sube y silencio corto antes del climax (269-275)
 execute if score $t dke.si matches 230 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.respawn_anchor.charge hostile @a ~ ~ ~ 5 0.6
 execute if score $t dke.si matches 231 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.ender_dragon.flap hostile @a ~ ~ ~ 2.5 1.3
@@ -36,11 +34,9 @@ execute if score $t dke.si matches 259 as @e[type=minecraft:block_display,tag=dk
 execute if score $t dke.si matches 262 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.ender_dragon.flap hostile @a ~ ~ ~ 4 0.9
 execute if score $t dke.si matches 267 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.respawn_anchor.charge hostile @a ~ ~ ~ 7 1.5
 # Climax de las alas
-execute if score $t dke.si matches 276 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.firework_rocket.large_blast hostile @a ~ ~ ~ 10 0.7
 execute if score $t dke.si matches 276 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.lightning_bolt.thunder hostile @a ~ ~ ~ 6 0.5
 execute if score $t dke.si matches 276 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.ender_dragon.flap hostile @a ~ ~ ~ 8 0.5
 execute if score $t dke.si matches 277 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.player.levelup hostile @a ~ ~ ~ 5 1.4
-execute if score $t dke.si matches 282 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.firework_rocket.twinkle hostile @a ~ ~ ~ 6 0.9
 execute if score $t dke.si matches 296 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:block.beacon.ambient hostile @a ~ ~ ~ 5 1.2
 # Gran aletazo (t327) y los dos golpes de la subida
 execute if score $t dke.si matches 327 as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] at @s run playsound minecraft:entity.ender_dragon.flap hostile @a ~ ~ ~ 10 0.5

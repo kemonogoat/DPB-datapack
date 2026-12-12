@@ -30,6 +30,9 @@ public final class CrackFlares {
 
     private CrackFlares() {}
 
+    /** DPB mod 1.0.30: quema a quien este en esa columna de llamarada (la usan las grietas del Final Roar) / ejecutor: IslandBreak */
+    static void burn(Vec3 at, long from, long to, double h) { BURNS.add(new Burn(at, from, to, h)); }
+
     public static void tick(ServerLevel l) {
         long now = l.getServer().getTickCount();
         if (!BURNS.isEmpty()) {

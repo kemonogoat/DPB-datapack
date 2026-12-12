@@ -135,6 +135,9 @@ public final class DpbCommand {
                 // step: la posicion es el origen del haz; devuelve 0 al acabar la ruta
                 .then(Commands.literal("deathstrike")
                         .then(Commands.literal("warn").executes(c -> dpb.ai.dragon.DeathRoutes.warn(end(c))))
+                        // DPB mod 1.0.30: /dpbhook deathstrike figure <0-11>: figura de la proxima pasada (prueba)
+                        .then(Commands.literal("figure").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 11))
+                                .executes(c -> dpb.ai.dragon.DeathRoutes.force(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")))))
                         .then(Commands.literal("fire").executes(c -> dpb.ai.dragon.DeathRoutes.fire(end(c))))
                         .then(Commands.literal("step").executes(c -> dpb.ai.dragon.DeathRoutes.step(end(c), c.getSource().getPosition())))
                         .then(Commands.literal("clear").executes(c -> dpb.ai.dragon.DeathRoutes.clear(end(c)))))

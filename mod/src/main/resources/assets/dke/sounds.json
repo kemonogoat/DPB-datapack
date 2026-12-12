@@ -2570,5 +2570,86 @@
         "stream": true
       }
     ]
+  },
+  "fx.ds.beam": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/ds_beam",
+        "attenuation_distance": 96
+      }
+    ]
+  },
+  "fx.laser.hit": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/laser_hit",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "death.blackhole": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/blackhole",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "death.collapse": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/collapse",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "death.waves_back": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/waves_back",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "death.nova_charge": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/nova_charge",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "death.nova": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/nova",
+        "attenuation_distance": 1024
+      }
+    ]
+  },
+  "death.rumble": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/death_rumble",
+        "attenuation_distance": 512
+      }
+    ]
+  },
+  "death.tower": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "dke:sfx/fx/v130/tower_burst",
+        "attenuation_distance": 256
+      }
+    ]
   }
 }

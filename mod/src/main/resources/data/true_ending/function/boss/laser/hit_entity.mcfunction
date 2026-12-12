@@ -1,13 +1,6 @@
+# DPB mod 1.0.28: golpe del laser de TRU.E a una entidad: estallido de lineas del mod (antes particulas vanilla), sonidos y dano 24. Ejecutor: la entidad golpeada. Forzar: el laser de la Chaos Prison
+execute if predicate true_ending:chance/10_percent run dpbvfx lines blast ~ ~1 ~ 0.35 0 FF13F8 14
 playsound minecraft:entity.blaze.death hostile @a[distance=..64] ~ ~ ~ 1.4 .6
 playsound minecraft:item.trident.thunder hostile @a[distance=..64] ~ ~ ~ 1.4 2
-
-particle explosion ~ ~1 ~ 0 0 0 0 1 force @a[distance=..128]
-
-particle end_rod ~ ~1 ~ 0 0 0 1 30 force @a[distance=..128]
-particle end_rod ~ ~1 ~ 0 0 0 .5 30 force @a[distance=..128]
-particle end_rod ~ ~1 ~ 0 0 0 .25 30 force @a[distance=..128]
-particle flash ~ ~1 ~ 0 0 0 .25 6 force @a[distance=..128]
-
-particle dragon_breath ~ ~1 ~ 0 0 0 .3 2 normal
 
 damage @s 24 true_ending:mob_attack_pierce_shield by @e[sort=nearest,limit=1,type=ender_dragon]

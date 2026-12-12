@@ -1,5 +1,7 @@
 package dpb.island;
 
+import dpb.vfx.VfxPayload;
+import dpb.block.DpbBlocks;
 import dpb.vfx.DebrisPayload;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -33,7 +35,12 @@ public final class IslandBreak {
         final List<Step> steps = new ArrayList<>();
         int at;
         int speed;
+        boolean blood;   // 1.0.30: deja sangre de dragon en el fondo
     }
+
+    /** DPB mod 1.0.30: sangre de dragon que dejaron las grietas del Final Roar (se quita en restore) */
+    private static final List<BlockPos> BLOOD = new ArrayList<>();
+    private static long nextFlare;
 
     private static final List<Crack> OPEN = new ArrayList<>();
     /** Columnas rotas como maximo: la isla queda danada, no desaparece. */
@@ -47,7 +54,7 @@ public final class IslandBreak {
         float f = Mth.clamp(h / (float) limit, 0, 1);
         RandomSource r = l.random;
         if (h <= 1) { nextEdge = 220; edges = 0; }
-        if (h < limit && columns < MAX_COLUMNS && r.nextFloat() < (1 + 4 * f) / 40f) fracture(l, r, f);
+        if (h < limit && columns < MAX_COLUMNS && r.nextFloat() < (2 + 6 * f) / 40f) fracture(l, r, f);   // 1.0.30: mas grietas (antes (1+4f)/40)
         if (h < limit && f > 0.5f && columns < MAX_COLUMNS && r.nextFloat() < 0.012f * f) crater(l, r, f);
         if (h < limit && (h == 120 || h == 380 || h == 640 || h == 900)) greatCrack(l, r, f);
         if (h >= nextEdge && h < limit - 80 && edges < 14 && FALLS.size() < 3) {
@@ -65,12 +72,16 @@ public final class IslandBreak {
         if (l.getGameTime() == lastAdvance) return;   // 1.0.27: tambien desde Garden.tick (forzado fuera del Final Roar): una vez por tick
         lastAdvance = l.getGameTime();
         fallTick(l);
+        bloodFlares(l);
         if (OPEN.isEmpty()) return;
         List<DebrisPayload.Piece> bits = new ArrayList<>();
         for (Iterator<Crack> it = OPEN.iterator(); it.hasNext(); ) {
             Crack c = it.next();
             Step s = null;
-            for (int i = 0; i < c.speed && c.at < c.steps.size(); i++) open(l, s = c.steps.get(c.at++), bits);
+            for (int i = 0; i < c.speed && c.at < c.steps.size(); i++) {
+                open(l, s = c.steps.get(c.at++), bits);
+                if (c.blood && s.depth >= 2 && l.random.nextInt(3) == 0) bleed(l, s.x, s.z);
+            }
             if (s != null && l.getGameTime() % 3 == 0)
                 l.playSound(null, s.x, 64, s.z, SoundEvents.DEEPSLATE_BREAK, SoundSource.HOSTILE, 3f, 0.5f + l.random.nextFloat() * 0.3f);
             if (c.at >= c.steps.size()) it.remove();
@@ -95,6 +106,7 @@ public final class IslandBreak {
         double x = Math.cos(a) * d, z = Math.sin(a) * d, dir = r.nextDouble() * Math.PI * 2;
         Crack c = new Crack();
         c.speed = 4 + (int) (f * 5);
+        c.blood = r.nextFloat() < 0.3f;
         List<Step> one = new ArrayList<>(), two = new ArrayList<>();
         int len = 9 + (int) (f * 20) + r.nextInt(12);
         arm(r, x, z, dir, len, 1.0 + f * 0.9, one, 0);
@@ -170,10 +182,63 @@ public final class IslandBreak {
         }
     }
 
+    /** DPB mod 1.0.30: llena de sangre de dragon el fondo de esa columna de grieta / ejecutor: advance (grietas con blood) / forzar: /dpb skip roar */
+    private static void bleed(ServerLevel l, int x, int z) {
+        if (BLOOD.size() > 400) return;
+        int g = IslandLayout.groundY(l, x, z, 100);
+        if (g == Integer.MIN_VALUE || g < 45) return;
+        BlockPos p = new BlockPos(x, g + 1, z);
+        if (!l.getBlockState(p).isAir() || !l.getBlockState(p.above()).isAir()) return;
+        l.setBlock(p, DpbBlocks.DRAGON_BLOOD.get().defaultBlockState(), 3);
+        BLOOD.add(p);
+    }
+
+    /**
+     * DPB mod 1.0.30: la sangre de las grietas del Final Roar salpica mucho y suelta llamaradas (verticales o en arco hacia otra
+     * sangre) que queman / ejecutor: advance (cada tick) / forzar: /dpb skip roar y esperar a que se abran grietas
+     */
+    private static void bloodFlares(ServerLevel l) {
+        if (BLOOD.isEmpty()) return;
+        long now = l.getServer().getTickCount();
+        RandomSource r = l.random;
+        if (now % 4 == 0) {   // salpicaduras
+            BlockPos p = BLOOD.get(r.nextInt(BLOOD.size()));
+            if (l.getBlockState(p).is(DpbBlocks.DRAGON_BLOOD.get()))
+                PacketDistributor.sendToPlayersInDimension(l, new VfxPayload(VfxPayload.PUFF, 0, p.getX() + 0.5, p.getY() + 0.9, p.getZ() + 0.5,
+                        0.4, 0.2, 0.4, r.nextBoolean() ? 0xB04CFF : 0xFF5AD8, 0.5f + r.nextFloat() * 0.4f, 14, r.nextBoolean() ? 3 : 1, 0.45f));
+        }
+        if (now < nextFlare) return;
+        nextFlare = now + 6 + r.nextInt(12);
+        BlockPos pa = BLOOD.get(r.nextInt(BLOOD.size()));
+        if (!l.getBlockState(pa).is(DpbBlocks.DRAGON_BLOOD.get())) { BLOOD.remove(pa); return; }
+        Vec3 a = new Vec3(pa.getX() + 0.5, pa.getY() + 0.9, pa.getZ() + 0.5), b = null;
+        for (int i = 0; i < 20 && b == null && r.nextBoolean(); i++) {
+            BlockPos pb = BLOOD.get(r.nextInt(BLOOD.size()));
+            double d = Math.sqrt(pb.distSqr(pa));
+            if (d > 7 && d < 34 && l.getBlockState(pb).is(DpbBlocks.DRAGON_BLOOD.get())) b = new Vec3(pb.getX() + 0.5, pb.getY() + 0.9, pb.getZ() + 0.5);
+        }
+        double h;
+        int go;
+        if (b == null) { h = 9 + r.nextInt(12); go = 0; b = a.add(0, h, 0); CrackFlares.burn(a, now + 4, now + 30, h); }
+        else {
+            double d = a.distanceTo(b);
+            h = 6 + d * 0.4; go = (int) (14 + d * 0.7);
+            CrackFlares.burn(a, now + 2, now + 12, 4); CrackFlares.burn(b, now + go, now + go + 14, 4);
+        }
+        PacketDistributor.sendToPlayersInDimension(l, new VfxPayload(VfxPayload.BATTLEFX, 0, a.x, a.y, a.z, b.x, b.y, b.z,
+                r.nextBoolean() ? 0xB04CFF : 0xE070FF, (float) h, go, 0, 0));
+        l.playSound(null, a.x, a.y, a.z, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 2.2f, 0.5f + r.nextFloat() * 0.2f);
+        l.playSound(null, a.x, a.y, a.z, SoundEvents.LAVA_POP, SoundSource.HOSTILE, 2.5f, 0.5f);
+    }
+
     /** Rellena de golpe todo lo que rompio el Final Roar. No hace nada si no hay nada roto. */
     public static void restore(ServerLevel l) {
         OPEN.clear();
         FALLS.clear();   // 1.0.27
+        for (BlockPos b : BLOOD)   // 1.0.30: la sangre de las grietas (y lo que haya corrido alrededor) se va
+            for (BlockPos q : BlockPos.betweenClosed(b.offset(-3, -2, -3), b.offset(3, 1, 3)))
+                if (l.getBlockState(q).is(DpbBlocks.DRAGON_BLOOD.get())) l.setBlock(q, Blocks.AIR.defaultBlockState(), 2 | 16);
+        BLOOD.clear();
         columns = 0;
         IslandData d = IslandData.get(l);
         if (d.broken.isEmpty()) { d.low.clear(); return; }

@@ -1,5 +1,26 @@
-Dragon Prime Battle - DPB mod 1.0.27 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.30 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.30]
+- DEATHSTRIKE: 12 figuras nuevas simetricas sacadas del dibujo (pentagrama, estrella de 7, doble espiral, circulos tangentes, rombo, cuadrado con rayos, hexagono, rejilla, estrella de 8, rombos, triangulo y cruz con puntas de flecha); cada laser traza un trazo continuo y acaban a la vez. Sonido de laser nuevo e impacto nuevo (quemadura fundida, anillos y trozos del color del bloque), tambien en los laseres de GHASTMINE y de las torres. Forzar figura: /dpbhook deathstrike figure <0-11>.
+- Muerte: las 2 tomas de torres ya salen (cercanas e inclinadas); el agujero negro se forma en 1,3 s y suena el sonido nuevo, cada vez mas agudo y fuerte; sonidos propios (retumbe, ondas que vuelven, colapso, carga, explosion larga de 11 s, torres); al estallar vuelven a salir las ondas; destello blanco al golpe final para todos; el blanco final es uniforme y se va todo a la vez (sin circulo), tambien el bloom del cielo con shaders.
+- Final Roar: pilares en lavanda, rosa, violeta, ultravioleta y azules (sin blanco); la energia del suelo llega al borde de la isla, mas intensa y cambiando de color, y sigue en los pedazos que caen; las particulas absorbidas vienen del borde; aura en el centro; la vista se pone blanca al acercarse al dragon (se ve al final).
+- Grietas: mas grietas; algunas se llenan de sangre de dragon que salpica y suelta llamaradas que queman; cada meteorito sacude la camara mas fuerte.
+  Probar: /dpb skip roar, esperar las grietas y matar al dragon; /dpb attack deathstrike
+
+[DPB mod 1.0.29]
+- Muerte del dragon rehecha (20 s): la camara lo sigue, 2 planos a torres que revientan (las demas revientan despues), plano lejano acostado que se aleja con ondas que llegan al borde de la isla, plano cenital que gira alrededor del dragon y baja hasta su altura, se aleja frenando y las ondas se paran y vuelven hacia dentro.
+- Agujero negro (7 s): el dragon se desploma en un agujero negro gigante que crece: horizonte negro, anillo de fotones, disco de acrecion morado que gira, anillo de Einstein, chorros de plasma por los polos, rayos cada vez mas seguidos, materia en espiral y trozos de la isla tragados. Distorsion de pantalla con shader propio (sin Iris); con Iris y shaders, lente de geometria y el bloom del pack.
+- Explosion: el agujero se encoge y estalla; la camara se aleja a 1000 bloques mientras cientos de destellos, estelas y ondas consumen la isla y la luz la alcanza. Pantalla blanca con brillo (bloom con shaders) que se disuelve en 10 s, con Ascent sonando, el jugador a salvo en el suelo y la lluvia de experiencia.
+  Probar: /dpb skip roar y matar al dragon (con y sin Iris)
+
+[DPB mod 1.0.28]
+- Invocacion: sin sonidos de fuegos artificiales. La luz ya no sale de la punta de bedrock sino del hueco del portal: anillo de colores, ondas, cortinas de luz y lineas largas que suben con chispas. Los dragones de luz de los lados empiezan mas lejos del centro.
+- Alas: aparecen plegadas, se estiran en el climax y un solo aleteo fuerte (con temblor) las lanza arriba con el huevo, las llaves y el cofre.
+- GOLDEN SPEAR, FISSION/FURIOUS FISSION (prisma, anillo, cuenta atras, explosiones, onda y supernova) y el laser de TRU.E de la Chaos Prison ya no parecen particulas: son VFX de lineas (nuevo /dpbvfx lines). El laser de TRU.E alterna colores complementarios con helice y pulsos.
+- Chaos Prison: jaula, pilares de luz, laser de barrido y barrotes de la prision con parejas de colores complementarios que van cambiando (antes un solo color).
+- Saltar cinematicas: manteniendo clic izquierdo + derecho se saltan la invocacion, la intro de Chaos Prison, el monologo y su intro, la camara al empezar Chaos Prison y la muerte del dragon. Abajo a la derecha sale un raton con los dos botones pulsados y "SKIP" (la barra se llena al mantener).
+  Probar: /dpb attack golden_spear, ender_fission, furious_fission; /dpb summon y mantener los dos clics; matar al dragon y saltar la muerte
 
 [DPB mod 1.0.27]
 - Un solo archivo: sonidos, musica, modelos y texturas van dentro del jar (ya no hace falta DPB-resources.zip ni el paquete de recursos). Quitar "DPB Resources" de resourcepacks.
@@ -14,21 +35,3 @@ LOG DE CAMBIOS (ultimos 5)
 - /dpb skip towers: en Set of Fools salta la raid; en la Chaos Prison revienta los cristales de las torres (antes no hacia nada).
 - Grietas de la raid mas delgadas en su maximo (mismo largo).
   Probar: /dpb skip raid, towers, chaos, monologue, prime, roar desde varias fases
-
-[DPB mod 1.0.25]
-- Optimizacion: en el cliente, los efectos de DPB solo corren en el End (y un momento despues de salir o de un /dpbvfx); fuera de ahi no se ejecuta nada del mod en cada fotograma.
-- Servidor: sin jugadores en el End se salta todo lo de la pelea; el tick de entidades sale enseguida si no es el dragon o un blaze. Probado en servidor dedicado: arranca sin cargar nada de cliente.
-- Codigo muerto quitado: 20 funciones sin uso (restos del eye dash viejo, ondas verticales, trims, etc.) y el tornado viejo (asientos y lanzamientos), que hacia 4 busquedas de entidades por tick.
-- Arreglado REAPER: rpr/ray no cargaba por una chispa mal convertida en 1.0.24.
-  Probar: entrar al End y pelear normal; /dpb attack reaper
-
-[DPB mod 1.0.24]
-- Todos los ataques pendientes sin particulas vanilla: ENDER BLADE, EVOLVED VORTEX, UGLY IMPACT, FISSION/FURIOUS FISSION, REAPER, RAIN AMETHYST, SHOCKTRAIN, METEOR BURST, SNIPER TOWER, HYPERCHARGE y GOLDEN SPEAR pasan a VFX del mod (mismos puntos, colores, tamanos y tiempos).
-- Nuevo /dpbvfx shape: una figura entera (grieta, anillo, circulo magico...) en un solo comando y paquete en vez de cientos de lineas (de 10.551 lineas de particulas a unas 2.300).
-  Probar: /dpb attack ender_blade, evolved_vortex, ugly_impact, ender_fission, furious_fission, reaper, rain_amethyst, shocktrain, meteor_burst, sniper_tower, hypercharge_blaze, golden_spear
-
-[DPB mod 1.0.23]
-- BLAST sin particulas vanilla: sello VFX en el suelo (triangulo, cuadrado, hexagono) que gira y se cierra siguiendo el relieve, esfera de carga en la boca del dragon, laser VFX y explosion con onda, chispas y humo.
-- FURIOUS BLAST: grietas moradas VFX que se ramifican, laten y se encogen; estela VFX de las minas.
-- SOUL DRILL y FURIOUS DRILL: todas sus particulas pasan a VFX del mod (nuevo /dpbvfx puff: mismo sitio, dispersion y cantidad que la particula).
-  Probar: /dpb attack blast, /dpb attack furious_blast, /dpb attack soul_drill, /dpb attack furious_drill

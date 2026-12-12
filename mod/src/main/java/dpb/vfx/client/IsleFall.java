@@ -127,6 +127,17 @@ public final class IsleFall {
         ALL.removeIf(b -> ++b.age > LIFE);
     }
 
+    /** DPB mod 1.0.30: capa de energia del Final Roar sobre la cara de arriba de un bloque que cae (coords del bloque) / ejecutor: cliente (render) */
+    private static void energy(com.mojang.blaze3d.vertex.VertexConsumer vc, org.joml.Matrix4f m, float t, float rx, float rz) {
+        float flow = 0.5f + 0.5f * Mth.sin(rx * 0.5f + rz * 0.4f - t * 0.25f);
+        int col = ClientVfx.roarCol(t * 0.012f + (rx + rz) * 0.05f);
+        int a = (int) (255 * (0.35f + 0.45f * flow * flow) * Mth.clamp((LIFE - t) / 25f, 0, 1));
+        float y = 1.02f;
+        float[][] q = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+        for (float[] p : q)
+            vc.addVertex(m, p[0], y, p[1]).setUv(0.5f, 0.5f).setColor((col >> 16) & 255, (col >> 8) & 255, col & 255, a).setLight(0xF000F0);
+    }
+
     private static void render(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES || ALL.isEmpty()) return;
         var mc = Minecraft.getInstance();
@@ -136,6 +147,8 @@ public final class IsleFall {
         PoseStack ps = e.getPoseStack();
         var buf = mc.renderBuffers().bufferSource();
         var br = mc.getBlockRenderer();
+        // DPB mod 1.0.30: en el Final Roar la energia del suelo sigue en los pedazos que caen (cara de arriba de cada bloque)
+        com.mojang.blaze3d.vertex.VertexConsumer glow = ClientVfx.roarCenter() != null ? buf.getBuffer(ClientVfx.spriteType("glow", ClientVfx.shaderPack(), true)) : null;
         for (Body b : ALL) {
             float t = b.age + pt, split = Math.max(0, t - HINGE - 6);
             float shrink = Mth.clamp((LIFE - t) / 25f, 0, 1);
@@ -149,6 +162,7 @@ public final class IsleFall {
                 ps.translate(b.rel[i * 3] + b.drift[i * 3] * split, b.rel[i * 3 + 1] + b.drift[i * 3 + 1] * split, b.rel[i * 3 + 2] + b.drift[i * 3 + 2] * split);
                 if (shrink < 1) { ps.translate(0.5, 0.5, 0.5); ps.scale(shrink, shrink, shrink); ps.translate(-0.5, -0.5, -0.5); }
                 br.renderSingleBlock(b.st[i], ps, buf, b.light, OverlayTexture.NO_OVERLAY);
+                if (glow != null) energy(glow, ps.last().pose(), t, b.rel[i * 3], b.rel[i * 3 + 2]);
                 ps.popPose();
             }
             ps.popPose();

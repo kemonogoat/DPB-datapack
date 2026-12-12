@@ -1,24 +1,3 @@
-execute run function true_ending:boss/laser/raycast
-
-
-
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^ ^ ^ ^ ^100000000000000000 0.000000000000000008 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^ ^.5 ^ ^ ^100000000000000000 0.00000000000000001 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^ ^1 ^ ^ ^100000000000000000 0.000000000000000016 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^ ^1.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^.5 ^ ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^ ^-.5 ^.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^.5 ^ ^1 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^-.5 ^ ^1.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^-.2 ^.4 ^ ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^-.7 ^-.2 ^.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^.5 ^-.8 ^1 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^-.5 ^-.2 ^1.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^.3 ^-.1 ^.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^.1 ^.4 ^1 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^-.8 ^.2 ^1.5 ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-#execute if predicate true_ending:chance/50_percent run particle dragon_breath ^0 ^.4 ^ ^ ^ ^100000000000000000 0.000000000000000015 0 force @a[distance=..128]
-
+# DPB mod 1.0.28: laser de TRU.E: el mod lo dibuja con lineas (colores complementarios de Duo, nucleo blanco, helice, pulsos y choque; lines tbeam busca el primer bloque hasta 128) y el raycast solo hace el dano. Ejecutor: dragon TRU.E, en el origen del laser y con su giro; $(b) 0/1 = cual de los 2 lasers. Forzar: el laser de la Chaos Prison
+$dpbvfx lines tbeam ^ ^ ^ 128 $(b) FF13F8 3
+function true_ending:boss/laser/raycast

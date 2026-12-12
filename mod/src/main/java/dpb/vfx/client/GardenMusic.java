@@ -23,6 +23,18 @@ public final class GardenMusic {
     private static final int LENGTH = 908, OVERLAP = 70, FADE_IN = 60, FADE_OUT = 60, FADE_STOP = 50;
     private static final List<Track> TRACKS = new ArrayList<>();
     private static boolean on;
+    private static int onceLeft;
+
+    /**
+     * DPB mod 1.0.29: Ascent una vez (con fundido) desde el blanco final de la muerte del dragon, aunque el servidor no haya
+     * encendido el ambiente; si luego lo enciende sigue en bucle, si no se apaga sola al acabar la pista /
+     * ejecutor: cliente (DeathCine) / forzar: matar al dragon
+     */
+    static void once() {
+        if (on) return;
+        on = true;
+        onceLeft = LENGTH - FADE_OUT;
+    }
 
     private GardenMusic() {}
 
@@ -31,7 +43,7 @@ public final class GardenMusic {
     }
 
     public static void set(boolean v) {
-        on = v;
+        on = v; onceLeft = 0;
         if (!v) for (Track t : TRACKS) t.fadeOut(FADE_STOP);
     }
 
@@ -39,6 +51,7 @@ public final class GardenMusic {
         Minecraft mc = Minecraft.getInstance();
         if (on && (mc.level == null || mc.level.dimension() != Level.END)) set(false);
         TRACKS.removeIf(Track::isStopped);
+        if (onceLeft > 0 && --onceLeft == 0) { set(false); return; }   // 1.0.29: fin de la pista de la muerte
         if (!on) return;
         Track last = TRACKS.isEmpty() ? null : TRACKS.get(TRACKS.size() - 1);
         if (last == null || (last.age >= LENGTH - OVERLAP && !last.leaving)) {

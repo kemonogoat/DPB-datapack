@@ -67,7 +67,7 @@ public final class DragonPrimeBattle {
         modBus.addListener(dpb.block.DpbFluids::setup);
         ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientHub.init(); dpb.vfx.client.ClientVfx.init();   // DPB mod 1.0.25: ClientHub = repartidor unico de eventos de cliente
-            dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.IsleFall.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
+            dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.RoarFx.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.IsleFall.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
 
     // ============================================================================================ comandos y red
@@ -89,7 +89,9 @@ public final class DragonPrimeBattle {
                 .playToClient(dpb.vfx.ShapePayload.TYPE, dpb.vfx.ShapePayload.CODEC,   // DPB mod 1.0.24: figuras de VFX (/dpbvfx shape)
                         (p, c) -> c.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.shape(p); }))
                 .playToClient(dpb.vfx.RoutePayload.TYPE, dpb.vfx.RoutePayload.CODEC,   // 1.0.17: rutas del DEATHSTRIKE
-                        (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.route(p); }));
+                        (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.route(p); }))
+                .playToServer(dpb.vfx.SkipPayload.TYPE, dpb.vfx.SkipPayload.CODEC,   // DPB mod 1.0.28: el jugador pide saltar la cinematica
+                        (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dpb.vfx.CineSkip.request(sp); }));
     }
 
     // ============================================================================================ IA
@@ -214,6 +216,7 @@ public final class DragonPrimeBattle {
         dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
+        dpb.vfx.CineSkip.tick(end);   // DPB mod 1.0.28: salto de cinematicas (dos clics)
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
         dpb.ai.dragon.PlaneWave.tick(end);   // 1.0.16: ondas de VIRTUE
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives

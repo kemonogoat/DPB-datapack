@@ -1,11 +1,8 @@
+# DPB mod 1.0.28: raycast del laser de TRU.E sin particulas (lo dibuja el mod en laser/init); hace el dano y para en el primer bloque. Ejecutor: dragon TRU.E, avanzando por el laser. Forzar: el laser de la Chaos Prison
 scoreboard players add temp trueEnding_count 1
 execute positioned ~ ~-1 ~ as @e[distance=..1.5,type=!#true_ending:misc,type=!ender_dragon] at @s run function true_ending:boss/laser/hit_entity
 
-particle dust{color:[1.000,0.075,0.973],scale:1} ~ ~ ~ .3 .3 .3 0 2 force @a[distance=..32]
-particle electric_spark ~ ~ ~ .3 .3 .3 0 1 force @a[distance=..128]
-execute if predicate true_ending:chance/2_percent run particle dragon_breath ~ ~ ~ .3 .3 .3 .1 1 force @a[distance=..128]
 
-execute if predicate true_ending:chance/50_percent run particle end_rod ^ ^ ^ ^ ^ ^10000000000000000000000 0.0000000000000000000009 0 force @a[distance=..256]
 
 
 

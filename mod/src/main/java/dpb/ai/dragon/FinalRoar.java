@@ -212,6 +212,7 @@ public final class FinalRoar {
     private static void meteorHit(ServerLevel l, Vec3 p, float size) {
         float k = size / 3f;
         send(l, new VfxPayload(VfxPayload.BLASTWAVE, 0, p.x, p.y + 0.5, p.z, 0, 0, 0, 0xB04CFF, 3.5f * k, 20, 0, 0));
+        send(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 1.4f * Math.min(1.3f, k), 16, 0, 0));   // DPB mod 1.0.30: cada meteorito sacude mas que el temblor constante
         l.playSound(null, p.x, p.y, p.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4f, 0.7f);
         for (ServerPlayer pl : l.players()) {
             if (pl.isSpectator() || pl.isCreative() || pl.distanceToSqr(p) > 16 * k * k) continue;

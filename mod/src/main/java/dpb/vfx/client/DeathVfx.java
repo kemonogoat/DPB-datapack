@@ -35,10 +35,18 @@ final class DeathVfx {
     private static final int[][] PAL = {{RED, PINK, CORE, UV}, {0xB04CFF, 0xD68CFF, 0xF4E2FF, 0x5A1FB0},
             {0xFF13F8, 0xFF8AFB, 0xFFE6FF, 0x7A18E0}};   // 1.0.17: magenta del laser de barrido
 
-    private static int[] pal(Line l) { return PAL[(l.style & 8) != 0 ? 1 : (l.style & 16) != 0 ? 2 : 0]; }
+    // DPB mod 1.0.28: el laser de barrido de la Chaos Prison (magenta) ya no es de un solo color: pareja complementaria de Duo que
+    // cambia cada 4 s / ejecutor: cliente / forzar: /dpb attack cp/all_a
+    private static int[] pal(Line l) {
+        if ((l.style & 16) != 0) {
+            var mc = Minecraft.getInstance();
+            return Duo.pal4(mc.level == null ? 0 : (mc.level.getGameTime() % 100000L) / 80f + (l.hashCode() & 7));
+        }
+        return PAL[(l.style & 8) != 0 ? 1 : 0];
+    }
 
     /** hit = el laser toca superficie; 1.0.17: vis = 1 sobre la isla y baja poco a poco a 0 al salir de ella */
-    private static final class Line { Vec3 a, b, pa, pb; int upd; int style, age, life; float w, vis = 1, visO = 1; boolean hit;
+    private static final class Line { Vec3 a, b, pa, pb, lastMark; int upd; int style, age, life; float w, vis = 1, visO = 1; boolean hit;
         /** 1.0.16: extremo interpolado (solo los laseres ligados a una entidad, que llegan una vez por tick). */
         Vec3 at(boolean end, float pt) {
             Vec3 now = end ? b : a, old = end ? pb : pa;
@@ -46,6 +54,9 @@ final class DeathVfx {
         }
     }
     private static final class Debris { Vec3 p, v; int age, life, col; float s; }
+    /** DPB mod 1.0.30: marca de impacto en la superficie: quemadura fundida que se enfria (ring = onda plana que se abre). */
+    private static final class Scorch { Vec3 p; int age, life, col; float s; boolean ring; }
+    private static final List<Scorch> SCORCH = new ArrayList<>();
     private static final List<Debris> DEBRIS = new ArrayList<>();
     private static final class Kanji { Vec3 c; float yaw, size; int age, life; long seed; }
     private static final class P { Vec3 p, v; int age, life, col; float s; }
@@ -53,8 +64,8 @@ final class DeathVfx {
     private static final List<Kanji> KANJI = new ArrayList<>();
     private static final List<P> PARTS = new ArrayList<>();
 
-    static boolean empty() { return LINES.isEmpty() && KANJI.isEmpty() && PARTS.isEmpty() && DEBRIS.isEmpty() && ROUTES.isEmpty(); }
-    static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); DEBRIS.clear(); ROUTES.clear(); }
+    static boolean empty() { return LINES.isEmpty() && KANJI.isEmpty() && PARTS.isEmpty() && DEBRIS.isEmpty() && ROUTES.isEmpty() && SCORCH.isEmpty(); }
+    static void clear() { LINES.clear(); KANJI.clear(); PARTS.clear(); DEBRIS.clear(); ROUTES.clear(); SCORCH.clear(); }
 
     /** estilo: 0 cinta, 2 laser (+ 4 si es negro, + 8 violeta, + 16 magenta); ent liga el laser a una entidad o ruta (interpolado) */
     static void line(int ent, double x, double y, double z, double x2, double y2, double z2, String style, float w, int life) {
@@ -205,6 +216,69 @@ final class DeathVfx {
         return !st.getFluidState().isEmpty() || !st.getCollisionShape(mc.level, p).isEmpty();
     }
 
+    /**
+     * DPB mod 1.0.30: impacto del laser contra la superficie (todos los laseres de DeathVfx: DEATHSTRIKE, GHASTMINE, barridos de
+     * las torres): deja una quemadura fundida que se enfria por donde pasa, ondas planas cada 5 ticks, trozos del color del bloque
+     * tocado y chispas que saltan en abanico / ejecutor: cliente (tick) / forzar: /function dke:force/deathstrike o un ataque con laser
+     */
+    private static void impactTick(Line lz) {
+        Minecraft mc = Minecraft.getInstance();
+        int[] pal = pal(lz);
+        Vec3 g = lz.b;
+        if (SCORCH.size() < 700 && (lz.lastMark == null || lz.lastMark.distanceToSqr(g) > 0.5)) {
+            Scorch q = new Scorch();
+            q.p = g; q.life = 70 + RND.nextInt(30); q.col = pal[0]; q.s = (1.3f + RND.nextFloat() * 0.7f) * Math.max(0.8f, lz.w * 1.6f);
+            SCORCH.add(q);
+            lz.lastMark = g;
+        }
+        if (lz.age % 5 == 0 && SCORCH.size() < 700) {
+            Scorch q = new Scorch();
+            q.p = g; q.life = 14; q.col = RND.nextBoolean() ? pal[1] : pal[3]; q.s = 3.5f + RND.nextFloat() * 1.5f; q.ring = true;
+            SCORCH.add(q);
+        }
+        if (DEBRIS.size() >= 600) return;
+        int block = 0x6E6450;
+        if (mc.level != null) {
+            net.minecraft.core.BlockPos bp = net.minecraft.core.BlockPos.containing(g.x, g.y - 0.3, g.z);
+            var st = mc.level.getBlockState(bp);
+            int c = st.getMapColor(mc.level, bp).col;
+            if (!st.isAir() && c != 0) block = c;
+        }
+        for (int i = 0; i < 6; i++) {
+            Debris q = new Debris();
+            q.p = g.add(0, 0.2, 0);
+            double sp = i < 3 ? 0.22 : 0.12;
+            q.v = new Vec3(RND.nextGaussian() * sp, 0.3 + RND.nextDouble() * (i < 3 ? 0.35 : 0.6), RND.nextGaussian() * sp);
+            q.col = i < 3 ? (RND.nextInt(3) == 0 ? mix(block, 0x000000, 0.4f) : block) : i == 3 ? pal[2] : (RND.nextBoolean() ? pal[0] : pal[3]);
+            q.life = 14 + RND.nextInt(14); q.s = (i < 3 ? 0.16f : 0.1f) + RND.nextFloat() * 0.16f;
+            DEBRIS.add(q);
+        }
+    }
+
+    private static int mix(int a, int b, float t) {
+        int r = (int) Mth.lerp(t, (a >> 16) & 255, (b >> 16) & 255), gg = (int) Mth.lerp(t, (a >> 8) & 255, (b >> 8) & 255), bb = (int) Mth.lerp(t, a & 255, b & 255);
+        return (r << 16) | (gg << 8) | bb;
+    }
+
+    /** DPB mod 1.0.30: dibuja las marcas de impacto: brillo fundido (blanco -> color del laser -> brasa) y ondas planas / ejecutor: cliente (draw) */
+    private static void scorchDraw(VertexConsumer px, VertexConsumer gl, Matrix4f m, Vec3 cp, float pt) {
+        for (Scorch q : SCORCH) {
+            float u = Mth.clamp((q.age + pt) / q.life, 0, 1);
+            Vec3 c = q.p.add(0, 0.05, 0);
+            if (q.ring) { ringFlat(px, m, cp, c, 0.6 + u * q.s, 0.16f * (1 - u) + 0.04f, q.col, (1 - u) * 0.9f); continue; }
+            float heat = 1 - u, a = (float) Math.pow(heat, 1.4);
+            int col = u < 0.08f ? 0xFFFFFF : u < 0.35f ? mix(0xFFFFFF, q.col, (u - 0.08f) / 0.27f) : mix(q.col, 0x3A0820, (u - 0.35f) / 0.65f);
+            flat(gl, m, cp, c, q.s * (1 + 0.25f * u), col, 0.85f * a);
+            if (u < 0.3f) flat(gl, m, cp, c.add(0, 0.01, 0), q.s * 0.45f, 0xFFFFFF, (1 - u / 0.3f) * 0.9f);
+        }
+    }
+
+    /** Cuadro horizontal centrado en c (textura glow: disco suave). */
+    private static void flat(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 c, float s, int col, float a) {
+        double h = s * 0.5;
+        quad4(vc, m, cp, c.add(-h, 0, -h), c.add(h, 0, -h), c.add(h, 0, h), c.add(-h, 0, h), col, a);
+    }
+
     static void tick() {
         LINES.values().removeIf(l -> ++l.age > l.life);
         DEBRIS.removeIf(q -> {
@@ -213,21 +287,12 @@ final class DeathVfx {
             return ++q.age > q.life;
         });
         ROUTES.values().removeIf(r -> ++r.age > 600);
+        SCORCH.removeIf(q -> ++q.age > q.life);
         for (Line lz : LINES.values()) {
             if ((lz.style & 2) == 0) continue;
             lz.visO = lz.vis;
             lz.vis = Mth.clamp(lz.vis + (lz.hit ? 0.25f : -1f / 14), 0f, 1f);
-            if (lz.hit && DEBRIS.size() < 600) {   // impacto pixelado: trozos que saltan con gravedad y anillos planos
-                int[] pal = pal(lz);
-                for (int i = 0; i < 4; i++) {
-                    Debris q = new Debris();
-                    q.p = lz.b.add(0, 0.2, 0);
-                    q.v = new Vec3(RND.nextGaussian() * 0.18, 0.25 + RND.nextDouble() * 0.35, RND.nextGaussian() * 0.18);
-                    q.col = i == 0 ? pal[2] : i == 1 ? 0x2A0A1E : (RND.nextBoolean() ? pal[0] : pal[3]);
-                    q.life = 14 + RND.nextInt(10); q.s = 0.14f + RND.nextFloat() * 0.16f;
-                    DEBRIS.add(q);
-                }
-            }
+            if (lz.hit) impactTick(lz);
         }
         KANJI.removeIf(k -> ++k.age > k.life);
         PARTS.removeIf(q -> {
@@ -288,6 +353,7 @@ final class DeathVfx {
         VertexConsumer px = bs.getBuffer(tPx), gl = bs.getBuffer(tGl);
         // 1) pasada aditiva: brillo de todo
         for (Route r : ROUTES.values()) r.draw(px, gl, null, m, cp, pt, time, left, up);
+        scorchDraw(px, gl, m, cp, pt);   // DPB mod 1.0.30
         for (Line l : LINES.values()) {
             float f = fade(l.age + pt, l.life);
             boolean black = (l.style & 4) != 0;

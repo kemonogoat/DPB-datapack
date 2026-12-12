@@ -551,8 +551,9 @@ final class BattleFx {
             Vec3 at = c.add(o).add(dir.scale(sp * drag)).add(0, -0.022 * b * b, 0);
             float sz = i % 4 == 0 ? 3.2f : 1.1f + rnd(id, 5), sa = rnd(id, 6) * 6 + b * (0.15f + 0.3f * rnd(id, 7)), sb = rnd(id, 8) * 6 + b * 0.2f, al = Math.min(1, (1 - b / lf) * 2.2f);
             Vec3 ln = new Vec3(Mth.cos(sa) * Mth.cos(sb), Mth.sin(sb), Mth.sin(sa) * Mth.cos(sb)).scale(sz * 0.5);
-            Intro.ribbon(g, m, at.subtract(ln), at.add(ln), 1.3f, CAGE, 0.5f * al);
-            Intro.ribbon(px, m, at.subtract(ln), at.add(ln), i % 4 == 0 ? 0.42f : 0.28f, i % 5 == 0 ? 0xFFFFFF : lit(CAGE, 0.25f), al);
+            int bc = Duo.at(i * 0.37f, i & 1);             // DPB mod 1.0.28: barrotes de colores complementarios variados
+            Intro.ribbon(g, m, at.subtract(ln), at.add(ln), 1.3f, bc, 0.5f * al);
+            Intro.ribbon(px, m, at.subtract(ln), at.add(ln), i % 4 == 0 ? 0.42f : 0.28f, i % 5 == 0 ? 0xFFFFFF : lit(bc, 0.25f), al);
         }
     }
 

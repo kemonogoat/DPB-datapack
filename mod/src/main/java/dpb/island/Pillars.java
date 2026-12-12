@@ -245,6 +245,15 @@ public final class Pillars {
         for (var p : end.players()) end.playSound(null, p.blockPosition(), net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.45f);
     }
 
+    /** DPB mod 1.0.28: las torres que quedan en la cola revientan una por tick (al saltar la muerte) / ejecutor: servidor
+     *  (DeathBroadcast.skip) / forzar: saltar la cinematica de muerte */
+    public static void wreckRush() {
+        int n = WAITS.size();
+        WAITS.clear();
+        for (int i = 0; i < n; i++) WAITS.add(1);
+        wreckWait = Math.min(wreckWait, 1);
+    }
+
     /** Llamado cada tick (Garden.tick): revienta la siguiente torre de la cola. */
     public static void wreckTick(ServerLevel end) {
         if (WRECK.isEmpty()) return;

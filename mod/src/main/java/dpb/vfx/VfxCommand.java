@@ -61,6 +61,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx shape <estilo> <tamano> <suelo 0|1|2> <color> <x,y,z[,dx,dy,dz,vel,n]>...   (DPB mod 1.0.24) figura entera de un golpe (lo
  *     genera kit/tools/gen_shape.py desde las lineas "particle"): puntos relativos a la posicion de ejecucion; suelo 1/2 = la y del punto
  *     se mide desde la superficie (como "positioned over motion_blocking" / "_no_leaves").
+ * /dpbvfx lines <spear|drop|mark|hex|ring|implode|blast|wave|nova|tbeam> <pos> <a> <b> <color> <vida>   (DPB mod 1.0.28) VFX de
+ *     lineas de GOLDEN SPEAR, FISSION y el laser de TRU.E (vfx.client.AttackLines)
  * color: hex RRGGBB (con o sin #). vida y largo en ticks.
  */
 public final class VfxCommand {
@@ -454,6 +456,30 @@ public final class VfxCommand {
                             FloatArgumentType.getFloat(c, "dz"), puffColor(StringArgumentType.getString(c, "color")), FloatArgumentType.getFloat(c, "size"),
                             IntegerArgumentType.getInteger(c, "count"), st, FloatArgumentType.getFloat(c, "speed")), false);
                 })))))))))))
+            // DPB mod 1.0.28: /dpbvfx lines <tipo> <pos> <a> <b> <color> <vida>: VFX de lineas de AttackLines (ver su cabecera). Clave para
+            // refrescar = entidad que lo ejecuta; eje = su giro; tbeam busca aqui el choque del laser (a = largo maximo). Ejecutor: el del
+            // ataque. Forzar: execute as @p at @s anchored eyes run dpbvfx lines tbeam ^ ^ ^1 64 0 FFFFFF 20
+            .then(Commands.literal("lines").then(Commands.argument("kind", StringArgumentType.word())
+                .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(LINES, sb))
+                .then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("a", FloatArgumentType.floatArg(0, 512))
+                .then(Commands.argument("b", FloatArgumentType.floatArg(-512, 512)).then(color().then(i("life").executes(c -> {
+                    int kind = LINES.indexOf(StringArgumentType.getString(c, "kind"));
+                    if (kind < 0) return 0;
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    float a = FloatArgumentType.getFloat(c, "a"), b = FloatArgumentType.getFloat(c, "b");
+                    var rot = c.getSource().getRotation();
+                    Vec3 dv = Vec3.directionFromRotation(rot.x, rot.y);
+                    if (kind == 9) {   // tbeam: hasta el primer bloque solido
+                        var hit = c.getSource().getLevel().clip(new net.minecraft.world.level.ClipContext(p, p.add(dv.scale(Math.max(1, a))),
+                                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                                net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                        dv = hit.getLocation();
+                        a = 1;
+                    }
+                    Entity ex = c.getSource().getEntity();
+                    return send(c, p, new VfxPayload(VfxPayload.LINES, ex == null ? 0 : ex.getId(), p.x, p.y, p.z, dv.x, dv.y, dv.z,
+                            puffColor(StringArgumentType.getString(c, "color")), a, IntegerArgumentType.getInteger(c, "life"), kind, 0f, b, ""), false);
+                }))))))))
             // DPB mod 1.0.24: /dpbvfx shape (ver cabecera): figura de puntos de un ataque en un solo paquete. Ejecutor: el del ataque.
             // Forzar: /dpbvfx shape glow 1 1 FF00FF 0,0.2,0 1,0.2,0 2,0.2,0
             .then(Commands.literal("shape").then(Commands.argument("style", StringArgumentType.word())
@@ -476,6 +502,8 @@ public final class VfxCommand {
 
     /** DPB mod 1.0.23: estilos de /dpbvfx puff (el indice va en VfxPayload.count; los dibuja vfx.client.AttackFx.puff). */
     public static final java.util.List<String> PUFFS = java.util.List.of("glow", "spark", "star", "flame", "soul", "smoke", "shard", "portal", "flash", "boom", "sonic");
+    /** DPB mod 1.0.28: tipos de /dpbvfx lines (mismo orden que AttackLines). */
+    public static final java.util.List<String> LINES = java.util.List.of("spear", "drop", "mark", "hex", "ring", "implode", "blast", "wave", "nova", "tbeam");
 
     /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
      *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */

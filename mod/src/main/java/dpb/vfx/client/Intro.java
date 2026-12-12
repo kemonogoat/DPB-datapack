@@ -35,6 +35,8 @@ public final class Intro {
     static int wingLife, wingAge;
     static float wingScale;
     static boolean wingOn;
+    /** DPB mod 1.0.28: apaga ojo, alas, figuras y estela de la invocacion / ejecutor: cliente (CineSkip) / forzar: saltar la invocacion */
+    static void stopAll() { eyeOn = false; wingOn = false; prOn = false; TRAIL_A.clear(); TRAIL_B.clear(); trailAge = -1; pillar = null; pillarOut = -1; shPos = null; }
     private static boolean wingSeen;
     /** 1.0.2g: sigilo de la intro de Chaos Prison (figure "prison"): plano fijo de frente al jugador al empezar. */
     private static boolean prOn;
@@ -68,6 +70,9 @@ public final class Intro {
         ChestFairy.init();
         ChestFx.init();    // 1.0.20
         AttackFx.init();   // DPB mod 1.0.23
+        AttackLines.init();   // DPB mod 1.0.28
+        Lens.init();   // DPB mod 1.0.29: distorsion del agujero negro de la muerte
+        CineSkip.init();   // DPB mod 1.0.28
         ShockFall.init();
     }
 

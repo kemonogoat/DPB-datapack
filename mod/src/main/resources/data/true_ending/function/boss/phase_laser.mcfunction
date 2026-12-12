@@ -38,8 +38,9 @@ execute if score @s trueEnding_bosstime matches 2251 run playsound minecraft:ent
 execute if score @s trueEnding_bosstime matches 2250..2281 run tp @s ~ ~ ~ ~ 90
 
 #blehhhhhh :3
-execute if score insane_laser trueEnding_settings matches 1 if score @s trueEnding_bosstime matches 2251.. at @s rotated ~ 0 positioned ^-3 ^ ^-5 rotated as @s rotated ~ ~ run function true_ending:boss/laser/init
-execute if score @s trueEnding_bosstime matches 2251.. at @s rotated ~ 0 positioned ^-3 ^ ^-5 rotated as @s rotated ~-180 ~ run function true_ending:boss/laser/init
+# DPB mod 1.0.28: init recibe b (0 laser normal, 1 el segundo de insane_laser) para que el mod dibuje cada laser por separado. Ejecutor: dragon TRU.E. Forzar: el laser de la Chaos Prison
+execute if score insane_laser trueEnding_settings matches 1 if score @s trueEnding_bosstime matches 2251.. at @s rotated ~ 0 positioned ^-3 ^ ^-5 rotated as @s rotated ~ ~ run function true_ending:boss/laser/init {b:1}
+execute if score @s trueEnding_bosstime matches 2251.. at @s rotated ~ 0 positioned ^-3 ^ ^-5 rotated as @s rotated ~-180 ~ run function true_ending:boss/laser/init {b:0}
 
 #rotate 1 (x and z)
 execute if score @s trueEnding_bosstime matches 2281..2300 at @s run tp @s ~ ~ ~ ~4.5 ~

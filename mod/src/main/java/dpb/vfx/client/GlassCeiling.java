@@ -38,6 +38,8 @@ final class GlassCeiling {
     private static final int[] TINT = {0xFFFFFF, 0xE4F4FF, 0x8CF4F0, 0xFF8CF6, 0xD8B4FF, 0xFFFFFF};
     private static final int RED = IntroRelics.RED, CYAN = IntroRelics.CYAN3;   // 1.0.12: cine 3D
     private static boolean on;
+    /** DPB mod 1.0.28: quita el techo de cristal / ejecutor: cliente (CineSkip) / forzar: saltar la invocacion */
+    static void stopAll() { on = false; SHARDS.clear(); }
     private static Vec3 at;
     private static float radius;
     private static int age, life;

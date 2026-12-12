@@ -188,7 +188,19 @@ public final class ClientVfx {
     /** jaula de la Chaos Prison */
     private static final class Cage { int ent, color, life, age; float half, lift, spin; }
     private static Cage cage;
-    private static final int[] PILLAR_COLS = {0xFFFFFF, 0xFFB8F2, 0xE04CFF, 0x8E24FF, 0xC7A6FF};
+    // DPB mod 1.0.30: sin blanco puro (con bloom se veia todo blanco): lavanda, rosa claro, violeta, ultravioleta, pervinca y azul claro
+    private static final int[] PILLAR_COLS = {0xD9A0FF, 0xFF9CE6, 0xB26BFF, 0x8A55FF, 0x9FB2FF, 0x7E9CFF, 0xE6B6FF, 0xA77CFF};
+
+    /** DPB mod 1.0.30: color del Final Roar que fluye suave por la paleta de los pilares (s cualquiera: es ciclico) / ejecutor: cliente */
+    static int roarCol(float s) {
+        float q = s - Mth.floor(s / PILLAR_COLS.length) * PILLAR_COLS.length;
+        int i = (int) q;
+        float f = q - i;
+        return mix(PILLAR_COLS[i % PILLAR_COLS.length], PILLAR_COLS[(i + 1) % PILLAR_COLS.length], f * f * (3 - 2 * f));
+    }
+
+    /** DPB mod 1.0.30: posicion del dragon del Final Roar (encima del haz) o null si no hay haz / ejecutor: cliente (RoarFx) */
+    static Vec3 roarCenter() { Spiral sp = spiral; return sp == null || sp.rewind >= 0 ? null : new Vec3(sp.x, sp.top + 2, sp.z); }
     private static final List<Emit> EMITS = new ArrayList<>();
     /** k: 0 brillo, 1 anillo horizontal, 2 humo, 3 chispa (raya en la direccion de la velocidad), 4 destello, 5 casquillo,
      *  2.5.0: 6 rayita fija (de x,y,z a +e), 7 destello plano en el suelo, 8 bolita; delay = ticks sin dibujar al principio */
@@ -382,6 +394,8 @@ public final class ClientVfx {
             }
             case VfxPayload.BATTLEFX -> BattleFx.add(p);   // 1.0.15
             case VfxPayload.PUFF -> AttackFx.puff(p);       // DPB mod 1.0.23
+            case VfxPayload.LINES -> AttackLines.add(p);    // DPB mod 1.0.28
+            case VfxPayload.CINESKIP -> CineSkip.handle(p); // DPB mod 1.0.28: salto de cinematicas
             case VfxPayload.RAIDFX -> {
                 if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life(), p.x2(), p.y2());   // 1.0.20: + giro del laser   // 1.0.13: cofre de la raid
                 else RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12
@@ -1247,6 +1261,20 @@ public final class ClientVfx {
             glowQuad(vc, m, c, l, u, 34 * grow * beat, 0x8E24FF, 0.35f * fade * k);
             glowQuad(vc, m, c, l, u, 18 * grow * beat, 0xE04CFF, 0.6f * fade * k);
             glowQuad(vc, m, c, l, u, 8 * grow * beat, 0xFFFFFF, 0.9f * fade * k);
+            // DPB mod 1.0.30: aura del centro (al estilo del aura de los cristales del End con shaders, hecha aqui): motas suaves que giran
+            // en una esfera que respira, un velo grande y haces verticales finos que dan vueltas, todo con la paleta de los pilares
+            for (int i = 0; i < 18; i++) {
+                float yy = 1 - 2 * (i + 0.5f) / 18f, rr = Mth.sqrt(1 - yy * yy), an = i * 2.399963f + gt * (0.02f + 0.01f * (i % 3));
+                float rad = (9 + 2.5f * Mth.sin(gt * 0.05f + i)) * grow;
+                Vec3 q = c.add(Mth.cos(an) * rr * rad, yy * rad * 0.8f, Mth.sin(an) * rr * rad);
+                glowQuad(vc, m, q, l, u, (7 + 3 * Mth.sin(gt * 0.09f + i * 1.7f)) * grow, roarCol(gt * 0.01f + i * 0.45f), 0.28f * fade * k);
+            }
+            glowQuad(vc, m, c, l, u, 60 * grow * (1 + 0.08f * Mth.sin(gt * 0.07f)), roarCol(gt * 0.008f), 0.16f * fade * k);
+            for (int i = 0; i < 6; i++) {
+                float an = i * Mth.TWO_PI / 6 + gt * 0.012f, rad = 5 * grow;
+                Vec3 b0 = c.add(Mth.cos(an) * rad, -26 * grow, Mth.sin(an) * rad), b1 = c.add(Mth.cos(an) * rad, 26 * grow, Mth.sin(an) * rad);
+                Intro.ribbon(vc, m, b0, b1, 1.4f * grow, roarCol(gt * 0.01f + i), 0.22f * fade * k * (0.6f + 0.4f * Mth.sin(gt * 0.1f + i)));
+            }
             // dos anillos inclinados que giran en sentidos contrarios
             for (int g = 0; g < 2; g++) {
                 float tilt = g == 0 ? 0.5f : -0.7f, rot = gt * (g == 0 ? 0.035f : -0.05f), rad = (g == 0 ? 11 : 14) * grow;
@@ -1648,8 +1676,11 @@ public final class ClientVfx {
             float pulse = 0.88f + 0.12f * Mth.sin(now * 0.3f + lp.ent);
             double g = pillarGround(mc, c.x, c.y, c.z);
             double x = c.x - cp.x, z = c.z - cp.z, y0 = g - 0.3 - cp.y, y1 = g + 500 - cp.y;
-            pillar(vc, m, x, y0, y1, z, 4.2, lp.color, 0.22f * a * pulse);
-            pillar(vc, m, x, y0, y1, z, 1.7, lp.color, 0.85f * a * pulse);
+            // DPB mod 1.0.28: halo del color complementario y cuerpo del principal (pareja de Duo distinta por pilar, cambia despacio)
+            float dx = now / 90f + (lp.ent & 15) * 0.7f;
+            int ca = Duo.at(dx, 0), cb = Duo.at(dx, 1);
+            pillar(vc, m, x, y0, y1, z, 4.2, cb, 0.26f * a * pulse);
+            pillar(vc, m, x, y0, y1, z, 1.7, ca, 0.85f * a * pulse);
             pillar(vc, m, x, y0, y1, z, 0.55, 0xFFFFFF, a);
         }
         VertexConsumer gv = bs.getBuffer(spriteType("glow", false));
@@ -1660,7 +1691,7 @@ public final class ClientVfx {
             float fl = (0.8f + 0.2f * Mth.sin(now * 1.7f + lp.ent)) * sm01((lp.tot + pt) / 20f);   // 1.0.5: fade in
             for (int k = 0; k < 2; k++) {   // charco de luz en el punto de corte (plano en el suelo)
                 double r = (k == 0 ? 2.6 : 1.1) * fl, x = c.x - cp.x, z = c.z - cp.z, y = g - cp.y + k * 0.01;
-                int col = k == 0 ? lp.color : 0xFFFFFF;
+                int col = k == 0 ? Duo.at(now / 90f + (lp.ent & 15) * 0.7f, 1) : 0xFFFFFF;   // 1.0.28
                 float al = k == 0 ? 0.55f : 0.8f;
                 v(gv, m, x - r, y, z - r, 0, 0, col, al);
                 v(gv, m, x - r, y, z + r, 0, 1, col, al);
@@ -1706,16 +1737,18 @@ public final class ClientVfx {
         // 1.0.2g: haz de luz de elevacion: un solo haz suave del ancho del anillo (sin rayos dentro)
         double cx = sp.x - cp.x, cz = sp.z - cp.z, by = sp.y - 3 - cp.y, ty = sp.top + 320 - cp.y;
         float pulse = 0.85f + 0.15f * Mth.sin(gt * 0.2f);
-        pillar(vc, m, cx, by, ty, cz, sp.r * 2.0, sp.color, 0.32f * pulse * fade);
-        pillar(vc, m, cx, by, ty, cz, sp.r * 1.3, mix(sp.color, 0xFFFFFF, 0.35f), 0.22f * pulse * fade);
+        int bc = mix(sp.color, roarCol(gt * 0.015f), 0.5f);   // 1.0.30
+        pillar(vc, m, cx, by, ty, cz, sp.r * 2.0, bc, 0.32f * pulse * fade);
+        pillar(vc, m, cx, by, ty, cz, sp.r * 1.3, mix(bc, 0xFFFFFF, 0.3f), 0.22f * pulse * fade);
         // pilares de los patrones: 500 bloques mas altos
         double y0 = sp.y - 6 - cp.y, y1 = sp.y + 544 - cp.y;
         dpb.ai.dragon.RoarSpiral.forEach(t, (x, z, age, id) -> {
             double rr = Math.sqrt(x * x + z * z);
             float a = Math.min(1f, (float) age / 8f) * (float) Mth.clamp((dpb.ai.dragon.RoarSpiral.RMAX - rr) / 10, 0, 1) * fade;
             double px = sp.x + x - cp.x, pz = sp.z + z - cp.z;
-            pillar(vc, m, px, y0, y1, pz, 1.6, PILLAR_COLS[Math.floorMod(id, PILLAR_COLS.length)], a);
-            pillar(vc, m, px, y0, y1, pz, 0.5, 0xFFFFFF, a);
+            int col = roarCol(id * 0.618f * PILLAR_COLS.length + (float) now * 0.02f);   // 1.0.30: tonos variados que cambian despacio
+            pillar(vc, m, px, y0, y1, pz, 1.6, col, a);
+            pillar(vc, m, px, y0, y1, pz, 0.5, mix(col, 0xFFFFFF, 0.45f), a * 0.85f);
         });
         // aura de fuego morado: una cinta de fuego por pilar que sigue su camino (paralela al movimiento) y se apaga rapido
         // 1.0.2g: mas larga (12 tramos), mas alta (6 bloques) y mas intensa (dos capas)
@@ -1823,7 +1856,7 @@ public final class ClientVfx {
 
     private static void liftTick(Minecraft mc, Spiral sp) {
         double r0 = dpb.ai.dragon.RoarSpiral.R0;
-        if (LIFT.size() < 320) {
+        if (LIFT.size() < 420) {
             for (int i = 0; i < 3; i++) {
                 double a = RND.nextDouble() * Math.PI * 2, r = Math.sqrt(RND.nextDouble()) * r0;
                 double x = sp.x + Math.cos(a) * r, z = sp.z + Math.sin(a) * r;
@@ -1831,7 +1864,8 @@ public final class ClientVfx {
                         0.18 + RND.nextDouble() * 0.2, RND.nextDouble() * 6, 1});
             }
             for (int i = 0; i < 6; i++) {
-                double a = RND.nextDouble() * Math.PI * 2, r = r0 + 4 + Math.sqrt(RND.nextDouble()) * 90;   // 1.0.2g: vienen de mucho mas lejos
+                // DPB mod 1.0.30: nacen en lo mas de afuera de la isla (antes hasta 90 bloques del haz)
+                double a = RND.nextDouble() * Math.PI * 2, r = Math.max(r0 + 4, 150 - Math.sqrt(RND.nextDouble()) * 55);
                 double x = sp.x + Math.cos(a) * r, z = sp.z + Math.sin(a) * r;
                 LIFT.add(new double[]{x, groundAt(Mth.floor(x), Mth.floor(z), (int) sp.y) + 0.5 + RND.nextDouble() * 2, z, 0, 0, 0, 0, 0,
                         0.22 + RND.nextDouble() * 0.25, RND.nextDouble() * 6, RND.nextBoolean() ? 1 : -1});
@@ -1843,7 +1877,7 @@ public final class ClientVfx {
             double dx = sp.x - q[0], dz = sp.z - q[2], d = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
             double tx = -dz / d * q[10], tz = dx / d * q[10];   // giro alrededor del haz
             if (q[7] == 0) {   // se acerca en espiral, cada vez mas rapido, con un vaiven
-                double sp2 = Math.min(1.0, 0.08 + q[6] * 0.012);
+                double sp2 = Math.min(1.4, 0.1 + q[6] * 0.014);
                 q[3] = dx / d * sp2 + tx * sp2 * 0.9; q[5] = dz / d * sp2 + tz * sp2 * 0.9;
                 q[4] = 0.06 * Math.sin(q[6] * 0.35 + q[9]);
                 if (d < r0) q[7] = 1;
@@ -1863,7 +1897,7 @@ public final class ClientVfx {
 
     // ---------- 1.0.2g: suelo de energia del Final Roar ----------
     /** Alturas del suelo alrededor del centro (cache, se rehace cada 5 s): para el fuego y las particulas. */
-    private static final int GR = 84;
+    private static final int GR = 152;   // DPB mod 1.0.30: hasta el borde de la isla (antes 84)
     private static int[] groundH;
     private static double groundX, groundZ;
     private static long groundBuilt = -999;
@@ -1924,7 +1958,8 @@ public final class ClientVfx {
     private static void groundDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Spiral sp, float t, float time) {
         long now = mc.level.getGameTime();
         int n = 2 * GR + 1, ox = Mth.floor(sp.x), oz = Mth.floor(sp.z);
-        if (groundH == null || groundX != sp.x || groundZ != sp.z || (groundNext == null && now - groundBuilt > 200)) {
+        // 1.0.30: se rehace cada 3 s (antes 10): los bordes que caen dejan de tener energia flotando
+        if (groundH == null || groundX != sp.x || groundZ != sp.z || (groundNext == null && now - groundBuilt > 60)) {
             int minY = mc.level.getMinBuildHeight() + 2;
             if (groundX != sp.x || groundZ != sp.z) groundFaces = null;
             groundH = new int[n * n];
@@ -1936,8 +1971,8 @@ public final class ClientVfx {
             groundNext = new it.unimi.dsi.fastutil.ints.IntArrayList();
             groundRow = -GR;
         }
-        if (groundNext != null) groundScan(mc.level, ox, oz, 14);   // 1.0.2g: arreglo del crash (groundNext null)
-        float r0 = (float) dpb.ai.dragon.RoarSpiral.R0, front = Math.min(GR, r0 + t * 0.9f);
+        if (groundNext != null) groundScan(mc.level, ox, oz, 20);   // 1.0.2g: arreglo del crash (groundNext null)
+        float r0 = (float) dpb.ai.dragon.RoarSpiral.R0, front = Math.min(GR, r0 + t * 1.2f);
         float fade = Math.min(1f, (sp.life - sp.age) / 10f);
         VertexConsumer vc = bs.getBuffer(T_GLOW);
         // anillo del borde del haz: siempre marcado en el suelo (por donde salen los pilares)
@@ -1968,10 +2003,12 @@ public final class ClientVfx {
             float vein = Mth.sin(x * 0.21f + z * 0.17f + y * 0.11f + time * 0.03f) + Mth.sin(x * 0.13f - z * 0.19f - time * 0.05f);
             float flow = 0.5f + 0.5f * Mth.sin(dd * 0.55f - time * 0.22f + vein * 1.3f);
             flow = flow * flow * flow;
-            float edgeF = Math.max(0f, 1f - (front - d) / 4f) * (front < GR ? 1f : 0f);
-            float a = fade * Math.min(1f, 0.1f + 0.32f * flow + 0.45f * edgeF) * Math.min(1f, (front + 1 - d)) * (fc == 0 ? 1f : 0.8f);
+            // DPB mod 1.0.30: mas intenso, sube durante el minuto y cambia de color con la paleta de los pilares
+            float edgeF = Math.max(0f, 1f - (front - d) / 4f) * (front < GR ? 1f : 0f), grow = Math.min(1f, 0.6f + t / 1500f);
+            float a = fade * grow * Math.min(1f, 0.2f + 0.55f * flow + 0.45f * edgeF) * Math.min(1f, (front + 1 - d)) * (fc == 0 ? 1f : 0.85f);
             if (a <= 0.01f) continue;
-            int col = mix(0x7A28E0, 0xF0C0FF, flow);
+            int base = roarCol(time * 0.012f + d * 0.03f + vein * 0.4f);
+            int col = mix(mix(base, 0x2A0A5A, 0.45f), mix(base, 0xFFFFFF, 0.35f), flow);
             double x0 = x - cp.x, y0 = y - cp.y, z0 = z - cp.z, e = 0.02;
             switch (fc) {
                 case 0 -> { double yy = y0 + 1 + e; quad(vc, m, x0, yy, z0, x0 + 1, yy, z0, x0 + 1, yy, z0 + 1, x0, yy, z0 + 1, col, a); }
@@ -2770,12 +2807,16 @@ public final class ClientVfx {
         int n = 0;
         for (int ix = -1; ix <= 1; ix += 2) for (int iy = -1; iy <= 1; iy += 2) for (int iz = -1; iz <= 1; iz += 2) corners[n++] = w.apply(new double[]{ix * h, iy * h, iz * h}, null);
         float pulse = 0.8f + 0.2f * Mth.sin(t * 0.25f);
+        // DPB mod 1.0.28: la jaula usa una pareja complementaria de Duo que cambia cada 5 s (aristas y barrotes alternos en un color,
+        // rejilla y cadenas en el otro) / ejecutor: cliente (cageDraw) / forzar: entrar en la Chaos Prison
+        float dx = (mc.level.getGameTime() + pt) / 100f;
+        int ca = Duo.at(dx, 0), cb = Duo.at(dx, 1);
         // aristas: pares de esquinas que difieren en un solo eje
         for (int i = 0; i < 8; i++) for (int j = i + 1; j < 8; j++) {
             int diff = i ^ j;
             if (diff != 1 && diff != 2 && diff != 4) continue;
             double[] p = corners[i], q = corners[j];
-            edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * pulse, cp, 1.0);
+            edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], ca, a * pulse, cp, 1.0);
         }
         // barrotes verticales en las 4 caras (5 por cara) y rejilla arriba y abajo
         int bars = 5;
@@ -2784,16 +2825,16 @@ public final class ClientVfx {
                 double u = -h + 2 * h * b / (bars + 1);
                 double[] lx = face == 0 ? new double[]{u, h} : face == 1 ? new double[]{u, -h} : face == 2 ? new double[]{h, u} : new double[]{-h, u};
                 double[] p = w.apply(new double[]{lx[0], -h, lx[1]}, null), q = w.apply(new double[]{lx[0], h, lx[1]}, null);
-                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], mix(c.color, 0xFFFFFF, 0.15f), a * 0.75f, cp, 0.45);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], mix((b & 1) == 0 ? cb : ca, 0xFFFFFF, 0.15f), a * 0.75f, cp, 0.45);
             }
         }
         for (int yy = -1; yy <= 1; yy += 2) {
             for (int b = 1; b <= bars; b++) {
                 double u = -h + 2 * h * b / (bars + 1);
                 double[] p = w.apply(new double[]{u, yy * h, -h}, null), q = w.apply(new double[]{u, yy * h, h}, null);
-                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * 0.6f, cp, 0.4);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], cb, a * 0.6f, cp, 0.4);
                 p = w.apply(new double[]{-h, yy * h, u}, null); q = w.apply(new double[]{h, yy * h, u}, null);
-                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], c.color, a * 0.6f, cp, 0.4);
+                edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], ca, a * 0.6f, cp, 0.4);
             }
         }
         // esquinas que laten y cadenas de energia hacia el centro (tramos que avanzan)
@@ -2804,7 +2845,7 @@ public final class ClientVfx {
             for (int k = 0; k < 4; k++) {
                 double f0 = ((t * 0.02 + k * 0.25) % 1.0) * 0.75, f1 = f0 + 0.08;
                 edge(vc, m, Mth.lerp(f0, p[0], ctr.x), Mth.lerp(f0, p[1], ctr.y), Mth.lerp(f0, p[2], ctr.z),
-                        Mth.lerp(f1, p[0], ctr.x), Mth.lerp(f1, p[1], ctr.y), Mth.lerp(f1, p[2], ctr.z), 0xE04CFF, a * (float) (1 - f0), cp, 0.5);
+                        Mth.lerp(f1, p[0], ctr.x), Mth.lerp(f1, p[1], ctr.y), Mth.lerp(f1, p[2], ctr.z), (k & 1) == 0 ? ca : cb, a * (float) (1 - f0), cp, 0.5);
             }
         }
     }
