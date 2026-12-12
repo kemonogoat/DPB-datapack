@@ -11,10 +11,10 @@ import java.util.Map;
 
 /**
  * DPB mod 1.0.6: bloques temporales de los ataques (magma de las ruedas de EYE DASH, lava de los discos/shurikens de
- * FURIOUS DISK). Antes el datapack guardaba el bloque con clone en y=2 y un marcador lo devolvia; si el marcador moria
+ * FURIOUS DISK). Antes las funciones guardaban el bloque con clone en y=2 y un marcador lo devolvia; si el marcador moria
  * (fin del ataque, reset) el magma se quedaba para siempre. Aqui el mod recuerda el bloque original y lo devuelve a su
  * tiempo (15 s) o al momento con {@link #restoreAll} (reset de la isla, /dpb reset, force/end_reset, fin de la pelea).
- * Uso desde el datapack: /dpbhook tempblock <pos> <bloque> <ticks>, /dpbhook tempblock clear.
+ * Uso desde las funciones: /dpbhook tempblock <pos> <bloque> <ticks>, /dpbhook tempblock clear.
  */
 public final class TempBlocks {
     private TempBlocks() {}

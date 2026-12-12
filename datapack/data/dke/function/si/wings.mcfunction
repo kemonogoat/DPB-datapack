@@ -1,2 +1,0 @@
-# DPB mod 1.0.2g: t230 (antes t260, 111 ticks: mas tiempo para abrirse despacio; acaban igual en la explosion). 1.0.2d: alas de dragon de lineas de luz del mod de lineas de luz (1.0.2f: sin cuerpo, aleteo lento, al subir dejan estelas en las puntas y un cilindro de luz) hasta la explosion (81 ticks) / ejecutor: servidor (si/run) / forzar: function dke:force/summon_intro
-execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx figure @s wing 13 0 111

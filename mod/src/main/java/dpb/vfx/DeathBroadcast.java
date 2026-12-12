@@ -19,6 +19,16 @@ import java.util.Set;
 public final class DeathBroadcast {
     private static final Set<Integer> SENT = new HashSet<>();
     private static final double RING = 25;
+    /**
+     * DPB mod 1.0.27: guion de la cinematica de muerte (ticks desde que empieza a morir), comun a servidor y cliente: las 4 primeras
+     * torres revientan cada una en su plano (TOWER_AT) y el resto en el plano lejano; END = la camara vuelve (pantalla ya blanca).
+     * DPB mod 1.0.29: guion de 20 s: 2 torres en plano y las demas en el plano lejano y el cenital; COLLAPSE = el dragon se
+     * desploma en el agujero negro (el servidor lo retiene en dragonDeathTime 140 hasta ahi y luego lo acaba de matar).
+     */
+    public static final int[] TOWER_AT = {50, 70, 92, 100, 108, 118, 142, 154, 166, 178};
+    public static final int[] TOWER_KIND = {2, 1, 2, 1, 0, 0, 0, 0, 1, 1};
+    public static final int END = 400, COLLAPSE = 218;
+    private static long cineStart = -1;
 
     private DeathBroadcast() {}
 
@@ -40,15 +50,54 @@ public final class DeathBroadcast {
         // 1.0.6: getDragons() solo da dragones VIVOS (vida > 0): el moribundo nunca salia y no habia tp ni cinematica
         for (EnderDragon d : end.getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> !e.isRemoved())) {
             if (d.dragonDeathTime <= 0) { SENT.remove(d.getId()); continue; }
+            // DPB mod 1.0.29: el dragon sigue en el aire (muerte retenida en 140, sin experiencia vanilla) hasta que se desploma en el
+            // agujero negro (COLLAPSE); entonces acaba de morir / ejecutor: servidor / forzar: matar al dragon
+            if (cineStart >= 0) {
+                long a = end.getGameTime() - cineStart;
+                if (a < COLLAPSE) { if (d.dragonDeathTime > 140) d.dragonDeathTime = 140; }
+                else if (a < COLLAPSE + 10 && d.dragonDeathTime < 199) d.dragonDeathTime = 199;
+                else if (a >= COLLAPSE + 10) cineStart = -1;
+            }
             if (!SENT.add(d.getId())) continue;
-            spread(end);
-            holdUntil = end.getGameTime() + 300;   // 1.0.3: quietos en el anillo hasta que pasa el fogonazo
-            guardUntil = end.getGameTime() + 300 + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
-            rainAt = end.getGameTime() + 280;   // muerte (200) + fogonazo: ya estan en el suelo
-            rainLeft = ORBS;
+            cineStart = end.getGameTime();
+            // DPB mod 1.0.27: el paquete lleva la tirada de las torres (count = clave de los pilares, -1 sin torres; color = orden)
+            boolean mirror = d.getTags().contains("trueEnding_mirrordragon");
+            int seed = end.random.nextInt(), key = mirror ? -1 : (int) dpb.island.Pillars.keyFor(end.getSeed());
             PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
-                    0, 0, 0, 0, 0, 0, 0, 0));
+                    0, 0, 0, seed, 0, 0, key, 0));   // 1.0.18: antes que el tp: la camara ya esta junto al dragon en el primer frame
+            spread(end);
+            // DPB mod 1.0.27: al empezar la camara de muerte la isla vuelve entera (sin grietas ni Dragon Blood) y las torres
+            // revientan una a una segun el guion (TOWER_AT) / ejecutor: servidor / forzar: matar al dragon (/dpb skip roar y golpearlo)
+            if (!mirror) {
+                dpb.island.Garden.startFast(end);
+                dpb.island.Pillars.wreckPlan(end, seed, TOWER_AT, TOWER_KIND);
+            }
+            groundAt = end.getGameTime() + END - 2;   // 1.0.27: con la pantalla ya blanca, al suelo mirando al cielo
+            holdUntil = end.getGameTime() + END + 120;   // quietos hasta que se va casi todo el blanco
+            guardUntil = holdUntil + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
+            rainAt = end.getGameTime() + END + 100;   // ya estan en el suelo
+            rainLeft = ORBS;
         }
+    }
+
+    /** DPB mod 1.0.28: esta en curso la camara de muerte (hasta que todos pasan al suelo) / ejecutor: servidor (CineSkip) / forzar: matar al dragon */
+    public static boolean dying(ServerLevel end) { return groundAt >= 0 && end.getGameTime() < groundAt; }
+
+    /**
+     * DPB mod 1.0.28: se salta la camara de muerte: el dragon acaba de morir ya, las torres que falten revientan seguidas, los
+     * jugadores pasan al suelo y la lluvia de experiencia empieza enseguida / ejecutor: servidor (CineSkip) / forzar: mantener los
+     * dos clics durante la muerte
+     */
+    static void skip(ServerLevel end) {
+        long now = end.getGameTime();
+        cineStart = -1;
+        for (EnderDragon d : end.getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> !e.isRemoved()))
+            if (d.dragonDeathTime > 0 && d.dragonDeathTime < 195) d.dragonDeathTime = 195;
+        dpb.island.Pillars.wreckRush();
+        groundAt = now + 1;
+        holdUntil = now + 40;
+        guardUntil = holdUntil + 1200;
+        rainAt = now + 30;
     }
 
     /** 1.0.6: hasta cuando se protege la fuente (nadie entra al portal de salida justo al acabar). */
@@ -107,21 +156,24 @@ public final class DeathBroadcast {
         }
     }
 
+    private static long groundAt = -1;
+
     /**
-     * 1.0.5: al acabar la pelea cada jugador aparece en la arena, a 40 bloques de la fuente (en su lado), sobre el suelo:
-     * nunca dentro de la fuente ni junto al portal.
+     * DPB mod 1.0.18: con la pantalla en blanco cada jugador pasa a un sitio firme a 40 bloques de la fuente, tumbado mirando
+     * al cielo; ahi se queda hasta que se va el blanco (hold) / ejecutor: servidor / forzar: matar al dragon
      */
-    private static void release(ServerLevel end) {
+    private static void toGround(ServerLevel end) {
         for (ServerPlayer p : end.players()) {
             if (p.isSpectator()) continue;
             double a = Math.atan2(p.getZ(), p.getX());
             if (p.getX() * p.getX() + p.getZ() * p.getZ() < 1) a = end.random.nextDouble() * Math.PI * 2;
             BlockPos at = safeSpot(end, a, 40);
             if (at == null) continue;
-            float yaw = (float) Math.toDegrees(Math.atan2(at.getX(), -at.getZ()));   // mirando a la fuente
+            float yaw = (float) Math.toDegrees(Math.atan2(at.getX(), -at.getZ()));
             p.fallDistance = 0;
             p.setDeltaMovement(0, 0, 0);
-            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, 0f);
+            p.teleportTo(end, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, java.util.Set.of(), yaw, -88f);
+            SPOTS.put(p.getUUID(), new net.minecraft.world.phys.Vec3(at.getX() + 0.5, at.getY(), at.getZ() + 0.5));
         }
     }
 
@@ -134,7 +186,7 @@ public final class DeathBroadcast {
             if (y <= end.getMinBuildHeight() + 1 || y > 120) continue;
             BlockPos fl = new BlockPos(x, y - 1, z);
             var st = end.getBlockState(fl);
-            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.PURPLE_LAVA.get())) continue;
+            if (!st.isSolidRender(end, fl) || st.is(dpb.block.DpbBlocks.DRAGON_BLOOD.get())) continue;
             return new BlockPos(x, y, z);
         }
         return null;
@@ -147,7 +199,8 @@ public final class DeathBroadcast {
      */
     private static void hold(ServerLevel end) {
         if (holdUntil < 0) return;
-        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); release(end); return; }
+        if (groundAt >= 0 && end.getGameTime() >= groundAt) { groundAt = -1; toGround(end); }
+        if (end.getGameTime() > holdUntil) { holdUntil = -1; SPOTS.clear(); return; }   // 1.0.18: ya estan en su sitio del suelo
         for (ServerPlayer p : end.players()) {
             if (p.isSpectator()) continue;
             net.minecraft.world.phys.Vec3 at = SPOTS.get(p.getUUID());

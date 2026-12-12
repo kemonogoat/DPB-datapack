@@ -21,7 +21,7 @@ public final class EndAtmosphere {
     /** 1.0.2g: fuerza de la niebla morada (0..1), a donde va y cuanto sube/baja por tick. */
     private static float fogK, fogTo, fogStep = 1f;
 
-    /** 1.0.2g: la niebla morada va hacia "to" en "ticks" ticks (lo manda el datapack con /dpbvfx fog). */
+    /** 1.0.2g: la niebla morada va hacia "to" en "ticks" ticks (lo mandan las funciones con /dpbvfx fog). */
     static void fog(float to, int ticks) {
         fogTo = Mth.clamp(to, 0f, 1f);
         fogStep = Math.max(1e-3f, Math.abs(fogTo - fogK) / Math.max(1, ticks));
@@ -40,7 +40,7 @@ public final class EndAtmosphere {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onFogColor);
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onFog);
-        NeoForge.EVENT_BUS.addListener(EndAtmosphere::onTick);
+        ClientHub.tick(EndAtmosphere::onTick);
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onRenderMob);
     }
 

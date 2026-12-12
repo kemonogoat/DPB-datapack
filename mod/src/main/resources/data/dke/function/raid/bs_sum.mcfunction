@@ -1,0 +1,13 @@
+# DPB mod 1.0.20: el cofre de ender invoca al warden (oleada 5, $rbs 1) o al wither (oleada 7, $rbs 2) despacio: 100 ticks de esfera con brillos rectangulares y bloom hacia el centro (la dibuja el mod: dpbvfx fx summon, con un hilo de luz desde el cofre) y al acabar una explosion de su color (dpbvfx fx bossboom) y aparece quieto donde antes (raid/bs_warden, raid/bs_wither); el cofre no ataca mientras tanto (Java: dpb.island.RaidChest) / ejecutor: servidor (raid/run, sin cola) / forzar: function dke:force/wave_skip hasta la oleada 5 o 7
+scoreboard players add $rbt dke.raid 1
+execute if score $rbt dke.raid matches 1 if score $rbs dke.raid matches 1 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run dpbvfx fx summon ~ ~1.2 ~ ~ ~1.2 ~ 1fc8c0 2.4 100
+execute if score $rbt dke.raid matches 1 if score $rbs dke.raid matches 2 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run dpbvfx fx summon ~ ~2.5 ~ ~ ~2.5 ~ b8a8ff 3 100
+execute if score $rbt dke.raid matches 1 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run playsound minecraft:block.beacon.ambient hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.5 0.4
+execute if score $rbt dke.raid matches 1 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run playsound minecraft:entity.illusioner.prepare_mirror hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.6 0.4
+execute if score $rbt dke.raid matches 50 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run playsound minecraft:block.portal.trigger hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 1.4 0.3
+execute if score $rbt dke.raid matches 100 if score $rbs dke.raid matches 1 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run dpbvfx fx bossboom ~ ~1.2 ~ ~ ~1.2 ~ 1fc8c0 2.4 40
+execute if score $rbt dke.raid matches 100 if score $rbs dke.raid matches 2 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run dpbvfx fx bossboom ~ ~2.5 ~ ~ ~2.5 ~ b8a8ff 3 40
+execute if score $rbt dke.raid matches 100 in minecraft:the_end positioned 0 0 0 positioned over motion_blocking_no_leaves run playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 6 0.7 0.4
+execute if score $rbt dke.raid matches 100 if score $rbs dke.raid matches 1 run function dke:raid/bs_warden
+execute if score $rbt dke.raid matches 100 if score $rbs dke.raid matches 2 run function dke:raid/bs_wither
+execute if score $rbt dke.raid matches 100 run scoreboard players set $rbs dke.raid 0
