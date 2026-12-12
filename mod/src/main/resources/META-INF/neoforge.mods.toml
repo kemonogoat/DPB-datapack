@@ -6,11 +6,12 @@ license="All rights reserved"
     modId="dpb"
     version="${version}"
     displayName="Dragon Prime Battle"
+    logoFile="logo.png"
     authors="kemonogoat (Ender), Alined-henaid"
     credits="Pillar structures: YUNGNICKYOUNG (YUNG's Better End Island, LGPLv3)"
     description='''Ender Dragon bossfight: Set of Fools, Chaos Prison, Ender Dragon Prime and Chimera Blaze.
-Includes the fight's datapack, the dragon and boss AI, the custom VFX and the garden island with its pillars.
-The resourcepack (DPB-resources.zip) is still installed separately.
+Everything in one file: the fight's functions, the dragon and boss AI, the custom VFX, music, sounds, models and textures,
+and the garden island with its pillars. No separate resource pack is needed.
 End pillar structures (data/dpb/structure/yung) by YUNGNICKYOUNG, from YUNG's Better End Island (LGPLv3, see LICENSE-YUNGs-Better-End-Island.txt).'''
 
 [[dependencies.dpb]]

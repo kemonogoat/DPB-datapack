@@ -298,13 +298,6 @@ final class BlackHoles {
         vtx(vc, m, c.x + u.x() * h, c.y + u.y() * h, c.z + u.z() * h, 0, 1, col, a);
     }
 
-    private static void flat(VertexConsumer vc, Matrix4f m, double x, double y, double z, double h, int col, float a) {
-        vtx(vc, m, x - h, y, z - h, 0, 0, col, a);
-        vtx(vc, m, x - h, y, z + h, 0, 1, col, a);
-        vtx(vc, m, x + h, y, z + h, 1, 1, col, a);
-        vtx(vc, m, x + h, y, z - h, 1, 0, col, a);
-    }
-
     private static void vtx(VertexConsumer vc, Matrix4f m, double x, double y, double z, float uu, float vv, int c, float a) {
         vc.addVertex(m, (float) x, (float) y, (float) z).setUv(uu, vv)
           .setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, (int) (Mth.clamp(a, 0f, 1f) * 255)).setLight(0xF000F0);

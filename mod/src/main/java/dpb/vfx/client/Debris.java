@@ -36,8 +36,8 @@ public final class Debris {
     private Debris() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(Debris::tick);
-        NeoForge.EVENT_BUS.addListener(Debris::render);
+        ClientHub.tick(Debris::tick);
+        ClientHub.render(Debris::render);
     }
 
     public static void add(DebrisPayload d) {

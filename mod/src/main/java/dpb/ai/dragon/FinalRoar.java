@@ -33,7 +33,7 @@ import java.util.UUID;
  *   <li>HOLD: suspendido en un pilar de luz; quien entra al pilar sube flotando hasta su altura. Lanza sin parar la espiral
  *       de pilares hacia fuera ({@link RoarSpiral}). Solo muere con un golpe cuerpo a cuerpo de un jugador.</li>
  * </ol>
- * Lo empieza el datapack (compat/final_roar_start -> /dpbhook roar) y el dragon lleva el tag {@link #TAG}.
+ * Lo empiezan las funciones (compat/final_roar_start -> /dpbhook roar) y el dragon lleva el tag {@link #TAG}.
  */
 public final class FinalRoar {
     public static final String TAG = "dke.fr";
@@ -234,7 +234,7 @@ public final class FinalRoar {
 
     /**
      * 1.0.2g: DERROTA. Pasado el minuto: mega explosion (fogonazo, anillos, temblor), todos salen volando hacia el vacio
-     * (sin proteccion de caida) y el dragon desaparece sin morir. El datapack vuelve a dejar la isla con las perlas.
+     * (sin proteccion de caida) y el dragon desaparece sin morir. Las funciones vuelven a dejar la isla con las perlas.
      */
     private static void lose(ServerLevel l, EnderDragon d, State s) {
         Vec3 c = d.position();

@@ -58,14 +58,16 @@ public final class Intro {
     private static final int LINE = 0xEEDCFF, LINE_GLOW = 0xA040FF, TEXT = 0xF2E4FF;
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(Intro::onTick);
-        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
-        NeoForge.EVENT_BUS.addListener(Intro::onGui);
+        ClientHub.tick(Intro::onTick);
+        ClientHub.render((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
+        ClientHub.gui(Intro::onGui);
         IntroFx.init();
         GlassCeiling.init();
         RaidFx.init();
         BattleFx.init();   // 1.0.15
         ChestFairy.init();
+        ChestFx.init();    // 1.0.20
+        AttackFx.init();   // DPB mod 1.0.23
         ShockFall.init();
     }
 

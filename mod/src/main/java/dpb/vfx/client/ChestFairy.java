@@ -25,6 +25,8 @@ import java.util.List;
  * halo y estela de brillos, que mira hacia donde vuela; la tapa se abre con luz dentro al invocar cada oleada y, al acabar
  * la raid, tiembla con grietas de luz y se rompe en tapa, base, cierre y fragmentos.
  * Forzar: /function dke:force/wave_skip y /function dke:force/raid_skip
+ * DPB mod 1.0.20: abierto tambien al lanzar (ojo, espadas); en el laser se da la vuelta con la boca hacia donde dispara.
+ * Forzar: /dpbhook chest laser
  */
 final class ChestFairy {
     private ChestFairy() {}
@@ -36,27 +38,33 @@ final class ChestFairy {
     private static boolean on;
     private static int ent, state, age, quiet, dieAge;
     private static Vec3 pos = Vec3.ZERO, last = Vec3.ZERO, speed = Vec3.ZERO;
-    private static float yaw, yawO, roll, rollO, lid, lidO;
+    private static float yaw, yawO, roll, rollO, lid, lidO, tilt, tiltO, lzYaw, lzPitch;
     private static final ArrayDeque<Vec3> TRAIL = new ArrayDeque<>();
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(ChestFairy::onTick);
-        NeoForge.EVENT_BUS.addListener(ChestFairy::onRender);
+        ClientHub.tick(ChestFairy::onTick);
+        ClientHub.render(ChestFairy::onRender);
     }
 
     private static float sm(float x) { return Intro.sm(x); }
     private static float rnd(int a, int b) { return (Intro.hash(a, b) >>> 8 & 0xFFFF) / 65535f; }
 
     /** Paquete del servidor: cada 10 ticks y al cambiar de estado. */
-    static void handle(int id, Vec3 at, int st) {
+    static void handle(int id, Vec3 at, int st, double laserYaw, double laserPitch) {
+        lzYaw = (float) laserYaw; lzPitch = (float) laserPitch;
         if (!on || ent != id) {
-            on = true; ent = id; age = 0; pos = last = at; speed = Vec3.ZERO; yaw = yawO = roll = rollO = lid = lidO = 0;
+            on = true; ent = id; age = 0; pos = last = at; speed = Vec3.ZERO; yaw = yawO = roll = rollO = lid = lidO = tilt = tiltO = 0;
             TRAIL.clear();
         }
         if (st == RaidChest.DIE && state != RaidChest.DIE) dieAge = 0;
         state = st;
         quiet = 0;
     }
+
+    /** DPB mod 1.0.20: posicion del cofre (para el hilo de luz de la invocacion de ChestFx); null si no hay. */
+    static Vec3 where() { return on && state != RaidChest.DIE ? pos : null; }
+
+    private static boolean open(int st) { return st == RaidChest.OPEN || st == RaidChest.LASER || st == RaidChest.THROW; }
 
     private static void onTick(ClientTickEvent.Post e) {
         if (!on) return;
@@ -71,16 +79,19 @@ final class ChestFairy {
         else if (++quiet > 30) { on = false; return; }     // el servidor ya no habla de el: raid cortada
         speed = speed.lerp(pos.subtract(last), 0.35);
         last = pos;
-        yawO = yaw; rollO = roll; lidO = lid;
+        yawO = yaw; rollO = roll; lidO = lid; tiltO = tilt;
         float to = yaw;
-        if (state == RaidChest.OPEN) {                     // al abrirse ensena el cierre a quien mira
+        if (state == RaidChest.LASER) to = -lzYaw * Mth.DEG_TO_RAD;   // 1.0.20: mira por donde dispara
+        else if (open(state)) {                     // al abrirse ensena el cierre a quien mira
             Vec3 d = mc.gameRenderer.getMainCamera().getPosition().subtract(pos);
             to = (float) Mth.atan2(d.x, d.z);
         } else if (speed.horizontalDistanceSqr() > 0.004) to = (float) Mth.atan2(speed.x, speed.z);
         float turn = Mth.wrapDegrees((to - yaw) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD * 0.16f;
         yaw += turn;
         roll += (Mth.clamp(-turn * 3.2f, -0.5f, 0.5f) - roll) * 0.2f;
-        lid += ((state == RaidChest.OPEN ? 1 : 0) - lid) * 0.28f;
+        lid += ((open(state) ? 1 : 0) - lid) * 0.28f;
+        // 1.0.20: en el laser la boca apunta por el haz (abajo = boca abajo)
+        tilt += ((state == RaidChest.LASER ? Mth.HALF_PI + lzPitch * Mth.DEG_TO_RAD : 0) - tilt) * 0.25f;
         TRAIL.addFirst(pos);
         while (TRAIL.size() > 26) TRAIL.removeLast();
     }
@@ -101,7 +112,7 @@ final class ChestFairy {
         };
         Vec3 c = en != null ? en.getPosition(pt) : pos;
         draw(s, e.getPoseStack().last().pose(), c, e.getCamera().getPosition(), e.getCamera().getLeftVector(), e.getCamera().getUpVector(), new ArrayList<>(TRAIL),
-                Mth.lerp(pt, yawO, yaw), Mth.lerp(pt, rollO, roll), Mth.lerp(pt, lidO, lid), age + pt, state == RaidChest.DIE ? dieAge + pt : -1);
+                Mth.lerp(pt, yawO, yaw), Mth.lerp(pt, rollO, roll), Mth.lerp(pt, lidO, lid), Mth.lerp(pt, tiltO, tilt), age + pt, state == RaidChest.DIE ? dieAge + pt : -1);
         if (now[0] != null) bs.endBatch(now[0]);
         VfxBuffers.flush();
     }
@@ -135,7 +146,7 @@ final class ChestFairy {
     }
 
     /** die < 0: vivo; si no, ticks desde que empezo a morir. Todo lo demas sale de la edad. */
-    static void draw(IntroFx.Sink s, Matrix4f m, Vec3 at, Vec3 cp, Vector3f l, Vector3f u, List<Vec3> trail, float yaw, float roll, float lid, float time, float die) {
+    static void draw(IntroFx.Sink s, Matrix4f m, Vec3 at, Vec3 cp, Vector3f l, Vector3f u, List<Vec3> trail, float yaw, float roll, float lid, float tilt, float time, float die) {
         Vec3 c = at.subtract(cp);
         if (c.lengthSqr() > 260 * 260) return;
         if (die >= SHAKE) { wreck(s, m, c, l, u, yaw, die - SHAKE); return; }
@@ -145,7 +156,8 @@ final class ChestFairy {
             lid = Math.max(lid, k * Math.abs(Mth.sin(die * 0.52f)) * 0.45f);
             size *= 1 + 0.18f * k * k;
         }
-        Vector3f[] e = axes(yaw, -0.1f + 0.08f * Mth.sin(time * 0.17f) + 0.32f * lid, roll + 0.07f * Mth.sin(time * 0.13f) + k * 0.25f * Mth.sin(time * 3.7f));
+        float tk = Math.min(1, Math.abs(tilt));   // 1.0.20: girado para el laser
+        Vector3f[] e = axes(yaw, tilt + (-0.1f + 0.08f * Mth.sin(time * 0.17f) + 0.32f * lid) * (1 - tk), roll + 0.07f * Mth.sin(time * 0.13f) + k * 0.25f * Mth.sin(time * 3.7f));
         int hue = IntroFx.mix(TEAL, PURPLE, Math.max(lid, k));
 
         VertexConsumer g = s.get("glow", false);
@@ -183,7 +195,7 @@ final class ChestFairy {
         g = s.get("glow", false);
         if (lid > 0.02f) {                                 // luz que sale de dentro
             Vec3 mouth = off(c, e, 0, size * 0.2, 0);
-            Vector3f[] up = axes(yaw, 0.1f, 0);
+            Vector3f[] up = tk > 0.05f ? e : axes(yaw, 0.1f, 0);
             p = new Intro.Plane(g, m, mouth, l, u);
             p.sprite(0, 0, 2.2f * lid, 0, 1, PURPLE, 0.8f * lid);
             p.sprite(0, 0, 1.0f * lid, 0, 1, 0xFFFFFF, 0.8f * lid);

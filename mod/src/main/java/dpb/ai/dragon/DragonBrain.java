@@ -25,7 +25,7 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * IA DE VUELO DEL DRAGON. Sustituye el "empujar con tp cada tick" del datapack (compat/dragon_bounds, el tp al centro al
+ * IA DE VUELO DEL DRAGON. Sustituye el "empujar con tp cada tick" de las funciones (compat/dragon_bounds, el tp al centro al
  * posarse) por objetivos de vuelo: el dragon sigue moviendose con la fisica de vanilla (alas, giro, inercia) y solo cambia
  * HACIA DONDE vuela.
  * <ul>
@@ -166,7 +166,7 @@ public final class DragonBrain {
             s.nextDecision = 120;
         }
         // 1.0.6: RABIA: si en Prime recibe mucho dano seguido, hace 3-4 embestidas rapidas seguidas, sube en vertical y
-        // remata con un mega picado (SUPER DIVE del datapack, dke:sdv/start)
+        // remata con un mega picado (SUPER DIVE de las funciones, dke:sdv/start)
         if (prime(d) && s.dashes == 0 && s.vert == 0 && s.ram == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
             s.rage = true;
             s.dashes = 3 + d.getRandom().nextInt(2);
@@ -298,12 +298,22 @@ public final class DragonBrain {
         }
     }
 
-    /** 1.0.16: sonido y barrera del sonido (disco de choque delante del dragon) de una embestida. El disco no suena. */
+    /** 1.0.16: sonido de una embestida. DPB mod 1.0.22: sin la onda de viento (barrera del sonido): esa es la del DODGE
+     *  (dodgeFx). Ejecutor: servidor (vuelo del dragon). Forzar: embestidas del vuelo normal. */
     private static void dashFx(ServerLevel l, EnderDragon d, Vec3 dir, int ticks, float pitch) {
         near(l, d, net.minecraft.sounds.SoundEvents.TRIDENT_RIPTIDE_3.value(), 1f, 0.7f * pitch);
         near(l, d, net.minecraft.sounds.SoundEvents.PHANTOM_SWOOP, 1f, 0.5f * pitch);
         near(l, d, net.minecraft.sounds.SoundEvents.ENDER_DRAGON_FLAP, 1f, 1.2f * pitch);
-        dpb.vfx.Fx.send(l, dpb.vfx.Fx.SONIC, d, d.position(), dir, 0xC68CFF, 6.5f, ticks);
+    }
+
+    /** DPB mod 1.0.22: onda de viento (barrera del sonido, Fx.SONIC) del DODGE, en la direccion en que se mueve el dragon
+     *  (si apenas se mueve, hacia donde mira). Ejecutor: dragon (/dpbhook dodge, desde dke:dg/go). Forzar: /function dke:force/dodge */
+    public static int dodgeFx(EnderDragon d) {
+        if (!(d.level() instanceof ServerLevel l)) return 0;
+        Vec3 dir = d.getDeltaMovement();
+        if (dir.lengthSqr() < 1e-3) dir = Vec3.directionFromRotation(0, d.getYRot() + 180f);
+        dpb.vfx.Fx.send(l, dpb.vfx.Fx.SONIC, d, d.position(), dir.normalize(), 0xC68CFF, 6.5f, 14);
+        return 1;
     }
 
     /** Embestidas: tramos rectos y muy rapidos de 60-85 grados de circulo, con una breve pausa de planeo entre uno y otro. */

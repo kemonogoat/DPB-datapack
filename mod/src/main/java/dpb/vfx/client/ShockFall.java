@@ -36,13 +36,13 @@ final class ShockFall {
     private static int age = LIFE;
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
+        ClientHub.tick((ClientTickEvent.Post e) -> {
             if (age >= LIFE) return;
             Minecraft mc = Minecraft.getInstance();
             if (mc.level == null) age = LIFE; else if (!mc.isPaused()) age++;
             if (age >= LIFE) DROPS.clear();
         });
-        NeoForge.EVENT_BUS.addListener(ShockFall::onRender);
+        ClientHub.render(ShockFall::onRender);
     }
 
     private static float sm(float x) { return Intro.sm(x); }

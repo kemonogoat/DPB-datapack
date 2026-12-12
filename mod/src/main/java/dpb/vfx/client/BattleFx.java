@@ -36,12 +36,14 @@ final class BattleFx {
     private BattleFx() {}
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(BattleFx::onTick);
-        NeoForge.EVENT_BUS.addListener(BattleFx::onRender);
+        ClientHub.tick(BattleFx::onTick);
+        ClientHub.render(BattleFx::onRender);
     }
 
     static void add(VfxPayload p) {
         int kind = p.count();
+        if (kind >= Fx.SEAL) { AttackFx.add(p); return; }   // DPB mod 1.0.23: efectos de ataques (AttackFx)
+        if (kind >= Fx.SUMMON) { ChestFx.add(p); return; }   // DPB mod 1.0.20: efectos del cofre de ender (ChestFx)
         One f = new One();
         f.kind = kind; f.ent = p.ent(); f.color = p.color(); f.size = p.size(); f.seed = ++seeds * 131;
         f.a = f.pa = new Vec3(p.x(), p.y(), p.z()); f.b = new Vec3(p.x2(), p.y2(), p.z2());

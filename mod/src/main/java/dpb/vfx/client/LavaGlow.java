@@ -32,8 +32,8 @@ public final class LavaGlow {
     private LavaGlow() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(LavaGlow::onTick);
-        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });
+        ClientHub.tick(LavaGlow::onTick);
+        ClientHub.render((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });
     }
 
     private static boolean lava(Level l, BlockPos p) { return l.getBlockState(p).is(DpbBlocks.DRAGON_BLOOD.get()); }

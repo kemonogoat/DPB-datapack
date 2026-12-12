@@ -19,6 +19,13 @@ import java.util.Set;
 public final class DeathBroadcast {
     private static final Set<Integer> SENT = new HashSet<>();
     private static final double RING = 25;
+    /**
+     * DPB mod 1.0.27: guion de la cinematica de muerte (ticks desde que empieza a morir), comun a servidor y cliente: las 4 primeras
+     * torres revientan cada una en su plano (TOWER_AT) y el resto en el plano lejano; END = la camara vuelve (pantalla ya blanca).
+     */
+    public static final int[] TOWER_AT = {66, 86, 106, 126, 146, 150, 155, 159, 164, 170};
+    public static final int[] TOWER_KIND = {2, 1, 2, 1, 0, 0, 0, 0, 1, 1};
+    public static final int END = 300;
 
     private DeathBroadcast() {}
 
@@ -41,19 +48,22 @@ public final class DeathBroadcast {
         for (EnderDragon d : end.getEntities(net.minecraft.world.entity.EntityType.ENDER_DRAGON, e -> !e.isRemoved())) {
             if (d.dragonDeathTime <= 0) { SENT.remove(d.getId()); continue; }
             if (!SENT.add(d.getId())) continue;
+            // DPB mod 1.0.27: el paquete lleva la tirada de las torres (count = clave de los pilares, -1 sin torres; color = orden)
+            boolean mirror = d.getTags().contains("trueEnding_mirrordragon");
+            int seed = end.random.nextInt(), key = mirror ? -1 : (int) dpb.island.Pillars.keyFor(end.getSeed());
             PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.DEATHCINE, d.getId(), d.getX(), d.getY() + 2.5, d.getZ(),
-                    0, 0, 0, 0, 0, 0, 0, 0));   // 1.0.18: antes que el tp: la camara ya esta junto al dragon en el primer frame
+                    0, 0, 0, seed, 0, 0, key, 0));   // 1.0.18: antes que el tp: la camara ya esta junto al dragon en el primer frame
             spread(end);
-            // DPB mod 1.0.18: al empezar la camara de muerte la isla vuelve entera (sin grietas ni Dragon Blood) y las torres
-            // revientan / ejecutor: servidor / forzar: matar al dragon (/dpb skip roar y golpearlo)
-            if (!d.getTags().contains("trueEnding_mirrordragon")) {
+            // DPB mod 1.0.27: al empezar la camara de muerte la isla vuelve entera (sin grietas ni Dragon Blood) y las torres
+            // revientan una a una segun el guion (TOWER_AT) / ejecutor: servidor / forzar: matar al dragon (/dpb skip roar y golpearlo)
+            if (!mirror) {
                 dpb.island.Garden.startFast(end);
-                dpb.island.Pillars.wreckAll(end);
+                dpb.island.Pillars.wreckPlan(end, seed, TOWER_AT, TOWER_KIND);
             }
-            groundAt = end.getGameTime() + 204;   // 1.0.18: con la pantalla ya blanca, al suelo mirando al cielo
-            holdUntil = end.getGameTime() + 300;   // 1.0.3: quietos en el anillo hasta que pasa el fogonazo
-            guardUntil = end.getGameTime() + 300 + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
-            rainAt = end.getGameTime() + 280;   // muerte (200) + fogonazo: ya estan en el suelo
+            groundAt = end.getGameTime() + END - 2;   // 1.0.27: con la pantalla ya blanca, al suelo mirando al cielo
+            holdUntil = end.getGameTime() + END + 120;   // quietos hasta que se va casi todo el blanco
+            guardUntil = holdUntil + 1200;   // 1.0.6: y 60 s mas sin poder caer al portal
+            rainAt = end.getGameTime() + END + 100;   // ya estan en el suelo
             rainLeft = ORBS;
         }
     }

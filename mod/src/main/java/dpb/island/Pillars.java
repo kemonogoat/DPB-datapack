@@ -205,14 +205,36 @@ public final class Pillars {
     // ============================================================================================ 1.0.18: torres que revientan
 
     private static final java.util.ArrayDeque<EndSpike> WRECK = new java.util.ArrayDeque<>();
+    /** 1.0.27: espera tras cada torre (ticks hasta la siguiente) y tipo de cada una (-1 = reparto fijo). */
+    private static final java.util.ArrayDeque<Integer> WAITS = new java.util.ArrayDeque<>(), KINDS = new java.util.ArrayDeque<>();
     private static int wreckWait, wreckN;
+
+    /**
+     * DPB mod 1.0.27: torres que revientan una a una en los ticks "at" (desde ahora) con el tipo "kinds", en el orden de la tirada
+     * "seed": el cliente saca el mismo orden (Collections.shuffle con Random(seed)) para enfocar cada torre en su plano.
+     * Ejecutor: servidor (DeathBroadcast al morir el dragon) / forzar: matar al dragon
+     */
+    public static void wreckPlan(ServerLevel end, long seed, int[] at, int[] kinds) {
+        WRECK.clear(); WAITS.clear(); KINDS.clear();
+        List<EndSpike> l = new java.util.ArrayList<>(spikes(end));
+        java.util.Collections.shuffle(l, new java.util.Random(seed));
+        for (int i = 0; i < l.size(); i++) {
+            WRECK.add(l.get(i));
+            KINDS.add(i < kinds.length ? kinds[i] : -1);
+            int next = i + 1 < at.length ? at[i + 1] : (i + 1 < l.size() ? at[at.length - 1] + 4 * (i + 2 - at.length) : 0);
+            int now = i < at.length ? at[i] : at[at.length - 1] + 4 * (i + 1 - at.length);
+            WAITS.add(Math.max(1, next - now));
+        }
+        wreckWait = Math.max(0, at[0] - 1);
+        wreckN = 0;
+    }
 
     /**
      * DPB mod 1.0.18: explosion en el aire sobre el centro (al morir el dragon): onda y destello, y a los 6 ticks las torres
      * revientan hacia fuera, una por tick en orden al azar / ejecutor: servidor / forzar: /dpbhook island wreck
      */
     public static void wreckAll(ServerLevel end) {
-        WRECK.clear();
+        WRECK.clear(); WAITS.clear(); KINDS.clear();
         List<EndSpike> l = new java.util.ArrayList<>(spikes(end));
         java.util.Collections.shuffle(l, new java.util.Random(end.getGameTime()));
         WRECK.addAll(l);
@@ -228,8 +250,10 @@ public final class Pillars {
         if (WRECK.isEmpty()) return;
         if (wreckWait-- > 0) return;
         EndSpike s = WRECK.poll();
+        Integer kq = KINDS.poll(), gap = WAITS.poll();   // 1.0.27: plan de la cinematica de muerte
+        wreckWait = gap != null ? gap - 1 : 0;
         // reparto fijo de tipos con orden al azar: 4 inclinadas (Pisa), 4 partidas con la punta en el suelo, 2 hechas pedazos
-        int kind = wreckN < 4 ? 0 : wreckN < 8 ? 1 : 2;
+        int kind = kq != null && kq >= 0 ? kq : wreckN < 4 ? 0 : wreckN < 8 ? 1 : 2;
         wreckN++;
         if (kind == 1 && s.getCenterX() > 0 && Math.abs(s.getCenterZ()) < 20) kind = 2;   // la punta no cae sobre la escalera de llegada
         wreck(end, s, kind);
@@ -408,7 +432,7 @@ public final class Pillars {
      * por encima del suelo queda aire y dentro de la isla vuelve el end stone.
      */
     public static void clearAll(ServerLevel end, boolean oldRings) {
-        WRECK.clear();
+        WRECK.clear(); WAITS.clear(); KINDS.clear();
         clearWreck(end);   // 1.0.18
         int[] rings = oldRings ? new int[]{42, 54, IslandLayout.PILLAR_RING} : new int[]{IslandLayout.PILLAR_RING};
         for (int ring : rings) {

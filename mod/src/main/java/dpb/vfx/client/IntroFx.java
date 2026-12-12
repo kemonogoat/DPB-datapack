@@ -38,9 +38,9 @@ final class IntroFx {
     private static final int WHITE = 0xFFFFFF, PINK = 0xFF50F5, CYAN = 0x5CF0EA, YELLOW = 0xFFEE70, WARM = 0xFFF2D6, LILAC = 0xC79CFF;
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(IntroFx::onTick);
-        NeoForge.EVENT_BUS.addListener(IntroFx::onRender);
-        NeoForge.EVENT_BUS.addListener(IntroFx::onGui);
+        ClientHub.tick(IntroFx::onTick);
+        ClientHub.render(IntroFx::onRender);
+        ClientHub.gui(IntroFx::onGui);
     }
 
     private static float sm(float x) { return Intro.sm(x); }

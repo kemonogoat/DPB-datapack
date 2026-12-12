@@ -35,12 +35,30 @@ public final class DragonBloodBlock extends net.minecraft.world.level.block.Liqu
      */
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity e) {
-        if (level.isClientSide || e.fireImmune()) return;
+        if (level.isClientSide) return;
+        launch(level, pos, e);   // 1.0.22
+        if (e.fireImmune()) return;
         e.igniteForSeconds(8f);
         e.hurt(level.damageSources().lava(), 4f);
         BlockPos up = BlockPos.containing(e.getX(), e.getY() + 0.2, e.getZ());
         if (level.random.nextInt(4) == 0 && level.getBlockState(up).isAir() && level.getFluidState(up.below()).isEmpty() == false)
             level.setBlock(up, magicFire().defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    /** DPB mod 1.0.22: la lava morada lanza al jugador unos 6 bloques hacia arriba (una vez por contacto: si ya sube rapido
+     *  no repite), con chispas y sonido. Ejecutor: servidor (entityInside). Forzar: meterse en Dragon Blood (cubo creativo). */
+    private static void launch(Level level, BlockPos pos, Entity e) {
+        if (!(e instanceof net.minecraft.world.entity.player.Player p) || p.isSpectator() || p.getAbilities().flying) return;
+        if (p.getDeltaMovement().y > 0.6) return;
+        p.setDeltaMovement(p.getDeltaMovement().x * 0.5, 1.15, p.getDeltaMovement().z * 0.5);
+        p.hurtMarked = true;
+        p.fallDistance = 0;
+        if (level instanceof ServerLevel sl) {
+            sl.sendParticles(SPARK, p.getX(), pos.getY() + 1.0, p.getZ(), 30, 0.5, 0.3, 0.5, 0.2);
+            sl.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), pos.getY() + 1.0, p.getZ(), 20, 0.4, 0.2, 0.4, 0.15);
+            sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LAVA_POP, SoundSource.BLOCKS, 1.2f, 0.5f);
+            sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8f, 0.6f);
+        }
     }
 
     private static Block magicFire() {

@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Temas en bucle (DPB 1.0). El datapack relanzaba cada tema con playsound al pasar su duracion; si el stream tardaba en
+ * Temas en bucle (DPB 1.0). Las funciones relanzaban cada tema con playsound al pasar su duracion; si el stream tardaba en
  * abrirse, el bucle quedaba con un hueco o empezaba tarde. Ahora el primer playsound abre el tema como bucle del motor
  * de sonido (sin cortes) y los relanzamientos mientras sigue sonando se ignoran. stopsound lo para como siempre;
  * /dpbvfx musicfade lo apaga poco a poco.
@@ -29,6 +29,8 @@ public final class MusicLoops {
     private static final class Loop extends AbstractTickableSoundInstance {
         private final float base, basePitch;
         private int fade, fadeLeft;
+        /** DPB mod 1.0.26: parado por un stopsound; si su stream aun no habia arrancado, se calla en su primer tick. */
+        private boolean killed;
 
         Loop(ResourceLocation id, SoundSource src, float vol, float pitch) {
             super(SoundEvent.createVariableRangeEvent(id), src, SoundInstance.createUnseededRandom());
@@ -43,6 +45,7 @@ public final class MusicLoops {
 
         @Override
         public void tick() {
+            if (killed) { stop(); return; }   // DPB mod 1.0.26
             if (fade <= 0) return;
             if (--fadeLeft <= 0) { stop(); return; }
             volume = base * fadeLeft / fade;
@@ -63,7 +66,7 @@ public final class MusicLoops {
     }
 
     public static void init() {
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(MusicLoops::onTick);
+        ClientHub.tick(MusicLoops::onTick);
     }
 
     /**
@@ -71,7 +74,14 @@ public final class MusicLoops {
      * si en el mismo tick llegaba su playsound se ignoraba y la musica se quedaba cortada (entrada a Prime). Se olvida ya aqui.
      */
     public static void stopped(ResourceLocation id, SoundSource src) {
-        PLAYING.values().removeIf(s -> (id == null || s.getLocation().equals(id)) && (src == null || s.getSource() == src));
+        // DPB mod 1.0.26: playsound y stopsound en el mismo tick (skips): el motor aun no habia abierto el stream, el stop no lo
+        // alcanzaba y el tema quedaba sonando en bucle para siempre sin control ("musica congelada"). Ahora se marca y se calla
+        // solo en cuanto arranca / ejecutor: StopMusicMixin / forzar: /dpb skip monologue durante la raid
+        PLAYING.values().removeIf(s -> {
+            boolean hit = (id == null || s.getLocation().equals(id)) && (src == null || s.getSource() == src);
+            if (hit) s.killed = true;
+            return hit;
+        });
     }
 
     private static int check;

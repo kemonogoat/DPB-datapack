@@ -18,7 +18,7 @@ import java.util.List;
  * DPB mod 1.0.17: rutas de los 2 lasers del DEATHSTRIKE. Cada pasada es un patron simetrico al azar (circulos, rosas, estrellas,
  * espirografos, espirales, zigzag radial o dos figuras enlazadas) que dibuja un laser mientras el otro hace su reflejo o su media
  * vuelta. Ninguna ruta entra en el circulo de exclusion de una torre ni hace que el haz (del centro al suelo) lo cruce.
- * Desde el datapack (ds/*): /dpbhook deathstrike warn | fire | step | clear.
+ * Desde las funciones (ds/*): /dpbhook deathstrike warn | fire | step | clear.
  */
 public final class DeathRoutes {
     /** Bloques por tick: antes entre 2,6 y 3,3 en las rectas y mucho mas en la espiral. */
@@ -32,7 +32,7 @@ public final class DeathRoutes {
 
     private DeathRoutes() {}
 
-    // ============================================================================================ ordenes del datapack
+    // ============================================================================================ ordenes de las funciones
 
     /** Crea las 2 rutas y manda la marca del suelo completa. */
     public static int warn(ServerLevel l) {

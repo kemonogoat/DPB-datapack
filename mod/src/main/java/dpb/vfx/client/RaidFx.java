@@ -32,8 +32,8 @@ final class RaidFx {
     private static int seeds;
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(RaidFx::onTick);
-        NeoForge.EVENT_BUS.addListener(RaidFx::onRender);
+        ClientHub.tick(RaidFx::onTick);
+        ClientHub.render(RaidFx::onRender);
     }
 
     private static float sm(float x) { return Intro.sm(x); }

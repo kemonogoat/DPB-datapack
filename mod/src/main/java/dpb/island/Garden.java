@@ -34,7 +34,7 @@ import java.util.List;
  *   <li>{@link Mode#BARREN}: Chaos Prison: todo vuelve a end stone desde el centro (grietas cerradas), con un terremoto.</li>
  *   <li>{@link Mode#RESET}: limpia toda la isla (troncos, hojas, agua, adornos) y empieza un GREEN como la primera vez.</li>
  * </ul>
- * Puntuaciones que lee el datapack: {@code $st dke.isl} (1 mientras trabaja), {@code $gr dke.isl} (1 = verde).
+ * Puntuaciones que leen las funciones: {@code $st dke.isl} (1 mientras trabaja), {@code $gr dke.isl} (1 = verde).
  */
 public final class Garden {
     public enum Mode { GREEN, BARREN, RESET, DAMAGE }
@@ -92,6 +92,8 @@ public final class Garden {
         job = new Job(mode, first, end.getRandom(), level);
         job.forceChunks(end, true);
         Scores.set(end.getServer(), "$st", OBJ, 1);
+        // DPB mod 1.0.26: estado de la isla en $state dke.isl (0 jardin/reset, 2 raid, 3 yerma) para que los skips lo completen (isl/to_barren) / ejecutor: Garden.start / forzar: /dpbhook island barren
+        Scores.set(end.getServer(), "$state", OBJ, mode == Mode.BARREN ? 3 : mode == Mode.DAMAGE ? 2 : 0);
         IslandData d = IslandData.get(end);
         ArrivalPlatform.load(d);
         if (mode == Mode.BARREN) for (IslandData.Decor dc : d.decor) GardenFeatures.clearDecor(end, dc);
@@ -185,6 +187,7 @@ public final class Garden {
     /** Llamado cada tick del servidor (seccion island, DragonPrimeBattle). */
     public static void tick(ServerLevel end) {
         Pillars.wreckTick(end);   // 1.0.2g: torres destrozandose (una por tick)
+        IslandBreak.advance(end);   // DPB mod 1.0.27: grietas y bordes forzados fuera del Final Roar siguen avanzando
         if (heal >= 0) healTick(end);   // 1.0.4
         if (job == null) return;
         if (job.tick(end)) {
@@ -275,6 +278,7 @@ public final class Garden {
 
     /** Empieza Set of Fools: los animales se van en una nube y el agua se vuelve cristal azul. */
     public static void setOfFools(ServerLevel end) {
+        Scores.set(end.getServer(), "$state", OBJ, 1);   // DPB mod 1.0.26: estado Set of Fools / ejecutor: isl/sof / forzar: /dpbhook island sof
         AABB box = new AABB(-160, 0, -160, 160, 256, 160);
         for (Entity e : end.getEntities((Entity) null, box, e -> e.getTags().contains(GardenFeatures.TAG_ANIMAL) || isIslandAnimal(e))) {
             end.sendParticles(ParticleTypes.POOF, e.getX(), e.getY() + 0.5, e.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
@@ -844,7 +848,8 @@ public final class Garden {
             crackIdx = 0;
             crackRnd = r;
             Long2IntOpenHashMap dist = new Long2IntOpenHashMap();
-            double hw0 = Math.max(0.75, level * 0.45), dep0 = DEPTH[level];   // 1.0.2h: 1 bloque mas estrechas (antes 0.5 + level * 0.45)
+            // DPB mod 1.0.26: ancho maximo de la grieta limitado a 2.2 (antes 3.15 en la oleada 7): igual de larga, mas delgada / ejecutor: Garden.Job / forzar: /dpbhook island damage 7
+            double hw0 = Math.max(0.75, Math.min(level * 0.45, 2.2)), dep0 = DEPTH[level];
             stroke(Math.cos(h) * start, Math.sin(h) * start, h, reach, hw0, dep0, 0, r, dist, 2);
             smoothWant(dist);
             // orden: del centro hacia fuera (la grieta avanza)

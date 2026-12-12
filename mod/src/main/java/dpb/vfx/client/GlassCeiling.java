@@ -43,8 +43,8 @@ final class GlassCeiling {
     private static int age, life;
 
     static void init() {
-        NeoForge.EVENT_BUS.addListener(GlassCeiling::onTick);
-        NeoForge.EVENT_BUS.addListener(GlassCeiling::onRender);
+        ClientHub.tick(GlassCeiling::onTick);
+        ClientHub.render(GlassCeiling::onRender);
     }
 
     private static float sm(float x) { return Intro.sm(x); }
@@ -102,7 +102,7 @@ final class GlassCeiling {
     }
 
     private static void make(int id, Vec3 c, Vector3f[] v, boolean small, DoubleBinaryOperator height) {
-        float r = (float) c.length(), g = 0.036f + 0.022f * rnd(id, 71), vy = 0.1f + 0.5f * rnd(id, 72) * (1 - r / (radius * 1.2f));
+        float r = (float) c.length(), g = 0.036f + 0.022f * rnd(id, 71), vy = 0.38f + 0.3f * rnd(id, 72) * (1 - r / (radius * 1.6f));   // DPB mod 1.0.20: los trozos suben un poco con el huevo y luego caen a la isla
         double len = Math.max(1e-3, c.length()), push = 5 + 22 * rnd(id, 73), ox = c.x / len * push + (rnd(id, 74) - 0.5) * 12, oz = c.z / len * push + (rnd(id, 75) - 0.5) * 12;
         double h = height.applyAsDouble(at.x + c.x + ox, at.z + c.z + oz);
         boolean solid = !Double.isNaN(h);

@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * El portal de salida (sustituye al podio de vanilla, lo llama EndDragonFightMixin.spawnExitPortal):
  * pincho de bedrock en el centro con la punta a {@link IslandLayout#SPIKE_HEIGHT} bloques sobre el portal (y80 con el
  * portal en y64, donde queda el huevo), anillo de portal entre radio 3,5 y 6 y borde de bedrock hasta 7,5.
- * El datapack cuenta con esta forma: el ojo de inicio y la invocacion se colocan con "over motion_blocking" en el centro.
+ * Las funciones cuentan con esta forma: el ojo de inicio y la invocacion se colocan con "over motion_blocking" en el centro.
  */
 public final class CenterSpike {
     public static final double SPIKE_BASE = 3.0;

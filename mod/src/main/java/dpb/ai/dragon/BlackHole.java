@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * DPB mod 1.0.6: AGUJERO NEGRO (sustituye al tornado). Lo lleva el nucleo tornado_core del datapack: cada tick llama a
+ * DPB mod 1.0.6: AGUJERO NEGRO (sustituye al tornado). Lo lleva el nucleo tornado_core de las funciones: cada tick llama a
  * {@code /dpbhook blackhole} en su posicion con su edad (tornado_t): 1..70 se forma (aviso), 71..370 activo, despues se
  * cierra. 1.0.16: mas grande, atrae desde 30 bloques y, activo, persigue a 1 bloque por segundo al jugador mas cercano. El dibujo y la atraccion los hace el cliente (ClientVfx: disco de acrecion morado, particulas de portal que
  * vienen desde lejos, tiro cada vez mas fuerte cuanto mas cerca); aqui el servidor sincroniza el estado y, si un
