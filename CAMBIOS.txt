@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.38 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.39 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.39]
+- El tick del dragon y los cristales del End pasan de funciones a Java: inicio del dragon, limpieza de agua y camas/explosivos junto a el, marcadores de los cristales y su regeneracion, y el contador de las torres en Set of Fools.
+- Fuera el sistema de dificultad del DKE (Easy/Medium/.../Ascended, ominous), la curacion del dragon por cristales y los tipos de cristal del DKE (forcefield, witch, item drop, 10k, cursed...). Los ataques de torre de DPB que los reutilizaban (laser, antigravedad, portal, fuego, lanzador) siguen igual.
+  Probar: /dpb summon y pelea normal; romper torres en Chaos Prison y ver que regeneran
 
 [DPB mod 1.0.38]
 - Quitados los 13 encantamientos del DKE (Dragonbane, Wingspan, Dragonsight, Voidwalk, Pillaring...), sus 12 objetos de dragon (armadura Dragonhide, Dragonslayer Sword, Draconic Scepter, Dragonheart Anchor...), el botin del dragon y de cada variante, y los 27 logros del DKE. Se hara un botin propio con sus logros mas adelante; por ahora el dragon no suelta nada propio.
@@ -25,12 +30,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Flechas de las torres: atraviesan bloques y giran con estela. Ojos de ender de las torres dibujados por el mod con aura, aro y estela.
 - Jaula: mas transparente y late lento como un corazon; cadenas de eslabones de cada esquina hacia el dragon en vez de lineas. Llaves fuera de la jaula (radio 17), girando, flotando y con brillo y chispas.
   Probar: /dpb skip chaos (o entrar en Chaos Prison); /dpb attack cp/t3 (ojos); /dpbhook tower broken|regen|charge|shot 2 4 0.05
-
-[DPB mod 1.0.34]
-- /dpb reset rehace la isla entera de una vez (jardin, torres, portal y plataforma) antes de dar las perlas; la isla ya esta generada la primera vez que alguien entra al End.
-- Invocacion: la luz del hueco del portal sube en abanico y solo un poco por encima del huevo.
-- Cofre de ender: aparece con una explosion y trozos de cristal; en los descansos (antes de la oleada 4 y 6) corta cualquier ataque, cae al suelo apagado, carga energia con la intro y vuelve a volar para invocar la oleada. Ya no se queda abierto toda la oleada 5 y 7. Alterna eye dash normal y furioso. CHEST BEAM con un rayo negro dentro.
-- Oleadas 5 y 7: el cofre deja caer un punto del color del jefe en el centro; el alma de cada mob que muere vuela hasta el y lo hace crecer; muerta la oleada estalla y sale el warden/wither.
-- Eye spin dash: la rueda normal estalla al chocar con el jugador y vuelve a cargar contra el (se rompe al tercer choque); la furiosa hace una erupcion de fuego en el tercero; el empujon sale de la rueda. Sin particulas cuadradas ni vanilla; el magma del furioso suelta llamaradas VFX.
-- Llamaradas solares en el borde de fuego morado; llamaradas y gotas de las grietas redondas; Dragon Blood sin particulas vanilla; ojo del final de Set of Fools con aura VFX (aros, haces que absorbe y rayos).
-  Probar: /dpb reset; /dpb skip wave hasta la 3 y la 5 y esperar el descanso; /dpbhook chest eye|feye|laser

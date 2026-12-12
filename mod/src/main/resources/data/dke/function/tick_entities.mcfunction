@@ -1,8 +1,6 @@
+# DPB mod 1.0.39: cristales y tick del dragon pasados a Java (dpb.ai.dragon.DragonTick, dpb.island.EndCrystals) / ejecutor: entidad dke.ticking / forzar: corre solo
 # DPB mod 1.0.38: sin encantamientos ni objetos del DKE (borrados para un botin propio) / ejecutor: entidad dke.ticking / forzar: corre solo
 execute if entity @s[tag=dke.cleanup_crew] if loaded ~ ~ ~ if score @s dke.cooldown matches 1.. run function dke:tick_entities/clean_island
-execute if entity @s[type=minecraft:end_crystal,tag=dke.end_crystal,predicate=dke:dragon_lair] run function dke:crystals/end_crystal_tick
-execute if entity @s[type=minecraft:item_display,tag=dke.hat,predicate=dke:dragon_lair] unless predicate dke:has_vehicle run kill @s
-execute if entity @s[type=minecraft:ender_dragon,predicate=dke:dragon_lair,tag=dke.started,tag=!trueEnding_mirrordragon] run function dke:dragons/dragon_tick
 execute if entity @s[tag=dke.evoker_fang.origin] run function dke:tick_entities/evoker_fang_origin
 execute if entity @s[tag=dke.end_rod.origin] run function dke:tick_entities/end_rod_origin
 execute if entity @s[tag=dke.end_rod] run function dke:tick_entities/end_rod_movement

@@ -179,6 +179,13 @@ public final class DpbCommand {
                     FinalRoar.begin(dragon);
                     return 1;
                 }))
+                // DPB mod 1.0.39: /dpbhook dragonstart: inicio del dragon (DragonTick.start: tags, dke.phase 1, perch_raise) / ejecutor: dragon /
+                // forzar: /execute as @n[type=ender_dragon] run dpbhook dragonstart
+                .then(Commands.literal("dragonstart").executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof EnderDragon dg) || !(dg.level() instanceof net.minecraft.server.level.ServerLevel l)) return 0;
+                    dpb.ai.dragon.DragonTick.start(c.getSource().getServer(), l, dg);
+                    return 1;
+                }))
                 // DPB mod 1.0.37: /dpbhook ignite <ticks>: prende al ejecutor (sirve con jugadores, a diferencia de data merge) / ejecutor: la
                 // entidad / forzar: /execute as @p run dpbhook ignite 120
                 .then(Commands.literal("ignite").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 600)).executes(c -> {

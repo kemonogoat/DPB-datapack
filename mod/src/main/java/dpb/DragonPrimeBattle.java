@@ -237,6 +237,8 @@ public final class DragonPrimeBattle {
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
         dpb.island.RaidChest.tick(end);   // 1.0.13: cofre de ender de la raid
         dpb.island.TowerFx.tick(end);     // DPB mod 1.0.35: flechas y regeneracion de las torres
+        dpb.ai.dragon.DragonTick.tick(end);   // DPB mod 1.0.39: inicio y tick del dragon (antes dragons/ender_dragon_start y dragon_tick)
+        dpb.island.EndCrystals.tick(end);     // DPB mod 1.0.39: cristales y su regeneracion (antes crystals/end_crystal_*)
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);

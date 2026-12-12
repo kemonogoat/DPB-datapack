@@ -33,6 +33,17 @@ public final class Scores {
         return info == null ? fallback : info.value();
     }
 
+    /** DPB mod 1.0.39: puntuacion de una entidad (crea el objetivo si falta) / ejecutor: servidor / forzar: lo usan DragonTick y EndCrystals. */
+    public static void set(Entity entity, String objective, int value) {
+        MinecraftServer server = entity.getServer();
+        if (server == null) return;
+        Scoreboard board = server.getScoreboard();
+        Objective obj = board.getObjective(objective);
+        if (obj == null) obj = board.addObjective(objective, ObjectiveCriteria.DUMMY, Component.literal(objective),
+                ObjectiveCriteria.RenderType.INTEGER, false, null);
+        board.getOrCreatePlayerScore(entity, obj).set(value);
+    }
+
     public static void set(MinecraftServer server, String holder, String objective, int value) {
         Scoreboard board = server.getScoreboard();
         Objective obj = board.getObjective(objective);
