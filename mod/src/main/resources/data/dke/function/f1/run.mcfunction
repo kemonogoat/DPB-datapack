@@ -1,3 +1,4 @@
+# DPB mod 1.0.41: los rayos los crea f1/hz_summon / ejecutor: el de siempre / forzar: empieza la Chaos Prison
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 # v51: el ciclo de ataques espera a que termine la intro del dragon
 function dke:fx/cp/trail
@@ -18,7 +19,7 @@ execute unless score @s dke.phase matches 0 run function dke:f1/cycle
 execute unless score @s dke.phase matches 0 run function dke:f1/towers
 # Ultimate v124: MODO TEST: sin pasivos ni zonas de peligro en Chaos Prison (los force/cp/* siguen). Activar: /function dke:test/on
 execute unless score $test dke.compat matches 1 unless score @s dke.phase matches 0 run function dke:f1/passives
-execute unless score $test dke.compat matches 1 unless score @s dke.phase matches 0 unless entity @e[type=minecraft:marker,tag=dke.hazard.center,limit=1] in minecraft:the_end positioned 0 0 0 positioned over motion_blocking rotated 0 0 run function dke:dragons/thunder_dragon/summon_hazards
+execute unless score $test dke.compat matches 1 unless score @s dke.phase matches 0 unless entity @e[type=minecraft:marker,tag=dke.hazard.center,limit=1] in minecraft:the_end positioned 0 0 0 positioned over motion_blocking rotated 0 0 run function dke:f1/hz_summon
 execute as @e[type=minecraft:marker,tag=dke.f1bolt] at @s run function dke:f1/bolt_tick
 execute unless score @s dke.phase matches 0 run function dke:f1/hz_speed
 scoreboard players remove @a[scores={dke.hzx=1..}] dke.hzx 1

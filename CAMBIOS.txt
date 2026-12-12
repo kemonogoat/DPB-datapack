@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.40 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.41 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.41]
+- Chaos Prison: 7 ataques mas de las variantes del DKE (Java PrisonAttacks): 33 HECHIZO (colmillos, levitacion o vex), 34 LASER que barre el suelo, 35 BOLAS DE FUEGO, 36 RAYOS, 37 MISILES, 38 AMATISTAS, 39 LASERES + ONDA. Las minas y las balas de shulker ya estaban.
+- Borradas las 17 variantes de dragon del DKE viejo y lo que solo usaban ellas (nubes de aliento, colmillos, varas, onda, proyectiles, iglu, sirvientes sueltos, predicados). Los rayos de la jaula pasan a f1/hz_summon.
+  Probar: /dpb attack cp/a33 ... cp/a39
 
 [DPB mod 1.0.40]
 - Chaos Prison: 7 ataques nuevos sacados de las variantes de dragon del DKE viejo, adaptados al dragon enjaulado y con VFX del mod (Java dpb.ai.dragon.PrisonAttacks, /dpbhook cpx): 26 SLAM (3 ondas desde la jaula, se esquivan saltando), 27 METEORS, 28 END RODS (anillos de varas que brotan del suelo), 29 SIRVIENTES (tipo al azar: zombie, esqueleto, nether, tirano, desierto, musgo), 30 REBOTE, 31 SONIC BOOM, 32 IGLU. Entran en la bolsa de ataques.
@@ -19,9 +24,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Limpieza: borradas funciones que nada llamaba (anillos vfx/ar_4, ar_12, ar_16, vfx/gr, el QTE viejo del hacha ebl/q_a_ok y una onda de TRU.E sin uso), modelos y texturas sin uso (laser, galaxy, ala intro_wing de 1,4 MB) y los sonidos tower_laser.
 - Arregladas 3 funciones que no cargaban: humo de los lanzadores y del portal de las torres, y la erupcion del tercer choque de la rueda furiosa (ahora si quema: /dpbhook ignite).
   Probar: /dpb attack cp/all_t; /dpbhook chest feye y dejarse golpear 3 veces
-
-[DPB mod 1.0.36]
-- BILINEAR BOUNCING y TRILINEAR BOUNCING pasan de funciones a Java (se borran 1.763 funciones y unas 83.000 lineas): mismas bolas, rebotes, choques, dano, sonidos y duracion.
-- Lo visual lo dibuja el mod en vez de miles de particulas: matriz de lineas que suben por los planos (y cruzan el techo del cubo), paredes moradas del cubo, rejilla del suelo que se extiende en el aviso, pulsos rosas, brillos en los cruces y chispas en rebotes, choques y golpes.
-- TRILINEAR: las paredes empujan al jugador hacia su lado sin wind charges.
-  Probar: /dpb attack bilinear_bouncing | trilinear_bouncing; /dpb stop

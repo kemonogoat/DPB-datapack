@@ -1,3 +1,4 @@
+# DPB mod 1.0.41: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
 # DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: automatico
 # Ultimate v89: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: dragon. Forzar: automatico en Chaos Prison
@@ -31,3 +32,10 @@ scoreboard players set $pu29 dke.f1 0
 scoreboard players set $pu30 dke.f1 0
 scoreboard players set $pu31 dke.f1 0
 scoreboard players set $pu32 dke.f1 0
+scoreboard players set $pu33 dke.f1 0
+scoreboard players set $pu34 dke.f1 0
+scoreboard players set $pu35 dke.f1 0
+scoreboard players set $pu36 dke.f1 0
+scoreboard players set $pu37 dke.f1 0
+scoreboard players set $pu38 dke.f1 0
+scoreboard players set $pu39 dke.f1 0

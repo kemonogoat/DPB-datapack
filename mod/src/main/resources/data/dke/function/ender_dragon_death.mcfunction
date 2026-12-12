@@ -1,3 +1,4 @@
+# DPB mod 1.0.41: sin iglus del DKE (el del ataque 32 es temporal, TempBlocks) / ejecutor: dragon al morir / forzar: matar al dragon
 # v309: muerte definitiva del dragon (tras el Final Roar). Esta funcion se ejecuta al EMPEZAR la animacion de muerte (el dragon moribundo ya no cuenta como @e); final_broken_soul suena cuando esa animacion termina (200 ticks = 10 s)
 schedule function dke:compat/final_broken_play 200t replace
 # DPB mod 1.0.18: el jardin y las torres que revientan los pone ya el mod en el primer tick de la muerte (DeathBroadcast); aqui ya no / ejecutor: servidor / forzar: /dpbhook island green_fast y /dpbhook island wreck
@@ -8,7 +9,6 @@ scoreboard players set $dead dke.si 1
 function dke:compat/perch_lower
 scoreboard players set $$dke.global dke.alive 0
 kill @e[tag=dke.requires_dragon]
-execute as @e[tag=dke.igloo] at @s run function dke:tick_1s_entities/igloo_behavior/igloo_removal
 execute as @e[type=minecraft:end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b},tag=!smithed.entity,tag=!smithed.strict] at @s run function dke:ender_dragon_death/kill_crystal
 execute as @e[tag=dke.end_crystal,predicate=dke:dragon_lair,nbt={ShowBottom:1b}] at @s run function dke:ender_dragon_death/kill_crystal
 kill @e[type=minecraft:marker,tag=dke.crystal,predicate=dke:dragon_lair]
