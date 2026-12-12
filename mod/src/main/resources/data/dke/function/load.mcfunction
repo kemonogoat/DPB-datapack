@@ -53,11 +53,9 @@ scoreboard objectives add dke.pickaxe minecraft.used:minecraft.diamond_pickaxe
 scoreboard objectives add dke.compat dummy
 # Ultimate v138: encendido al entrar al End y modo reposo (dke:gate/tick)
 scoreboard objectives add dke.gate dummy
-# Ultimate v139: prueba de QTE de la espada (dke:qte/*)
-scoreboard objectives add dke.qs dummy
-scoreboard objectives add dke.qscd dummy
-scoreboard objectives add dke.qss dummy
-scoreboard objectives add dke.qst dummy
+# DPB mod 1.0.31: dke.qte = progreso del QTE propio (0-100, -1 sin QTE), dke.qtr = ultimo resultado (1 exito, 2 fallo); los pone el mod (dpb.qte.Qte). Ejecutor: carga. Forzar: /reload
+scoreboard objectives add dke.qte dummy
+scoreboard objectives add dke.qtr dummy
 scoreboard objectives add dke.phase dummy
 scoreboard objectives add dke.lift dummy
 scoreboard objectives add dke.shield dummy

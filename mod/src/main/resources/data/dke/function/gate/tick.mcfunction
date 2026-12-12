@@ -2,8 +2,6 @@
 # Despues calcula el modo reposo: $idl dke.gate = ticks sin pelea (sin dragon, sin Set of Fools, sin respawn, sin pausa); con $idl > 1200 (60 s), $run dke.gate = 1 solo 1 tick por segundo (los efectos sobrantes de los ataques van a 1/20).
 # Ejecutor: servidor. Forzar: /function dke:gate/on (encender) | dke:gate/off (apagar para probar la deteccion)
 execute unless score $on dke.gate matches 1 in minecraft:the_end if entity @a[distance=0..,limit=1] run scoreboard players set $on dke.gate 1
-# Ultimate v139: espada de prueba del QTE (dke:qte/test_sword); corre aunque la pelea este apagada
-execute if entity @e[type=minecraft:item_display,tag=dke.qs,limit=1] run function dke:qte/sword_tick
 execute unless score $on dke.gate matches 1 run return 0
 # Ultimate v180: invocacion nueva: perlas de ender + animacion con el intro theme (dke:si/*; sustituye a dke:sm/* y a la animacion del mod BEI) / ejecutor: servidor / forzar: function dke:force/summon_intro
 function dke:si/tick

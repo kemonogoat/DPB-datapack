@@ -1,3 +1,4 @@
+# DPB mod 1.0.31: QTE propio del mod (/dpbqte) en vez de qte_engine; ya no hace falta crear los QTE al empezar (se borro qte/ebl_setup). Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
 # Ejecutor: dragon real de fase 2. Forzar: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:ebl/start
 # v112: el ataque afecta a TODOS los jugadores del lair (no espectadores): cada uno tiene su propia espada (marcador dke.ebl.c enlazado por la puntuacion dke.ebl = id del jugador)
 execute if score $act dke.ebl matches 1 run return 0
@@ -6,7 +7,6 @@ kill @e[type=minecraft:marker,tag=dke.ebl.c]
 kill @e[type=minecraft:item_display,tag=dke.ebl.d,tag=!dke.ebl.bed]
 # Ultimate v143: borra hachas voladoras viejas y crea los QTE del mod (sin el mod solo falla la macro). Ejecutor: dragon. Forzar: /function dke:force/ender_blade
 # Ultimate v148: las hachas del QTE (dke.ebx) ya no se borran aqui: viven despues del ataque. Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
-function dke:qte/ebl_setup {id:"dke_ebl"}
 scoreboard players set $n dke.ebl 0
 execute as @a[predicate=dke:dragon_lair,gamemode=!spectator] at @s run function dke:ebl/mk
 execute unless entity @e[type=minecraft:marker,tag=dke.ebl.c,limit=1] run return 0

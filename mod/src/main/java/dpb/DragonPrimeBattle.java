@@ -67,7 +67,7 @@ public final class DragonPrimeBattle {
         modBus.addListener(dpb.block.DpbFluids::setup);
         ArenaGuard.register();
         if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientHub.init(); dpb.vfx.client.ClientVfx.init();   // DPB mod 1.0.25: ClientHub = repartidor unico de eventos de cliente
-            dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.RoarFx.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.IsleFall.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
+            dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.RoarFx.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.IsleFall.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); dpb.vfx.client.QteHud.init(); }   // DPB mod 1.0.31: QteHud = QTE propio
     }
 
     // ============================================================================================ comandos y red
@@ -76,6 +76,7 @@ public final class DragonPrimeBattle {
         DpbCommand.register(e.getDispatcher(), e.getBuildContext());
         BlazeAiCommand.register(e.getDispatcher());
         VfxCommand.register(e.getDispatcher());
+        dpb.qte.QteCommand.register(e.getDispatcher());   // DPB mod 1.0.31: /dpbqte
     }
 
     // DPB mod 1.0.25: paquetes de VFX (solo al cliente); cada uno despierta el repartidor ClientHub / ejecutor: carga del mod / forzar: /dpbvfx
@@ -91,7 +92,11 @@ public final class DragonPrimeBattle {
                 .playToClient(dpb.vfx.RoutePayload.TYPE, dpb.vfx.RoutePayload.CODEC,   // 1.0.17: rutas del DEATHSTRIKE
                         (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.route(p); }))
                 .playToServer(dpb.vfx.SkipPayload.TYPE, dpb.vfx.SkipPayload.CODEC,   // DPB mod 1.0.28: el jugador pide saltar la cinematica
-                        (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dpb.vfx.CineSkip.request(sp); }));
+                        (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dpb.vfx.CineSkip.request(sp); }))
+                .playToClient(dpb.qte.QtePayload.TYPE, dpb.qte.QtePayload.CODEC,   // DPB mod 1.0.31: estado del QTE propio
+                        (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.QteHud.handle(p); }))
+                .playToServer(dpb.qte.QteKeyPayload.TYPE, dpb.qte.QteKeyPayload.CODEC,   // DPB mod 1.0.31: teclas del QTE
+                        (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof net.minecraft.server.level.ServerPlayer sp) dpb.qte.Qte.input(sp, p.down(), p.pressed()); }));
     }
 
     // ============================================================================================ IA
@@ -110,6 +115,8 @@ public final class DragonPrimeBattle {
     }
 
     private static void onDamage(LivingIncomingDamageEvent e) {
+        // DPB mod 1.0.31: QTE con la opcion protect: sin dano salvo /kill y el vacio / ejecutor: servidor / forzar: /dpbqte play @s hold space 100 0 dke:none dke:none protect
+        if (dpb.qte.Qte.protects(e.getEntity()) && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) { e.setCanceled(true); return; }
         // THE FINAL ROAR: solo el golpe cuerpo a cuerpo de un jugador, con el dragon suspendido, lo mata
         if (e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) {
             if (FinalRoar.allowDamage(d, e.getSource())) e.setAmount(100000f);
@@ -202,6 +209,7 @@ public final class DragonPrimeBattle {
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         ServerLevel end = server.getLevel(Level.END);
+        dpb.qte.Qte.tick(server);   // DPB mod 1.0.31: QTE propio (en cualquier dimension)
         if (end == null) return;
         pregen(server);
         Garden.tick(end);

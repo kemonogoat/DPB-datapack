@@ -1,5 +1,11 @@
-Dragon Prime Battle - DPB mod 1.0.30 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.31 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.31]
+- QTE propio dentro del mod: ya no hace falta qte_engine. Nuevo comando /dpbqte play <jugadores> <press|mash|hold|sequence|choice> <teclas> <ticks> <objetivo> <exito> <fallo> [freeze protect hard strict] y /dpbqte stop. El servidor decide el resultado; las funciones se ejecutan como el jugador y en su dimension. Teclas segun los controles del jugador (w a s d space shift mouse.left mouse.right); los clics que pide el QTE no pegan. Marcadores dke.qte (progreso 0-100) y dke.qtr (1 exito, 2 fallo).
+- Interfaz propia: titulo, teclas que se hunden al pulsarlas, secuencia en verde, relleno de hold, contador de mash, barra de tiempo que parpadea al final y resultado (verde que crece / rojo que tiembla) con sonidos.
+- ENDER BLADE usa el QTE nuevo con los mismos tiempos (clic 0,5 s; W 12 veces en 3 s, ahora quieto mientras dura). Borrada la espada de prueba vieja (qte/sword_*).
+  Probar: /dpbqte play @s sequence w+a+s+d 80 0 dke:none dke:none ; /dpb attack ender_blade
 
 [DPB mod 1.0.30]
 - DEATHSTRIKE: 12 figuras nuevas simetricas sacadas del dibujo (pentagrama, estrella de 7, doble espiral, circulos tangentes, rombo, cuadrado con rayos, hexagono, rejilla, estrella de 8, rombos, triangulo y cruz con puntas de flecha); cada laser traza un trazo continuo y acaban a la vez. Sonido de laser nuevo e impacto nuevo (quemadura fundida, anillos y trozos del color del bloque), tambien en los laseres de GHASTMINE y de las torres. Forzar figura: /dpbhook deathstrike figure <0-11>.
@@ -28,10 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Final Roar: la luz del dragon son haces suaves que se ven con shaders (Iris), con nucleo que palpita, anillos que giran, arcos de energia y motas que caen hacia el.
 - Final Roar: grietas grandes desde el centro y pedazos del borde que se agrietan, tiemblan 3 s (tiempo para saltar) y caen enteros al vacio inclinandose y partiendose. Todo vuelve al morir el dragon.
   Probar: /dpb skip roar y matar al dragon; /dpbhook island greatcrack y edgefall
-
-[DPB mod 1.0.26]
-- Skips: /dpb skip monologue, prime y roar dejan la isla yerma como tras la Chaos Prison (antes se quedaba el jardin o la raid). La isla guarda su estado ($state dke.isl).
-- Musica congelada: un tema lanzado y parado en el mismo tick se quedaba sonando para siempre; ahora se calla al arrancar. skip monologue ya no lanza el tema de la raid; skip roar ya no pone el tema de Prime encima del Final Roar.
-- /dpb skip towers: en Set of Fools salta la raid; en la Chaos Prison revienta los cristales de las torres (antes no hacia nada).
-- Grietas de la raid mas delgadas en su maximo (mismo largo).
-  Probar: /dpb skip raid, towers, chaos, monologue, prime, roar desde varias fases
