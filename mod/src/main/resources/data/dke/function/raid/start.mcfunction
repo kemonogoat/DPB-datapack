@@ -25,3 +25,5 @@ title @a[predicate=dke:dragon_lair] title {"text":"RAID","color":"dark_red","bol
 execute as @a[predicate=dke:dragon_lair] at @s run playsound minecraft:event.raid.horn hostile @s ~ ~ ~ 1 1
 # DPB mod 1.0.20: sin jefe pendiente de invocar ($rbs, raid/bs_sum) / ejecutor: servidor / forzar: function dke:raid/start
 scoreboard players set $rbs dke.raid 0
+# DPB mod 1.0.34: tambien la cuenta del orbe del jefe (raid/bs_sum) / ejecutor: servidor / forzar: /dpb skip wave
+scoreboard players set $rbt dke.raid 0

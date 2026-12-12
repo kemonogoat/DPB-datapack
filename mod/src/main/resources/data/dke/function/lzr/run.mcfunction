@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v103: una sola figura por disparo (triangulo, cuadrado, hexagono). Ejecutor: global. Forzar: /function dke:force/blast
 # Ultimate v102: figuras triangulo-cuadrado-hexagono con cierre por fotogramas; explosion mas amplia. Ejecutor: global. Forzar: /function dke:force/blast
 # Ultimate v101: figuras originales con dust de color, girando y cerrandose una a una. Ejecutor: global. Forzar: /function dke:force/blast
@@ -46,7 +47,7 @@ execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 40 as @e[typ
 execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 41 as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:lzr/fire
 # v71: tras el impacto (t=41): conchas rosa/blancas (t=42..48) y fuego 3x3 (t=43)
 # DPB mod 1.0.23: chispas rosas y blancas despedidas por la explosion (VFX sparks) en vez de las 7 conchas de particulas. Ejecutor: zona. Forzar: /dpb attack blast
-execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 42 as @e[type=minecraft:marker,tag=dke.lzr.zone] at @s run dpbvfx sparks ~ ~0.6 ~ FF7CE6 40 0.9 30
-execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 42 as @e[type=minecraft:marker,tag=dke.lzr.zone] at @s run dpbvfx sparks ~ ~0.6 ~ FFFFFF 24 1.1 24
+execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 42 as @e[type=minecraft:marker,tag=dke.lzr.zone] at @s run dpbvfx sparks ~ ~0.6 ~ FFA62E 40 0.9 30
+execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 42 as @e[type=minecraft:marker,tag=dke.lzr.zone] at @s run dpbvfx sparks ~ ~0.6 ~ 77BEFF 24 1.1 24
 execute if score $rep dke.lzr matches 3 if score $t dke.lzr matches 43 as @e[type=minecraft:marker,tag=dke.lzr.zone] at @s run function dke:lzr/fire9
 execute if score $t dke.lzr matches 50.. if score $rep dke.lzr matches 3.. run function dke:lzr/end

@@ -60,6 +60,22 @@ final class ChestFx {
         if (LIST.size() < 200) LIST.add(f);
     }
 
+    /** DPB mod 1.0.34: tipo local (sin paquete) de la explosion de aparicion del cofre. */
+    private static final int BIRTH = 1000;
+
+    // DPB mod 1.0.34: explosion pequena al aparecer el cofre: destello, anillos, chispas redondas y trozos de cristal que se
+    // esparcen y caen / ejecutor: cliente (ChestFairy.handle con un cofre nuevo) / forzar: empezar la raid (/dpb skip wave)
+    static void birth(Vec3 at) {
+        One f = new One();
+        f.kind = BIRTH; f.color = 0x2CE0A8; f.size = 1.2f; f.seed = ++seeds * 173; f.a = at; f.b = at; f.life = 50;
+        if (LIST.size() < 200) LIST.add(f);
+        for (int i = 0; i < 26; i++) {
+            double an = Math.random() * Math.PI * 2, el = (Math.random() - 0.3) * 1.6, v = 0.25 + Math.random() * 0.35;
+            var q = ClientVfx.add(3, at.x, at.y, at.z, i % 3 == 0 ? 0xFFFFFF : i % 3 == 1 ? 0x2CE0A8 : 0xC14CFF, 0.12f + (float) Math.random() * 0.1f, 14 + (int) (Math.random() * 12));
+            q.vx = Math.cos(an) * Math.cos(el) * v; q.vy = Math.sin(el) * v; q.vz = Math.sin(an) * Math.cos(el) * v; q.drag = 0.88f;
+        }
+    }
+
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) { LIST.clear(); LASERS.clear(); return; }
@@ -82,11 +98,17 @@ final class ChestFx {
             switch (f.kind) {
                 case Fx.SUMMON -> summon(g, m, l, u, f, f.a.subtract(cp), cp, t);
                 case Fx.BOSSBOOM -> boom(g, m, l, u, f, f.a.subtract(cp), t);
+                case BIRTH -> birthDraw(g, m, l, u, f, f.a.subtract(cp), t);
                 case Fx.SWORD -> sword(bs, g, m, l, u, f, cp, t);
                 default -> { }
             }
         }
         for (One f : LASERS.values()) laser(g, m, l, u, f, cp, f.age + pt);
+        if (!LASERS.isEmpty()) {   // DPB mod 1.0.34: rayo negro dentro del CHEST BEAM (mezcla normal, encima de la luz)
+            bs.endBatch(ClientVfx.spriteType("glow", false, true));
+            VertexConsumer k = bs.getBuffer(ClientVfx.spriteType("glow", true, true));
+            for (One f : LASERS.values()) laserCore(k, m, f, cp, f.age + pt);
+        }
         VfxBuffers.flush();
     }
 
@@ -178,6 +200,42 @@ final class ChestFx {
             Vec3 e = c.add(Mth.cos(an) * v * t, vy * t - 0.03 * t * t, Mth.sin(an) * v * t);
             new Intro.Plane(g, m, e, l, u).sprite(0, 0, 0.5f * (1 - 0.6f * q), 0, 1, i % 3 == 0 ? 0xFFFFFF : f.color, out * (1 - q));
         }
+    }
+
+    // DPB mod 1.0.34: dibujo de la aparicion del cofre (birth): destello, 2 anillos y 22 trozos de cristal (rombos que giran y caen
+    // con gravedad, cara de color y filo blanco) / ejecutor: cliente / forzar: empezar la raid
+    private static void birthDraw(VertexConsumer g, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 c, float t) {
+        float fl = 1 - sm(t / 10f), out = 1 - sm((t - f.life * 0.6f) / (f.life * 0.4f));
+        Intro.Plane p = new Intro.Plane(g, m, c, l, u);
+        p.sprite(0, 0, 7 * (1.2f - 0.5f * fl), 0, 1, f.color, 0.8f * fl);
+        p.sprite(0, 0, 3.5f * fl, 0, 1, 0xFFFFFF, fl);
+        for (int k = 0; k < 2; k++) {
+            float q = (t - k * 3) / 18f;
+            if (q <= 0 || q >= 1) continue;
+            Intro.annulus(g, m, (float) c.x, (float) c.y + k * 0.3f, (float) c.z, 0.6f + 4.5f * sm(q), 0.5f * (1 - q), 48, k == 1 ? 0xC14CFF : 0xFFFFFF, 0.85f * (1 - q));
+        }
+        int[] cols = {0x2CE0A8, 0xC14CFF, 0xC8FFEC};
+        for (int i = 0; i < 22; i++) {
+            int id = f.seed + i * 7;
+            float an = rnd(id, 1) * Mth.TWO_PI, v = 0.12f + 0.2f * rnd(id, 2), vy = 0.12f + 0.22f * rnd(id, 3), sz = 0.12f + 0.2f * rnd(id, 4);
+            Vec3 e = c.add(Mth.cos(an) * v * t, vy * t - 0.02 * t * t, Mth.sin(an) * v * t);
+            float sp = t * (0.25f + 0.35f * rnd(id, 5)), a = out;
+            Vector3f ax = new Vector3f(Mth.cos(sp), Mth.sin(sp * 0.7f), Mth.sin(sp)).normalize().mul(sz);
+            Vector3f ay = new Vector3f(-Mth.sin(sp * 1.3f), Mth.cos(sp), 0.4f).normalize().mul(sz * 1.8f);
+            int col = cols[i % 3];
+            shard(g, m, e, ax, ay, col, 0.85f * a);
+            shard(g, m, e, new Vector3f(ax).mul(0.45f), new Vector3f(ay).mul(0.45f), 0xFFFFFF, a);
+        }
+    }
+
+    /** DPB mod 1.0.34: rombo plano (trozo de cristal) en e con semiejes ax/ay / ejecutor: birthDraw. */
+    private static void shard(VertexConsumer g, Matrix4f m, Vec3 e, Vector3f ax, Vector3f ay, int c, float a) {
+        int r = c >> 16 & 255, gg = c >> 8 & 255, b = c & 255, al = (int) (Mth.clamp(a, 0, 1) * 255);
+        float x = (float) e.x, y = (float) e.y, z = (float) e.z;
+        g.addVertex(m, x + ay.x, y + ay.y, z + ay.z).setUv(0.5f, 0.5f).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        g.addVertex(m, x + ax.x, y + ax.y, z + ax.z).setUv(0.5f, 0.5f).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        g.addVertex(m, x - ay.x, y - ay.y, z - ay.z).setUv(0.5f, 0.5f).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
+        g.addVertex(m, x - ax.x, y - ax.y, z - ax.z).setUv(0.5f, 0.5f).setColor(r, gg, b, al).setLight(ClientVfx.FULL_LIGHT);
     }
 
     // ------------------------------------------------------------------ espadas
@@ -304,6 +362,25 @@ final class ChestFx {
     /** DPB mod 1.0.22: animacion del CHEST BEAM: nucleo que ondula hacia el suelo, pulsos de energia que bajan del cofre al
      *  impacto, dos espirales verde/blanca que giran alrededor del haz y anillos que viajan por el. Ejecutor: cliente (laser).
      *  Forzar: /dpbhook chest laser */
+    // DPB mod 1.0.34: nucleo negro del CHEST BEAM: cinta negra que palpita y vetas morado oscuro que corren por dentro / ejecutor:
+    // cliente (onRender, con mezcla normal) / forzar: /dpbhook chest laser
+    private static void laserCore(VertexConsumer k, Matrix4f m, One f, Vec3 cp, float t) {
+        float a = Math.min(1, t / 3f) * (1 - sm((t - f.life) / 8f));
+        if (a <= 0) return;
+        Vec3 o = f.a.subtract(cp), b = f.b.subtract(cp), d = b.subtract(o);
+        double len = d.length();
+        if (len < 0.1) return;
+        float w = f.size, beat = 0.85f + 0.15f * Mth.sin(t * 0.9f);
+        Intro.ribbon(k, m, o, b, w * 1.9f * beat, 0x14001E, 0.55f * a);
+        Intro.ribbon(k, m, o, b, w * 1.1f * beat, 0x000000, 0.95f * a);
+        int segs = (int) Mth.clamp(len / 2, 4, 80);
+        for (int i = 0; i < segs; i++) {
+            float s0 = (float) i / segs, s1 = (float) (i + 1) / segs;
+            float wv = 0.5f + 0.5f * Mth.sin((float) (s0 * len) * 0.9f - t * 1.1f);
+            Intro.ribbon(k, m, o.add(d.scale(s0)), o.add(d.scale(s1)), w * 0.5f * wv, 0x3A0060, 0.7f * wv * a);
+        }
+    }
+
     private static void laserFlow(VertexConsumer g, Matrix4f m, Vec3 o, Vec3 d, Vec3 side, Vec3 dn, double len, float w, int segs,
                                   float t, float a, int G, int LIME) {
         Vec3 n2 = dn.cross(side).normalize();

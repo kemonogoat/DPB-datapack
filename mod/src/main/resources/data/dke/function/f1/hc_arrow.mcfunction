@@ -1,6 +1,3 @@
 # Una flecha en la direccion actual (rotacion del contexto), a 3 bloques de la torre
-execute positioned ^ ^ ^3 run summon minecraft:arrow ~ ~ ~ {Tags:["dke.f1n"],pickup:0b}
-function dke:f1/vec
-data modify entity @e[type=minecraft:arrow,tag=dke.f1n,limit=1] Motion set from entity @e[type=minecraft:marker,tag=dke.f1w,limit=1] Pos
-tag @e[type=minecraft:arrow,tag=dke.f1n] remove dke.f1n
-function dke:f1/vec_kill
+# DPB mod 1.0.35: flecha del mod que atraviesa bloques, gira y deja estela (dpb.island.TowerFx; velocidad 1,3, dano 2 como antes) / ejecutor: torre, orientada / forzar: /dpb attack cp/t23
+execute positioned ^ ^ ^3 run dpbhook tower shot 1.3 2 0.05

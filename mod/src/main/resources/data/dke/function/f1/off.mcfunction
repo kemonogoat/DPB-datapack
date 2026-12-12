@@ -40,6 +40,8 @@ function dke:f1/lc_clean
 kill @e[type=minecraft:item_display,tag=dke.f1eye]
 kill @e[type=minecraft:item_display,tag=dke.f1tb]
 kill @e[type=minecraft:arrow,tag=dke.f1tbarr]
+# DPB mod 1.0.35: quita las flechas del mod (TowerFx) / ejecutor: servidor / forzar: /dpb attack cp/stop
+dpbhook tower clear
 # Ultimate v88
 scoreboard players set $cqa dke.f1 0
 scoreboard players set $cqt dke.f1 0

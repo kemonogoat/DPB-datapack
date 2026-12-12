@@ -333,7 +333,8 @@ final class IntroFx {
             Vec3 h = egHole.subtract(cp);
             double hd = Math.max(1e-3, Math.sqrt(h.x * h.x + h.z * h.z));
             float lx = (float) (h.z / hd), lz = (float) (-h.x / hd), hx = (float) h.x, hy = (float) h.y, hz = (float) h.z;
-            float tall = 1 + 0.6f * sm(t / 190f);          // las lineas se alargan mientras el huevo se aleja
+            // DPB mod 1.0.34: la luz sube en abanico solo hasta un poco por encima del huevo (cap) / ejecutor: cliente / forzar: function dke:force/summon_intro
+            float cap = Math.max(6f, (float) (egPos.y - egHole.y) + 3f);
             VertexConsumer g = s.get("glow", false);
             float mid = (HOLE_IN + HOLE_OUT) * 0.5f, breathe = 0.8f + 0.2f * Mth.sin(time * 0.15f);
             int now = hue(time / 34f), next = hue(time / 34f + 1.6f);
@@ -350,33 +351,39 @@ final class IntroFx {
                 float an = (i + 0.5f) / 24f * Mth.TWO_PI, r = mid + (rnd(i, 61) - 0.5f) * 1.6f;
                 float tw = 0.6f + 0.4f * Mth.sin(time * (0.05f + 0.05f * rnd(i, 62)) + i * 2.1f);
                 Vec3 b = new Vec3(hx + Mth.cos(an) * r, hy, hz + Mth.sin(an) * r);
-                shaft(g, m, b, lx, lz, 0, (10 + 8 * rnd(i, 63)) * tall, 0.9f + 0.6f * rnd(i, 64), HUES[i & 3], 0.22f * fade * tw);
+                float lean = 0.18f + 0.22f * rnd(i, 65);
+                shaft(g, m, b, lx, lz, 0, Math.min(cap, (10 + 8 * rnd(i, 63))), 0.9f + 0.6f * rnd(i, 64), HUES[i & 3], 0.22f * fade * tw, Mth.cos(an) * lean, Mth.sin(an) * lean);
             }
             // lineas largas que suben: cada una nace en un punto del anillo, corre hacia arriba y se apaga
             for (int i = 0; i < 44; i++) {
                 float per = 26 + 22 * rnd(i, 71), ph = t / per + rnd(i, 72);
                 int cyc = (int) ph, c = HUES[(i + cyc) & 3];
                 float q = ph - cyc, an = rnd(i, cyc * 7 + 73) * Mth.TWO_PI, r = HOLE_IN + (HOLE_OUT - HOLE_IN) * rnd(i, cyc * 7 + 74);
-                float len = (14 + 22 * rnd(i, cyc * 7 + 75)) * tall, top = q * (30 + 20 * rnd(i, cyc * 7 + 76)) * tall + len * sm(q * 4), low = Math.max(0, top - len);
-                float env = sm(q / 0.1f) * (1 - sm((q - 0.6f) / 0.4f)) * fade;
+                float len = cap * (0.35f + 0.3f * rnd(i, cyc * 7 + 75)), top = Math.min(cap, q * cap * (1.1f + 0.3f * rnd(i, cyc * 7 + 76)) + len * sm(q * 4)), low = Math.max(0, top - len);
+                float env = sm(q / 0.1f) * (1 - sm((q - 0.55f) / 0.45f)) * fade;
+                float lean = 0.25f + 0.5f * rnd(i, cyc * 7 + 77), ox = Mth.cos(an) * lean, oz = Mth.sin(an) * lean;
                 if (env <= 0.01f) continue;
                 Vec3 b = new Vec3(hx + Mth.cos(an) * r, hy, hz + Mth.sin(an) * r);
                 float thin = Math.max(0.09f, (float) hd * 0.0016f);
-                shaft(g, m, b, lx, lz, low, top, Math.max(0.32f, thin * 2.5f), c, env * 0.55f);
-                shaft(g, m, b, lx, lz, low, top, thin, mix(c, WHITE, 0.55f), env * 0.95f);
+                shaft(g, m, b, lx, lz, low, top, Math.max(0.32f, thin * 2.5f), c, env * 0.55f, ox, oz);
+                shaft(g, m, b, lx, lz, low, top, thin, mix(c, WHITE, 0.55f), env * 0.95f, ox, oz);
             }
         }
         if (t > ORB0) orbs(s, m, o, t, l, u, time);
     }
 
-    // DPB mod 1.0.28: chispas que suben del hueco del portal mientras esta la luz / ejecutor: cliente (IntroFx.onTick) / forzar: function dke:force/summon_intro
+    // DPB mod 1.0.28: chispas que suben del hueco del portal mientras esta la luz. DPB mod 1.0.34: en abanico y solo hasta un poco
+    // por encima del huevo (vida = altura / velocidad) / ejecutor: cliente (IntroFx.onTick) / forzar: function dke:force/summon_intro
     private static void holeSparks() {
-        if (egHole == null || egAge > WING + 40) return;
+        if (egHole == null || egPos == null || egAge > WING + 40) return;
         var r = Minecraft.getInstance().level.random;
+        double cap = Math.max(6, egPos.y - egHole.y + 3);
         for (int j = 0; j < 5; j++) {
             double a = r.nextDouble() * Math.PI * 2, d = HOLE_IN + r.nextDouble() * (HOLE_OUT - HOLE_IN);
-            var q = ClientVfx.add(3, egHole.x + Math.cos(a) * d, egHole.y + 0.2, egHole.z + Math.sin(a) * d, HUES[r.nextInt(4)], 0.14f + r.nextFloat() * 0.1f, 30 + r.nextInt(25));
-            q.vx = Math.cos(a) * 0.03; q.vz = Math.sin(a) * 0.03; q.vy = 0.25 + r.nextDouble() * 0.35; q.drag = 0.98f;
+            double vy = 0.3 + r.nextDouble() * 0.3, lean = 0.25 + r.nextDouble() * 0.5;
+            int life = Math.max(8, (int) (cap / vy));
+            var q = ClientVfx.add(3, egHole.x + Math.cos(a) * d, egHole.y + 0.2, egHole.z + Math.sin(a) * d, HUES[r.nextInt(4)], 0.14f + r.nextFloat() * 0.1f, life);
+            q.vx = Math.cos(a) * vy * lean; q.vz = Math.sin(a) * vy * lean; q.vy = vy; q.drag = 1f;
         }
     }
 
@@ -471,16 +478,21 @@ final class IntroFx {
 
     /** 1.0.12: rayo vertical de low a top: rectangulo del mismo ancho (2*w) de abajo a arriba y bordes limpios; solo se apaga hacia la punta. */
     private static void shaft(VertexConsumer g, Matrix4f m, Vec3 b, float lx, float lz, float low, float top, float w, int c, float a) {
+        shaft(g, m, b, lx, lz, low, top, w, c, a, 0, 0);
+    }
+
+    // DPB mod 1.0.34: haz inclinado: (ox, oz) = desplazamiento horizontal por bloque de altura (abanico) / ejecutor: drawEgg / forzar: function dke:force/summon_intro
+    private static void shaft(VertexConsumer g, Matrix4f m, Vec3 b, float lx, float lz, float low, float top, float w, int c, float a, float ox, float oz) {
         float[] y = {low, Mth.lerp(0.55f, low, top), top}, al = {a, a * 0.85f, 0};
         int r = c >> 16 & 255, gg = c >> 8 & 255, bl = c & 255;
-        float x0 = (float) b.x - lx * w, z0 = (float) b.z - lz * w, x1 = (float) b.x + lx * w, z1 = (float) b.z + lz * w;
         for (int i = 0; i < 2; i++) {
             int a0 = (int) (Mth.clamp(al[i], 0, 1) * 255), a1 = (int) (Mth.clamp(al[i + 1], 0, 1) * 255);
             float y0 = (float) b.y + y[i], y1 = (float) b.y + y[i + 1];
-            g.addVertex(m, x0, y0, z0).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x0, y1, z0).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x1, y1, z1).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
-            g.addVertex(m, x1, y0, z1).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
+            float bx0 = (float) b.x + ox * y[i], bz0 = (float) b.z + oz * y[i], bx1 = (float) b.x + ox * y[i + 1], bz1 = (float) b.z + oz * y[i + 1];
+            g.addVertex(m, bx0 - lx * w, y0, bz0 - lz * w).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, bx1 - lx * w, y1, bz1 - lz * w).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, bx1 + lx * w, y1, bz1 + lz * w).setUv(0.5f, 0.5f).setColor(r, gg, bl, a1).setLight(ClientVfx.FULL_LIGHT);
+            g.addVertex(m, bx0 + lx * w, y0, bz0 + lz * w).setUv(0.5f, 0.5f).setColor(r, gg, bl, a0).setLight(ClientVfx.FULL_LIGHT);
         }
     }
 

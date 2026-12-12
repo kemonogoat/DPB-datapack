@@ -11,4 +11,4 @@ execute if score @s trueEnding_bosstime2 matches 621.. run scoreboard players se
 
 execute as @s[predicate=!true_ending:condition/dragonphase_perched] run data modify entity @s Invulnerable set value 1b
 execute as @s[predicate=true_ending:condition/dragonphase_perched] run data modify entity @s Invulnerable set value 0b
-execute as @s[predicate=!true_ending:condition/dragonphase_perched] run particle end_rod ~ ~2 ~ 2 2 2 .01 1 force @a[distance=..128]
+# DPB mod 1.0.33: sin particulas end_rod alrededor del dragon. Ejecutor: dragon. Forzar: pelea normal.

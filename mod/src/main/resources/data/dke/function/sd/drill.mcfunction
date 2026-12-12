@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: se hunde a lo largo del eje inclinado; grieta cada tick. Antes v132: taladrado (400 ticks): se hunde 3 bloques, sonido de taladro y bloques rotos, chispas; grieta hacia el jugador cada 4 ticks; lanza bloques cada 8 ticks. Al acabar o con sd/stop (futuro QTE) termina. Ejecutor: global. Forzar: /function dke:force/soul_drill
 # Ultimate v136: se hunde 14 bloques a lo largo del eje en los 20 s hasta desaparecer bajo el suelo. Forzar: /function dke:force/soul_drill
@@ -41,7 +42,7 @@ execute if score $m dke.sd matches 3 run function dke:sd/snd
 scoreboard players operation $m dke.sd = $t dke.sd
 scoreboard players operation $m dke.sd %= $8 dke.sd
 execute if score $m dke.sd matches 2 at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run function dke:sd/throw
-execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff shard ~ ~0.3 ~ 0.6 0.1 0.6 0.25 6 1 2A1A3A
+execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff shard ~ ~0.3 ~ 0.6 0.1 0.6 0.25 6 1 00343A
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff soul ~ ~0.6 ~ 1 0.3 1 0.02 1 0.8 3FD0FF
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff spark ~ ~0.4 ~ 0.6 0.1 0.6 0.4 3 1 FFF2B0
 execute if score $t dke.sd matches 400.. run function dke:sd/stop

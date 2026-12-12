@@ -6,9 +6,7 @@ execute if score @s trueEnding_bosstime matches 0.. run scoreboard players add @
 execute store result score @s trueEnding_y run data get entity @s Pos[1]
 execute store result score @s trueEnding_dragonphase run data get entity @s DragonPhase
 
-#particle trail
-execute if score dragontrail trueEnding_settings matches 1 as @s run particle dust_color_transition{from_color:[1.000,0.000,0.973],scale:3,to_color:[0.000,0.102,1.000]} ~ ~2.5 ~ .6 .6 .6 1 1 force @a[distance=..256]
-execute if score dragontrail trueEnding_settings matches 1 as @s run particle dragon_breath ~ ~2.5 ~ .3 .3 .3 .02 1 normal
+# DPB mod 1.0.33: sin la estela de particulas vanilla del dragon (la estela es la del aura VFX del mod). Ejecutor: dragon. Forzar: pelea normal.
 
 
 #if configured health is >1024, add additional health

@@ -21,3 +21,5 @@ execute unless score $cv dke.raid matches 1 run function dke:raid/cg_off
 scoreboard players set $rr dke.raid 0
 # DPB mod 1.0.20: sin jefe pendiente de invocar ($rbs, raid/bs_sum) / ejecutor: servidor / forzar: function dke:raid/stop
 scoreboard players set $rbs dke.raid 0
+# DPB mod 1.0.34: tambien la cuenta del orbe del jefe (raid/bs_sum) / ejecutor: servidor / forzar: /dpb skip wave
+scoreboard players set $rbt dke.raid 0

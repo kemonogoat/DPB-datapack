@@ -1,3 +1,4 @@
+# DPB mod 1.0.35: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v99: efecto CHAOS PRISON "sonic_hit": salida del sonic boom (solo particulas, el sonido ya lo pone sfx/sb2). Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: origen del rayo. Forzar: /function dke:fx/cp/sonic_hit
-particle minecraft:sculk_charge_pop ~ ~ ~ 0.4 0.4 0.4 0.05 6 force @a[distance=..96]
-particle minecraft:sonic_boom ~ ~ ~ 0 0 0 0 1 force @a[distance=..96]
+dpbvfx shape glow 0.6 0 2EE6FF 0,0,0,0.4,0.4,0.4,0.05,6
+dpbvfx puff sonic ~ ~ ~ 0 0 0 0 1 1 2EE6FF

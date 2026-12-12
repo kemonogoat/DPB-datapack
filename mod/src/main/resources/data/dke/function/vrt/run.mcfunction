@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Global, cada tick mientras $act=1. $ai = reloj de la animacion (end_magic): ojo (H) o runa (V). ai=1 aparece la figura; ai=61 (frame 4 = 3,0 s) sale el ataque real. $t = reloj del ataque = $ai-20 (el ataque corre igual que antes: t=41 sale, laser/beacon desde ai=61).
 scoreboard players add $ai dke.vrt 1
 scoreboard players set $t dke.vrt 0
@@ -113,7 +114,7 @@ execute if score $aj dke.vrt matches 174 if score $v dke.vrt matches 0 as @e[typ
 execute if score $aj dke.vrt matches 177 if score $v dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ea_177
 execute if score $aj dke.vrt matches 180 if score $v dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ea_180
 # DPB mod 1.0.14: VIRTUE-V sin amagos: la figura se queda donde aparece; ai 41..60 se alza el pilar de luz 1 s antes del beacon / ejecutor: global / forzar: /function dke:force/virtue_v
-execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 41..60 as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] run dpbvfx pillar @s ff4fd8
+execute if score $v dke.vrt matches 1 if score $ai dke.vrt matches 41..60 as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] run dpbvfx pillar @s 3dff6e
 execute if score $aj dke.vrt matches 0 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_0
 execute if score $aj dke.vrt matches 1 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_1
 execute if score $aj dke.vrt matches 2 if score $v dke.vrt matches 1 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/ra_2

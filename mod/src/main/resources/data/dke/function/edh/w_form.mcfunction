@@ -1,7 +1,8 @@
+# DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v214: los cuadrados llegan desde 7 / 5 / 2.5 bloques segun el tamano de la rueda / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH: formacion de la rueda grande: el ojo reune 4 cuadrados de obsidiana (uno cada 5 ticks, llegan volando desde 7 bloques); a los 22 ticks el ojo desaparece y empieza la carga / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 scoreboard players set $v dke.edh 1
-particle minecraft:portal ~ ~ ~ 0 0 0 2.5 25 force @a[distance=..96]
+dpbvfx puff portal ~ ~ ~ 0 0 0 2.5 25 1 B040FF
 execute if score @s dke.edhl matches 1 if score @s dke.edht matches 1 run function dke:edh/mk_d {o:0,b:"obsidian",dx:7,dy:2,dz:0,td:5}
 execute if score @s dke.edhl matches 1 if score @s dke.edht matches 6 run function dke:edh/mk_d {o:4,b:"crying_obsidian",dx:-7,dy:2,dz:0,td:5}
 execute if score @s dke.edhl matches 1 if score @s dke.edht matches 11 run function dke:edh/mk_d {o:8,b:"obsidian",dx:0,dy:2,dz:7,td:5}

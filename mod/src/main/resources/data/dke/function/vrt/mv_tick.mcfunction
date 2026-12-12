@@ -1,10 +1,11 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.14: beacon lanzado de VIRTUE-V (y los 3 de FURIOUS VIRTUE-V) sin amagos: sale recto hacia el jugador en cuanto
 # aparece (0,45 b/tick; furioso 0,9), como antes de la 1.0.6, con el pilar de luz del mod, rastro de fuego y explosion al
 # tocar. Ejecutor: el display, en su posicion. Forzar: /function dke:force/virtue_v o furious_virtue_v
 execute if entity @s[tag=!dke.vrv.fu] run tp @s ^ ^ ^0.45
 execute if entity @s[tag=dke.vrv.fu] run tp @s ^ ^ ^0.9
 scoreboard players add @s dke.hzang 1
-dpbvfx pillar @s ff4fd8
+dpbvfx pillar @s 3dff6e
 execute positioned 0 ~ 0 unless entity @s[distance=..170] run return run kill @s
 execute if entity @s[tag=!dke.vrv.fu] if score @s dke.hzang matches 520.. run return run kill @s
 execute if entity @s[tag=dke.vrv.fu] if score @s dke.hzang matches 260.. run return run kill @s

@@ -28,6 +28,14 @@ final class Duo {
         return new int[]{a, mix(a, 0xFFFFFF, 0.4f), mix(b, 0xFFFFFF, 0.75f), b};
     }
 
+    // DPB mod 1.0.33: complementario de c (tono girado 180 grados, misma saturacion y brillo) / ejecutor: cliente (AttackLines) /
+    // forzar: cualquier /dpbvfx lines de los ataques nuevos (inkx, charge, crown, zap, atom, uiring)
+    static int comp(int c) {
+        float r = (c >> 16 & 255) / 255f, g = (c >> 8 & 255) / 255f, b = (c & 255) / 255f;
+        float mx = Math.max(r, Math.max(g, b)), mn = Math.min(r, Math.min(g, b));
+        return (int) ((mx + mn - r) * 255) << 16 | (int) ((mx + mn - g) * 255) << 8 | (int) ((mx + mn - b) * 255);
+    }
+
     static int mix(int a, int b, float k) {
         int r = (int) Mth.lerp(k, a >> 16 & 255, b >> 16 & 255), g = (int) Mth.lerp(k, a >> 8 & 255, b >> 8 & 255), l = (int) Mth.lerp(k, a & 255, b & 255);
         return r << 16 | g << 8 | l;

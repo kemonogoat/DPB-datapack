@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v146: espada bloqueada expulsada: avanza hacia fuera (0,3 en X y Z por tick, lado segun dke.ebl.sbl/sbr), sube y cae en arco (dy +0,5 que baja 0,12 por tick) y gira 60 grados por tick en su plano. Al tocar el suelo (o en el tick 22) se clava (ebl/sb_land). Ejecutor: item_display dke.ebl.sbf. Forzar: /function dke:force/ender_blade y acertar el QTE
 scoreboard players set $6 dke.ebx 6
@@ -45,7 +46,7 @@ execute if score @s dke.ebx matches 21 if entity @s[tag=dke.ebl.sbl] run tp @s ~
 execute if score @s dke.ebx matches 21 if entity @s[tag=dke.ebl.sbr] run tp @s ~-0.3 ~-1.42 ~-0.3
 execute if score @s dke.ebx matches 22 if entity @s[tag=dke.ebl.sbl] run tp @s ~0.3 ~-1.54 ~-0.3
 execute if score @s dke.ebx matches 22 if entity @s[tag=dke.ebl.sbr] run tp @s ~-0.3 ~-1.54 ~-0.3
-dpbvfx shape glow 1.2 0 [1.0,0.45,0.8] 0,0,0,0.3,0.3,0.3,0,3
+dpbvfx shape glow 1.2 0 [0.0,0.898,1.0] 0,0,0,0.3,0.3,0.3,0,3
 execute if score $m dke.ebx matches 0 run playsound minecraft:entity.player.attack.sweep hostile @a[distance=..32] ~ ~ ~ 0.7 1.4
 execute if score @s dke.ebx matches 9.. at @s unless block ~ ~-1.4 ~ #minecraft:replaceable run return run function dke:ebl/sb_land
 execute if score @s dke.ebx matches 22.. run function dke:ebl/sb_land

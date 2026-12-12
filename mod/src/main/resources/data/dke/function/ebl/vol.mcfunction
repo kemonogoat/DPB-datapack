@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v147: VOLCAN del impacto del hacha: chorro de trozos (particulas item con gravedad, count 0 = velocidad exacta) que suben ~8-12 bloques y caen, lava, llamas moradas y humo. Mas fuerte al principio ($t 160..167) y luego se apaga (168..180). Ejecutor: marcador dke.ebl.c (sin dke.ebl.cb), en C. Forzar: /function dke:force/ender_blade
 scoreboard players operation $vm dke.ebl = $t dke.ebl
@@ -12,7 +13,7 @@ execute if score $vm dke.ebl matches 2 if score $t dke.ebl matches 160..167 run 
 execute if score $t dke.ebl matches 160..167 run dpbvfx shape flame 1.4 0 FF5A00 0,0.5,0,0.8,0.3,0.8,0.1,6
 execute if score $t dke.ebl matches 168..180 run dpbvfx shape flame 1.4 0 FF5A00 0,0.5,0,0.5,0.2,0.5,0.1,2
 dpbvfx shape soul 1 0 3FD0FF 0,0.3,0,0.2,0.6,0.2,0.25,6
-dpbvfx shape portal 1.2 0 E060FF 0,1,0,0.4,1.2,0.4,0.03,6
+dpbvfx shape portal 1.2 0 00E5FF 0,1,0,0.4,1.2,0.4,0.03,6
 dpbvfx shape smoke 1.2 0 2A2A2A 0,1.5,0,0.6,1.0,0.6,0.06,4
 execute if score $t dke.ebl matches 160 run dpbvfx shape smoke 2 0 505050 0,0.5,0,1,0.3,1,0.08,25
 execute if score $t dke.ebl matches 160 run playsound minecraft:block.lava.extinguish hostile @a[distance=..64] ~ ~ ~ 2 0.5

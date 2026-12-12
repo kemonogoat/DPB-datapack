@@ -33,10 +33,12 @@ public final class RaidChest {
 
     public static final String TAG = "dke.rchest";
     /** Estados que se mandan al cliente (life del paquete RAIDFX 3). */
-    public static final int FLY = 0, OPEN = 1, DIE = 2, LASER = 3, THROW = 4;   // 1.0.20: 3 laser (mira por donde dispara), 4 lanza (ojo, espadas)
+    public static final int FLY = 0, OPEN = 1, DIE = 2, LASER = 3, THROW = 4;
+    // DPB mod 1.0.34: 5 apagado en el suelo (descanso), 6 carga energia en el suelo (ultimos 8 s del descanso, con la intro)
+    public static final int REST = 5, CHARGE = 6, CHARGE_AT = 160, RISE_AT = 24;   // 1.0.20: 3 laser (mira por donde dispara), 4 lanza (ojo, espadas)
     /** DPB mod 1.0.20: ataques del cofre y espera entre ellos (ticks). */
     private static final int A_EYE = 1, A_FEYE = 2, A_LASER = 3, A_SWORDS = 4, EVERY = 300;   // 1.0.21: 15 s
-    private static int atk, atkT, last, cd = EVERY;
+    private static int atk, atkT, last, cd = EVERY, lastEye = A_FEYE;   // DPB mod 1.0.34: lastEye = el eye dash usado la ultima vez (se alternan)
     /** Ticks de temblor antes de romperse. */
     public static final int SHAKE = 26;
     private static final double REACH = 66, WALL = 7;
@@ -54,6 +56,7 @@ public final class RaidChest {
     public static void tick(ServerLevel end) {
         if (ent != null && ent.level() != end) { ent = null; dying = -1; }        // otro mundo
         int rd = Scores.get(end.getServer(), "$rd", "dke.raid", 0);
+        BossOrb.tick(end, pos, rd == 1 && ent != null);   // DPB mod 1.0.34: orbe del jefe (oleadas 5 y 7)
         if (dying >= 0 && ent != null && rd != 1) { die(end); return; }
         if (rd != 1) {
             if (ent == null) return;
@@ -74,9 +77,42 @@ public final class RaidChest {
             if (end.players().isEmpty() || !spawn(end)) return;
         }
         age++;
+        // DPB mod 1.0.34: descanso ($rr 1, $rt > 0): corta cualquier ataque (tambien el eye dash), cae al suelo apagado, en los
+        // ultimos CHARGE_AT ticks carga energia y a RISE_AT ticks de la oleada vuelve a volar / ejecutor: servidor / forzar: /dpb skip wave
+        int rt = Scores.get(end.getServer(), "$rt", "dke.raid", 0);
+        if (Scores.get(end.getServer(), "$rr", "dke.raid", 0) == 1 && rt > RISE_AT) {
+            if (state != REST && state != CHARGE) {
+                if (atk != 0 && atk <= A_FEYE || Scores.get(end.getServer(), "$on", "dke.edh", 0) == 1) ChestAttacks.cmd(end, "function dke:edh/clean");
+                atk = 0;
+                ChestAttacks.clear();
+                state = REST;
+                send(end);
+                sound(end, SoundEvents.BEACON_DEACTIVATE, 3, 0.7f);
+            }
+            if (state == REST && rt <= CHARGE_AT) {
+                state = CHARGE;
+                send(end);
+                sound(end, SoundEvents.BEACON_POWER_SELECT, 3, 0.6f);
+                sound(end, SoundEvents.PORTAL_TRIGGER, 1.5f, 1.6f);
+            }
+            cd = EVERY;
+            fall();
+            ent.setPos(pos);
+            if (age % 10 == 0) send(end);
+            return;
+        }
+        if (state == REST || state == CHARGE) {
+            state = FLY;
+            hover = 0;
+            pick();
+            send(end);
+            sound(end, SoundEvents.BEACON_ACTIVATE, 3, 1.2f);
+            sound(end, SoundEvents.ILLUSIONER_MIRROR_MOVE, 2, 1.4f);
+        }
         boolean out = Scores.get(end.getServer(), "$rt", "dke.raid", 0) == -1 && Scores.get(end.getServer(), "$rq", "dke.raid", 0) > 0;
-        // 1.0.20: tambien invoca al warden/wither ($rbs); mientras invoca no ataca (se corta el ataque en curso)
-        out |= Scores.get(end.getServer(), "$rbs", "dke.raid", 0) > 0;
+        // 1.0.20: tambien invoca al warden/wither; mientras invoca no ataca (se corta el ataque en curso)
+        // DPB mod 1.0.34: solo mientras estalla el orbe ($rbt > 0); antes con $rbs se quedaba abierto toda la oleada 5 y 7
+        out |= Scores.get(end.getServer(), "$rbt", "dke.raid", 0) > 0;
         if (out && atk != 0) atk = 0;
         if (!out && atk != 0) {
             attack(end);
@@ -113,7 +149,10 @@ public final class RaidChest {
             for (int a = A_EYE; a <= A_SWORDS; a++) if (a != last && (eyeFree || a > A_FEYE)) pool[n++] = a;
             if (n == 0) return false;
             which = pool[end.random.nextInt(n)];
+            // DPB mod 1.0.34: si toca eye dash, se alternan normal y furioso (antes casi siempre salia el furioso) / ejecutor: servidor / forzar: /dpbhook chest eye|feye
+            if (which <= A_FEYE) which = lastEye == A_FEYE ? A_EYE : A_FEYE;
         }
+        if (which <= A_FEYE) lastEye = which;
         atk = last = which;
         atkT = 0;
         state = which == A_LASER ? LASER : THROW;
@@ -158,7 +197,7 @@ public final class RaidChest {
 
     /** DPB mod 1.0.21: /dpbhook chest <ataque> (spikes; swords tambien vale). */
     public static int force(ServerLevel end, String name) {
-        if (ent == null || ent.isRemoved() || dying >= 0 || state == OPEN) return 0;
+        if (ent == null || ent.isRemoved() || dying >= 0 || state == OPEN || state == REST || state == CHARGE) return 0;   // DPB mod 1.0.34: ni en el descanso
         int w = switch (name) { case "eye" -> A_EYE; case "feye" -> A_FEYE; case "laser", "beam" -> A_LASER; case "spikes", "swords" -> A_SWORDS; default -> 0; };
         if (w == 0) return 0;
         atk = 0;
@@ -252,6 +291,17 @@ public final class RaidChest {
         stuck = inside ? stuck + 1 : 0;
     }
 
+    // DPB mod 1.0.34: caida con gravedad hasta el suelo (rebota un poco) durante el descanso / ejecutor: servidor (tick) / forzar: /dpb skip wave
+    private static void fall() {
+        double h = height(pos.x, pos.z), floor = (Double.isNaN(h) ? IslandLayout.CENTER_Y : h) + 1.15;
+        vel = new Vec3(vel.x * 0.85, vel.y - 0.06, vel.z * 0.85);
+        pos = pos.add(vel);
+        if (pos.y < floor) {
+            pos = new Vec3(pos.x, floor, pos.z);
+            vel = new Vec3(vel.x * 0.5, vel.y < -0.25 ? -vel.y * 0.3 : 0, vel.z * 0.5);
+        }
+    }
+
     private static void die(ServerLevel end) {
         if (ent.isRemoved()) { remove(); return; }
         if (dying == 0) {
@@ -279,6 +329,6 @@ public final class RaidChest {
     private static void send(ServerLevel end) {
         // 1.0.20: x2/y2 = giro y elevacion del laser (el cofre se da la vuelta y mira por donde dispara)
         PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.RAIDFX, ent.getId(), pos.x, pos.y, pos.z,
-                ChestAttacks.laserYaw(), ChestAttacks.laserPitch(), 0, 0, 0, state, 3, 0));
+                ChestAttacks.laserYaw(), ChestAttacks.laserPitch(), 0, age == 0 ? 1 : 0, 0, state, 3, 0));   // DPB mod 1.0.34: color 1 = recien aparecido (ChestFx.birth)
     }
 }

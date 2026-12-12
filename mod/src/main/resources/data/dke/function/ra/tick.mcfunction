@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v93 RAIN AMETHYST (Prime, id 29): linea de tiempo ($rat): 2 vuelo, 22 impacto, 22-61 ola 1, 62-121 ola 2, 122-181 ola 3, 190 fin; las 3 zonas a la vez. Ejecutor: global, cada tick desde p2/sched. Forzar: /function dke:force/rain_amethyst
 scoreboard players add $rat dke.ra 1
@@ -8,9 +9,9 @@ execute unless entity @e[type=minecraft:marker,tag=dke.ra.c,limit=1] run return 
 execute if score $rat dke.ra matches 2 as @e[type=minecraft:block_display,tag=dke.ra.p] run function dke:ra/pfly
 # Ultimate v120: estela de cristal y zona de impacto marcada. Forzar: /function dke:force/rain_amethyst
 execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.tr] run function dke:ra/trail
-execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 0 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[0.75,0.35,1.0]",s:1.3}
-execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 2 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[0.75,0.35,1.0]",s:1.3}
-execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run dpbvfx shape glow 1.2 0 [1.0,1.0,1.0] 0,0.2,0
+execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 0 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[1.0,0.239,0.812]",s:1.3}
+execute if score $rat dke.ra matches 2..21 if score $ra4 dke.ra matches 2 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:vfx/gr_3 {c:"[1.0,0.239,0.812]",s:1.3}
+execute if score $rat dke.ra matches 2..21 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run dpbvfx shape glow 1.2 0 [0.506,1.0,0.631] 0,0.2,0
 execute if score $rat dke.ra matches 22 run kill @e[type=minecraft:marker,tag=dke.ra.tr]
 execute if score $rat dke.ra matches 22 as @e[type=minecraft:marker,tag=dke.ra.c] at @s run function dke:ra/land
 # avisos (cada 4 ticks): ola 1 circulo r5; olas 2 y 3 dos circulos

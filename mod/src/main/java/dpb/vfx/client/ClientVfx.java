@@ -145,7 +145,8 @@ public final class ClientVfx {
     private static final List<GRing> GRINGS = new ArrayList<>();
     /** DPB 1.0: anillo de fuego de Set of Fools (uno a la vez): paneles de llama estirados sobre el suelo de cada tramo */
     private static final class FireRing { double x, y, z; float r, h; int color, life, age, nextFlare = 40; int[] ground; boolean remeasure;
-        final List<double[]> flares = new ArrayList<>(); }   // 1.0.22: remeasure (sin borrar el suelo: no parpadea) y llamaradas {a0, a1, edad, vida, giro}
+        final List<double[]> flares = new ArrayList<>();
+        int nextProm = 20; final List<double[]> proms = new ArrayList<>(); }   // DPB mod 1.0.34: protuberancias solares {angulo, medio arco, alto, edad, vida, inclinacion, erupcion, semilla}   // 1.0.22: remeasure (sin borrar el suelo: no parpadea) y llamaradas {a0, a1, edad, vida, giro}
     private static FireRing fireRing;
     private static final int RING_SEGS = 320;
     /** DPB 1.0, The Final Roar: luz que sale del dragon, temblor de camara y espiral de pilares (RoarSpiral) con el pilar central */
@@ -206,6 +207,7 @@ public final class ClientVfx {
      *  2.5.0: 6 rayita fija (de x,y,z a +e), 7 destello plano en el suelo, 8 bolita; delay = ticks sin dibujar al principio */
     static final class P {   // 1.0.2g: visible para DeathCine
         int k, color, life, age, delay; double x, y, z, vx, vy, vz, ex, ey, ez; float size, grav, drag, spin, rot;
+        boolean round;   // DPB mod 1.0.34: k 8/10/11 con sprite redondo (snow_dot) en vez del cuadrado pixelado (puff/shape)
     }
 
     /** 1.0.17: rutas del DEATHSTRIKE. */
@@ -396,8 +398,10 @@ public final class ClientVfx {
             case VfxPayload.PUFF -> AttackFx.puff(p);       // DPB mod 1.0.23
             case VfxPayload.LINES -> AttackLines.add(p);    // DPB mod 1.0.28
             case VfxPayload.CINESKIP -> CineSkip.handle(p); // DPB mod 1.0.28: salto de cinematicas
+            case VfxPayload.TOWERFX -> TowerFx.handle(p);   // DPB mod 1.0.35: torres de Chaos Prison
             case VfxPayload.RAIDFX -> {
-                if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life(), p.x2(), p.y2());   // 1.0.20: + giro del laser   // 1.0.13: cofre de la raid
+                if (p.count() == 4) BossOrbFx.handle(p);   // DPB mod 1.0.34: orbe del jefe de la raid
+                else if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life(), p.x2(), p.y2(), p.color() == 1);   // 1.0.20: + giro del laser   // 1.0.13: cofre de la raid
                 else RaidFx.add(p.count(), new Vec3(p.x(), p.y(), p.z()), new Vec3(p.x2(), p.y2(), p.z2()), p.color(), p.size());   // 1.0.12
             }
             case VfxPayload.PSHOT -> PixelShots.shot(p.ent(), p.x(), p.y(), p.z(), 0, 0, 0, p.color(), p.size(), p.life());   // 1.0.5
@@ -979,14 +983,14 @@ public final class ClientVfx {
         }
         VertexConsumer ec = bs.getBuffer(spriteType("px", false));
         for (P q : PARTS) {
-            if (q.k != 10 || q.age < q.delay) continue;
+            if (q.k != 10 || q.age < q.delay || q.round) continue;
             float f = (q.age + pt) / q.life;
             Vec3 c = q.grav == 0 && q.vy == 0 ? new Vec3(q.x - cp.x, q.y + 0.05 - cp.y, q.z - cp.z) : pos(q, pt, cp);
             billboardUV(ec, m, c, left, up, q.size, q.color, f < 0.7f ? 1f : 1f - (f - 0.7f) / 0.3f);
         }
         // 2.8.0: explosion pixelada: bolitas cuadradas (k 8), chispas en cadena (k 11); 2.9.0: las ondas (k 9) son cuadrados de linea fina (arriba)
         for (P q : PARTS) {
-            if (q.age < q.delay) continue;
+            if (q.age < q.delay || q.round) continue;
             float f = (q.age - q.delay + pt) / (q.life - q.delay);
             if (q.k == 8) {
                 billboardUV(ec, m, pos(q, pt, cp), left, up, q.size * 1.2f, q.color, f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f);
@@ -1009,6 +1013,15 @@ public final class ClientVfx {
             } else {
                 billboardUV(dk, m, pos(q, pt, cp), left, up, q.size * (float) Math.sqrt(1 - (1 - f) * (1 - f)), q.color, 1f - f);
             }
+        }
+        // DPB mod 1.0.34: motas redondas (k 8, 10 y 11 con round): las de puff/shape, sin cuadrados / ejecutor: cliente / forzar: /dpbvfx puff glow ~ ~1 ~ 1 1 1 0.1 30 1 ff00ff
+        VertexConsumer rd = bs.getBuffer(spriteType("snow_dot", true, true));
+        for (P q : PARTS) {
+            if (!q.round || q.age < q.delay || (q.k != 8 && q.k != 10 && q.k != 11)) continue;
+            float f = (q.age - q.delay + pt) / Math.max(1, q.life - q.delay);
+            Vec3 c = q.k == 10 && q.grav == 0 && q.vy == 0 ? new Vec3(q.x - cp.x, q.y + 0.05 - cp.y, q.z - cp.z) : pos(q, pt, cp);
+            billboardUV(rd, m, c, left, up, q.size * 1.6f, q.color, f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f);
+            billboardUV(rd, m, c, left, up, q.size * 0.7f, mix(q.color, 0xFFFFFF, 0.6f), f < 0.6f ? 0.9f : 0.9f * (1f - (f - 0.6f) / 0.4f));
         }
         // 3.1.0: nieve suave (k 15, sin pixelar)
         VertexConsumer snw = bs.getBuffer(spriteType("snow_dot", true, true));
@@ -2527,7 +2540,14 @@ public final class ClientVfx {
     private static void spinTick(Minecraft mc, Spin sp) {
         Vec3 en = new Vec3(sp.x, sp.y, sp.z);
         if (sp.mode >= 4) {                                // 1.0.20: ojo y rueda del eye dash (EyeWheel)
-            if (sp.mode == 5 && sp.age > 0 && en.distanceToSqr(sp.ox, sp.oy, sp.oz) > 0.01) BattleFx.flame(en.add(0, 0.1 - sp.r, 0), Vec3.ZERO, sp.r > 2 ? 1.9f : sp.r > 1 ? 1.4f : 0.9f, 34, 0xB04CFF);
+            // DPB mod 1.0.34: solo la rueda furiosa (naranja) deja fuego morado; la normal deja motas verdes redondas / ejecutor: cliente / forzar: /dpbhook chest eye|feye
+            if (sp.mode == 5 && sp.age > 0 && en.distanceToSqr(sp.ox, sp.oy, sp.oz) > 0.01) {
+                if ((sp.color & 0xFFFFFF) == 0xFF6A1A) BattleFx.flame(en.add(0, 0.1 - sp.r, 0), Vec3.ZERO, sp.r > 2 ? 1.9f : sp.r > 1 ? 1.4f : 0.9f, 34, 0xB04CFF);
+                else for (int k = 0; k < 3; k++) {
+                    P q = add(8, en.x + RND.nextGaussian() * 0.4, en.y - sp.r + 0.2, en.z + RND.nextGaussian() * 0.4, RND.nextInt(3) == 0 ? 0xFFFFFF : sp.color, 0.12f + RND.nextFloat() * 0.1f, 16 + RND.nextInt(12));
+                    q.vy = 0.04 + RND.nextDouble() * 0.06; q.vx = RND.nextGaussian() * 0.03; q.vz = RND.nextGaussian() * 0.03; q.drag = 0.92f; q.round = true;
+                }
+            }
             return;
         }
         if (sp.mode >= 2) { tornadoTick(sp, en); return; }
@@ -2806,7 +2826,10 @@ public final class ClientVfx {
         double[][] corners = new double[8][];
         int n = 0;
         for (int ix = -1; ix <= 1; ix += 2) for (int iy = -1; iy <= 1; iy += 2) for (int iz = -1; iz <= 1; iz += 2) corners[n++] = w.apply(new double[]{ix * h, iy * h, iz * h}, null);
-        float pulse = 0.8f + 0.2f * Mth.sin(t * 0.25f);
+        // DPB mod 1.0.35: la jaula es mas transparente y late como un corazon lento (dos golpes cada 5 s) hasta su opacidad maxima /
+        // ejecutor: cliente (cageDraw) / forzar: entrar en la Chaos Prison
+        a *= cageBeat(mc.level.getGameTime() + pt);
+        float pulse = 1f;
         // DPB mod 1.0.28: la jaula usa una pareja complementaria de Duo que cambia cada 5 s (aristas y barrotes alternos en un color,
         // rejilla y cadenas en el otro) / ejecutor: cliente (cageDraw) / forzar: entrar en la Chaos Prison
         float dx = (mc.level.getGameTime() + pt) / 100f;
@@ -2837,15 +2860,57 @@ public final class ClientVfx {
                 edge(vc, m, p[0], p[1], p[2], q[0], q[1], q[2], ca, a * 0.6f, cp, 0.4);
             }
         }
-        // esquinas que laten y cadenas de energia hacia el centro (tramos que avanzan)
+        // esquinas que laten y cadenas de cada esquina hacia el dragon
+        int ci = 0;
         for (double[] p : corners) {
             double s = 0.9 + 0.3 * Mth.sin(t * 0.3f);
             edge(vc, m, p[0] - s, p[1], p[2], p[0] + s, p[1], p[2], 0xFFFFFF, a, cp, 1.3);
             edge(vc, m, p[0], p[1] - s, p[2], p[0], p[1] + s, p[2], 0xFFFFFF, a, cp, 1.3);
-            for (int k = 0; k < 4; k++) {
-                double f0 = ((t * 0.02 + k * 0.25) % 1.0) * 0.75, f1 = f0 + 0.08;
-                edge(vc, m, Mth.lerp(f0, p[0], ctr.x), Mth.lerp(f0, p[1], ctr.y), Mth.lerp(f0, p[2], ctr.z),
-                        Mth.lerp(f1, p[0], ctr.x), Mth.lerp(f1, p[1], ctr.y), Mth.lerp(f1, p[2], ctr.z), (k & 1) == 0 ? ca : cb, a * (float) (1 - f0), cp, 0.5);
+            cageChain(vc, m, cp, new Vec3(p[0], p[1], p[2]), ctr, t, ci++, ca, cb, a);
+        }
+    }
+
+    // DPB mod 1.0.35: latido de la jaula: base 40 % y dos golpes (fuerte y debil) cada 100 ticks hasta el 100 % / ejecutor: cliente
+    // (cageDraw) / forzar: entrar en la Chaos Prison
+    private static float cageBeat(float time) {
+        float x = time % 100f, b1 = x < 0 ? 0 : (float) Math.exp(-x / 6f), x2 = x - 14, b2 = x2 < 0 ? 0 : 0.7f * (float) Math.exp(-x2 / 7f);
+        float rise = x > 92 ? (x - 92) / 8f : 0;   // sube un poco justo antes del golpe
+        return 0.4f + 0.6f * Mth.clamp(Math.max(Math.max(b1, b2), rise * rise * 0.6f), 0f, 1f);
+    }
+
+    /**
+     * DPB mod 1.0.35: cadena de eslabones desde la esquina p hasta cerca del dragon (sustituye a las lineas de energia): eslabones
+     * ovalados alternos en planos perpendiculares que se deslizan hacia el dragon, con un poco de comba que se mece; mas
+     * tenues en los extremos. Ejecutor: cliente (cageDraw). Forzar: entrar en la Chaos Prison.
+     */
+    private static void cageChain(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 p, Vec3 ctr, float t, int idx, int ca, int cb, float a) {
+        Vec3 d = ctr.subtract(p);
+        double len = d.length() * 0.82;
+        if (len < 1) return;
+        Vec3 dir = d.normalize();
+        Vec3 n1 = dir.cross(new Vec3(0, 1, 0));
+        if (n1.lengthSqr() < 1e-4) n1 = new Vec3(1, 0, 0);
+        n1 = n1.normalize();
+        Vec3 n2 = dir.cross(n1).normalize();
+        final double L = 1.15, W = 0.5, STEP = L * 0.78;
+        double slide = (t * 0.025) % STEP;
+        int links = (int) (len / STEP);
+        for (int i = -1; i <= links; i++) {
+            double s0 = i * STEP + slide;
+            if (s0 < 0 || s0 > len) continue;
+            double u = s0 / len;
+            double sag = Math.sin(Math.PI * u) * (0.6 + 0.25 * Mth.sin(t * 0.05f + idx * 1.3f));
+            Vec3 c = p.add(dir.scale(s0)).add(0, -sag, 0).add(n1.scale(Math.sin(Math.PI * u) * 0.3 * Mth.sin(t * 0.04f + idx)));
+            Vec3 side = ((i & 1) == 0) ? n1 : n2;
+            float al = a * (float) Math.min(1, Math.min(u * 6, (1 - u) * 5)) * 0.9f;
+            if (al <= 0.01f) continue;
+            int col = (i & 1) == 0 ? mix(ca, 0xFFFFFF, 0.2f) : mix(cb, 0xFFFFFF, 0.2f);
+            Vec3 prev = null;
+            for (int k = 0; k <= 12; k++) {
+                double an = k * Math.PI * 2 / 12;
+                Vec3 q = c.add(dir.scale(Math.cos(an) * L * 0.5)).add(side.scale(Math.sin(an) * W * 0.5));
+                if (prev != null) edge(vc, m, prev.x, prev.y, prev.z, q.x, q.y, q.z, col, al, cp, 0.13);
+                prev = q;
             }
         }
     }
@@ -2896,9 +2961,10 @@ public final class ClientVfx {
 
     // ---------- anillo de fuego ----------
     /** Brasa del anillo de fuego (tambien la usan las grietas de lava morada): sube con un poco de deriva y se apaga. */
+    // DPB mod 1.0.34: brasa redonda (antes un trazo de pixeles) / ejecutor: cliente (anillo de fuego, Dragon Blood) / forzar: meterse en el End con la raid
     public static void ember(double x, double y, double z, int color) {
-        P q = add(3, x, y, z, RND.nextInt(3) == 0 ? 0xFFD6FF : color, 0.05f + RND.nextFloat() * 0.06f, 18 + RND.nextInt(22));
-        q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.1 + RND.nextDouble() * 0.12; q.drag = 0.96f;
+        P q = add(8, x, y, z, RND.nextInt(3) == 0 ? 0xFFD6FF : color, 0.07f + RND.nextFloat() * 0.07f, 18 + RND.nextInt(22));
+        q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.1 + RND.nextDouble() * 0.12; q.drag = 0.96f; q.round = true;
     }
 
     /** Suelo bajo cada tramo (se mide al recibir el paquete) y brasas que suben cerca del jugador. */
@@ -2913,6 +2979,7 @@ public final class ClientVfx {
             fr.ground = g; fr.remeasure = false;
         }
         flareTick(mc, fr);   // 1.0.22
+        promTick(fr);        // DPB mod 1.0.34
         if (mc.player == null) return;
         double pa = Math.atan2(mc.player.getZ() - fr.z, mc.player.getX() - fr.x);
         for (int k = 0; k < 5; k++) {
@@ -2934,6 +3001,7 @@ public final class ClientVfx {
         float fade = Math.min(1f, t / 20f) * Math.min(1f, (fr.life - t) / 8f);
         if (fade <= 0) return;
         flareDraw(bs, m, cp, fr, t, fade);
+        promDraw(bs, m, cp, fr, t, fade);   // DPB mod 1.0.34
         VertexConsumer vc = bs.getBuffer(spriteType("fire_wall", false));
         int frames = 8, minY = Minecraft.getInstance().level.getMinBuildHeight() + 1;
         double step = Math.PI * 2 / RING_SEGS;
@@ -2983,6 +3051,85 @@ public final class ClientVfx {
                 Vec3 h = flarePos(fr, f, f[2] / f[3]);
                 ember(h.x + RND.nextGaussian() * 0.6, h.y + RND.nextGaussian() * 0.6, h.z + RND.nextGaussian() * 0.6, fr.color);
             }
+        }
+    }
+
+    // DPB mod 1.0.34: PROTUBERANCIAS SOLARES en el borde de la llama morada de Set of Fools: bucles de plasma con los dos pies en el
+    // muro (8-22 bloques de separacion), que crecen, se mantienen con plasma corriendo por ellos y se apagan; 1 de cada 3 entra en
+    // erupcion (la cima se suelta y sube soltando brasas) / ejecutor: cliente (ringTick) / forzar: /dpbvfx firering 0 64 0 72 14 b04cff 200
+    private static void promTick(FireRing fr) {
+        if (--fr.nextProm <= 0 && fr.proms.size() < 7) {
+            fr.nextProm = 18 + RND.nextInt(30);
+            double span = (4 + RND.nextDouble() * 7) / Math.max(8, fr.r);
+            fr.proms.add(new double[]{RND.nextDouble() * Math.PI * 2, span, 9 + RND.nextDouble() * 16, 0, 90 + RND.nextInt(80),
+                    (RND.nextDouble() - 0.3) * 0.8, RND.nextInt(3) == 0 ? 1 : 0, RND.nextInt(100000)});
+        }
+        for (Iterator<double[]> it = fr.proms.iterator(); it.hasNext(); ) {
+            double[] p = it.next();
+            if (++p[3] >= p[4]) { it.remove(); continue; }
+            double q = p[3] / p[4];
+            if (p[6] == 1 && q > 0.55 && RND.nextInt(2) == 0) {
+                Vec3 top = promPos(fr, p, 0.5, 0);
+                ember(top.x + RND.nextGaussian(), top.y + RND.nextGaussian(), top.z + RND.nextGaussian(), fr.color);
+            }
+            if (RND.nextInt(4) == 0) {
+                Vec3 f = promPos(fr, p, RND.nextBoolean() ? 0.02 : 0.98, 0);
+                ember(f.x + RND.nextGaussian() * 0.5, f.y, f.z + RND.nextGaussian() * 0.5, fr.color);
+            }
+        }
+    }
+
+    /** DPB mod 1.0.34: punto s (0..1) del bucle p; off = separacion lateral del filamento. Ejecutor: promTick/promDraw. */
+    private static Vec3 promPos(FireRing fr, double[] p, double s, double off) {
+        double a = p[0] + (s * 2 - 1) * p[1];
+        double q = p[3] / p[4], grow = sm((float) (q / 0.22)), sn = Math.sin(Math.PI * s);
+        double h = p[2] * grow;
+        if (p[6] == 1 && q > 0.55) h += p[2] * 2.2 * sm((float) ((q - 0.55) / 0.45)) * Math.pow(sn, 3);   // erupcion: la cima se va
+        double rr = fr.r + p[5] * h * sn + off;
+        int g = fr.ground[Math.floorMod((int) Math.round(a / (Math.PI * 2) * RING_SEGS), RING_SEGS)];
+        double gy = g < fr.y - 40 ? fr.y : g;
+        return new Vec3(fr.x + Math.cos(a) * rr, gy + h * Math.pow(sn, 0.85) + fr.h * 0.35 * sn, fr.z + Math.sin(a) * rr);
+    }
+
+    private static float sm(float x) { x = Mth.clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+
+    /** DPB mod 1.0.34: 5 filamentos trenzados (glow) por bucle, nucleo blanco y nudos de plasma que corren de un pie al otro. */
+    private static void promDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, FireRing fr, float t, float fade) {
+        if (fr.proms.isEmpty()) return;
+        Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Vector3f left = cam.getLeftVector(), up = cam.getUpVector();
+        VertexConsumer gl = bs.getBuffer(spriteType("glow", false, true));
+        int hot = mix(fr.color, 0xFFFFFF, 0.55f), deep = mix(fr.color, 0x3A0070, 0.45f);
+        final int SEG = 28;
+        for (double[] p : fr.proms) {
+            double age = p[3] + (t - (int) t), q = age / p[4];
+            float a = fade * sm((float) (q / 0.12)) * (1 - sm((float) ((q - 0.75) / 0.25)));
+            if (a <= 0.01f) continue;
+            int seed = (int) p[7];
+            for (int fi = 0; fi < 5; fi++) {
+                double ph = fi * 1.26 + seed, tw = 0.25 + 0.15 * Math.sin(ph * 3.1);
+                Vec3 prev = null;
+                for (int i = 0; i <= SEG; i++) {
+                    double sg = (double) i / SEG;
+                    if (p[6] == 1 && q > 0.6 && Math.abs(sg - 0.5) < 0.12 * sm((float) ((q - 0.6) / 0.15))) { prev = null; continue; }   // se rompe en la cima
+                    double off = Math.sin(sg * Math.PI * 4 + age * 0.15 + ph) * 0.9 * Math.sin(Math.PI * sg);
+                    Vec3 c = promPos(fr, p, sg, off).add(0, Math.cos(sg * Math.PI * 4 + age * 0.15 + ph) * 0.5 * Math.sin(Math.PI * sg), 0).subtract(cp);
+                    if (prev != null) {
+                        int col = fi == 0 ? hot : fi % 2 == 0 ? fr.color : deep;
+                        float w = (float) (fi == 0 ? 0.35 : 0.9 + tw);
+                        Intro.ribbon(gl, m, prev, c, w * 2.4f, col, a * 0.22f);
+                        Intro.ribbon(gl, m, prev, c, w, fi == 0 ? 0xFFFFFF : col, a * (fi == 0 ? 0.8f : 0.5f));
+                    }
+                    prev = c;
+                }
+            }
+            for (int k = 0; k < 6; k++) {   // plasma que corre por el bucle
+                double sg = (age * 0.012 + k / 6.0 + (seed % 7) * 0.1) % 1.0;
+                Vec3 c = promPos(fr, p, sg, 0).subtract(cp);
+                billboard(gl, m, c, left, up, 2.2f, 0, hot, a * 0.75f);
+                billboard(gl, m, c, left, up, 0.8f, 0, 0xFFFFFF, a);
+            }
+            for (int e = 0; e < 2; e++) billboard(gl, m, promPos(fr, p, e, 0).subtract(cp), left, up, 6f, 0, fr.color, a * 0.45f);   // pies
         }
     }
 

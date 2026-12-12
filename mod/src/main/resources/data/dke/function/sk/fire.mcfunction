@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # disparo (modo 1): franja de 2 bloques, dano 40 player_attack una vez por jugador por disparo. Global.
 # la marca del disparo anterior desaparece ahora
@@ -16,7 +17,7 @@ execute store result score $sks dke.sk run random value 1..3
 execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] if score $sks dke.sk matches 1 run playsound dke:ghastmine.explosion_1 hostile @a[distance=..128] ~ ~ ~ 6 1
 execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] if score $sks dke.sk matches 2 run playsound dke:ghastmine.explosion_2 hostile @a[distance=..128] ~ ~ ~ 6 1
 execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] if score $sks dke.sk matches 3 run playsound dke:ghastmine.explosion_3 hostile @a[distance=..128] ~ ~ ~ 6 1
-execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] run dpbvfx puff flash ~ ~ ~ 0 0 0 0 1 1 FFFFFF
+execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] run dpbvfx puff flash ~ ~ ~ 0 0 0 0 1 1 FF77B8
 tag @e[type=minecraft:marker,tag=dke.sk.m] add dke.sk.rm
 execute at @e[type=minecraft:marker,tag=dke.sk.o,limit=1] facing entity @e[type=minecraft:marker,tag=dke.sk.m,limit=1] feet run function dke:sk/ray
 tag @e[type=minecraft:marker,tag=dke.sk.m] remove dke.sk.rm

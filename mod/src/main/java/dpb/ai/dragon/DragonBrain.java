@@ -58,8 +58,6 @@ public final class DragonBrain {
         /** 1.0.16: altura que gana antes de la pasada en picado (0 = ya esta bajando) */
         double climb;
         /** embestidas que faltan, ticks del tramo actual, su duracion y direccion */
-        int dashes, dashT, dashLen;
-        Vec3 dashDir;
         int legs;
         boolean clockwise;
         int yield;
@@ -152,7 +150,7 @@ public final class DragonBrain {
             MegaDive.steer(d);
             s.target = MegaDive.target(d);
             s.swoop = null;
-            s.dashes = s.ram = s.vert = 0;
+            s.ram = s.vert = 0;
             s.ty = Math.min(d.getY(), 140);
             return;
         }
@@ -165,23 +163,22 @@ public final class DragonBrain {
             s.ty = d.getY();
             s.nextDecision = 120;
         }
-        // 1.0.6: RABIA: si en Prime recibe mucho dano seguido, hace 3-4 embestidas rapidas seguidas, sube en vertical y
-        // remata con un mega picado (SUPER DIVE de las funciones, dke:sdv/start)
-        if (prime(d) && s.dashes == 0 && s.vert == 0 && s.ram == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
-            s.rage = true;
-            s.dashes = 3 + d.getRandom().nextInt(2);
-            s.dashT = 0;
+        // DPB mod 1.0.33: RABIA sin embestidas rapidas (solo existe el DODGE): si en Prime recibe mucho dano seguido, sube en
+        // vertical y remata con un mega picado (SUPER DIVE, dke:sdv/start). Ejecutor: servidor (vuelo). Forzar: danar mucho al dragon en Prime.
+        if (prime(d) && s.vert == 0 && s.ram == 0 && s.rageCd == 0 && s.hurt > Math.max(40, d.getMaxHealth() * 0.045)) {
             s.swoop = null;
             s.hurt = 0;
             s.rageCd = 700;
+            s.vert = 18;
+            dpb.vfx.DragonAura.boost(d, 30);
+            dashFx(l, d, new Vec3(0, 1, 0), 18, 0.9f);
+            near(l, d, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 1f, 0.7f);
             l.playSound(null, d.blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 8f, 0.7f);
         }
         if (s.ram > 0) {
             ramTick(l, d, s);
         } else if (s.vert > 0) {
             vertTick(l, d, s);
-        } else if (s.dashes > 0) {
-            dashTick(l, d, s);
         } else if (s.swoop != null) {
             swoopTick(l, d, s);
         } else {
@@ -193,7 +190,7 @@ public final class DragonBrain {
             s.target = new Vec3(x, s.ty, z);
         }
         avoidTerrain(d, s);
-        if (s.dashes == 0 && s.vert == 0 && s.ram == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
+        if (s.vert == 0 && s.ram == 0 && s.swoop == null && (s.age >= s.nextDecision || d.horizontalCollision)) decide(d, s);
     }
 
     public static Vec3 holdTarget(EnderDragon d) {
@@ -234,9 +231,8 @@ public final class DragonBrain {
         s.altGoal = pr ? 16 + r.nextDouble() * 18 : 20 + r.nextDouble() * 8;   // 1.0.2h: Chaos Prison sin subidas/bajadas bruscas
         if (!pr) return;
         int roll = r.nextInt(10);
+        // DPB mod 1.0.33: sin tandas de embestidas rapidas (roll 0-2 = solo orbitar). Ejecutor: servidor (vuelo). Forzar: esperar en Prime.
         if (roll < 3) {
-            s.dashes = 2 + r.nextInt(3);
-            s.dashT = 0;
         } else if (roll < 5 && nearestFighter(l, d) instanceof ServerPlayer rp && rp.distanceToSqr(d) < 80 * 80) {
             // 1.0.6: EMBESTIDA: elige a un jugador, se para a cargar y va directo a por el para empujarlo
             s.ram = RAM_WIND + RAM_RUN;
@@ -314,50 +310,6 @@ public final class DragonBrain {
         if (dir.lengthSqr() < 1e-3) dir = Vec3.directionFromRotation(0, d.getYRot() + 180f);
         dpb.vfx.Fx.send(l, dpb.vfx.Fx.SONIC, d, d.position(), dir.normalize(), 0xC68CFF, 6.5f, 14);
         return 1;
-    }
-
-    /** Embestidas: tramos rectos y muy rapidos de 60-85 grados de circulo, con una breve pausa de planeo entre uno y otro. */
-    private static final double DASH_SPEED = 2.4;
-    private static final int DASH_GLIDE = 8;
-
-    private static void dashTick(ServerLevel l, EnderDragon d, State s) {
-        if (s.dashT <= 0) {
-            double a0 = Math.atan2(d.getZ(), d.getX()), a1 = a0 + (s.clockwise ? -1 : 1) * Math.toRadians(60 + d.getRandom().nextDouble() * 25);
-            double hr = Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ());
-            double rad = prime(d) ? Mth.clamp(hr, 34, 58) : Mth.clamp(hr, 40, 62);   // 1.0.6: antes 45-85
-            double x = Math.cos(a1) * rad, z = Math.sin(a1) * rad;
-            Vec3 end = new Vec3(x, Mth.clamp(clearance(l, x, z) + 18, 0, 140), z);
-            Vec3 delta = end.subtract(d.position());
-            s.dashDir = delta.normalize();
-            double sp = s.rage ? DASH_SPEED * 1.3 : DASH_SPEED;
-            s.dashLen = Mth.clamp((int) Math.ceil(delta.length() / sp), 6, 32);
-            s.dashT = s.dashLen + (s.rage ? 3 : DASH_GLIDE);
-            s.target = end;
-            dpb.vfx.DragonAura.boost(d, s.dashLen + 4);
-            dashFx(l, d, s.dashDir, s.dashLen + 2, 1f);   // 1.0.16
-        }
-        s.dashT--;
-        int glide = s.rage ? 3 : DASH_GLIDE;
-        if (s.dashT >= glide) {
-            d.setDeltaMovement(s.dashDir.scale(s.rage ? DASH_SPEED * 1.3 : DASH_SPEED));
-            float want = (float) (180.0 - Mth.atan2(s.dashDir.x, s.dashDir.z) * Mth.RAD_TO_DEG);
-            d.setYRot(Mth.approachDegrees(d.getYRot(), want, 20f));
-        }
-        if (s.dashT == 0) {
-            s.dashes--;
-            if (s.dashes == 0 && s.rage) {   // 1.0.6: fin de la rabia: embestida vertical
-                s.rage = false;
-                s.vert = 18;
-                dpb.vfx.DragonAura.boost(d, 30);
-                dashFx(l, d, new Vec3(0, 1, 0), 18, 0.9f);   // 1.0.16
-                near(l, d, net.minecraft.sounds.SoundEvents.WARDEN_SONIC_CHARGE, 1f, 0.7f);
-            }
-            if (s.dashes == 0) {
-                s.ty = d.getY();
-                s.orbitR = orbitClamp(d, Math.sqrt(d.getX() * d.getX() + d.getZ() * d.getZ()));
-                s.age = 0;
-            }
-        }
     }
 
     private static final int RAM_WIND = 22, RAM_RUN = 34;

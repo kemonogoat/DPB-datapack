@@ -17,7 +17,9 @@ execute unless score $fbig dke.fi matches 1 if score $fx dke.fi matches 1..99 if
 execute unless score $fbig dke.fi matches 1 if score $fx dke.fi matches 80..99 unless score 2tick trueEnding_clock matches 1 run function dke:fi/cube
 execute if score $fbig dke.fi matches 1 if score $fx dke.fi matches 1..99 if score 2tick trueEnding_clock matches 1 run function dke:fi/cube_big
 execute if score $fbig dke.fi matches 1 if score $fx dke.fi matches 80..99 unless score 2tick trueEnding_clock matches 1 run function dke:fi/cube_big
-execute if score $fa dke.fi < $fb dke.fi run function dke:fx/fission
+# DPB mod 1.0.33: CARGA dibujada por el mod (lines charge: nucleo que crece y tiembla, energia que cae, orbitas y chispas; dura toda la carga) en vez de las particulas de fx/fission (borrada). Ejecutor: dragon, en el centro. Forzar: /dpb attack ender_fission (o furious_fission)
+execute if score $fa dke.fi matches 1 unless score $fbig dke.fi matches 1 run dpbvfx lines charge ~ ~ ~ 1 0 FF8A1A 100
+execute if score $fa dke.fi matches 1 if score $fbig dke.fi matches 1 run dpbvfx lines charge ~ ~ ~ 2 0 FF8A1A 140
 # v353: al explotar el dragon aparece (tp) en el centro del cubo
 execute if score $fa dke.fi = $fb dke.fi run tp @s ~ ~ ~
 execute if score $fa dke.fi = $fb dke.fi run function dke:fi/boom

@@ -3,8 +3,8 @@
 playsound dke:ender_fission.explosion hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 1
 playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 0.9
 playsound dke:ender_fission.explosion hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 1
-# DPB mod 1.0.28: explosion de lineas del mod (destello, rayos, ondas y aro) en lugar de puff y shapes. Ejecutor: dragon. Forzar: /dpb attack ender_fission
-dpbvfx lines blast ~ ~ ~ 1.3 0 E060FF 26
+# DPB mod 1.0.33: explosion tipo SUPERNOVA (lines nova en naranja y su complementario) en vez del blast. Ejecutor: dragon. Forzar: /dpb attack ender_fission
+execute unless score $fbig dke.fi matches 1 run dpbvfx lines nova ~ ~ ~ 0.55 0 FF8A1A 40
 # v343: la zona es un prisma HEXAGONAL (apotema 15, o 32 en la 3a de FURIOUS FISSION; vertices al N y S, lados planos al E y O; piso y techo planos). 100 de dano (magic) a quien este dentro
 execute store result score $cx dke.fi run data get entity @s Pos[0] 100
 execute store result score $cz dke.fi run data get entity @s Pos[2] 100

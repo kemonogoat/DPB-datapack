@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v200: explosion de creeper cargado en el taladro (fdr/boom) y el taladro salta en arco (24 ticks) hasta encima del jugador mas cercano, apuntandolo a 75 grados; luego cae (sd/to_fall) y se clava otra vez (sd/impact) / ejecutor: global / forzar: /function dke:force/furious_drill
 # Ultimate v201: borra la espera $jw / ejecutor: global / forzar: /function dke:force/furious_drill
@@ -38,4 +39,4 @@ scoreboard players set $ph dke.sd 5
 scoreboard players set $t dke.sd 0
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:entity.wither.shoot hostile @a[distance=..128] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run playsound minecraft:entity.ender_dragon.flap hostile @a[distance=..128] ~ ~ ~ 3 0.6
-execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run dpbvfx puff portal ~ ~ ~ 3 3 3 0.2 150 1 C060FF
+execute at @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run dpbvfx puff portal ~ ~ ~ 3 3 3 0.2 150 1 FF7A1A

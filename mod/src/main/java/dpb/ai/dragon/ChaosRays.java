@@ -59,8 +59,9 @@ public final class ChaosRays {
             }
             e.teleportTo(x, e.getY(), z);
             // 1.0.2j: el pilar de luz y su fuego los mantiene el mod (en la pausa de la liberacion las funciones no corren y se apagaban)
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.PILLAR, e.getId(), x, e.getY(), z, 0, 0, 0, 0xD45CFF, 0, 4, 0, 0));
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.FIRETRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 3, 10, 0, 0));
+            // DPB mod 1.0.33: pilar turquesa y estela carmesi (complementarios) en vez de morados / ejecutor: servidor / forzar: ataque de rayos de la Chaos Prison
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.PILLAR, e.getId(), x, e.getY(), z, 0, 0, 0, 0x2EFFD9, 0, 4, 0, 0));
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.FIRETRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0xFF2E4D, 3, 10, 0, 0));
         }
         ARCS.keySet().retainAll(seen);
     }

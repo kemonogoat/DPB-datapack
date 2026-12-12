@@ -299,7 +299,7 @@ final class BattleFx {
             if (q <= 0 || q >= 1) continue;
             Vec3 p = a.add(f.b.scale(t - born)).add((rnd(id, 2) - 0.5) * f.size * 1.3 + Mth.sin(t * 0.4f + i) * 0.08, q * f.size * (0.9 + rnd(id, 3)), (rnd(id, 4) - 0.5) * f.size * 1.3);
             float s = f.size * (0.55f - 0.4f * q) * (0.7f + 0.6f * rnd(id, 6)), al = Math.min(1, q * 6) * Math.min(1, (1 - q) * 1.8f);
-            if (i >= 5) { spark(px, g, m, l, u, p.add(0, q * f.size * 0.6, 0), 0.12f * f.size, pal[2], al); continue; }   // 2 pavesas
+            if (i >= 5) { spark(g, g, m, l, u, p.add(0, q * f.size * 0.6, 0), 0.12f * f.size, pal[2], al); continue; }   // 2 pavesas (DPB mod 1.0.34: redondas, sin el sprite cuadrado)
             // lengua: 3 capas de brillo alargadas hacia arriba que se estrechan y tiemblan
             Intro.Plane o = new Intro.Plane(g, m, p, l, up);
             float lean = 0.25f * Mth.sin(t * 0.7f + i * 2.1f);
@@ -589,8 +589,9 @@ final class BattleFx {
         new Intro.Plane(px, m, p, l, u).sprite(0, 0, s, 0, 1, c, al);
     }
 
+    // DPB mod 1.0.34: llamaradas de las grietas con gotas redondas (antes cuadradas, sprite px) / ejecutor: cliente / forzar: /dpbhook island damage 6 con la raid en marcha
     private static void flare(MultiBufferSource.BufferSource bs, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, Vec3 b, float t) {
-        VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("px", false, false));
+        VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("snow_dot", false, true));
         boolean up = f.go <= 0;
         // erupcion en la boca: resplandor sobre la grieta y gotas que saltan y vuelven a caer
         burst(px, g, m, l, u, f.seed, a, t, up ? 1.5f : 1f);

@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # FURIOUS SHOT (v282). Ejecutor: dragon. 3 dodges seguidos (0,5 s cada uno, 0,5 s de cooldown entre ellos: ticks 1, 21 y 41). En cada dodge deja 3 shulkers que apuntan al jugador 0,8 s, esperan 0,2 s y disparan UNA vez (mismo disparo que los blaze de Crystal Raid: rayo instantaneo, 20 de dano player_attack)
 execute if score $fsa dke.fs matches 1.. run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
@@ -15,5 +16,5 @@ execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.gr
 # Ultimate v119: colores segun tipo (fuego/hielo). Forzar: /function dke:force/furious_shot
 execute if score $fsv dke.fs matches 0 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame",x:"ff7a1a"}
 execute if score $fsv dke.fs matches 3 run data modify storage dke:fs fx set value {c:"[1.0,0.45,0.1]",h:"[1.0,0.9,0.5]",p:"flame",x:"ff7a1a"}
-execute if score $fsv dke.fs matches 1 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake",x:"8fd8ff"}
-execute if score $fsv dke.fs matches 4 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.92,0.98,1.0]",p:"snowflake",x:"8fd8ff"}
+execute if score $fsv dke.fs matches 1 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.467,1.0,0.902]",p:"snowflake",x:"8fd8ff"}
+execute if score $fsv dke.fs matches 4 run data modify storage dke:fs fx set value {c:"[0.5,0.85,1.0]",h:"[0.467,1.0,0.902]",p:"snowflake",x:"8fd8ff"}

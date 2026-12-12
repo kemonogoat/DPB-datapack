@@ -7,3 +7,5 @@ execute at @n[type=minecraft:ender_dragon,tag=dke.omt.mark] positioned ~ ~9 ~ ru
 execute at @n[type=minecraft:ender_dragon,tag=dke.omt.mark] positioned ~ ~7 ~ run function dke:omt/cs_one4
 execute at @n[type=minecraft:ender_dragon,tag=dke.omt.mark] positioned ~ ~7 ~ run function dke:omt/cs_one5
 execute at @n[type=minecraft:ender_dragon,tag=dke.omt.mark] positioned ~ ~7 ~ run function dke:omt/cs_one6
+# DPB mod 1.0.33: estela de luz de los 6 tridentes (dpbvfx trail, oro) en vez de particulas en omt/fly. Ejecutor: global. Forzar: /dpb attack corona_shotgun
+dpbvfx trail @e[type=minecraft:item_display,tag=dke.omt.cs,tag=!dke.omt.st] FFC23D 0.35 12 0.6

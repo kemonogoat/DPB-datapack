@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v148: sin QTE durante el ataque (tajos y hacha normales); el QTE empieza con el hacha clavada (ebl/q_axe). Ejecutor: global. Forzar: /function dke:force/ender_blade
 # Ultimate v145: espada bloqueada: su marcador (dke.ebl.m1/m2/m3) no hace tajo, estela ni dano; en su lugar ebl/blk_l / blk_r (animacion de bloqueo). Ejecutor: global. Forzar: /function dke:force/ender_blade
@@ -203,26 +204,26 @@ execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 16 as 
 execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 17 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_17
 execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 18 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_18
 execute if score $t dke.ebl matches 160..300 if score $mc dke.vrt matches 19 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s rotated 0 90 positioned ~ ~1 ~ run function dke:vrt/conv_19
-execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 167 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 173 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 180 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 187 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 193 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 200 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 207 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 213 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 220 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 227 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 233 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 240 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 247 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 253 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 260 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 267 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 273 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 280 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 287 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 293 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
-execute if score $t dke.ebl matches 300 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
+execute if score $t dke.ebl matches 160 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 167 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 173 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 180 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 187 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 193 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 200 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 207 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 213 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 220 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 227 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 233 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 240 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 247 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 253 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 260 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 267 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 273 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 280 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 287 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 293 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
+execute if score $t dke.ebl matches 300 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.cb] at @s run dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFA96A
 execute if score $t dke.ebl matches 301.. run function dke:ebl/end

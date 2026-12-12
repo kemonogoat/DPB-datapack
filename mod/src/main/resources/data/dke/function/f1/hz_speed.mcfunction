@@ -13,12 +13,17 @@ execute if score $hzt dke.f1 matches 700.. run scoreboard players set $hzd dke.f
 scoreboard players set $hi1 dke.f1 200
 scoreboard players set $hi2 dke.f1 -150
 scoreboard players set $hi3 dke.f1 100
+# DPB mod 1.0.35: r4 -0,7 grados/tick / ejecutor: servidor / forzar: automatico en Chaos Prison
+scoreboard players set $hi4 dke.f1 -70
 scoreboard players operation $hi1 dke.f1 *= $hzm dke.f1
 scoreboard players operation $hi2 dke.f1 *= $hzm dke.f1
 scoreboard players operation $hi3 dke.f1 *= $hzm dke.f1
+scoreboard players operation $hi4 dke.f1 *= $hzm dke.f1
 scoreboard players operation $hi1 dke.f1 /= $100 dke.f1
 scoreboard players operation $hi2 dke.f1 /= $100 dke.f1
 scoreboard players operation $hi3 dke.f1 /= $100 dke.f1
+scoreboard players operation $hi4 dke.f1 /= $100 dke.f1
 scoreboard players operation $hi1 dke.f1 *= $hzd dke.f1
 scoreboard players operation $hi2 dke.f1 *= $hzd dke.f1
 scoreboard players operation $hi3 dke.f1 *= $hzd dke.f1
+scoreboard players operation $hi4 dke.f1 *= $hzd dke.f1

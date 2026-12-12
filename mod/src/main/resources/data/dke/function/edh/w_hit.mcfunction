@@ -7,4 +7,6 @@ execute if score @s dke.edhl matches 2 positioned ~ ~-2.33 ~ as @a[gamemode=!spe
 execute if score @s dke.edhl matches 3 positioned ~ ~-0.78 ~ as @a[gamemode=!spectator,distance=..1.1,scores={dke.edhc=..0}] run function dke:edh/hit {d:10}
 scoreboard players set @a[tag=dke.edh.ph] dke.edhc 20
 execute if entity @a[tag=dke.edh.ph,limit=1] if entity @s[tag=dke.edh.f] run function dke:edh/f_hit
+# DPB mod 1.0.34: la rueda normal tambien reacciona al chocar con un jugador (edh/n_hit) en vez de seguir hasta salirse / ejecutor: rueda / forzar: /dpbhook chest eye
+execute if entity @a[tag=dke.edh.ph,limit=1] if entity @s[tag=!dke.edh.f] run function dke:edh/n_hit
 tag @a remove dke.edh.ph

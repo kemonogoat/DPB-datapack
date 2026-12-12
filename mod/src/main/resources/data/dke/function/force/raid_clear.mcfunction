@@ -20,6 +20,8 @@ kill @e[type=minecraft:vex,predicate=dke:dragon_lair]
 function dke:raid/bs_kill
 # DPB mod 1.0.20: tambien la invocacion pendiente del warden/wither (raid/bs_sum) / ejecutor: servidor / forzar: esta funcion
 scoreboard players set $rbs dke.raid 0
+# DPB mod 1.0.34: tambien la cuenta del orbe del jefe (raid/bs_sum) / ejecutor: servidor / forzar: /dpb skip wave
+scoreboard players set $rbt dke.raid 0
 scoreboard players set $ra dke.raid 0
 function dke:raid/victory
 return 1

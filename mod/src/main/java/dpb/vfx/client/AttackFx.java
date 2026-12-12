@@ -337,6 +337,7 @@ final class AttackFx {
                 }
             }
             q.vx = vx; q.vy = vy; q.vz = vz;
+            q.round = true;   // DPB mod 1.0.34: todas las motas de puff/shape redondas
         }
     }
 }

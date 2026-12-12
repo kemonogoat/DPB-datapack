@@ -40,6 +40,10 @@ final class ChestFairy {
     private static Vec3 pos = Vec3.ZERO, last = Vec3.ZERO, speed = Vec3.ZERO;
     private static float yaw, yawO, roll, rollO, lid, lidO, tilt, tiltO, lzYaw, lzPitch;
     private static final ArrayDeque<Vec3> TRAIL = new ArrayDeque<>();
+    // DPB mod 1.0.34: pw = encendido (0 apagado en el descanso, 1 normal), chg = ticks de carga, lit = ticks desde que se reenciende
+    private static float pw = 1, pwO = 1, dPw = 1;
+    private static int chg = -1, lit = 99;
+    private static float dChg = -1, dLit = 99;
 
     static void init() {
         ClientHub.tick(ChestFairy::onTick);
@@ -50,13 +54,17 @@ final class ChestFairy {
     private static float rnd(int a, int b) { return (Intro.hash(a, b) >>> 8 & 0xFFFF) / 65535f; }
 
     /** Paquete del servidor: cada 10 ticks y al cambiar de estado. */
-    static void handle(int id, Vec3 at, int st, double laserYaw, double laserPitch) {
+    static void handle(int id, Vec3 at, int st, double laserYaw, double laserPitch, boolean born) {
         lzYaw = (float) laserYaw; lzPitch = (float) laserPitch;
         if (!on || ent != id) {
             on = true; ent = id; age = 0; pos = last = at; speed = Vec3.ZERO; yaw = yawO = roll = rollO = lid = lidO = tilt = tiltO = 0;
             TRAIL.clear();
+            if (born) ChestFx.birth(at);   // DPB mod 1.0.34: explosion de aparicion
         }
         if (st == RaidChest.DIE && state != RaidChest.DIE) dieAge = 0;
+        if (st == RaidChest.CHARGE && state != RaidChest.CHARGE) chg = 0;            // DPB mod 1.0.34: empieza la carga
+        if (state == RaidChest.CHARGE && st != RaidChest.CHARGE && st != RaidChest.REST) { chg = -1; lit = 0; }   // se reenciende
+        if (st != RaidChest.CHARGE && st != RaidChest.REST) chg = -1;
         state = st;
         quiet = 0;
     }
@@ -80,6 +88,12 @@ final class ChestFairy {
         speed = speed.lerp(pos.subtract(last), 0.35);
         last = pos;
         yawO = yaw; rollO = roll; lidO = lid; tiltO = tilt;
+        // DPB mod 1.0.34: apagado en el descanso; en la carga se va encendiendo hasta 0,6 y al reencenderse vuelve a 1 de golpe
+        pwO = pw;
+        if (chg >= 0) chg++;
+        if (lit < 99) lit++;
+        float want = state == RaidChest.REST ? 0 : state == RaidChest.CHARGE ? 0.6f * Math.min(1, chg / (float) RaidChest.CHARGE_AT) : 1;
+        pw += (want - pw) * (want > pw && state != RaidChest.CHARGE ? 0.35f : 0.08f);
         float to = yaw;
         if (state == RaidChest.LASER) to = -lzYaw * Mth.DEG_TO_RAD;   // 1.0.20: mira por donde dispara
         else if (open(state)) {                     // al abrirse ensena el cierre a quien mira
@@ -111,6 +125,7 @@ final class ChestFairy {
             return bs.getBuffer(t);
         };
         Vec3 c = en != null ? en.getPosition(pt) : pos;
+        dPw = Mth.lerp(pt, pwO, pw); dChg = chg < 0 ? -1 : chg + pt; dLit = lit + pt;
         draw(s, e.getPoseStack().last().pose(), c, e.getCamera().getPosition(), e.getCamera().getLeftVector(), e.getCamera().getUpVector(), new ArrayList<>(TRAIL),
                 Mth.lerp(pt, yawO, yaw), Mth.lerp(pt, rollO, roll), Mth.lerp(pt, lidO, lid), Mth.lerp(pt, tiltO, tilt), age + pt, state == RaidChest.DIE ? dieAge + pt : -1);
         if (now[0] != null) bs.endBatch(now[0]);
@@ -159,6 +174,13 @@ final class ChestFairy {
         float tk = Math.min(1, Math.abs(tilt));   // 1.0.20: girado para el laser
         Vector3f[] e = axes(yaw, tilt + (-0.1f + 0.08f * Mth.sin(time * 0.17f) + 0.32f * lid) * (1 - tk), roll + 0.07f * Mth.sin(time * 0.13f) + k * 0.25f * Mth.sin(time * 3.7f));
         int hue = IntroFx.mix(TEAL, PURPLE, Math.max(lid, k));
+        // DPB mod 1.0.34: apagado (descanso) / carga / reencendido / ejecutor: cliente / forzar: /dpb skip wave (descanso tras la 3 y la 5)
+        float pw = dPw, ck = dChg < 0 ? 0 : Math.min(1, dChg / RaidChest.CHARGE_AT);
+        if (pw < 0.999f) {
+            hue = IntroFx.mix(0x1A1426, hue, pw);
+            if (ck > 0) c = c.add(Mth.sin(time * 7.3f) * 0.06 * ck, 0, Mth.sin(time * 6.1f + 1) * 0.06 * ck);
+            e = axes(yaw, tilt + (-0.1f + 0.08f * Mth.sin(time * 0.17f) + 0.32f * lid) * (1 - tk) * pw, roll * pw + 0.07f * pw * Mth.sin(time * 0.13f));
+        }
 
         VertexConsumer g = s.get("glow", false);
         // estela: cinta que se afina y brillos que se quedan por el camino y caen despacio
@@ -166,7 +188,7 @@ final class ChestFairy {
         int n = trail.size();
         for (int i = 1; i < n; i++) {
             Vec3 q = trail.get(i).subtract(cp);
-            float a = (1 - i / (float) n) * in;
+            float a = (1 - i / (float) n) * in * pw;
             Intro.ribbon(g, m, prev, q, 1.5f * a, i % 2 == 0 ? TEAL : 0x35C8E0, 0.4f * a);
             Intro.ribbon(g, m, prev, q, 0.28f * a, 0xFFFFFF, 0.6f * a);
             prev = q;
@@ -176,20 +198,22 @@ final class ChestFairy {
             int id = tick - i;                             // cada brillo es de su tick: no salta de sitio
             float b = i + time - tick, a = 1 - b / n, w = 0.16f + 0.3f * rnd(id, 3), tw = 0.6f + 0.4f * Mth.sin(time * 0.9f + id * 2.1f);
             Vec3 q = trail.get(i).subtract(cp).add((rnd(id, 1) - 0.5) * 2.2, (rnd(id, 2) - 0.5) * 1.8 - b * 0.05, (rnd(id, 4) - 0.5) * 2.2);
-            star(new Intro.Plane(g, m, q, l, u), w * (1 + tw), id % 3 == 0 ? PURPLE : id % 3 == 1 ? PALE : TEAL, a * tw);
+            star(new Intro.Plane(g, m, q, l, u), w * (1 + tw), id % 3 == 0 ? PURPLE : id % 3 == 1 ? PALE : TEAL, a * tw * pw);
         }
         Intro.Plane p = new Intro.Plane(g, m, c, l, u);
-        p.sprite(0, 0, (5f + 0.4f * Mth.sin(time * 0.2f) + 1.4f * lid) * in, 0, 1, hue, 0.95f);
+        p.sprite(0, 0, (5f + 0.4f * Mth.sin(time * 0.2f) + 1.4f * lid) * in * (0.3f + 0.7f * pw), 0, 1, hue, 0.95f * pw);
+        if (ck > 0) chargeFx(g, m, c, l, u, time, ck);
+        if (dLit < 14) burst(g, m, c, l, u, dLit / 14, 1.4f, PURPLE);
         for (int i = 0; i < 5; i++) {                      // motas que le dan vueltas
             float an = time * 0.13f + i * Mth.TWO_PI / 5, r = 2.1f + 0.3f * Mth.sin(time * 0.1f + i);
-            star(new Intro.Plane(g, m, off(c, e, Mth.cos(an) * r, Mth.sin(an * 2 + i) * 0.7, Mth.sin(an) * r), l, u), 0.4f, i % 2 == 0 ? PALE : PURPLE, 0.9f * in);
+            star(new Intro.Plane(g, m, off(c, e, Mth.cos(an) * r, Mth.sin(an * 2 + i) * 0.7, Mth.sin(an) * r), l, u), 0.4f, i % 2 == 0 ? PALE : PURPLE, 0.9f * in * pw);
         }
         if (time < 12) burst(g, m, c, l, u, time / 12, 1, TEAL);
 
         // contorno claro, como en la intro: se distingue del cielo
         VertexConsumer o = s.get("glow", true);
-        chest(o, m, c, e, size * 1.13f, lid * 1.75f, hue, 0.9f);
-        chest(o, m, c, e, size * 1.06f, lid * 1.75f, 0xFFFFFF, 0.9f);
+        chest(o, m, c, e, size * 1.13f, lid * 1.75f, hue, 0.9f * (0.3f + 0.7f * pw));
+        chest(o, m, c, e, size * 1.06f, lid * 1.75f, 0xFFFFFF, 0.9f * pw);
         chest(s.get(IntroRelics.CHEST, true), m, c, e, size, lid * 1.75f, -1, 1);
 
         g = s.get("glow", false);
@@ -215,6 +239,36 @@ final class ChestFairy {
             Vec3 d = new Vec3(Mth.cos(an) * Mth.cos(el), Mth.sin(el), Mth.sin(an) * Mth.cos(el));
             Intro.ribbon(g, m, c.add(d.scale(0.5)), c.add(d.scale(0.5 + len)), 0.5f, i % 2 == 0 ? PURPLE : TEAL, 0.7f * k);
             Intro.ribbon(g, m, c.add(d.scale(0.5)), c.add(d.scale(0.5 + len)), 0.15f, 0xFFFFFF, k);
+        }
+    }
+
+    // DPB mod 1.0.34: carga del cofre en el suelo: haces que entran desde lejos, anillo en el suelo que se cierra y nucleo que
+    // crece y late; ck de 0 a 1 / ejecutor: cliente (draw) / forzar: /dpb skip wave (descanso tras la 3 y la 5)
+    private static void chargeFx(VertexConsumer g, Matrix4f m, Vec3 c, Vector3f l, Vector3f u, float time, float ck) {
+        int n = 10 + (int) (22 * ck);
+        for (int i = 0; i < n; i++) {
+            float ph = (rnd(i, 41) + time * (0.025f + 0.02f * rnd(i, 42)) * (0.6f + ck)) % 1f;
+            float an = rnd(i, 43) * Mth.TWO_PI + (int) (rnd(i, 41) + time * 0.03f) * 2.3f, el = 0.1f + 1.2f * rnd(i, 44);
+            Vec3 d = new Vec3(Mth.cos(an) * Mth.cos(el), Mth.sin(el), Mth.sin(an) * Mth.cos(el));
+            float r = 10 * (1 - ph) + 0.6f, a = Mth.sin(ph * Mth.PI) * (0.4f + 0.6f * ck);
+            int col = i % 3 == 0 ? PURPLE : i % 3 == 1 ? TEAL : PALE;
+            Intro.ribbon(g, m, c.add(d.scale(r)), c.add(d.scale(r + 1.2 + 1.5 * ph)), 0.35f, col, 0.6f * a);
+            Intro.ribbon(g, m, c.add(d.scale(r)), c.add(d.scale(r + 0.9 + 1.2 * ph)), 0.1f, 0xFFFFFF, a);
+        }
+        float beat = 0.5f + 0.5f * Mth.sin(time * (0.25f + 0.5f * ck));
+        Intro.Plane p = new Intro.Plane(g, m, c, l, u);
+        p.sprite(0, 0, 1.5f + 4.5f * ck * (0.8f + 0.2f * beat), 0, 1, PURPLE, (0.35f + 0.4f * beat) * ck);
+        p.sprite(0, 0, 0.8f + 1.6f * ck, 0, 1, 0xFFFFFF, 0.5f * ck * beat);
+        Vec3 fl = c.add(0, -1.1, 0);                       // anillo del suelo que se cierra hacia el cofre
+        for (int k = 0; k < 2; k++) {
+            float q = (time * 0.02f + k * 0.5f) % 1f, rr = 7 * (1 - q) + 1;
+            Vec3 prev = null;
+            for (int j = 0; j <= 32; j++) {
+                float an = j * Mth.TWO_PI / 32;
+                Vec3 v = fl.add(Mth.cos(an) * rr, 0, Mth.sin(an) * rr);
+                if (prev != null) Intro.ribbon(g, m, prev, v, 0.3f, k == 0 ? TEAL : PURPLE, 0.6f * q * ck);
+                prev = v;
+            }
         }
     }
 

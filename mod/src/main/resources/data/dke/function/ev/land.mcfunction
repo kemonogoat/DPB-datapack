@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # el tridente cae y se clava: nace el vortice (marcador central dke.ev.c) en ese punto
 tag @s remove dke.ev.f
@@ -10,7 +11,7 @@ tag @e[type=minecraft:marker,tag=dke.ev.new] remove dke.ev.new
 tp @s ^ ^ ^0.8
 playsound minecraft:item.trident.hit_ground hostile @a[distance=..48] ~ ~ ~ 1.4 1
 # rugido de wither
-dpbvfx shape smoke 0.6 0 E0E0E0 0,0,0,0.3,0.3,0.3,0.05,10
+dpbvfx shape smoke 0.6 0 FF778B 0,0,0,0.3,0.3,0.3,0.05,10
 playsound minecraft:entity.wither.spawn hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 3 1
 # onda expansiva negra (solo visual, radio 20)
 # Ultimate v116: destello, grietas y onda animada. Forzar: /function dke:force/evolved_vortex

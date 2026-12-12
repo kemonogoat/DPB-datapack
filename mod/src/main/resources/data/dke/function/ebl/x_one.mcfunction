@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v152: ticks 9..17 la espada del tajo sorpresa crece girando (ebl/x_sgt). Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade
 # Ultimate v148: tick 8 QTE del tajo sorpresa al dueno (ebl/x_sq); tick 18 el tajo (ebl/x_slash); tick 26 QTE de lanzar solo si lo bloqueo (ebl/x_q). Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
@@ -19,7 +20,7 @@ execute if entity @s[tag=dke.ebx.st] run return run function dke:ebl/x_stuck
 execute if score @s dke.ebx matches 1..16 run tp @s ~ ~0.375 ~
 execute if score @s dke.ebx matches 17.. run tp @s ~ ~-0.45 ~
 execute if score $m dke.ebx matches 0 run playsound minecraft:entity.player.attack.sweep hostile @a[distance=..32] ~ ~ ~ 0.8 0.6
-dpbvfx shape glow 1.4 0 [0.85,0.3,1.0] 0,0,0,0.5,0.5,0.5,0,4
-dpbvfx shape portal 1 0 C060FF 0,0,0,0.3,0.3,0.3,0.02,2
+dpbvfx shape glow 1.4 0 [0.0,0.898,1.0] 0,0,0,0.5,0.5,0.5,0,4
+dpbvfx shape portal 1 0 00E5FF 0,0,0,0.3,0.3,0.3,0.02,2
 execute if score @s dke.ebx matches 17.. at @s unless block ~ ~-0.6 ~ #minecraft:replaceable run function dke:ebl/x_land
 execute if score @s dke.ebx matches 60.. run function dke:ebl/x_land

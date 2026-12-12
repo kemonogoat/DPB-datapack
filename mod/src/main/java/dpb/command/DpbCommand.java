@@ -129,6 +129,30 @@ public final class DpbCommand {
                 // DPB mod 1.0.22: /dpbhook dodge: onda de viento del DODGE (dpb.ai.dragon.DragonBrain.dodgeFx); ejecutor: dragon
                 .then(Commands.literal("dodge").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon ? dpb.ai.dragon.DragonBrain.dodgeFx(dragon) : 0))
+                // DPB mod 1.0.32: /dpbhook uiblades: vuelo curvo de las espadas de UGLY IMPACT (dpb.ai.dragon.UglyBlades) / ejecutor:
+                // marcador dke.ui.c con su giro (ui/wait) / forzar: /dpb attack ugly_impact
+                // DPB mod 1.0.35: /dpbhook tower broken|charge|regen (en la posicion del ejecutor) | eye <entidad> | key <entidad> <0|1> | shot <vel> <dano> <gravedad>
+                // (desde la posicion hacia el giro del ejecutor) | clear: VFX y flechas de las torres (dpb.island.TowerFx)
+                .then(Commands.literal("tower")
+                        .then(Commands.literal("broken").executes(c -> dpb.island.TowerFx.broken(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("charge").executes(c -> dpb.island.TowerFx.charge(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("regen").executes(c -> dpb.island.TowerFx.regen(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("clear").executes(c -> dpb.island.TowerFx.clearShots(c.getSource().getLevel())))
+                        .then(Commands.literal("eye").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                                .executes(c -> dpb.island.TowerFx.eye(c.getSource().getLevel(), net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target")))))
+                        .then(Commands.literal("key").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                                .then(Commands.argument("kind", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1))
+                                .executes(c -> dpb.island.TowerFx.key(c.getSource().getLevel(), net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target"),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "kind"))))))
+                        .then(Commands.literal("shot").then(Commands.argument("speed", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.05f, 8))
+                                .then(Commands.argument("dmg", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0, 100))
+                                .then(Commands.argument("grav", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0, 1)).executes(c -> {
+                                    var rot = c.getSource().getRotation();
+                                    return dpb.island.TowerFx.shot(c.getSource().getLevel(), c.getSource().getPosition(), net.minecraft.world.phys.Vec3.directionFromRotation(rot.x, rot.y),
+                                            com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "dmg"),
+                                            com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "grav"));
+                                }))))))
+                .then(Commands.literal("uiblades").executes(c -> dpb.ai.dragon.UglyBlades.launch(c.getSource())))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 // DPB mod 1.0.17: /dpbhook deathstrike warn|fire|step|clear: rutas de los 2 lasers (dpb.ai.dragon.DeathRoutes);

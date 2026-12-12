@@ -184,13 +184,29 @@ public final class Garden {
         return net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("dke", id));
     }
 
+    /**
+     * DPB mod 1.0.34: termina el cambio de la isla en curso en este mismo tick (sin espera ni animacion) / ejecutor: IslandService.reset
+     * / forzar: /dpb reset island
+     */
+    public static void finishNow(ServerLevel end) {
+        if (job == null) return;
+        job.wait = 0;
+        job.fast = true;
+        for (int guard = 0; job != null && guard < 200000; guard++) if (job.tick(end)) done(end);
+    }
+
     /** Llamado cada tick del servidor (seccion island, DragonPrimeBattle). */
     public static void tick(ServerLevel end) {
         Pillars.wreckTick(end);   // 1.0.2g: torres destrozandose (una por tick)
         IslandBreak.advance(end);   // DPB mod 1.0.27: grietas y bordes forzados fuera del Final Roar siguen avanzando
         if (heal >= 0) healTick(end);   // 1.0.4
         if (job == null) return;
-        if (job.tick(end)) {
+        if (job.tick(end)) done(end);
+    }
+
+    // DPB mod 1.0.34: cierre de un cambio de la isla (antes dentro de tick) / ejecutor: tick, finishNow / forzar: /dpb reset island
+    private static void done(ServerLevel end) {
+        {
             job.finishChunks(end);
             Mode m = job.mode;
             job = null;

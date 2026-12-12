@@ -1,8 +1,6 @@
 package dpb.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -14,7 +12,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import org.joml.Vector3f;
 
 /**
  * DPB mod 1.0.2g: ahora es un fluido de verdad (DpbFluids): fluye como la lava, los mobs la evitan (camino LAVA) y quema
@@ -22,7 +19,6 @@ import org.joml.Vector3f;
  * de Illager Invasion (si esta instalado), que se apaga solo. De vez en cuando burbujea con chispas moradas.
  */
 public final class DragonBloodBlock extends net.minecraft.world.level.block.LiquidBlock {
-    private static final DustParticleOptions SPARK = new DustParticleOptions(new Vector3f(0.75f, 0.25f, 1f), 0.9f);
     private static Block magicFire;
 
     public DragonBloodBlock(net.minecraft.world.level.material.FlowingFluid fluid, Properties p) {
@@ -54,8 +50,9 @@ public final class DragonBloodBlock extends net.minecraft.world.level.block.Liqu
         p.hurtMarked = true;
         p.fallDistance = 0;
         if (level instanceof ServerLevel sl) {
-            sl.sendParticles(SPARK, p.getX(), pos.getY() + 1.0, p.getZ(), 30, 0.5, 0.3, 0.5, 0.2);
-            sl.sendParticles(ParticleTypes.REVERSE_PORTAL, p.getX(), pos.getY() + 1.0, p.getZ(), 20, 0.4, 0.2, 0.4, 0.15);
+            // DPB mod 1.0.34: sin particulas vanilla: llamarada VFX (AttackLines FLARE) / ejecutor: servidor / forzar: meterse en Dragon Blood
+            sl.getServer().getCommands().performPrefixedCommand(sl.getServer().createCommandSourceStack().withSuppressedOutput().withLevel(sl).withPermission(4),
+                    String.format(java.util.Locale.ROOT, "dpbvfx lines flare %.2f %.2f %.2f 5 1.1 B04CFF 12", p.getX(), pos.getY() + 1.0, p.getZ()));
             sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.LAVA_POP, SoundSource.BLOCKS, 1.2f, 0.5f);
             sl.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.8f, 0.6f);
         }
@@ -72,14 +69,11 @@ public final class DragonBloodBlock extends net.minecraft.world.level.block.Liqu
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource r) {
         if (!level.getBlockState(pos.above()).isAir()) return;
-        if (r.nextInt(3) == 0) {
-            level.addParticle(SPARK, pos.getX() + r.nextDouble(), pos.getY() + 1.05, pos.getZ() + r.nextDouble(), 0, 0.02, 0);
-        }
+        // DPB mod 1.0.34: sin particulas vanilla (chispas y portal): solo brasas redondas del mod / ejecutor: cliente / forzar: Dragon Blood (cubo creativo)
         // brasas como las del anillo de fuego alto, saliendo de la grieta
         if (level.isClientSide() && r.nextInt(2) == 0) dpb.vfx.client.ClientVfx.ember(pos.getX() + r.nextDouble(), pos.getY() + 1.0, pos.getZ() + r.nextDouble(), 0xB04CFF);
         if (r.nextInt(40) == 0) {
             double x = pos.getX() + r.nextDouble(), z = pos.getZ() + r.nextDouble();
-            level.addParticle(ParticleTypes.REVERSE_PORTAL, x, pos.getY() + 1.0, z, 0, 0.08, 0);
             level.playLocalSound(x, pos.getY() + 1.0, z, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.2f, 0.6f + r.nextFloat() * 0.3f, false);
         }
     }

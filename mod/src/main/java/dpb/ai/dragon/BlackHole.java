@@ -55,7 +55,8 @@ public final class BlackHole {
         long now = lv.getGameTime();
         if (age == 1 || age > WARN || age % 10 == 0)   // 1.0.16: cada tick mientras se mueve
             PacketDistributor.sendToPlayersInDimension(lv, new VfxPayload(VfxPayload.BLACKHOLE, core.getId(), c.x, c.y, c.z, 0, 0, 0,
-                    0xB04CFF, 1f, LIFE, age, 0f));
+                    // DPB mod 1.0.33: colores complementarios (ambar y azul) en vez de morado/rosa / ejecutor: servidor / forzar: /dpbhook blackhole
+                    0xFFA62E, 1f, LIFE, age, 0f));
         if (age == WARN + 1) {
             lv.playSound(null, c.x, c.y, c.z, SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 4f, 0.5f);
             lv.playSound(null, c.x, c.y, c.z, SoundEvents.END_PORTAL_SPAWN, SoundSource.HOSTILE, 3f, 0.6f);
@@ -80,7 +81,7 @@ public final class BlackHole {
     private static void swallow(ServerLevel lv, ServerPlayer p, Vec3 c) {
         lv.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 3f, 0.5f);
         lv.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 2f, 1.6f);
-        PacketDistributor.sendToPlayersInDimension(lv, new VfxPayload(VfxPayload.FLASH, 0, c.x, c.y, c.z, 0, 0, 0, 0xFF4FD8, 9f, 10, 0, 0f));
+        PacketDistributor.sendToPlayersInDimension(lv, new VfxPayload(VfxPayload.FLASH, 0, c.x, c.y, c.z, 0, 0, 0, 0x2E9BFF, 9f, 10, 0, 0f));
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DARKNESS, 70, 0, false, false));
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.BLINDNESS, 30, 0, false, false));
         p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 30, 0, false, false));

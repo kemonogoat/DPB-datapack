@@ -1,7 +1,8 @@
+# DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v211: EYE DASH: ojo en el aire: avanza con su velocidad, gravedad 0.06/tick (maximo 1.5), gira; al tocar un bloque rebota (e_bounce); en el vacio se acaba el ataque / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 scoreboard players add @s dke.edht 1
-particle minecraft:dust{color:[0.2,0.9,0.6],scale:1.2} ~ ~ ~ 0.1 0.1 0.1 0 2 force @a[distance=..128]
-particle minecraft:reverse_portal ~ ~ ~ 0.1 0.1 0.1 0.02 2 force @a[distance=..128]
+dpbvfx puff glow ~ ~ ~ 0.1 0.1 0.1 0 2 1.2 [0.2,0.9,0.6]
+dpbvfx puff portal ~ ~ ~ 0.1 0.1 0.1 0.02 2 1 C060FF
 scoreboard players operation @s dke.fmx += @s dke.fmvx
 scoreboard players operation @s dke.fmy += @s dke.fmvy
 scoreboard players operation @s dke.fmz += @s dke.fmvz

@@ -163,10 +163,13 @@ public final class DragonPrimeBattle {
 
     private static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
+        dpb.island.BossOrb.onDeath(e.getEntity());   // DPB mod 1.0.34: almas al orbe del jefe
     }
 
     private static void onLeave(EntityLeaveLevelEvent e) {
         if (!e.getLevel().isClientSide() && e.getEntity() instanceof EnderDragon d && FinalRoar.active(d)) FinalRoar.end(d);
+        // DPB mod 1.0.35: cristal del End roto -> llamaradas en su torre / ejecutor: servidor / forzar: romper un cristal en la pelea
+        if (!e.getLevel().isClientSide()) dpb.island.TowerFx.onLeave(e.getEntity());
     }
 
     /**
@@ -194,6 +197,8 @@ public final class DragonPrimeBattle {
     /**
      * 1.0.2g: la isla se genera nada mas arrancar el mundo (3 s despues), aunque nadie haya entrado al End: asi al llegar
      * ya esta hecha y no se calcula delante del jugador. Solo si no se hizo nunca ($init dke.isl distinto de 4).
+     * DPB mod 1.0.34: la construccion es entera en ese tick (Garden.finishNow): al entrar al End ya no se rehace nada /
+     * ejecutor: servidor (tick 60) / forzar: mundo nuevo, o /scoreboard players set $init dke.isl 0 y reiniciar el mundo
      */
     private static void pregen(MinecraftServer server) {
         if (server.getTickCount() < 60) { pregenDone = false; return; }   // cada mundo nuevo vuelve a mirar
@@ -222,6 +227,7 @@ public final class DragonPrimeBattle {
         dpb.island.CrackFlares.tick(end);   // 1.0.15: llamaradas de las grietas
         dpb.island.CrackFloor.tick(end);    // 1.0.22: suelo invisible de las grietas para los mobs de la raid
         dpb.ai.dragon.ChaosRays.tick(end);
+        dpb.ai.dragon.UglyBlades.tick(end);   // DPB mod 1.0.32: espadas curvas de UGLY IMPACT
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.vfx.CineSkip.tick(end);   // DPB mod 1.0.28: salto de cinematicas (dos clics)
@@ -229,6 +235,7 @@ public final class DragonPrimeBattle {
         dpb.ai.dragon.PlaneWave.tick(end);   // 1.0.16: ondas de VIRTUE
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
         dpb.island.RaidChest.tick(end);   // 1.0.13: cofre de ender de la raid
+        dpb.island.TowerFx.tick(end);     // DPB mod 1.0.35: flechas y regeneracion de las torres
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);

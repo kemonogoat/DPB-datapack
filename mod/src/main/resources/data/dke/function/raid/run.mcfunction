@@ -10,7 +10,8 @@ execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 1.. run f
 # Ultimate v172: sin mobs ni cola: se libera el warden/wither quieto; la oleada acaba cuando tambien muere el jefe / ejecutor: servidor / forzar: function dke:raid/run
 execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 if score $rq dke.raid matches 0 if entity @e[tag=dke.rbf,limit=1] run function dke:raid/bs_free
 # DPB mod 1.0.20: invocacion del warden/wither por el cofre cuando ya no queda cola (raid/bs_sum); la oleada no acaba mientras falte por invocar / ejecutor: servidor / forzar: function dke:raid/run
-execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 0 if score $rbs dke.raid matches 1.. run function dke:raid/bs_sum
+# DPB mod 1.0.34: el jefe sale del orbe (dpb.island.BossOrb) cuando ha muerto toda la oleada, no al vaciarse la cola / ejecutor: servidor / forzar: /dpb skip wave
+execute if score $rt dke.raid matches -1 if score $rq dke.raid matches 0 if score $ra dke.raid matches 0 if score $rbs dke.raid matches 1.. run function dke:raid/bs_sum
 execute if score $rt dke.raid matches -1 if score $ra dke.raid matches 0 if score $rq dke.raid matches 0 unless score $rbs dke.raid matches 1.. unless entity @e[tag=dke.rboss,limit=1] run function dke:raid/cleared
 # v332: reparto de objetivos cada 10 s y 0,5 s despues de salir cada oleada
 execute if score $tgc dke.raid matches 1.. run scoreboard players remove $tgc dke.raid 1

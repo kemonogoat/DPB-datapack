@@ -1,8 +1,9 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v116: el tridente se clava: destello, grietas moradas y onda animada. Ejecutor: tridente al aterrizar. Forzar: /function dke:force/evolved_vortex
-dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FFFFFF
+dpbvfx puff flash ~ ~0.5 ~ 0 0 0 0 1 1 FF778B
 # onda animada de DIVE COMBO (dvx/wave_*) con los colores del vortice
-dpbvfx shape portal 1 0 C060FF 0,0.3,0,1.5,0.2,1.5,0.06,40
+dpbvfx shape portal 1 0 2EFFD9 0,0.3,0,1.5,0.2,1.5,0.06,40
 summon minecraft:marker ~ ~ ~ {Tags:["dke.dvsw","dke.dvsw_n"]}
 scoreboard players set @e[type=minecraft:marker,tag=dke.dvsw_n] dke.dva 0
 tag @e[type=minecraft:marker,tag=dke.dvsw_n] remove dke.dvsw_n

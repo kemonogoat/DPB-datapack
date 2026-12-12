@@ -3,4 +3,6 @@ summon minecraft:item_display ~ ~ ~ {Tags:["dke.cr.s","dke.cr.n"],teleport_durat
 scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.n] dke.crk = $kind dke.cr
 scoreboard players set @e[type=minecraft:item_display,tag=dke.cr.n] dke.crd 0
 execute as @e[type=minecraft:item_display,tag=dke.cr.n] at @s facing entity @e[type=minecraft:marker,tag=dke.cr.t,limit=1] feet run tp @s ~ ~ ~ ~ ~
+# DPB mod 1.0.33: estela morada de luz en cada amatista (dpbvfx trail). Ejecutor: origen de la amatista. Forzar: /dpb attack crystal_raid (o la raid de blazes)
+dpbvfx trail @e[type=minecraft:item_display,tag=dke.cr.n] A040FF 0.45 14 0.6
 tag @e[type=minecraft:item_display,tag=dke.cr.n] remove dke.cr.n

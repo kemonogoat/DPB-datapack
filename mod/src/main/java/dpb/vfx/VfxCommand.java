@@ -61,7 +61,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx shape <estilo> <tamano> <suelo 0|1|2> <color> <x,y,z[,dx,dy,dz,vel,n]>...   (DPB mod 1.0.24) figura entera de un golpe (lo
  *     genera kit/tools/gen_shape.py desde las lineas "particle"): puntos relativos a la posicion de ejecucion; suelo 1/2 = la y del punto
  *     se mide desde la superficie (como "positioned over motion_blocking" / "_no_leaves").
- * /dpbvfx lines <spear|drop|mark|hex|ring|implode|blast|wave|nova|tbeam> <pos> <a> <b> <color> <vida>   (DPB mod 1.0.28) VFX de
+ * /dpbvfx lines <spear|drop|mark|hex|ring|implode|blast|wave|nova|tbeam|xcut|sqboom|inkx|charge|crown|zap|atom|uiring|flare|eye> <pos> <a> <b> <color> <vida>   (DPB mod 1.0.28) VFX de
  *     lineas de GOLDEN SPEAR, FISSION y el laser de TRU.E (vfx.client.AttackLines)
  * color: hex RRGGBB (con o sin #). vida y largo en ticks.
  */
@@ -503,7 +503,9 @@ public final class VfxCommand {
     /** DPB mod 1.0.23: estilos de /dpbvfx puff (el indice va en VfxPayload.count; los dibuja vfx.client.AttackFx.puff). */
     public static final java.util.List<String> PUFFS = java.util.List.of("glow", "spark", "star", "flame", "soul", "smoke", "shard", "portal", "flash", "boom", "sonic");
     /** DPB mod 1.0.28: tipos de /dpbvfx lines (mismo orden que AttackLines). */
-    public static final java.util.List<String> LINES = java.util.List.of("spear", "drop", "mark", "hex", "ring", "implode", "blast", "wave", "nova", "tbeam");
+    public static final java.util.List<String> LINES = java.util.List.of("spear", "drop", "mark", "hex", "ring", "implode", "blast", "wave", "nova", "tbeam", "xcut", "sqboom",   // DPB mod 1.0.32: + xcut, sqboom (UGLY IMPACT)
+            "inkx", "charge", "crown", "zap", "atom", "uiring",   // DPB mod 1.0.33: X a pincel, carga de FISSION, corona, impacto electrico, atomo, aviso
+            "flare", "eye");   // DPB mod 1.0.34: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
 
     /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
      *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */

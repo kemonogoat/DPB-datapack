@@ -5,6 +5,6 @@ execute as @e[type=minecraft:shulker,tag=dke.p1eh] run data modify entity @s Hea
 execute unless entity @e[type=minecraft:item_display,tag=dke.p1star,limit=1] run function dke:p1s/eye_spawn
 execute unless entity @e[type=minecraft:shulker,tag=dke.p1eh,limit=1] run function dke:p1s/eye_spawn
 scoreboard players add $p1q dke.compat 1
-execute as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run particle minecraft:portal ~ ~ ~ 0.8 0.8 0.8 0.6 4 force @a[distance=..200]
-execute if score 20tick trueEnding_clock matches 1 as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run particle minecraft:end_rod ~ ~ ~ 0.6 0.6 0.6 0.03 8 force @a[distance=..200]
+# DPB mod 1.0.34: aura VFX del ojo mientras espera el golpe (sin particulas vanilla) / ejecutor: servidor / forzar: /dpb skip raid
+execute if score 10tick trueEnding_clock matches 1 as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run dpbvfx lines eye ~ ~ ~ 1.2 0 9e1cf2 14
 execute if score 20tick trueEnding_clock matches 1 as @e[type=minecraft:item_display,tag=dke.p1star,limit=1] at @s run playsound minecraft:block.respawn_anchor.ambient hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2 0.6 0.2

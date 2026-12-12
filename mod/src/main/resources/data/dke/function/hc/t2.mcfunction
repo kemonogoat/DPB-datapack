@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # fase 2: grids + cadena de ataques + ghasts
 # un ghast cada vez; al terminar el anterior suelta otro
@@ -8,4 +9,4 @@ execute if score $hcd dke.hc matches 0 run function dke:hc/chain
 scoreboard players add $hcq dke.hc 1
 scoreboard players operation $hcq4 dke.hc = $hcq dke.hc
 scoreboard players operation $hcq4 dke.hc %= $4 dke.hc
-execute if score $hcq4 dke.hc matches 0 as @e[type=minecraft:marker,tag=dke.egf] at @s run dpbvfx puff flash ~ ~ ~ 0 0 0 0 1 1 FFFFFF
+execute if score $hcq4 dke.hc matches 0 as @e[type=minecraft:marker,tag=dke.egf] at @s run dpbvfx puff flash ~ ~ ~ 0 0 0 0 1 1 8B9FFF

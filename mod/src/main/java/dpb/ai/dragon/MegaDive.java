@@ -118,7 +118,8 @@ public final class MegaDive {
                 if (b.t % 12 == 0) sound(l, d, SoundEvents.ENDER_DRAGON_FLAP, 0.8f, 0.8f);
                 if (above || b.t >= RISE_MAX) {
                     b.stage = 1; b.t = 0;
-                    Fx.send(l, Fx.CHARGE, null, d.position().add(0, 2, 0), Vec3.ZERO, 0xB04CFF, 7f, PREP);
+                    // DPB mod 1.0.33: colores complementarios (amarillo y azul) en vez de morados / ejecutor: servidor / forzar: /dpb attack megadive
+                    Fx.send(l, Fx.CHARGE, null, d.position().add(0, 2, 0), Vec3.ZERO, 0xFFE14D, 7f, PREP);
                     dke(l, d, "fx.dive.charge", 1f, 1f);
                     dke(l, d, "fx.dive.warn", 1f, 1f);
                 }
@@ -126,11 +127,11 @@ public final class MegaDive {
             case 1 -> {
                 // los primeros ticks la marca todavia sigue al jugador; despues queda fija y da tiempo a salir
                 if (b.t <= AIM && alive) b.spot = ground(l, b.p.getX(), b.p.getZ(), b.spot);
-                if (b.t < AIM) { if (b.t % 4 == 1) Fx.send(l, Fx.MARK, null, b.spot, Vec3.ZERO, 0xB04CFF, (float) BLAST, 7); }
-                else if (b.t == AIM) Fx.send(l, Fx.MARK, null, b.spot, Vec3.ZERO, 0xFF3BD0, (float) BLAST, PREP - AIM + fallTicks(d, b));
+                if (b.t < AIM) { if (b.t % 4 == 1) Fx.send(l, Fx.MARK, null, b.spot, Vec3.ZERO, 0xFFE14D, (float) BLAST, 7); }
+                else if (b.t == AIM) Fx.send(l, Fx.MARK, null, b.spot, Vec3.ZERO, 0x4D6BFF, (float) BLAST, PREP - AIM + fallTicks(d, b));
                 if (b.t >= PREP) {
                     b.stage = 2; b.t = 0;
-                    Fx.send(l, Fx.SONIC, d, d.position(), new Vec3(0, -1, 0), 0xC68CFF, 9f, fallTicks(d, b) + 4);
+                    Fx.send(l, Fx.SONIC, d, d.position(), new Vec3(0, -1, 0), 0x8FA2FF, 9f, fallTicks(d, b) + 4);
                     DragonAura.boost(d, 40);
                     dke(l, d, "fx.dive.fall", 1f, 1f);
                     sound(l, d, SoundEvents.ENDER_DRAGON_GROWL, 1f, 0.8f);
@@ -150,7 +151,7 @@ public final class MegaDive {
 
     private static void impact(ServerLevel l, EnderDragon d, Dive b) {
         Vec3 c = b.spot;
-        Fx.send(l, Fx.SLAM, null, c, Vec3.ZERO, 0xB04CFF, 11f, 46);
+        Fx.send(l, Fx.SLAM, null, c, Vec3.ZERO, 0xFFE14D, 11f, 46);
         PacketDistributor.sendToPlayersInDimension(l, new VfxPayload(VfxPayload.SHAKE, 0, 0, 0, 0, 0, 0, 0, 0, 3.2f, 34, 0, 0));
         dke(l, d, "fx.dive.slam", 1f, 0.9f);
         sound(l, d, SoundEvents.GENERIC_EXPLODE.value(), 1f, 0.6f);

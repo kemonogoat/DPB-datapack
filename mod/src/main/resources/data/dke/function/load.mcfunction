@@ -77,6 +77,8 @@ scoreboard players set $4 dke.f1 4
 scoreboard objectives add dke.hzang dummy
 scoreboard players set $100 dke.f1 100
 scoreboard players set $700 dke.f1 700
+# DPB mod 1.0.35: constante para f1/passives (preseleccion de torres cada 20 ticks) / ejecutor: carga / forzar: /reload
+scoreboard players set $20 dke.f1 20
 scoreboard players set $36000 dke.f1 36000
 scoreboard objectives add dke.hzx dummy
 # Ultimate v195: id rayo-brazo y radio (decimas) de los rayos de Chaos Prison mientras se abren (hazards/arm_grow)

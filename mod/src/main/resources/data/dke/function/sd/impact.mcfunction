@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: impacto en diagonal: el end stone bajo la punta (radio 4) se vuelve obsidiana, estallido y marcadores dke.sd.g / dke.sd.k; el dragon queda libre. Ejecutor: global. Forzar: /function dke:force/soul_drill
 scoreboard players set $ok dke.sd 1
@@ -65,7 +66,7 @@ execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] positioned ~-4 ~-1 ~1 
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] positioned ~-4 ~-1 ~0 align xyz positioned ~0.5 ~0.5 ~0.5 if block ~ ~ ~ minecraft:end_stone run function dke:sd/ob
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] positioned ~-4 ~-1 ~-1 align xyz positioned ~0.5 ~0.5 ~0.5 if block ~ ~ ~ minecraft:end_stone run function dke:sd/ob
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff boom ~ ~0.5 ~ 0 0 0 0 1 2.5 FFB070
-execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff shard ~ ~0.5 ~ 2 0.5 2 0.3 120 1 2A1A3A
+execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff shard ~ ~0.5 ~ 2 0.5 2 0.3 120 1 00343A
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run dpbvfx puff soul ~ ~0.5 ~ 0 0 0 0.4 80 1 3FD0FF
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run playsound minecraft:block.anvil.land hostile @a[distance=..96] ~ ~ ~ 3 0.5
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run playsound minecraft:entity.generic.explode hostile @a[distance=..96] ~ ~ ~ 3 0.6

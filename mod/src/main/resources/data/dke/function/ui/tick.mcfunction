@@ -6,7 +6,8 @@ execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] 
 execute unless entity @e[type=minecraft:marker,tag=dke.ui.c,limit=1] run return run function dke:ui/end
 scoreboard players operation $q dke.ui = $t dke.ui
 scoreboard players operation $q dke.ui %= #4 dke.ui
-execute if score $t dke.ui matches 1..50 if score $q dke.ui matches 1 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run function dke:ui/ring
+# DPB mod 1.0.33: aviso de lineas (uiring: anillo pegado al relieve, anillo que se cierra de 10 a 2 y parpadeo blanco en t=40..50) en vez de ui/ring, ui/rp y ui/close (borradas). Ejecutor: marcador dke.ui.c. Forzar: /dpb attack ugly_impact
+execute if score $t dke.ui matches 1 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run dpbvfx lines uiring ~ ~ ~ 10 2 FF2E4D 50
 scoreboard players operation $q2 dke.ui = $t dke.ui
 scoreboard players operation $q2 dke.ui %= #2 dke.ui
 scoreboard players operation $q6 dke.ui = $t dke.ui
@@ -17,8 +18,6 @@ scoreboard players operation $k dke.ui %= #4 dke.ui
 execute if score $t dke.ui matches 1..50 as @e[type=minecraft:item_display,tag=dke.ui.sw] at @s run function dke:ui/sw_tick
 execute if score $t dke.ui matches 40 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run playsound minecraft:block.respawn_anchor.charge hostile @a[distance=..64] ~ ~ ~ 2 1.4
 # Ultimate v120: anillo que se cierra y estela de las espadas. Forzar: /function dke:force/ugly_impact
-execute if score $t dke.ui matches 1..49 if score $q dke.ui matches 0 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run function dke:ui/close
-execute if score $t dke.ui matches 1..49 if score $q dke.ui matches 2 as @e[type=minecraft:marker,tag=dke.ui.c] at @s run function dke:ui/close
 execute if score $t dke.ui matches 50 run function dke:ui/collide
 execute if score $t dke.ui matches 50..58 as @e[type=minecraft:marker,tag=dke.ui.c] at @s rotated as @s run function dke:ui/col_hit
 execute if score $t dke.ui matches 60.. if score $n dke.ui matches ..2 run return run function dke:ui/rep

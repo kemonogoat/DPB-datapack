@@ -4,6 +4,10 @@ execute if score $big dke.f1 matches 1 run return 0
 scoreboard players add $p2 dke.f1 1
 scoreboard players add $p3 dke.f1 1
 scoreboard players add $p5 dke.f1 1
+# DPB mod 1.0.35: preselecciona las torres que se van a regenerar (capa de TowerFx) / ejecutor: dragon / forzar: romper un cristal en Chaos Prison
+scoreboard players operation $nxt dke.f1 = $p2 dke.f1
+scoreboard players operation $nxt dke.f1 %= $20 dke.f1
+execute if score $nxt dke.f1 matches 0 run function dke:f1/next_pick
 execute if score $p2 dke.f1 matches 400.. run function dke:f1/p2
 execute if score $p3 dke.f1 matches 800.. run function dke:f1/p3
 execute if score $p5 dke.f1 matches 40.. run function dke:f1/p5

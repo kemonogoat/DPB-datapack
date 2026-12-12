@@ -1,36 +1,43 @@
-Dragon Prime Battle - DPB mod 1.0.31 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.35 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.35]
+- Chaos Prison: cuarta hilera de rayos orbitando el centro, unos 20 bloques mas lejos que la ultima.
+- Torre destruida: lenguas de fuego 2D de varios colores, alturas y tamanos salen de la torre durante 15 s.
+- La torre que se va a regenerar se marca antes: capa de colores complementarios (35 %) solo en las caras visibles de su obsidiana, que sube con el progreso, y motas que la orbitan.
+- Torres sin particulas vanilla; llamaradas VFX junto al cristal cuando empieza un ataque.
+- Flechas de las torres: atraviesan bloques y giran con estela. Ojos de ender de las torres dibujados por el mod con aura, aro y estela.
+- Jaula: mas transparente y late lento como un corazon; cadenas de eslabones de cada esquina hacia el dragon en vez de lineas. Llaves fuera de la jaula (radio 17), girando, flotando y con brillo y chispas.
+  Probar: /dpb skip chaos (o entrar en Chaos Prison); /dpb attack cp/t3 (ojos); /dpbhook tower broken|regen|charge|shot 2 4 0.05
+
+[DPB mod 1.0.34]
+- /dpb reset rehace la isla entera de una vez (jardin, torres, portal y plataforma) antes de dar las perlas; la isla ya esta generada la primera vez que alguien entra al End.
+- Invocacion: la luz del hueco del portal sube en abanico y solo un poco por encima del huevo.
+- Cofre de ender: aparece con una explosion y trozos de cristal; en los descansos (antes de la oleada 4 y 6) corta cualquier ataque, cae al suelo apagado, carga energia con la intro y vuelve a volar para invocar la oleada. Ya no se queda abierto toda la oleada 5 y 7. Alterna eye dash normal y furioso. CHEST BEAM con un rayo negro dentro.
+- Oleadas 5 y 7: el cofre deja caer un punto del color del jefe en el centro; el alma de cada mob que muere vuela hasta el y lo hace crecer; muerta la oleada estalla y sale el warden/wither.
+- Eye spin dash: la rueda normal estalla al chocar con el jugador y vuelve a cargar contra el (se rompe al tercer choque); la furiosa hace una erupcion de fuego en el tercero; el empujon sale de la rueda. Sin particulas cuadradas ni vanilla; el magma del furioso suelta llamaradas VFX.
+- Llamaradas solares en el borde de fuego morado; llamaradas y gotas de las grietas redondas; Dragon Blood sin particulas vanilla; ojo del final de Set of Fools con aura VFX (aros, haces que absorbe y rayos).
+  Probar: /dpb reset; /dpb skip wave hasta la 3 y la 5 y esperar el descanso; /dpbhook chest eye|feye|laser
+
+[DPB mod 1.0.33]
+- El dragon ya no hace las tandas de embestidas rapidas: solo queda el DODGE. La rabia de Prime (mucho dano seguido) va directa a la subida vertical y el SUPER DIVE.
+- Sin la estela de particulas vanilla del dragon (la de TRU.E, las end_rod y las del DIVE COMBO).
+- UGLY IMPACT sin particulas cuadradas: aviso de lineas pegado al relieve con anillo que se cierra y parpadeo blanco, aparicion y golpe con chispazos de lineas, explosion de lineas y la X del choque DIBUJADA a pincel (dos trazos a mano con cerdas, punta brillante y salpicaduras).
+- CORONA SHOTGUN sin particulas: corona de lineas que gira sobre el dragon (aro, 6 puntas y arcos electricos), tridentes con estela de luz, impacto electrico al clavarse, chispazos cuando son letales y se deshacen en lineas; cables oro y azul. OMNI-TRIDENT no cambia.
+- FISSION: la carga es una animacion del mod (nucleo que crece y tiembla, energia que cae al centro, orbitas, chispas y parpadeo final) y explota como una supernova (naranja y azul).
+- Chaos Prison: el disparo de cada segundo ya no es un ojo de ender: es un atomo de lineas (nucleo, 3 orbitas y electrones) que estalla en lineas.
+- Crystal Raid: las amatistas dejan una estela morada.
+- Colores complementarios en los ataques de Prime, Chaos Prison y torres (cada ataque con su pareja: cian/naranja, amarillo/azul, verde/magenta, ambar/azul, carmesi/turquesa...) en vez de morado y blanco. Cinematicas sin tocar.
+  Probar: /dpb attack ugly_impact, corona_shotgun, ender_fission, cp/all_a, crystal_raid; pelear en Prime
+
+[DPB mod 1.0.32]
+- UGLY IMPACT: el dragon lanza las 2 espadas desde sus lados; cada una hace un arco por su lado y se cierran sobre el punto de impacto hasta chocar alli (cada vez mas rapidas). Dejan una estela de luz rosa.
+- La X del choque es ahora de lineas VFX y mucho mas grande (24 bloques por tajo): se abre en blanco, tajos finos paralelos, destellos en las puntas y chispas.
+- Onda expansiva cuadrada que explota: destello, cuadrados que se abren hasta el borde del area, muro cuadrado que sube y cae, columna de fuego, metralla y esquinas que estallan, con humo.
+  Probar: /dpb attack ugly_impact
 
 [DPB mod 1.0.31]
 - QTE propio dentro del mod: ya no hace falta qte_engine. Nuevo comando /dpbqte play <jugadores> <press|mash|hold|sequence|choice> <teclas> <ticks> <objetivo> <exito> <fallo> [freeze protect hard strict] y /dpbqte stop. El servidor decide el resultado; las funciones se ejecutan como el jugador y en su dimension. Teclas segun los controles del jugador (w a s d space shift mouse.left mouse.right); los clics que pide el QTE no pegan. Marcadores dke.qte (progreso 0-100) y dke.qtr (1 exito, 2 fallo).
 - Interfaz propia: titulo, teclas que se hunden al pulsarlas, secuencia en verde, relleno de hold, contador de mash, barra de tiempo que parpadea al final y resultado (verde que crece / rojo que tiembla) con sonidos.
 - ENDER BLADE usa el QTE nuevo con los mismos tiempos (clic 0,5 s; W 12 veces en 3 s, ahora quieto mientras dura). Borrada la espada de prueba vieja (qte/sword_*).
   Probar: /dpbqte play @s sequence w+a+s+d 80 0 dke:none dke:none ; /dpb attack ender_blade
-
-[DPB mod 1.0.30]
-- DEATHSTRIKE: 12 figuras nuevas simetricas sacadas del dibujo (pentagrama, estrella de 7, doble espiral, circulos tangentes, rombo, cuadrado con rayos, hexagono, rejilla, estrella de 8, rombos, triangulo y cruz con puntas de flecha); cada laser traza un trazo continuo y acaban a la vez. Sonido de laser nuevo e impacto nuevo (quemadura fundida, anillos y trozos del color del bloque), tambien en los laseres de GHASTMINE y de las torres. Forzar figura: /dpbhook deathstrike figure <0-11>.
-- Muerte: las 2 tomas de torres ya salen (cercanas e inclinadas); el agujero negro se forma en 1,3 s y suena el sonido nuevo, cada vez mas agudo y fuerte; sonidos propios (retumbe, ondas que vuelven, colapso, carga, explosion larga de 11 s, torres); al estallar vuelven a salir las ondas; destello blanco al golpe final para todos; el blanco final es uniforme y se va todo a la vez (sin circulo), tambien el bloom del cielo con shaders.
-- Final Roar: pilares en lavanda, rosa, violeta, ultravioleta y azules (sin blanco); la energia del suelo llega al borde de la isla, mas intensa y cambiando de color, y sigue en los pedazos que caen; las particulas absorbidas vienen del borde; aura en el centro; la vista se pone blanca al acercarse al dragon (se ve al final).
-- Grietas: mas grietas; algunas se llenan de sangre de dragon que salpica y suelta llamaradas que queman; cada meteorito sacude la camara mas fuerte.
-  Probar: /dpb skip roar, esperar las grietas y matar al dragon; /dpb attack deathstrike
-
-[DPB mod 1.0.29]
-- Muerte del dragon rehecha (20 s): la camara lo sigue, 2 planos a torres que revientan (las demas revientan despues), plano lejano acostado que se aleja con ondas que llegan al borde de la isla, plano cenital que gira alrededor del dragon y baja hasta su altura, se aleja frenando y las ondas se paran y vuelven hacia dentro.
-- Agujero negro (7 s): el dragon se desploma en un agujero negro gigante que crece: horizonte negro, anillo de fotones, disco de acrecion morado que gira, anillo de Einstein, chorros de plasma por los polos, rayos cada vez mas seguidos, materia en espiral y trozos de la isla tragados. Distorsion de pantalla con shader propio (sin Iris); con Iris y shaders, lente de geometria y el bloom del pack.
-- Explosion: el agujero se encoge y estalla; la camara se aleja a 1000 bloques mientras cientos de destellos, estelas y ondas consumen la isla y la luz la alcanza. Pantalla blanca con brillo (bloom con shaders) que se disuelve en 10 s, con Ascent sonando, el jugador a salvo en el suelo y la lluvia de experiencia.
-  Probar: /dpb skip roar y matar al dragon (con y sin Iris)
-
-[DPB mod 1.0.28]
-- Invocacion: sin sonidos de fuegos artificiales. La luz ya no sale de la punta de bedrock sino del hueco del portal: anillo de colores, ondas, cortinas de luz y lineas largas que suben con chispas. Los dragones de luz de los lados empiezan mas lejos del centro.
-- Alas: aparecen plegadas, se estiran en el climax y un solo aleteo fuerte (con temblor) las lanza arriba con el huevo, las llaves y el cofre.
-- GOLDEN SPEAR, FISSION/FURIOUS FISSION (prisma, anillo, cuenta atras, explosiones, onda y supernova) y el laser de TRU.E de la Chaos Prison ya no parecen particulas: son VFX de lineas (nuevo /dpbvfx lines). El laser de TRU.E alterna colores complementarios con helice y pulsos.
-- Chaos Prison: jaula, pilares de luz, laser de barrido y barrotes de la prision con parejas de colores complementarios que van cambiando (antes un solo color).
-- Saltar cinematicas: manteniendo clic izquierdo + derecho se saltan la invocacion, la intro de Chaos Prison, el monologo y su intro, la camara al empezar Chaos Prison y la muerte del dragon. Abajo a la derecha sale un raton con los dos botones pulsados y "SKIP" (la barra se llena al mantener).
-  Probar: /dpb attack golden_spear, ender_fission, furious_fission; /dpb summon y mantener los dos clics; matar al dragon y saltar la muerte
-
-[DPB mod 1.0.27]
-- Un solo archivo: sonidos, musica, modelos y texturas van dentro del jar (ya no hace falta DPB-resources.zip ni el paquete de recursos). Quitar "DPB Resources" de resourcepacks.
-- Muerte del dragon rehecha (15 s): la camara lo sigue, luego 4 planos rapidos a torres que revientan una a una, plano lejano acostado con ondas hacia el infinito y trozos de la isla volando, implosion en espiral con aura morada y ondas que vuelven, el cielo se resquebraja y una supernova morada lo llena todo de blanco; luego el jugador aparece a salvo en el suelo.
-- Final Roar: la luz del dragon son haces suaves que se ven con shaders (Iris), con nucleo que palpita, anillos que giran, arcos de energia y motas que caen hacia el.
-- Final Roar: grietas grandes desde el centro y pedazos del borde que se agrietan, tiemblan 3 s (tiempo para saltar) y caen enteros al vacio inclinandose y partiendose. Todo vuelve al morir el dragon.
-  Probar: /dpb skip roar y matar al dragon; /dpbhook island greatcrack y edgefall

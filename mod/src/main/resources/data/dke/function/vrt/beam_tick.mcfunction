@@ -1,3 +1,4 @@
+# DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Mientras dura el laser (t=41..160): flash en el centro de la figura 3 veces por segundo (cada 0,33 s: offsets 0,7,13 de cada segundo -> huecos de 7,6,7 ticks, media 6,67 = 0,33 s), reloj de totems, lineas crit hacia los dos lados (cada 2 ticks) y contacto -> explosion de creeper cargado.
 scoreboard players operation $ml dke.vrt = $t dke.vrt
 scoreboard players remove $ml dke.vrt 41
@@ -25,4 +26,4 @@ execute if score $me dke.vrt matches 0 as @e[type=minecraft:marker,tag=dke.vrt.f
 # v86: particulas que convergen al centro de la figura durante el laser
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run function dke:vrt/conv
 # DPB mod 1.0.16: 2a onda 1 s despues; ondas del mod (anillos paralelos al plano del ojo, con su inclinacion; dano 16, dpb.ai.dragon.PlaneWave) en vez de marcadores con particulas / ejecutor: marcador dke.vrt.fig / forzar: /function dke:force/virtue_h
-execute if score $t dke.vrt matches 61 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run dpbvfx planewave ~ ~ ~ ^ ^ ^1 ff4fd8 16
+execute if score $t dke.vrt matches 61 as @e[type=minecraft:marker,tag=dke.vrt.fig,tag=!dke.vrt.fx] at @s run dpbvfx planewave ~ ~ ~ ^ ^ ^1 3dff6e 16
