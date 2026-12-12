@@ -1,4 +1,3 @@
-advancement grant @a[predicate=dke:dragon_lair] only dke:root
 tag @s add dke.entity
 tag @s add dke.started
 scoreboard players set $$dke.global dke.alive 1

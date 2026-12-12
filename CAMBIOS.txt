@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.37 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.38 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.38]
+- Quitados los 13 encantamientos del DKE (Dragonbane, Wingspan, Dragonsight, Voidwalk, Pillaring...), sus 12 objetos de dragon (armadura Dragonhide, Dragonslayer Sword, Draconic Scepter, Dragonheart Anchor...), el botin del dragon y de cada variante, y los 27 logros del DKE. Se hara un botin propio con sus logros mas adelante; por ahora el dragon no suelta nada propio.
+- Los logros ocultos que usa DPB (raid, ojo, blazes, torres, camas) siguen igual. El totem de los evocadores de la raid tambien.
+  Probar: matar al dragon: no debe soltar objetos del DKE
 
 [DPB mod 1.0.37]
 - Limpieza: borradas funciones que nada llamaba (anillos vfx/ar_4, ar_12, ar_16, vfx/gr, el QTE viejo del hacha ebl/q_a_ok y una onda de TRU.E sin uso), modelos y texturas sin uso (laser, galaxy, ala intro_wing de 1,4 MB) y los sonidos tower_laser.
@@ -29,14 +34,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Eye spin dash: la rueda normal estalla al chocar con el jugador y vuelve a cargar contra el (se rompe al tercer choque); la furiosa hace una erupcion de fuego en el tercero; el empujon sale de la rueda. Sin particulas cuadradas ni vanilla; el magma del furioso suelta llamaradas VFX.
 - Llamaradas solares en el borde de fuego morado; llamaradas y gotas de las grietas redondas; Dragon Blood sin particulas vanilla; ojo del final de Set of Fools con aura VFX (aros, haces que absorbe y rayos).
   Probar: /dpb reset; /dpb skip wave hasta la 3 y la 5 y esperar el descanso; /dpbhook chest eye|feye|laser
-
-[DPB mod 1.0.33]
-- El dragon ya no hace las tandas de embestidas rapidas: solo queda el DODGE. La rabia de Prime (mucho dano seguido) va directa a la subida vertical y el SUPER DIVE.
-- Sin la estela de particulas vanilla del dragon (la de TRU.E, las end_rod y las del DIVE COMBO).
-- UGLY IMPACT sin particulas cuadradas: aviso de lineas pegado al relieve con anillo que se cierra y parpadeo blanco, aparicion y golpe con chispazos de lineas, explosion de lineas y la X del choque DIBUJADA a pincel (dos trazos a mano con cerdas, punta brillante y salpicaduras).
-- CORONA SHOTGUN sin particulas: corona de lineas que gira sobre el dragon (aro, 6 puntas y arcos electricos), tridentes con estela de luz, impacto electrico al clavarse, chispazos cuando son letales y se deshacen en lineas; cables oro y azul. OMNI-TRIDENT no cambia.
-- FISSION: la carga es una animacion del mod (nucleo que crece y tiembla, energia que cae al centro, orbitas, chispas y parpadeo final) y explota como una supernova (naranja y azul).
-- Chaos Prison: el disparo de cada segundo ya no es un ojo de ender: es un atomo de lineas (nucleo, 3 orbitas y electrones) que estalla en lineas.
-- Crystal Raid: las amatistas dejan una estela morada.
-- Colores complementarios en los ataques de Prime, Chaos Prison y torres (cada ataque con su pareja: cian/naranja, amarillo/azul, verde/magenta, ambar/azul, carmesi/turquesa...) en vez de morado y blanco. Cinematicas sin tocar.
-  Probar: /dpb attack ugly_impact, corona_shotgun, ender_fission, cp/all_a, crystal_raid; pelear en Prime

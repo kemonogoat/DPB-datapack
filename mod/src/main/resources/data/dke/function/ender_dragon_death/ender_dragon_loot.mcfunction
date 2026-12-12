@@ -1,7 +1,2 @@
-scoreboard players operation @s dke.type = $$dke.global dke.type
-scoreboard players operation @s dke.difficulty = $$dke.global dke.difficulty
-loot spawn ~ ~3 ~ loot dke:ender_dragon
-execute if score $$dke.global dke.ominous matches 1 run loot spawn ~ ~3 ~ loot dke:ender_dragon
-scoreboard players reset @s dke.type
-scoreboard players reset @s dke.difficulty
+# DPB mod 1.0.38: hueco para el botin personalizado del dragon (el del DKE se borro); por ahora no suelta nada / ejecutor: jugador mas cercano al morir el dragon / forzar: /function dke:ender_dragon_death/ender_dragon_loot
 scoreboard players reset $$dke.global dke.ominous

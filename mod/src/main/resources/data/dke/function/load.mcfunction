@@ -43,13 +43,14 @@ scoreboard objectives add dke.player_health health
 scoreboard objectives add dke.ability_1 dummy
 scoreboard objectives add dke.ability_2 dummy
 scoreboard objectives add dke.ability_3 dummy
-scoreboard objectives add dke.pickaxe_count dummy
-scoreboard objectives add dke.anchor_id dummy
+# DPB mod 1.0.38: marcadores de los objetos del DKE borrados (limpia mundos viejos) / ejecutor: carga / forzar: /reload
+scoreboard objectives remove dke.pickaxe_count
+scoreboard objectives remove dke.anchor_id
 scoreboard objectives add dke.x dummy
 scoreboard objectives add dke.y dummy
 scoreboard objectives add dke.z dummy
-scoreboard objectives add dke.w_stick used:warped_fungus_on_a_stick
-scoreboard objectives add dke.pickaxe minecraft.used:minecraft.diamond_pickaxe
+scoreboard objectives remove dke.w_stick
+scoreboard objectives remove dke.pickaxe
 scoreboard objectives add dke.compat dummy
 # Ultimate v138: encendido al entrar al End y modo reposo (dke:gate/tick)
 scoreboard objectives add dke.gate dummy
