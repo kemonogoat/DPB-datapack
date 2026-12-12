@@ -1925,24 +1925,6 @@
       }
     ]
   },
-  "tower_laser.charge": {
-    "category": "hostile",
-    "sounds": [
-      {
-        "name": "dke:sfx/attacks/tower_laser/charge_4_6s",
-        "attenuation_distance": 128
-      }
-    ]
-  },
-  "tower_laser.explosion": {
-    "category": "hostile",
-    "sounds": [
-      {
-        "name": "dke:sfx/attacks/tower_laser/explosion_1s",
-        "attenuation_distance": 128
-      }
-    ]
-  },
   "ui.impact": {
     "category": "hostile",
     "sounds": [

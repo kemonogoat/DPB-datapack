@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.36 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.37 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.37]
+- Limpieza: borradas funciones que nada llamaba (anillos vfx/ar_4, ar_12, ar_16, vfx/gr, el QTE viejo del hacha ebl/q_a_ok y una onda de TRU.E sin uso), modelos y texturas sin uso (laser, galaxy, ala intro_wing de 1,4 MB) y los sonidos tower_laser.
+- Arregladas 3 funciones que no cargaban: humo de los lanzadores y del portal de las torres, y la erupcion del tercer choque de la rueda furiosa (ahora si quema: /dpbhook ignite).
+  Probar: /dpb attack cp/all_t; /dpbhook chest feye y dejarse golpear 3 veces
 
 [DPB mod 1.0.36]
 - BILINEAR BOUNCING y TRILINEAR BOUNCING pasan de funciones a Java (se borran 1.763 funciones y unas 83.000 lineas): mismas bolas, rebotes, choques, dano, sonidos y duracion.
@@ -35,9 +40,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Crystal Raid: las amatistas dejan una estela morada.
 - Colores complementarios en los ataques de Prime, Chaos Prison y torres (cada ataque con su pareja: cian/naranja, amarillo/azul, verde/magenta, ambar/azul, carmesi/turquesa...) en vez de morado y blanco. Cinematicas sin tocar.
   Probar: /dpb attack ugly_impact, corona_shotgun, ender_fission, cp/all_a, crystal_raid; pelear en Prime
-
-[DPB mod 1.0.32]
-- UGLY IMPACT: el dragon lanza las 2 espadas desde sus lados; cada una hace un arco por su lado y se cierran sobre el punto de impacto hasta chocar alli (cada vez mas rapidas). Dejan una estela de luz rosa.
-- La X del choque es ahora de lineas VFX y mucho mas grande (24 bloques por tajo): se abre en blanco, tajos finos paralelos, destellos en las puntas y chispas.
-- Onda expansiva cuadrada que explota: destello, cuadrados que se abren hasta el borde del area, muro cuadrado que sube y cae, columna de fuego, metralla y esquinas que estallan, con humo.
-  Probar: /dpb attack ugly_impact

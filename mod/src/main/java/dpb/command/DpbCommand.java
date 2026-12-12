@@ -179,6 +179,13 @@ public final class DpbCommand {
                     FinalRoar.begin(dragon);
                     return 1;
                 }))
+                // DPB mod 1.0.37: /dpbhook ignite <ticks>: prende al ejecutor (sirve con jugadores, a diferencia de data merge) / ejecutor: la
+                // entidad / forzar: /execute as @p run dpbhook ignite 120
+                .then(Commands.literal("ignite").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 600)).executes(c -> {
+                    if (c.getSource().getEntity() == null) return 0;
+                    c.getSource().getEntity().igniteForTicks(IntegerArgumentType.getInteger(c, "ticks"));
+                    return 1;
+                })))
                 .then(Commands.literal("fire").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("ticks", IntegerArgumentType.integer(1, 200)).executes(c -> {
                             FireTrail.put(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "ticks"));
