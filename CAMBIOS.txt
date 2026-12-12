@@ -1,0 +1,34 @@
+Dragon Prime Battle - DPB mod 1.0.27 (1.21.1 NeoForge)
+LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.27]
+- Un solo archivo: sonidos, musica, modelos y texturas van dentro del jar (ya no hace falta DPB-resources.zip ni el paquete de recursos). Quitar "DPB Resources" de resourcepacks.
+- Muerte del dragon rehecha (15 s): la camara lo sigue, luego 4 planos rapidos a torres que revientan una a una, plano lejano acostado con ondas hacia el infinito y trozos de la isla volando, implosion en espiral con aura morada y ondas que vuelven, el cielo se resquebraja y una supernova morada lo llena todo de blanco; luego el jugador aparece a salvo en el suelo.
+- Final Roar: la luz del dragon son haces suaves que se ven con shaders (Iris), con nucleo que palpita, anillos que giran, arcos de energia y motas que caen hacia el.
+- Final Roar: grietas grandes desde el centro y pedazos del borde que se agrietan, tiemblan 3 s (tiempo para saltar) y caen enteros al vacio inclinandose y partiendose. Todo vuelve al morir el dragon.
+  Probar: /dpb skip roar y matar al dragon; /dpbhook island greatcrack y edgefall
+
+[DPB mod 1.0.26]
+- Skips: /dpb skip monologue, prime y roar dejan la isla yerma como tras la Chaos Prison (antes se quedaba el jardin o la raid). La isla guarda su estado ($state dke.isl).
+- Musica congelada: un tema lanzado y parado en el mismo tick se quedaba sonando para siempre; ahora se calla al arrancar. skip monologue ya no lanza el tema de la raid; skip roar ya no pone el tema de Prime encima del Final Roar.
+- /dpb skip towers: en Set of Fools salta la raid; en la Chaos Prison revienta los cristales de las torres (antes no hacia nada).
+- Grietas de la raid mas delgadas en su maximo (mismo largo).
+  Probar: /dpb skip raid, towers, chaos, monologue, prime, roar desde varias fases
+
+[DPB mod 1.0.25]
+- Optimizacion: en el cliente, los efectos de DPB solo corren en el End (y un momento despues de salir o de un /dpbvfx); fuera de ahi no se ejecuta nada del mod en cada fotograma.
+- Servidor: sin jugadores en el End se salta todo lo de la pelea; el tick de entidades sale enseguida si no es el dragon o un blaze. Probado en servidor dedicado: arranca sin cargar nada de cliente.
+- Codigo muerto quitado: 20 funciones sin uso (restos del eye dash viejo, ondas verticales, trims, etc.) y el tornado viejo (asientos y lanzamientos), que hacia 4 busquedas de entidades por tick.
+- Arreglado REAPER: rpr/ray no cargaba por una chispa mal convertida en 1.0.24.
+  Probar: entrar al End y pelear normal; /dpb attack reaper
+
+[DPB mod 1.0.24]
+- Todos los ataques pendientes sin particulas vanilla: ENDER BLADE, EVOLVED VORTEX, UGLY IMPACT, FISSION/FURIOUS FISSION, REAPER, RAIN AMETHYST, SHOCKTRAIN, METEOR BURST, SNIPER TOWER, HYPERCHARGE y GOLDEN SPEAR pasan a VFX del mod (mismos puntos, colores, tamanos y tiempos).
+- Nuevo /dpbvfx shape: una figura entera (grieta, anillo, circulo magico...) en un solo comando y paquete en vez de cientos de lineas (de 10.551 lineas de particulas a unas 2.300).
+  Probar: /dpb attack ender_blade, evolved_vortex, ugly_impact, ender_fission, furious_fission, reaper, rain_amethyst, shocktrain, meteor_burst, sniper_tower, hypercharge_blaze, golden_spear
+
+[DPB mod 1.0.23]
+- BLAST sin particulas vanilla: sello VFX en el suelo (triangulo, cuadrado, hexagono) que gira y se cierra siguiendo el relieve, esfera de carga en la boca del dragon, laser VFX y explosion con onda, chispas y humo.
+- FURIOUS BLAST: grietas moradas VFX que se ramifican, laten y se encogen; estela VFX de las minas.
+- SOUL DRILL y FURIOUS DRILL: todas sus particulas pasan a VFX del mod (nuevo /dpbvfx puff: mismo sitio, dispersion y cantidad que la particula).
+  Probar: /dpb attack blast, /dpb attack furious_blast, /dpb attack soul_drill, /dpb attack furious_drill

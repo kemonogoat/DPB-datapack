@@ -10,7 +10,7 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.network.chat.Component;
 
 /**
- * Puente con el scoreboard del datapack (objetivos dke.*). Lee y escribe sin crear objetivos que el datapack no tenga,
+ * Puente con el scoreboard de las funciones (objetivos dke.*). Lee y escribe sin crear objetivos que las funciones no tengan,
  * salvo {@link #set}, que crea el objetivo si falta (como hace load.mcfunction).
  */
 public final class Scores {

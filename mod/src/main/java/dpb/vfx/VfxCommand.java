@@ -14,6 +14,7 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -41,17 +42,25 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * /dpbvfx snowfall <entidades> <vida>         (3.1.0) nevada suave que cae debajo de la entidad
  * /dpbvfx firering <centro> <radio> <alto> <color> <vida>   (DPB 1.0) muro de llamas estiradas alrededor del centro (anillo de
  *     fuego de Set of Fools); mandarlo cada segundo con vida algo mayor lo mantiene encendido y al dejar de mandarlo se apaga
- * /dpbvfx spin <entidades> <disk|wheel|tornado|tornado_warn> <radio> <color> <vida>   (DPB 1.0) aro brillante que gira con la entidad, estelas y
+ * /dpbvfx spin <entidades> <disk|wheel|tornado|tornado_warn|eye|eyewheel> <radio> <color> <vida>   (DPB 1.0; 1.0.20: eye y eyewheel del eye dash) aro brillante que gira con la entidad, estelas y
  *     chispas; tornado = embudo de cintas que giran, escombros y polvo (radio = el de captura); tornado_warn = aviso en el suelo
  * /dpbvfx lightbeam <entidades> <color> <ancho> <abajo> <arriba> <vida>   (DPB 1.0) haz de luz que sigue a la entidad, sacude la camara cerca
  * /dpbvfx auraboost <dragon> <ticks>   (DPB 1.0) intensifica el aura del dragon un momento (picados fuertes)
  * /dpbvfx laser <entidad> <pos> <color> <ancho> <vida>   (DPB 1.0) laser desde la entidad; el final persigue el punto con retraso
  * /dpbvfx sigil <pos> <color> <radio> <vida>   (DPB 1.0) inscripcion pixelada en el suelo con resplandor (aparicion de los mobs de la raid)
+ * /dpbvfx raid shot <desde> <hasta> <color> | fall <desde> <hasta> <color> | hit <pos> <color> <tamano>   (1.0.12) aparicion de los
+ *     mobs de la raid: chispa que vuela a 8 bloques por tick, rayo que cae en 4 ticks e impacto en el suelo
  * /dpbvfx flash <pos> <color> <tamano> <vida>
  * /dpbvfx ring <pos> <color> <tamano> <vida>
  * /dpbvfx smoke <pos> <color> <tamano> <cantidad> <vida>
  * /dpbvfx sparks <pos> <color> <cantidad> <velocidad> <vida>
  * /dpbvfx burst <pos> <color> <tamano>                        explosion: destello + anillo + humo + chispas
+ * /dpbvfx puff <estilo> <pos> <dx> <dy> <dz> <velocidad> <cantidad> <tamano> <color>   (DPB mod 1.0.23) sustituto de "particle" con
+ *     sprites del mod, misma dispersion/velocidad/cantidad (cantidad 0 = una con direccion dx dy dz * velocidad). Estilos: glow (polvo),
+ *     spark, star, flame, soul, smoke, shard (trozos de bloque que caen), portal, flash, boom, sonic. color: RRGGBB o [r,g,b] (0..1).
+ * /dpbvfx shape <estilo> <tamano> <suelo 0|1|2> <color> <x,y,z[,dx,dy,dz,vel,n]>...   (DPB mod 1.0.24) figura entera de un golpe (lo
+ *     genera kit/tools/gen_shape.py desde las lineas "particle"): puntos relativos a la posicion de ejecucion; suelo 1/2 = la y del punto
+ *     se mide desde la superficie (como "positioned over motion_blocking" / "_no_leaves").
  * color: hex RRGGBB (con o sin #). vida y largo en ticks.
  */
 public final class VfxCommand {
@@ -234,6 +243,13 @@ public final class VfxCommand {
                         IntegerArgumentType.getInteger(c, "life"), IntegerArgumentType.getInteger(c, "count"), FloatArgumentType.getFloat(c, "speed")), false);
             })))))))
             .then(simple("flash", VfxPayload.FLASH))
+            // 1.0.12: aparicion de los mobs de la raid (RaidFx)
+            .then(Commands.literal("raid")
+                .then(raidLine("shot", 0)).then(raidLine("fall", 1))
+                .then(Commands.literal("hit").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    return send(c, p, new VfxPayload(VfxPayload.RAIDFX, 0, p.x, p.y, p.z, p.x, p.y, p.z, col(c), FloatArgumentType.getFloat(c, "size"), 0, 2, 0), false);
+                }))))))
             .then(simple("ring", VfxPayload.RING))
             .then(simple("sigil", VfxPayload.SIGIL))
             .then(Commands.literal("smoke").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("count").then(i("life").executes(c -> {
@@ -275,11 +291,30 @@ public final class VfxCommand {
             .then(Commands.literal("spin").then(Commands.argument("targets", EntityArgument.entities()).then(Commands.argument("mode", StringArgumentType.word())
                 .then(f("radius").then(color().then(i("life").executes(c -> {
                     String ms = StringArgumentType.getString(c, "mode");
-                    int mode = switch (ms) { case "wheel" -> 1; case "tornado" -> 2; case "tornado_warn" -> 3; default -> 0; };
+                    int mode = switch (ms) { case "wheel" -> 1; case "tornado" -> 2; case "tornado_warn" -> 3; case "eye" -> SpinTracker.EYE; case "eyewheel" -> SpinTracker.EYEWHEEL; default -> 0; };   // 1.0.20: eye, eyewheel
                     for (Entity t : EntityArgument.getEntities(c, "targets"))
                         SpinTracker.put(t, mode, FloatArgumentType.getFloat(c, "radius"), col(c), IntegerArgumentType.getInteger(c, "life"));
                     return 1;
                 })))))))
+            // DPB mod 1.0.16: /dpbvfx fx <efecto> <desde> <hasta> <color> <tamano> <vida> (efectos: dpb.vfx.Fx; los que siguen a una entidad usan el ejecutor)
+            .then(Commands.literal("fx").then(Commands.argument("name", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Fx.NAMES.keySet(), b))
+                .then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").executes(c -> {
+                    Integer kind = Fx.NAMES.get(StringArgumentType.getString(c, "name"));
+                    Entity src = c.getSource().getEntity();
+                    if (kind == null || Fx.follows(kind) && src == null) return 0;
+                    Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+                    if (kind == Fx.WAVE || kind == Fx.SONIC || kind == Fx.PRISON) b = b.subtract(a);   // direccion
+                    if (kind == Fx.FLAME) b = Vec3.ZERO;
+                    return send(c, a, Fx.payload(kind, Fx.follows(kind) ? src.getId() : 0, a, b, col(c), FloatArgumentType.getFloat(c, "size"),
+                            IntegerArgumentType.getInteger(c, "life")), false);
+                }))))))))
+            // DPB mod 1.0.16: /dpbvfx planewave <centro> <hacia> <color> <dano>: onda de VIRTUE en el plano perpendicular a centro->hacia, con dano (dpb.ai.dragon.PlaneWave)
+            .then(Commands.literal("planewave").then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().then(f("damage").executes(c -> {
+                Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to").subtract(a);
+                dpb.ai.dragon.PlaneWave.start(a, b, FloatArgumentType.getFloat(c, "damage"));
+                return send(c, a, Fx.payload(Fx.WAVE, 0, a, b, col(c), 1f, dpb.ai.dragon.PlaneWave.LIFE), false);
+            }))))))
             // destello del aura del dragon (picados fuertes)
             .then(Commands.literal("auraboost").then(Commands.argument("targets", EntityArgument.entities()).then(i("ticks").executes(c -> {
                 int n = 0;
@@ -356,7 +391,7 @@ public final class VfxCommand {
             })))))
             // 1.0.2b: onda expansiva: anillos concentricos hasta "radius" (ground ya no se usa)
             // DPB mod 1.0.2h: /dpbvfx divewave <pos> <color> <radio> <vida>: onda de impacto de los dives (pixel art por el suelo con
-            // cola de colores + anillo vertical que sube); solo visual: el dano y el empuje siguen en el datapack
+            // cola de colores + anillo vertical que sube); solo visual: el dano y el empuje siguen en las funciones
             // DPB mod 1.0.4: [damage] opcional: la onda grande lleva el dano por toda la isla (dpb.ai.dragon.DiveWave; se esquiva saltando)
             .then(Commands.literal("divewave").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("radius").then(i("life").executes(c -> diveWave(c, 0))
                 .then(f("damage").executes(c -> diveWave(c, FloatArgumentType.getFloat(c, "damage")))))))))
@@ -406,6 +441,25 @@ public final class VfxCommand {
                             FloatArgumentType.getFloat(c, "spin"), 0, 0, col(c), FloatArgumentType.getFloat(c, "half"), IntegerArgumentType.getInteger(c, "life"), 0, 0));
                     return 1;
                 }))))))))
+            // DPB mod 1.0.23: /dpbvfx puff (ver cabecera): sustituye a las particulas vanilla de los ataques
+            .then(Commands.literal("puff").then(Commands.argument("style", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PUFFS, b))
+                .then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("dx", FloatArgumentType.floatArg(-64, 64))
+                .then(Commands.argument("dy", FloatArgumentType.floatArg(-64, 64)).then(Commands.argument("dz", FloatArgumentType.floatArg(-64, 64))
+                .then(f("speed").then(i("count").then(f("size").then(Commands.argument("color", StringArgumentType.greedyString()).executes(c -> {
+                    int st = PUFFS.indexOf(StringArgumentType.getString(c, "style"));
+                    if (st < 0) return 0;
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    return send(c, p, new VfxPayload(VfxPayload.PUFF, 0, p.x, p.y, p.z, FloatArgumentType.getFloat(c, "dx"), FloatArgumentType.getFloat(c, "dy"),
+                            FloatArgumentType.getFloat(c, "dz"), puffColor(StringArgumentType.getString(c, "color")), FloatArgumentType.getFloat(c, "size"),
+                            IntegerArgumentType.getInteger(c, "count"), st, FloatArgumentType.getFloat(c, "speed")), false);
+                })))))))))))
+            // DPB mod 1.0.24: /dpbvfx shape (ver cabecera): figura de puntos de un ataque en un solo paquete. Ejecutor: el del ataque.
+            // Forzar: /dpbvfx shape glow 1 1 FF00FF 0,0.2,0 1,0.2,0 2,0.2,0
+            .then(Commands.literal("shape").then(Commands.argument("style", StringArgumentType.word())
+                .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(PUFFS, b))
+                .then(Commands.argument("size", FloatArgumentType.floatArg(0, 64)).then(Commands.argument("ground", IntegerArgumentType.integer(0, 2))
+                .then(Commands.argument("rest", StringArgumentType.greedyString()).executes(VfxCommand::shape))))))
             .then(Commands.literal("burst").then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").executes(c -> {
                 Vec3 p = Vec3Argument.getVec3(c, "pos");
                 return send(c, p, new VfxPayload(VfxPayload.BURST, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"), 0, 0, 0), false);
@@ -418,6 +472,59 @@ public final class VfxCommand {
             return send(c, p, new VfxPayload(kind, 0, p.x, p.y, p.z, 0, 0, 0, col(c), FloatArgumentType.getFloat(c, "size"),
                     IntegerArgumentType.getInteger(c, "life"), 0, 0), false);
         })))));
+    }
+
+    /** DPB mod 1.0.23: estilos de /dpbvfx puff (el indice va en VfxPayload.count; los dibuja vfx.client.AttackFx.puff). */
+    public static final java.util.List<String> PUFFS = java.util.List.of("glow", "spark", "star", "flame", "soul", "smoke", "shard", "portal", "flash", "boom", "sonic");
+
+    /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
+     *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */
+    private static int shape(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        int st = PUFFS.indexOf(StringArgumentType.getString(c, "style"));
+        if (st < 0) return 0;
+        String[] tok = StringArgumentType.getString(c, "rest").trim().split("\\s+");
+        int col = puffColor(tok[0]), g = IntegerArgumentType.getInteger(c, "ground");
+        Vec3 o = c.getSource().getPosition();
+        ServerLevel l = c.getSource().getLevel();
+        if (c.getSource().getEntity() != null) l = (ServerLevel) c.getSource().getEntity().level();
+        net.minecraft.world.level.levelgen.Heightmap.Types hm = g == 2 ? net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES
+                : net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING;
+        int n = Math.min(4096, tok.length - 1);
+        float[] d = new float[n * 8];
+        try {
+            for (int i = 0; i < n; i++) {
+                String[] v = tok[i + 1].split(",");
+                double x = o.x + Double.parseDouble(v[0]), y = Double.parseDouble(v[1]), z = o.z + Double.parseDouble(v[2]);
+                y += g == 0 ? o.y : l.getHeight(hm, Mth.floor(x), Mth.floor(z));
+                int k = i * 8;
+                d[k] = (float) x; d[k + 1] = (float) y; d[k + 2] = (float) z; d[k + 7] = 1;
+                if (v.length >= 8) for (int j = 3; j < 8; j++) d[k + j] = Float.parseFloat(v[j]);
+            }
+        } catch (RuntimeException e) {
+            throw BAD_COLOR.create();
+        }
+        ShapePayload p = new ShapePayload(st, col, FloatArgumentType.getFloat(c, "size"), d);
+        if (l.dimension() == net.minecraft.world.level.Level.END) PacketDistributor.sendToPlayersInDimension(l, p);
+        else PacketDistributor.sendToPlayersNear(l, null, o.x, o.y, o.z, 256, p);
+        return 1;
+    }
+
+    /** DPB mod 1.0.23: color de puff: RRGGBB o [r,g,b] con valores 0..1 (como el dust vanilla). */
+    private static int puffColor(String s) throws CommandSyntaxException {
+        s = s.trim();
+        try {
+            if (s.startsWith("[")) {
+                String[] v = s.substring(1, s.length() - 1).split(",");
+                int r = (int) (Mth.clamp(Float.parseFloat(v[0].trim()), 0, 1) * 255), g = (int) (Mth.clamp(Float.parseFloat(v[1].trim()), 0, 1) * 255),
+                        b = (int) (Mth.clamp(Float.parseFloat(v[2].trim()), 0, 1) * 255);
+                return r << 16 | g << 8 | b;
+            }
+            if (s.startsWith("#")) s = s.substring(1);
+            if (s.length() != 6) throw BAD_COLOR.create();
+            return Integer.parseInt(s, 16);
+        } catch (RuntimeException e) {
+            throw BAD_COLOR.create();
+        }
     }
 
     private static int col(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
@@ -452,6 +559,14 @@ public final class VfxCommand {
         return n;
     }
 
+    /** 1.0.12: /dpbvfx raid shot|fall <desde> <hasta> <color>. */
+    private static com.mojang.brigadier.builder.LiteralArgumentBuilder<CommandSourceStack> raidLine(String name, int kind) {
+        return Commands.literal(name).then(Commands.argument("from", Vec3Argument.vec3(false)).then(Commands.argument("to", Vec3Argument.vec3(false)).then(color().executes(c -> {
+            Vec3 a = Vec3Argument.getVec3(c, "from"), b = Vec3Argument.getVec3(c, "to");
+            return send(c, a, new VfxPayload(VfxPayload.RAIDFX, 0, a.x, a.y, a.z, b.x, b.y, b.z, col(c), 1, 0, kind, 0), false);
+        }))));
+    }
+
     private static int sendTo(Entity t, VfxPayload p) {
         PacketDistributor.sendToPlayersInDimension((ServerLevel) t.level(), p);
         return 1;
@@ -479,7 +594,10 @@ public final class VfxCommand {
 
     /** 1.0.6: DEATHSTRIKE: linea / marca de suelo / laser (estilo en tex). */
     private static int dsLine(CommandContext<CommandSourceStack> c, Vec3 a, Vec3 b) {
-        return send(c, a, new VfxPayload(VfxPayload.DSLINE, 0, a.x, a.y, a.z, b.x, b.y, b.z, 0, FloatArgumentType.getFloat(c, "width"),
+        // 1.0.16: laser de un ghast mina: va ligado a el para que el cliente lo interpole al girar
+        int ent = c.getSource().getEntity() instanceof net.minecraft.world.entity.Entity en
+                && (en instanceof net.minecraft.world.entity.monster.Ghast || en instanceof net.minecraft.world.entity.Marker) ? en.getId() : 0;   // 1.0.17: + el marcador del laser de barrido
+        return send(c, a, new VfxPayload(VfxPayload.DSLINE, ent, a.x, a.y, a.z, b.x, b.y, b.z, 0, FloatArgumentType.getFloat(c, "width"),
                 IntegerArgumentType.getInteger(c, "life"), 0, 0f, 0f, StringArgumentType.getString(c, "style")), true);
     }
 

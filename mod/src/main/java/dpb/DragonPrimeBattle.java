@@ -34,14 +34,14 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 /**
  * DRAGON PRIME BATTLE: un solo mod con toda la pelea del Ender Dragon.
  * <pre>
- *  dpb.core      constantes y puente con el scoreboard del datapack
- *  dpb.command   /dpb (pruebas) y /dpbhook (interno, para el datapack)
+ *  dpb.core      constantes y puente con el scoreboard de las funciones
+ *  dpb.command   /dpb (pruebas) y /dpbhook (interno, para las funciones)
  *  dpb.ai        IA de vuelo: dragon (DragonBrain) y jefes blaze (BlazeFlight, /dpbai)
  *  dpb.vfx       efectos visuales propios (/dpbvfx, render en el cliente)
  *  dpb.island    pilares, portal central, llegada al End, la isla jardin y su proteccion
- *  dpb.block     lava morada de las grietas
+ *  dpb.block     Dragon Blood (fluido de las grietas) y su cubo
  *  dpb.mixin     enganches con el codigo de vanilla
- *  data/dke...   el datapack (Set of Fools, Chaos Prison, Prime, musica, monologos, raid, barras): va dentro del .jar
+ *  data/dke...   las funciones (Set of Fools, Chaos Prison, Prime, musica, monologos, raid, barras): va dentro del .jar
  * </pre>
  */
 @Mod(Dpb.MODID)
@@ -54,6 +54,7 @@ public final class DragonPrimeBattle {
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onDeath);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onLeave);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onJoin);
+        NeoForge.EVENT_BUS.addListener(dpb.island.RaidChest::onJoin);   // 1.0.13
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onServerTick);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onNaturalSpawn);
         NeoForge.EVENT_BUS.addListener(DragonPrimeBattle::onEffect);
@@ -61,8 +62,12 @@ public final class DragonPrimeBattle {
         dpb.block.DpbFluids.TYPES.register(modBus);   // 1.0.2g: lava morada como fluido
         dpb.block.DpbFluids.FLUIDS.register(modBus);
         dpb.block.DpbBlocks.BLOCKS.register(modBus);
+        dpb.block.DpbBlocks.ITEMS.register(modBus);   // 1.0.15: cubo de Dragon Blood
+        modBus.addListener(dpb.block.DpbBlocks::creative);
+        modBus.addListener(dpb.block.DpbFluids::setup);
         ArenaGuard.register();
-        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientVfx.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
+        if (FMLEnvironment.dist.isClient()) { dpb.vfx.client.ClientHub.init(); dpb.vfx.client.ClientVfx.init();   // DPB mod 1.0.25: ClientHub = repartidor unico de eventos de cliente
+            dpb.vfx.client.MusicLoops.init(); dpb.vfx.client.EndAtmosphere.init(); dpb.vfx.client.GardenMusic.init(); dpb.vfx.client.DragonSkins.init(modBus); dpb.vfx.client.Cinema.init(); dpb.vfx.client.Intro.init(); dpb.vfx.client.DeathCine.init(); dpb.vfx.client.Debris.init(); dpb.vfx.client.IsleFall.init(); dpb.vfx.client.ClientFluids.init(modBus); dpb.vfx.client.LavaGlow.init(); }
     }
 
     // ============================================================================================ comandos y red
@@ -73,15 +78,26 @@ public final class DragonPrimeBattle {
         VfxCommand.register(e.getDispatcher());
     }
 
+    // DPB mod 1.0.25: paquetes de VFX (solo al cliente); cada uno despierta el repartidor ClientHub / ejecutor: carga del mod / forzar: /dpbvfx
     private static void onPayloads(RegisterPayloadHandlersEvent e) {
         e.registrar("1").optional().playToClient(VfxPayload.TYPE, VfxPayload.CODEC,
-                (p, ctx) -> ctx.enqueueWork(() -> dpb.vfx.client.ClientVfx.handle(p)));
+                (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.handle(p); }))
+                .playToClient(dpb.vfx.DebrisPayload.TYPE, dpb.vfx.DebrisPayload.CODEC,   // 1.0.18: trozos de bloque
+                        (p, c) -> c.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.debris(p); }))
+                .playToClient(dpb.vfx.IsleFallPayload.TYPE, dpb.vfx.IsleFallPayload.CODEC,   // DPB mod 1.0.27: bordes de la isla que caen
+                        (p, c) -> c.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.isleFall(p); }))
+                .playToClient(dpb.vfx.ShapePayload.TYPE, dpb.vfx.ShapePayload.CODEC,   // DPB mod 1.0.24: figuras de VFX (/dpbvfx shape)
+                        (p, c) -> c.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.shape(p); }))
+                .playToClient(dpb.vfx.RoutePayload.TYPE, dpb.vfx.RoutePayload.CODEC,   // 1.0.17: rutas del DEATHSTRIKE
+                        (p, ctx) -> ctx.enqueueWork(() -> { dpb.vfx.client.ClientHub.ping(); dpb.vfx.client.ClientVfx.route(p); }));
     }
 
     // ============================================================================================ IA
 
+    // DPB mod 1.0.25: IA del dragon y de Chimera Blaze; sale enseguida con cualquier otra entidad / ejecutor: servidor, cada entidad / forzar: /dpb summon
     private static void onEntityTick(EntityTickEvent.Post e) {
         Entity ent = e.getEntity();
+        if (!(ent instanceof EnderDragon) && !(ent instanceof Blaze)) return;   // DPB mod 1.0.25: primero el tipo (corre por cada entidad de todos los mundos)
         if (ent.level().isClientSide() || !ent.isAlive()) return;
         if (ent instanceof Blaze b && b.getTags().contains(BlazeFlight.TAG_BOSS)) BlazeFlight.tick(b);
         else if (ent instanceof EnderDragon d) {
@@ -106,10 +122,17 @@ public final class DragonPrimeBattle {
                 && e.getSource().getEntity().getTags().contains("dke.rbw")) e.setAmount(e.getAmount() * 0.5f);
     }
 
-    /** Al aparecer: item_display del datapack con interpolacion; creepers de efecto (Fuse 0, el creeper mutante de la gravedad) invisibles. */
+    /** Al aparecer: item_display de las funciones con interpolacion; creepers de efecto (Fuse 0, el creeper mutante de la gravedad) invisibles. */
     private static void onJoin(net.neoforged.neoforge.event.entity.EntityJoinLevelEvent e) {
         if (e.getLevel().isClientSide()) return;
-        // item_display del datapack (reliquias, perlas, rocas, proyectiles...): se mueven con tp cada tick; sin interpolacion
+        // 1.0.16: las cargas que escupe el dragon son atomos (Fx.ATOM): las suyas de vanilla y las igneas de Chaos Prison (dke.atom)
+        if (e.getLevel().dimension() == Level.END && e.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractHurtingProjectile pr
+                && (pr instanceof net.minecraft.world.entity.projectile.DragonFireball || pr.getTags().contains("dke.atom"))) {
+            dpb.vfx.Fx.send((ServerLevel) e.getLevel(), dpb.vfx.Fx.ATOM, pr, pr.position(), net.minecraft.world.phys.Vec3.ZERO, 0xB04CFF,
+                    pr instanceof net.minecraft.world.entity.projectile.DragonFireball ? 2.2f : 1.5f, 400);
+            return;
+        }
+        // item_display de las funciones (reliquias, perlas, rocas, proyectiles...): se mueven con tp cada tick; sin interpolacion
         // el cliente los ve a saltos y desfasados. 1 tick de interpolacion los deja suaves y en su sitio.
         if (e.getEntity() instanceof net.minecraft.world.entity.Display.ItemDisplay disp && e.getLevel().dimension() == Level.END
                 && disp.getTags().stream().anyMatch(t -> t.startsWith("dke") || t.startsWith("tl_") || t.startsWith("bl_"))
@@ -173,6 +196,7 @@ public final class DragonPrimeBattle {
         Dpb.LOG.info("[DPB] isla del End pregenerada al arrancar");
     }
 
+    // DPB mod 1.0.25: tick del servidor de DPB; lo de la pelea solo corre con jugadores en el End / ejecutor: servidor / forzar: entrar al End
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
         ServerLevel end = server.getLevel(Level.END);
@@ -181,19 +205,25 @@ public final class DragonPrimeBattle {
         Garden.tick(end);
         FireTrail.tick(end);
         dpb.island.TowerBloom.tick(end);
-        dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.SpinTracker.tick();
+        dpb.island.TempBlocks.tick(end);   // 1.0.6: magma/lava temporal de ruedas y discos
+        // DPB mod 1.0.25: sin jugadores en el End no hay pelea ni nadie que vea los efectos: se salta el resto
+        if (end.players().isEmpty()) { GARDEN_MUSIC.clear(); return; }
+        dpb.island.CrackFlares.tick(end);   // 1.0.15: llamaradas de las grietas
+        dpb.island.CrackFloor.tick(end);    // 1.0.22: suelo invisible de las grietas para los mobs de la raid
+        dpb.ai.dragon.ChaosRays.tick(end);
         dpb.vfx.DragonAura.tick(end);
         dpb.vfx.DeathBroadcast.tick(end);   // 1.0.2h
         dpb.ai.dragon.FinalRoar.pushTick(end);   // 1.0.2i
+        dpb.ai.dragon.PlaneWave.tick(end);   // 1.0.16: ondas de VIRTUE
         dpb.ai.dragon.DiveWave.tick(end);   // 1.0.4: dano de la onda de los dives
-        dpb.island.TempBlocks.tick(end);   // 1.0.6: magma/lava temporal de ruedas y discos
+        dpb.island.RaidChest.tick(end);   // 1.0.13: cofre de ender de la raid
         if (server.getTickCount() % 20 == 0) ArenaGuard.tick(end);
         if (server.getTickCount() % 20 == 0) dpb.island.ProjectileSweep.tick(end);   // 1.0.2h
         if (server.getTickCount() % 10 == 0) gardenMusic(server, end);
     }
 
-    /** Jugadores del End que estan oyendo ascent (el datapack pone $amb dke.compat = 1 en el jardin tranquilo). */
+    /** Jugadores del End que estan oyendo ascent (las funciones ponen $amb dke.compat = 1 en el jardin tranquilo). */
     private static final java.util.Set<java.util.UUID> GARDEN_MUSIC = new java.util.HashSet<>();
 
     private static void gardenMusic(MinecraftServer server, ServerLevel end) {

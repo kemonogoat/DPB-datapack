@@ -20,8 +20,11 @@
     "client.CameraAccess",
     "client.CameraSetupMixin",
     "client.DragonRendererMixin",
+    "client.EntityRenderDispatcherMixin",
+    "client.HurtingProjectileMixin",
     "client.LoopMusicMixin",
     "client.SoundChannelsMixin",
+    "client.StopMusicMixin",
     "client.WaterColorMixin"
   ],
   "injectors": { "defaultRequire": 1 }

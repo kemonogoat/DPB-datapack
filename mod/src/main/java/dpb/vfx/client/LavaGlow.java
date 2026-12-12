@@ -32,16 +32,16 @@ public final class LavaGlow {
     private LavaGlow() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(LavaGlow::onTick);
-        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });
+        ClientHub.tick(LavaGlow::onTick);
+        ClientHub.render((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });
     }
 
-    private static boolean lava(Level l, BlockPos p) { return l.getBlockState(p).is(DpbBlocks.PURPLE_LAVA.get()); }
+    private static boolean lava(Level l, BlockPos p) { return l.getBlockState(p).is(DpbBlocks.DRAGON_BLOOD.get()); }
 
     /** 1.0.2i: el brillo solo va donde la lava toca un bloque solido de verdad (no en caidas al aire). */
     private static boolean wall(Level l, BlockPos p) {
         var st = l.getBlockState(p);
-        return !st.isAir() && !st.is(DpbBlocks.PURPLE_LAVA.get()) && st.isCollisionShapeFullBlock(l, p);
+        return !st.isAir() && !st.is(DpbBlocks.DRAGON_BLOOD.get()) && st.isCollisionShapeFullBlock(l, p);
     }
 
     /** 1.0.2h: cada 20 ticks recoge los bordes de la lava morada cerca del jugador (solo en el End). */
@@ -50,7 +50,7 @@ public final class LavaGlow {
         if (mc.level == null || mc.player == null || mc.level.dimension() != Level.END) { EDGES.clear(); return; }
         if (++clock % 20 != 0) return;
         EDGES.clear();
-        Block lb = DpbBlocks.PURPLE_LAVA.get();
+        Block lb = DpbBlocks.DRAGON_BLOOD.get();
         int pcx = mc.player.chunkPosition().x, pcz = mc.player.chunkPosition().z;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(), q = new BlockPos.MutableBlockPos();
         for (int cx = pcx - R; cx <= pcx + R; cx++) for (int cz = pcz - R; cz <= pcz + R; cz++) {
@@ -65,7 +65,7 @@ public final class LavaGlow {
                     if (!sec.getBlockState(x, y, z).is(lb)) continue;
                     int wx = (cx << 4) + x, wy = by + y, wz = (cz << 4) + z;
                     if (lava(mc.level, q.set(wx, wy + 1, wz))) continue;   // solo la superficie
-                    float sy = wy + 0.88f;
+                    float sy = wy + sec.getBlockState(x, y, z).getFluidState().getOwnHeight() - 0.008f;   // 1.0.15: a la altura real de la corriente
                     if (wall(mc.level, p.set(wx - 1, wy, wz))) EDGES.add(new float[]{wx, wz, wx, wz + 1, sy, 1, 0});
                     if (wall(mc.level, p.set(wx + 1, wy, wz))) EDGES.add(new float[]{wx + 1, wz, wx + 1, wz + 1, sy, -1, 0});
                     if (wall(mc.level, p.set(wx, wy, wz - 1))) EDGES.add(new float[]{wx, wz, wx + 1, wz, sy, 0, 1});

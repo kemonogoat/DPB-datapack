@@ -1,0 +1,4 @@
+# DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+# Ultimate v128: fotograma 4/20 de la onda rosa (radio 2.0). Ejecutor: marcador dke.ui.wave (ui/wave). Forzar: /function dke:force/ugly_impact
+dpbvfx shape glow 1.8 0 [1.0,0.55,0.85] 2.0,3.9,0.0 1.92,3.9,0.56 1.68,3.9,1.08 1.31,3.9,1.51 0.83,3.9,1.82 0.28,3.9,1.98 -0.28,3.9,1.98 -0.83,3.9,1.82 -1.31,3.9,1.51 -1.68,3.9,1.08 -1.92,3.9,0.56 -2.0,3.9,0.0 -1.92,3.9,-0.56 -1.68,3.9,-1.08 -1.31,3.9,-1.51 -0.83,3.9,-1.82 -0.28,3.9,-1.98 0.28,3.9,-1.98 0.83,3.9,-1.82 1.31,3.9,-1.51 1.68,3.9,-1.08 1.92,3.9,-0.56
+dpbvfx shape glow 1.44 0 [1.0,0.8,0.94] 2.0,0.2,0.0 1.68,0.2,1.08 0.83,0.2,1.82 -0.28,0.2,1.98 -1.31,0.2,1.51 -1.92,0.2,0.56 -1.92,0.2,-0.56 -1.31,0.2,-1.51 -0.28,0.2,-1.98 0.83,0.2,-1.82 1.68,0.2,-1.08

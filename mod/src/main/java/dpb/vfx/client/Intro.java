@@ -20,8 +20,8 @@ import org.joml.Vector3f;
  *   letras que giran despacio en sentidos contrarios, estrella interior que se transmuta (pentagrama, hexagrama,
  *   heptagrama, octagrama), 3 circulos menores que orbitan y aparecen/crecen/se encogen con simbolos que cambian, y
  *   circulos pequenos por fuera con su propio ciclo. Nada palpita: solo gira, crece y se encoge;
- * - alas de dragon de lineas de luz (huesos, dedos, membrana festoneada, garras; sin cuerpo) que salen cuando el circulo
- *   se cierra, aletean lento y suben dejando estelas en las puntas, con un cilindro de luz;
+ * - alas (1.0.9: de plumas, las dibuja IntroFx) que salen cuando el circulo se cierra y suben dejando estelas en las
+ *   puntas, con un cilindro de luz; los dragones del inicio, la luz del huevo y las esferas tambien estan en IntroFx;
  * - onda de la explosion: anillos concentricos hasta el horizonte con ondas de eco detras.
  */
 public final class Intro {
@@ -31,19 +31,22 @@ public final class Intro {
     private static float eyeSize;
     private static boolean eyeOn, eyeSeen;
     private static Vec3 eyePos;
-    private static int wingEnt = -1, wingLife, wingAge;
-    private static float wingScale;
-    private static boolean wingOn, wingSeen;
+    private static int wingEnt = -1;
+    static int wingLife, wingAge;
+    static float wingScale;
+    static boolean wingOn;
+    private static boolean wingSeen;
     /** 1.0.2g: sigilo de la intro de Chaos Prison (figure "prison"): plano fijo de frente al jugador al empezar. */
     private static boolean prOn;
     private static Vec3 prPos;
     private static Vector3f prL, prU = new Vector3f(0, 1, 0);
     private static float prR;
     private static int prAge, prLife;
-    private static Vec3 wingPos;
+    static Vec3 wingPos;
     private static Vec3 shPos;
     private static float shR;
     private static int shAge, shLife;
+    private static boolean shIntro;                                   // 1.0.9: la onda de la invocacion lleva tambien cian y amarillo
     // 1.0.2e: estelas de las puntas al subir, cilindro de luz y fogonazo
     private static final java.util.List<Vec3> TRAIL_A = new java.util.ArrayList<>(), TRAIL_B = new java.util.ArrayList<>();
     private static int trailAge = -1;                                  // ticks desde que acabaron las alas (-1 = vivas)
@@ -55,9 +58,17 @@ public final class Intro {
     private static final int LINE = 0xEEDCFF, LINE_GLOW = 0xA040FF, TEXT = 0xF2E4FF;
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(Intro::onTick);
-        NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
-        NeoForge.EVENT_BUS.addListener(Intro::onGui);
+        ClientHub.tick(Intro::onTick);
+        ClientHub.render((RenderLevelStageEvent e) -> { onRender(e); VfxBuffers.flush(); });   // 1.0.2h: buffer propio
+        ClientHub.gui(Intro::onGui);
+        IntroFx.init();
+        GlassCeiling.init();
+        RaidFx.init();
+        BattleFx.init();   // 1.0.15
+        ChestFairy.init();
+        ChestFx.init();    // 1.0.20
+        AttackFx.init();   // DPB mod 1.0.23
+        ShockFall.init();
     }
 
     /** "at" = posicion de la entidad al mandar el paquete (en el cliente puede no existir aun). */
@@ -65,9 +76,13 @@ public final class Intro {
         eyeEnt = ent; eyePos = at; eyeSize = size; eyeLife = Math.max(1, life); eyeAge = 0; eyeOn = life > 0; eyeSeen = false;
     }
 
-    /** /dpbvfx figure: "wing" = alas de luz ("scale" = tamano, "life" ticks); otros nombres ya no se usan. */
+    /** /dpbvfx figure: "wing" = alas ("scale" = tamano, "life" ticks); 1.0.9: "dragons" = 2 dragones del inicio, "eggfx" = luz bajo el huevo y esferas; 1.0.10: "ceiling" = techo de cristal de radio "scale"; 1.0.11: "rays" = rayos de luz del suelo en un radio "scale". */
     static void figure(int ent, Vec3 at, String name, float scale, boolean fill, int life) {
         if ("prison".equals(name)) { prison(at, scale, life); return; }
+        if ("dragons".equals(name)) { IntroFx.dragons(at, life); return; }
+        if ("eggfx".equals(name)) { IntroFx.egg(ent, at, life); return; }
+        if ("rays".equals(name)) { IntroFx.rays(at, scale, life); return; }
+        if ("ceiling".equals(name)) { GlassCeiling.start(at, scale, life); return; }
         if (!"wing".equals(name)) return;
         wingEnt = ent; wingPos = at; wingScale = scale; wingLife = Math.max(1, life); wingAge = 0; wingOn = life > 0; wingSeen = false;
         TRAIL_A.clear(); TRAIL_B.clear(); trailAge = -1; pillar = null; pillarOut = -1;
@@ -85,10 +100,13 @@ public final class Intro {
 
     static void shock(Vec3 at, float radius, int life) {
         shPos = at; shR = radius; shLife = Math.max(10, life); shAge = 0; flashAge = 0; flashPos = null;
+        shIntro = wingOn || (trailAge >= 0 && trailAge < 20);
+        if (shIntro) ShockFall.start(at);                  // 1.0.13: impacto hacia abajo
     }
 
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.isPaused()) return;   // 1.0.9: en pausa el servidor tambien se para: asi no se descuadran
         if (eyeOn && ++eyeAge >= eyeLife) eyeOn = false;
         if (prOn && ++prAge >= prLife) { prOn = false; flashAge = 0; flashPos = prPos; }
         if (wingOn) {
@@ -96,8 +114,9 @@ public final class Intro {
             if (wingAge >= wingLife - RISE && mc.level != null) {
                 Entity en = mc.level.getEntity(wingEnt);
                 Vec3 c = (en != null ? en.position() : wingPos).add(0, extraRise(wingAge), 0);   // 1.0.2h: suben mucho mas
-                TRAIL_A.add(wingWorld(c, wingAge, 1, WING_L, WING_U));
-                TRAIL_B.add(wingWorld(c, wingAge, -1, WING_L, WING_U));
+                Vector3f[] ax = IntroFx.wingAxes(c.subtract(mc.gameRenderer.getMainCamera().getPosition()), wingAge);
+                TRAIL_A.add(wingWorld(c, wingAge, 1, ax[0], ax[1]));
+                TRAIL_B.add(wingWorld(c, wingAge, -1, ax[0], ax[1]));
                 if (pillar == null) { pillar = new Vec3(c.x, c.y - 70, c.z); pillarAge = 0; }
             }
             if (++wingAge >= wingLife) { wingOn = false; trailAge = 0; }
@@ -146,7 +165,7 @@ public final class Intro {
         g.fill(0, 0, w, h, ((int) (a * a * 90) << 24) | 0xC070FF);
     }
 
-    private static float sm(float x) { x = Mth.clamp(x, 0f, 1f); return x * x * (3 - 2 * x); }
+    static float sm(float x) { x = Mth.clamp(x, 0f, 1f); return x * x * (3 - 2 * x); }
 
     /** Envolvente de un elemento que vive en ciclos de "period" ticks: crece al empezar y se encoge al acabar. */
     private static float cycle(float t, float period, float off) {
@@ -154,7 +173,7 @@ public final class Intro {
         return sm(p / 14f) * sm((period - 12 - p) / 14f);
     }
 
-    private static int hash(int a, int b) {
+    static int hash(int a, int b) {
         int h = a * 374761393 + b * 668265263;
         h = (h ^ (h >>> 13)) * 1274126177;
         return h ^ (h >>> 16);
@@ -189,7 +208,6 @@ public final class Intro {
             if (eyeOn) drawEye(new Plane(vc, m, eyePos.subtract(cp), l, u), pass, eyeAge + pt, time);
             if (prOn) drawPrison(new Plane(vc, m, prPos.subtract(cp), prL, prU), pass, prAge + pt, time);
             if (flashPos != null && flashAge < 20 && pass == 0) new Plane(vc, m, flashPos.subtract(cp), l, u).sprite(0, 0, prR * 7, 0, 1, 0xF4E8FF, Math.max(0, 1 - (flashAge + pt) / 20f));
-            if (wingOn && (pass == 0 || pass == 3)) drawWings(new Plane(vc, m, wingPos.add(0, extraRise(wingAge + pt), 0).subtract(cp), WING_L, WING_U), wingAge + pt, pass, time);
             if (pass == 0) drawTrails(vc, m, cp, pt);
             if (pillar != null && pass == 0) drawPillar(vc, m, cp, pt);
             if (shPos != null && pass == 0) {
@@ -231,7 +249,7 @@ public final class Intro {
     }
 
     /** Plano de frente a la camara centrado en o: x hacia la izquierda de la pantalla (l), y hacia arriba (u). */
-    private record Plane(VertexConsumer vc, Matrix4f m, Vec3 o, Vector3f l, Vector3f u) {
+    record Plane(VertexConsumer vc, Matrix4f m, Vec3 o, Vector3f l, Vector3f u) {
         void v(float x, float y, float tu, float tv, int c, int a) {
             vc.addVertex(m, (float) o.x + l.x * x + u.x * y, (float) o.y + l.y * x + u.y * y, (float) o.z + l.z * x + u.z * y)
                     .setUv(tu, tv).setColor((c >> 16) & 255, (c >> 8) & 255, c & 255, a).setLight(ClientVfx.FULL_LIGHT);
@@ -492,114 +510,22 @@ public final class Intro {
 
     // ============================================================================================ alas de luz
 
-    // 1.0.2f: alas de lineas de luz (como en 1.0.2d) sin cuerpo; ala derecha en unidades de "wingScale" (la izquierda es
-    // el espejo exacto): hombro, codo, muneca, puntas de los dedos, raiz
-    private static final float[] SH = {0f, 0.12f}, EL = {0.5f, 0.42f}, WR = {0.92f, 0.62f}, ROOT = {0f, -0.25f};   // 1.0.2g: unidas en el centro
-    private static final float[][] TIPS = {{1.75f, 0.98f}, {1.72f, 0.36f}, {1.45f, -0.16f}, {1.0f, -0.46f}};
-
-    private static float[] rotAbout(float[] q, float[] c, float ang) {
-        float cs = Mth.cos(ang), sn = Mth.sin(ang), x = q[0] - c[0], y = q[1] - c[1];
-        return new float[]{c[0] + x * cs - y * sn, c[1] + x * sn + y * cs};
-    }
-
-    /** Aleteo lento e igual en las dos alas (sin tambaleo). */
     /** 1.0.2g: plano fijo de las alas (de frente al este, como el circulo visto por la camara): no giran al moverse la camara. */
-    private static final Vector3f WING_L = new Vector3f(0, 0, -1), WING_U = new Vector3f(0, 1, 0);
-
-    /** 1.0.2h: aleteo leve (antes 0.28 rad) tras abrirse. */
-    private static float flapAt(float w) { return Mth.sin(w * 0.16f) * 0.14f * sm((w - 36) / 16f); }
+    static final Vector3f WING_L = new Vector3f(0, 0, -1), WING_U = new Vector3f(0, 1, 0);
 
     /** 1.0.2h: altura extra de las alas al salir volando: +100 bloques en la subida final (curva que acelera). */
     static final float EXTRA_RISE = 100f;
-    private static float extraRise(float w) {
+    static float extraRise(float w) {
         float k = Mth.clamp((w - (wingLife - RISE)) / RISE, 0f, 1f);
         return EXTRA_RISE * k * k;
     }
 
     /** Punta del dedo mas alto de un ala en el mundo (para la estela), en el plano de frente a la camara. */
     private static Vec3 wingWorld(Vec3 c, float w, int side, Vector3f l, Vector3f u) {
-        float ang = flapAt(w);
-        float[] tp = rotAbout(rotAbout(TIPS[0], WR, -ang * 0.0625f), SH, ang);
-        float px = tp[0] * side * wingScale, py = tp[1] * wingScale;
+        float[] q = IntroFx.tip(w, wingScale);
+        float px = q[0] * side, py = q[1];
         return new Vec3(c.x + l.x * px + u.x * py, c.y + l.y * px + u.y * py, c.z + l.z * px + u.z * py);
     }
-
-    /**
-     * 1.0.2h: alas hechas de particulas de luz (antes lineas): huesos y borde festoneado = hileras de puntos que titilan,
-     * membrana = puntos sueltos que derivan despacio; pase 0 halo suave, pase 3 estrellitas pixeladas (spark4).
-     * Ademas sueltan chispas reales del mod (ClientVfx) desde los bordes mientras viven.
-     */
-    private static void drawWings(Plane p, float w, int pass, float time) {
-        float S = wingScale;
-        float grow = sm(w / 40f), memb = sm((w - 22) / 26f), end = Mth.clamp((wingLife - w) / 4f, 0f, 1f);
-        float ang = flapAt(w);
-        float[] el = rotAbout(EL, SH, ang), wr = rotAbout(WR, SH, ang), rt = rotAbout(ROOT, SH, ang * 0.3f);
-        float[][] tp = new float[4][];
-        for (int i = 0; i < 4; i++) tp[i] = rotAbout(rotAbout(TIPS[i], WR, -ang * 0.25f * (i + 1) / 4f), SH, ang);
-        float dot = S * 0.075f;
-        for (int side = -1; side <= 1; side += 2) {
-            float sx = side * S;
-            float ga = Mth.clamp(grow * 2f, 0f, 1f), gb = Mth.clamp(grow * 2f - 1f, 0f, 1f);
-            int seed = side * 977;
-            seed = dots(p, SH, el, sx, S, ga, end, dot * 1.2f, pass, time, seed, 0xF4E4FF);
-            seed = dots(p, el, wr, sx, S, ga, end, dot * 1.2f, pass, time, seed, 0xF4E4FF);
-            for (int i = 0; i < 4; i++) seed = dots(p, wr, tp[i], sx, S, gb, end, dot * (i == 0 ? 1.1f : 0.85f), pass, time, seed, i == 0 ? 0xFFE8A8 : 0xE8C8FF);
-            // borde festoneado de la membrana
-            float ma = memb * end;
-            if (ma <= 0.01f) continue;
-            for (int i = 0; i < 4; i++) {
-                float[] a = tp[i], b = i < 3 ? tp[i + 1] : rt;
-                float mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, cx = mx + (wr[0] - mx) * 0.3f, cy = my + (wr[1] - my) * 0.3f;
-                for (int j = 0; j < 14; j++) {
-                    float s2 = j / 14f, q = 1 - s2;
-                    float ex = q * q * a[0] + 2 * q * s2 * cx + s2 * s2 * b[0], ey = q * q * a[1] + 2 * q * s2 * cy + s2 * s2 * b[1];
-                    pdot(p, ex * sx, ey * S, dot * 0.8f, 0xC070FF, ma, pass, time, seed++);
-                }
-                // membrana: puntos sueltos entre la muneca y el borde que derivan despacio
-                for (int j = 0; j < 22; j++) {
-                    int h = hash(seed++, i);
-                    float u = (h & 1023) / 1023f, v = ((h >>> 10) & 1023) / 1023f;
-                    if (u + v > 1) { u = 1 - u; v = 1 - v; }
-                    float ox = wr[0] + (a[0] - wr[0]) * u + (b[0] - wr[0]) * v, oy = wr[1] + (a[1] - wr[1]) * u + (b[1] - wr[1]) * v;
-                    oy += Mth.sin(time * 0.07f + j) * 0.012f;
-                    pdot(p, ox * sx, oy * S, dot * 0.55f, 0x8A3CE8, ma * 0.7f, pass, time, h);
-                }
-            }
-        }
-        // chispas reales que se sueltan de las puntas (una vez por tick, en el pase 3)
-        if (pass == 3 && Minecraft.getInstance().level != null && (int) time != lastSpark && end > 0.5f) {
-            lastSpark = (int) time;
-            var r = Minecraft.getInstance().level.random;
-            int side = r.nextBoolean() ? 1 : -1;
-            float[] q = tp[r.nextInt(4)];
-            Vec3 c = wingPos.add(0, extraRise(w), 0);
-            float px = q[0] * side * S, py = q[1] * S;
-            ClientVfx.P sp = ClientVfx.add(3, c.x + WING_L.x * px, c.y + py, c.z + WING_L.z * px, r.nextBoolean() ? 0xE8B8FF : 0xFFFFFF, 0.12f, 18 + r.nextInt(14));
-            sp.vy = -0.05 - r.nextDouble() * 0.08; sp.vx = (r.nextDouble() - 0.5) * 0.1; sp.vz = (r.nextDouble() - 0.5) * 0.1; sp.drag = 0.95f;
-        }
-    }
-
-    private static int lastSpark;
-
-    /** 1.0.2h: hilera de puntos de luz de a hasta a+(b-a)*g (un hueso). Devuelve la semilla siguiente. */
-    private static int dots(Plane p, float[] a, float[] b, float sx, float S, float g, float al, float size, int pass, float time, int seed, int col) {
-        if (g <= 0) return seed;
-        float dx = (b[0] - a[0]) * g, dy = (b[1] - a[1]) * g, len = Mth.sqrt(dx * dx * sx * sx + dy * dy * S * S);
-        int n = Math.max(2, (int) (len / (size * 0.9f)));
-        for (int i = 0; i <= n; i++) {
-            float f = i / (float) n;
-            pdot(p, (a[0] + dx * f) * sx, (a[1] + dy * f) * S, size, col, al, pass, time, seed + i);
-        }
-        return seed + n + 1;
-    }
-
-    /** 1.0.2h: un punto de las alas: halo (pase 0) o estrellita pixelada que titila (pase 3). */
-    private static void pdot(Plane p, float x, float y, float size, int col, float a, int pass, float time, int seed) {
-        float tw = 0.6f + 0.4f * Mth.sin(time * 0.35f + (seed & 63) * 0.7f);
-        if (pass == 0) p.sprite(x, y, size * 3.2f, 0, 1, col, a * 0.32f * tw);
-        else p.sprite(x, y, size * (0.8f + 0.5f * tw), 0, 1, 0xFFFFFF, a * tw);
-    }
-
 
     /** Estelas de las puntas de las alas al subir: dos hilos de luz que se apagan despues. */
     private static void drawTrails(VertexConsumer vc, Matrix4f m, Vec3 cp, float pt) {
@@ -615,7 +541,7 @@ public final class Intro {
     }
 
     /** Cinta 3D de "a" a "b" (relativas a la camara) de cara a la camara. */
-    private static void ribbon(VertexConsumer vc, Matrix4f m, Vec3 a, Vec3 b, float w, int c, float al) {
+    static void ribbon(VertexConsumer vc, Matrix4f m, Vec3 a, Vec3 b, float w, int c, float al) {
         Vec3 d = b.subtract(a), n = d.cross(a.add(b).scale(0.5));
         if (n.lengthSqr() < 1e-8) return;
         n = n.normalize().scale(w * 0.5);
@@ -687,14 +613,14 @@ public final class Intro {
         for (int i = 0; i < 8; i++) {
             float ang = rot + i * Mth.PI / 4, len = (i % 2 == 0 ? 260f : 110f) * grow;
             float cx = Mth.cos(ang) * len, cy = Mth.sin(ang) * len;
-            p.line(0, 0, cx, cy, i % 2 == 0 ? 7f : 4f, 0xC070FF, a * 0.35f);
+            p.line(0, 0, cx, cy, i % 2 == 0 ? 7f : 4f, !shIntro ? 0xC070FF : new int[]{0xFF50F5, 0x5CF0EA, 0xFF50F5, 0xFFEE70}[i % 4], a * 0.35f);
             p.line(0, 0, cx, cy, i % 2 == 0 ? 2.2f : 1.4f, 0xFFFFFF, a * 0.9f);
         }
     }
 
     private static void wave(VertexConsumer g, Matrix4f m, float x, float y, float z, float front, float fade, int n, boolean sparks, float time, Vector3f l, Vector3f u) {
         if (front < 0.5f || fade <= 0) return;
-        final int[] COL = {0xF0E0FF, 0xD060FF, 0xFF5CE8, 0x9A3CFF, 0xE89CFF, 0xB04CFF};
+        final int[] COL = shIntro ? new int[]{0xFFF8E8, 0xFF50F5, 0x5CF0EA, 0xFFEE70, 0xFF5CE8, 0xB04CFF} : new int[]{0xF0E0FF, 0xD060FF, 0xFF5CE8, 0x9A3CFF, 0xE89CFF, 0xB04CFF};
         int seg = Mth.clamp((int) (front * 0.5f), 48, 320);
         for (int i = 0; i < n; i++) {
             float f = i / (float) n, r = front * (1 - f * 0.93f);
@@ -715,7 +641,7 @@ public final class Intro {
     }
 
     /** Anillo horizontal de radio r y ancho w; la textura glow se lee de canto (v a lo ancho) para dar bordes suaves. */
-    private static void annulus(VertexConsumer vc, Matrix4f m, float x, float y, float z, float r, float w, int seg, int c, float a) {
+    static void annulus(VertexConsumer vc, Matrix4f m, float x, float y, float z, float r, float w, int seg, int c, float a) {
         int cr = (c >> 16) & 255, cg = (c >> 8) & 255, cb = c & 255, al = (int) (Mth.clamp(a, 0f, 1f) * 255);
         if (al <= 0) return;
         float r0 = Math.max(0, r - w * 0.5f), r1 = r + w * 0.5f;

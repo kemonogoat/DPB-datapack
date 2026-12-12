@@ -14,7 +14,7 @@ import java.util.UUID;
  * Rayos de la Chaos Prison con el dragon liberado (tag dke.freed): dejan las 3 orbitas fijas del centro y vagan por la
  * isla en arcos redondos encadenados, cada uno con su centro y radio al azar. Al cambiar de arco el centro nuevo queda
  * en la normal del rayo (a un lado u otro), asi la curva sigue sin saltos y a veces gira al reves (forma de S).
- * El datapack (hazards/arm) deja de moverlos mientras el dragon esta libre.
+ * Las funciones (hazards/arm) dejan de moverlos mientras el dragon esta libre.
  */
 public final class ChaosRays {
     private static final double SPEED = 0.45, MAX_R = 74;
@@ -58,7 +58,7 @@ public final class ChaosRays {
                 newArc(a, x, z, heading, rnd);
             }
             e.teleportTo(x, e.getY(), z);
-            // 1.0.2j: el pilar de luz y su fuego los mantiene el mod (en la pausa de la liberacion el datapack no corre y se apagaban)
+            // 1.0.2j: el pilar de luz y su fuego los mantiene el mod (en la pausa de la liberacion las funciones no corren y se apagaban)
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.PILLAR, e.getId(), x, e.getY(), z, 0, 0, 0, 0xD45CFF, 0, 4, 0, 0));
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.FIRETRAIL, e.getId(), 0, 0, 0, 0, 0, 0, 0xB04CFF, 3, 10, 0, 0));
         }

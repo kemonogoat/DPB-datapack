@@ -27,7 +27,7 @@ public final class GardenMusic {
     private GardenMusic() {}
 
     public static void init() {
-        NeoForge.EVENT_BUS.addListener(GardenMusic::onTick);
+        ClientHub.tick(GardenMusic::onTick);
     }
 
     public static void set(boolean v) {
