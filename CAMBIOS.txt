@@ -1,5 +1,11 @@
-Dragon Prime Battle - DPB mod 1.0.35 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.36 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.36]
+- BILINEAR BOUNCING y TRILINEAR BOUNCING pasan de funciones a Java (se borran 1.763 funciones y unas 83.000 lineas): mismas bolas, rebotes, choques, dano, sonidos y duracion.
+- Lo visual lo dibuja el mod en vez de miles de particulas: matriz de lineas que suben por los planos (y cruzan el techo del cubo), paredes moradas del cubo, rejilla del suelo que se extiende en el aviso, pulsos rosas, brillos en los cruces y chispas en rebotes, choques y golpes.
+- TRILINEAR: las paredes empujan al jugador hacia su lado sin wind charges.
+  Probar: /dpb attack bilinear_bouncing | trilinear_bouncing; /dpb stop
 
 [DPB mod 1.0.35]
 - Chaos Prison: cuarta hilera de rayos orbitando el centro, unos 20 bloques mas lejos que la ultima.
@@ -35,9 +41,3 @@ LOG DE CAMBIOS (ultimos 5)
 - La X del choque es ahora de lineas VFX y mucho mas grande (24 bloques por tajo): se abre en blanco, tajos finos paralelos, destellos en las puntas y chispas.
 - Onda expansiva cuadrada que explota: destello, cuadrados que se abren hasta el borde del area, muro cuadrado que sube y cae, columna de fuego, metralla y esquinas que estallan, con humo.
   Probar: /dpb attack ugly_impact
-
-[DPB mod 1.0.31]
-- QTE propio dentro del mod: ya no hace falta qte_engine. Nuevo comando /dpbqte play <jugadores> <press|mash|hold|sequence|choice> <teclas> <ticks> <objetivo> <exito> <fallo> [freeze protect hard strict] y /dpbqte stop. El servidor decide el resultado; las funciones se ejecutan como el jugador y en su dimension. Teclas segun los controles del jugador (w a s d space shift mouse.left mouse.right); los clics que pide el QTE no pegan. Marcadores dke.qte (progreso 0-100) y dke.qtr (1 exito, 2 fallo).
-- Interfaz propia: titulo, teclas que se hunden al pulsarlas, secuencia en verde, relleno de hold, contador de mash, barra de tiempo que parpadea al final y resultado (verde que crece / rojo que tiembla) con sonidos.
-- ENDER BLADE usa el QTE nuevo con los mismos tiempos (clic 0,5 s; W 12 veces en 3 s, ahora quieto mientras dura). Borrada la espada de prueba vieja (qte/sword_*).
-  Probar: /dpbqte play @s sequence w+a+s+d 80 0 dke:none dke:none ; /dpb attack ender_blade

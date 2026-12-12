@@ -399,6 +399,7 @@ public final class ClientVfx {
             case VfxPayload.LINES -> AttackLines.add(p);    // DPB mod 1.0.28
             case VfxPayload.CINESKIP -> CineSkip.handle(p); // DPB mod 1.0.28: salto de cinematicas
             case VfxPayload.TOWERFX -> TowerFx.handle(p);   // DPB mod 1.0.35: torres de Chaos Prison
+            case VfxPayload.BOUNCING -> BouncingFx.handle(p);   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
             case VfxPayload.RAIDFX -> {
                 if (p.count() == 4) BossOrbFx.handle(p);   // DPB mod 1.0.34: orbe del jefe de la raid
                 else if (p.count() == 3) ChestFairy.handle(p.ent(), new Vec3(p.x(), p.y(), p.z()), p.life(), p.x2(), p.y2(), p.color() == 1);   // 1.0.20: + giro del laser   // 1.0.13: cofre de la raid

@@ -153,6 +153,12 @@ public final class DpbCommand {
                                             com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "grav"));
                                 }))))))
                 .then(Commands.literal("uiblades").executes(c -> dpb.ai.dragon.UglyBlades.launch(c.getSource())))
+                // DPB mod 1.0.36: /dpbhook bouncing bi|tri|stop: BILINEAR / TRILINEAR BOUNCING en Java (dpb.ai.dragon.Bouncing) /
+                // ejecutor: p2/sq_pick (dragon), force/*_bouncing, p2/sq_reset / forzar: /dpb attack bilinear_bouncing
+                .then(Commands.literal("bouncing")
+                        .then(Commands.literal("bi").executes(c -> dpb.ai.dragon.Bouncing.start(c.getSource(), false)))
+                        .then(Commands.literal("tri").executes(c -> dpb.ai.dragon.Bouncing.start(c.getSource(), true)))
+                        .then(Commands.literal("stop").executes(c -> dpb.ai.dragon.Bouncing.stop(c.getSource()))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
                 // DPB mod 1.0.17: /dpbhook deathstrike warn|fire|step|clear: rutas de los 2 lasers (dpb.ai.dragon.DeathRoutes);

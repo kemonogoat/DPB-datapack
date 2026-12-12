@@ -6,18 +6,6 @@
  "overrides": [
   {
    "predicate": {
-    "custom_model_data": 4210101
-   },
-   "model": "dke:item/ender_attacks/trilinear_wall"
-  },
-  {
-   "predicate": {
-    "custom_model_data": 4210102
-   },
-   "model": "dke:item/ender_attacks/trilinear_ceiling"
-  },
-  {
-   "predicate": {
     "custom_model_data": 4230001
    },
    "model": "dke:item/laser/origin"

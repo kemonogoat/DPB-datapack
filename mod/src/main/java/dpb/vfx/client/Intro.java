@@ -71,6 +71,7 @@ public final class Intro {
         ChestFx.init();    // 1.0.20
         BossOrbFx.init();  // DPB mod 1.0.34: orbe del jefe de la raid
         TowerFx.init();    // DPB mod 1.0.35: torres de Chaos Prison
+        BouncingFx.init();   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
         AttackFx.init();   // DPB mod 1.0.23
         AttackLines.init();   // DPB mod 1.0.28
         Lens.init();   // DPB mod 1.0.29: distorsion del agujero negro de la muerte

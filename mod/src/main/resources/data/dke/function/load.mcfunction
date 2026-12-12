@@ -580,8 +580,19 @@ scoreboard players set $skf dke.sk 40
 
 # v347: ENDER GRID / BILINEAR BOUNCING / TRILINEAR BOUNCING ahora son los de ender_attacks (se crean sus marcadores al lanzarlos). Se inicializan aqui
 function dke:grid/init
-function dke:bilinear/init
-function dke:trilinear/init
+# DPB mod 1.0.36: BILINEAR / TRILINEAR BOUNCING van en Java; #run ender_bil / ender_tri los pone Bouncing. Limpia restos de las versiones de funciones / ejecutor: carga / forzar: /reload
+scoreboard objectives add ender_bil dummy
+scoreboard objectives add ender_tri dummy
+scoreboard players set #run ender_bil 0
+scoreboard players set #run ender_tri 0
+scoreboard objectives remove ender_bil_imm
+scoreboard objectives remove ender_tri_imm
+scoreboard objectives remove ender_tri_push
+kill @e[type=minecraft:item_display,tag=bl_ball]
+kill @e[type=minecraft:item_display,tag=tl_ball]
+kill @e[type=minecraft:item_display,tag=tl_surf]
+kill @e[type=minecraft:marker,tag=bl_core]
+kill @e[type=minecraft:marker,tag=tl_core]
 # v347: limpieza de restos de las versiones antiguas (DRAGON SMITE y bouncing de DKE) en mundos que ya las tenian
 kill @e[type=minecraft:marker,tag=dke.ts.g]
 kill @e[type=minecraft:marker,tag=dke.ts.top]

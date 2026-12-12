@@ -76,8 +76,8 @@ scoreboard players set $utr dke.sq 0
 function dke:cr/reset
 kill @e[type=minecraft:marker,tag=dke.chg.q]
 function dke:grid/stop
-function dke:bilinear/stop
-function dke:trilinear/stop
+# DPB mod 1.0.36: corta BILINEAR / TRILINEAR BOUNCING (Java) / ejecutor: el de siempre / forzar: /dpb stop
+dpbhook bouncing stop
 scoreboard players set $ufs dke.sq 0
 function dke:fs/end
 scoreboard players set $ustw dke.sq 0
