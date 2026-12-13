@@ -35,7 +35,8 @@ final class AttackLines {
 
     static final int SPEAR = 0, DROP = 1, MARK = 2, HEX = 3, RING = 4, IMPLODE = 5, BLAST = 6, WAVE = 7, NOVA = 8, TBEAM = 9, XCUT = 10, SQBOOM = 11,
             INKX = 12, CHARGE = 13, CROWN = 14, ZAP = 15, ATOM = 16, UIRING = 17,   // DPB mod 1.0.33
-            FLARE = 18, EYE = 19;   // DPB mod 1.0.34
+            FLARE = 18, EYE = 19,   // DPB mod 1.0.34
+            PDOME = 20;   // DPB mod 1.0.44: explosion de la intro de Prime
     private static final int GOLD = 0xFFB43D, AMBER = 0xFF8A2A, PALE = 0xFFF2C0, WHITE = 0xFFFFFF;
     private static final int[] NOVA_COLS = {0xFF2619, 0xFF8C19, 0xFFF24D, 0x4D99FF, 0xCC4DFF, 0x4DFFE6, 0xFFFFFF};
 
@@ -118,6 +119,7 @@ final class AttackLines {
                 case UIRING -> uiring(g, px, m, cp, p, o, t, fade, time);
                 case FLARE -> flare(bs, g, m, cp, l, u, p, o, t);
                 case EYE -> eye(g, px, m, cp, l, u, p, o, fade, time);
+                case PDOME -> pdome(g, px, m, cp, l, u, p, o, t, time);
                 default -> { }
             }
         }
@@ -389,6 +391,62 @@ final class AttackLines {
         for (int k = -1; k <= 1; k += 2) {
             float d = s * 3.5f * t;
             line(g, px, m, cp, c.add(0, k * Math.max(0, d - 18 * s), 0), c.add(0, k * d, 0), 0.5f * s, tint ? cb : 0xE060FF, WHITE, end);
+        }
+    }
+
+    // DPB mod 1.0.44: explosion de la intro de Prime (capturas/prime explosion intro.png): cupula violeta que se hincha hasta radio a
+    // con el borde electrico (zigzag que tiembla), meridianos tenues, 3 orbitas rosas que la cruzan, nucleo de anillo naranja con
+    // pinchos y chispas que salen disparadas; se apaga en el ultimo 35 % de la vida / ejecutor: cliente (compat/sp_drop) /
+    // forzar: /dpbvfx lines pdome ~ ~ ~ 18 0 b04cff 60
+    private static void pdome(VertexConsumer g, VertexConsumer px, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 c, One o, float t, float time) {
+        float q = Mth.clamp(t / Math.max(1, o.life), 0, 1), end = 1 - sm((q - 0.65f) / 0.35f), R = Math.max(1, o.a) * (0.15f + 0.85f * sm(t / 12f));
+        int vio = o.color, pink = 0xFF4FC8, hot = Duo.mix(vio, WHITE, 0.5f), org = 0xFF8A2A;
+        float fl = 1 - sm(t / 8f);
+        bill(g, m, cp, c, l, u).sprite(0, 0, R * 2.6f, 0, 1, vio, 0.28f * end);
+        if (fl > 0) bill(g, m, cp, c, l, u).sprite(0, 0, R * 3f, 0, 1, WHITE, 0.9f * fl);
+        Vec3 el = new Vec3(l.x(), l.y(), l.z()), eu = new Vec3(u.x(), u.y(), u.z());
+        final int SEG = 72;                                    // borde de la cupula de frente a la camara, en zigzag
+        Vec3 prev = null;
+        int fr = (int) (time * 0.7f);
+        for (int i = 0; i <= SEG; i++) {
+            float an = i * Mth.TWO_PI / SEG, j = i == SEG ? 0 : (rnd(i + fr * 97, 51) * 2 - 1) * 0.045f;
+            Vec3 qv = c.add(el.scale(Mth.cos(an) * R * (1 + j))).add(eu.scale(Mth.sin(an) * R * (1 + j)));
+            if (prev != null) line(g, px, m, cp, prev, qv, 0.09f * R / 8, vio, hot, end);
+            prev = qv;
+        }
+        for (int i = 0; i < 6; i++) {                          // meridianos y paralelos tenues
+            double an = i * Math.PI / 6 + time * 0.004;
+            loop(g, px, m, cp, c, new Vec3(Math.cos(an), 0, Math.sin(an)), new Vec3(0, 1, 0), R, 0.03f, vio, hot, 0.35f * end, 40);
+        }
+        for (int k = -2; k <= 2; k++) {
+            float y = k * 0.3f, r = R * Mth.sqrt(1 - y * y);
+            circle(g, px, m, cp, c.add(0, y * R, 0), r, 0.03f, vio, hot, 0.3f * end, 40);
+        }
+        for (int i = 0; i < 3; i++) {                          // orbitas rosas que la cruzan (arcos que giran)
+            double an = time * 0.03 + i * 2.1, tilt = 0.35 + 0.3 * i;
+            Vec3 e1 = new Vec3(Math.cos(an), Math.sin(tilt) * 0.3, Math.sin(an)).normalize(), e2 = e1.cross(new Vec3(Math.sin(tilt), Math.cos(tilt), 0)).normalize();
+            float rr = R * (1.25f + 0.15f * i);
+            Vec3 pv = null;
+            for (int k = 0; k <= 40; k++) {
+                double b = time * 0.08 * (i % 2 == 0 ? 1 : -1) + k * Math.PI * 1.3 / 40;
+                Vec3 qv = c.add(e1.scale(Math.cos(b) * rr)).add(e2.scale(Math.sin(b) * rr));
+                if (pv != null) line(g, px, m, cp, pv, qv, 0.12f * (0.3f + 0.7f * Mth.sin(k * Mth.PI / 40)), pink, WHITE, end);
+                pv = qv;
+            }
+        }
+        float cr = R * 0.17f;                                  // nucleo: anillo naranja con pinchos de energia
+        loop(g, px, m, cp, c, el, eu, cr, 0.16f * R / 8, org, 0xFFE070, end, 40);
+        loop(g, px, m, cp, c, el, eu, cr * 1.35f, 0.05f, vio, hot, 0.8f * end, 40);
+        for (int i = 0; i < 28; i++) {
+            float an = i * Mth.TWO_PI / 28 + time * 0.05f, len = cr * (0.25f + 0.35f * rnd(i + fr * 13, 52));
+            Vec3 dv = el.scale(Mth.cos(an)).add(eu.scale(Mth.sin(an)));
+            line(g, px, m, cp, c.add(dv.scale(cr * 1.05f)), c.add(dv.scale(cr * 1.05f + len)), 0.03f, vio, WHITE, end);
+        }
+        bill(g, m, cp, c, l, u).sprite(0, 0, cr * 3f, 0, 1, org, 0.5f * end);
+        for (int i = 0; i < 80; i++) {                         // chispas que salen disparadas
+            Vec3 dir = sphere(o.seed, i);
+            float sp = 0.5f + rnd(o.seed + i, 53), d = (R * 0.2f + t * sp * 0.9f) % (R * 1.6f), tl = Math.min(d, 0.8f + 1.4f * sp);
+            line(g, px, m, cp, c.add(dir.scale(d)), c.add(dir.scale(d - tl)), 0.035f, i % 3 == 0 ? pink : vio, WHITE, end);
         }
     }
 

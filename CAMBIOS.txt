@@ -1,5 +1,15 @@
-Dragon Prime Battle - DPB mod 1.0.43 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.44 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.44]
+- Fin de Chaos Prison: el dragon hace la muerte VANILLA completa (10 s: se disuelve, sube, rayos y explosiones) y solo despues nace el huevo.
+- Huevo que cae envuelto en el orbe 17 de "orb recurso" en morado; al tocar la bedrock estalla con el orbe 16. Sin particulas vanilla.
+- Dialogo: sin shulker/enderman; solo el huevo con aura del orbe 2. Toda la intro de Prime (muerte, huevo, monologo e invocacion) se salta con los dos clics de siempre.
+- Ojos de End Remastered del monologo con brillo (glow morado) y aura de orbe cada uno.
+- Explosion al aparecer Prime como "prime explosion intro" (cupula violeta electrica, orbitas rosas, nucleo naranja y chispas): /dpbvfx lines pdome.
+- VIRTUE: ondas del mismo color que la figura (morado).
+- /dpbvfx orb: estilos nuevos ring, halo y spark.
+  Probar: /dpb skip chaos (o bajar al dragon de Chaos Prison a 60 HP); dos clics durante la muerte o el dialogo; /dpb attack virtue_v
 
 [DPB mod 1.0.43]
 - Intro de Chaos Prison sin particulas vanilla (todo con VFX del mod).
@@ -30,8 +40,3 @@ LOG DE CAMBIOS (ultimos 5)
 [DPB mod 1.0.40]
 - Chaos Prison: 7 ataques nuevos sacados de las variantes de dragon del DKE viejo, adaptados al dragon enjaulado y con VFX del mod (Java dpb.ai.dragon.PrisonAttacks, /dpbhook cpx): 26 SLAM (3 ondas desde la jaula, se esquivan saltando), 27 METEORS, 28 END RODS (anillos de varas que brotan del suelo), 29 SIRVIENTES (tipo al azar: zombie, esqueleto, nether, tirano, desierto, musgo), 30 REBOTE, 31 SONIC BOOM, 32 IGLU. Entran en la bolsa de ataques.
   Probar: /dpb attack cp/a26 ... cp/a32
-
-[DPB mod 1.0.39]
-- El tick del dragon y los cristales del End pasan de funciones a Java: inicio del dragon, limpieza de agua y camas/explosivos junto a el, marcadores de los cristales y su regeneracion, y el contador de las torres en Set of Fools.
-- Fuera el sistema de dificultad del DKE (Easy/Medium/.../Ascended, ominous), la curacion del dragon por cristales y los tipos de cristal del DKE (forcefield, witch, item drop, 10k, cursed...). Los ataques de torre de DPB que los reutilizaban (laser, antigravedad, portal, fuego, lanzador) siguen igual.
-  Probar: /dpb summon y pelea normal; romper torres en Chaos Prison y ver que regeneran

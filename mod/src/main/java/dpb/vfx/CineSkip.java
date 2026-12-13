@@ -60,8 +60,7 @@ public final class CineSkip {
         String fn = switch (st) {
             case 1 -> "si/skip";
             case 2 -> "p1s/skip_intro";
-            case 3 -> "compat/seq_skip";
-            case 4 -> "compat/seq_fast";
+            case 3, 4 -> "compat/seq_all_skip";   // DPB mod 1.0.44: un salto se lleva TODA la intro de Prime (muerte, huevo, monologo e invocacion)
             default -> null;
         };
         if (st == 5) DeathBroadcast.skip(end);

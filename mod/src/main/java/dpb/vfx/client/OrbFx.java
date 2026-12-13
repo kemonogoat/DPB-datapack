@@ -29,7 +29,7 @@ import java.util.Map;
 public final class OrbFx {
     private OrbFx() {}
 
-    public static final int STAR = 1, BUBBLE = 2, VORTEX = 3, WISP = 4, BURST = 10;
+    public static final int STAR = 1, BUBBLE = 2, VORTEX = 3, WISP = 4, RING = 5, HALO = 6, BURST = 10, SPARK = 11;   // DPB mod 1.0.44: RING, HALO, SPARK
     private static final int FADE = 10;
 
     private static final class Orb {
@@ -101,7 +101,7 @@ public final class OrbFx {
                 if (en != null) c = en.getPosition(pt).add(0, o.lift, 0);
             }
             float t = o.age + pt, fade = o.out < 0 ? Math.min(1, t / 6f) : 1 - (o.out + pt) / FADE;
-            if (o.style == BURST) fade = 1;
+            if (o.style == BURST || o.style == SPARK) fade = 1;
             draw(s, m, c.subtract(cp), l, u, o.style, o.color, o.size, t, Mth.lerp(pt, o.kO, o.k), Math.max(0, fade), o.life);
         }
         if (now[0] != null) bs.endBatch(now[0]);
@@ -232,6 +232,63 @@ public final class OrbFx {
                 spr(p, 0, 0, r * (1 + 9 * Intro.sm(q)), 0, color, 0.8f * f);
                 p = new Intro.Plane(s.get("orb_flare", false), m, c, l, u);
                 spr(p, 0, 0, r * 8 * f, 0, 0xFFFFFF, f);
+            }
+            case RING -> {   // DPB mod 1.0.44: orbe 17 de "orb recurso": aro fino brillante, interior oscuro con motas que titilan y halo suave
+                float beat = 0.5f + 0.5f * Mth.sin(t * 0.13f), r = size * (0.93f + 0.07f * beat), a = fade * (0.75f + 0.25f * k);
+                int pale = IntroFx.mix(color, 0xFFFFFF, 0.55f);
+                Intro.Plane p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                p.sprite(0, 0, r * 3.3f, 0, 1, color, 0.22f * a);
+                p = new Intro.Plane(s.get("ring", false), m, c, l, u);
+                spr(p, 0, 0, r * 2.15f, t * 0.01f, color, 0.95f * a);
+                spr(p, 0, 0, r * 2.05f, -t * 0.013f, pale, 0.7f * a);
+                spr(p, 0, 0, r * (2.5f + 0.2f * beat), 0, color, 0.25f * a);
+                p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                for (int i = 0; i < 28; i++) {            // motas dentro del aro y alguna fuera
+                    float an = rnd(i, 21) * Mth.TWO_PI + t * 0.008f * (i % 2 == 0 ? 1 : -1), d = r * (i < 24 ? 0.95f * Mth.sqrt(rnd(i, 22)) : 1.15f + 0.3f * rnd(i, 23));
+                    float tw = 0.4f + 0.6f * (0.5f + 0.5f * Mth.sin(t * (0.2f + 0.3f * rnd(i, 24)) + i * 2.1f));
+                    float x = Mth.cos(an) * d, y = Mth.sin(an) * d, sz = r * (0.05f + 0.07f * rnd(i, 25));
+                    p.sprite(x, y, sz * 3, 0, 1, color, 0.5f * tw * a);
+                    p.sprite(x, y, sz, 0, 1, 0xFFFFFF, tw * a);
+                }
+            }
+            case HALO -> {   // DPB mod 1.0.44: orbe 2 de "orb recurso": anillos concentricos que giran, nucleo blanco y motas doradas/moradas
+                float beat = 0.5f + 0.5f * Mth.sin(t * 0.11f), r = size * (0.92f + 0.08f * beat), a = fade * (0.7f + 0.3f * k);
+                int pale = IntroFx.mix(color, 0xFFFFFF, 0.5f), gold = 0xFFC860;
+                Intro.Plane p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                p.sprite(0, 0, r * 3.8f, 0, 1, color, 0.25f * a);
+                p.sprite(0, 0, r * 1.3f, 0, 1, pale, 0.75f * a);
+                p.sprite(0, 0, r * 0.55f, 0, 1, 0xFFFFFF, a);
+                p = new Intro.Plane(s.get("ring", false), m, c, l, u);
+                for (int i = 0; i < 4; i++) {
+                    float rr = r * (1.2f + 0.45f * i + 0.05f * Mth.sin(t * 0.08f + i));
+                    spr(p, 0, 0, rr * 2, t * (0.01f + 0.006f * i) * (i % 2 == 0 ? 1 : -1), i % 2 == 0 ? pale : gold, (0.75f - 0.13f * i) * a);
+                }
+                p = new Intro.Plane(s.get("orb_flare", false), m, c, l, u);
+                spr(p, 0, 0, r * (3 + 0.6f * beat), t * 0.01f, 0xFFFFFF, 0.6f * a);
+                p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                for (int i = 0; i < 22; i++) {
+                    float an = rnd(i, 31) * Mth.TWO_PI + t * (0.01f + 0.015f * rnd(i, 32)), d = r * (1.3f + 1.4f * rnd(i, 33));
+                    float tw = 0.5f + 0.5f * Mth.sin(t * 0.3f + i * 1.3f), sz = r * (0.06f + 0.06f * rnd(i, 34));
+                    p.sprite(Mth.cos(an) * d, Mth.sin(an) * d, sz * 2.5f, 0, 1, i % 3 == 0 ? color : gold, 0.6f * tw * a);
+                    p.sprite(Mth.cos(an) * d, Mth.sin(an) * d, sz, 0, 1, 0xFFFFFF, tw * a);
+                }
+            }
+            case SPARK -> {   // DPB mod 1.0.44: orbe 16 de "orb recurso" como explosion: destello en cruz, nube de chispas que se abre y halo
+                float q = life > 0 ? Mth.clamp(t / life, 0, 1) : 1, f = 1 - Intro.sm(q), e = Intro.sm(Math.min(1, q * 1.6f)), r = size;
+                Intro.Plane p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                p.sprite(0, 0, r * (2.5f + 4.5f * e), 0, 1, color, 0.55f * f);
+                p.sprite(0, 0, r * 2.2f * f, 0, 1, white, 0.9f * f);
+                p = new Intro.Plane(s.get("orb_flare", false), m, c, l, u);
+                spr(p, 0, 0, r * (6 + 5 * e) * f, 0, 0xFFFFFF, f);
+                spr(p, 0, 0, r * (3 + 3 * e) * f, Mth.PI / 4, white, 0.6f * f);
+                p = new Intro.Plane(s.get("glow", false), m, c, l, u);
+                for (int i = 0; i < 70; i++) {            // chispas que salen y titilan
+                    float an = rnd(i, 41) * Mth.TWO_PI, d = r * (0.3f + 3.6f * rnd(i, 42)) * e;
+                    float tw = 0.5f + 0.5f * Mth.sin(t * (0.5f + 0.4f * rnd(i, 43)) + i), sz = r * (0.05f + 0.08f * rnd(i, 44));
+                    float x = Mth.cos(an) * d, y = Mth.sin(an) * d - r * 0.4f * q * q * rnd(i, 45);
+                    p.sprite(x, y, sz * 3, 0, 1, i % 4 == 0 ? 0xFF7AE0 : color, 0.6f * tw * f);
+                    p.sprite(x, y, sz, 0, 1, 0xFFFFFF, tw * f);
+                }
             }
             default -> {}
         }

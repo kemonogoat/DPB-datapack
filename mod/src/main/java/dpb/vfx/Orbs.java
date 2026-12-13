@@ -14,8 +14,10 @@ import java.util.Map;
 public final class Orbs {
     private Orbs() {}
 
-    public static final int STAR = 1, BUBBLE = 2, VORTEX = 3, WISP = 4, BURST = 10;
-    public static final Map<String, Integer> STYLES = Map.of("star", STAR, "bubble", BUBBLE, "vortex", VORTEX, "wisp", WISP, "burst", BURST, "off", 0);
+    public static final int STAR = 1, BUBBLE = 2, VORTEX = 3, WISP = 4, RING = 5, HALO = 6, BURST = 10, SPARK = 11;
+    // DPB mod 1.0.44: estilos ring (orbe 17), halo (orbe 2) y spark (orbe 16, explosion) / ejecutor: servidor / forzar: /dpbvfx orb
+    public static final Map<String, Integer> STYLES = Map.of("star", STAR, "bubble", BUBBLE, "vortex", VORTEX, "wisp", WISP, "ring", RING,
+            "halo", HALO, "burst", BURST, "spark", SPARK, "off", 0);
 
     // DPB mod 1.0.42: crea o mueve el orbe "key" (follow != null: lo sigue, a pos.y - su y de altura); life < 0 = hasta apagarlo / ejecutor: servidor
     public static void send(ServerLevel l, String key, Entity follow, Vec3 pos, int style, int color, float size, int life, float k) {

@@ -20,6 +20,7 @@
     "client.CameraAccess",
     "client.CameraSetupMixin",
     "client.DragonRendererMixin",
+    "client.DragonRaysAccess",
     "client.EntityRenderDispatcherMixin",
     "client.HurtingProjectileMixin",
     "client.LoopMusicMixin",

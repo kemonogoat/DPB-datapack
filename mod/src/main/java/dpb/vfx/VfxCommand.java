@@ -472,6 +472,7 @@ public final class VfxCommand {
                     if (style == null) return 0;
                     Vec3 p = Vec3Argument.getVec3(c, "pos");
                     Entity ex = c.getSource().getEntity();
+                    if (ex instanceof net.minecraft.world.entity.Marker) ex = null;   // DPB mod 1.0.44: los marcadores no llegan al cliente: orbe fijo en pos
                     int life = IntegerArgumentType.getInteger(c, "life");
                     Orbs.send(c.getSource().getLevel(), key, ex, p, style, col(c), FloatArgumentType.getFloat(c, "size"), life == 0 ? -1 : life, FloatArgumentType.getFloat(c, "k"));
                     return 1;
@@ -522,7 +523,8 @@ public final class VfxCommand {
     /** DPB mod 1.0.28: tipos de /dpbvfx lines (mismo orden que AttackLines). */
     public static final java.util.List<String> LINES = java.util.List.of("spear", "drop", "mark", "hex", "ring", "implode", "blast", "wave", "nova", "tbeam", "xcut", "sqboom",   // DPB mod 1.0.32: + xcut, sqboom (UGLY IMPACT)
             "inkx", "charge", "crown", "zap", "atom", "uiring",   // DPB mod 1.0.33: X a pincel, carga de FISSION, corona, impacto electrico, atomo, aviso
-            "flare", "eye");   // DPB mod 1.0.34: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
+            "flare", "eye",   // DPB mod 1.0.34
+            "pdome");   // DPB mod 1.0.44: explosion de la intro de Prime: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
 
     /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
      *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */

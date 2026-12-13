@@ -286,7 +286,7 @@ public final class DeathCine {
         if (mc.level == null) { reset(); DONE.clear(); return; }
         if (ent < 0 && (mc.level.getGameTime() & 3) == 0) {
             for (Entity en : mc.level.entitiesForRendering()) {
-                if (en instanceof EnderDragon d && d.dragonDeathTime > 0 && d.dragonDeathTime < 40 && DONE.add(d.getId())) {
+                if (en instanceof EnderDragon d && d.dragonDeathTime > 0 && d.dragonDeathTime < 40 && !CpDeath.active(d) && DONE.add(d.getId())) {   // DPB mod 1.0.44: no con la muerte de Chaos Prison
                     begin(d.getId(), d.position().add(0, 2.5, 0), -1, 0);
                     break;
                 }

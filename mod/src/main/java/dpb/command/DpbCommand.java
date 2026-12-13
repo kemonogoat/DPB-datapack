@@ -194,6 +194,17 @@ public final class DpbCommand {
                 }))
                 // DPB mod 1.0.39: /dpbhook dragonstart: inicio del dragon (DragonTick.start: tags, dke.phase 1, perch_raise) / ejecutor: dragon /
                 // forzar: /execute as @n[type=ender_dragon] run dpbhook dragonstart
+                // DPB mod 1.0.44: /dpbhook cpdeath start|stop: muerte vanilla del dragon de Chaos Prison (antes del huevo): los clientes
+                // ponen dragonDeathTime 1..200 (disolucion y rayos) / ejecutor: el dragon (compat/egg_drop) / forzar: /execute as
+                // @e[type=ender_dragon,limit=1] run dpbhook cpdeath start
+                .then(Commands.literal("cpdeath").then(Commands.argument("op", StringArgumentType.word()).suggests((c, sb) -> SharedSuggestionProvider.suggest(List.of("start", "stop"), sb)).executes(c -> {
+                    boolean on = StringArgumentType.getString(c, "op").equals("start");
+                    net.minecraft.world.entity.Entity e = c.getSource().getEntity();
+                    if (on && !(e instanceof EnderDragon)) return 0;
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.CPDEATH,
+                            on ? e.getId() : -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, on ? 1 : 0, 0));
+                    return 1;
+                })))
                 .then(Commands.literal("dragonstart").executes(c -> {
                     if (!(c.getSource().getEntity() instanceof EnderDragon dg) || !(dg.level() instanceof net.minecraft.server.level.ServerLevel l)) return 0;
                     dpb.ai.dragon.DragonTick.start(c.getSource().getServer(), l, dg);
