@@ -70,6 +70,7 @@ public final class Intro {
         ChestFairy.init();
         ChestFx.init();    // 1.0.20
         BossOrbFx.init();  // DPB mod 1.0.34: orbe del jefe de la raid
+        OrbFx.init();      // DPB mod 1.0.42: orbes (VfxPayload.ORBFX)
         TowerFx.init();    // DPB mod 1.0.35: torres de Chaos Prison
         BouncingFx.init();   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
         AttackFx.init();   // DPB mod 1.0.23

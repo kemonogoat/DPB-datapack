@@ -1,5 +1,15 @@
-Dragon Prime Battle - DPB mod 1.0.41 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.42 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.42]
+- Set of Fools: la camara de la invocacion ya no se corta en mitad del aleteo de las alas (dura hasta t341).
+- EYE SPIN DASH: la rueda normal que se rompe (3.er choque o pared) vuelve a partirse en 2 ruedas menores (grande -> 75 % -> 25 %).
+- Descanso de la raid: un orbe dorado aparece en un punto al azar de la isla, carga y golpea al cofre, que sale hacia arriba y cae rebotando. La carga del cofre es ahora un orbe dorado con halo de arcoiris (orbe 3).
+- Orbe del warden/wither 1,8 veces mas grande; baja del pincho al suelo, estalla alli (explosion mas grande + temblor) y el jefe sale en ese punto.
+- Fragmento de eco y estrella: suben siempre (Java, 30 bloques) con aura de orbe (cian tipo orbe 6; morado en remolino tipo orbe 13). Sin particulas vanilla.
+- Ojo del final de Set of Fools: late y lleva aura de orbe teal con lenguas de energia (orbe 4 de "orb recurso 2"); estalla al golpearlo.
+- Nuevo /dpbvfx orb <clave> <star|bubble|vortex|wisp|burst|off> <pos> <color> <tamano> <vida> <intensidad> (vfx.client.OrbFx).
+  Probar: /dpb summon; /dpb skip wave hasta la 3 o la 5; /dpbhook chest eye cerca de una pared
 
 [DPB mod 1.0.41]
 - Chaos Prison: 7 ataques mas de las variantes del DKE (Java PrisonAttacks): 33 HECHIZO (colmillos, levitacion o vex), 34 LASER que barre el suelo, 35 BOLAS DE FUEGO, 36 RAYOS, 37 MISILES, 38 AMATISTAS, 39 LASERES + ONDA. Las minas y las balas de shulker ya estaban.
@@ -19,8 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Quitados los 13 encantamientos del DKE (Dragonbane, Wingspan, Dragonsight, Voidwalk, Pillaring...), sus 12 objetos de dragon (armadura Dragonhide, Dragonslayer Sword, Draconic Scepter, Dragonheart Anchor...), el botin del dragon y de cada variante, y los 27 logros del DKE. Se hara un botin propio con sus logros mas adelante; por ahora el dragon no suelta nada propio.
 - Los logros ocultos que usa DPB (raid, ojo, blazes, torres, camas) siguen igual. El totem de los evocadores de la raid tambien.
   Probar: matar al dragon: no debe soltar objetos del DKE
-
-[DPB mod 1.0.37]
-- Limpieza: borradas funciones que nada llamaba (anillos vfx/ar_4, ar_12, ar_16, vfx/gr, el QTE viejo del hacha ebl/q_a_ok y una onda de TRU.E sin uso), modelos y texturas sin uso (laser, galaxy, ala intro_wing de 1,4 MB) y los sonidos tower_laser.
-- Arregladas 3 funciones que no cargaban: humo de los lanzadores y del portal de las torres, y la erupcion del tercer choque de la rueda furiosa (ahora si quema: /dpbhook ignite).
-  Probar: /dpb attack cp/all_t; /dpbhook chest feye y dejarse golpear 3 veces

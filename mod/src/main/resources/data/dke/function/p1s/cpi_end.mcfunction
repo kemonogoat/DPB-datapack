@@ -1,3 +1,4 @@
+# DPB mod 1.0.42: apaga el aura de orbe del ojo / ejecutor: servidor / forzar: function dke:force/cp_intro
 # Ultimate v191: + explosion de particulas (cpx_burst, cpx_tick). Ultimate v190: la estrella y el eco chocan en el ojo (el golpe cp_intro ya sono en la pausa, cpi_pause): explosion, se borra la intro y empieza Chaos Prison al instante; el gateway se abre en el centro al empezar (gw_tick) / ejecutor: servidor (s3 tick 233) / forzar: automatico
 execute as @e[type=minecraft:marker,tag=dke.cpc,limit=1] at @s run function dke:p1s/star_break
 kill @e[type=minecraft:marker,tag=dke.p1gw]
@@ -11,6 +12,7 @@ execute unless entity @e[type=minecraft:marker,tag=dke.p1gw] at @e[type=minecraf
 scoreboard players set $gwt dke.p1s 0
 kill @e[type=minecraft:item_display,tag=dke.p1orb]
 kill @e[type=minecraft:item_display,tag=dke.p1star]
+execute in minecraft:the_end run dpbvfx orb p1eye off ~ ~ ~ 000000 0 0 0
 kill @e[type=minecraft:item_display,tag=dke.cptr]
 kill @e[type=minecraft:item_display,tag=dke.cpk]
 kill @e[type=minecraft:marker,tag=dke.cpc]

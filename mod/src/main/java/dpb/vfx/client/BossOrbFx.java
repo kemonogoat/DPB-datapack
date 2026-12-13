@@ -17,14 +17,15 @@ import java.util.List;
 /**
  * DPB mod 1.0.34: orbe del jefe de las oleadas 5 y 7 (servidor: dpb.island.BossOrb). Un punto del color del jefe que el cofre
  * deja caer encima del pincho; las almas de los mobs muertos vuelan hasta el (curva con estela) y lo hacen crecer y brillar;
- * antes de soltar al jefe late cada vez mas rapido. Ejecutor: cliente. Forzar: /dpb skip wave hasta la 5 o la 7.
+ * antes de soltar al jefe late cada vez mas rapido. DPB mod 1.0.42: 1,8 veces mas grande; antes de estallar baja del pincho al
+ * suelo (land). Ejecutor: cliente. Forzar: /dpb skip wave hasta la 5 o la 7.
  */
 public final class BossOrbFx {
     private BossOrbFx() {}
 
     private static final int DROP = 22, SOUL = 34;
     private static boolean on;
-    private static Vec3 at = Vec3.ZERO, from = Vec3.ZERO;
+    private static Vec3 at = Vec3.ZERO, from = Vec3.ZERO, land = null;
     private static int color, age, quiet, drop = DROP, crit = -1;
     private static float fill, shown, shownO, bump;
     private static final List<Soul> SOULS = new ArrayList<>();
@@ -41,7 +42,7 @@ public final class BossOrbFx {
     // DPB mod 1.0.34: paquete del servidor (life = modo: 0 fuera, 1 caida desde el cofre, 2 estado, 3 alma, 4 a punto de estallar)
     static void handle(VfxPayload p) {
         int mode = p.life();
-        if (mode == 0) { on = false; SOULS.clear(); return; }
+        if (mode == 0) { on = false; SOULS.clear(); land = null; return; }
         at = new Vec3(p.x(), p.y(), p.z());
         color = p.color();
         fill = p.size();
@@ -61,7 +62,7 @@ public final class BossOrbFx {
                 q.vx = (Math.random() - 0.5) * 0.2; q.vy = Math.random() * 0.2; q.vz = (Math.random() - 0.5) * 0.2; q.drag = 0.88f; q.round = true;
             }
         }
-        if (mode == 4) crit = 0;
+        if (mode == 4) { crit = 0; land = p.x2() == 0 && p.z2() == 0 ? null : new Vec3(p.x2(), p.y2() + 1.6, p.z2()); }   // DPB mod 1.0.42: baja al suelo
     }
 
     private static void onTick(ClientTickEvent.Post e) {
@@ -117,10 +118,21 @@ public final class BossOrbFx {
             float f = (age - DROP + pt) / 8f;
             new Intro.Plane(g, m, at.subtract(cp), l, u).sprite(0, 0, 3 * f, 0, 1, white, 1 - f);
         }
+        // DPB mod 1.0.42: a punto de estallar baja del pincho al suelo (cae acelerando en 24 ticks) y estalla alli (raid/bs_sum)
+        if (crit >= 0 && land != null) {
+            float q = Mth.clamp((crit + pt - 4) / 24f, 0, 1);
+            c = new Vec3(Mth.lerp(Intro.sm(q), at.x, land.x), Mth.lerp(q * q, at.y, land.y) + Math.sin(q * Math.PI) * 2.5, Mth.lerp(Intro.sm(q), at.z, land.z));
+            if (q > 0 && q < 1) {
+                float q0 = Math.max(0, q - 0.1f);
+                Vec3 pv = new Vec3(Mth.lerp(Intro.sm(q0), at.x, land.x), Mth.lerp(q0 * q0, at.y, land.y) + Math.sin(q0 * Math.PI) * 2.5, Mth.lerp(Intro.sm(q0), at.z, land.z));
+                Intro.ribbon(g, m, pv.subtract(cp), c.subtract(cp), 1.2f, color, 0.5f);
+                Intro.ribbon(g, m, pv.subtract(cp), c.subtract(cp), 0.35f, 0xFFFFFF, 0.7f);
+            }
+        }
         Vec3 o = c.subtract(cp);
         float fl = Mth.lerp(pt, shownO, shown), ck = crit < 0 ? 0 : Math.min(1, (crit + pt) / 30f);
         float beat = 0.5f + 0.5f * Mth.sin(t * (0.15f + 0.35f * fl + 1.2f * ck));
-        float r = (0.25f + 1.3f * fl + 1.2f * ck) * (0.9f + 0.1f * beat) + 0.35f * bump;
+        float r = ((0.25f + 1.3f * fl + 1.2f * ck) * (0.9f + 0.1f * beat) + 0.35f * bump) * 1.8f;   // DPB mod 1.0.42: 1,8 veces mas grande
         float br = 0.45f + 0.55f * Math.max(fl, ck);
         Intro.Plane p = new Intro.Plane(g, m, o, l, u);
         p.sprite(0, 0, r * 5, 0, 1, color, 0.18f * br);

@@ -2,6 +2,7 @@ package dpb.island;
 
 import dpb.core.Scores;
 import dpb.mixin.DisplayAccess;
+import dpb.vfx.Orbs;
 import dpb.vfx.VfxPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -47,6 +48,11 @@ public final class RaidChest {
     private static Vec3 pos = Vec3.ZERO, vel = Vec3.ZERO, goal = Vec3.ZERO;
     private static double alt = 5;
     private static int state, age, goalAge, hover, closeIn, stuck, dying = -1;
+    // DPB mod 1.0.42: orbe que golpea al cofre al empezar el descanso: hitT = ticks desde que aparece (-1 = no hay); carga
+    // HIT_CHARGE ticks en el suelo y vuela HIT_FLY hasta el cofre
+    private static final int HIT_CHARGE = 18, HIT_FLY = 10, GOLD = 0xFFC84A;
+    private static int hitT = -1;
+    private static Vec3 hitFrom = Vec3.ZERO;
 
     /** Uno guardado con el mundo (se cerro a mitad de la raid) no vuelve: se crea otro. */
     public static void onJoin(EntityJoinLevelEvent e) {
@@ -81,10 +87,21 @@ public final class RaidChest {
         // ultimos CHARGE_AT ticks carga energia y a RISE_AT ticks de la oleada vuelve a volar / ejecutor: servidor / forzar: /dpb skip wave
         int rt = Scores.get(end.getServer(), "$rt", "dke.raid", 0);
         if (Scores.get(end.getServer(), "$rr", "dke.raid", 0) == 1 && rt > RISE_AT) {
-            if (state != REST && state != CHARGE) {
+            if (state != REST && state != CHARGE && hitT < 0) {
                 if (atk != 0 && atk <= A_FEYE || Scores.get(end.getServer(), "$on", "dke.edh", 0) == 1) ChestAttacks.cmd(end, "function dke:edh/clean");
                 atk = 0;
                 ChestAttacks.clear();
+                if (state != FLY) { state = FLY; send(end); }
+                hitStart(end);
+            }
+            if (hitT >= 0) {                               // DPB mod 1.0.42: sigue volando hasta que le da el orbe
+                cd = EVERY;
+                if (!hitTick(end)) {
+                    fly();
+                    ent.setPos(pos);
+                    if (age % 10 == 0) send(end);
+                    return;
+                }
                 state = REST;
                 send(end);
                 sound(end, SoundEvents.BEACON_DEACTIVATE, 3, 0.7f);
@@ -101,6 +118,7 @@ public final class RaidChest {
             if (age % 10 == 0) send(end);
             return;
         }
+        if (hitT >= 0) { hitT = -1; Orbs.off(end, "rchit"); }   // DPB mod 1.0.42: el descanso acabo antes del golpe
         if (state == REST || state == CHARGE) {
             state = FLY;
             hover = 0;
@@ -224,6 +242,7 @@ public final class RaidChest {
     }
 
     private static void remove() {
+        hitT = -1;
         if (ent != null) ent.discard();
         ent = null;
         dying = -1;
@@ -291,14 +310,55 @@ public final class RaidChest {
         stuck = inside ? stuck + 1 : 0;
     }
 
+    // DPB mod 1.0.42: aparece el orbe dorado (OrbFx STAR) en un punto al azar de la isla, a 14-40 bloques del centro / ejecutor:
+    // servidor (tick, al empezar el descanso) / forzar: /dpb skip wave hasta acabar la 3 o la 5
+    private static void hitStart(ServerLevel end) {
+        hitT = 0;
+        hitFrom = null;
+        for (int i = 0; i < 12 && hitFrom == null; i++) {
+            double an = rng.nextDouble() * Math.PI * 2, r = 14 + rng.nextDouble() * 26, x = Math.cos(an) * r, z = Math.sin(an) * r, h = height(x, z);
+            if (!Double.isNaN(h) && h < IslandLayout.CENTER_Y + 13) hitFrom = new Vec3(x, h + 1.6, z);
+        }
+        if (hitFrom == null) hitFrom = new Vec3(12, IslandLayout.CENTER_Y + 2, 0);
+        Orbs.send(end, "rchit", null, hitFrom, Orbs.STAR, GOLD, 0.8f, -1, 0.2f);
+        end.playSound(null, hitFrom.x, hitFrom.y, hitFrom.z, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.HOSTILE, 3, 0.7f);
+        end.playSound(null, hitFrom.x, hitFrom.y, hitFrom.z, SoundEvents.BEACON_POWER_SELECT, SoundSource.HOSTILE, 2, 1.6f);
+    }
+
+    // DPB mod 1.0.42: carga el orbe y vuela en arco hasta el cofre; true = le acaba de dar (golpe pequeno: sale hacia arriba y cae
+    // con fisica, fall) / ejecutor: servidor (tick) / forzar: /dpb skip wave hasta acabar la 3 o la 5
+    private static boolean hitTick(ServerLevel end) {
+        hitT++;
+        if (hitT <= HIT_CHARGE) {
+            if (hitT % 3 == 0) Orbs.send(end, "rchit", null, hitFrom, Orbs.STAR, GOLD, 0.8f, -1, hitT / (float) HIT_CHARGE);
+            if (hitT == HIT_CHARGE) end.playSound(null, hitFrom.x, hitFrom.y, hitFrom.z, SoundEvents.ILLUSIONER_CAST_SPELL, SoundSource.HOSTILE, 2.4f, 1.6f);
+            return false;
+        }
+        float q = Math.min(1, (hitT - HIT_CHARGE) / (float) HIT_FLY);
+        Vec3 o = hitFrom.lerp(pos, q * q).add(0, Math.sin(q * Math.PI) * 3, 0);
+        Orbs.send(end, "rchit", null, o, Orbs.STAR, GOLD, 0.8f, -1, 1);
+        if (q < 1) return false;
+        hitT = -1;
+        Orbs.off(end, "rchit");
+        Orbs.send(end, "rchitb", null, pos, Orbs.BURST, GOLD, 1.3f, 14, 1);
+        Vec3 d = new Vec3(pos.x - hitFrom.x, 0, pos.z - hitFrom.z);
+        d = d.lengthSqr() < 1e-4 ? Vec3.ZERO : d.normalize();
+        vel = new Vec3(d.x * 0.32, 0.95, d.z * 0.32);
+        sound(end, SoundEvents.GENERIC_EXPLODE.value(), 1.6f, 1.6f);
+        sound(end, SoundEvents.ALLAY_HURT, 3, 0.8f);
+        sound(end, SoundEvents.ENDER_CHEST_CLOSE, 3, 0.7f);
+        return true;
+    }
+
     // DPB mod 1.0.34: caida con gravedad hasta el suelo (rebota un poco) durante el descanso / ejecutor: servidor (tick) / forzar: /dpb skip wave
+    // DPB mod 1.0.42: rebota mas (0.45) tras el golpe del orbe
     private static void fall() {
         double h = height(pos.x, pos.z), floor = (Double.isNaN(h) ? IslandLayout.CENTER_Y : h) + 1.15;
         vel = new Vec3(vel.x * 0.85, vel.y - 0.06, vel.z * 0.85);
         pos = pos.add(vel);
         if (pos.y < floor) {
             pos = new Vec3(pos.x, floor, pos.z);
-            vel = new Vec3(vel.x * 0.5, vel.y < -0.25 ? -vel.y * 0.3 : 0, vel.z * 0.5);
+            vel = new Vec3(vel.x * 0.5, vel.y < -0.25 ? -vel.y * 0.45 : 0, vel.z * 0.5);
         }
     }
 

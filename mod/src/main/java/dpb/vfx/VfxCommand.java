@@ -63,6 +63,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  *     se mide desde la superficie (como "positioned over motion_blocking" / "_no_leaves").
  * /dpbvfx lines <spear|drop|mark|hex|ring|implode|blast|wave|nova|tbeam|xcut|sqboom|inkx|charge|crown|zap|atom|uiring|flare|eye> <pos> <a> <b> <color> <vida>   (DPB mod 1.0.28) VFX de
  *     lineas de GOLDEN SPEAR, FISSION y el laser de TRU.E (vfx.client.AttackLines)
+ * /dpbvfx orb <clave> <star|bubble|vortex|wisp|burst|off> <pos> <color> <tamano> <vida> <intensidad>   (DPB mod 1.0.42) orbe de
+ *     vfx.client.OrbFx en la posicion; si se ejecuta "as" una entidad la sigue (pos.y - su y = altura). vida 0 = siempre; off lo apaga
  * color: hex RRGGBB (con o sin #). vida y largo en ticks.
  */
 public final class VfxCommand {
@@ -459,6 +461,21 @@ public final class VfxCommand {
             // DPB mod 1.0.28: /dpbvfx lines <tipo> <pos> <a> <b> <color> <vida>: VFX de lineas de AttackLines (ver su cabecera). Clave para
             // refrescar = entidad que lo ejecuta; eje = su giro; tbeam busca aqui el choque del laser (a = largo maximo). Ejecutor: el del
             // ataque. Forzar: execute as @p at @s anchored eyes run dpbvfx lines tbeam ^ ^ ^1 64 0 FFFFFF 20
+            // DPB mod 1.0.42: /dpbvfx orb <clave> <estilo> <pos> <color> <tamano> <vida> <intensidad>: orbe de OrbFx (vfx.Orbs). Ejecutor:
+            // cualquiera (si es una entidad, el orbe la sigue). Forzar: execute as @p at @s run dpbvfx orb prueba vortex ~ ~3 ~ A040FF 1.5 200 1
+            .then(Commands.literal("orb").then(Commands.argument("key", StringArgumentType.word()).then(Commands.argument("style", StringArgumentType.word())
+                .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(Orbs.STYLES.keySet(), sb))
+                .then(Commands.argument("pos", Vec3Argument.vec3(false)).then(color().then(f("size").then(i("life").then(f("k").executes(c -> {
+                    String key = StringArgumentType.getString(c, "key"), st = StringArgumentType.getString(c, "style");
+                    if (st.equals("off")) { Orbs.off(c.getSource().getLevel(), key); return 1; }
+                    Integer style = Orbs.STYLES.get(st);
+                    if (style == null) return 0;
+                    Vec3 p = Vec3Argument.getVec3(c, "pos");
+                    Entity ex = c.getSource().getEntity();
+                    int life = IntegerArgumentType.getInteger(c, "life");
+                    Orbs.send(c.getSource().getLevel(), key, ex, p, style, col(c), FloatArgumentType.getFloat(c, "size"), life == 0 ? -1 : life, FloatArgumentType.getFloat(c, "k"));
+                    return 1;
+                })))))))))
             .then(Commands.literal("lines").then(Commands.argument("kind", StringArgumentType.word())
                 .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(LINES, sb))
                 .then(Commands.argument("pos", Vec3Argument.vec3(false)).then(Commands.argument("a", FloatArgumentType.floatArg(0, 512))

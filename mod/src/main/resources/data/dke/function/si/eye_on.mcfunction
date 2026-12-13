@@ -4,9 +4,10 @@ execute as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s positioned ~ ~2.
 execute as @e[type=minecraft:block_display,tag=dke.si.e] at @s run particle minecraft:flash ~ ~ ~ 0 0 0 0 1 force
 execute as @e[type=minecraft:block_display,tag=dke.si.e] at @s run particle minecraft:reverse_portal ~ ~ ~ 0.6 0.6 0.6 1 120 force
 execute as @e[type=minecraft:block_display,tag=dke.si.e] at @s run playsound minecraft:block.end_portal_frame.fill neutral @a ~ ~ ~ 4 0.6 0.4
+# DPB mod 1.0.42: la camara cinematografica dura hasta t341 (fin del aleteo de las alas, IntroFx.FLAP) y vuelve en 12 ticks; antes acababa en t327, en mitad del aleteo / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro
 # DPB mod 1.0.2d: ojo del vacio con circulo arcano del mod en el huevo (299 ticks, hasta la explosion; al salir las alas el circulo se cierra y el ojo queda en su centro) y camara de todos: 34 bloques al este, a la altura del ojo y siguiendolo; desde t260 (alas) baja a la altura de cada jugador mirando las alas desde abajo; en t327 (subida rapida) vuelve en 10 ticks a la primera persona, ya mirando arriba / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro
 execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx eye @s 16 299
-execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx cinefollow @s @a[predicate=dke:music_zone] 285 10 34 188
+execute as @e[type=minecraft:block_display,tag=dke.si.e,limit=1] run dpbvfx cinefollow @s @a[predicate=dke:music_zone] 299 12 34 188
 # DPB mod 1.0.2g: quita el huevo de dragon de bloque de la punta del pincho central (lo deja la pelea anterior y se veia junto al de la invocacion) / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro
 execute as @e[type=minecraft:marker,tag=dke.si.c,limit=1] at @s run fill ~-4 ~-10 ~-4 ~4 ~6 ~4 minecraft:air replace minecraft:dragon_egg
 # DPB mod 1.0.11: resplandor celeste, naranja, verde y amarillo con haces y rayos, fijo en la punta de bedrock desde que aparece el huevo, y 2 esferas sin estela que caen en t178 y lo orbitan, hasta la explosion (299 ticks) / ejecutor: servidor (si/run, t42) / forzar: function dke:force/summon_intro

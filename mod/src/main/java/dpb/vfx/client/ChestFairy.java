@@ -202,7 +202,11 @@ final class ChestFairy {
         }
         Intro.Plane p = new Intro.Plane(g, m, c, l, u);
         p.sprite(0, 0, (5f + 0.4f * Mth.sin(time * 0.2f) + 1.4f * lid) * in * (0.3f + 0.7f * pw), 0, 1, hue, 0.95f * pw);
-        if (ck > 0) chargeFx(g, m, c, l, u, time, ck);
+        if (ck > 0) {                                      // DPB mod 1.0.42: la carga es el orbe dorado (OrbFx STAR, orbe 3 de "orb recurso")
+            chargeFx(g, m, c, l, u, time, ck);
+            OrbFx.draw(s, m, c, l, u, OrbFx.STAR, 0xFFC84A, 0.9f + 1.6f * ck, time, ck, Math.min(1, ck * 6), 0);
+            g = s.get("glow", false);
+        }
         if (dLit < 14) burst(g, m, c, l, u, dLit / 14, 1.4f, PURPLE);
         for (int i = 0; i < 5; i++) {                      // motas que le dan vueltas
             float an = time * 0.13f + i * Mth.TWO_PI / 5, r = 2.1f + 0.3f * Mth.sin(time * 0.1f + i);
@@ -242,8 +246,9 @@ final class ChestFairy {
         }
     }
 
-    // DPB mod 1.0.34: carga del cofre en el suelo: haces que entran desde lejos, anillo en el suelo que se cierra y nucleo que
-    // crece y late; ck de 0 a 1 / ejecutor: cliente (draw) / forzar: /dpb skip wave (descanso tras la 3 y la 5)
+    // DPB mod 1.0.34: carga del cofre en el suelo: haces que entran desde lejos; ck de 0 a 1
+    // DPB mod 1.0.42: haces dorados y blancos (como el orbe de la carga, OrbFx STAR); sin nucleo ni anillos del suelo / ejecutor:
+    // cliente (draw) / forzar: /dpb skip wave (descanso tras la 3 y la 5)
     private static void chargeFx(VertexConsumer g, Matrix4f m, Vec3 c, Vector3f l, Vector3f u, float time, float ck) {
         int n = 10 + (int) (22 * ck);
         for (int i = 0; i < n; i++) {
@@ -251,24 +256,9 @@ final class ChestFairy {
             float an = rnd(i, 43) * Mth.TWO_PI + (int) (rnd(i, 41) + time * 0.03f) * 2.3f, el = 0.1f + 1.2f * rnd(i, 44);
             Vec3 d = new Vec3(Mth.cos(an) * Mth.cos(el), Mth.sin(el), Mth.sin(an) * Mth.cos(el));
             float r = 10 * (1 - ph) + 0.6f, a = Mth.sin(ph * Mth.PI) * (0.4f + 0.6f * ck);
-            int col = i % 3 == 0 ? PURPLE : i % 3 == 1 ? TEAL : PALE;
+            int col = i % 3 == 0 ? 0xFFC84A : i % 3 == 1 ? 0xFFE9A8 : Mth.hsvToRgb(rnd(i, 45), 0.5f, 1f);
             Intro.ribbon(g, m, c.add(d.scale(r)), c.add(d.scale(r + 1.2 + 1.5 * ph)), 0.35f, col, 0.6f * a);
             Intro.ribbon(g, m, c.add(d.scale(r)), c.add(d.scale(r + 0.9 + 1.2 * ph)), 0.1f, 0xFFFFFF, a);
-        }
-        float beat = 0.5f + 0.5f * Mth.sin(time * (0.25f + 0.5f * ck));
-        Intro.Plane p = new Intro.Plane(g, m, c, l, u);
-        p.sprite(0, 0, 1.5f + 4.5f * ck * (0.8f + 0.2f * beat), 0, 1, PURPLE, (0.35f + 0.4f * beat) * ck);
-        p.sprite(0, 0, 0.8f + 1.6f * ck, 0, 1, 0xFFFFFF, 0.5f * ck * beat);
-        Vec3 fl = c.add(0, -1.1, 0);                       // anillo del suelo que se cierra hacia el cofre
-        for (int k = 0; k < 2; k++) {
-            float q = (time * 0.02f + k * 0.5f) % 1f, rr = 7 * (1 - q) + 1;
-            Vec3 prev = null;
-            for (int j = 0; j <= 32; j++) {
-                float an = j * Mth.TWO_PI / 32;
-                Vec3 v = fl.add(Mth.cos(an) * rr, 0, Mth.sin(an) * rr);
-                if (prev != null) Intro.ribbon(g, m, prev, v, 0.3f, k == 0 ? TEAL : PURPLE, 0.6f * q * ck);
-                prev = v;
-            }
         }
     }
 
