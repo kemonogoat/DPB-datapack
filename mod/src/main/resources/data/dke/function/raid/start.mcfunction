@@ -3,6 +3,9 @@ kill @e[type=minecraft:villager,tag=dke.vil]
 execute as @e[type=minecraft:marker,tag=dke.p1tgt] at @s if loaded ~ ~ ~ run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 minecraft:air replace minecraft:bedrock
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] add dke.sof
 scoreboard players set $rd dke.raid 1
+# DPB mod 1.0.47: final de la raid sin empezar (RaidChest.finale) / ejecutor: servidor / forzar: function dke:force/raid
+scoreboard players set $rfx dke.raid 0
+scoreboard players set $rft dke.raid 0
 scoreboard players set $rw dke.raid 0
 # Ultimate v173: la oleada 1 empieza sola a los 100 ticks (el unico descanso previo es el ojo de la entrada) / ejecutor: servidor / forzar: function dke:force/raid
 scoreboard players set $rt dke.raid 100

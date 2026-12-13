@@ -85,7 +85,7 @@ public final class CrackFlares {
     }
 
     /** Superficie de la sangre de dragon en esa columna; null si ya no hay o esta tapada. */
-    private static Vec3 surface(ServerLevel l, long col) {
+    static Vec3 surface(ServerLevel l, long col) {   // DPB mod 1.0.47: tambien la usa RaidChest (final de la raid)
         int x = BlockPos.getX(col), z = BlockPos.getZ(col), y = Garden.Job.lavaTop.getOrDefault(col, Integer.MIN_VALUE);
         if (y == Integer.MIN_VALUE) return null;
         BlockPos p = new BlockPos(x, y, z);

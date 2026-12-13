@@ -3037,14 +3037,26 @@ public final class ClientVfx {
     }
 
     /** Suelo bajo cada tramo (se mide al recibir el paquete) y brasas que suben cerca del jugador. */
+    // DPB mod 1.0.47: el suelo de cada tramo: si el chunk no esta cargado o no hay suelo, se usa el del ultimo tramo con suelo
+    // (o la altura del paquete): el muro ya no desaparece / ejecutor: cliente (onTick) / forzar: /dpbvfx firering 0 64 0 72 14 b04cff 200
     private static void ringTick(Minecraft mc, FireRing fr) {
         if (fr.ground == null || fr.remeasure) {
             int[] g = new int[RING_SEGS];
+            int minY = mc.level.getMinBuildHeight() + 1, last = Integer.MIN_VALUE;
             for (int i = 0; i < RING_SEGS; i++) {
                 double a = i * Math.PI * 2 / RING_SEGS;
                 int bx = Mth.floor(fr.x + Math.cos(a) * fr.r), bz = Mth.floor(fr.z + Math.sin(a) * fr.r);
-                g[i] = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz);
+                int h = mc.level.hasChunk(bx >> 4, bz >> 4) ? mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, bx, bz) : minY;
+                g[i] = h > minY ? h : Integer.MIN_VALUE;
+                if (h > minY) last = h;
             }
+            int fb = last != Integer.MIN_VALUE ? last : Mth.floor(fr.y);
+            for (int k = 0; k < 2; k++) for (int i = 0; i < RING_SEGS; i++) {   // rellena los huecos con el vecino
+                if (g[i] != Integer.MIN_VALUE) { fb = g[i]; continue; }
+                if (k == 1) g[i] = fb;
+                else if (g[Math.floorMod(i - 1, RING_SEGS)] != Integer.MIN_VALUE) g[i] = g[Math.floorMod(i - 1, RING_SEGS)];
+            }
+            for (int i = 0; i < RING_SEGS; i++) if (g[i] == Integer.MIN_VALUE) g[i] = fb;
             fr.ground = g; fr.remeasure = false;
         }
         flareTick(mc, fr);   // 1.0.22
@@ -3094,6 +3106,39 @@ public final class ClientVfx {
                 v(vc, m, x1, y1, z1, u1, v1, col, a);
                 v(vc, m, x1, y1 + h, z1, u1, v0, col, a);
                 v(vc, m, x0, y0 + h, z0, u0, v0, col, a);
+            }
+        }
+        ringFlames(bs, m, cp, fr, t, fade);   // DPB mod 1.0.47
+    }
+
+    // DPB mod 1.0.47: LLAMAS ANIMADAS del muro (flame_anim, 16 fotogramas): 2 filas de lenguas de pie a lo largo del anillo con
+    // olas de altura que lo recorren, base caliente casi blanca y banda de brillo en el suelo; solo las cercanas a la camara /
+    // ejecutor: cliente (ringDraw) / forzar: /dpbvfx firering 0 64 0 72 14 b04cff 200
+    private static void ringFlames(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, FireRing fr, float t, float fade) {
+        Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
+        Vector3f lh = new Vector3f(cam.getLeftVector().x(), 0, cam.getLeftVector().z());
+        if (lh.lengthSquared() < 1e-4f) lh.set(1, 0, 0); else lh.normalize();
+        VertexConsumer fa = bs.getBuffer(spriteType("flame_anim", false, true)), gl = bs.getBuffer(spriteType("glow", false, true));
+        int n = 180;
+        double step = Math.PI * 2 / n;
+        int hot = mix(fr.color, 0xFFFFFF, 0.6f), deep = mix(fr.color, 0x2A0050, 0.35f);
+        for (int i = 0; i < n; i++) {
+            double an = i * step;
+            int seg = Math.floorMod((int) Math.round(an / (Math.PI * 2) * RING_SEGS), RING_SEGS);
+            double gx = fr.x + Math.cos(an) * fr.r, gz = fr.z + Math.sin(an) * fr.r, gy = fr.ground[seg] - 0.2;
+            double dx = gx - cp.x, dz = gz - cp.z;
+            if (dx * dx + dz * dz > 140 * 140) continue;
+            float wave = 0.65f + 0.35f * Mth.sin((float) an * 9 - t * 0.12f) * Mth.sin((float) an * 4 + t * 0.07f);
+            for (int row = 0; row < 2; row++) {
+                double rr = row == 0 ? 0.8 : -0.5, a2 = an + (row == 0 ? 0 : step * 0.5);
+                Vec3 base = new Vec3(fr.x + Math.cos(a2) * (fr.r + rr) - cp.x, gy - cp.y, fr.z + Math.sin(a2) * (fr.r + rr) - cp.z);
+                float hh = fr.h * (row == 0 ? 1.15f : 0.7f) * wave * (0.8f + 0.2f * Mth.sin(t * 0.3f + i * 2.3f));
+                BattleFx.flameSprite(fa, m, base, lh, hh * 0.5f, hh, t + i * 3, i * 7 + row, row == 0 ? deep : fr.color, (row == 0 ? 0.6f : 0.85f) * fade);
+                if (row == 1) BattleFx.flameSprite(fa, m, base, lh, hh * 0.3f, hh * 0.55f, t + i * 3 + 5, i * 7 + 3, hot, 0.7f * fade);
+            }
+            if (i % 2 == 0) {                              // brillo del suelo
+                Intro.Plane p = new Intro.Plane(gl, m, new Vec3(dx, gy + 0.6 - cp.y, dz), lh, new Vector3f(0, 1, 0));
+                p.quad(0, 0, 2.6f, 0, 0, 1.0f, 0, 1, hot, 0.35f * fade * wave);
             }
         }
     }

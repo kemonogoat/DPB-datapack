@@ -39,6 +39,14 @@ public final class RaidChest {
     public static final int REST = 5, CHARGE = 6, CHARGE_AT = 160, RISE_AT = 24;
     /** DPB mod 1.0.45: 7 RANDOM RAIN (sube mas, boca abajo y sigue al jugador). */
     public static final int RAIN = 7;   // 1.0.20: 3 laser (mira por donde dispara), 4 lanza (ojo, espadas)
+    /** DPB mod 1.0.47: 8 = el cofre, ya en el suelo, se rompe en pedazos (en DIE cae vacio y apagado). */
+    public static final int BREAK = 8;
+    /** DPB mod 1.0.47: ticks de las llamaradas del final hasta el ojo del centro. */
+    public static final int FIN_GO = 40;
+    private static final int FIN_MAX = 140, FIN_FLARES = 26;
+    private static int landT, brokeAt;
+    private static boolean formed;
+    private static Vec3 eyeAt = Vec3.ZERO;
     /** DPB mod 1.0.20: ataques del cofre y espera entre ellos (ticks). */
     private static final int A_EYE = 1, A_FEYE = 2, A_LASER = 3, A_SWORDS = 4, EVERY = 300;   // 1.0.21: 15 s
     // DPB mod 1.0.45: RANDOM RAIN, TORNADO HOLD, BUMERANXE y LITTLE SUPPORT (dpb.island.ChestAttacks)
@@ -68,6 +76,9 @@ public final class RaidChest {
         int rd = Scores.get(end.getServer(), "$rd", "dke.raid", 0);
         BossOrb.tick(end, pos, rd == 1 && ent != null);   // DPB mod 1.0.34: orbe del jefe (oleadas 5 y 7)
         if (dying >= 0 && ent != null && rd != 1) { die(end); return; }
+        // DPB mod 1.0.47: raid superada sin cofre (saltada): el ojo del centro sale ya / ejecutor: servidor / forzar: /dpb skip raid
+        if (rd == 2 && (ent == null || ent.isRemoved()) && Scores.get(end.getServer(), "$rfx", "dke.raid", 0) != 2)
+            Scores.set(end.getServer(), "$rfx", "dke.raid", 2);
         if (rd != 1) {
             if (ent == null) return;
             ChestAttacks.clear();
@@ -384,24 +395,93 @@ public final class RaidChest {
         }
     }
 
+    // DPB mod 1.0.47: FINAL DE LA RAID (wither muerto, $rd 2): de las grietas de Dragon Blood salen a la vez llamaradas largas
+    // hacia el centro (y una del propio cofre) que llegan en FIN_GO ticks y forman el ojo de ender (finale: $rfx dke.raid 2 ->
+    // p1s/s1 llama a p1s/to_s2: outro de la raid y ojo). El cofre se queda vacio y apagado (DIE), cae al suelo y a los pocos
+    // ticks de tocarlo se rompe en pedazos (BREAK + trozos de obsidiana) / ejecutor: servidor (tick) / forzar: /dpb skip raid
     private static void die(ServerLevel end) {
-        if (ent.isRemoved()) { remove(); return; }
         if (dying == 0) {
             state = DIE;
+            formed = false; landT = 0; brokeAt = -1;
+            vel = new Vec3(vel.x * 0.3, Math.min(vel.y, 0.1), vel.z * 0.3);
             send(end);
+            eyeAt = eye(end);
+            flares(end);
             sound(end, SoundEvents.ALLAY_HURT, 3, 0.7f);
-            sound(end, SoundEvents.WARDEN_SONIC_CHARGE, 2.4f, 1.5f);
+            sound(end, SoundEvents.BEACON_DEACTIVATE, 3, 0.6f);
+            sound(end, SoundEvents.ENDER_CHEST_CLOSE, 3, 0.5f);
         }
-        if (dying < SHAKE && dying % 6 == 3) sound(end, dying % 12 == 3 ? SoundEvents.ENDER_CHEST_OPEN : SoundEvents.ENDER_CHEST_CLOSE, 2, 1.2f + dying * 0.02f);
-        if (dying == SHAKE) {
-            sound(end, SoundEvents.ALLAY_DEATH, 3, 0.8f);
-            sound(end, SoundEvents.ENDER_EYE_DEATH, 3, 0.7f);
-            sound(end, SoundEvents.GLASS_BREAK, 3, 0.6f);
-            sound(end, SoundEvents.GENERIC_EXPLODE.value(), 2.4f, 1.3f);
+        if (dying == FIN_GO || dying >= FIN_MAX) finale(end);
+        if (ent != null && !ent.isRemoved() && state == DIE) {
+            fall();
+            ent.setPos(pos);
+            double h = height(pos.x, pos.z), floor = (Double.isNaN(h) ? IslandLayout.CENTER_Y : h) + 1.15;
+            if (pos.y <= floor + 0.02) landT++;
+            if (landT == 1) { sound(end, SoundEvents.ANVIL_LAND, 1.6f, 0.6f); sound(end, SoundEvents.ENDER_CHEST_CLOSE, 3, 0.4f); }
+            if (landT >= 7 || dying >= FIN_MAX) shatter(end);
         }
-        vel = vel.scale(0.8);
-        if (dying < SHAKE) { pos = pos.add(vel).add(0, 0.05, 0); ent.setPos(pos); }
-        if (++dying > SHAKE + 4) remove();                 // los trozos los sigue dibujando el cliente
+        dying++;
+        if (formed && (brokeAt >= 0 && dying - brokeAt > 4 || ent.isRemoved())) remove();   // los pedazos los sigue dibujando el cliente
+    }
+
+    /** DPB mod 1.0.47: el ojo de ender del centro (donde lo pone p1s/eye_at). */
+    private static Vec3 eye(ServerLevel end) {
+        int h = end.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, 0, 0);
+        return new Vec3(0, (h <= end.getMinBuildHeight() + 1 ? IslandLayout.CENTER_Y : h) + 1.5, 0);
+    }
+
+    // DPB mod 1.0.47: llamaradas del final: una por cada tramo de grieta (FIN_FLARES sectores alrededor del centro) y la del cofre;
+    // ent 1 en el paquete = llamarada larga que converge (BattleFx: sin charco, cola larga) / ejecutor: servidor (die)
+    private static void flares(ServerLevel end) {
+        Vec3[] best = new Vec3[FIN_FLARES];
+        for (long col : Garden.Job.lavaPath.keySet()) {
+            Vec3 a = CrackFlares.surface(end, col);
+            if (a == null) continue;
+            int sec = Math.floorMod((int) Math.floor(Math.atan2(a.z, a.x) / (Math.PI * 2) * FIN_FLARES), FIN_FLARES);
+            if (best[sec] == null || a.horizontalDistanceSqr() > best[sec].horizontalDistanceSqr()) best[sec] = a;   // la mas lejana de cada sector
+        }
+        for (Vec3 a : best) if (a != null) flare(end, a, 0xB04CFF);
+        flare(end, pos, 0x2CE0A8);
+        end.playSound(null, eyeAt.x, eyeAt.y, eyeAt.z, SoundEvents.FIRECHARGE_USE, SoundSource.HOSTILE, 4, 0.4f);
+        end.playSound(null, eyeAt.x, eyeAt.y, eyeAt.z, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4, 0.5f);
+    }
+
+    private static void flare(ServerLevel end, Vec3 a, int color) {
+        double d = a.distanceTo(eyeAt);
+        PacketDistributor.sendToPlayersInDimension(end, new VfxPayload(VfxPayload.BATTLEFX, 1, a.x, a.y, a.z, eyeAt.x, eyeAt.y, eyeAt.z,
+                color, (float) (3 + d * 0.12), FIN_GO, 0, 0));
+    }
+
+    // DPB mod 1.0.47: las llamaradas llegan al centro: estallido y aviso a las funciones ($rfx 2: outro y ojo, p1s/s1) /
+    // ejecutor: servidor (die) / forzar: /dpb skip raid
+    private static void finale(ServerLevel end) {
+        if (formed) return;
+        formed = true;
+        Scores.set(end.getServer(), "$rfx", "dke.raid", 2);
+        Orbs.send(end, "rcfin", null, eyeAt, Orbs.BURST, 0xB04CFF, 2.4f, 18, 1);
+        end.playSound(null, eyeAt.x, eyeAt.y, eyeAt.z, SoundEvents.END_PORTAL_FRAME_FILL, SoundSource.HOSTILE, 6, 0.6f);
+        end.playSound(null, eyeAt.x, eyeAt.y, eyeAt.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 3, 0.7f);
+    }
+
+    // DPB mod 1.0.47: el cofre se rompe en el suelo: estado BREAK (ChestFairy: pedazos del modelo) y trozos de obsidiana
+    // (DebrisPayload) / ejecutor: servidor (die)
+    private static void shatter(ServerLevel end) {
+        if (brokeAt >= 0) return;
+        brokeAt = dying;
+        state = BREAK;
+        send(end);
+        java.util.List<dpb.vfx.DebrisPayload.Piece> bits = new java.util.ArrayList<>();
+        var obs = net.minecraft.world.level.block.Blocks.OBSIDIAN.defaultBlockState();
+        for (int i = 0; i < 12; i++) {
+            double an = end.random.nextDouble() * Math.PI * 2, sp = 0.08 + end.random.nextDouble() * 0.22;
+            bits.add(new dpb.vfx.DebrisPayload.Piece(pos.add(Math.cos(an) * 0.4, 0.2, Math.sin(an) * 0.4),
+                    new Vec3(Math.cos(an) * sp, 0.25 + end.random.nextDouble() * 0.35, Math.sin(an) * sp), obs, 0.22f + end.random.nextFloat() * 0.25f, 50 + end.random.nextInt(30)));
+        }
+        PacketDistributor.sendToPlayersInDimension(end, new dpb.vfx.DebrisPayload(bits));
+        sound(end, SoundEvents.ALLAY_DEATH, 3, 0.8f);
+        sound(end, SoundEvents.GLASS_BREAK, 3, 0.6f);
+        sound(end, SoundEvents.STONE_BREAK, 3, 0.5f);
+        sound(end, SoundEvents.GENERIC_EXPLODE.value(), 1.6f, 1.4f);
     }
 
     private static void sound(ServerLevel end, net.minecraft.sounds.SoundEvent s, float vol, float pitch) {

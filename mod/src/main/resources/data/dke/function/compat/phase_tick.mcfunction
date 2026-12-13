@@ -58,7 +58,8 @@ execute if entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding
 execute if score #rgp dke.compat matches 1 unless score $rd dke.raid matches 1 run function dke:ring/tick
 execute unless score $rd dke.raid matches 1 unless score #rgp dke.compat matches 1 run kill @e[type=minecraft:marker,tag=dke.ring]
 # Ultimate v172: fuera de Set of Fools no quedan rafagas de viento / ejecutor: servidor / forzar: automatico
-execute unless score $p1s dke.compat matches 1..3 run kill @e[type=minecraft:marker,tag=dke.rwg]
+# DPB mod 1.0.47: sin viento: se borran las rafagas que quedaran de una partida vieja / ejecutor: servidor / forzar: automatico
+kill @e[type=minecraft:marker,tag=dke.rwg]
 execute if score $p1s dke.compat matches 1..3 in minecraft:the_end as @e[type=minecraft:ghast,y=150,dy=600] at @s run tp @s ~ 148 ~
 # v32: las calaveras wither del dragon (dke.f1sk) nunca llegan a un cristal del end: si hay uno a <= 2,2 bloques de la calavera o de un punto 2,5 bloques por delante de su trayectoria, se elimina sin explotar
 execute if score $run dke.gate matches 1 as @e[type=minecraft:wither_skull,tag=dke.f1sk] at @s if entity @e[type=minecraft:end_crystal,distance=..2.2,limit=1] run function dke:f1/sk_guard

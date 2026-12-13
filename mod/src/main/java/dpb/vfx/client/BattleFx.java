@@ -26,7 +26,7 @@ import java.util.Map;
  * DPB mod 1.0.16: el resto de efectos estan descritos en dpb.vfx.Fx.
  */
 final class BattleFx {
-    private static final class One { int kind, ent, color, age, life, seed, miss; boolean seen; Vec3 a, b, pa; float size, go; }
+    private static final class One { int kind, ent, color, age, life, seed, miss; boolean seen; Vec3 a, b, pa; float size, go; Vec3[] pools; }   // DPB mod 1.0.47: pools = charcos de Dragon Blood
 
     private static final List<One> LIST = new ArrayList<>();
     /** tramos de linea del suelo por bloque: repetirlos solo los renueva */
@@ -49,7 +49,8 @@ final class BattleFx {
         f.kind = kind; f.ent = p.ent(); f.color = p.color(); f.size = p.size(); f.seed = ++seeds * 131;
         f.a = f.pa = new Vec3(p.x(), p.y(), p.z()); f.b = new Vec3(p.x2(), p.y2(), p.z2());
         f.go = p.life();
-        f.life = kind == Fx.FLARE ? (f.go > 0 ? (int) f.go + PUDDLE : 56) : Math.max(1, p.life());   // DPB mod 1.0.45: el arco deja un charco
+        f.life = kind == Fx.FLARE ? (f.go > 0 ? (int) f.go + (f.ent == 1 ? 24 : PUDDLE) : 56) : Math.max(1, p.life());   // DPB mod 1.0.45: el arco deja un charco; 1.0.47: ent 1 = llamarada del final (sin charco)
+        if (kind == Fx.FLARE) f.pools = pools(f);
         if (kind == Fx.SEG) {
             long k = net.minecraft.core.BlockPos.asLong(Mth.floor(p.x()), Mth.floor(p.y()), Mth.floor(p.z()));
             One o = SEGS.get(k);
@@ -601,6 +602,7 @@ final class BattleFx {
         Vec3 a = f.a, b = f.b;
         if (f.go <= 0) {
             if (f.age < 30) {
+                trail(a.add(r.nextGaussian() * 0.4, r.nextDouble() * f.size * 0.8, r.nextGaussian() * 0.4), f.color, 2);
                 for (int i = 0; i < 3; i++) ClientVfx.ember(a.x + r.nextGaussian() * 0.6, a.y + r.nextDouble() * f.size * 0.6, a.z + r.nextGaussian() * 0.6, f.color);
                 if (f.age % 6 == 0) ClientVfx.lavaSplash(a.x + r.nextGaussian() * 0.8, a.y, a.z + r.nextGaussian() * 0.8, f.color, 1.4f);
             }
@@ -609,6 +611,9 @@ final class BattleFx {
         if (f.age < f.go) {
             Vec3 h = arc(a, b, f.size, f.age / f.go);
             ClientVfx.ember(h.x + r.nextGaussian() * 0.4, h.y, h.z + r.nextGaussian() * 0.4, f.color);
+            trail(h, f.color, f.ent == 1 ? 3 : 2);
+        } else if (f.ent == 1) {
+            return;
         } else if (f.age == (int) f.go) {
             ClientVfx.lavaSplash(b.x, b.y, b.z, f.color, 2f);
             for (int i = 0; i < 4; i++) ClientVfx.lavaSplash(b.x + r.nextGaussian() * 1.2, b.y, b.z + r.nextGaussian() * 1.2, f.color, 1.2f);
@@ -619,6 +624,63 @@ final class BattleFx {
                 ClientVfx.lavaSplash(b.x + Math.cos(an) * rr, b.y, b.z + Math.sin(an) * rr, f.color, 0.7f + 0.4f * (1 - q));
             }
         }
+    }
+
+    // DPB mod 1.0.47: RASTRO de las llamaradas: cuadrados de fuego (particula k 8, pixel) que se quedan atras y caen despacio y
+    // un poco de humo pequeno / ejecutor: cliente (flareTick) / forzar: /dpbhook island damage 6 con la raid en marcha
+    private static void trail(Vec3 h, int color, int n) {
+        var r = java.util.concurrent.ThreadLocalRandom.current();
+        for (int i = 0; i < n; i++) {
+            var q = ClientVfx.add(8, h.x + r.nextGaussian() * 0.35, h.y + r.nextGaussian() * 0.35, h.z + r.nextGaussian() * 0.35,
+                    r.nextInt(3) == 0 ? 0xFFE0FF : i % 2 == 0 ? color : Duo.mix(color, 0xFF8AE0, 0.5f), 0.07f + r.nextFloat() * 0.08f, 16 + r.nextInt(14));
+            q.vx = r.nextGaussian() * 0.015; q.vz = r.nextGaussian() * 0.015; q.vy = -0.01 - r.nextDouble() * 0.02; q.drag = 0.95f;
+        }
+        if (r.nextInt(3) == 0) {
+            var sm = ClientVfx.add(2, h.x + r.nextGaussian() * 0.3, h.y + 0.2, h.z + r.nextGaussian() * 0.3, 0x3A2A48, 0.35f + r.nextFloat() * 0.3f, 26 + r.nextInt(16));
+            sm.vy = 0.04 + r.nextDouble() * 0.03; sm.drag = 0.95f;
+        }
+    }
+
+    // DPB mod 1.0.47: CHARCOS DE DRAGON BLOOD (solo dibujo, no hacen dano) bajo la llamarada mientras esta activa: en la boca y,
+    // en los arcos, bajo el camino (al suelo del cliente) / ejecutor: cliente (add) / forzar: /dpbhook island damage 6 con la raid en marcha
+    private static Vec3[] pools(One f) {
+        if (f.ent == 1) return new Vec3[0];
+        var lv = Minecraft.getInstance().level;
+        java.util.List<Vec3> out = new java.util.ArrayList<>();
+        out.add(f.a);
+        if (f.go > 0 && lv != null) for (int i = 1; i <= 3; i++) {
+            Vec3 q = f.a.lerp(f.b, i / 4.0 + (rnd(f.seed, 60 + i) - 0.5) * 0.1);
+            int x = Mth.floor(q.x), z = Mth.floor(q.z);
+            if (!lv.hasChunk(x >> 4, z >> 4)) continue;
+            int y = lv.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            if (y <= lv.getMinBuildHeight() + 1) continue;     // sin suelo (vacio)
+            out.add(new Vec3(q.x, y, q.z));
+        }
+        return out.toArray(new Vec3[0]);
+    }
+
+    private static void pools(VertexConsumer g, Matrix4f m, One f, Vec3 cp, float t) {
+        float end = f.go > 0 ? f.go + 10 : 40, al = sm(t / 6f) * (1 - sm((t - end) / 14f));
+        if (al <= 0.01f || f.pools == null) return;
+        float beat = 0.8f + 0.2f * Mth.sin(t * 0.3f);
+        for (int i = 0; i < f.pools.length; i++) {
+            Vec3 q = f.pools[i].subtract(cp);
+            float R = (i == 0 ? 1.1f : 0.6f + 0.35f * rnd(f.seed, 70 + i)) * (0.5f + 0.5f * sm((t - i * 4) / 10f));
+            if (R <= 0.05f) continue;
+            float x = (float) q.x, y = (float) q.y + 0.05f + i * 0.002f, z = (float) q.z;
+            Intro.annulus(g, m, x, y, z, R * 0.45f, R, 20, 0x3A0848, 0.75f * al);
+            Intro.annulus(g, m, x, y + 0.002f, z, R * 0.2f, R * 0.55f, 16, f.color, 0.55f * al * beat);
+            Intro.annulus(g, m, x, y + 0.004f, z, R * 0.9f, R * 0.14f, 20, 0xFF8AE0, 0.4f * al);
+        }
+    }
+
+    // DPB mod 1.0.47: LLAMA ANIMADA (flame_anim.png, 16 fotogramas) de pie (eje vertical, de cara a la camara en horizontal):
+    // lenguas de fuego que ondulan como en fire.jpg / ejecutor: cliente (flare, ClientVfx.ringDraw) / forzar: llamaradas o anillo de SoF
+    static void flameSprite(VertexConsumer fa, Matrix4f m, Vec3 base, Vector3f lh, float w, float h, float time, int seed, int c, float al) {
+        int fr = Math.floorMod((int) (time * 0.55f) + seed * 7, 16);
+        float sway = Mth.sin(time * 0.21f + seed) * w * 0.15f;
+        Intro.Plane p = new Intro.Plane(fa, m, base, lh, new Vector3f(0, 1, 0));
+        p.quad(sway * 0.5f, h * 0.5f, w * 0.5f, 0, sway, h * 0.5f, fr / 16f, (fr + 1) / 16f, c, al);
     }
 
     private static float puddleR(One f) { return 1.3f + 0.9f * rnd(f.seed, 40); }
@@ -642,6 +704,11 @@ final class BattleFx {
 
     private static void flare(MultiBufferSource.BufferSource bs, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, Vec3 b, float t) {
         VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("snow_dot", false, true));
+        VertexConsumer fa = bs.getBuffer(ClientVfx.spriteType("flame_anim", false, true));
+        Vec3 cpos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
+        pools(g, m, f, cpos, t);                           // DPB mod 1.0.47
+        Vector3f lh = new Vector3f(l.x(), 0, l.z());
+        if (lh.lengthSquared() < 1e-4f) lh.set(1, 0, 0); else lh.normalize();
         boolean up = f.go <= 0;
         // erupcion en la boca: resplandor sobre la grieta y gotas que saltan y vuelven a caer
         burst(px, g, m, l, u, f.seed, a, t, up ? 1.5f : 1f);
@@ -649,6 +716,14 @@ final class BattleFx {
             float emit = 30, pw = sm(t / 5f) * (1 - sm((t - emit) / 10f));
             // DPB mod 1.0.45: columna de lenguas de fuego en 3D (Flame3D) en vez de cintas y nube de brasas
             if (pw > 0.01f) {
+                // DPB mod 1.0.47: lenguas animadas (flame_anim) alrededor de la columna, de abajo arriba y cada vez mas finas
+                for (int i = 0; i < 7; i++) {
+                    float an = rnd(f.seed, 80 + i) * Mth.TWO_PI, rr = 0.25f + 0.55f * rnd(f.seed, 90 + i), k = rnd(f.seed, 100 + i);
+                    float hh = f.size * (0.45f + 0.55f * (1 - k)) * pw * (0.85f + 0.15f * Mth.sin(t * 0.4f + i));
+                    Vec3 bp = a.add(Mth.cos(an) * rr, k * f.size * 0.25f * pw, Mth.sin(an) * rr);
+                    flameSprite(fa, m, bp, lh, hh * 0.55f, hh, t + i * 5, f.seed + i, fire(0.25f + 0.2f * k), 0.8f * pw);
+                    flameSprite(fa, m, bp, lh, hh * 0.3f, hh * 0.7f, t + i * 5 + 3, f.seed + i + 50, 0xFFFFFF, 0.55f * pw);
+                }
                 Flame3D.tongue(g, m, Vec3.ZERO, a, new Vec3(0, 1, 0), f.size * 0.95f * pw, 2.6f, t, f.seed, f.color, pw);
                 for (int i = 0; i < 4; i++) {
                     float an = i * Mth.TWO_PI / 4 + rnd(f.seed, 20) * 3, lean = 0.3f + 0.25f * rnd(f.seed + i, 21);
@@ -662,7 +737,12 @@ final class BattleFx {
         // DPB mod 1.0.45: chorro de fuego en 3D (tubo retorcido de Flame3D a lo largo del arco, de la cola a la cabeza) y charco al caer
         float head = t / f.go;
         if (head < 1.25f) {
-            float h1 = Math.min(1, head), h0 = Math.max(0, head - 0.3f), fade = head < 1 ? 1 : 1 - (head - 1) / 0.25f;
+            float h1 = Math.min(1, head), h0 = Math.max(0, head - (f.ent == 1 ? 0.75f : 0.3f)), fade = head < 1 ? 1 : 1 - (head - 1) / 0.25f;   // 1.0.47: cola larga en el final
+            for (int i = 0; i < 8 && h1 > h0 + 0.01f; i++) {   // DPB mod 1.0.47: lenguas animadas que salen del chorro hacia arriba
+                float s0 = h0 + (h1 - h0) * (i + 0.5f) / 8f;
+                float hh = (1.2f + 1.4f * rnd(f.seed, 110 + i)) * fade * (0.6f + 0.4f * (s0 - h0) / Math.max(0.01f, h1 - h0));
+                flameSprite(fa, m, arc(a, b, f.size, s0), lh, hh * 0.6f, hh, t + i * 4, f.seed + i, fire(0.2f + 0.5f * (1 - (s0 - h0) / Math.max(0.01f, h1 - h0))), 0.75f * fade);
+            }
             if (h1 > h0 + 0.01f) {
                 float ln = (h1 - h0) * (float) a.distanceTo(b);
                 Flame3D.layers(g, m, Vec3.ZERO, s -> arc(a, b, f.size, h1 - (h1 - h0) * s)
@@ -675,6 +755,8 @@ final class BattleFx {
             Intro.Plane p = new Intro.Plane(g, m, h, l, u);
             p.sprite(0, 0, 4.4f, 0, 1, f.color, 0.8f);
             p.sprite(0, 0, 1.8f, 0, 1, 0xFFFFFF, 0.95f);
+        } else if (f.ent == 1) {
+            burst(px, g, m, l, u, f.seed + 777, b, t - f.go, 0.8f);   // DPB mod 1.0.47: llega al ojo: sin charco
         } else {
             burst(px, g, m, l, u, f.seed + 777, b, t - f.go, 1.25f);
             puddle(g, m, f, b, t);

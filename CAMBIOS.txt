@@ -1,5 +1,22 @@
-Dragon Prime Battle - DPB mod 1.0.46 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.49 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.49]
+- Intro: las alas ya solo tienen 2 ojos, uno en cada ala (en el centro del ala superior, algo mas grandes).
+  Probar: /dpb summon (invocacion)
+
+[DPB mod 1.0.48]
+- LITTLE SUPPORT: aura verde lima de "especial recursos": circulo de runas que gira en el suelo, borde doble, anillos de energia que suben en espiral y motas; al curar los anillos salen hacia arriba con un destello.
+  Probar: /dpbhook chest support
+
+[DPB mod 1.0.47]
+- Set of Fools: el muro de fuego morado vuelve a verse siempre (suelo de reserva donde el cliente no lo encuentra) con llamas animadas nuevas, olas de altura y brillo en el suelo. Sin la animacion de viento de la isla.
+- RANDOM RAIN: el cofre sube mas, los objetos caen mas lentos (unos se dejan caer y otros salen lanzados), la lluvia dura 10 s mas y los especiales caen y vuelven al cofre mas despacio.
+- Llamaradas de las grietas: rastro de cuadrados de fuego, humo pequeno, charquitos de Dragon Blood (sin dano) mientras estan activas y lenguas de fuego animadas.
+- TORNADO HOLD un 50 % mas grande y rehecho: vetas en espiral azul/violeta, nucleo blanco rosado, rayos y ondas en el suelo. BUMERANXE: 3 hachas seguidas y con brillo. CHEST BEAM: deja un rastro de energia verde en el suelo.
+- Final de la raid: al morir el wither, todas las grietas y el cofre lanzan una llamarada larga al centro que forma el ojo de ender; el cofre se queda vacio y apagado, cae y se rompe en pedazos; luego suena el outro.
+- Intro: ojos realistas en las alas (se abren en el climax, parpadean y miran a todos lados).
+  Probar: /dpb summon; /dpb skip wave; /dpbhook chest rain|tornado|axe|laser; /dpb skip raid
 
 [DPB mod 1.0.46]
 - Cofre de ender: cada oleada desbloquea un ataque nuevo: 1 eye spin dash, 2 espadas, 3 laser, 4 tornado hold, 5 random rain, 6 bumeranxe, 7 little support. /dpbhook chest <ataque> los sigue forzando todos.
@@ -12,34 +29,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Lava: brasas rectangulares que suben mucho mas; burbujas que revientan con salpicadura en las grietas; las llamaradas que saltan a otra grieta dejan un charco de lava que burbujea y se enfria.
 - Cofre de ender, 4 ataques nuevos: RANDOM RAIN (se da la vuelta y suelta una lluvia de objetos, 2 HP cada uno; totems y manzanas doradas los recupera con una linea), TORNADO HOLD (tornado que te sube ~10 bloques, 2 HP), BUMERANXE (hacha boomerang: si te atrapa te lleva al cofre y te muerde, 10 HP) y LITTLE SUPPORT (marca una zona en el jugador; a los 5 s cura del todo a los mobs dentro).
   Probar: /dpbhook chest rain|tornado|axe|support; /dpbhook island damage 6 con la raid en marcha; /dpb attack cp/t<N>
-
-[DPB mod 1.0.44]
-- Fin de Chaos Prison: el dragon hace la muerte VANILLA completa (10 s: se disuelve, sube, rayos y explosiones) y solo despues nace el huevo.
-- Huevo que cae envuelto en el orbe 17 de "orb recurso" en morado; al tocar la bedrock estalla con el orbe 16. Sin particulas vanilla.
-- Dialogo: sin shulker/enderman; solo el huevo con aura del orbe 2. Toda la intro de Prime (muerte, huevo, monologo e invocacion) se salta con los dos clics de siempre.
-- Ojos de End Remastered del monologo con brillo (glow morado) y aura de orbe cada uno.
-- Explosion al aparecer Prime como "prime explosion intro" (cupula violeta electrica, orbitas rosas, nucleo naranja y chispas): /dpbvfx lines pdome.
-- VIRTUE: ondas del mismo color que la figura (morado).
-- /dpbvfx orb: estilos nuevos ring, halo y spark.
-  Probar: /dpb skip chaos (o bajar al dragon de Chaos Prison a 60 HP); dos clics durante la muerte o el dialogo; /dpb attack virtue_v
-
-[DPB mod 1.0.43]
-- Intro de Chaos Prison sin particulas vanilla (todo con VFX del mod).
-- Laseres que orbitan (rayos de la jaula) y rafaga de beacons del dragon: haz con doble espiral que gira, anillos que suben y chispas por el nucleo (beams recursos / rayo TE). Los beacons ya no son un modelo: los dibuja el mod.
-- Al tocar un laser orbital o un beacon: sin creeper ni nube; dano de explosion con estallido del mod.
-- Los cristales tardan mas en regenerarse: cada 45 s (antes 20 s) y de uno en uno.
-- Torre que se va a regenerar: solo un anillo de luz que la rodea y sube despacio (sin capa ni motas).
-- Llamaradas de las torres (al cargar ataque y al romperse) animadas por fotogramas (16 fotogramas, kit/tools/gen_flame.py).
-- Barrotes de los cristales: se rehacen con la plantilla al empezar la Chaos Prison y al regenerar un cristal (/dpbhook island cages).
-- Liberacion del dragon un 15 % mas lenta y con rugido al romperse la jaula.
-  Probar: /dpb skip towers (intro); /dpb attack cp/a<N>; romper un cristal y esperar 45 s; /dpb skip chaos (liberacion)
-
-[DPB mod 1.0.42]
-- Set of Fools: la camara de la invocacion ya no se corta en mitad del aleteo de las alas (dura hasta t341).
-- EYE SPIN DASH: la rueda normal que se rompe (3.er choque o pared) vuelve a partirse en 2 ruedas menores (grande -> 75 % -> 25 %).
-- Descanso de la raid: un orbe dorado aparece en un punto al azar de la isla, carga y golpea al cofre, que sale hacia arriba y cae rebotando. La carga del cofre es ahora un orbe dorado con halo de arcoiris (orbe 3).
-- Orbe del warden/wither 1,8 veces mas grande; baja del pincho al suelo, estalla alli (explosion mas grande + temblor) y el jefe sale en ese punto.
-- Fragmento de eco y estrella: suben siempre (Java, 30 bloques) con aura de orbe (cian tipo orbe 6; morado en remolino tipo orbe 13). Sin particulas vanilla.
-- Ojo del final de Set of Fools: late y lleva aura de orbe teal con lenguas de energia (orbe 4 de "orb recurso 2"); estalla al golpearlo.
-- Nuevo /dpbvfx orb <clave> <star|bubble|vortex|wisp|burst|off> <pos> <color> <tamano> <vida> <intensidad> (vfx.client.OrbFx).
-  Probar: /dpb summon; /dpb skip wave hasta la 3 o la 5; /dpbhook chest eye cerca de una pared

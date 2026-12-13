@@ -558,6 +558,41 @@ final class IntroFx {
         }
     }
 
+    /** DPB mod 1.0.47: ojos de las alas {x, y en pixeles de intro_wing_hi (1024), ancho en el lienzo de 420, giro}. */
+    // DPB mod 1.0.49: un solo ojo por ala, en el centro del ala superior
+    private static final float[][] EYES = {{656, 496, 48, 0.05f}};
+
+    // DPB mod 1.0.47: OJOS DE SERAFIN en las alas (atlas intro_eye.png de kit/tools/gen_eye.py: 5 miradas x 4 parpados): pegados
+    // a la malla del ala (mismo bend), cerrados mientras estan encogidas, se abren de golpe en el climax, parpadean cada uno a su
+    // ritmo y la mirada salta de un lado a otro / ejecutor: cliente (drawWings) / forzar: function dke:force/summon_intro
+    private static void wingEyes(Intro.Plane p, float k, float fl, float a, float w, float time) {
+        if (a <= 0.01f) return;
+        float open = sm((w - CLIMAX + 3) / 5f);
+        for (int side = -1; side <= 1; side += 2) for (int i = 0; i < EYES.length; i++) {
+            float[] e = EYES[i];
+            int seed = i * 37 + (side > 0 ? 11 : 0);
+            float cx = e[0] * 420f / 1024f, cy = e[1] * 420f / 1024f;
+            float[] q = bend(WX - cx, WY - cy, fl, FD);
+            float half = e[2] * 0.5f * k, rot = e[3] + fl * 0.4f;
+            // parpado: 0 abierto .. 3 cerrado; antes del climax cerrados (con algun temblor), luego parpadeos sueltos
+            float bl = (time + seed * 3.1f) % (70 + seed % 40);
+            float lidK = 1 - open;
+            if (bl < 6) lidK = Math.max(lidK, 1 - Math.abs(bl - 3) / 3f);
+            if (open < 0.5f && rnd(seed, (int) (time / 9)) < 0.08f) lidK = 0.6f;   // un vistazo antes de tiempo
+            int row = Mth.clamp(Math.round(lidK * 3), 0, 3);
+            int col = rnd(seed, (int) ((time + seed) / 26)) < 0.45f ? 0 : 1 + (int) (rnd(seed + 5, (int) ((time + seed) / 26)) * 4) % 4;
+            float u0 = col / 5f, u1 = u0 + 0.2f, v0 = row / 4f, v1 = v0 + 0.25f;
+            if (side < 0) { float t2 = u0; u0 = u1; u1 = t2; }
+            float x = side * q[0] * k, y = q[1] * k, cr = Mth.cos(rot * side), sr = Mth.sin(rot * side);
+            float rx = half * cr, ry = half * sr, ux = -half * 0.5f * sr, uy = half * 0.5f * cr;
+            int al = (int) (Mth.clamp(a, 0, 1) * 255);
+            p.v(x - rx - ux, y - ry - uy, u0, v1, WHITE, al);
+            p.v(x + rx - ux, y + ry - uy, u1, v1, WHITE, al);
+            p.v(x + rx + ux, y + ry + uy, u1, v0, WHITE, al);
+            p.v(x - rx + ux, y - ry + uy, u0, v0, WHITE, al);
+        }
+    }
+
     /** Pulso de las venas: banda estrecha que sale de la raiz cada 1,4 s. */
     private static float pulse(float d, float time) {
         float q = (time / 28f) % 1f * 1.5f - 0.15f;
@@ -595,6 +630,7 @@ final class IntroFx {
         float pop = 1 + 0.09f * sm((w - CLIMAX + 2) / 3f) * (1 - sm((w - CLIMAX - 1) / 10f));   // se estiran un poco de mas en el climax
         Intro.Plane p = new Intro.Plane(s.get("intro_wing_hi", true), m, c, l, u);
         for (int side = -1; side <= 1; side += 2) wingCell(p, 0, 1, 1, side, k * pop, fl, end * sm(w / 8f), -1, time);
+        wingEyes(new Intro.Plane(s.get("intro_eye", true), m, c.subtract(fwd.scale(0.02)), l, u), k * pop, fl, end * sm(w / 8f), w, time);   // DPB mod 1.0.47
         float r = Mth.clamp((w - CLIMAX + 3) / 9f, 0, 1);
         if (r <= 0) return;
         p = new Intro.Plane(s.get("intro_wing_fx", true), m, c.subtract(fwd.scale(0.05)), l, u);

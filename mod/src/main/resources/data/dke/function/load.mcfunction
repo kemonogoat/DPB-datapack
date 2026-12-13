@@ -519,6 +519,8 @@ execute unless score $qte dke.compat matches 0..1 run scoreboard players set $qt
 # v235: raid de illagers de la fase 1 "Set of Fools"
 scoreboard objectives add dke.raid dummy
 scoreboard players set $rd dke.raid 0
+scoreboard players set $rfx dke.raid 0
+scoreboard players set $rft dke.raid 0
 scoreboard objectives add dke.crv dummy
 team add dke_cr_fire
 team modify dke_cr_fire color yellow

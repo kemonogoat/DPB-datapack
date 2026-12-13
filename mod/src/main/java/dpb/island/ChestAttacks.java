@@ -54,7 +54,7 @@ public final class ChestAttacks {
     public static float laserYaw() { return yaw; }
     public static float laserPitch() { return pitch; }
 
-    public static void clear() { SWORDS.clear(); ITEMS.clear(); tornado = null; axe = null; caught = null; hooked = null; }
+    public static void clear() { SWORDS.clear(); ITEMS.clear(); tornado = null; axe = null; AXE_LIST.clear(); caught = null; hooked = null; }
 
     // ------------------------------------------------------------------ laser
 
@@ -194,8 +194,10 @@ public final class ChestAttacks {
             net.minecraft.world.item.Items.BUCKET, net.minecraft.world.item.Items.SHIELD, net.minecraft.world.item.Items.ANVIL,
             net.minecraft.world.item.Items.CAKE, net.minecraft.world.item.Items.FISHING_ROD, net.minecraft.world.item.Items.CLOCK,
             net.minecraft.world.item.Items.TOTEM_OF_UNDYING, net.minecraft.world.item.Items.GOLDEN_APPLE, net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE};
-    public static final int SPECIAL = 3, RAIN_RISE = 24, RAIN_TIME = 90;
-    private static final class Drop { Vec3 a, v, b; int t, flight; boolean special; final Set<UUID> hit = new HashSet<>(); }
+    public static final int SPECIAL = 3, RAIN_RISE = 50, RAIN_TIME = 290;   // DPB mod 1.0.47: sube mas (50) y llueve 10 s mas (290)
+    /** DPB mod 1.0.47: gravedad de los objetos de la lluvia (mas lentos que las espadas); los especiales caen a la mitad. La misma en ChestFx. */
+    public static final double G_RAIN = 0.022, G_SPECIAL = 0.5;
+    private static final class Drop { Vec3 a, v, b; int t, flight; boolean special; double g; final Set<UUID> hit = new HashSet<>(); }
     private static final List<Drop> ITEMS = new ArrayList<>();
     private static int specials;
 
@@ -213,12 +215,14 @@ public final class ChestAttacks {
         if (t == RAIN_RISE) { sound(l, c, SoundEvents.ITEM_PICKUP, 3, 0.5f); sound(l, c, SoundEvents.BUNDLE_DROP_CONTENTS, 3, 0.6f); }
         if (t >= RAIN_RISE && t < RAIN_RISE + RAIN_TIME) {
             ServerPlayer p = nearest(l, c);
-            for (int k = 0; k < 2 && p != null; k++) drop(l, c, p.position(), t);
+            for (int k = 0; k < (t % 2 == 0 ? 2 : 1) && p != null; k++) drop(l, c, p.position(), t);   // DPB mod 1.0.47: 1,5 por tick (dura mas)
             if (t % 4 == 0) sound(l, c, SoundEvents.BUNDLE_DROP_CONTENTS, 1.6f, 0.8f + l.random.nextFloat() * 0.5f);
         }
         return t < RAIN_RISE + RAIN_TIME + 4;
     }
 
+    // DPB mod 1.0.47: caen mas lentos (G_RAIN; los especiales a la mitad) y unos se dejan caer y otros salen lanzados hacia fuera /
+    // ejecutor: servidor (rain) / forzar: /dpbhook chest rain
     private static void drop(ServerLevel l, Vec3 c, Vec3 at, int t) {
         double an = l.random.nextDouble() * Math.PI * 2, r = l.random.nextInt(10) < 4 ? l.random.nextDouble() * 2.5 : 2 + l.random.nextDouble() * 7;
         double tx = at.x + Math.cos(an) * r, tz = at.z + Math.sin(an) * r;
@@ -227,24 +231,29 @@ public final class ChestAttacks {
         Drop d = new Drop();
         d.a = c.add((l.random.nextDouble() - 0.5) * 0.8, -0.5, (l.random.nextDouble() - 0.5) * 0.8);
         d.b = new Vec3(tx, ty + 0.15, tz);
-        double fall = Math.max(2, d.a.y - d.b.y);
-        d.flight = Math.max(10, (int) Math.round(Math.sqrt(2 * fall / G)));
-        d.v = d.b.subtract(d.a).scale(1.0 / d.flight).add(0, 0.5 * G * d.flight, 0);
         // 3 especiales repartidos por la lluvia
         int idx;
-        if (specials < SPECIAL && l.random.nextInt(40) == 0 || specials < SPECIAL && t == RAIN_RISE + RAIN_TIME - 1 - (SPECIAL - specials) * 12) {
+        if (specials < SPECIAL && l.random.nextInt(120) == 0 || specials < SPECIAL && t == RAIN_RISE + RAIN_TIME - 1 - (SPECIAL - specials) * 12) {
             idx = RAIN_ITEMS.length - SPECIAL + specials++;
             d.special = true;
         } else idx = l.random.nextInt(RAIN_ITEMS.length - SPECIAL);
+        float gm = d.special ? (float) G_SPECIAL : 1;
+        d.g = G_RAIN * gm;
+        double fall = Math.max(2, d.a.y - d.b.y);
+        d.flight = Math.max(14, (int) Math.round(Math.sqrt(2 * fall / d.g)));
+        if (!d.special && l.random.nextInt(3) == 0) d.flight = (int) (d.flight * 1.35);   // lanzado: sube un poco antes de caer
+        d.v = d.b.subtract(d.a).scale(1.0 / d.flight).add(0, 0.5 * d.g * d.flight, 0);
         ITEMS.add(d);
-        Fx.send(l, Fx.ITEM, null, d.a, d.b, idx, 1, d.flight);
+        Fx.send(l, Fx.ITEM, null, d.a, d.b, idx, gm, d.flight);
     }
 
-    private static Vec3 at(Drop d, double t) { return d.a.add(d.v.scale(t)).add(0, -0.5 * G * t * t, 0); }
+    private static Vec3 at(Drop d, double t) { return d.a.add(d.v.scale(t)).add(0, -0.5 * d.g * t * t, 0); }
 
     // ------------------------------------------------------------------ DPB mod 1.0.45: TORNADO HOLD
 
     public static final int TORNADO_KEY = 0x7DC0101, AXE_KEY = 0x7DC0102, T_HOLD = 50, T_MAX = 160;
+    /** DPB mod 1.0.47: alto del tornado (antes 7: un 50 % mas grande). */
+    private static final float T_SIZE = 10.5f;
     private static Vec3 tornado;
     private static ServerPlayer caught;
     private static int tCaught, tEnd;
@@ -262,7 +271,7 @@ public final class ChestAttacks {
         }
         if (tornado == null) return false;
         if (tEnd > 0) {                                    // se deshace
-            send(l, Fx.TORNADO, TORNADO_KEY, tornado, tornado, 0xCFEFFF, 7, 1);
+            send(l, Fx.TORNADO, TORNADO_KEY, tornado, tornado, 0xCFEFFF, T_SIZE, 1);
             return ++tEnd < 4;
         }
         if (caught == null) {
@@ -270,7 +279,7 @@ public final class ChestAttacks {
             if (p != null) {
                 Vec3 d = new Vec3(p.getX() - tornado.x, 0, p.getZ() - tornado.z);
                 double len = d.length();
-                if (len < 1.4 && Math.abs(p.getY() - tornado.y) < 3.5) {
+                if (len < 2.1 && Math.abs(p.getY() - tornado.y) < 5) {   // DPB mod 1.0.47: tornado un 50 % mas grande
                     caught = p; tCaught = 0;
                     cmd(l, "execute as " + p.getStringUUID() + " at @s run function dke:f1/cph {d:2}");
                     sound(l, tornado, SoundEvents.BREEZE_JUMP, 3, 0.6f);
@@ -291,7 +300,7 @@ public final class ChestAttacks {
                 caught = null;
                 tEnd = 1;
             } else {
-                double top = tornado.y + 10, ang = tCaught * 0.45, rr = 0.6;
+                double top = tornado.y + 13, ang = tCaught * 0.45, rr = 0.9;
                 Vec3 want = new Vec3(tornado.x + Math.cos(ang) * rr, Math.min(top, caught.getY() + 0.3), tornado.z + Math.sin(ang) * rr);
                 Vec3 m = want.subtract(caught.position());
                 caught.setDeltaMovement(m.x * 0.6, Mth.clamp(m.y * 0.9 + 0.08, -0.2, 0.42), m.z * 0.6);
@@ -300,7 +309,7 @@ public final class ChestAttacks {
             }
         }
         if (t % 12 == 0) sound(l, tornado, SoundEvents.ELYTRA_FLYING, 1.5f, 1.2f + l.random.nextFloat() * 0.4f);
-        send(l, Fx.TORNADO, TORNADO_KEY, tornado, caught == null ? tornado : caught.position(), 0xCFEFFF, 7, 3);
+        send(l, Fx.TORNADO, TORNADO_KEY, tornado, caught == null ? tornado : caught.position(), 0xCFEFFF, T_SIZE, 3);
         return true;
     }
 
@@ -311,73 +320,89 @@ public final class ChestAttacks {
 
     // ------------------------------------------------------------------ DPB mod 1.0.45: BUMERANXE
 
-    public static final int AXE_OUT = 28, AXE_BACK = 70;
-    private static Vec3 axe, axeFrom, axeTo, axeSide;
+    public static final int AXE_OUT = 28, AXE_BACK = 70, AXES = 3, AXE_GAP = 12;
+    /** DPB mod 1.0.47: un hacha del BUMERANXE (t0 = tick del ataque en que sale; key = AXE_KEY + indice). */
+    private static final class Axe { Vec3 at, from, to, side; int t0, key; boolean done; }
+    private static final List<Axe> AXE_LIST = new ArrayList<>();
+    private static Axe axe;
     private static ServerPlayer hooked;
 
     // DPB mod 1.0.45: BUMERANXE: hacha que vuela en curva hasta donde estaba el jugador (AXE_OUT ticks) y vuelve al cofre por el
-    // otro lado. Si toca a un jugador lo engancha y lo arrastra hasta el cofre, que lo muerde (10 de dano, f1/cph) y lo escupe;
-    // false = terminado (al volver el hacha o tras el mordisco) / ejecutor: servidor (RaidChest.attack) / forzar: /dpbhook chest axe
+    // otro lado. Si toca a un jugador lo engancha y lo arrastra hasta el cofre, que lo muerde (10 de dano, f1/cph) y lo escupe.
+    // DPB mod 1.0.47: lanza AXES hachas seguidas (una cada AXE_GAP ticks, curvas a lados alternos); solo una engancha a la vez y
+    // las demas siguen su vuelo; false = terminado (todas de vuelta) / ejecutor: servidor (RaidChest.attack) / forzar: /dpbhook chest axe
     public static boolean axe(ServerLevel l, Vec3 c, int t) {
-        if (t == 0) {
+        if (t == 0) { AXE_LIST.clear(); hooked = null; axe = null; sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 0.9f); }
+        if (t % AXE_GAP == 0 && t / AXE_GAP < AXES) {
             ServerPlayer p = nearest(l, c);
-            if (p == null) return false;
-            axeFrom = c;
-            axeTo = p.position().add(0, 1, 0);
-            Vec3 d = axeTo.subtract(c);
-            axeSide = new Vec3(-d.z, 0, d.x).normalize().scale(Math.min(6, 1.5 + d.length() * 0.25) * (l.random.nextBoolean() ? 1 : -1));
-            axe = c; hooked = null;
-            sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 0.9f);
-            sound(l, c, SoundEvents.TRIDENT_THROW.value(), 3, 0.6f);
+            if (p == null) { if (t == 0) return false; }
+            else {
+                Axe a = new Axe();
+                a.from = c; a.to = p.position().add(0, 1, 0); a.at = c; a.t0 = t; a.key = AXE_KEY + AXE_LIST.size();
+                Vec3 d = a.to.subtract(c);
+                a.side = new Vec3(-d.z, 0, d.x).normalize().scale(Math.min(6, 1.5 + d.length() * 0.25) * (AXE_LIST.size() % 2 == 0 ? 1 : -1));
+                AXE_LIST.add(a);
+                sound(l, c, SoundEvents.TRIDENT_THROW.value(), 3, 0.6f + AXE_LIST.size() * 0.08f);
+            }
         }
-        if (axe == null) return false;
-        Vec3 prev = axe;
-        if (hooked != null) {                              // vuelve con el jugador enganchado
-            Vec3 d = c.subtract(axe);
+        boolean any = false;
+        for (Axe a : AXE_LIST) {
+            if (a.done) continue;
+            if (axeStep(l, c, t - a.t0, a)) any = true;
+            else a.done = true;
+        }
+        if (!any && t / AXE_GAP >= AXES - 1) { AXE_LIST.clear(); axe = null; return false; }
+        return true;
+    }
+
+    private static boolean axeStep(ServerLevel l, Vec3 c, int t, Axe a) {
+        Vec3 prev = a.at;
+        if (hooked != null && axe == a) {                  // vuelve con el jugador enganchado
+            Vec3 d = c.subtract(a.at);
             double len = d.length();
-            axe = len < 0.8 ? c : axe.add(d.scale(0.8 / len));
-            if (hooked.isRemoved() || hooked.isSpectator()) { hooked = null; axe = null; return false; }
-            Vec3 at = axe.add(0, -1.2, 0);
+            a.at = len < 0.8 ? c : a.at.add(d.scale(0.8 / len));
+            if (hooked.isRemoved() || hooked.isSpectator()) { hooked = null; axe = null; send(l, Fx.AXE, a.key, c, c, 0, 1, 1); return false; }
+            Vec3 at = a.at.add(0, -1.2, 0);
             hooked.teleportTo(at.x, at.y, at.z);
             hooked.setDeltaMovement(Vec3.ZERO);
             hooked.hurtMarked = true;
             hooked.fallDistance = 0;
-            if (len < 2.2) { bite(l, c); return false; }
-            if (t % 6 == 0) sound(l, axe, SoundEvents.CHAIN_STEP, 2, 0.7f);
+            if (len < 2.2) { bite(l, c, a); return false; }
+            if (t % 6 == 0) sound(l, a.at, SoundEvents.CHAIN_STEP, 2, 0.7f);
         } else {
             if (t <= AXE_OUT) {
                 double s = t / (double) AXE_OUT;
-                axe = axeFrom.lerp(axeTo, 1 - (1 - s) * (1 - s)).add(axeSide.scale(Math.sin(s * Math.PI)));
+                a.at = a.from.lerp(a.to, 1 - (1 - s) * (1 - s)).add(a.side.scale(Math.sin(s * Math.PI)));
             } else {
                 double s = Math.min(1, (t - AXE_OUT) / (double) (AXE_OUT + 4));
-                axe = axeTo.lerp(c, s * s).subtract(axeSide.scale(Math.sin(s * Math.PI)));
+                a.at = a.to.lerp(c, s * s).subtract(a.side.scale(Math.sin(s * Math.PI)));
                 if (s >= 1 || t > AXE_BACK) {
-                    send(l, Fx.AXE, AXE_KEY, c, c, 0, 1, 1);
+                    send(l, Fx.AXE, a.key, c, c, 0, 1, 1);
                     sound(l, c, SoundEvents.ENDER_CHEST_CLOSE, 2, 1.3f);
-                    axe = null;
                     return false;
                 }
             }
-            for (ServerPlayer p : l.players()) {
+            if (hooked == null) for (ServerPlayer p : l.players()) {
                 if (p.isSpectator()) continue;
                 var box = p.getBoundingBox().inflate(0.45);
-                if (box.contains(axe) || box.clip(prev, axe).isPresent()) {
+                if (box.contains(a.at) || box.clip(prev, a.at).isPresent()) {
                     hooked = p;
-                    sound(l, axe, SoundEvents.TRIDENT_HIT, 3, 0.6f);
-                    sound(l, axe, SoundEvents.CHAIN_PLACE, 3, 0.6f);
+                    axe = a;
+                    sound(l, a.at, SoundEvents.TRIDENT_HIT, 3, 0.6f);
+                    sound(l, a.at, SoundEvents.CHAIN_PLACE, 3, 0.6f);
                     break;
                 }
             }
-            if (t % 5 == 0) sound(l, axe, SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, 1.5f);
+            if (t % 5 == 0) sound(l, a.at, SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, 1.5f);
         }
-        send(l, Fx.AXE, AXE_KEY, axe, c, hooked != null ? 1 : 0, 1, 3);
+        send(l, Fx.AXE, a.key, a.at, c, hooked != null && axe == a ? 1 : 0, 1, 3);
         return true;
     }
 
-    private static void bite(ServerLevel l, Vec3 c) {
+    private static void bite(ServerLevel l, Vec3 c, Axe a) {
         ServerPlayer p = hooked;
         hooked = null;
-        send(l, Fx.AXE, AXE_KEY, c, c, 0, 1, 1);
+        send(l, Fx.AXE, a.key, c, c, 0, 1, 1);
         axe = null;
         cmd(l, "execute as " + p.getStringUUID() + " at @s run function dke:f1/cph {d:10}");
         Vec3 out = p.position().subtract(c).multiply(1, 0, 1);
@@ -404,7 +429,7 @@ public final class ChestAttacks {
             ServerPlayer p = nearest(l, c);
             if (p == null) return false;
             zone = ground(l, p.getX(), p.getZ(), p.getY());
-            Fx.send(l, Fx.SUPPORT, null, zone, zone, 0x4CFF7A, SUPPORT_R, SUPPORT_T);
+            Fx.send(l, Fx.SUPPORT, null, zone, zone, 0x9CFF2C, SUPPORT_R, SUPPORT_T);
             sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 1.2f);
             sound(l, zone, SoundEvents.BEACON_ACTIVATE, 3, 1.6f);
             sound(l, zone, SoundEvents.AMETHYST_BLOCK_RESONATE, 3, 1.2f);
@@ -418,7 +443,7 @@ public final class ChestAttacks {
                 e -> e.getTags().contains("dke.raider") && e.isAlive())) {
             if (Mth.square(m.getX() - zone.x) + Mth.square(m.getZ() - zone.z) > SUPPORT_R * SUPPORT_R) continue;
             m.setHealth(m.getMaxHealth());
-            dpb.vfx.Orbs.send(l, "rcheal" + m.getId(), null, m.position().add(0, m.getBbHeight() * 0.5, 0), dpb.vfx.Orbs.BURST, 0x4CFF7A, 1.1f, 14, 1);
+            dpb.vfx.Orbs.send(l, "rcheal" + m.getId(), null, m.position().add(0, m.getBbHeight() * 0.5, 0), dpb.vfx.Orbs.BURST, 0x9CFF2C, 1.1f, 14, 1);
             n++;
         }
         sound(l, zone, SoundEvents.BEACON_POWER_SELECT, 3, 1.5f);

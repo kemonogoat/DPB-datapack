@@ -61,7 +61,7 @@ final class ChestFairy {
             TRAIL.clear();
             if (born) ChestFx.birth(at);   // DPB mod 1.0.34: explosion de aparicion
         }
-        if (st == RaidChest.DIE && state != RaidChest.DIE) dieAge = 0;
+        if ((st == RaidChest.DIE || st == RaidChest.BREAK) && state != st) dieAge = 0;   // DPB mod 1.0.47: DIE = cae apagado, BREAK = se rompe
         if (st == RaidChest.CHARGE && state != RaidChest.CHARGE) chg = 0;            // DPB mod 1.0.34: empieza la carga
         if (state == RaidChest.CHARGE && st != RaidChest.CHARGE && st != RaidChest.REST) { chg = -1; lit = 0; }   // se reenciende
         if (st != RaidChest.CHARGE && st != RaidChest.REST) chg = -1;
@@ -70,10 +70,11 @@ final class ChestFairy {
     }
 
     /** DPB mod 1.0.20: posicion del cofre (para el hilo de luz de la invocacion de ChestFx); null si no hay. */
-    static Vec3 where() { return on && state != RaidChest.DIE ? pos : null; }
+    static Vec3 where() { return on && state != RaidChest.DIE && state != RaidChest.BREAK ? pos : null; }
 
     // DPB mod 1.0.45: + RAIN (RANDOM RAIN, boca abajo) / ejecutor: cliente / forzar: /dpbhook chest rain
-    private static boolean open(int st) { return st == RaidChest.OPEN || st == RaidChest.LASER || st == RaidChest.THROW || st == RaidChest.RAIN; }
+    // DPB mod 1.0.47: + DIE (al final de la raid se queda abierto y vacio)
+    private static boolean open(int st) { return st == RaidChest.OPEN || st == RaidChest.LASER || st == RaidChest.THROW || st == RaidChest.RAIN || st == RaidChest.DIE; }
 
     private static void onTick(ClientTickEvent.Post e) {
         if (!on) return;
@@ -83,8 +84,9 @@ final class ChestFairy {
         age++;
         Entity en = mc.level.getEntity(ent);
         if (en != null) pos = en.position();
-        boolean dead = state == RaidChest.DIE;
-        if (dead) { if (++dieAge > SHAKE + 46) { on = false; return; } }
+        // DPB mod 1.0.47: DIE = cae (el servidor deja de hablar: tope 240 ticks); BREAK = pedazos 46 ticks
+        boolean dead = state == RaidChest.DIE || state == RaidChest.BREAK;
+        if (dead) { if (++dieAge > (state == RaidChest.BREAK ? 46 : 240)) { on = false; return; } }
         else if (++quiet > 30) { on = false; return; }     // el servidor ya no habla de el: raid cortada
         speed = speed.lerp(pos.subtract(last), 0.35);
         last = pos;
@@ -93,7 +95,7 @@ final class ChestFairy {
         pwO = pw;
         if (chg >= 0) chg++;
         if (lit < 99) lit++;
-        float want = state == RaidChest.REST ? 0 : state == RaidChest.CHARGE ? 0.6f * Math.min(1, chg / (float) RaidChest.CHARGE_AT) : 1;
+        float want = state == RaidChest.REST || state == RaidChest.DIE ? 0 : state == RaidChest.CHARGE ? 0.6f * Math.min(1, chg / (float) RaidChest.CHARGE_AT) : 1;
         pw += (want - pw) * (want > pw && state != RaidChest.CHARGE ? 0.35f : 0.08f);
         float to = yaw;
         if (state == RaidChest.LASER) to = -lzYaw * Mth.DEG_TO_RAD;   // 1.0.20: mira por donde dispara
@@ -128,7 +130,7 @@ final class ChestFairy {
         Vec3 c = en != null ? en.getPosition(pt) : pos;
         dPw = Mth.lerp(pt, pwO, pw); dChg = chg < 0 ? -1 : chg + pt; dLit = lit + pt;
         draw(s, e.getPoseStack().last().pose(), c, e.getCamera().getPosition(), e.getCamera().getLeftVector(), e.getCamera().getUpVector(), new ArrayList<>(TRAIL),
-                Mth.lerp(pt, yawO, yaw), Mth.lerp(pt, rollO, roll), Mth.lerp(pt, lidO, lid), Mth.lerp(pt, tiltO, tilt), age + pt, state == RaidChest.DIE ? dieAge + pt : -1);
+                Mth.lerp(pt, yawO, yaw), Mth.lerp(pt, rollO, roll), Mth.lerp(pt, lidO, lid), Mth.lerp(pt, tiltO, tilt), age + pt, state == RaidChest.BREAK ? SHAKE + dieAge + pt : -1);
         if (now[0] != null) bs.endBatch(now[0]);
         VfxBuffers.flush();
     }
