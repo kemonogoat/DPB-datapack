@@ -33,8 +33,8 @@ import java.util.Optional;
 public final class TowerFx {
     private TowerFx() {}
 
-    public static final int BROKEN = 0, REGEN = 1, CHARGE = 2, EYE = 3, SHOT = 4, SHOT_HIT = 5, KEY = 6;
-    private static final List<Shot> SHOTS = new ArrayList<>();
+    public static final int BROKEN = 0, REGEN = 1, CHARGE = 2, EYE = 3, SHOT = 4, SHOT_HIT = 5, KEY = 6, SKULL = 7, SKULL_HIT = 8;   // DPB mod 1.0.51: 7/8 calaveras wither
+    private static final List<Shot> SHOTS = new ArrayList<>(), SKULLS = new ArrayList<>();
     private static int nextId = 1, forcedRegen;
     private static Vec3 forcedAt = Vec3.ZERO;
 
@@ -87,13 +87,97 @@ public final class TowerFx {
     public static int shot(ServerLevel l, Vec3 pos, Vec3 dir, float speed, float dmg, float grav) {
         if (SHOTS.size() > 300) return 0;
         Shot s = new Shot();
-        s.id = nextId++; s.pos = pos; s.vel = dir.normalize().scale(speed); s.grav = grav; s.dmg = dmg; s.life = 120;
+        s.id = nextId++; s.pos = pos; s.vel = aim(l, pos, dir.normalize(), speed, grav); s.grav = grav; s.dmg = dmg; s.life = 120;
         SHOTS.add(s);
         send(l, SHOT, s.id, pos, s.vel, 0xC7F2FF, grav, s.life);
         return 1;
     }
 
+    /**
+     * DPB mod 1.0.51: punteria de las flechas: si hay un jugador a menos de 40 grados de dir (y a 2-120 bloques), sube o baja la
+     * flecha lo justo para que la gravedad y el rozamiento (0,99) la lleven a la altura de su pecho a esa distancia; el giro
+     * horizontal no se toca (los abanicos siguen abiertos). Ejecutor: servidor (shot) / forzar: /dpb attack cp/t23 o cp/a21
+     */
+    private static Vec3 aim(ServerLevel l, Vec3 pos, Vec3 dir, float speed, float grav) {
+        ServerPlayer best = null;
+        double bestDot = Math.cos(Math.toRadians(40));
+        for (ServerPlayer p : l.players()) {
+            if (p.isSpectator() || p.isCreative() || !p.isAlive()) continue;
+            Vec3 to = p.position().add(0, 1.1, 0).subtract(pos);
+            double d = to.length();
+            if (d < 2 || d > 120) continue;
+            double dot = to.scale(1 / d).dot(dir);
+            if (dot > bestDot) { bestDot = dot; best = p; }
+        }
+        Vec3 v = dir.scale(speed);
+        if (best == null || grav <= 0) return v;
+        Vec3 to = best.position().add(0, 1.1, 0).subtract(pos);
+        Vec3 hz = new Vec3(dir.x, 0, dir.z);
+        double h = hz.length();
+        if (h < 1e-3) return v;
+        hz = hz.scale(1 / h);
+        double target = Math.sqrt(to.x * to.x + to.z * to.z), want = to.y;
+        double pitch = Math.atan2(dir.y, h);
+        for (int it = 0; it < 6; it++) {   // tiro simulado: corrige el angulo por lo que se queda corto o largo
+            Vec3 sv = hz.scale(Math.cos(pitch) * speed).add(0, Math.sin(pitch) * speed, 0), sp = Vec3.ZERO;
+            int n = 0;
+            while (Math.sqrt(sp.x * sp.x + sp.z * sp.z) < target && n++ < 120) { sp = sp.add(sv); sv = sv.scale(0.99).add(0, -grav, 0); }
+            double miss = want - sp.y;
+            if (Math.abs(miss) < 0.2) break;
+            pitch += Math.atan2(miss, Math.max(1, target)) * 0.9;
+            pitch = Math.max(-1.45, Math.min(1.45, pitch));
+        }
+        return hz.scale(Math.cos(pitch) * speed).add(0, Math.sin(pitch) * speed, 0);
+    }
+
+    /**
+     * DPB mod 1.0.51: calavera wither propia (sustituye a la vanilla de f1/sk_*, shoot_skull_*): sale de pos hacia dir a speed
+     * bloques/tick en linea recta, atraviesa bloques y vive 100 ticks; al tocar a un jugador hace lo de f1/sk_boom (8 de dano
+     * wither_skull del dragon, Wither II 10 s y 5 de explosion a los de 2,5 bloques). El cliente la dibuja en 3D con estela negra.
+     * Ejecutor: /dpbhook tower skull <vel> / forzar: execute at @p rotated ~ 0 positioned ^ ^1 ^8 rotated ~180 0 run dpbhook tower skull 1
+     */
+    public static int skull(ServerLevel l, Vec3 pos, Vec3 dir, float speed) {
+        if (SKULLS.size() > 200) return 0;
+        Shot s = new Shot();
+        s.id = nextId++; s.pos = pos; s.vel = dir.normalize().scale(speed); s.life = 100;
+        SKULLS.add(s);
+        send(l, SKULL, s.id, pos, s.vel, 0x1A0A22, 1, s.life);
+        return 1;
+    }
+
+    private static void skullsTick(ServerLevel end) {
+        if (SKULLS.isEmpty()) return;
+        var reg = end.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+        Entity dragon = end.getDragons().isEmpty() ? null : end.getDragons().get(0);
+        for (Iterator<Shot> it = SKULLS.iterator(); it.hasNext(); ) {
+            Shot s = it.next();
+            Vec3 a = s.pos, b = a.add(s.vel);
+            ServerPlayer hit = null;
+            for (ServerPlayer p : end.players()) {
+                if (p.isSpectator() || p.isCreative() || !p.isAlive()) continue;
+                AABB bb = p.getBoundingBox().inflate(0.35);
+                if (bb.clip(a, b).isPresent() || bb.contains(a)) { hit = p; break; }
+            }
+            if (hit != null) {
+                Vec3 at = hit.position().add(0, 1.1, 0);
+                DamageSource ws = dragon != null ? new DamageSource(reg.getHolderOrThrow(DamageTypes.WITHER_SKULL), dragon) : new DamageSource(reg.getHolderOrThrow(DamageTypes.MAGIC));
+                hit.hurt(ws, 8);
+                hit.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 200, 1));
+                for (ServerPlayer p : end.players())
+                    if (p != hit && !p.isSpectator() && p.position().distanceTo(at) <= 2.5) p.hurt(new DamageSource(reg.getHolderOrThrow(DamageTypes.EXPLOSION)), 5);
+                end.playSound(null, at.x, at.y, at.z, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 0.6f, 1.3f);
+                end.playSound(null, at.x, at.y, at.z, SoundEvents.WITHER_HURT, SoundSource.HOSTILE, 0.5f, 1.4f);
+                send(end, SKULL_HIT, s.id, at, s.vel, 0x1A0A22, 1, 0);
+                it.remove();
+                continue;
+            }
+            s.pos = b;
+            if (++s.age > s.life || s.pos.y < end.getMinBuildHeight()) { send(end, SKULL_HIT, s.id, s.pos, Vec3.ZERO, 0, 0, 0); it.remove(); }
+        }
+    }
+
     private static void shotsTick(ServerLevel end) {
+        skullsTick(end);
         if (SHOTS.isEmpty()) return;
         var holder = end.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getHolderOrThrow(DamageTypes.ARROW);
         for (Iterator<Shot> it = SHOTS.iterator(); it.hasNext(); ) {
@@ -124,7 +208,9 @@ public final class TowerFx {
     /** Quita todas las flechas (f1/off, tb_end). */
     public static int clearShots(ServerLevel l) {
         for (Shot s : SHOTS) send(l, SHOT_HIT, s.id, s.pos, Vec3.ZERO, 0, 0, 0);
+        for (Shot s : SKULLS) send(l, SKULL_HIT, s.id, s.pos, Vec3.ZERO, 0, 0, 0);   // DPB mod 1.0.51
         SHOTS.clear();
+        SKULLS.clear();
         return 1;
     }
 

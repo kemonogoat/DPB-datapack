@@ -154,7 +154,14 @@ public final class DpbCommand {
                                     return dpb.island.TowerFx.shot(c.getSource().getLevel(), c.getSource().getPosition(), net.minecraft.world.phys.Vec3.directionFromRotation(rot.x, rot.y),
                                             com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "dmg"),
                                             com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "grav"));
-                                }))))))
+                                })))))
+                        // DPB mod 1.0.51: /dpbhook tower skull <vel>: calavera wither propia que atraviesa bloques (island.TowerFx.skull) /
+                        // ejecutor: el que dispara, en la boca y con su giro / forzar: /dpb attack cp/a14
+                        .then(Commands.literal("skull").then(Commands.argument("speed", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.05f, 8)).executes(c -> {
+                            var rot = c.getSource().getRotation();
+                            return dpb.island.TowerFx.skull(c.getSource().getLevel(), c.getSource().getPosition(), net.minecraft.world.phys.Vec3.directionFromRotation(rot.x, rot.y),
+                                    com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"));
+                        }))))
                 // DPB mod 1.0.40: /dpbhook cpx <slam|meteors|rods|servants|bounce|sonic|igloo|stop>: ataques 26-32 de la Chaos Prison (Java
                 // dpb.ai.dragon.PrisonAttacks) / ejecutor: cpn/a26..a32 / forzar: /dpb attack cp/a26
                 .then(Commands.literal("cpx").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())

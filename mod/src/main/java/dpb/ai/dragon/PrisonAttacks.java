@@ -170,24 +170,22 @@ public final class PrisonAttacks {
         return t >= 180;
     }
 
-    // ---- 28 END RODS: 3 anillos de 24 varas que avanzan 1 bloque cada 2 ticks hasta 40; cada vara dura 10 ticks y pega 3
+    // ---- 28 END RODS: 3 anillos de 24 varas que avanzan 1 bloque cada 2 ticks hasta 40; cada vara pega 6 a 1,6 bloques
+    // DPB mod 1.0.51: las varas ya no son bloques: el mod las dibuja como objetos 3D grandes que brotan del suelo (lines rods, un
+    // paquete por anillo y paso) y pegan el doble (3 -> 6) / ejecutor: servidor (cpn/a28) / forzar: /dpbhook cpx rods
     private static boolean rods(ServerLevel end, EnderDragon d, Vec3 c, Vec3 g) {
         if (t == 1) { sound(end, c, "entity.ender_dragon.growl", 4f, 0.9f); fx(end, g, "lines ring %s 4 0 F2E6FF 20"); }
-        BlockState rod = Blocks.END_ROD.defaultBlockState();
         for (int w = 0; w < 3; w++) {
             int s = t - 20 - w * 30;
             if (s < 0 || s % 2 != 0 || s / 2 > 40) continue;
             int dist = 3 + s / 2;
             if (dist % 4 == 0) sound(end, g, "block.amethyst_block.resonate", 2f, 1.6f);
+            fx(end, g, "lines rods %s " + dist + " " + (w * 7.5) + " F2E6FF 12");
             for (int i = 0; i < 24; i++) {
                 double a = Math.toRadians(i * 15 + w * 7.5);
                 Vec3 p0 = ground(end, g.x + Math.cos(a) * dist, g.z + Math.sin(a) * dist);
-                BlockPos bp = BlockPos.containing(p0);
-                if (!end.getBlockState(bp).isAir()) continue;
-                TempBlocks.put(end, bp, rod, 10);
-                if (i % 3 == 0) fx(end, p0, "puff spark %s 0.2 0.6 0.2 0.05 2 0.6 F2E6FF");
                 for (ServerPlayer p : targets(end))
-                    if (Math.abs(p.getX() - p0.x) < 1.1 && Math.abs(p.getZ() - p0.z) < 1.1 && Math.abs(p.getY() - p0.y) < 2) hit(end, p, 3);
+                    if (Math.abs(p.getX() - p0.x) < 1.6 && Math.abs(p.getZ() - p0.z) < 1.6 && Math.abs(p.getY() - p0.y) < 2.6) hit(end, p, 6);
             }
         }
         return t >= 20 + 60 + 82 + 12;

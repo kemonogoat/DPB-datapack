@@ -1,3 +1,4 @@
+# DPB mod 1.0.51: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
 # DPB mod 1.0.41: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
 # DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v198: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Ejecutor: dragon. Forzar: automatico
@@ -11,6 +12,7 @@ scoreboard players set $pu5 dke.f1 0
 scoreboard players set $pu6 dke.f1 0
 scoreboard players set $pu7 dke.f1 0
 scoreboard players set $pu8 dke.f1 0
+scoreboard players set $pu9 dke.f1 0
 scoreboard players set $pu10 dke.f1 0
 scoreboard players set $pu11 dke.f1 0
 scoreboard players set $pu12 dke.f1 0

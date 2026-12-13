@@ -72,6 +72,7 @@ public final class Intro {
         BossOrbFx.init();  // DPB mod 1.0.34: orbe del jefe de la raid
         OrbFx.init();      // DPB mod 1.0.42: orbes (VfxPayload.ORBFX)
         CpDeath.init();    // DPB mod 1.0.44: muerte vanilla de Chaos Prison
+        TexBeams.init();   // DPB mod 1.0.51: rayos con textura (lines 21-29)
         TowerFx.init();    // DPB mod 1.0.35: torres de Chaos Prison
         BouncingFx.init();   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
         AttackFx.init();   // DPB mod 1.0.23

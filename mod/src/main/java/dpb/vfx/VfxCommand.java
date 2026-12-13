@@ -495,8 +495,28 @@ public final class VfxCommand {
                         a = 1;
                     }
                     Entity ex = c.getSource().getEntity();
+                    String tex = "";
+                    // DPB mod 1.0.51: rbeam (21) y hbeam (22) hasta el primer bloque. aim (25): de pos al ejecutor. cbeam (26): de pos al dragon mas cercano.
+                    // Ejecutor: el del ataque / forzar: /dpbvfx lines rbeam|hbeam|aim|cbeam ...
+                    if (kind == 21 || kind == 22) {
+                        var lvl = c.getSource().getLevel();
+                        Vec3 end = p.add(dv.scale(Math.max(1, a)));
+                        var hit = lvl.clip(new net.minecraft.world.level.ClipContext(p, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty()));
+                        end = hit.getLocation();
+                        a = 1;   // DPB mod 1.0.52: rbeam ya no cambia al tocar a un jugador
+                        dv = end;
+                    } else if (kind == 25) {
+                        if (ex == null) return 0;
+                        dv = ex.position();
+                    } else if (kind == 26) {
+                        var dr = c.getSource().getLevel().getEntitiesOfClass(net.minecraft.world.entity.boss.enderdragon.EnderDragon.class,
+                                new net.minecraft.world.phys.AABB(p, p).inflate(220), e -> e.isAlive());
+                        if (dr.isEmpty()) return 0;
+                        dv = dr.get(0).position().add(0, 1.5, 0);
+                    }
                     return send(c, p, new VfxPayload(VfxPayload.LINES, ex == null ? 0 : ex.getId(), p.x, p.y, p.z, dv.x, dv.y, dv.z,
-                            puffColor(StringArgumentType.getString(c, "color")), a, IntegerArgumentType.getInteger(c, "life"), kind, 0f, b, ""), false);
+                            puffColor(StringArgumentType.getString(c, "color")), a, IntegerArgumentType.getInteger(c, "life"), kind, 0f, b, tex), false);
                 }))))))))
             // DPB mod 1.0.24: /dpbvfx shape (ver cabecera): figura de puntos de un ataque en un solo paquete. Ejecutor: el del ataque.
             // Forzar: /dpbvfx shape glow 1 1 FF00FF 0,0.2,0 1,0.2,0 2,0.2,0
@@ -524,7 +544,8 @@ public final class VfxCommand {
     public static final java.util.List<String> LINES = java.util.List.of("spear", "drop", "mark", "hex", "ring", "implode", "blast", "wave", "nova", "tbeam", "xcut", "sqboom",   // DPB mod 1.0.32: + xcut, sqboom (UGLY IMPACT)
             "inkx", "charge", "crown", "zap", "atom", "uiring",   // DPB mod 1.0.33: X a pincel, carga de FISSION, corona, impacto electrico, atomo, aviso
             "flare", "eye",   // DPB mod 1.0.34
-            "pdome");   // DPB mod 1.0.44: explosion de la intro de Prime: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
+            "pdome",
+            "rbeam", "hbeam", "lava", "sboom", "aim", "cbeam", "pbeam", "rods", "cross", "tnt");   // DPB mod 1.0.51: rayos con textura y VFX de la Chaos Prison (vfx.client.TexBeams). DPB mod 1.0.44: explosion de la intro de Prime: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
 
     /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
      *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */

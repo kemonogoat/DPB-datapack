@@ -57,6 +57,7 @@ final class AttackLines {
     // (ClientVfx.onPayloads) / forzar: /dpbvfx lines ...
     static void add(VfxPayload pl) {
         int kind = pl.count();
+        if (TexBeams.mine(kind)) { TexBeams.add(pl); return; }   // DPB mod 1.0.51: rayos con textura (21-29)
         Vec3 p = new Vec3(pl.x(), pl.y(), pl.z()), d = new Vec3(pl.x2(), pl.y2(), pl.z2());
         if (pl.ent() != 0) for (One o : LIST) if (o.kind == kind && o.key == pl.ent() && (kind != TBEAM || o.b == pl.size2())) {
             float k = Mth.clamp(o.age - o.upd, 0, 1);

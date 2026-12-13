@@ -46,6 +46,7 @@ public final class TowerFx {
     private TowerFx() {}
 
     private static final Random RND = new Random();
+    private static final ItemStack SKULL = new ItemStack(Items.WITHER_SKELETON_SKULL);   // DPB mod 1.0.51
     private static final ItemStack ARROW = new ItemStack(Items.ARROW), KEY0 = new ItemStack(Items.TRIAL_KEY), KEY1 = new ItemStack(Items.OMINOUS_TRIAL_KEY);
     private static final int[] FLAME_COLS = {0xFF3FD8, 0xE040FF, 0xB04CFF, 0xFF5FA8, 0x7F5CFF, 0xFF7A3D, 0x3DD8FF, 0xFFD23D};
 
@@ -64,7 +65,7 @@ public final class TowerFx {
     private static final Map<Long, Tower> REGEN = new HashMap<>();
     private static final List<Flame> FLAMES = new ArrayList<>();
     private static final Map<Integer, Eye> EYES = new HashMap<>();
-    private static final Map<Integer, Shot> SHOTS = new HashMap<>();
+    private static final Map<Integer, Shot> SHOTS = new HashMap<>(), SKULLS = new HashMap<>();   // DPB mod 1.0.51: + calaveras wither
     private static int age;
 
     static void init() {
@@ -117,7 +118,25 @@ public final class TowerFx {
                 if (p.size() > 0) burst(new Vec3(p.x(), p.y(), p.z()), 0xC7F2FF, 10, 0.25);
                 if (s == null) return;
             }
+            case 7 -> {   // DPB mod 1.0.51: calavera wither (island.TowerFx.skull): linea recta, atraviesa bloques
+                Shot s = new Shot();
+                s.id = p.ent(); s.pos = new Vec3(p.x(), p.y(), p.z()); s.vel = new Vec3(p.x2(), p.y2(), p.z2()); s.life = Math.max(1, p.life());
+                SKULLS.put(s.id, s);
+            }
+            case 8 -> {
+                SKULLS.remove(p.ent());
+                if (p.size() > 0) skullBoom(new Vec3(p.x(), p.y(), p.z()));
+            }
             default -> { }
+        }
+    }
+
+    // DPB mod 1.0.51: choque de la calavera: humo negro, chispas moradas y fogonazo / ejecutor: cliente / forzar: /dpb attack cp/a14
+    private static void skullBoom(Vec3 c) {
+        ClientVfx.handle(new VfxPayload(VfxPayload.BURST, 0, c.x, c.y, c.z, 0, 0, 0, 0x5A2A6E, 1.4f, 0, 0, 0));
+        for (int i = 0; i < 18; i++) {
+            ClientVfx.P q = ClientVfx.add(i % 3 == 0 ? 8 : 6, c.x, c.y, c.z, i % 3 == 0 ? 0xB04CFF : 0x120A16, 0.3f + RND.nextFloat() * 0.4f, 16 + RND.nextInt(14));
+            q.vx = rnd(0.25); q.vy = rnd(0.2) + 0.05; q.vz = rnd(0.25); q.drag = 0.86f;
         }
     }
 
@@ -230,6 +249,15 @@ public final class TowerFx {
                 q.round = true; q.drag = 0.8f;
             }
         }
+        for (Iterator<Shot> it = SKULLS.values().iterator(); it.hasNext(); ) {   // DPB mod 1.0.51: calaveras: estela y humo negro
+            Shot s = it.next();
+            s.trail.addFirst(s.pos);
+            while (s.trail.size() > 14) s.trail.removeLast();
+            s.pos = s.pos.add(s.vel);
+            if (++s.age > s.life) { it.remove(); continue; }
+            ClientVfx.P q = ClientVfx.add(6, s.pos.x + rnd(0.2), s.pos.y + rnd(0.2), s.pos.z + rnd(0.2), 0x0E0812, 0.35f + RND.nextFloat() * 0.25f, 14 + RND.nextInt(8));
+            q.vy = 0.02; q.drag = 0.9f;
+        }
     }
 
     private static double rnd(double s) { return (RND.nextDouble() - 0.5) * 2 * s; }
@@ -248,11 +276,11 @@ public final class TowerFx {
         }
     }
 
-    private static void clear() { BROKEN.clear(); CHARGE.clear(); REGEN.clear(); FLAMES.clear(); EYES.clear(); SHOTS.clear(); }
+    private static void clear() { BROKEN.clear(); CHARGE.clear(); REGEN.clear(); FLAMES.clear(); EYES.clear(); SHOTS.clear(); SKULLS.clear(); }
 
     private static void onRender(RenderLevelStageEvent e) {
         if (e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || Minecraft.getInstance().level == null) return;
-        if (FLAMES.isEmpty() && REGEN.isEmpty() && EYES.isEmpty() && SHOTS.isEmpty()) return;
+        if (FLAMES.isEmpty() && REGEN.isEmpty() && EYES.isEmpty() && SHOTS.isEmpty() && SKULLS.isEmpty()) return;
         Minecraft mc = Minecraft.getInstance();
         MultiBufferSource.BufferSource bs = VfxBuffers.get();
         Matrix4f m = e.getPoseStack().last().pose();
@@ -281,6 +309,38 @@ public final class TowerFx {
             Vector3f ax = s.vel.toVector3f().normalize();
             Quaternionf q = new Quaternionf().rotateAxis((s.age + pt) * 0.6f, ax.x, ax.y, ax.z).mul(ItemSprite.along(s.vel, c.scale(-1)));
             ItemSprite.draw(bs, m, c, q, 1.15f, ARROW);
+        }
+
+        // DPB mod 1.0.51: calaveras wither en 3D: miran hacia donde van, se bambolean y giran, con estela negra (mezcla normal)
+        // y un halo morado / ejecutor: cliente / forzar: /dpb attack cp/a14
+        if (!SKULLS.isEmpty()) {
+            for (Shot s : SKULLS.values()) {
+                Vec3 c = s.pos.add(s.vel.scale(pt)).subtract(cp);
+                float tt = s.age + pt;
+                float yaw = (float) Math.atan2(s.vel.x, s.vel.z), pitch = (float) Math.atan2(-s.vel.y, Math.sqrt(s.vel.x * s.vel.x + s.vel.z * s.vel.z));
+                Quaternionf q = new Quaternionf().rotateY(yaw).rotateX(pitch).rotateZ(0.5f * Mth.sin(tt * 0.45f + s.id)).rotateY(0.35f * Mth.sin(tt * 0.3f)).rotateX(0.25f * Mth.cos(tt * 0.37f));
+                ItemSprite.draw(bs, m, c.add(0, 0.12 * Mth.sin(tt * 0.5f), 0), q, 1.7f * (1 + 0.05f * Mth.sin(tt * 0.8f)), SKULL);
+            }
+            RenderType dk = ClientVfx.spriteType("glow", true, true);
+            VertexConsumer d = bs.getBuffer(dk);
+            for (Shot s : SKULLS.values()) {
+                Vec3 last = s.pos.add(s.vel.scale(pt)).subtract(cp);
+                int i = 0;
+                for (Vec3 q : s.trail) {
+                    Vec3 r = q.subtract(cp);
+                    float k = 1 - ++i / 15f;
+                    Intro.ribbon(d, m, last, r, 1.1f * k + 0.2f, 0x000000, 0.75f * k);
+                    last = r;
+                }
+            }
+            bs.endBatch(dk);
+            RenderType gt = ClientVfx.spriteType("glow", false, true);
+            VertexConsumer g = bs.getBuffer(gt);
+            for (Shot s : SKULLS.values()) {
+                Vec3 c = s.pos.add(s.vel.scale(pt)).subtract(cp);
+                new Intro.Plane(g, m, c, l, u).sprite(0, 0, 2.6f + 0.3f * Mth.sin((s.age + pt) * 0.6f), 0, 1, 0x6A2C8E, 0.35f);
+            }
+            bs.endBatch(gt);
         }
 
         // capa de regeneracion (mezcla normal, 35 %)

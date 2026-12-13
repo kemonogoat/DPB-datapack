@@ -1,5 +1,21 @@
-Dragon Prime Battle - DPB mod 1.0.50 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.52 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.52]
+- Chaos Prison: los 2 laseres que giran alrededor del dragon son siempre el rojo fino (ya no cambian al tocar a un jugador); el laser que dispara el dragon (a23) es el naranja ancho con vetas y circulo magico, y deja charcos de lava morada.
+  Probar: /dpb attack cp/a4 y cp/a23
+
+[DPB mod 1.0.51]
+- Chaos Prison: sin los anillos de particulas al explotar el dragon al empezar.
+- Laseres con textura (beams recursos): el laser que gira alrededor del dragon es el rojo fino con brillo y, al tocar a un jugador, el naranja ancho con circulo magico y explosion; el laser que dispara el dragon es el amarillo en helice y deja charcos de lava morada.
+- Carga de las torres al dragon y rayos del dragon cargado: rayo violeta con textura; los rayos dejan charcos de lava morada en vez de fuego magico.
+- El disparo pasivo del dragon es una TNT animada (gira, parpadea, brillo rojo, estela y humo).
+- Sonic boom del dragon y de las torres con la textura del warden; el marcado antes del disparo es una linea de VFX con flechas y diana.
+- Flechas de las torres, del dragon y de los saqueadores: apuntan compensando la gravedad y atraviesan la jaula (las del dragon con menos dispersion).
+- a9 (sonic boom x3) vuelve a salir: llevaba fuera de la bolsa. La cruz de colmillos (a17) avisa con una cruz de VFX.
+- END RODS: varas 3D grandes (objetos animados, no bloques) con el doble de dano.
+- Calaveras wither propias: atraviesan paredes, en 3D con estela negra.
+  Probar: /dpb attack cp/a4, cp/a9, cp/a11, cp/a14, cp/a17, cp/a21, cp/a23, cp/t20; /dpbhook cpx rods
 
 [DPB mod 1.0.50]
 - Intro: las alas ya no tienen ojos (quitados los de 1.0.47-1.0.49 y su textura).
@@ -12,16 +28,3 @@ LOG DE CAMBIOS (ultimos 5)
 [DPB mod 1.0.48]
 - LITTLE SUPPORT: aura verde lima de "especial recursos": circulo de runas que gira en el suelo, borde doble, anillos de energia que suben en espiral y motas; al curar los anillos salen hacia arriba con un destello.
   Probar: /dpbhook chest support
-
-[DPB mod 1.0.47]
-- Set of Fools: el muro de fuego morado vuelve a verse siempre (suelo de reserva donde el cliente no lo encuentra) con llamas animadas nuevas, olas de altura y brillo en el suelo. Sin la animacion de viento de la isla.
-- RANDOM RAIN: el cofre sube mas, los objetos caen mas lentos (unos se dejan caer y otros salen lanzados), la lluvia dura 10 s mas y los especiales caen y vuelven al cofre mas despacio.
-- Llamaradas de las grietas: rastro de cuadrados de fuego, humo pequeno, charquitos de Dragon Blood (sin dano) mientras estan activas y lenguas de fuego animadas.
-- TORNADO HOLD un 50 % mas grande y rehecho: vetas en espiral azul/violeta, nucleo blanco rosado, rayos y ondas en el suelo. BUMERANXE: 3 hachas seguidas y con brillo. CHEST BEAM: deja un rastro de energia verde en el suelo.
-- Final de la raid: al morir el wither, todas las grietas y el cofre lanzan una llamarada larga al centro que forma el ojo de ender; el cofre se queda vacio y apagado, cae y se rompe en pedazos; luego suena el outro.
-- Intro: ojos realistas en las alas (se abren en el climax, parpadean y miran a todos lados).
-  Probar: /dpb summon; /dpb skip wave; /dpbhook chest rain|tornado|axe|laser; /dpb skip raid
-
-[DPB mod 1.0.46]
-- Cofre de ender: cada oleada desbloquea un ataque nuevo: 1 eye spin dash, 2 espadas, 3 laser, 4 tornado hold, 5 random rain, 6 bumeranxe, 7 little support. /dpbhook chest <ataque> los sigue forzando todos.
-  Probar: /dpb summon y /dpb skip wave

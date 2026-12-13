@@ -1,3 +1,4 @@
+# DPB mod 1.0.51: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
 # DPB mod 1.0.41: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
 # DPB mod 1.0.40: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
 # Ultimate v199: la bolsa del dragon (a1-a25) no se rellena mientras falten a11/a13 que solo esperan a las torres (f1/pick_wait). Ejecutor: dragon. Forzar: automatico en Chaos Prison
@@ -39,6 +40,8 @@ execute if score $pk dke.f1 matches 1.. unless score $pu7 dke.f1 matches 1.. unl
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 7
 execute if score $pk dke.f1 matches 1.. unless score $pu8 dke.f1 matches 1.. unless score $pl dke.f1 matches 8 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 8
+execute if score $pk dke.f1 matches 1.. unless score $pu9 dke.f1 matches 1.. unless score $pl dke.f1 matches 9 run scoreboard players remove $pk dke.f1 1
+execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 9
 execute if score $pk dke.f1 matches 1.. unless score $pu10 dke.f1 matches 1.. unless score $pl dke.f1 matches 10 run scoreboard players remove $pk dke.f1 1
 execute if score $pk dke.f1 matches 0 if score $i dke.f1 matches 0 run scoreboard players set $i dke.f1 10
 execute if score $pk dke.f1 matches 1.. unless score $pu11 dke.f1 matches 1.. unless score $pl dke.f1 matches 11 unless score $ta dke.f1 matches 1.. if entity @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair,limit=1] run scoreboard players remove $pk dke.f1 1
