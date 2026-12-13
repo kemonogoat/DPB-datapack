@@ -1,0 +1,27 @@
+Dragon Prime Battle - DPB mod 1.0.50 (1.21.1 NeoForge)
+LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.50]
+- Intro: las alas ya no tienen ojos (quitados los de 1.0.47-1.0.49 y su textura).
+  Probar: /dpb summon (invocacion)
+
+[DPB mod 1.0.49]
+- Intro: las alas ya solo tienen 2 ojos, uno en cada ala (en el centro del ala superior, algo mas grandes).
+  Probar: /dpb summon (invocacion)
+
+[DPB mod 1.0.48]
+- LITTLE SUPPORT: aura verde lima de "especial recursos": circulo de runas que gira en el suelo, borde doble, anillos de energia que suben en espiral y motas; al curar los anillos salen hacia arriba con un destello.
+  Probar: /dpbhook chest support
+
+[DPB mod 1.0.47]
+- Set of Fools: el muro de fuego morado vuelve a verse siempre (suelo de reserva donde el cliente no lo encuentra) con llamas animadas nuevas, olas de altura y brillo en el suelo. Sin la animacion de viento de la isla.
+- RANDOM RAIN: el cofre sube mas, los objetos caen mas lentos (unos se dejan caer y otros salen lanzados), la lluvia dura 10 s mas y los especiales caen y vuelven al cofre mas despacio.
+- Llamaradas de las grietas: rastro de cuadrados de fuego, humo pequeno, charquitos de Dragon Blood (sin dano) mientras estan activas y lenguas de fuego animadas.
+- TORNADO HOLD un 50 % mas grande y rehecho: vetas en espiral azul/violeta, nucleo blanco rosado, rayos y ondas en el suelo. BUMERANXE: 3 hachas seguidas y con brillo. CHEST BEAM: deja un rastro de energia verde en el suelo.
+- Final de la raid: al morir el wither, todas las grietas y el cofre lanzan una llamarada larga al centro que forma el ojo de ender; el cofre se queda vacio y apagado, cae y se rompe en pedazos; luego suena el outro.
+- Intro: ojos realistas en las alas (se abren en el climax, parpadean y miran a todos lados).
+  Probar: /dpb summon; /dpb skip wave; /dpbhook chest rain|tornado|axe|laser; /dpb skip raid
+
+[DPB mod 1.0.46]
+- Cofre de ender: cada oleada desbloquea un ataque nuevo: 1 eye spin dash, 2 espadas, 3 laser, 4 tornado hold, 5 random rain, 6 bumeranxe, 7 little support. /dpbhook chest <ataque> los sigue forzando todos.
+  Probar: /dpb summon y /dpb skip wave
