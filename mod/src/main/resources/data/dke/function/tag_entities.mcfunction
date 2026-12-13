@@ -1,0 +1,3 @@
+# DPB mod 1.0.41: sin nubes de aliento por variante / ejecutor: entidad nueva de la guarida / forzar: corre solo
+# DPB mod 1.0.39: cristales y tick del dragon pasados a Java (dpb.ai.dragon.DragonTick, dpb.island.EndCrystals) / ejecutor: entidad nueva de la guarida / forzar: corre solo
+execute if entity @s[type=minecraft:enderman] if entity @e[type=minecraft:ender_dragon,distance=..128,limit=1] run function dke:tag_entities/tag_ticking

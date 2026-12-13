@@ -1,1 +1,0 @@
-execute positioned over motion_blocking run summon evoker_fangs ~ ~ ~
