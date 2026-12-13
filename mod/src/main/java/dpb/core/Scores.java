@@ -10,7 +10,7 @@ import net.minecraft.world.scores.criteria.ObjectiveCriteria;
 import net.minecraft.network.chat.Component;
 
 /**
- * Puente con el scoreboard del datapack (objetivos dke.*). Lee y escribe sin crear objetivos que el datapack no tenga,
+ * Puente con el scoreboard de las funciones (objetivos dke.*). Lee y escribe sin crear objetivos que las funciones no tengan,
  * salvo {@link #set}, que crea el objetivo si falta (como hace load.mcfunction).
  */
 public final class Scores {
@@ -31,6 +31,17 @@ public final class Scores {
         if (obj == null) return fallback;
         ReadOnlyScoreInfo info = board.getPlayerScoreInfo(holder, obj);
         return info == null ? fallback : info.value();
+    }
+
+    /** DPB mod 1.0.39: puntuacion de una entidad (crea el objetivo si falta) / ejecutor: servidor / forzar: lo usan DragonTick y EndCrystals. */
+    public static void set(Entity entity, String objective, int value) {
+        MinecraftServer server = entity.getServer();
+        if (server == null) return;
+        Scoreboard board = server.getScoreboard();
+        Objective obj = board.getObjective(objective);
+        if (obj == null) obj = board.addObjective(objective, ObjectiveCriteria.DUMMY, Component.literal(objective),
+                ObjectiveCriteria.RenderType.INTEGER, false, null);
+        board.getOrCreatePlayerScore(entity, obj).set(value);
     }
 
     public static void set(MinecraftServer server, String holder, String objective, int value) {

@@ -1,5 +1,5 @@
 # DPB mod 1.0.2i: recolorea las texturas de particulas de Explosive Enhancement (MIT, de Euphony/superkat) a morado/rosa
-# para el resourcepack de DPB. Uso: python3 recolor_ee.py <carpeta de particle del jar> <carpeta de salida>
+# para los assets de DPB (dentro del mod). Uso: python3 recolor_ee.py <carpeta de particle del jar> <carpeta de salida>
 # fuego (naranja/amarillo) -> rosa/magenta, chispas -> rosa claro, humo gris -> gris morado; se respeta la luminosidad.
 import sys, os, zlib, struct, colorsys
 

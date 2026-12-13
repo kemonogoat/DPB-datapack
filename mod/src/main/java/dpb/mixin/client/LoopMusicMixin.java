@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-/** Los temas en bucle del datapack (playsound dke:music.*) los toca MusicLoops como bucle continuo. */
+/** Los temas en bucle de las funciones (playsound dke:music.*) los toca MusicLoops como bucle continuo. */
 @Mixin(ClientLevel.class)
 public abstract class LoopMusicMixin {
     @Inject(method = "playSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZJ)V", at = @At("HEAD"), cancellable = true)

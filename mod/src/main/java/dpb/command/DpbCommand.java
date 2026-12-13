@@ -24,7 +24,7 @@ import java.util.stream.StreamSupport;
 
 /**
  * Comandos de Dragon Prime Battle. {@code /dpb}: solo lo necesario para probar la pelea (saltar fases, raids y
- * oleadas, provocar ataques y reiniciar); {@code /dpb help} lo explica. {@code /dpbhook} es interno: lo usa el datapack
+ * oleadas, provocar ataques y reiniciar); {@code /dpb help} lo explica. {@code /dpbhook} es interno: lo usan las funciones
  * para pedirle cosas al mod (cambios de la isla, crear el dragon, The Final Roar, estelas de fuego) y no sale en la ayuda.
  */
 public final class DpbCommand {
@@ -32,7 +32,8 @@ public final class DpbCommand {
 
     /** Funciones de dke:force/ que no son ataques (tienen su propio comando). */
     private static final Set<String> NOT_ATTACKS = Set.of("stop", "end_reset", "raid_skip", "roar_skip", "wave_skip", "summon_intro", "summon_pearls",
-            "ws_crystals", "ws_last", "ws_rest", "test_r13", "free_dragon", "monologue", "regen_tnt");
+            "ws_crystals", "ws_last", "ws_rest", "test_r13", "free_dragon", "monologue", "regen_tnt",
+            "raid_clear", "mono_dragon", "roar_go", "ws_boom");   // DPB mod 1.0.26: auxiliares de los skips
 
     private static final SuggestionProvider<CommandSourceStack> ATTACKS = (c, b) -> SharedSuggestionProvider.suggest(attacks(c.getSource().getServer()), b);
 
@@ -58,7 +59,7 @@ public final class DpbCommand {
                 .then(Commands.literal("reset").executes(c -> fn(c, "force/end_reset"))
                         .then(Commands.literal("island").executes(c -> { IslandService.reset(IslandService.end(c.getSource().getServer())); return 1; }))));
 
-        // interno (datapack -> mod)
+        // interno (funciones -> Java)
         d.register(Commands.literal("dpbhook").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("island")
                         .then(Commands.literal("green").executes(c -> { Garden.start(end(c), Garden.Mode.GREEN, false); return 1; }))
@@ -66,6 +67,11 @@ public final class DpbCommand {
                         .then(Commands.literal("green_fast").executes(c -> { Garden.startFast(end(c)); return 1; }))
                         // DPB mod 1.0.2g: /dpbhook island wreck: las torres quedan totalmente destrozadas (dragon muerto)
                         .then(Commands.literal("wreck").executes(c -> { dpb.island.Pillars.wreckAll(end(c)); return 1; }))
+                        // DPB mod 1.0.43: /dpbhook island cages: rehace las jaulas de barrotes de las torres (Pillars.fixCages) / ejecutor: f1/init, f1/regen_one
+                        .then(Commands.literal("cages").executes(c -> dpb.island.Pillars.fixCages(end(c))))
+                        // DPB mod 1.0.27: grieta grande / borde que cae (Final Roar) / ejecutor: servidor / forzar: /dpbhook island greatcrack|edgefall
+                        .then(Commands.literal("greatcrack").executes(c -> { dpb.island.IslandBreak.greatCrack(end(c), end(c).random, 0.5f); return 1; }))
+                        .then(Commands.literal("edgefall").executes(c -> dpb.island.IslandBreak.edgeStart(end(c), end(c).random, 0.5f) ? 1 : 0))
                         .then(Commands.literal("barren").executes(c -> { Garden.start(end(c), Garden.Mode.BARREN, false); return 1; }))
                         .then(Commands.literal("sof").executes(c -> { Garden.setOfFools(end(c)); return 1; }))
                         // DPB mod 1.0.4: /dpbhook island heal: rellena de end stone los hoyos y escalones de la isla arrasada (Garden.healStart)
@@ -75,6 +81,11 @@ public final class DpbCommand {
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))
                 .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; }))
+                // DPB mod 1.0.45: + rain|tornado|axe|support (RANDOM RAIN, TORNADO HOLD, BUMERANXE, LITTLE SUPPORT)
+                // DPB mod 1.0.20: /dpbhook chest eye|feye|laser|spikes (1.0.21: swords -> spikes): el cofre de ender de la raid ataca ya (dpb.island.RaidChest.force; 0 si no hay cofre o esta invocando)
+                .then(Commands.literal("chest").then(Commands.argument("attack", StringArgumentType.word())
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"eye", "feye", "laser", "spikes", "rain", "tornado", "axe", "support"}, b))
+                        .executes(c -> dpb.island.RaidChest.force(end(c), StringArgumentType.getString(c, "attack")))))
                 // DPB mod 1.0.2g: /dpbhook endeyes <entidades>: los item_display pasan a ser ojos de End Remastered (uno distinto
                 // cada uno); sin ese mod, ojo de ender
                 .then(Commands.literal("endeyes").then(Commands.argument("targets", net.minecraft.commands.arguments.EntityArgument.entities())
@@ -86,7 +97,7 @@ public final class DpbCommand {
                 .then(Commands.literal("blackhole").executes(c -> {
                     var en = c.getSource().getEntity();
                     if (en == null) return 0;
-                    dpb.ai.dragon.BlackHole.tick(c.getSource().getLevel(), c.getSource().getPosition(), dpb.core.Scores.get(en, "tornado_t", 1));
+                    dpb.ai.dragon.BlackHole.tick(c.getSource().getLevel(), en, dpb.core.Scores.get(en, "tornado_t", 1));
                     return 1;
                 }))
                 // DPB mod 1.0.6: /dpbhook tempblock <pos> <bloque> <ticks> | clear (magma/lava temporal de ruedas y discos)
@@ -118,13 +129,102 @@ public final class DpbCommand {
                             }
                             return n;
                         }))))
+                // DPB mod 1.0.22: /dpbhook dodge: onda de viento del DODGE (dpb.ai.dragon.DragonBrain.dodgeFx); ejecutor: dragon
+                .then(Commands.literal("dodge").executes(c ->
+                        c.getSource().getEntity() instanceof EnderDragon dragon ? dpb.ai.dragon.DragonBrain.dodgeFx(dragon) : 0))
+                // DPB mod 1.0.32: /dpbhook uiblades: vuelo curvo de las espadas de UGLY IMPACT (dpb.ai.dragon.UglyBlades) / ejecutor:
+                // marcador dke.ui.c con su giro (ui/wait) / forzar: /dpb attack ugly_impact
+                // DPB mod 1.0.35: /dpbhook tower broken|charge|regen (en la posicion del ejecutor) | eye <entidad> | key <entidad> <0|1> | shot <vel> <dano> <gravedad>
+                // (desde la posicion hacia el giro del ejecutor) | clear: VFX y flechas de las torres (dpb.island.TowerFx)
+                .then(Commands.literal("tower")
+                        .then(Commands.literal("broken").executes(c -> dpb.island.TowerFx.broken(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("charge").executes(c -> dpb.island.TowerFx.charge(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("regen").executes(c -> dpb.island.TowerFx.regen(c.getSource().getLevel(), c.getSource().getPosition())))
+                        .then(Commands.literal("clear").executes(c -> dpb.island.TowerFx.clearShots(c.getSource().getLevel())))
+                        .then(Commands.literal("eye").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                                .executes(c -> dpb.island.TowerFx.eye(c.getSource().getLevel(), net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target")))))
+                        .then(Commands.literal("key").then(Commands.argument("target", net.minecraft.commands.arguments.EntityArgument.entity())
+                                .then(Commands.argument("kind", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 1))
+                                .executes(c -> dpb.island.TowerFx.key(c.getSource().getLevel(), net.minecraft.commands.arguments.EntityArgument.getEntity(c, "target"),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "kind"))))))
+                        .then(Commands.literal("shot").then(Commands.argument("speed", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.05f, 8))
+                                .then(Commands.argument("dmg", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0, 100))
+                                .then(Commands.argument("grav", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0, 1)).executes(c -> {
+                                    var rot = c.getSource().getRotation();
+                                    return dpb.island.TowerFx.shot(c.getSource().getLevel(), c.getSource().getPosition(), net.minecraft.world.phys.Vec3.directionFromRotation(rot.x, rot.y),
+                                            com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"), com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "dmg"),
+                                            com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "grav"));
+                                })))))
+                        // DPB mod 1.0.51: /dpbhook tower skull <vel>: calavera wither propia que atraviesa bloques (island.TowerFx.skull) /
+                        // ejecutor: el que dispara, en la boca y con su giro / forzar: /dpb attack cp/a14
+                        .then(Commands.literal("skull").then(Commands.argument("speed", com.mojang.brigadier.arguments.FloatArgumentType.floatArg(0.05f, 8)).executes(c -> {
+                            var rot = c.getSource().getRotation();
+                            return dpb.island.TowerFx.skull(c.getSource().getLevel(), c.getSource().getPosition(), net.minecraft.world.phys.Vec3.directionFromRotation(rot.x, rot.y),
+                                    com.mojang.brigadier.arguments.FloatArgumentType.getFloat(c, "speed"));
+                        }))))
+                // DPB mod 1.0.40: /dpbhook cpx <slam|meteors|rods|servants|bounce|sonic|igloo|stop>: ataques 26-32 de la Chaos Prison (Java
+                // dpb.ai.dragon.PrisonAttacks) / ejecutor: cpn/a26..a32 / forzar: /dpb attack cp/a26
+                .then(Commands.literal("cpx").then(Commands.argument("name", com.mojang.brigadier.arguments.StringArgumentType.word())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.stream.Stream.concat(java.util.Arrays.stream(dpb.ai.dragon.PrisonAttacks.NAMES), java.util.stream.Stream.of("stop")), sb))
+                        .executes(c -> {
+                            var l = c.getSource().getServer().getLevel(net.minecraft.world.level.Level.END);
+                            if (l == null) return 0;
+                            String n = com.mojang.brigadier.arguments.StringArgumentType.getString(c, "name");
+                            if (n.equals("stop")) { dpb.ai.dragon.PrisonAttacks.clear(l); return 1; }
+                            return dpb.ai.dragon.PrisonAttacks.start(l, n);
+                        })))
+                .then(Commands.literal("uiblades").executes(c -> dpb.ai.dragon.UglyBlades.launch(c.getSource())))
+                // DPB mod 1.0.36: /dpbhook bouncing bi|tri|stop: BILINEAR / TRILINEAR BOUNCING en Java (dpb.ai.dragon.Bouncing) /
+                // ejecutor: p2/sq_pick (dragon), force/*_bouncing, p2/sq_reset / forzar: /dpb attack bilinear_bouncing
+                .then(Commands.literal("bouncing")
+                        .then(Commands.literal("bi").executes(c -> dpb.ai.dragon.Bouncing.start(c.getSource(), false)))
+                        .then(Commands.literal("tri").executes(c -> dpb.ai.dragon.Bouncing.start(c.getSource(), true)))
+                        .then(Commands.literal("stop").executes(c -> dpb.ai.dragon.Bouncing.stop(c.getSource()))))
                 .then(Commands.literal("enderbite").executes(c ->
                         c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.EnderBite.begin(dragon) ? 1 : 0))
+                // DPB mod 1.0.17: /dpbhook deathstrike warn|fire|step|clear: rutas de los 2 lasers (dpb.ai.dragon.DeathRoutes);
+                // step: la posicion es el origen del haz; devuelve 0 al acabar la ruta
+                .then(Commands.literal("deathstrike")
+                        .then(Commands.literal("warn").executes(c -> dpb.ai.dragon.DeathRoutes.warn(end(c))))
+                        // DPB mod 1.0.30: /dpbhook deathstrike figure <0-11>: figura de la proxima pasada (prueba)
+                        .then(Commands.literal("figure").then(Commands.argument("n", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 11))
+                                .executes(c -> dpb.ai.dragon.DeathRoutes.force(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "n")))))
+                        .then(Commands.literal("fire").executes(c -> dpb.ai.dragon.DeathRoutes.fire(end(c))))
+                        .then(Commands.literal("step").executes(c -> dpb.ai.dragon.DeathRoutes.step(end(c), c.getSource().getPosition())))
+                        .then(Commands.literal("clear").executes(c -> dpb.ai.dragon.DeathRoutes.clear(end(c)))))
+                // DPB mod 1.0.16: /dpbhook megadive: MEGADIVE (id 38, dpb.ai.dragon.MegaDive); ejecutor: dragon
+                .then(Commands.literal("megadive").executes(c ->
+                        c.getSource().getEntity() instanceof EnderDragon dragon && dpb.ai.dragon.MegaDive.begin(dragon) ? 1 : 0))
                 .then(Commands.literal("roar").executes(c -> {
                     if (!(c.getSource().getEntity() instanceof EnderDragon dragon)) return 0;
                     FinalRoar.begin(dragon);
                     return 1;
                 }))
+                // DPB mod 1.0.39: /dpbhook dragonstart: inicio del dragon (DragonTick.start: tags, dke.phase 1, perch_raise) / ejecutor: dragon /
+                // forzar: /execute as @n[type=ender_dragon] run dpbhook dragonstart
+                // DPB mod 1.0.44: /dpbhook cpdeath start|stop: muerte vanilla del dragon de Chaos Prison (antes del huevo): los clientes
+                // ponen dragonDeathTime 1..200 (disolucion y rayos) / ejecutor: el dragon (compat/egg_drop) / forzar: /execute as
+                // @e[type=ender_dragon,limit=1] run dpbhook cpdeath start
+                .then(Commands.literal("cpdeath").then(Commands.argument("op", StringArgumentType.word()).suggests((c, sb) -> SharedSuggestionProvider.suggest(List.of("start", "stop"), sb)).executes(c -> {
+                    boolean on = StringArgumentType.getString(c, "op").equals("start");
+                    net.minecraft.world.entity.Entity e = c.getSource().getEntity();
+                    if (on && !(e instanceof EnderDragon)) return 0;
+                    net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(c.getSource().getLevel(), new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.CPDEATH,
+                            on ? e.getId() : -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, on ? 1 : 0, 0));
+                    return 1;
+                })))
+                .then(Commands.literal("dragonstart").executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof EnderDragon dg) || !(dg.level() instanceof net.minecraft.server.level.ServerLevel l)) return 0;
+                    dpb.ai.dragon.DragonTick.start(c.getSource().getServer(), l, dg);
+                    return 1;
+                }))
+                // DPB mod 1.0.37: /dpbhook ignite <ticks>: prende al ejecutor (sirve con jugadores, a diferencia de data merge) / ejecutor: la
+                // entidad / forzar: /execute as @p run dpbhook ignite 120
+                .then(Commands.literal("ignite").then(Commands.argument("ticks", IntegerArgumentType.integer(1, 600)).executes(c -> {
+                    if (c.getSource().getEntity() == null) return 0;
+                    c.getSource().getEntity().igniteForTicks(IntegerArgumentType.getInteger(c, "ticks"));
+                    return 1;
+                })))
                 .then(Commands.literal("fire").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("ticks", IntegerArgumentType.integer(1, 200)).executes(c -> {
                             FireTrail.put(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "ticks"));
