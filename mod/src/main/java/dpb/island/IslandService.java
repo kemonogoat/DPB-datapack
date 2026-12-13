@@ -45,9 +45,16 @@ public final class IslandService {
         // pilares viejos fuera ya; los nuevos (enteros) y la llegada se ponen cuando el relieve este listo (Garden)
         TowerBloom.cancel();
         Pillars.clearAll(end, true);
-        Scores.set(end.getServer(), "$init", "dke.isl", 4);
+        // DPB mod 1.0.34: el reinicio se hace entero en este tick (relieve, pilares, llegada, jardin) y luego el portal; $init 4 solo al acabar,
+        // asi las perlas no salen sin torres y no queda a medias si se cierra el mundo / ejecutor: /dpb reset, isl/init, pregen / forzar: /dpb reset island
+        Scores.set(end.getServer(), "$init", "dke.isl", 3);
+        long t0 = System.currentTimeMillis();
         Garden.start(end, Garden.Mode.RESET, true);
-        Dpb.LOG.info("[DPB] isla reiniciada");
+        Garden.finishNow(end);
+        if (fight != null) ((EndDragonFightAccess) fight).dpb$spawnExitPortal(false);
+        else CenterSpike.place(end, portal(), false);
+        Scores.set(end.getServer(), "$init", "dke.isl", 4);
+        Dpb.LOG.info("[DPB] isla reiniciada en {} ms", System.currentTimeMillis() - t0);
     }
 
     /** 1.0.4: quita los dragones y marca el combate como terminado (sin portal nuevo ni huevo): espera a las perlas. */

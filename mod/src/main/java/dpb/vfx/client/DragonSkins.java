@@ -128,6 +128,14 @@ public final class DragonSkins {
         }
         model.renderToBuffer(ps, buf.getBuffer(look.eyes), light, OverlayTexture.NO_OVERLAY);
         ps.popPose();
+        if (d.dragonDeathTime > 0 && CpDeath.active(d)) {   // DPB mod 1.0.44: rayos vanilla en la muerte de Chaos Prison (CpDeath)
+            float f = (d.dragonDeathTime + pt) / 200.0F;
+            ps.pushPose();
+            ps.translate(0.0F, -1.0F, -2.0F);
+            dpb.mixin.client.DragonRaysAccess.dpb$rays(ps, f, buf.getBuffer(RenderType.dragonRays()));
+            dpb.mixin.client.DragonRaysAccess.dpb$rays(ps, f, buf.getBuffer(RenderType.dragonRaysDepth()));
+            ps.popPose();
+        }
         if (d.nearestCrystal != null) {
             ps.pushPose();
             float x = (float) (d.nearestCrystal.getX() - Mth.lerp(pt, d.xo, d.getX()));

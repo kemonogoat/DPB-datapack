@@ -1,0 +1,27 @@
+Dragon Prime Battle - DPB mod 1.0.60 (1.21.1 NeoForge)
+LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.60]
+- Llamarada de los rayos de la jaula otra vez en 2D (pared de fuego por el rastro), con textura nueva (lenguas suaves animadas en 8 fotogramas, sin estirarse) y un rastro mas largo y alto; fuera la llama 3D.
+- La linea fina de los rayos suelta de vez en cuando rayitos en zigzag que aparecen de golpe (a veces con rama).
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.59]
+- Rayos de la jaula: vuelve la llamarada del rastro y con mejor animacion: lenguas de fuego animadas que se mecen y bajan hacia la cola (morado, rosa y blanco), llama 3D que ondula en la cabeza, resplandor en el suelo y pared de fuego mas suave. Sigue al rayo aunque su entidad no este en el cliente.
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.58]
+- Rayos de la jaula: vuelven las chispas VFX que saltan del suelo como si lo cortaran (y brasas moradas detras); orbe pequena que late donde el rayo toca los bloques.
+- Fuera las particulas vanilla de los rayos: llama de alma del rastro de fuego, chispas de fuego al abrirse y flash/end_rod/flame al aparecer.
+- El laser grueso ya sale en todos los rayos: se mira la misma columna de 3x3 que hace dano (antes fallaba en rayos sobre torres o el vacio).
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.57]
+- Rayos de la jaula sin el modelo de beacon: solo la linea fina VFX. El laser grueso que sale al tocar a un jugador dura al menos 4 s.
+- Laser TRU.E (a4, a7, a13) hecho desde cero: haz magenta con nucleo blanco, vetas que corren y 2 helices, orbe en la boca; en el choque destello, humo rosa, chispas y trozos; deja en el suelo un rastro quemado magenta que se apaga en 4 s. Se dibuja desde el dragon en cada fotograma (movimiento fluido). Fuera la nube de aliento vanilla.
+- Sin niebla en la Chaos Prison ni en Prime (tampoco la niebla de la barra del dragon de vanilla): se ve el cielo.
+  Probar: /dpb goto chaos y /dpb attack cp/a7
+
+[DPB mod 1.0.56]
+- Invocacion arreglada: la limpieza que repite /dpb reset a los 10 s borraba el huevo y la invocacion se quedaba solo con los dragones (force/clear_junk ya respeta dke.si).
+- Rayos de la jaula que giran alrededor del centro (Chaos Prison) rehechos: fuera el pilar con helices; ahora una linea fina VFX con textura y, cuando un jugador esta dentro, el laser grueso dorado de beams recursos con circulos magicos y estallido (lines hzray).
