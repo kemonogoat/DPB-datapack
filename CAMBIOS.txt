@@ -1,5 +1,14 @@
-Dragon Prime Battle - DPB mod 1.0.58 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.60 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.60]
+- Llamarada de los rayos de la jaula otra vez en 2D (pared de fuego por el rastro), con textura nueva (lenguas suaves animadas en 8 fotogramas, sin estirarse) y un rastro mas largo y alto; fuera la llama 3D.
+- La linea fina de los rayos suelta de vez en cuando rayitos en zigzag que aparecen de golpe (a veces con rama).
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.59]
+- Rayos de la jaula: vuelve la llamarada del rastro y con mejor animacion: lenguas de fuego animadas que se mecen y bajan hacia la cola (morado, rosa y blanco), llama 3D que ondula en la cabeza, resplandor en el suelo y pared de fuego mas suave. Sigue al rayo aunque su entidad no este en el cliente.
+  Probar: /dpb goto chaos
 
 [DPB mod 1.0.58]
 - Rayos de la jaula: vuelven las chispas VFX que saltan del suelo como si lo cortaran (y brasas moradas detras); orbe pequena que late donde el rayo toca los bloques.
@@ -16,15 +25,3 @@ LOG DE CAMBIOS (ultimos 5)
 [DPB mod 1.0.56]
 - Invocacion arreglada: la limpieza que repite /dpb reset a los 10 s borraba el huevo y la invocacion se quedaba solo con los dragones (force/clear_junk ya respeta dke.si).
 - Rayos de la jaula que giran alrededor del centro (Chaos Prison) rehechos: fuera el pilar con helices; ahora una linea fina VFX con textura y, cuando un jugador esta dentro, el laser grueso dorado de beams recursos con circulos magicos y estallido (lines hzray).
-
-[DPB mod 1.0.55]
-- Laseres que giran alrededor del dragon (a7, a13 y 34 LASER) rehechos: linea roja fina con textura (estilo beam recursos 3); al alcanzar a un jugador aparece el laser grueso dorado de beams recursos con circulos magicos y estalla en el choque.
-- Laser que dispara el dragon (a23) rehecho como el rojo de beam recursos 3 desde que sale: nucleo blanco, gotas que corren, rayas de salida en la boca y estrella en el choque; en el choque saltan chispas, suben brasas, salen ondas y deja un rastro de charcos de lava morada.
-  Probar: /dpb attack cp/a7, cp/a34, cp/a23
-
-[DPB mod 1.0.54]
-- Chaos Prison: los 2 laseres que giran alrededor del centro de la isla (34 LASER) son ahora el laser nuevo: linea roja fina que solo se engorda, se anima y estalla al alcanzar a un jugador.
-- Sonic boom del dragon (a9/a10): marcado rehecho, una mira que se cierra sobre el jugador (esquinas, anillo en el suelo y linea a trazos) y que, fijada, parpadea en rojo con la linea continua antes del disparo.
-- Sonic boom con menos particulas (un anillo cada 3 bloques, menos chispas y brillos).
-- Traza de la invocacion en logs/latest.log (lineas "[DPB] invocacion" y "[DPB] cliente") para encontrar por que se queda en los dragones.
-  Probar: /dpb attack cp/a34, cp/a9, cp/a10

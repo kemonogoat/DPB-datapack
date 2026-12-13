@@ -41,6 +41,9 @@ final class CpLasers {
     private static final class Shock { Vec3 c; float size; int age, life, col; }
     private static final List<Beam> LIST = new ArrayList<>();
     private static final List<Shock> SHOCKS = new ArrayList<>();
+    // DPB mod 1.0.60: rayitos que saltan de golpe de la linea fina de los rayos de la jaula (puntos relativos al pie del rayo)
+    private static final class Zap { Beam o; final List<Vec3> pts = new ArrayList<>(); final List<Vec3> br = new ArrayList<>(); int age, life; }
+    private static final List<Zap> ZAPS = new ArrayList<>();
 
     // DPB mod 1.0.53: se apunta al repartidor del cliente / ejecutor: cliente (Intro.init) / forzar: -
     static void init() {
@@ -83,7 +86,7 @@ final class CpLasers {
     // DPB mod 1.0.53: un tick: calor de los orbit, chispas, ondas y charcos del dlaser donde choca / ejecutor: cliente / forzar: los ataques
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { LIST.clear(); SHOCKS.clear(); return; }
+        if (mc.level == null) { LIST.clear(); SHOCKS.clear(); ZAPS.clear(); return; }
         if (mc.isPaused()) return;
         for (Iterator<Beam> it = LIST.iterator(); it.hasNext(); ) {
             Beam o = it.next();
@@ -93,7 +96,7 @@ final class CpLasers {
             if (o.kind == ORBIT || o.kind == HZRAY) {
                 if (o.hold > 0) o.hold--;
                 o.heat = Mth.clamp(o.heat + (hot(o) ? 0.3f : -0.1f), 0, 1);
-                if (o.kind == HZRAY) cutSparks(o);   // DPB mod 1.0.58: chispas de corte en el suelo, como antes
+                if (o.kind == HZRAY) { cutSparks(o); if (!hot(o) && RND.nextInt(22) == 0) zap(o); }   // DPB mod 1.0.60: + rayitos   // DPB mod 1.0.58: chispas de corte en el suelo, como antes
                 if (o.touch && o.hit != null) {
                     sparks(o.hit, 4, 0xFF4030);
                     if (o.age % 5 == 0) shock(o.hit, 5f, 0xFF3A28);
@@ -110,6 +113,7 @@ final class CpLasers {
             }
         }
         for (Shock sh : SHOCKS) sh.age++;
+        ZAPS.removeIf(z -> ++z.age > z.life || !LIST.contains(z.o));
         SHOCKS.removeIf(s -> s.age > s.life);
     }
 
@@ -133,6 +137,59 @@ final class CpLasers {
             double bx = p.x - dx * (0.5 + RND.nextDouble() * 3) + (RND.nextDouble() - 0.5) * 1.6, bz = p.z - dz * (0.5 + RND.nextDouble() * 3) + (RND.nextDouble() - 0.5) * 1.6;
             ClientVfx.P q = ClientVfx.add(0, bx, p.y + 0.2 + RND.nextDouble() * 0.6, bz, RND.nextInt(3) == 0 ? 0xFF9CF0 : RND.nextBoolean() ? 0xC060FF : 0xE070FF, 0.12f + RND.nextFloat() * 0.12f, 14 + RND.nextInt(14));
             q.vy = 0.05 + RND.nextDouble() * 0.07; q.vx = (RND.nextDouble() - 0.5) * 0.03; q.vz = (RND.nextDouble() - 0.5) * 0.03; q.drag = 0.96f;
+        }
+    }
+
+    // DPB mod 1.0.59: pie del rayo de la jaula (para la llamarada si su entidad no esta en el cliente) / ejecutor: cliente (ClientVfx.fireTrailTick) / forzar: -
+    static Vec3 groundOf(int key) {
+        for (Beam o : LIST) if (o.kind == HZRAY && o.key == key && o.age <= o.life) return o.p;
+        return null;
+    }
+
+    // DPB mod 1.0.60: crea un rayito en zigzag que sale de la linea fina a una altura al azar (a veces con una rama) y dura 2-4
+    // ticks / ejecutor: cliente (onTick) / forzar: automatico en Chaos Prison
+    private static void zap(Beam o) {
+        if (ZAPS.size() > 40) return;
+        double len = Math.min(60, o.d.distanceTo(o.p));
+        if (len < 2) return;
+        Zap z = new Zap();
+        z.o = o; z.life = 2 + RND.nextInt(3);
+        double y = 1 + RND.nextDouble() * (len - 1), an = RND.nextDouble() * Math.PI * 2, reach = 1.5 + RND.nextDouble() * 3;
+        double dx = Math.cos(an), dz = Math.sin(an), dy = (RND.nextDouble() - 0.5) * 1.2;
+        Vec3 c = new Vec3(0, y, 0);
+        int n = 4 + RND.nextInt(3);
+        z.pts.add(c);
+        for (int i = 1; i <= n; i++) {
+            double f = i / (double) n;
+            Vec3 q = new Vec3(dx * reach * f, y + dy * reach * f, dz * reach * f).add((RND.nextDouble() - 0.5) * 0.8, (RND.nextDouble() - 0.5) * 0.8, (RND.nextDouble() - 0.5) * 0.8);
+            z.pts.add(q);
+        }
+        if (RND.nextBoolean()) {   // rama
+            Vec3 b0 = z.pts.get(1 + RND.nextInt(Math.max(1, n - 2)));
+            z.br.add(b0);
+            double ba = an + (RND.nextBoolean() ? 0.8 : -0.8);
+            for (int i = 1; i <= 3; i++) z.br.add(b0.add(Math.cos(ba) * 0.7 * i + (RND.nextDouble() - 0.5) * 0.5, (RND.nextDouble() - 0.5) * 0.8, Math.sin(ba) * 0.7 * i + (RND.nextDouble() - 0.5) * 0.5));
+        }
+        ZAPS.add(z);
+    }
+
+    // DPB mod 1.0.60: dibuja los rayitos (brillo del color del rayo + nucleo blanco) pegados al pie actual del rayo / ejecutor: cliente / forzar: -
+    private static void zapsDraw(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, float pt) {
+        VertexConsumer glow = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), line = bs.getBuffer(ClientVfx.spriteType("cpl_line", false, true));
+        for (Zap z : ZAPS) {
+            Beam o = z.o;
+            float k = Mth.clamp(o.age - o.upd + pt, 0, 1);
+            Vec3 base = o.p0.lerp(o.p, k);
+            float al = 1 - (z.age + pt) / (z.life + 1f);
+            if (al <= 0) continue;
+            for (List<Vec3> pl : List.of(z.pts, z.br))
+                for (int i = 1; i < pl.size(); i++) {
+                    Vec3 a = base.add(pl.get(i - 1)), b = base.add(pl.get(i));
+                    float w = pl == z.br ? 0.6f : 1f;
+                    strip(glow, m, cp, a, b, 0.7f * w, 0, 0, o.col, al * 0.55f);
+                    strip(line, m, cp, a, b, 0.22f * w, 0, 0, 0xFFFFFF, al);
+                }
+            board(glow, m, base.add(z.pts.get(0)).subtract(cp), l, u, 1.4f, 0, 0xFFFFFF, al * 0.6f);
         }
     }
 
@@ -171,6 +228,7 @@ final class CpLasers {
             if (o.kind == ORBIT || o.kind == HZRAY) orbit(bs, m, cp, l, u, p, d, o, fade, time, pt);
             else dlaser(bs, m, cp, l, u, p, d, fade, t, time);
         }
+        if (!ZAPS.isEmpty()) zapsDraw(bs, m, cp, l, u, pt);   // DPB mod 1.0.60
         if (!SHOCKS.isEmpty()) {
             VertexConsumer fl = bs.getBuffer(ClientVfx.spriteType("cpl_flare", false, true));
             for (Shock s : SHOCKS) {

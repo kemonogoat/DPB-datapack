@@ -1167,7 +1167,7 @@ public final class ClientVfx {
         if (!SPINS.isEmpty()) spinsDraw(bs, m, cp, mc, pt);
         if (!LIGHTBEAMS.isEmpty()) lightBeamsDraw(bs, m, cp, mc, pt);
         if (!DAURAS.isEmpty()) dragonAurasDraw(bs, m, cp, mc, left, up, pt);
-        if (!FTRAILS.isEmpty()) fireTrailsDraw(bs, m, cp, mc);
+        if (!FTRAILS.isEmpty()) fireTrailsDraw(bs, m, cp, mc, left, pt);
         if (!LPILLARS.isEmpty()) lightPillarsDraw(bs, m, cp, mc, pt);
         if (!DWAVES.isEmpty()) diveWavesDraw(bs, m, cp, mc, pt, left, up);
         if (!GRINGS.isEmpty()) groundRingsDraw(bs, m, cp, mc, pt);
@@ -2325,6 +2325,7 @@ public final class ClientVfx {
         // 1.0.5: sin la entidad en el cliente (lejos), el fuego sigue la posicion que manda el servidor para su pilar de luz
         Vec3 ep = en != null ? en.position() : null;
         if (ep == null) for (LPillar lp : LPILLARS) if (lp.ent == ft.ent && lp.at != null && lp.at.lengthSqr() > 0) { ep = lp.at; break; }
+        if (ep == null) ep = CpLasers.groundOf(ft.ent);   // DPB mod 1.0.59: desde 1.0.56 los rayos de la jaula ya no tienen pilar de luz
         if (++ft.age >= ft.life + 16 || (ep == null && ft.pts.isEmpty())) return true;
         if (ep != null && ft.age < ft.life) {
             int g = (int) Math.round(pillarGround(mc, ep.x, ep.y, ep.z));
@@ -2334,40 +2335,50 @@ public final class ClientVfx {
                 q.vy = 0.05; q.drag = 0.96f;
             }
         } else if (!ft.pts.isEmpty()) ft.pts.pollLast();   // al acabar se apaga de la cola hacia la cabeza
-        while (ft.pts.size() > (int) (16 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano
+        while (ft.pts.size() > (int) (28 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano; DPB mod 1.0.60: 16 -> 28 (rastro mas largo)
         return false;
     }
 
     /** Cinta de fuego morado (textura fire_wall animada) de 5 bloques que baja y se apaga hacia la cola, con una capa clara dentro. */
-    private static void fireTrailsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc) {
-        RenderType rt = spriteType("fire_wall", false);
-        VertexConsumer fv = bs.getBuffer(rt);
-        int fi = Math.floorMod((int) (mc.level.getGameTime() / 2), 8);
+    // DPB mod 1.0.60: llamarada 2D de los rayos de la jaula (como antes, pared de fuego por el rastro), con textura nueva hz_fire
+    // (kit/tools/gen_hzfire.py: 8 fotogramas de lenguas suaves en mosaico, sin estirarse) y un rastro mas largo y alto: capa morada
+    // ancha y capa rosa/blanca interior mas baja, que se apagan hacia la cola; resplandor en el suelo / ejecutor: cliente / forzar:
+    // automatico en Chaos Prison (dpbvfx firetrail)
+    private static void fireTrailsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Vector3f left, float pt) {
+        VertexConsumer fv = bs.getBuffer(spriteType("hz_fire", false, true)), gl = bs.getBuffer(spriteType("glow", false, true));
+        float time = (mc.level.getGameTime() % 100000L) + pt;
+        int fi = Math.floorMod((int) (time / 2), 8);
         float v0 = fi / 8f, v1 = (fi + 1) / 8f;
         for (FTrail ft : FTRAILS) {
             float fade = Math.min(1f, (ft.life + 16 - ft.age) / 16f);
             int n = ft.pts.size(), k = 0;
             double[] a = null;
+            float u = 0;
             for (double[] b : ft.pts) {
                 if (a != null) {
-                    if ((a[0] - b[0]) * (a[0] - b[0]) + (a[2] - b[2]) * (a[2] - b[2]) > 64) break;
+                    double ddx = a[0] - b[0], ddz = a[2] - b[2], dl = Math.sqrt(ddx * ddx + ddz * ddz);
+                    if (dl > 8) break;
                     float s0 = (k - 1f) / Math.max(1, n - 1), s1 = k / (float) Math.max(1, n - 1);
-                    float H = 5f * ft.size, h0 = H * (1 - 0.8f * s0), h1 = H * (1 - 0.8f * s1), a0 = fade * (1 - s0), a1 = fade * (1 - s1);
-                    // 1.0.2g: una sola pared centrada en el camino (el tamano la hace mas alta y larga, no mas paredes)
-                    double ax = a[0] - cp.x, ay = a[1] - 0.25 - cp.y, az = a[2] - cp.z, bx = b[0] - cp.x, by = b[1] - 0.25 - cp.y, bz = b[2] - cp.z;
-                    v(fv, m, ax, ay, az, s0, v1, 0xB04CFF, a0);
-                    v(fv, m, bx, by, bz, s1, v1, 0xB04CFF, a1);
-                    v(fv, m, bx, by + h1, bz, s1, v0, 0xB04CFF, a1);
-                    v(fv, m, ax, ay + h0, az, s0, v0, 0xB04CFF, a0);
-                    v(fv, m, ax, ay, az, s0, v1, 0xE89AFF, a0);
-                    v(fv, m, bx, by, bz, s1, v1, 0xE89AFF, a1);
-                    v(fv, m, bx, by + h1 * 0.6, bz, s1, v0, 0xE89AFF, a1);
-                    v(fv, m, ax, ay + h0 * 0.6, az, s0, v0, 0xE89AFF, a0);
+                    float H = 7f * ft.size * (0.92f + 0.08f * Mth.sin(time * 0.3f + ft.ent));
+                    float h0 = H * (1 - 0.7f * s0), h1 = H * (1 - 0.7f * s1);
+                    float a0 = fade * (1 - s0) * (1 - s0 * 0.4f), a1 = fade * (1 - s1) * (1 - s1 * 0.4f);
+                    float u0 = u, u1 = u + (float) (dl / (4.5 * ft.size));
+                    double ax = a[0] - cp.x, ay = a[1] - 0.3 - cp.y, az = a[2] - cp.z, bx = b[0] - cp.x, by = b[1] - 0.3 - cp.y, bz = b[2] - cp.z;
+                    v(fv, m, ax, ay, az, u0, v1, 0xA040FF, a0);
+                    v(fv, m, bx, by, bz, u1, v1, 0xA040FF, a1);
+                    v(fv, m, bx, by + h1, bz, u1, v0, 0xA040FF, a1);
+                    v(fv, m, ax, ay + h0, az, u0, v0, 0xA040FF, a0);
+                    int fj = (fi + 3) & 7; float w0 = fj / 8f, w1 = (fj + 1) / 8f;
+                    v(fv, m, ax, ay, az, u0 * 1.3f + 0.37f, w1, 0xFF8CF4, a0 * 0.85f);
+                    v(fv, m, bx, by, bz, u1 * 1.3f + 0.37f, w1, 0xFF8CF4, a1 * 0.85f);
+                    v(fv, m, bx, by + h1 * 0.55, bz, u1 * 1.3f + 0.37f, w0, 0xFF8CF4, a1 * 0.85f);
+                    v(fv, m, ax, ay + h0 * 0.55, az, u0 * 1.3f + 0.37f, w0, 0xFF8CF4, a0 * 0.85f);
+                    if ((k & 3) == 1) Intro.annulus(gl, m, (float) ax, (float) ay + 0.35f, (float) az, 0.2f, 1.6f * ft.size * (1 - 0.5f * s0), 12, 0xB04CFF, a0 * 0.3f);
+                    u = u1;
                 }
                 a = b; k++;
             }
         }
-        bs.endBatch(rt);
     }
 
     /** 1.0.2g: anillo pixelado en el suelo (borde que late, relleno a cuadros y un segundo anillo que se cierra hacia el centro). */
