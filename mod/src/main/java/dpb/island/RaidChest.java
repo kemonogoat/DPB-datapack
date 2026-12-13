@@ -160,6 +160,11 @@ public final class RaidChest {
         if (state == FLY && end.random.nextInt(70) == 0) sound(end, SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f, 1.3f + end.random.nextFloat() * 0.5f);
     }
 
+    // DPB mod 1.0.46: cada oleada desbloquea un ataque del cofre (1 eye dash, 2 espadas, 3 laser, 4 tornado, 5 lluvia, 6 hacha,
+    // 7 apoyo); lee $rw dke.raid / ejecutor: servidor (start) / forzar: /dpbhook chest <ataque> ignora el desbloqueo
+    private static final int[] UNLOCK = {0, 1, 1, 3, 2, 5, 4, 6, 7};   // por id de ataque: oleada en que se desbloquea
+    private static int unlockWave(int a) { return a < UNLOCK.length ? UNLOCK[a] : 99; }
+
     // DPB mod 1.0.45: + RANDOM RAIN, TORNADO HOLD, BUMERANXE y LITTLE SUPPORT en la bolsa / ejecutor: servidor / forzar: /dpbhook chest rain|tornado|axe|support
     /** DPB mod 1.0.20: empieza un ataque (which 0 = al azar, sin repetir el anterior; el eye dash no si ya hay uno en marcha).
      *  Ejecutor: servidor. Forzar: /dpbhook chest eye|feye|laser|swords */
@@ -169,7 +174,8 @@ public final class RaidChest {
         if (which == 0) {
             int[] pool = new int[A_LAST];
             int n = 0;
-            for (int a = A_EYE; a <= A_LAST; a++) if (a != last && (eyeFree || a > A_FEYE)) pool[n++] = a;
+            int rw = Math.max(1, Scores.get(end.getServer(), "$rw", "dke.raid", 1));
+            for (int a = A_EYE; a <= A_LAST; a++) if (a != last && (eyeFree || a > A_FEYE) && unlockWave(a) <= rw) pool[n++] = a;
             if (n == 0) return false;
             which = pool[end.random.nextInt(n)];
             // DPB mod 1.0.34: si toca eye dash, se alternan normal y furioso (antes casi siempre salia el furioso) / ejecutor: servidor / forzar: /dpbhook chest eye|feye

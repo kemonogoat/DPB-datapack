@@ -1,5 +1,9 @@
-Dragon Prime Battle - DPB mod 1.0.45 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.46 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.46]
+- Cofre de ender: cada oleada desbloquea un ataque nuevo: 1 eye spin dash, 2 espadas, 3 laser, 4 tornado hold, 5 random rain, 6 bumeranxe, 7 little support. /dpbhook chest <ataque> los sigue forzando todos.
+  Probar: /dpb summon y /dpb skip wave
 
 [DPB mod 1.0.45]
 - Set of Fools: sin el humo/viento vanilla del portal del medio de la isla.
@@ -39,8 +43,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Ojo del final de Set of Fools: late y lleva aura de orbe teal con lenguas de energia (orbe 4 de "orb recurso 2"); estalla al golpearlo.
 - Nuevo /dpbvfx orb <clave> <star|bubble|vortex|wisp|burst|off> <pos> <color> <tamano> <vida> <intensidad> (vfx.client.OrbFx).
   Probar: /dpb summon; /dpb skip wave hasta la 3 o la 5; /dpbhook chest eye cerca de una pared
-
-[DPB mod 1.0.41]
-- Chaos Prison: 7 ataques mas de las variantes del DKE (Java PrisonAttacks): 33 HECHIZO (colmillos, levitacion o vex), 34 LASER que barre el suelo, 35 BOLAS DE FUEGO, 36 RAYOS, 37 MISILES, 38 AMATISTAS, 39 LASERES + ONDA. Las minas y las balas de shulker ya estaban.
-- Borradas las 17 variantes de dragon del DKE viejo y lo que solo usaban ellas (nubes de aliento, colmillos, varas, onda, proyectiles, iglu, sirvientes sueltos, predicados). Los rayos de la jaula pasan a f1/hz_summon.
-  Probar: /dpb attack cp/a33 ... cp/a39
