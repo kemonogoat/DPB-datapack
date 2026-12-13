@@ -31,9 +31,13 @@ import java.util.Map;
 final class ChestFx {
     private ChestFx() {}
 
-    private static final class One { int kind, color, age, life, seed; Vec3 a, b; float size; }
+    private static final class One { int kind, color, age, life, seed; Vec3 a, b, pa; float size; java.util.ArrayDeque<Vec3> hist; }
     private static final List<One> LIST = new ArrayList<>();
     private static final Map<Integer, One> LASERS = new HashMap<>();
+    /** DPB mod 1.0.45: tornado (TORNADO HOLD) y hacha (BUMERANXE), uno por clave; se renuevan cada tick. */
+    private static final Map<Integer, One> SPINS = new HashMap<>();
+    private static net.minecraft.world.item.ItemStack[] stacks;
+    private static final net.minecraft.world.item.ItemStack AXE_ITEM = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_AXE);
     private static int seeds;
 
     static void init() {
@@ -55,6 +59,15 @@ final class ChestFx {
             LASERS.put(p.ent(), f);
             return;
         }
+        if (f.kind == Fx.TORNADO || f.kind == Fx.AXE) {    // DPB mod 1.0.45
+            One o = SPINS.get(p.ent());
+            if (o != null && o.kind == f.kind) { o.pa = o.a; o.a = f.a; o.b = f.b; o.color = f.color; o.life = o.age + f.life; return; }
+            f.pa = f.a; f.hist = new java.util.ArrayDeque<>();
+            SPINS.put(p.ent(), f);
+            return;
+        }
+        if (f.kind == Fx.ITEM) { f.size = f.life; f.life = special(f) ? grabAt(f) + GRAB : f.life + 8; }   // DPB mod 1.0.45
+        if (f.kind == Fx.SUPPORT) f.life += BURST;
         if (f.kind == Fx.SWORD) f.life += Fx.STUCK;        // life = vuelo; luego clavada
         if (f.kind == Fx.SWORD) f.size = p.life();
         if (LIST.size() < 200) LIST.add(f);
@@ -78,14 +91,30 @@ final class ChestFx {
 
     private static void onTick(ClientTickEvent.Post e) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { LIST.clear(); LASERS.clear(); return; }
+        if (mc.level == null) { LIST.clear(); LASERS.clear(); SPINS.clear(); return; }
         if (mc.isPaused()) return;
         LIST.removeIf(f -> ++f.age >= f.life);
+        // DPB mod 1.0.45: tornado y hacha (se apagan en 10 ticks sin renovarse); motas del tornado y de la zona de cura
+        SPINS.values().removeIf(f -> ++f.age >= f.life + 10);
+        for (One f : SPINS.values()) {
+            if (f.age > f.life) continue;
+            if (f.kind == Fx.AXE) { f.hist.addFirst(f.a); while (f.hist.size() > 9) f.hist.removeLast(); }
+            if (f.kind == Fx.TORNADO) for (int i = 0; i < 3; i++) {
+                double an = Math.random() * Math.PI * 2, rr = 0.6 + Math.random() * 1.6, h = Math.random() * 2;
+                var q = ClientVfx.add(3, f.a.x + Math.cos(an) * rr, f.a.y + h, f.a.z + Math.sin(an) * rr, i == 0 ? 0xB8A89A : 0xE8F6FF, 0.1f + (float) Math.random() * 0.1f, 16 + (int) (Math.random() * 10));
+                q.vx = -Math.sin(an) * 0.3; q.vz = Math.cos(an) * 0.3; q.vy = 0.15 + Math.random() * 0.15; q.drag = 0.93f;
+            }
+        }
+        for (One f : LIST) if (f.kind == Fx.SUPPORT && f.age < f.life - BURST && f.age % 2 == 0) {
+            double an = Math.random() * Math.PI * 2, rr = Math.sqrt(Math.random()) * f.size;
+            var q = ClientVfx.add(3, f.a.x + Math.cos(an) * rr, f.a.y + 0.1, f.a.z + Math.sin(an) * rr, Math.random() < 0.3 ? 0xFFFFFF : f.color, 0.12f, 22);
+            q.vy = 0.06 + Math.random() * 0.05; q.drag = 0.97f;
+        }
         LASERS.values().removeIf(f -> ++f.age >= f.life + 8);   // 8 ticks para apagarse
     }
 
     private static void onRender(RenderLevelStageEvent e) {
-        if (LIST.isEmpty() && LASERS.isEmpty() || e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
+        if (LIST.isEmpty() && LASERS.isEmpty() && SPINS.isEmpty() || e.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         if (Minecraft.getInstance().level == null) return;
         MultiBufferSource.BufferSource bs = VfxBuffers.get();
         Matrix4f m = e.getPoseStack().last().pose();
@@ -100,8 +129,15 @@ final class ChestFx {
                 case Fx.BOSSBOOM -> boom(g, m, l, u, f, f.a.subtract(cp), t);
                 case BIRTH -> birthDraw(g, m, l, u, f, f.a.subtract(cp), t);
                 case Fx.SWORD -> sword(bs, g, m, l, u, f, cp, t);
+                case Fx.ITEM -> item(bs, g, m, l, u, f, cp, t);          // DPB mod 1.0.45
+                case Fx.SUPPORT -> support(g, m, l, u, f, cp, t);
                 default -> { }
             }
+        }
+        for (One f : SPINS.values()) {                     // DPB mod 1.0.45
+            float t = f.age + pt;
+            if (f.kind == Fx.TORNADO) tornado(g, m, f, cp, t, pt);
+            else axe(bs, g, m, l, u, f, cp, t, pt);
         }
         for (One f : LASERS.values()) laser(g, m, l, u, f, cp, f.age + pt);
         if (!LASERS.isEmpty()) {   // DPB mod 1.0.34: rayo negro dentro del CHEST BEAM (mezcla normal, encima de la luz)
@@ -277,6 +313,168 @@ final class ChestFx {
                 new Intro.Plane(g, m, b.add(0, 0.4, 0), l, u).sprite(0, 0, 4 * (1 - q), 0, 1, 0xFFFFFF, 1 - q);
             }
             Intro.annulus(g, m, (float) b.x, (float) b.y + 0.06f, (float) b.z, 0.7f, 0.5f, 20, 0xFFC830, 0.35f * out * pulse);
+        }
+    }
+
+    // ------------------------------------------------------------------ DPB mod 1.0.45: ataques nuevos del cofre
+
+    private static final int GRAB = 16, BURST = 24;
+
+    private static boolean special(One f) { return f.color >= ChestAttacks.RAIN_ITEMS.length - ChestAttacks.SPECIAL; }
+    private static int grabAt(One f) { return Math.max(6, Math.min(14, (int) (f.size * 0.5f))); }
+
+    private static net.minecraft.world.item.ItemStack stack(int i) {
+        if (stacks == null) {
+            stacks = new net.minecraft.world.item.ItemStack[ChestAttacks.RAIN_ITEMS.length];
+            for (int k = 0; k < stacks.length; k++) stacks[k] = new net.minecraft.world.item.ItemStack(ChestAttacks.RAIN_ITEMS[k]);
+        }
+        return stacks[Mth.clamp(i, 0, stacks.length - 1)];
+    }
+
+    private static Vec3 itemAt(One f, float t) {
+        float T = f.size;
+        Vec3 v = f.b.subtract(f.a).scale(1.0 / T).add(0, 0.5 * ChestAttacks.G * T, 0);
+        return f.a.add(v.scale(t)).add(0, -0.5 * ChestAttacks.G * t * t, 0);
+    }
+
+    // DPB mod 1.0.45: objeto del RANDOM RAIN: objeto del juego que cae dando vueltas con una estela corta; al llegar al suelo
+    // salta un poco de polvo y se hunde. Totem y manzanas: a media caida el cofre los atrapa con una linea verde y los vuelve a
+    // tragar / ejecutor: cliente / forzar: /dpbhook chest rain
+    private static void item(MultiBufferSource bs, VertexConsumer g, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 cp, float t) {
+        boolean sp = special(f);
+        Vec3 o;
+        float sz = 0.75f, al = 1;
+        if (sp && t > grabAt(f)) {
+            float q = sm(Math.min(1, (t - grabAt(f)) / GRAB));
+            Vec3 c = ChestFairy.where();
+            if (c == null) c = f.a;
+            Vec3 held = itemAt(f, grabAt(f));
+            o = held.lerp(c, q * q);
+            sz *= 1 - 0.7f * q * q;
+            Vec3 a0 = c.subtract(cp), b0 = o.subtract(cp);
+            for (int k = 0; k < 6; k++) {                  // linea que lo atrapa (un poco ondulada)
+                Vec3 p0 = a0.lerp(b0, k / 6.0).add(0, 0.25 * Mth.sin(t * 0.8f + k), 0), p1 = a0.lerp(b0, (k + 1) / 6.0).add(0, 0.25 * Mth.sin(t * 0.8f + k + 1), 0);
+                Intro.ribbon(g, m, p0, p1, 0.35f, 0x4CFF7A, 0.6f * (1 - q * 0.5f));
+                Intro.ribbon(g, m, p0, p1, 0.1f, 0xFFFFFF, 0.9f);
+            }
+            new Intro.Plane(g, m, b0, l, u).sprite(0, 0, 1.6f, 0, 1, 0xFFE070, 0.7f);
+        } else {
+            float ft = Math.min(t, f.size);
+            o = itemAt(f, ft);
+            if (t > f.size) {                              // en el suelo: polvo y se hunde
+                float q = (t - f.size) / 8f;
+                al = 1 - q;
+                o = o.add(0, -0.4 * q, 0);
+                Vec3 b = f.b.subtract(cp);
+                if (q < 0.6f) Intro.annulus(g, m, (float) b.x, (float) b.y + 0.05f, (float) b.z, 0.2f + 0.9f * q, 0.25f, 14, 0xD8C8B0, 0.5f * (1 - q));
+            } else for (int k = 1; k <= 3; k++) {
+                Vec3 a0 = itemAt(f, Math.max(0, ft - k + 1)), a1 = itemAt(f, Math.max(0, ft - k));
+                Intro.ribbon(g, m, a1.subtract(cp), a0.subtract(cp), 0.3f * (1 - k / 4f), sp ? 0xFFE070 : 0xC8B8FF, 0.3f * (1 - k / 4f));
+            }
+        }
+        if (al <= 0.02f) return;
+        org.joml.Quaternionf rot = new org.joml.Quaternionf().rotateY(t * 0.21f + f.seed).rotateX(t * 0.33f + f.seed * 0.7f);
+        ItemSprite.draw(bs, m, o.subtract(cp), rot, sz * al, stack(f.color));
+    }
+
+    // DPB mod 1.0.45: TORNADO HOLD: embudo de viento que gira (vetas en arco que suben y se abren hacia arriba), anillo de polvo
+    // en la base y una corriente que sube hasta el jugador atrapado (b) / ejecutor: cliente / forzar: /dpbhook chest tornado
+    private static void tornado(VertexConsumer g, Matrix4f m, One f, Vec3 cp, float t, float pt) {
+        float fade = f.age <= f.life ? Math.min(1, t / 6f) : Math.max(0, 1 - (f.age - f.life + pt) / 10f);
+        if (fade <= 0) return;
+        Vec3 c = f.pa.lerp(f.a, pt).subtract(cp);
+        float H = f.size;
+        int layers = 16;
+        for (int i = 0; i < layers; i++) {
+            float y = i / (float) (layers - 1) * H, k = y / H, rad = 0.45f + 2.3f * (float) Math.pow(k, 1.4) + 0.15f * Mth.sin(t * 0.3f + i);
+            float sway = 0.35f * k * Mth.sin(t * 0.12f + k * 3);
+            double cx = c.x + sway, cz = c.z + 0.35f * k * Mth.cos(t * 0.1f + k * 2.5f);
+            for (int s2 = 0; s2 < 3; s2++) {               // 3 vetas por capa, en arco
+                float a0 = -t * (0.55f - 0.2f * k) + s2 * Mth.TWO_PI / 3 + i * 0.5f;
+                Vec3 prev = null;
+                for (int j = 0; j <= 5; j++) {
+                    float an = a0 + j * 0.28f;
+                    Vec3 pnt = new Vec3(cx + Mth.cos(an) * rad, c.y + y + j * 0.08f, cz + Mth.sin(an) * rad);
+                    if (prev != null) {
+                        float w = j / 5f;
+                        Intro.ribbon(g, m, prev, pnt, 0.18f + 0.25f * k, s2 == 0 ? 0xB47CFF : 0xDDF4FF, 0.42f * fade * Mth.sin(w * Mth.PI) * (0.6f + 0.4f * k));
+                    }
+                    prev = pnt;
+                }
+            }
+        }
+        Intro.annulus(g, m, (float) c.x, (float) c.y + 0.08f, (float) c.z, 1.6f + 0.2f * Mth.sin(t * 0.4f), 1.4f, 28, 0xC8B8A8, 0.3f * fade);
+        Intro.annulus(g, m, (float) c.x, (float) c.y + 0.1f, (float) c.z, 0.9f, 0.4f, 20, 0xFFFFFF, 0.35f * fade);
+        if (f.b.distanceToSqr(f.a) > 0.5) {                // corriente hasta el atrapado
+            Vec3 b = f.b.subtract(cp).add(0, 0.9, 0);
+            for (int j = 0; j < 8; j++) {
+                float q0 = j / 8f, q1 = (j + 1) / 8f;
+                Vec3 p0 = c.lerp(b, q0).add(0.4 * Mth.cos(t * 0.9f + j), 0, 0.4 * Mth.sin(t * 0.9f + j)), p1 = c.lerp(b, q1).add(0.4 * Mth.cos(t * 0.9f + j + 1), 0, 0.4 * Mth.sin(t * 0.9f + j + 1));
+                Intro.ribbon(g, m, p0, p1, 0.5f, 0xDDF4FF, 0.3f * fade);
+            }
+        }
+    }
+
+    // DPB mod 1.0.45: BUMERANXE: hacha de hierro del juego que gira de canto en su vuelo con estela plateada y morada; con el
+    // jugador enganchado (color 1) una cadena de luz la une al cofre / ejecutor: cliente / forzar: /dpbhook chest axe
+    private static void axe(MultiBufferSource bs, VertexConsumer g, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 cp, float t, float pt) {
+        if (f.age > f.life) return;
+        Vec3 o = f.pa.lerp(f.a, pt), rel = o.subtract(cp), mv = f.a.subtract(f.pa);
+        Vec3 prev = rel;
+        int k = 0;
+        for (Vec3 h : f.hist) {
+            if (k++ == 0) continue;
+            Vec3 hr = h.subtract(cp);
+            float q = 1 - k / 10f;
+            Intro.ribbon(g, m, hr, prev, 0.9f * q, 0xB8C8E0, 0.35f * q);
+            Intro.ribbon(g, m, hr, prev, 0.3f * q, 0xB04CFF, 0.5f * q);
+            prev = hr;
+        }
+        if (f.color == 1) {
+            Vec3 c = f.b.subtract(cp);
+            for (int j = 0; j < 10; j++) {
+                Vec3 p0 = rel.lerp(c, j / 10.0).add(0, 0.2 * Mth.sin(t * 1.1f + j), 0), p1 = rel.lerp(c, (j + 1) / 10.0).add(0, 0.2 * Mth.sin(t * 1.1f + j + 1), 0);
+                Intro.ribbon(g, m, p0, p1, 0.45f, 0xB04CFF, 0.55f);
+                Intro.ribbon(g, m, p0, p1, 0.12f, 0xFFFFFF, 0.9f);
+                if (j % 2 == 0) new Intro.Plane(g, m, p0, l, u).sprite(0, 0, 0.6f, 0, 1, 0xE0B0FF, 0.7f);
+            }
+        }
+        new Intro.Plane(g, m, rel, l, u).sprite(0, 0, 2.2f, 0, 1, 0xB04CFF, 0.35f);
+        float yaw = mv.horizontalDistanceSqr() > 1e-4 ? (float) Math.atan2(-mv.z, mv.x) : t * 0.05f;
+        org.joml.Quaternionf rot = new org.joml.Quaternionf().rotateY(yaw).rotateZ(-t * (f.color == 1 ? 0.25f : 0.9f));
+        ItemSprite.draw(bs, m, rel, rot, 1.7f, AXE_ITEM);
+    }
+
+    // DPB mod 1.0.45: LITTLE SUPPORT: circulo verde en el suelo que se va llenando en 5 s, cruces de cura que giran encima y
+    // motas que suben; al curar, columna de luz y anillo que se abre / ejecutor: cliente / forzar: /dpbhook chest support
+    private static void support(VertexConsumer g, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 cp, float t) {
+        float T = f.life - BURST, r = f.size, in = Math.min(1, t / 8f);
+        Vec3 c = f.a.subtract(cp);
+        float x = (float) c.x, y = (float) c.y + 0.07f, z = (float) c.z;
+        if (t < T) {
+            float q = t / T, pulse = 0.85f + 0.15f * Mth.sin(t * 0.5f);
+            Intro.annulus(g, m, x, y, z, r, 0.35f, 48, f.color, 0.8f * in * pulse);
+            Intro.annulus(g, m, x, y, z, r, 1.2f, 48, f.color, 0.2f * in);
+            Intro.annulus(g, m, x, y, z, r * q * 0.5f, r * q, 40, f.color, 0.14f * in);
+            Intro.annulus(g, m, x, y + 0.01f, z, r * q, 0.18f, 40, 0xFFFFFF, 0.7f * in);
+            for (int i = 0; i < 6; i++) {                  // cruces de cura
+                float an = i * Mth.TWO_PI / 6 + t * 0.04f;
+                Vec3 p = new Vec3(x + Mth.cos(an) * r * 0.62f, y + 0.9f + 0.25f * Mth.sin(t * 0.2f + i), z + Mth.sin(an) * r * 0.62f);
+                Vec3 lv = new Vec3(l.x(), l.y(), l.z()).scale(0.4), uv = new Vec3(u.x(), u.y(), u.z()).scale(0.4);
+                Intro.ribbon(g, m, p.subtract(lv), p.add(lv), 0.22f, f.color, 0.8f * in);
+                Intro.ribbon(g, m, p.subtract(uv), p.add(uv), 0.22f, f.color, 0.8f * in);
+                new Intro.Plane(g, m, p, l, u).sprite(0, 0, 1.2f, 0, 1, f.color, 0.25f * in);
+            }
+        } else {
+            float q = (t - T) / BURST, out = 1 - q;
+            Intro.annulus(g, m, x, y, z, r * (1 + 0.5f * sm(q)), 0.6f * out + 0.1f, 48, f.color, 0.9f * out);
+            Intro.annulus(g, m, x, y, z, r * 0.5f, r, 40, f.color, 0.35f * out);
+            for (int i = 0; i < 12; i++) {                 // columna de luz
+                float an = i * Mth.TWO_PI / 12;
+                Vec3 a0 = new Vec3(x + Mth.cos(an) * r * 0.9f, y, z + Mth.sin(an) * r * 0.9f);
+                Intro.ribbon(g, m, a0, a0.add(0, 5 * sm(Math.min(1, q * 3)), 0), 0.6f, i % 2 == 0 ? f.color : 0xFFFFFF, 0.5f * out);
+            }
+            new Intro.Plane(g, m, new Vec3(x, y + 1.5f, z), l, u).sprite(0, 0, r * 2.4f * out, 0, 1, f.color, 0.4f * out);
         }
     }
 

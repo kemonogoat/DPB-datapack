@@ -997,6 +997,13 @@ public final class ClientVfx {
             float f = (q.age - q.delay + pt) / (q.life - q.delay);
             if (q.k == 8) {
                 billboardUV(ec, m, pos(q, pt, cp), left, up, q.size * 1.2f, q.color, f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f);
+            } else if (q.k == 21) {   // DPB mod 1.0.45: gota de lava rectangular, alargada en la direccion en que va (lavaDrop)
+                Vec3 h = pos(q, pt, cp), dv = new Vec3(q.vx, q.vy, q.vz);
+                double sp = dv.length();
+                dv = sp < 1e-4 ? new Vec3(0, 1, 0) : dv.scale(1 / sp);
+                double len = q.size * 2.2 + Math.min(0.9, sp * 2.5);
+                float al = f < 0.6f ? 1f : 1f - (f - 0.6f) / 0.4f;
+                Intro.ribbon(ec, m, h.subtract(dv.scale(len * 0.5)), h.add(dv.scale(len * 0.5)), q.size, q.color, al);
             } else if (q.k == 11) {
                 Vec3 h = pos(q, pt, cp), dv = new Vec3(q.vx, q.vy, q.vz);
                 double l = dv.length();
@@ -3006,9 +3013,27 @@ public final class ClientVfx {
     // ---------- anillo de fuego ----------
     /** Brasa del anillo de fuego (tambien la usan las grietas de lava morada): sube con un poco de deriva y se apaga. */
     // DPB mod 1.0.34: brasa redonda (antes un trazo de pixeles) / ejecutor: cliente (anillo de fuego, Dragon Blood) / forzar: meterse en el End con la raid
+    // DPB mod 1.0.45: brasa de lava RECTANGULAR (k 21) que sube mucho mas (antes gota redonda baja) / ejecutor: cliente (Dragon Blood,
+    // anillo de fuego) / forzar: mirar una grieta de Dragon Blood con la raid en marcha
     public static void ember(double x, double y, double z, int color) {
-        P q = add(8, x, y, z, RND.nextInt(3) == 0 ? 0xFFD6FF : color, 0.07f + RND.nextFloat() * 0.07f, 18 + RND.nextInt(22));
-        q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.1 + RND.nextDouble() * 0.12; q.drag = 0.96f; q.round = true;
+        P q = add(21, x, y, z, RND.nextInt(3) == 0 ? 0xFFD6FF : color, 0.06f + RND.nextFloat() * 0.06f, 34 + RND.nextInt(36));
+        q.vx = RND.nextGaussian() * 0.02; q.vz = RND.nextGaussian() * 0.02; q.vy = 0.2 + RND.nextDouble() * 0.22; q.drag = 0.975f;
+    }
+
+    // DPB mod 1.0.45: BURBUJA DE LAVA que revienta (salpicadura): corona de gotas rectangulares que saltan hacia fuera y arriba,
+    // caen con gravedad, y un disco plano en la superficie / ejecutor: cliente (DragonBloodBlock.animateTick, BattleFx) / forzar:
+    // mirar una grieta de Dragon Blood
+    public static void lavaSplash(double x, double y, double z, int color, float s) {
+        int n = 7 + RND.nextInt(6);
+        for (int i = 0; i < n; i++) {
+            double an = i * Math.PI * 2 / n + RND.nextGaussian() * 0.25, v = (0.05 + RND.nextDouble() * 0.06) * s;
+            P q = add(21, x, y + 0.05, z, i % 3 == 0 ? 0xFFD6FF : color, (0.05f + RND.nextFloat() * 0.05f) * s, 14 + RND.nextInt(10));
+            q.vx = Math.cos(an) * v; q.vz = Math.sin(an) * v; q.vy = (0.22 + RND.nextDouble() * 0.2) * s; q.grav = 0.035f; q.drag = 0.97f;
+        }
+        P c = add(21, x, y + 0.05, z, 0xFFFFFF, 0.09f * s, 12);   // gota central que sube recta
+        c.vy = 0.38 * s; c.grav = 0.04f; c.drag = 0.97f;
+        P d = add(7, x, y + 0.02, z, color, 0.7f * s, 10);
+        d.drag = 1;
     }
 
     /** Suelo bajo cada tramo (se mide al recibir el paquete) y brasas que suben cerca del jugador. */
@@ -3187,43 +3212,23 @@ public final class ClientVfx {
         return new Vec3(Mth.lerp(s, x0, x1), Mth.lerp(s, y0, y1) + 4 * f[4] * s * (1 - s), Mth.lerp(s, z0, z1));
     }
 
-    /** 1.0.22: cabeza de fuego y cola en dos espirales que giran alrededor del arco (textura flame animada + glow). */
+    // DPB mod 1.0.45: llamarada del anillo en 3D: tubo de fuego retorcido (Flame3D) de la cola a la cabeza a lo largo del arco,
+    // que gira sobre si mismo, con brillo en la cabeza / ejecutor: cliente (ringDraw) / forzar: /dpbvfx firering 0 64 0 72 14 b04cff 200
     private static void flareDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, FireRing fr, float t, float fade) {
         if (fr.flares.isEmpty()) return;
         Camera cam = Minecraft.getInstance().gameRenderer.getMainCamera();
         Vector3f left = cam.getLeftVector(), up = cam.getUpVector();
-        VertexConsumer fl = bs.getBuffer(spriteType("flame", false)), gl = bs.getBuffer(spriteType("glow", false, true));
-        final int TRAIL = 22, frames = 8;
+        VertexConsumer gl = bs.getBuffer(spriteType("glow", false, true));
         for (double[] f : fr.flares) {
-            double age = f[2] + (t - (int) t), s = age / f[3];
-            Vec3 a = flarePos(fr, f, Math.min(1, s)), b = flarePos(fr, f, Math.min(1, s + 0.01));
-            Vec3 tan = b.subtract(a).normalize();
-            Vec3 n1 = tan.cross(new Vec3(0, 1, 0));
-            if (n1.lengthSqr() < 1e-4) n1 = new Vec3(1, 0, 0);
-            n1 = n1.normalize();
-            Vec3 n2 = tan.cross(n1).normalize();
-            for (int k = TRAIL - 1; k >= 0; k--) {
-                double sk = s - k * 0.012;
-                if (sk < 0) continue;
-                float tail = 1f - (float) k / TRAIL;
-                Vec3 c = flarePos(fr, f, sk);
-                double spin = f[5] * (age * 0.55 - k * 0.45), rad = 0.4 + 1.6 * tail;
-                for (int arm = 0; arm < 2; arm++) {
-                    double ang = spin + arm * Math.PI;
-                    Vec3 o = n1.scale(Math.cos(ang) * rad).add(n2.scale(Math.sin(ang) * rad));
-                    Vec3 q = c.add(o).subtract(cp);
-                    float sz = 1.2f + 2.6f * tail;
-                    int fi = Math.floorMod((int) (age / 2) + k + arm * 3, frames);
-                    float v0 = (float) fi / frames, v1 = (float) (fi + 1) / frames, h = sz * 0.5f;
-                    int col = k < 3 ? mix(fr.color, 0xFFFFFF, 0.5f) : fr.color;
-                    float al = 0.9f * tail * fade;
-                    v(fl, m, q.x - left.x() * h - up.x() * h, q.y - left.y() * h - up.y() * h, q.z - left.z() * h - up.z() * h, 1, v1, col, al);
-                    v(fl, m, q.x + left.x() * h - up.x() * h, q.y + left.y() * h - up.y() * h, q.z + left.z() * h - up.z() * h, 0, v1, col, al);
-                    v(fl, m, q.x + left.x() * h + up.x() * h, q.y + left.y() * h + up.y() * h, q.z + left.z() * h + up.z() * h, 0, v0, col, al);
-                    v(fl, m, q.x - left.x() * h + up.x() * h, q.y - left.y() * h + up.y() * h, q.z - left.z() * h + up.z() * h, 1, v0, col, al);
-                }
-                if (k % 3 == 0) billboard(gl, m, c.subtract(cp), left, up, 3f + 4f * tail, 0, fr.color, 0.35f * tail * fade);
+            double age = f[2] + (t - (int) t);
+            float s1 = (float) Math.min(1, age / f[3]), s0 = Math.max(0, s1 - 0.28f), spin = (float) (f[5] * age * 0.5);
+            if (s1 > s0 + 0.005f) {
+                Flame3D.layers(gl, m, cp, k -> {
+                    float s = s1 - (s1 - s0) * k;
+                    return flarePos(fr, f, s).add(Mth.cos(spin + k * 6) * 0.8 * k, Mth.sin(spin + k * 6) * 0.8 * k, 0);
+                }, k -> 2.2f * Flame3D.shape(k) * (1 + 0.2f * Mth.sin((float) age * 0.9f + k * 10)), fr.color, 0.95f * fade);
             }
+            Vec3 a = flarePos(fr, f, s1);
             billboard(gl, m, a.subtract(cp), left, up, 7f, 0, mix(fr.color, 0xFFFFFF, 0.6f), 0.8f * fade);
         }
     }

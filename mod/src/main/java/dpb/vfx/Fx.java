@@ -29,7 +29,12 @@ public final class Fx {
      *  size radio); ORB esfera de carga en la boca del dragon que ejecuta (size, life). */
             SEAL = 17, ORB = 18,
     /** DPB mod 1.0.23: CRACK grietas brillantes ramificadas en el suelo (size radio, life ticks; se encogen al final). */
-            CRACK = 19;
+            CRACK = 19,
+    /** DPB mod 1.0.45 (los dibuja vfx.client.ChestFx): ITEM objeto que cae del RANDOM RAIN (a salida, b llegada, life ticks de
+     *  vuelo, color = indice en ChestAttacks.RAIN_ITEMS; los ultimos 3 los recupera el cofre con una linea); TORNADO tornado del
+     *  TORNADO HOLD (ent = clave, se renueva cada tick; size = altura); AXE hacha del BUMERANXE (a hacha, b cofre, color 1 =
+     *  con el jugador enganchado; se renueva cada tick); SUPPORT zona del LITTLE SUPPORT (size radio, life ticks hasta curar). */
+            ITEM = 40, TORNADO = 41, AXE = 42, SUPPORT = 43;
     public static final int STUCK = 100;
 
     public static final Map<String, Integer> NAMES = Map.ofEntries(Map.entry("wave", WAVE), Map.entry("sonic", SONIC),

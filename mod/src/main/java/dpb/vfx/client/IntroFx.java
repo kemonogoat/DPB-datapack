@@ -346,13 +346,14 @@ final class IntroFx {
                 float q = (t / 40f + i / 3f) % 1f;
                 Intro.annulus(g, m, hx, hy + 0.12f, hz, HOLE_OUT + 18 * q, 2.2f * (1 - q) + 0.4f, 64, HUES[((int) (t / 40f + i / 3f) + i) & 3], 0.6f * fade * Mth.sin(q * Mth.PI));
             }
+            // DPB mod 1.0.45: haces y lineas del hueco con poca opacidad (un tercio) para no tapar el huevo / ejecutor: cliente / forzar: function dke:force/summon_intro
             // columna de luz suave alrededor del pincho (cortina de haces anchos y quietos)
             for (int i = 0; i < 24; i++) {
                 float an = (i + 0.5f) / 24f * Mth.TWO_PI, r = mid + (rnd(i, 61) - 0.5f) * 1.6f;
                 float tw = 0.6f + 0.4f * Mth.sin(time * (0.05f + 0.05f * rnd(i, 62)) + i * 2.1f);
                 Vec3 b = new Vec3(hx + Mth.cos(an) * r, hy, hz + Mth.sin(an) * r);
                 float lean = 0.18f + 0.22f * rnd(i, 65);
-                shaft(g, m, b, lx, lz, 0, Math.min(cap, (10 + 8 * rnd(i, 63))), 0.9f + 0.6f * rnd(i, 64), HUES[i & 3], 0.22f * fade * tw, Mth.cos(an) * lean, Mth.sin(an) * lean);
+                shaft(g, m, b, lx, lz, 0, Math.min(cap, (10 + 8 * rnd(i, 63))), 0.9f + 0.6f * rnd(i, 64), HUES[i & 3], 0.07f * fade * tw, Mth.cos(an) * lean, Mth.sin(an) * lean);
             }
             // lineas largas que suben: cada una nace en un punto del anillo, corre hacia arriba y se apaga
             for (int i = 0; i < 44; i++) {
@@ -365,8 +366,8 @@ final class IntroFx {
                 if (env <= 0.01f) continue;
                 Vec3 b = new Vec3(hx + Mth.cos(an) * r, hy, hz + Mth.sin(an) * r);
                 float thin = Math.max(0.09f, (float) hd * 0.0016f);
-                shaft(g, m, b, lx, lz, low, top, Math.max(0.32f, thin * 2.5f), c, env * 0.55f, ox, oz);
-                shaft(g, m, b, lx, lz, low, top, thin, mix(c, WHITE, 0.55f), env * 0.95f, ox, oz);
+                shaft(g, m, b, lx, lz, low, top, Math.max(0.32f, thin * 2.5f), c, env * 0.17f, ox, oz);
+                shaft(g, m, b, lx, lz, low, top, thin, mix(c, WHITE, 0.55f), env * 0.32f, ox, oz);
             }
         }
         if (t > ORB0) orbs(s, m, o, t, l, u, time);
@@ -378,7 +379,7 @@ final class IntroFx {
         if (egHole == null || egPos == null || egAge > WING + 40) return;
         var r = Minecraft.getInstance().level.random;
         double cap = Math.max(6, egPos.y - egHole.y + 3);
-        for (int j = 0; j < 5; j++) {
+        for (int j = 0; j < 2; j++) {                      // DPB mod 1.0.45: 2 chispas por tick (antes 5) para no tapar el huevo
             double a = r.nextDouble() * Math.PI * 2, d = HOLE_IN + r.nextDouble() * (HOLE_OUT - HOLE_IN);
             double vy = 0.3 + r.nextDouble() * 0.3, lean = 0.25 + r.nextDouble() * 0.5;
             int life = Math.max(8, (int) (cap / vy));

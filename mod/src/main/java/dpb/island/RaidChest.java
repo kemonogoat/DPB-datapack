@@ -36,9 +36,13 @@ public final class RaidChest {
     /** Estados que se mandan al cliente (life del paquete RAIDFX 3). */
     public static final int FLY = 0, OPEN = 1, DIE = 2, LASER = 3, THROW = 4;
     // DPB mod 1.0.34: 5 apagado en el suelo (descanso), 6 carga energia en el suelo (ultimos 8 s del descanso, con la intro)
-    public static final int REST = 5, CHARGE = 6, CHARGE_AT = 160, RISE_AT = 24;   // 1.0.20: 3 laser (mira por donde dispara), 4 lanza (ojo, espadas)
+    public static final int REST = 5, CHARGE = 6, CHARGE_AT = 160, RISE_AT = 24;
+    /** DPB mod 1.0.45: 7 RANDOM RAIN (sube mas, boca abajo y sigue al jugador). */
+    public static final int RAIN = 7;   // 1.0.20: 3 laser (mira por donde dispara), 4 lanza (ojo, espadas)
     /** DPB mod 1.0.20: ataques del cofre y espera entre ellos (ticks). */
     private static final int A_EYE = 1, A_FEYE = 2, A_LASER = 3, A_SWORDS = 4, EVERY = 300;   // 1.0.21: 15 s
+    // DPB mod 1.0.45: RANDOM RAIN, TORNADO HOLD, BUMERANXE y LITTLE SUPPORT (dpb.island.ChestAttacks)
+    private static final int A_RAIN = 5, A_TORNADO = 6, A_AXE = 7, A_SUPPORT = 8, A_LAST = A_SUPPORT;
     private static int atk, atkT, last, cd = EVERY, lastEye = A_FEYE;   // DPB mod 1.0.34: lastEye = el eye dash usado la ultima vez (se alternan)
     /** Ticks de temblor antes de romperse. */
     public static final int SHAKE = 26;
@@ -156,15 +160,16 @@ public final class RaidChest {
         if (state == FLY && end.random.nextInt(70) == 0) sound(end, SoundEvents.AMETHYST_BLOCK_CHIME, 1.4f, 1.3f + end.random.nextFloat() * 0.5f);
     }
 
+    // DPB mod 1.0.45: + RANDOM RAIN, TORNADO HOLD, BUMERANXE y LITTLE SUPPORT en la bolsa / ejecutor: servidor / forzar: /dpbhook chest rain|tornado|axe|support
     /** DPB mod 1.0.20: empieza un ataque (which 0 = al azar, sin repetir el anterior; el eye dash no si ya hay uno en marcha).
      *  Ejecutor: servidor. Forzar: /dpbhook chest eye|feye|laser|swords */
     private static boolean start(ServerLevel end, int which) {
         cd = EVERY;
         boolean eyeFree = Scores.get(end.getServer(), "$on", "dke.edh", 0) != 1;
         if (which == 0) {
-            int[] pool = new int[4];
+            int[] pool = new int[A_LAST];
             int n = 0;
-            for (int a = A_EYE; a <= A_SWORDS; a++) if (a != last && (eyeFree || a > A_FEYE)) pool[n++] = a;
+            for (int a = A_EYE; a <= A_LAST; a++) if (a != last && (eyeFree || a > A_FEYE)) pool[n++] = a;
             if (n == 0) return false;
             which = pool[end.random.nextInt(n)];
             // DPB mod 1.0.34: si toca eye dash, se alternan normal y furioso (antes casi siempre salia el furioso) / ejecutor: servidor / forzar: /dpbhook chest eye|feye
@@ -173,7 +178,7 @@ public final class RaidChest {
         if (which <= A_FEYE) lastEye = which;
         atk = last = which;
         atkT = 0;
-        state = which == A_LASER ? LASER : THROW;
+        state = which == A_LASER ? LASER : which == A_RAIN ? RAIN : THROW;
         if (which <= A_FEYE)
             ChestAttacks.cmd(end, String.format(java.util.Locale.ROOT, "execute in minecraft:the_end positioned %.2f %.2f %.2f run function dke:rc/eye {f:%d}", pos.x, pos.y, pos.z, which == A_FEYE ? 1 : 0));
         attack(end);
@@ -185,10 +190,14 @@ public final class RaidChest {
         boolean more = switch (atk) {
             case A_LASER -> ChestAttacks.laser(end, ent, pos, atkT);
             case A_SWORDS -> ChestAttacks.swords(end, pos, atkT);
+            case A_RAIN -> ChestAttacks.rain(end, pos, atkT);          // DPB mod 1.0.45
+            case A_TORNADO -> ChestAttacks.tornado(end, pos, atkT);
+            case A_AXE -> ChestAttacks.axe(end, pos, atkT);
+            case A_SUPPORT -> ChestAttacks.support(end, pos, atkT);
             default -> eyeBusy(end, atkT);                 // 1.0.21: eye dash: termina cuando la rueda echa a correr
         };
         atkT++;
-        if (more) { if (atkT == 1 || atk == A_LASER) send(end); return; }
+        if (more) { if (atkT == 1 || atk == A_LASER || atk == A_RAIN && atkT % 10 == 0) send(end); return; }
         atk = 0;
         cd = EVERY;
         state = FLY;
@@ -216,7 +225,8 @@ public final class RaidChest {
     /** DPB mod 1.0.21: /dpbhook chest <ataque> (spikes; swords tambien vale). */
     public static int force(ServerLevel end, String name) {
         if (ent == null || ent.isRemoved() || dying >= 0 || state == OPEN || state == REST || state == CHARGE) return 0;   // DPB mod 1.0.34: ni en el descanso
-        int w = switch (name) { case "eye" -> A_EYE; case "feye" -> A_FEYE; case "laser", "beam" -> A_LASER; case "spikes", "swords" -> A_SWORDS; default -> 0; };
+        int w = switch (name) { case "eye" -> A_EYE; case "feye" -> A_FEYE; case "laser", "beam" -> A_LASER; case "spikes", "swords" -> A_SWORDS;
+            case "rain" -> A_RAIN; case "tornado" -> A_TORNADO; case "axe" -> A_AXE; case "support" -> A_SUPPORT; default -> 0; };   // DPB mod 1.0.45
         if (w == 0) return 0;
         atk = 0;
         return start(end, w) ? 1 : 0;
@@ -279,10 +289,16 @@ public final class RaidChest {
     private static void fly() {
         // DPB mod 1.0.21: mientras dispara el CHEST BEAM se queda quieto (frena en pocos ticks). Forzar: /dpbhook chest laser
         if (state == LASER) { vel = vel.scale(0.5); pos = pos.add(vel); return; }
+        // DPB mod 1.0.45: RANDOM RAIN: va hacia encima del jugador mas cercano (despacio) / forzar: /dpbhook chest rain
+        if (state == RAIN && rng != null) {
+            var pl = ent != null && ent.level() instanceof ServerLevel sl ? ChestAttacks.nearest(sl, pos) : null;
+            if (pl != null) { goal = new Vec3(pl.getX(), 0, pl.getZ()); hover = 0; goalAge = 0; }
+        }
         double dx = goal.x - pos.x, dz = goal.z - pos.z, len = Math.sqrt(dx * dx + dz * dz);
         Vec3 want = Vec3.ZERO;
         if (state != DIE) {                                // 1.0.20: sigue volando tambien al invocar y al atacar (mas despacio)
             if (hover > 0) { if (--hover == 0) pick(); }
+            else if (state == RAIN) { if (len > 0.5) want = new Vec3(dx / len, 0, dz / len).scale(Math.min(0.3, len * 0.1)); }
             else if (len < 4 || ++goalAge > 200) { if (rng.nextInt(3) == 0) hover = 16 + rng.nextInt(26); else pick(); }
             else {
                 // va en eses: empuje de lado que cambia despacio, como un hada
@@ -303,7 +319,7 @@ public final class RaidChest {
         if (push.lengthSqr() > 0.01) want = want.add(push.normalize().scale(0.5));
         else if (inside) want = want.add(new Vec3(-pos.x, 0, -pos.z).normalize().scale(0.5));
         if (Double.isNaN(low)) low = IslandLayout.CENTER_Y;
-        double ty = low + (state == OPEN ? 5 : alt) + 1.1 * Math.sin(age * 0.09) + 0.5 * Math.sin(age * 0.23);
+        double ty = low + (state == OPEN ? 5 : state == RAIN ? 13 : alt) + 1.1 * Math.sin(age * 0.09) + 0.5 * Math.sin(age * 0.23);
         want = want.add(0, Mth.clamp((ty - pos.y) * 0.12, -0.35, 0.45), 0);
         vel = vel.lerp(want, state == OPEN ? 0.16 : 0.09);
         pos = pos.add(vel);

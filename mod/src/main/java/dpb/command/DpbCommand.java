@@ -81,9 +81,10 @@ public final class DpbCommand {
                                 .executes(c -> { Garden.damage(end(c), IntegerArgumentType.getInteger(c, "level")); return 1; })))
                         .then(Commands.literal("reset").executes(c -> { IslandService.reset(end(c)); return 1; })))
                 .then(Commands.literal("summon").executes(c -> { IslandService.summon(end(c)); return 1; }))
+                // DPB mod 1.0.45: + rain|tornado|axe|support (RANDOM RAIN, TORNADO HOLD, BUMERANXE, LITTLE SUPPORT)
                 // DPB mod 1.0.20: /dpbhook chest eye|feye|laser|spikes (1.0.21: swords -> spikes): el cofre de ender de la raid ataca ya (dpb.island.RaidChest.force; 0 si no hay cofre o esta invocando)
                 .then(Commands.literal("chest").then(Commands.argument("attack", StringArgumentType.word())
-                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"eye", "feye", "laser", "spikes"}, b))
+                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"eye", "feye", "laser", "spikes", "rain", "tornado", "axe", "support"}, b))
                         .executes(c -> dpb.island.RaidChest.force(end(c), StringArgumentType.getString(c, "attack")))))
                 // DPB mod 1.0.2g: /dpbhook endeyes <entidades>: los item_display pasan a ser ojos de End Remastered (uno distinto
                 // cada uno); sin ese mod, ojo de ender

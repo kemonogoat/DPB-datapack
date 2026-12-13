@@ -1,5 +1,13 @@
-Dragon Prime Battle - DPB mod 1.0.44 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.45 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.45]
+- Set of Fools: sin el humo/viento vanilla del portal del medio de la isla.
+- Rayos que salen del hueco del portal mucho mas transparentes (no tapan la figura central).
+- Llamaradas en 3D (tubos de fuego retorcidos, como el rastro del eye spin dash): torres, Dragon Blood (vertical y en arco), anillo de fuego y /dpbvfx lines flare.
+- Lava: brasas rectangulares que suben mucho mas; burbujas que revientan con salpicadura en las grietas; las llamaradas que saltan a otra grieta dejan un charco de lava que burbujea y se enfria.
+- Cofre de ender, 4 ataques nuevos: RANDOM RAIN (se da la vuelta y suelta una lluvia de objetos, 2 HP cada uno; totems y manzanas doradas los recupera con una linea), TORNADO HOLD (tornado que te sube ~10 bloques, 2 HP), BUMERANXE (hacha boomerang: si te atrapa te lleva al cofre y te muerde, 10 HP) y LITTLE SUPPORT (marca una zona en el jugador; a los 5 s cura del todo a los mobs dentro).
+  Probar: /dpbhook chest rain|tornado|axe|support; /dpbhook island damage 6 con la raid en marcha; /dpb attack cp/t<N>
 
 [DPB mod 1.0.44]
 - Fin de Chaos Prison: el dragon hace la muerte VANILLA completa (10 s: se disuelve, sube, rayos y explosiones) y solo despues nace el huevo.
@@ -36,7 +44,3 @@ LOG DE CAMBIOS (ultimos 5)
 - Chaos Prison: 7 ataques mas de las variantes del DKE (Java PrisonAttacks): 33 HECHIZO (colmillos, levitacion o vex), 34 LASER que barre el suelo, 35 BOLAS DE FUEGO, 36 RAYOS, 37 MISILES, 38 AMATISTAS, 39 LASERES + ONDA. Las minas y las balas de shulker ya estaban.
 - Borradas las 17 variantes de dragon del DKE viejo y lo que solo usaban ellas (nubes de aliento, colmillos, varas, onda, proyectiles, iglu, sirvientes sueltos, predicados). Los rayos de la jaula pasan a f1/hz_summon.
   Probar: /dpb attack cp/a33 ... cp/a39
-
-[DPB mod 1.0.40]
-- Chaos Prison: 7 ataques nuevos sacados de las variantes de dragon del DKE viejo, adaptados al dragon enjaulado y con VFX del mod (Java dpb.ai.dragon.PrisonAttacks, /dpbhook cpx): 26 SLAM (3 ondas desde la jaula, se esquivan saltando), 27 METEORS, 28 END RODS (anillos de varas que brotan del suelo), 29 SIRVIENTES (tipo al azar: zombie, esqueleto, nether, tirano, desierto, musgo), 30 REBOTE, 31 SONIC BOOM, 32 IGLU. Entran en la bolsa de ataques.
-  Probar: /dpb attack cp/a26 ... cp/a32

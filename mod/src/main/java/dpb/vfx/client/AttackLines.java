@@ -139,7 +139,7 @@ final class AttackLines {
         }
     }
 
-    // DPB mod 1.0.34: LLAMARADA (lines flare): a = alto, b = ancho. Columna de lenguas de fuego (textura flame animada, 8 fotogramas)
+    // DPB mod 1.0.34 (1.0.45: lenguas 3D): LLAMARADA (lines flare): a = alto, b = ancho. Columna de lenguas de fuego
     // que se retuercen hacia arriba, nucleo blanco, halo y onda en el suelo; sube en 4 ticks y se apaga al final. Sin particulas
     // cuadradas / ejecutor: cliente / forzar: /dpbvfx lines flare ~ ~ ~ 7 1.2 ff5a00 16
     private static void flare(MultiBufferSource.BufferSource bs, VertexConsumer g, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 p, One o, float t) {
@@ -153,24 +153,13 @@ final class AttackLines {
         new Intro.Plane(g, m, c.add(0, 0.4, 0), l, u).sprite(0, 0, W * 5 * out, 0, 1, o.color, 0.55f * out);
         // halo a lo largo de la columna
         for (int i = 0; i < 4; i++) new Intro.Plane(g, m, c.add(0, H * (i + 0.5) / 4, 0), l, u).sprite(0, 0, W * (3.2f - i * 0.5f), 0, 1, o.color, 0.3f * out);
-        // lenguas de fuego
-        VertexConsumer fl = bs.getBuffer(ClientVfx.spriteType("flame", false, false));
-        final int N = 12, frames = 8;
-        for (int i = 0; i < N; i++) {
-            float k = (i + 0.5f) / N, y = H * k, sz = W * (2.2f - 1.5f * k) * (0.85f + 0.3f * rnd(o.seed + i, 1));
-            float sw = t * 0.6f + i * 0.9f, ox = Mth.cos(sw) * W * 0.35f * k, oz = Mth.sin(sw) * W * 0.35f * k;
-            int fi = Math.floorMod((int) (t / 1.5f) + i * 3, frames);
-            float v0 = (float) fi / frames, v1 = (float) (fi + 1) / frames, h = sz * 0.5f, al = out * (k < 0.85f ? 1 : (1 - k) / 0.15f);
-            int col = k < 0.35f ? hot : k < 0.7f ? o.color : IntroFx.mix(o.color, 0x3A0000, 0.3f);
-            Vec3 e = c.add(ox, y, oz);
-            fl.addVertex(m, (float) (e.x - l.x() * h - u.x() * h), (float) (e.y - l.y() * h - u.y() * h), (float) (e.z - l.z() * h - u.z() * h)).setUv(1, v1).setColor(col >> 16 & 255, col >> 8 & 255, col & 255, (int) (al * 255)).setLight(ClientVfx.FULL_LIGHT);
-            fl.addVertex(m, (float) (e.x + l.x() * h - u.x() * h), (float) (e.y + l.y() * h - u.y() * h), (float) (e.z + l.z() * h - u.z() * h)).setUv(0, v1).setColor(col >> 16 & 255, col >> 8 & 255, col & 255, (int) (al * 255)).setLight(ClientVfx.FULL_LIGHT);
-            fl.addVertex(m, (float) (e.x + l.x() * h + u.x() * h), (float) (e.y + l.y() * h + u.y() * h), (float) (e.z + l.z() * h + u.z() * h)).setUv(0, v0).setColor(col >> 16 & 255, col >> 8 & 255, col & 255, (int) (al * 255)).setLight(ClientVfx.FULL_LIGHT);
-            fl.addVertex(m, (float) (e.x - l.x() * h + u.x() * h), (float) (e.y - l.y() * h + u.y() * h), (float) (e.z - l.z() * h + u.z() * h)).setUv(1, v0).setColor(col >> 16 & 255, col >> 8 & 255, col & 255, (int) (al * 255)).setLight(ClientVfx.FULL_LIGHT);
+        // DPB mod 1.0.45: lenguas de fuego en 3D (Flame3D): una central y 5 que se abren alrededor / ejecutor: cliente / forzar: /dpbvfx lines flare ~ ~ ~ 7 1.2 ff5a00 16
+        Flame3D.tongue(g, m, cp, p, new Vec3(0, 1, 0), H, W * 1.6f, t, o.seed, o.color, out);
+        for (int i = 0; i < 5; i++) {
+            float an = i * Mth.TWO_PI / 5 + o.seed * 0.7f, lean = 0.25f + 0.2f * rnd(o.seed + i, 2);
+            Vec3 d = new Vec3(Mth.cos(an) * lean, 1, Mth.sin(an) * lean);
+            Flame3D.tongue(g, m, cp, p.add(Mth.cos(an) * W * 0.4, 0, Mth.sin(an) * W * 0.4), d, H * (0.45f + 0.25f * rnd(o.seed + i, 3)), W * 0.9f, t + i * 7, o.seed + i * 31, o.color, out * 0.85f);
         }
-        // nucleo blanco que sube
-        Intro.ribbon(g, m, c.add(0, 0.2, 0), c.add(0, H * 0.75, 0), W * 0.9f * out, hot, 0.7f * out);
-        Intro.ribbon(g, m, c.add(0, 0.2, 0), c.add(0, H * 0.5, 0), W * 0.35f * out, 0xFFFFFF, 0.9f * out);
     }
 
     // ------------------------------------------------------------------ piezas comunes

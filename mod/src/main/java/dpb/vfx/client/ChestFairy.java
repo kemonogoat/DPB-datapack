@@ -72,7 +72,8 @@ final class ChestFairy {
     /** DPB mod 1.0.20: posicion del cofre (para el hilo de luz de la invocacion de ChestFx); null si no hay. */
     static Vec3 where() { return on && state != RaidChest.DIE ? pos : null; }
 
-    private static boolean open(int st) { return st == RaidChest.OPEN || st == RaidChest.LASER || st == RaidChest.THROW; }
+    // DPB mod 1.0.45: + RAIN (RANDOM RAIN, boca abajo) / ejecutor: cliente / forzar: /dpbhook chest rain
+    private static boolean open(int st) { return st == RaidChest.OPEN || st == RaidChest.LASER || st == RaidChest.THROW || st == RaidChest.RAIN; }
 
     private static void onTick(ClientTickEvent.Post e) {
         if (!on) return;
@@ -105,7 +106,7 @@ final class ChestFairy {
         roll += (Mth.clamp(-turn * 3.2f, -0.5f, 0.5f) - roll) * 0.2f;
         lid += ((open(state) ? 1 : 0) - lid) * 0.28f;
         // 1.0.20: en el laser la boca apunta por el haz (abajo = boca abajo)
-        tilt += ((state == RaidChest.LASER ? Mth.HALF_PI + lzPitch * Mth.DEG_TO_RAD : 0) - tilt) * 0.25f;
+        tilt += ((state == RaidChest.LASER ? Mth.HALF_PI + lzPitch * Mth.DEG_TO_RAD : state == RaidChest.RAIN ? Mth.PI : 0) - tilt) * (state == RaidChest.RAIN ? 0.12f : 0.25f);
         TRAIL.addFirst(pos);
         while (TRAIL.size() > 26) TRAIL.removeLast();
     }

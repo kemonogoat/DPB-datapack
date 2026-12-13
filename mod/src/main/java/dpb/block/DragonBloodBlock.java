@@ -74,6 +74,8 @@ public final class DragonBloodBlock extends net.minecraft.world.level.block.Liqu
         if (level.isClientSide() && r.nextInt(2) == 0) dpb.vfx.client.ClientVfx.ember(pos.getX() + r.nextDouble(), pos.getY() + 1.0, pos.getZ() + r.nextDouble(), 0xB04CFF);
         if (r.nextInt(40) == 0) {
             double x = pos.getX() + r.nextDouble(), z = pos.getZ() + r.nextDouble();
+            // DPB mod 1.0.45: la burbuja revienta con salpicadura / ejecutor: cliente / forzar: mirar una grieta de Dragon Blood
+            if (level.isClientSide()) dpb.vfx.client.ClientVfx.lavaSplash(x, pos.getY() + 1.0, z, 0xB04CFF, 1f);
             level.playLocalSound(x, pos.getY() + 1.0, z, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.2f, 0.6f + r.nextFloat() * 0.3f, false);
         }
     }

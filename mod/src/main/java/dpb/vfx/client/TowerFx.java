@@ -295,14 +295,10 @@ public final class TowerFx {
         if (!FLAMES.isEmpty()) {
             RenderType gt = ClientVfx.spriteType("glow", false, true);
             VertexConsumer g = bs.getBuffer(gt);
-            for (Flame f : FLAMES) flameGlow(g, m, cp, f, pt);
+            for (Flame f : FLAMES) { flameGlow(g, m, cp, f, pt); flame3d(g, m, cp, f, pt); }
             for (Eye ey : EYES.values()) eyeGlow(g, m, l, u, cp, ey, pt);
             for (Shot s : SHOTS.values()) shotTrail(g, m, cp, s, pt);
             bs.endBatch(gt);
-            RenderType rt = ClientVfx.spriteType("flame_anim", false, true);   // DPB mod 1.0.43: llama por fotogramas (aditiva)
-            VertexConsumer vc = bs.getBuffer(rt);
-            for (Flame f : FLAMES) flameBody(vc, m, cp, f, pt);
-            bs.endBatch(rt);
         } else if (!EYES.isEmpty() || !SHOTS.isEmpty()) {
             RenderType gt = ClientVfx.spriteType("glow", false, true);
             VertexConsumer g = bs.getBuffer(gt);
@@ -372,45 +368,13 @@ public final class TowerFx {
         return a < 0.7f ? 1 : Math.max(0, 1 - (a - 0.7f) / 0.3f);
     }
 
-    // DPB mod 1.0.43: lengua de fuego animada por fotogramas (flame_anim.png, 16 fotogramas de kit/tools/gen_flame.py, ~13 por segundo,
-    // cada llama con su desfase), en 3 capas (color, clara y nucleo blanco) de cara a la camara; sirve al atacar la torre (carga) y
-    // al romperse / ejecutor: cliente / forzar: /dpbhook tower broken encima de una torre
-    private static final int FRAMES = 16;
-    private static void flameBody(VertexConsumer vc, Matrix4f m, Vec3 cp, Flame f, float pt) {
+    // DPB mod 1.0.45: lengua de fuego en 3D (tubo retorcido de Flame3D sobre el eje flameAt, sustituye a la cinta por fotogramas)
+    // / ejecutor: cliente / forzar: /dpbhook tower broken encima de una torre
+    private static void flame3d(VertexConsumer g, Matrix4f m, Vec3 cp, Flame f, float pt) {
         float t = f.age + pt, gr = grow(f, t), al = alpha(f, t);
         if (al <= 0) return;
-        int light = Duo.mix(f.color, 0xFFFFFF, 0.5f), fr = Math.floorMod((int) (t * 0.65f) + (f.seed & 15), FRAMES);
-        strip(vc, m, cp, f, t, gr, 1.5f, 1f, f.color, al * 0.95f, fr);
-        strip(vc, m, cp, f, t, gr, 1.0f, 0.85f, light, al * 0.8f, (fr + 5) % FRAMES);
-        strip(vc, m, cp, f, t, gr, 0.55f, 0.6f, 0xFFFFFF, al * 0.7f, (fr + 11) % FRAMES);
-    }
-
-    /** DPB mod 1.0.43: cinta a lo largo del eje con la textura del fotograma fr (la forma de la llama la da la textura). */
-    private static void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, Flame f, float t, float gr, float wk, float lk, int col, float al, int fr) {
-        int a = (int) (Mth.clamp(al, 0, 1) * 255);
-        if (a <= 0) return;
-        final int N = 8;
-        float v0 = fr / (float) FRAMES, dv = 1f / FRAMES;
-        Vec3 prevL = null, prevR = null;
-        float prevV = 0;
-        for (int i = 0; i <= N; i++) {
-            float s = i / (float) N * lk;
-            Vec3 p = flameAt(f, s, t, gr), q = flameAt(f, Math.min(1, s + 0.05f), t, gr);
-            Vec3 tan = q.subtract(p), toCam = cp.subtract(p);
-            Vec3 side = tan.cross(toCam);
-            if (side.lengthSqr() < 1e-8) side = new Vec3(0, 1, 0);
-            float w = f.width * gr * wk * (1.1f - 0.3f * i / N);
-            side = side.normalize().scale(w * 0.5);
-            Vec3 L = p.add(side).subtract(cp), R = p.subtract(side).subtract(cp);
-            float vv = v0 + dv * (1 - (i / (float) N) * 0.995f) - 0.0005f;
-            if (prevL != null) {
-                vtx(vc, m, prevL.x, prevL.y, prevL.z, 0, prevV, col, a);
-                vtx(vc, m, prevR.x, prevR.y, prevR.z, 1, prevV, col, a);
-                vtx(vc, m, R.x, R.y, R.z, 1, vv, col, a);
-                vtx(vc, m, L.x, L.y, L.z, 0, vv, col, a);
-            }
-            prevL = L; prevR = R; prevV = vv;
-        }
+        float w = f.width * gr * 1.1f;
+        Flame3D.layers(g, m, cp, s -> flameAt(f, s, t, gr), s -> w * 0.5f * Flame3D.shape(s) * (1 + 0.15f * Mth.sin(t * 0.7f + s * 9 + f.seed)), f.color, al);
     }
 
     private static void flameGlow(VertexConsumer g, Matrix4f m, Vec3 cp, Flame f, float pt) {

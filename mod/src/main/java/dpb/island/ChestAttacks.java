@@ -54,7 +54,7 @@ public final class ChestAttacks {
     public static float laserYaw() { return yaw; }
     public static float laserPitch() { return pitch; }
 
-    public static void clear() { SWORDS.clear(); }
+    public static void clear() { SWORDS.clear(); ITEMS.clear(); tornado = null; axe = null; caught = null; hooked = null; }
 
     // ------------------------------------------------------------------ laser
 
@@ -152,12 +152,284 @@ public final class ChestAttacks {
                 }
             } else if (s.t > s.flight + Fx.STUCK) it.remove();
         }
+        // DPB mod 1.0.45: objetos del RANDOM RAIN: 2 de dano al tocar (los especiales no hacen dano y vuelven al cofre)
+        for (Iterator<Drop> it = ITEMS.iterator(); it.hasNext(); ) {
+            Drop d = it.next();
+            d.t++;
+            if (d.t > d.flight) { it.remove(); continue; }
+            if (d.special) continue;
+            Vec3 a = at(d, d.t - 1), b = at(d, d.t);
+            for (ServerPlayer p : l.players()) {
+                if (p.isSpectator() || d.hit.contains(p.getUUID())) continue;
+                var box = p.getBoundingBox().inflate(0.3);
+                if (box.contains(b) || box.clip(a, b).isPresent()) {
+                    d.hit.add(p.getUUID());
+                    cmd(l, "execute as " + p.getStringUUID() + " at @s run function dke:f1/cph {d:2}");
+                }
+            }
+            if (d.t == d.flight && l.random.nextInt(4) == 0)
+                l.playSound(null, d.b.x, d.b.y, d.b.z, SoundEvents.ITEM_FRAME_PLACE, SoundSource.HOSTILE, 0.8f, 0.6f + l.random.nextFloat() * 0.6f);
+        }
     }
 
     private static void hurt(ServerLevel l, Sword s, ServerPlayer p) {
         s.hit.add(p.getUUID());
         cmd(l, "damage " + p.getStringUUID() + " 10 minecraft:player_attack");
         l.playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.HOSTILE, 1.5f, 0.8f);
+    }
+
+    // ------------------------------------------------------------------ DPB mod 1.0.45: RANDOM RAIN
+
+    /** DPB mod 1.0.45: objetos del RANDOM RAIN (los ultimos SPECIAL los recupera el cofre; ChestFx los dibuja por indice). */
+    public static final net.minecraft.world.item.Item[] RAIN_ITEMS = {
+            net.minecraft.world.item.Items.STONE, net.minecraft.world.item.Items.COBBLESTONE, net.minecraft.world.item.Items.OAK_PLANKS,
+            net.minecraft.world.item.Items.DIRT, net.minecraft.world.item.Items.END_STONE, net.minecraft.world.item.Items.OBSIDIAN,
+            net.minecraft.world.item.Items.IRON_SWORD, net.minecraft.world.item.Items.DIAMOND_SWORD, net.minecraft.world.item.Items.STONE_AXE,
+            net.minecraft.world.item.Items.BOW, net.minecraft.world.item.Items.TRIDENT, net.minecraft.world.item.Items.IRON_HELMET,
+            net.minecraft.world.item.Items.GOLDEN_CHESTPLATE, net.minecraft.world.item.Items.CHAINMAIL_LEGGINGS, net.minecraft.world.item.Items.LEATHER_BOOTS,
+            net.minecraft.world.item.Items.IRON_INGOT, net.minecraft.world.item.Items.GOLD_INGOT, net.minecraft.world.item.Items.COPPER_INGOT,
+            net.minecraft.world.item.Items.NETHERITE_SCRAP, net.minecraft.world.item.Items.DIAMOND, net.minecraft.world.item.Items.EMERALD,
+            net.minecraft.world.item.Items.COAL, net.minecraft.world.item.Items.REDSTONE, net.minecraft.world.item.Items.LAPIS_LAZULI,
+            net.minecraft.world.item.Items.OAK_DOOR, net.minecraft.world.item.Items.IRON_DOOR, net.minecraft.world.item.Items.SPRUCE_DOOR,
+            net.minecraft.world.item.Items.BUCKET, net.minecraft.world.item.Items.SHIELD, net.minecraft.world.item.Items.ANVIL,
+            net.minecraft.world.item.Items.CAKE, net.minecraft.world.item.Items.FISHING_ROD, net.minecraft.world.item.Items.CLOCK,
+            net.minecraft.world.item.Items.TOTEM_OF_UNDYING, net.minecraft.world.item.Items.GOLDEN_APPLE, net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE};
+    public static final int SPECIAL = 3, RAIN_RISE = 24, RAIN_TIME = 90;
+    private static final class Drop { Vec3 a, v, b; int t, flight; boolean special; final Set<UUID> hit = new HashSet<>(); }
+    private static final List<Drop> ITEMS = new ArrayList<>();
+    private static int specials;
+
+    // DPB mod 1.0.45: RANDOM RAIN: el cofre (estado RAIN, boca abajo) sube RAIN_RISE ticks y suelta 2 objetos por tick durante
+    // RAIN_TIME ticks alrededor del jugador mas cercano (4 de cada 10 cerca de el); cada objeto hace 2 de dano (f1/cph). Hasta 3
+    // veces cae un totem o una manzana dorada/encantada que el cofre recupera (sin dano). false = terminado (los que caen siguen
+    // solos) / ejecutor: servidor (RaidChest.attack) / forzar: /dpbhook chest rain
+    public static boolean rain(ServerLevel l, Vec3 c, int t) {
+        if (t == 0) {
+            specials = 0;
+            pitch = 90;                                    // boca abajo (ChestFairy, estado RAIN)
+            sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 0.7f);
+            sound(l, c, SoundEvents.ILLUSIONER_MIRROR_MOVE, 3, 0.8f);
+        }
+        if (t == RAIN_RISE) { sound(l, c, SoundEvents.ITEM_PICKUP, 3, 0.5f); sound(l, c, SoundEvents.BUNDLE_DROP_CONTENTS, 3, 0.6f); }
+        if (t >= RAIN_RISE && t < RAIN_RISE + RAIN_TIME) {
+            ServerPlayer p = nearest(l, c);
+            for (int k = 0; k < 2 && p != null; k++) drop(l, c, p.position(), t);
+            if (t % 4 == 0) sound(l, c, SoundEvents.BUNDLE_DROP_CONTENTS, 1.6f, 0.8f + l.random.nextFloat() * 0.5f);
+        }
+        return t < RAIN_RISE + RAIN_TIME + 4;
+    }
+
+    private static void drop(ServerLevel l, Vec3 c, Vec3 at, int t) {
+        double an = l.random.nextDouble() * Math.PI * 2, r = l.random.nextInt(10) < 4 ? l.random.nextDouble() * 2.5 : 2 + l.random.nextDouble() * 7;
+        double tx = at.x + Math.cos(an) * r, tz = at.z + Math.sin(an) * r;
+        int h = l.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(tx), Mth.floor(tz));
+        double ty = h <= l.getMinBuildHeight() + 1 ? at.y : h;
+        Drop d = new Drop();
+        d.a = c.add((l.random.nextDouble() - 0.5) * 0.8, -0.5, (l.random.nextDouble() - 0.5) * 0.8);
+        d.b = new Vec3(tx, ty + 0.15, tz);
+        double fall = Math.max(2, d.a.y - d.b.y);
+        d.flight = Math.max(10, (int) Math.round(Math.sqrt(2 * fall / G)));
+        d.v = d.b.subtract(d.a).scale(1.0 / d.flight).add(0, 0.5 * G * d.flight, 0);
+        // 3 especiales repartidos por la lluvia
+        int idx;
+        if (specials < SPECIAL && l.random.nextInt(40) == 0 || specials < SPECIAL && t == RAIN_RISE + RAIN_TIME - 1 - (SPECIAL - specials) * 12) {
+            idx = RAIN_ITEMS.length - SPECIAL + specials++;
+            d.special = true;
+        } else idx = l.random.nextInt(RAIN_ITEMS.length - SPECIAL);
+        ITEMS.add(d);
+        Fx.send(l, Fx.ITEM, null, d.a, d.b, idx, 1, d.flight);
+    }
+
+    private static Vec3 at(Drop d, double t) { return d.a.add(d.v.scale(t)).add(0, -0.5 * G * t * t, 0); }
+
+    // ------------------------------------------------------------------ DPB mod 1.0.45: TORNADO HOLD
+
+    public static final int TORNADO_KEY = 0x7DC0101, AXE_KEY = 0x7DC0102, T_HOLD = 50, T_MAX = 160;
+    private static Vec3 tornado;
+    private static ServerPlayer caught;
+    private static int tCaught, tEnd;
+
+    // DPB mod 1.0.45: TORNADO HOLD: un tornado pequeno sale bajo el cofre y persigue por el suelo al jugador mas cercano (0,3
+    // bloques/tick, 8 s como mucho); si lo alcanza lo sube unos 10 bloques en T_HOLD ticks (2 de dano, f1/cph) y lo suelta con
+    // caida lenta 4 s (para que la caida no haga mas dano). false = terminado / ejecutor: servidor (RaidChest.attack) /
+    // forzar: /dpbhook chest tornado
+    public static boolean tornado(ServerLevel l, Vec3 c, int t) {
+        if (t == 0) {
+            tornado = ground(l, c.x, c.z, c.y);
+            caught = null; tCaught = 0; tEnd = 0;
+            sound(l, tornado, SoundEvents.BREEZE_WIND_CHARGE_BURST.value(), 3, 0.6f);
+            sound(l, tornado, SoundEvents.ELYTRA_FLYING, 2, 1.4f);
+        }
+        if (tornado == null) return false;
+        if (tEnd > 0) {                                    // se deshace
+            send(l, Fx.TORNADO, TORNADO_KEY, tornado, tornado, 0xCFEFFF, 7, 1);
+            return ++tEnd < 4;
+        }
+        if (caught == null) {
+            ServerPlayer p = nearest(l, tornado);
+            if (p != null) {
+                Vec3 d = new Vec3(p.getX() - tornado.x, 0, p.getZ() - tornado.z);
+                double len = d.length();
+                if (len < 1.4 && Math.abs(p.getY() - tornado.y) < 3.5) {
+                    caught = p; tCaught = 0;
+                    cmd(l, "execute as " + p.getStringUUID() + " at @s run function dke:f1/cph {d:2}");
+                    sound(l, tornado, SoundEvents.BREEZE_JUMP, 3, 0.6f);
+                    sound(l, tornado, SoundEvents.WIND_CHARGE_BURST.value(), 3, 0.7f);
+                } else if (len > 0.01) {
+                    Vec3 n = d.scale(Math.min(0.3, len) / len);
+                    tornado = ground(l, tornado.x + n.x, tornado.z + n.z, tornado.y);
+                }
+            }
+            if (t > T_MAX) tEnd = 1;
+        } else {
+            tCaught++;
+            if (caught.isRemoved() || caught.isSpectator() || tCaught > T_HOLD) {
+                if (!caught.isRemoved()) {
+                    caught.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOW_FALLING, 80, 0, false, false));
+                    caught.fallDistance = 0;
+                }
+                caught = null;
+                tEnd = 1;
+            } else {
+                double top = tornado.y + 10, ang = tCaught * 0.45, rr = 0.6;
+                Vec3 want = new Vec3(tornado.x + Math.cos(ang) * rr, Math.min(top, caught.getY() + 0.3), tornado.z + Math.sin(ang) * rr);
+                Vec3 m = want.subtract(caught.position());
+                caught.setDeltaMovement(m.x * 0.6, Mth.clamp(m.y * 0.9 + 0.08, -0.2, 0.42), m.z * 0.6);
+                caught.hurtMarked = true;
+                caught.fallDistance = 0;
+            }
+        }
+        if (t % 12 == 0) sound(l, tornado, SoundEvents.ELYTRA_FLYING, 1.5f, 1.2f + l.random.nextFloat() * 0.4f);
+        send(l, Fx.TORNADO, TORNADO_KEY, tornado, caught == null ? tornado : caught.position(), 0xCFEFFF, 7, 3);
+        return true;
+    }
+
+    private static Vec3 ground(ServerLevel l, double x, double z, double fallback) {
+        int h = l.getHeight(Heightmap.Types.MOTION_BLOCKING, Mth.floor(x), Mth.floor(z));
+        return new Vec3(x, h <= l.getMinBuildHeight() + 1 ? fallback : h, z);
+    }
+
+    // ------------------------------------------------------------------ DPB mod 1.0.45: BUMERANXE
+
+    public static final int AXE_OUT = 28, AXE_BACK = 70;
+    private static Vec3 axe, axeFrom, axeTo, axeSide;
+    private static ServerPlayer hooked;
+
+    // DPB mod 1.0.45: BUMERANXE: hacha que vuela en curva hasta donde estaba el jugador (AXE_OUT ticks) y vuelve al cofre por el
+    // otro lado. Si toca a un jugador lo engancha y lo arrastra hasta el cofre, que lo muerde (10 de dano, f1/cph) y lo escupe;
+    // false = terminado (al volver el hacha o tras el mordisco) / ejecutor: servidor (RaidChest.attack) / forzar: /dpbhook chest axe
+    public static boolean axe(ServerLevel l, Vec3 c, int t) {
+        if (t == 0) {
+            ServerPlayer p = nearest(l, c);
+            if (p == null) return false;
+            axeFrom = c;
+            axeTo = p.position().add(0, 1, 0);
+            Vec3 d = axeTo.subtract(c);
+            axeSide = new Vec3(-d.z, 0, d.x).normalize().scale(Math.min(6, 1.5 + d.length() * 0.25) * (l.random.nextBoolean() ? 1 : -1));
+            axe = c; hooked = null;
+            sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 0.9f);
+            sound(l, c, SoundEvents.TRIDENT_THROW.value(), 3, 0.6f);
+        }
+        if (axe == null) return false;
+        Vec3 prev = axe;
+        if (hooked != null) {                              // vuelve con el jugador enganchado
+            Vec3 d = c.subtract(axe);
+            double len = d.length();
+            axe = len < 0.8 ? c : axe.add(d.scale(0.8 / len));
+            if (hooked.isRemoved() || hooked.isSpectator()) { hooked = null; axe = null; return false; }
+            Vec3 at = axe.add(0, -1.2, 0);
+            hooked.teleportTo(at.x, at.y, at.z);
+            hooked.setDeltaMovement(Vec3.ZERO);
+            hooked.hurtMarked = true;
+            hooked.fallDistance = 0;
+            if (len < 2.2) { bite(l, c); return false; }
+            if (t % 6 == 0) sound(l, axe, SoundEvents.CHAIN_STEP, 2, 0.7f);
+        } else {
+            if (t <= AXE_OUT) {
+                double s = t / (double) AXE_OUT;
+                axe = axeFrom.lerp(axeTo, 1 - (1 - s) * (1 - s)).add(axeSide.scale(Math.sin(s * Math.PI)));
+            } else {
+                double s = Math.min(1, (t - AXE_OUT) / (double) (AXE_OUT + 4));
+                axe = axeTo.lerp(c, s * s).subtract(axeSide.scale(Math.sin(s * Math.PI)));
+                if (s >= 1 || t > AXE_BACK) {
+                    send(l, Fx.AXE, AXE_KEY, c, c, 0, 1, 1);
+                    sound(l, c, SoundEvents.ENDER_CHEST_CLOSE, 2, 1.3f);
+                    axe = null;
+                    return false;
+                }
+            }
+            for (ServerPlayer p : l.players()) {
+                if (p.isSpectator()) continue;
+                var box = p.getBoundingBox().inflate(0.45);
+                if (box.contains(axe) || box.clip(prev, axe).isPresent()) {
+                    hooked = p;
+                    sound(l, axe, SoundEvents.TRIDENT_HIT, 3, 0.6f);
+                    sound(l, axe, SoundEvents.CHAIN_PLACE, 3, 0.6f);
+                    break;
+                }
+            }
+            if (t % 5 == 0) sound(l, axe, SoundEvents.PLAYER_ATTACK_SWEEP, 1.4f, 1.5f);
+        }
+        send(l, Fx.AXE, AXE_KEY, axe, c, hooked != null ? 1 : 0, 1, 3);
+        return true;
+    }
+
+    private static void bite(ServerLevel l, Vec3 c) {
+        ServerPlayer p = hooked;
+        hooked = null;
+        send(l, Fx.AXE, AXE_KEY, c, c, 0, 1, 1);
+        axe = null;
+        cmd(l, "execute as " + p.getStringUUID() + " at @s run function dke:f1/cph {d:10}");
+        Vec3 out = p.position().subtract(c).multiply(1, 0, 1);
+        out = out.lengthSqr() < 1e-4 ? new Vec3(1, 0, 0) : out.normalize();
+        p.setDeltaMovement(out.x * 0.9, 0.45, out.z * 0.9);
+        p.hurtMarked = true;
+        dpb.vfx.Orbs.send(l, "rcbite", null, c, dpb.vfx.Orbs.BURST, 0xFF3A5A, 1.4f, 12, 1);
+        sound(l, c, SoundEvents.ENDER_CHEST_CLOSE, 3, 0.5f);
+        sound(l, c, SoundEvents.EVOKER_FANGS_ATTACK, 3, 0.8f);
+        sound(l, c, SoundEvents.PLAYER_ATTACK_CRIT, 3, 0.7f);
+    }
+
+    // ------------------------------------------------------------------ DPB mod 1.0.45: LITTLE SUPPORT
+
+    public static final int SUPPORT_T = 100;
+    private static final float SUPPORT_R = 6;
+    private static Vec3 zone;
+
+    // DPB mod 1.0.45: LITTLE SUPPORT: marca un circulo de radio 6 bajo el jugador mas cercano; a los 5 s cura del todo a los
+    // mobs de la raid (dke.raider) que esten dentro (orbe BURST verde en cada uno). false = terminado / ejecutor: servidor
+    // (RaidChest.attack) / forzar: /dpbhook chest support
+    public static boolean support(ServerLevel l, Vec3 c, int t) {
+        if (t == 0) {
+            ServerPlayer p = nearest(l, c);
+            if (p == null) return false;
+            zone = ground(l, p.getX(), p.getZ(), p.getY());
+            Fx.send(l, Fx.SUPPORT, null, zone, zone, 0x4CFF7A, SUPPORT_R, SUPPORT_T);
+            sound(l, c, SoundEvents.ENDER_CHEST_OPEN, 3, 1.2f);
+            sound(l, zone, SoundEvents.BEACON_ACTIVATE, 3, 1.6f);
+            sound(l, zone, SoundEvents.AMETHYST_BLOCK_RESONATE, 3, 1.2f);
+        }
+        if (zone == null) return false;
+        if (t % 20 == 10 && t < SUPPORT_T) sound(l, zone, SoundEvents.AMETHYST_BLOCK_CHIME, 2, 1.2f + t * 0.006f);
+        if (t < SUPPORT_T) return true;
+        int n = 0;
+        for (net.minecraft.world.entity.LivingEntity m : l.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(zone.x - SUPPORT_R, zone.y - 4, zone.z - SUPPORT_R, zone.x + SUPPORT_R, zone.y + 8, zone.z + SUPPORT_R),
+                e -> e.getTags().contains("dke.raider") && e.isAlive())) {
+            if (Mth.square(m.getX() - zone.x) + Mth.square(m.getZ() - zone.z) > SUPPORT_R * SUPPORT_R) continue;
+            m.setHealth(m.getMaxHealth());
+            dpb.vfx.Orbs.send(l, "rcheal" + m.getId(), null, m.position().add(0, m.getBbHeight() * 0.5, 0), dpb.vfx.Orbs.BURST, 0x4CFF7A, 1.1f, 14, 1);
+            n++;
+        }
+        sound(l, zone, SoundEvents.BEACON_POWER_SELECT, 3, 1.5f);
+        sound(l, zone, n > 0 ? SoundEvents.PLAYER_LEVELUP : SoundEvents.AMETHYST_BLOCK_BREAK, 2, 1.4f);
+        zone = null;
+        return false;
+    }
+
+    private static void send(ServerLevel l, int kind, int key, Vec3 a, Vec3 b, int color, float size, int life) {
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersInDimension(l, new dpb.vfx.VfxPayload(dpb.vfx.VfxPayload.BATTLEFX, key,
+                a.x, a.y, a.z, b.x, b.y, b.z, color, size, life, kind, 0f));
     }
 
     // ------------------------------------------------------------------ comun

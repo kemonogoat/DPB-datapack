@@ -42,13 +42,14 @@ final class BattleFx {
 
     static void add(VfxPayload p) {
         int kind = p.count();
+        if (kind >= Fx.ITEM) { ChestFx.add(p); return; }    // DPB mod 1.0.45: ataques nuevos del cofre (RANDOM RAIN, TORNADO HOLD, BUMERANXE, LITTLE SUPPORT)
         if (kind >= Fx.SEAL) { AttackFx.add(p); return; }   // DPB mod 1.0.23: efectos de ataques (AttackFx)
         if (kind >= Fx.SUMMON) { ChestFx.add(p); return; }   // DPB mod 1.0.20: efectos del cofre de ender (ChestFx)
         One f = new One();
         f.kind = kind; f.ent = p.ent(); f.color = p.color(); f.size = p.size(); f.seed = ++seeds * 131;
         f.a = f.pa = new Vec3(p.x(), p.y(), p.z()); f.b = new Vec3(p.x2(), p.y2(), p.z2());
         f.go = p.life();
-        f.life = kind == Fx.FLARE ? (f.go > 0 ? (int) f.go + 40 : 56) : Math.max(1, p.life());
+        f.life = kind == Fx.FLARE ? (f.go > 0 ? (int) f.go + PUDDLE : 56) : Math.max(1, p.life());   // DPB mod 1.0.45: el arco deja un charco
         if (kind == Fx.SEG) {
             long k = net.minecraft.core.BlockPos.asLong(Mth.floor(p.x()), Mth.floor(p.y()), Mth.floor(p.z()));
             One o = SEGS.get(k);
@@ -80,6 +81,7 @@ final class BattleFx {
         SEGS.values().removeIf(f -> ++f.age >= f.life);
         LIST.removeIf(f -> {
             boolean end = ++f.age >= f.life;
+            if (!end && f.kind == Fx.FLARE) flareTick(f);
             if (!end && Fx.follows(f.kind)) {   // el paquete puede llegar antes que la entidad: se esperan 20 ticks
                 boolean here = mc.level.getEntity(f.ent) != null;
                 if (here) { f.seen = true; f.miss = 0; }
@@ -590,6 +592,54 @@ final class BattleFx {
     }
 
     // DPB mod 1.0.34: llamaradas de las grietas con gotas redondas (antes cuadradas, sprite px) / ejecutor: cliente / forzar: /dpbhook island damage 6 con la raid en marcha
+    static final int PUDDLE = 150;
+
+    // DPB mod 1.0.45: lava de las llamaradas: brasas rectangulares que suben y salpicaduras en la boca; el arco, al caer, deja un
+    // charco que burbujea (revientan burbujas con salpicadura) y se enfria / ejecutor: cliente (onTick) / forzar: /dpbhook island damage 6 con la raid en marcha
+    private static void flareTick(One f) {
+        var r = java.util.concurrent.ThreadLocalRandom.current();
+        Vec3 a = f.a, b = f.b;
+        if (f.go <= 0) {
+            if (f.age < 30) {
+                for (int i = 0; i < 3; i++) ClientVfx.ember(a.x + r.nextGaussian() * 0.6, a.y + r.nextDouble() * f.size * 0.6, a.z + r.nextGaussian() * 0.6, f.color);
+                if (f.age % 6 == 0) ClientVfx.lavaSplash(a.x + r.nextGaussian() * 0.8, a.y, a.z + r.nextGaussian() * 0.8, f.color, 1.4f);
+            }
+            return;
+        }
+        if (f.age < f.go) {
+            Vec3 h = arc(a, b, f.size, f.age / f.go);
+            ClientVfx.ember(h.x + r.nextGaussian() * 0.4, h.y, h.z + r.nextGaussian() * 0.4, f.color);
+        } else if (f.age == (int) f.go) {
+            ClientVfx.lavaSplash(b.x, b.y, b.z, f.color, 2f);
+            for (int i = 0; i < 4; i++) ClientVfx.lavaSplash(b.x + r.nextGaussian() * 1.2, b.y, b.z + r.nextGaussian() * 1.2, f.color, 1.2f);
+        } else {
+            float q = (f.age - f.go) / PUDDLE;
+            if (r.nextFloat() < 0.22f * (1 - q)) {
+                double an = r.nextDouble() * Math.PI * 2, rr = r.nextDouble() * puddleR(f) * 0.8;
+                ClientVfx.lavaSplash(b.x + Math.cos(an) * rr, b.y, b.z + Math.sin(an) * rr, f.color, 0.7f + 0.4f * (1 - q));
+            }
+        }
+    }
+
+    private static float puddleR(One f) { return 1.3f + 0.9f * rnd(f.seed, 40); }
+
+    // DPB mod 1.0.45: charco de lava irregular (3 manchas) con borde que brilla, centro caliente que late y que se enfria a oscuro
+    // / ejecutor: cliente (flare) / forzar: /dpbhook island damage 6 con la raid en marcha
+    private static void puddle(VertexConsumer g, Matrix4f m, One f, Vec3 b, float t) {
+        float q = Mth.clamp((t - f.go) / PUDDLE, 0, 1), in = sm((t - f.go) / 8f), al = in * (1 - sm((q - 0.6f) / 0.4f));
+        if (al <= 0.01f) return;
+        float R = puddleR(f) * (0.6f + 0.4f * in), beat = 0.85f + 0.15f * Mth.sin(t * 0.25f);
+        int hot = Duo.mix(f.color, 0xFFE0FF, 0.45f), cold = Duo.mix(f.color, 0x1A0420, 0.5f + 0.4f * q);
+        for (int i = 0; i < 3; i++) {
+            float an = rnd(f.seed, 41 + i) * Mth.TWO_PI, d = i == 0 ? 0 : R * 0.55f, rr = R * (i == 0 ? 1 : 0.6f);
+            float x = (float) b.x + Mth.cos(an) * d, y = (float) b.y + 0.06f + i * 0.003f, z = (float) b.z + Mth.sin(an) * d;
+            Intro.annulus(g, m, x, y, z, rr * 0.5f, rr, 24, cold, 0.7f * al);
+            Intro.annulus(g, m, x, y + 0.002f, z, rr * 0.3f, rr * 0.6f, 20, f.color, 0.6f * al * (1 - q) * beat);
+            Intro.annulus(g, m, x, y + 0.004f, z, rr * 0.92f, rr * 0.16f, 24, hot, 0.5f * al * (1 - q));
+        }
+        Intro.annulus(g, m, (float) b.x, (float) b.y + 0.07f, (float) b.z, R * 0.15f, R * 0.3f, 16, 0xFFFFFF, 0.45f * al * (1 - q) * beat);
+    }
+
     private static void flare(MultiBufferSource.BufferSource bs, Matrix4f m, Vector3f l, Vector3f u, One f, Vec3 a, Vec3 b, float t) {
         VertexConsumer g = bs.getBuffer(ClientVfx.spriteType("glow", false, true)), px = bs.getBuffer(ClientVfx.spriteType("snow_dot", false, true));
         boolean up = f.go <= 0;
@@ -597,35 +647,38 @@ final class BattleFx {
         burst(px, g, m, l, u, f.seed, a, t, up ? 1.5f : 1f);
         if (up) {
             float emit = 30, pw = sm(t / 5f) * (1 - sm((t - emit) / 10f));
-            Intro.ribbon(g, m, a, a.add(0, f.size * 0.85 * pw, 0), 3.6f * pw, f.color, 0.45f * pw);
-            Intro.ribbon(g, m, a, a.add(0, f.size * 0.6 * pw, 0), 1.3f * pw, 0xFFD8FF, 0.7f * pw);
-            for (int i = 0; i < 150; i++) {
-                int id = f.seed + i;
-                float born = rnd(id, 1) * emit, lf = 12 + 12 * rnd(id, 2), q = (t - born) / lf;
-                if (q <= 0 || q >= 1) continue;
-                double y = f.size * (0.55 + 0.6 * rnd(id, 3)) * (1 - (1 - q) * (1 - q));
-                float an = rnd(id, 4) * Mth.TWO_PI + t * 0.12f, r = (0.25f + 0.55f * rnd(id, 5)) * (1 - 0.35f * q) + 0.5f * q * q;
-                ember(px, g, m, l, u, a.add(Mth.cos(an) * r, y, Mth.sin(an) * r), (0.62f - 0.45f * q) * (0.7f + 0.6f * rnd(id, 6)), q, Math.min(1, (1 - q) * 2.2f));
+            // DPB mod 1.0.45: columna de lenguas de fuego en 3D (Flame3D) en vez de cintas y nube de brasas
+            if (pw > 0.01f) {
+                Flame3D.tongue(g, m, Vec3.ZERO, a, new Vec3(0, 1, 0), f.size * 0.95f * pw, 2.6f, t, f.seed, f.color, pw);
+                for (int i = 0; i < 4; i++) {
+                    float an = i * Mth.TWO_PI / 4 + rnd(f.seed, 20) * 3, lean = 0.3f + 0.25f * rnd(f.seed + i, 21);
+                    Flame3D.tongue(g, m, Vec3.ZERO, a.add(Mth.cos(an) * 0.6, 0, Mth.sin(an) * 0.6), new Vec3(Mth.cos(an) * lean, 1, Mth.sin(an) * lean),
+                            f.size * (0.4f + 0.25f * rnd(f.seed + i, 22)) * pw, 1.5f, t + i * 9, f.seed + i * 17, f.color, pw * 0.85f);
+                }
             }
             return;
         }
         // arco: chorro de fuego que viaja de a a b; cada llama nace donde va la cabeza, sigue un poco y se queda flotando
+        // DPB mod 1.0.45: chorro de fuego en 3D (tubo retorcido de Flame3D a lo largo del arco, de la cola a la cabeza) y charco al caer
         float head = t / f.go;
-        for (int i = 0; i < 190; i++) {
-            int id = f.seed + i;
-            float at = i / 190f, age = t - at * f.go, lf = 9 + 13 * rnd(id, 2), q = age / lf;
-            if (q <= 0 || q >= 1) continue;
-            Vec3 p = arc(a, b, f.size, Math.min(1, at + 0.05f * sm(q * 2)));
-            float sp = 0.15f + 0.75f * q;
-            p = p.add((rnd(id, 3) - 0.5) * 2 * sp, (rnd(id, 4) - 0.5) * sp - q * q * 0.9, (rnd(id, 5) - 0.5) * 2 * sp);
-            ember(px, g, m, l, u, p, (0.75f - 0.55f * q) * (0.7f + 0.6f * rnd(id, 6)), q, Math.min(1, (1 - q) * 2));
+        if (head < 1.25f) {
+            float h1 = Math.min(1, head), h0 = Math.max(0, head - 0.3f), fade = head < 1 ? 1 : 1 - (head - 1) / 0.25f;
+            if (h1 > h0 + 0.01f) {
+                float ln = (h1 - h0) * (float) a.distanceTo(b);
+                Flame3D.layers(g, m, Vec3.ZERO, s -> arc(a, b, f.size, h1 - (h1 - h0) * s)
+                                .add(Mth.sin(t * 0.5f + s * 7) * 0.35 * s, Mth.cos(t * 0.45f + s * 6) * 0.3 * s, 0),
+                        s -> (1.1f + 0.08f * ln * 0.1f) * Flame3D.shape(s) * (1 + 0.2f * Mth.sin(t * 0.9f + s * 11)), f.color, fade);
+            }
         }
         if (head < 1) {
             Vec3 h = arc(a, b, f.size, head);
             Intro.Plane p = new Intro.Plane(g, m, h, l, u);
             p.sprite(0, 0, 4.4f, 0, 1, f.color, 0.8f);
             p.sprite(0, 0, 1.8f, 0, 1, 0xFFFFFF, 0.95f);
-        } else burst(px, g, m, l, u, f.seed + 777, b, t - f.go, 1.25f);
+        } else {
+            burst(px, g, m, l, u, f.seed + 777, b, t - f.go, 1.25f);
+            puddle(g, m, f, b, t);
+        }
     }
 
     /** Punto de la parabola de a a b que sube h por encima de la linea recta. */
