@@ -2,7 +2,7 @@
 # puntos que dibuja el mod (/dpbvfx vfig <nombre> <nf>): los puntos van a mod/src/main/resources/dpb_vfig.txt y cada
 # funcion queda solo con sus sonidos y una llamada. Uso: python3 tools/gen_vfig.py (desde la raiz del repo). Idempotente.
 import re, os, glob
-FN = 'datapack/data/dke/function/vrt'
+FN = 'mod/src/main/resources/data/dke/function/vrt'
 OUT = 'mod/src/main/resources/dpb_vfig.txt'
 NF = 'execute unless score $fv dke.vrt matches 1 run '
 COL = {'end_rod': (1, 1, 1, 0.9), 'dragon_breath': (0.8, 0.25, 1, 1.0), 'witch': (0.55, 0.2, 0.8, 0.9), 'electric_spark': (0.9, 0.95, 1, 0.6)}

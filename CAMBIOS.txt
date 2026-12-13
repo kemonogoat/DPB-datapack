@@ -1,0 +1,25 @@
+Dragon Prime Battle - DPB mod 1.0.62 (1.21.1 NeoForge)
+LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.62]
+- Llamarada de los rayos de la jaula como rastro.png: una sola llama pixelada por todo el rastro, alta junto al rayo y que baja hacia la cola, con el borde claro en dientes inclinados hacia atras que avanzan (ya no muchas llamas puntiagudas juntas). Siguen las chispas de corte.
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.61]
+- Llamarada del rastro de los rayos de la jaula mas baja (7 -> 4,2 bloques) y pixelada (textura de 32x32 sin suavizar).
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.60]
+- Llamarada de los rayos de la jaula otra vez en 2D (pared de fuego por el rastro), con textura nueva (lenguas suaves animadas en 8 fotogramas, sin estirarse) y un rastro mas largo y alto; fuera la llama 3D.
+- La linea fina de los rayos suelta de vez en cuando rayitos en zigzag que aparecen de golpe (a veces con rama).
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.59]
+- Rayos de la jaula: vuelve la llamarada del rastro y con mejor animacion: lenguas de fuego animadas que se mecen y bajan hacia la cola (morado, rosa y blanco), llama 3D que ondula en la cabeza, resplandor en el suelo y pared de fuego mas suave. Sigue al rayo aunque su entidad no este en el cliente.
+  Probar: /dpb goto chaos
+
+[DPB mod 1.0.58]
+- Rayos de la jaula: vuelven las chispas VFX que saltan del suelo como si lo cortaran (y brasas moradas detras); orbe pequena que late donde el rayo toca los bloques.
+- Fuera las particulas vanilla de los rayos: llama de alma del rastro de fuego, chispas de fuego al abrirse y flash/end_rod/flame al aparecer.
+- El laser grueso ya sale en todos los rayos: se mira la misma columna de 3x3 que hace dano (antes fallaba en rayos sobre torres o el vacio).
+  Probar: /dpb goto chaos

@@ -48,6 +48,6 @@ public final class ClientFluids {
                 RenderSystem.setShaderFogEnd(f);
                 RenderSystem.setShaderFogShape(FogShape.SPHERE);
             }
-        }, DpbFluids.PURPLE_LAVA_TYPE.get());
+        }, DpbFluids.DRAGON_BLOOD_TYPE.get());
     }
 }

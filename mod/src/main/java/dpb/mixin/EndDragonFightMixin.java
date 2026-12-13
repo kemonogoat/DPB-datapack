@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * ISLA: el portal de salida es el pincho central de Dragon Prime Battle (dpb.island.CenterSpike), no el podio vanilla.
  * BARRA: la barra vanilla del dragon nace con el nombre en la fuente invisible dke:blank (antes salia un "Ender Dragon"
- * suelto hasta que el datapack le ponia nombre al dragon); la barra visible es dke:phase del datapack.
+ * suelto hasta que las funciones le ponian nombre al dragon); la barra visible es dke:phase de las funciones.
  */
 @Mixin(EndDragonFight.class)
 public abstract class EndDragonFightMixin {

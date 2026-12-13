@@ -54,7 +54,7 @@ public final class ArenaGuard {
                 || dpb.core.Scores.get(end.getServer(), "$p1s", "dke.compat", 0) > 0;
     }
 
-    /** 1.0.5: mob hostil o enderman de la naturaleza (sin etiquetas del datapack ni nombre). */
+    /** 1.0.5: mob hostil o enderman de la naturaleza (sin etiquetas de las funciones ni nombre). */
     private static boolean wildHostile(net.minecraft.world.entity.Entity e) {
         if (!(e instanceof net.minecraft.world.entity.monster.Enemy) && !(e instanceof net.minecraft.world.entity.monster.EnderMan)) return false;
         if (e instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon || e.hasCustomName()) return false;
