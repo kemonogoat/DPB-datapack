@@ -41,9 +41,8 @@ public final class DiveWave {
         return Math.min(maxR, 0.8 * t + 9.6 * (1 - Math.exp(-t / 8.0)));
     }
 
-    /** 1.0.4: avanza las ondas y golpea a los jugadores en el suelo que cruza el frente. */
-    public static void tick(ServerLevel end) {
-        if (WAVES.isEmpty()) return;
+    /** Dano de las ondas (true_ending:mob_attack_pierce_shield, del dragon). 1.0.16: tambien PlaneWave y MegaDive. */
+    static DamageSource source(ServerLevel end) {
         EnderDragon src = end.getDragons().isEmpty() ? null : end.getDragons().get(0);
         DamageSource ds;
         try {
@@ -51,6 +50,13 @@ public final class DiveWave {
             var h = reg.getHolder(PIERCE).orElse(null);
             ds = h == null ? end.damageSources().mobAttack(src) : new DamageSource(h, src, src);
         } catch (Exception ex) { ds = src == null ? end.damageSources().magic() : end.damageSources().mobAttack(src); }
+        return ds;
+    }
+
+    /** 1.0.4: avanza las ondas y golpea a los jugadores en el suelo que cruza el frente. */
+    public static void tick(ServerLevel end) {
+        if (WAVES.isEmpty()) return;
+        DamageSource ds = source(end);
         for (var it = WAVES.iterator(); it.hasNext(); ) {
             W w = it.next();
             double r0 = radius(w.age, w.maxR) - 0.9, r1 = radius(w.age + 1, w.maxR) + 0.9;

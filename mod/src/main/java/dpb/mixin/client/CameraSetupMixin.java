@@ -20,7 +20,7 @@ public abstract class CameraSetupMixin {
 
     @Inject(method = "setup", at = @At("TAIL"))
     private void dpb$cinemaPos(BlockGetter level, Entity entity, boolean detached, boolean mirror, float pt, CallbackInfo ci) {
-        Vec3 p = dpb.vfx.client.Cinema.overridePos();
+        Vec3 p = dpb.vfx.client.Cinema.overridePos(pt);   // DPB mod 1.0.27: con el tiempo del frame
         if (p != null) setPosition(p);
     }
 }
