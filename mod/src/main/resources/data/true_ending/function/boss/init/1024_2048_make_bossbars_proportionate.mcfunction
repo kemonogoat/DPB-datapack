@@ -6,7 +6,8 @@ scoreboard players operation @s trueEnding_health_extra /= 2 trueEnding_constant
 
 #proportionate
 execute store result entity @s Health float 1 run scoreboard players get @s trueEnding_health_extra
-execute store result entity @s attributes[{id:"minecraft:max_health"}].base double 1 run scoreboard players get @s trueEnding_health_extra
+# DPB mod 1.0.53: id del atributo de 1.21.1 (generic.max_health; minecraft:max_health no existe y la vida no se ponia) / ejecutor: dragon / forzar: empezar la pelea
+execute store result entity @s attributes[{id:"minecraft:generic.max_health"}].base double 1 run scoreboard players get @s trueEnding_health_extra
 
 
 

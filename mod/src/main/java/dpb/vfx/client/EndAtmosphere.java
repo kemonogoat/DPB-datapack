@@ -68,7 +68,16 @@ public final class EndAtmosphere {
             e.setCanceled(true);
             return;
         }
-        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN || fogK <= 0.001f) return;
+        // DPB mod 1.0.57: sin niebla morada (Chaos Prison y Prime) tampoco queda la niebla espesa de la barra del dragon de vanilla
+        // (create_world_fog): niebla normal solo en el borde de la vista y cielo limpio / ejecutor: cliente / forzar: /dpbvfx fog 0 1
+        if (fogK <= 0.001f) {
+            float rd = Minecraft.getInstance().gameRenderer.getRenderDistance();
+            if (e.getMode() == FogRenderer.FogMode.FOG_SKY) { e.setNearPlaneDistance(0); e.setFarPlaneDistance(rd); }
+            else { e.setNearPlaneDistance(rd - Mth.clamp(rd / 10f, 4f, 64f)); e.setFarPlaneDistance(rd); }
+            e.setCanceled(true);
+            return;
+        }
+        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
         float far = e.getFarPlaneDistance();
         e.setNearPlaneDistance(e.getNearPlaneDistance() + (far * 0.3f - e.getNearPlaneDistance()) * fogK);
         e.setFarPlaneDistance(far * (1f - 0.05f * fogK));

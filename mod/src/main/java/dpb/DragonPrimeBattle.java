@@ -215,6 +215,8 @@ public final class DragonPrimeBattle {
         MinecraftServer server = e.getServer();
         ServerLevel end = server.getLevel(Level.END);
         dpb.qte.Qte.tick(server);   // DPB mod 1.0.31: QTE propio (en cualquier dimension)
+        dpb.command.SkipTo.tick(server);   // DPB mod 1.0.53: /dpb goto
+        dpb.command.IntroTrace.tick(server);   // DPB mod 1.0.54: traza de la invocacion en el log
         if (end == null) return;
         pregen(server);
         Garden.tick(end);

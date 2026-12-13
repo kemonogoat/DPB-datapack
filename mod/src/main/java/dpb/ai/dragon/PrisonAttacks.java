@@ -365,6 +365,7 @@ public final class PrisonAttacks {
         return t >= 80;
     }
 
+    // DPB mod 1.0.53: los haces son el laser nuevo orbit (orbitBeam) / forzar: /dpb attack cp/a34
     // ---- 34 LASER: 2 haces opuestos que bajan del dragon al suelo (a 30 bloques) y giran 360 grados en 120 ticks; pegan 2 cada segundo
     private static boolean sweep(ServerLevel end, EnderDragon d, Vec3 c) {
         if (t == 1) { sound(end, c, "block.beacon.activate", 4f, 1.3f); fx(end, c, "lines charge %s 1.2 0 C4FFF7 30"); }
@@ -374,8 +375,7 @@ public final class PrisonAttacks {
         for (int k = 0; k < 2; k++) {
             double a = Math.PI * 2 * (t - 30) / 120.0 + k * Math.PI;
             Vec3 to = ground(end, c.x + Math.cos(a) * 30, c.z + Math.sin(a) * 30);
-            beam(end, from, to, "C4FFF7", 0.5f, 2);
-            if (t % 3 == 0) fx(end, to, "puff spark %s 0.3 0.1 0.3 0.1 3 0.6 C4FFF7");
+            orbitBeam(end, from, to, k);
             Vec3 dir = to.subtract(from);
             double len = dir.length();
             dir = dir.normalize();
@@ -556,6 +556,13 @@ public final class PrisonAttacks {
             p.e.teleportTo(n.x, n.y, n.z);
             return false;
         });
+    }
+
+    // DPB mod 1.0.53: laser que gira alrededor del centro con el laser nuevo (lines orbit, vfx.client.CpLasers): rojo fino; si cruza a un
+    // jugador, grueso con estallido (VfxCommand mira la caja del jugador) / ejecutor: servidor (sweep) / forzar: /dpb attack cp/a34
+    private static void orbitBeam(ServerLevel end, Vec3 a, Vec3 b, int k) {
+        run(end, null, a, String.format(Locale.ROOT, "execute positioned %.2f %.2f %.2f facing %.2f %.2f %.2f run dpbvfx lines orbit ^ ^ ^ %.1f %d FF2030 3",
+                a.x, a.y, a.z, b.x, b.y, b.z, a.distanceTo(b) + 1, k));
     }
 
     private static void beam(ServerLevel end, Vec3 a, Vec3 b, String col, float w, int life) {

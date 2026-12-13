@@ -498,7 +498,31 @@ public final class VfxCommand {
                     String tex = "";
                     // DPB mod 1.0.51: rbeam (21) y hbeam (22) hasta el primer bloque. aim (25): de pos al ejecutor. cbeam (26): de pos al dragon mas cercano.
                     // Ejecutor: el del ataque / forzar: /dpbvfx lines rbeam|hbeam|aim|cbeam ...
-                    if (kind == 21 || kind == 22) {
+                    // DPB mod 1.0.53: orbit (31) y dlaser (32), laseres nuevos de la Chaos Prison (vfx.client.CpLasers): hasta el primer bloque;
+                    // orbit que cruza a un jugador: a = 2 y tex = punto del choque / ejecutor: el del laser / forzar: /dpb attack cp/a4 | cp/a23
+                    if (kind == 31 || kind == 32 || kind == 33 || kind == 34) {   // DPB mod 1.0.57: 34 telaser (TRU.E; el cliente lo recalcula desde el dragon)   // DPB mod 1.0.56: 33 hzray (rayos de la jaula)
+                        var lvl = c.getSource().getLevel();
+                        Vec3 end = p.add(dv.scale(Math.max(1, a)));
+                        end = lvl.clip(new net.minecraft.world.level.ClipContext(p, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                                net.minecraft.world.level.ClipContext.Fluid.NONE, net.minecraft.world.phys.shapes.CollisionContext.empty())).getLocation();
+                        a = 1;
+                        if (kind == 31 || kind == 33) {
+                            double best = Double.MAX_VALUE;
+                            for (var pl : lvl.players()) {
+                                if (pl.isSpectator() || pl.distanceToSqr(p) > 200 * 200) continue;
+                                if (kind == 33) {   // DPB mod 1.0.58: la misma columna de 3x3 que hace dano (toda la altura): antes fallaba en rayos sobre torres o el vacio
+                                    if (Math.abs(pl.getX() - p.x) <= 2 && Math.abs(pl.getZ() - p.z) <= 2 && pl.getY() < p.y + 128 && pl.getY() > p.y - 128) {
+                                        double dd = pl.distanceToSqr(p);
+                                        if (dd < best) { best = dd; tex = pl.getX() + " " + (pl.getY() + 1) + " " + pl.getZ(); a = 2; }
+                                    }
+                                    continue;
+                                }
+                                var o = pl.getBoundingBox().inflate(0.4).clip(p, end);
+                                if (o.isPresent() && o.get().distanceToSqr(p) < best) { best = o.get().distanceToSqr(p); tex = o.get().x + " " + o.get().y + " " + o.get().z; a = 2; }
+                            }
+                        }
+                        dv = end;
+                    } else if (kind == 21 || kind == 22) {
                         var lvl = c.getSource().getLevel();
                         Vec3 end = p.add(dv.scale(Math.max(1, a)));
                         var hit = lvl.clip(new net.minecraft.world.level.ClipContext(p, end, net.minecraft.world.level.ClipContext.Block.COLLIDER,
@@ -545,7 +569,8 @@ public final class VfxCommand {
             "inkx", "charge", "crown", "zap", "atom", "uiring",   // DPB mod 1.0.33: X a pincel, carga de FISSION, corona, impacto electrico, atomo, aviso
             "flare", "eye",   // DPB mod 1.0.34
             "pdome",
-            "rbeam", "hbeam", "lava", "sboom", "aim", "cbeam", "pbeam", "rods", "cross", "tnt");   // DPB mod 1.0.51: rayos con textura y VFX de la Chaos Prison (vfx.client.TexBeams). DPB mod 1.0.44: explosion de la intro de Prime: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
+            "rbeam", "hbeam", "lava", "sboom", "aim", "cbeam", "pbeam", "rods", "cross", "tnt",
+            "orbit", "dlaser", "hzray", "telaser");   // DPB mod 1.0.53: laseres nuevos de la Chaos Prison (vfx.client.CpLasers): 31 orbit, 32 dlaser.   // DPB mod 1.0.51: rayos con textura y VFX de la Chaos Prison (vfx.client.TexBeams). DPB mod 1.0.44: explosion de la intro de Prime: llamarada que sale del suelo (magma del FURIOUS EYE DASH); aura del ojo de Set of Fools
 
     /** DPB mod 1.0.24: /dpbvfx shape: lee "color x,y,z[,dx,dy,dz,vel,n] ...", pasa los puntos a coordenadas del mundo (con suelo, la y
      *  va sobre el heightmap) y manda un ShapePayload. Ejecutor: el del ataque. Forzar: ver la cabecera. */

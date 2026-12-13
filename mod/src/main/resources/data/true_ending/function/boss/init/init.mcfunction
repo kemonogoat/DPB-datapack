@@ -10,7 +10,8 @@ scoreboard players reset @s trueEnding_health_extra
 scoreboard players reset @s trueEnding_health_extra_max
 
 
-execute store result entity @s attributes[{id:"minecraft:max_health"}].base double 1 run scoreboard players get dragonhealth trueEnding_settings
+# DPB mod 1.0.53: id del atributo de 1.21.1 (generic.max_health; minecraft:max_health no existe y la vida no se ponia) / ejecutor: dragon / forzar: empezar la pelea
+execute store result entity @s attributes[{id:"minecraft:generic.max_health"}].base double 1 run scoreboard players get dragonhealth trueEnding_settings
 execute store result entity @s Health float 1 run scoreboard players get dragonhealth trueEnding_settings
 
 #if between 1025 and 2048 health
@@ -20,7 +21,7 @@ execute if score dragonhealth trueEnding_settings matches 1025..2048 run functio
 execute if score dragonhealth trueEnding_settings matches 2049.. run function true_ending:boss/init/2048_above
 
 #store max actual
-execute store result score @s trueEnding_health_max run data get entity @s attributes[{id:"minecraft:max_health"}].base
+execute store result score @s trueEnding_health_max run data get entity @s attributes[{id:"minecraft:generic.max_health"}].base
 execute store result score @s trueEnding_health_extra_max run scoreboard players get @s trueEnding_health_extra
 
 

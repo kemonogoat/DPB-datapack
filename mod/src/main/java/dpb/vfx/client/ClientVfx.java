@@ -2329,7 +2329,10 @@ public final class ClientVfx {
         if (ep != null && ft.age < ft.life) {
             int g = (int) Math.round(pillarGround(mc, ep.x, ep.y, ep.z));
             ft.pts.addFirst(new double[]{ep.x, g, ep.z});
-            if (RND.nextInt(3) == 0) mc.level.addParticle(net.minecraft.core.particles.ParticleTypes.SOUL_FIRE_FLAME, ep.x + RND.nextGaussian() * 0.5, g + 0.2, ep.z + RND.nextGaussian() * 0.5, 0, 0.05, 0);
+            if (RND.nextInt(3) == 0) {   // DPB mod 1.0.58: brasa VFX morada en vez de la llama de alma vanilla / ejecutor: cliente / forzar: rayos de la jaula
+                P q = add(0, ep.x + RND.nextGaussian() * 0.5, g + 0.2, ep.z + RND.nextGaussian() * 0.5, RND.nextBoolean() ? 0xC060FF : 0xFF9CF0, 0.12f, 16 + RND.nextInt(10));
+                q.vy = 0.05; q.drag = 0.96f;
+            }
         } else if (!ft.pts.isEmpty()) ft.pts.pollLast();   // al acabar se apaga de la cola hacia la cabeza
         while (ft.pts.size() > (int) (16 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano
         return false;

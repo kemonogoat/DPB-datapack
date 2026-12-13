@@ -1,5 +1,7 @@
 # Termina la secuencia de la estrella: termina la fase 1 "¿?" y empieza la fase 2: Chaos Prison. Ejecutor: dragon. Aparece en el centro (12 sobre el suelo, como en la fase 1 original) y se generan TODOS los cristales a la vez (phase1_start -> seq_regen)
 tag @s remove dke.p1pre
+# DPB mod 1.0.57: sin niebla morada en la Chaos Prison (se ve el cielo) / ejecutor: dragon / forzar: /dpbvfx fog 0 1
+execute in minecraft:the_end run dpbvfx fog 0 60
 scoreboard players set @s dke.phase 1
 scoreboard players set @s dke.shield 1
 scoreboard players set @s dke.hp 1024

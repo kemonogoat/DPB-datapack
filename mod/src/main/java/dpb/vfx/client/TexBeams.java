@@ -29,7 +29,7 @@ import java.util.Random;
  *           (cpn/lz_beam, a23). DPB mod 1.0.52: antes el 11 en helice (y el 16 salia en rbeam al tocar a un jugador).
  * 23 lava   un charco de lava morada en el suelo (a = tamano, vida = ticks).
  * 24 sboom  sonic boom con la textura vanilla del warden: anillos cada bloque de p hacia el giro del ejecutor, a = largo.
- * 25 aim    linea de marcado (sonic boom del dragon) de p a la entidad que lo ejecuta, con flechas que corren y diana.
+ * 25 aim    mira de fijado del sonic boom del dragon (1.0.53): de p a la entidad que lo ejecuta; a = ticks hasta quedar fija.
  * 26 cbeam  rayo violeta de carga de una torre al dragon (a11: f1/rod_go).
  * 27 pbeam  rayo violeta vertical del cielo al suelo que sigue al ejecutor (rayos del dragon cargado, f1/bm_tick) y deja charcos.
  * 28 rods   anillo de 24 varas del End (objetos 3D) que brotan del suelo: a = radio, b = giro (grados) (Java PrisonAttacks.rods).
@@ -180,7 +180,7 @@ final class TexBeams {
     }
 
     // DPB mod 1.0.51: charco de lava morada pegado al suelo bajo p (solo si hay suelo cerca) / ejecutor: cliente / forzar: dpbvfx lines lava
-    private static void poolAt(Vec3 p, float size) {
+    static void poolAt(Vec3 p, float size) {   // DPB mod 1.0.53: tambien lo usa CpLasers
         Vec3 g = ground(p);
         if (Math.abs(g.y - p.y) > 2.5 && p.y > g.y) return;   // el rayo choco en el aire o en una pared alta: sin charco
         pool(g.x, g.y, g.z, size, 100);
@@ -194,7 +194,7 @@ final class TexBeams {
     }
 
     private static void sonicStart(One o) {
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 3; i++) {   // DPB mod 1.0.53: 3 chispas (antes 6)
             ClientVfx.P q = ClientVfx.add(8, o.p.x, o.p.y, o.p.z, i % 2 == 0 ? 0xFFFFFF : 0x4FF0E0, 0.12f, 10);
             q.vx = rnd(0.3); q.vy = rnd(0.3); q.vz = rnd(0.3); q.drag = 0.8f; q.round = true;
         }
@@ -250,7 +250,7 @@ final class TexBeams {
                     billboard(gl, m, g.add(0, 0.5, 0).subtract(cp), l, u, 3.5f, 0, 0xFFFFFF, fade * 0.5f);
                 }
                 case SBOOM -> sboom(bs, m, cp, l, u, p, d, o, t);
-                case AIM -> aim(bs, m, cp, p, d, o, fade, time);
+                case AIM -> aim(bs, m, cp, l, u, p, d, o, fade, t, time);   // DPB mod 1.0.53: mira nueva
                 case RODS -> rods(bs, m, cp, l, u, p, o, t);
                 case CROSS -> cross(bs, m, cp, p, o, t, time);
                 case TNT -> tnt(bs, m, cp, l, u, o, pt);
@@ -274,9 +274,9 @@ final class TexBeams {
         billboard(gl, m, b.subtract(cp), l, u, 2.6f + 0.4f * Mth.sin(time * 1.3f), 0, 0xFF2E40, al * 0.7f);
     }
 
-    // DPB mod 1.0.52: laser 16 del dragon (a23): cinta dorada ancha que late, brillo naranja, circulo magico en la boca y otro en el
-    // choque / ejecutor: cliente / forzar: /dpb attack cp/a23
-    private static void goldBeam(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, float al, float time) {
+    // DPB mod 1.0.54: laser grueso dorado de "beams recursos" (cinta que late, circulo magico en la boca y en el choque); desde 1.0.54
+    // lo usa CpLasers cuando un laser que gira alcanza a un jugador / ejecutor: cliente / forzar: /dpb attack cp/a7
+    static void goldBeam(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, float al, float time) {
         VertexConsumer gl = bs.getBuffer(ClientVfx.spriteType("glow", false, true));
         texBeam(bs.getBuffer(ClientVfx.spriteType("beam_gold", false, true)), m, cp, a, b, 2.8f * (0.92f + 0.08f * Mth.sin(time * 1.7f)), 7f, time * 0.35f, 0xFFFFFF, al);
         Intro.ribbon(gl, m, a.subtract(cp), b.subtract(cp), 7f, 0xFF7A1A, al * 0.35f);
@@ -349,41 +349,71 @@ final class TexBeams {
         int frame = (int) (f * 16);
         if (frame > 15) return;
         VertexConsumer vc = bs.getBuffer(sonicType(frame));
-        for (int i = 1; i <= (int) len; i++) billboard(vc, m, p.add(dn.scale(i)).subtract(cp), l, u, 3f, 0, 0xFFFFFF, 1f);
+        for (int i = 2; i <= (int) len; i += 3) billboard(vc, m, p.add(dn.scale(i)).subtract(cp), l, u, 2.6f, 0, 0xFFFFFF, 1f);   // DPB mod 1.0.53: un anillo cada 3 bloques (antes cada bloque)
         VertexConsumer gl = bs.getBuffer(ClientVfx.spriteType("glow", false, true));
         float al = 1 - f;
         Intro.ribbon(gl, m, p.subtract(cp), p.add(dn.scale(len)).subtract(cp), 2.2f, 0x2EE6FF, al * 0.35f);
         Intro.ribbon(gl, m, p.subtract(cp), p.add(dn.scale(len)).subtract(cp), 0.5f, 0xBFFFF8, al * 0.6f);
     }
 
-    // DPB mod 1.0.51: linea de marcado del sonic boom del dragon: haz fino, flechas que corren hacia el objetivo y diana que gira /
-    // ejecutor: cliente / forzar: /dpb attack cp/a9 o cp/a10
-    private static void aim(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vec3 a, Vec3 b, One o, float fade, float time) {
+    /**
+     * DPB mod 1.0.53: mira de fijado del sonic boom del dragon (rehecha). Mientras sigue al jugador (a = ticks hasta fijar: 40 en a9,
+     * 60 en a10): 4 esquinas de cara a la camara que se cierran y giran hacia el pecho del jugador, anillo en el suelo que encoge y linea
+     * fina a trazos del dragon al jugador. Fijada: la mira se queda cerrada, parpadea rapido en blanco/rojo y la linea pasa a continua y
+     * mas gruesa. Ejecutor: cliente. Forzar: /dpb attack cp/a9 o cp/a10.
+     */
+    private static void aim(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, One o, float fade, float t, float time) {
         Vec3 dv = b.subtract(a);
         double len = dv.length();
         if (len < 1) return;
         Vec3 dn = dv.scale(1 / len);
         VertexConsumer gl = bs.getBuffer(ClientVfx.spriteType("glow", false, true));
-        int c = o.color, hot = Duo.mix(c, 0xFFFFFF, 0.6f);
-        float beat = 0.75f + 0.25f * Mth.sin(time * 0.8f);
-        Intro.ribbon(gl, m, a.subtract(cp), b.subtract(cp), 0.5f, c, fade * 0.35f * beat);
-        Intro.ribbon(gl, m, a.subtract(cp), b.subtract(cp), 0.1f, hot, fade * 0.9f);
-        Vec3 ref = Math.abs(dn.y) > 0.9 ? new Vec3(1, 0, 0) : new Vec3(0, 1, 0), side = dn.cross(ref).normalize();
-        for (double s = (time * 0.6) % 3.0; s < len - 1; s += 3) {   // flechas
-            Vec3 tip = a.add(dn.scale(s + 0.8)), back = a.add(dn.scale(s));
-            Intro.ribbon(gl, m, back.add(side.scale(0.55)).subtract(cp), tip.subtract(cp), 0.12f, hot, fade * 0.85f);
-            Intro.ribbon(gl, m, back.add(side.scale(-0.55)).subtract(cp), tip.subtract(cp), 0.12f, hot, fade * 0.85f);
-        }
-        Vec3 g = ground(b).add(0, 0.08, 0);
-        for (int r = 0; r < 2; r++) {   // diana en el suelo
-            float rad = r == 0 ? 1.8f : 0.9f + 0.2f * Mth.sin(time * 0.5f);
-            Vec3 prev = null;
-            for (int i = 0; i <= 32; i++) {
-                float an = i * Mth.TWO_PI / 32 + time * (r == 0 ? 0.05f : -0.08f);
-                Vec3 q = g.add(Mth.cos(an) * rad, 0, Mth.sin(an) * rad);
-                if (prev != null && (r == 1 || i % 4 != 0)) Intro.ribbon(gl, m, prev.subtract(cp), q.subtract(cp), 0.12f, r == 0 ? c : hot, fade * 0.8f);
-                prev = q;
+        float f = o.a <= 1 ? 1 : Mth.clamp(t / o.a, 0, 1), e = 1 - (1 - f) * (1 - f) * (1 - f);
+        boolean lock = f >= 1;
+        float blink = lock ? (Mth.sin(time * 2.4f) > 0 ? 1f : 0.35f) : 1f;
+        int c = lock ? Duo.mix(0xFF3048, 0xFFFFFF, blink > 0.5f ? 0.45f : 0f) : o.color, hot = Duo.mix(c, 0xFFFFFF, 0.6f);
+        Vec3 ch = b.add(0, 1.0, 0);   // pecho del jugador
+        // linea del dragon al jugador: trazos que corren hacia el; fijada, continua
+        Vec3 end = ch.subtract(dn.scale(1.2));
+        double ln = end.subtract(a).length();
+        if (lock) {
+            Intro.ribbon(gl, m, a.subtract(cp), end.subtract(cp), 0.16f, hot, fade * 0.9f * blink);
+            Intro.ribbon(gl, m, a.subtract(cp), end.subtract(cp), 0.7f, c, fade * 0.3f * blink);
+        } else {
+            float w = 0.05f + 0.07f * e;
+            for (double s = (time * 0.9) % 2.0; s < ln; s += 2.0) {
+                double s1 = Math.min(ln, s + 1.1);
+                Intro.ribbon(gl, m, a.add(dn.scale(s)).subtract(cp), a.add(dn.scale(s1)).subtract(cp), w, hot, fade * (0.35f + 0.5f * e));
             }
+        }
+        // 4 esquinas alrededor del pecho, de cara a la camara
+        Vec3 rel = ch.subtract(cp);
+        float r = 3.2f - 2.2f * e, rot = (1 - e) * Mth.HALF_PI + (lock ? 0 : time * 0.02f), arm = 0.45f + 0.2f * (1 - e);
+        Vec3 L = new Vec3(l.x(), l.y(), l.z()), U = new Vec3(u.x(), u.y(), u.z());
+        for (int k = 0; k < 4; k++) {
+            float an = rot + Mth.HALF_PI * k + Mth.PI / 4;
+            Vec3 dir = L.scale(Mth.cos(an)).add(U.scale(Mth.sin(an)));
+            Vec3 side = L.scale(Mth.cos(an + Mth.HALF_PI)).add(U.scale(Mth.sin(an + Mth.HALF_PI)));
+            Vec3 cn = rel.add(dir.scale(r));
+            Vec3 aA = cn.add(side.scale(arm)).subtract(dir.scale(arm * 0.7)), aB = cn.subtract(side.scale(arm)).subtract(dir.scale(arm * 0.7));
+            Intro.ribbon(gl, m, cn, aA, 0.11f, hot, fade * blink);
+            Intro.ribbon(gl, m, cn, aB, 0.11f, hot, fade * blink);
+        }
+        if (lock) billboard(gl, m, rel, l, u, 1.4f, 0, c, fade * 0.5f * blink);
+        // anillo en el suelo que encoge con 4 marcas
+        Vec3 g = ground(b).add(0, 0.08, 0);
+        float rad = 2.6f - 1.5f * e;
+        Vec3 prev = null;
+        for (int i = 0; i <= 32; i++) {
+            float an = i * Mth.TWO_PI / 32 + time * 0.04f;
+            Vec3 q = g.add(Mth.cos(an) * rad, 0, Mth.sin(an) * rad);
+            if (prev != null) Intro.ribbon(gl, m, prev.subtract(cp), q.subtract(cp), 0.1f, c, fade * 0.75f * blink);
+            prev = q;
+        }
+        for (int k = 0; k < 4; k++) {
+            float an = k * Mth.HALF_PI + time * 0.04f;
+            Vec3 q0 = g.add(Mth.cos(an) * (rad + 0.5f), 0, Mth.sin(an) * (rad + 0.5f)), q1 = g.add(Mth.cos(an) * (rad - 0.4f), 0, Mth.sin(an) * (rad - 0.4f));
+            Intro.ribbon(gl, m, q0.subtract(cp), q1.subtract(cp), 0.12f, hot, fade * 0.85f * blink);
         }
     }
 

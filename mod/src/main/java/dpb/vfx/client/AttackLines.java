@@ -58,6 +58,8 @@ final class AttackLines {
     static void add(VfxPayload pl) {
         int kind = pl.count();
         if (TexBeams.mine(kind)) { TexBeams.add(pl); return; }   // DPB mod 1.0.51: rayos con textura (21-29)
+        if (CpLasers.mine(kind)) { CpLasers.add(pl); return; }
+        if (TeLaser.mine(kind)) { TeLaser.add(pl); return; }     // DPB mod 1.0.57: laser TRU.E nuevo (34)   // DPB mod 1.0.53: laseres nuevos de la Chaos Prison (31-32)
         Vec3 p = new Vec3(pl.x(), pl.y(), pl.z()), d = new Vec3(pl.x2(), pl.y2(), pl.z2());
         if (pl.ent() != 0) for (One o : LIST) if (o.kind == kind && o.key == pl.ent() && (kind != TBEAM || o.b == pl.size2())) {
             float k = Mth.clamp(o.age - o.upd, 0, 1);

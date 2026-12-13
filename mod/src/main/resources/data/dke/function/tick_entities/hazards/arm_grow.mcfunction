@@ -17,8 +17,7 @@ scoreboard players operation #id dke.hzid = @s dke.hzid
 execute as @e[type=minecraft:item_display,tag=dke.hazard] if score @s dke.hzid = #id dke.hzid run tag @s add dke.hzcur
 execute store result storage dke:hz r double 0.1 run scoreboard players get @s dke.hzr
 execute at @s run function dke:tick_entities/hazards/arm_tp with storage dke:hz
-# chispa de fuego en el rayo mientras se abre
-execute at @e[type=minecraft:item_display,tag=dke.hzcur,limit=1] positioned over motion_blocking run particle minecraft:flame ~ ~0.3 ~ 0.3 0.3 0.3 0.04 4 force
+# DPB mod 1.0.58: sin la chispa de fuego vanilla mientras el rayo se abre (las chispas las suelta vfx.client.CpLasers) / ejecutor: brazo de rayos / forzar: automatico en Chaos Prison
 execute if entity @s[tag=dke.hzok] run tag @e[type=minecraft:item_display,tag=dke.hzcur] remove dke.hzg
 tag @e[type=minecraft:item_display,tag=dke.hzcur] remove dke.hzcur
 execute if entity @s[tag=dke.hzok] run tag @s remove dke.hzg

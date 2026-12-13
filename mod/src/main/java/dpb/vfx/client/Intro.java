@@ -73,6 +73,9 @@ public final class Intro {
         OrbFx.init();      // DPB mod 1.0.42: orbes (VfxPayload.ORBFX)
         CpDeath.init();    // DPB mod 1.0.44: muerte vanilla de Chaos Prison
         TexBeams.init();   // DPB mod 1.0.51: rayos con textura (lines 21-29)
+        CpLasers.init();
+        TeLaser.init();   // DPB mod 1.0.57: laser TRU.E nuevo (lines 34)
+          // DPB mod 1.0.53: laseres nuevos de la Chaos Prison (lines 31-32)
         TowerFx.init();    // DPB mod 1.0.35: torres de Chaos Prison
         BouncingFx.init();   // DPB mod 1.0.36: BILINEAR/TRILINEAR BOUNCING
         AttackFx.init();   // DPB mod 1.0.23
@@ -84,11 +87,15 @@ public final class Intro {
 
     /** "at" = posicion de la entidad al mandar el paquete (en el cliente puede no existir aun). */
     static void eye(int ent, Vec3 at, float size, int life) {
+        dpb.core.Dpb.LOG.info("[DPB] cliente ojo vida {}", life);   // DPB mod 1.0.54: traza
         eyeEnt = ent; eyePos = at; eyeSize = size; eyeLife = Math.max(1, life); eyeAge = 0; eyeOn = life > 0; eyeSeen = false;
     }
 
     /** /dpbvfx figure: "wing" = alas ("scale" = tamano, "life" ticks); 1.0.9: "dragons" = 2 dragones del inicio, "eggfx" = luz bajo el huevo y esferas; 1.0.10: "ceiling" = techo de cristal de radio "scale"; 1.0.11: "rays" = rayos de luz del suelo en un radio "scale". */
     static void figure(int ent, Vec3 at, String name, float scale, boolean fill, int life) {
+        // DPB mod 1.0.54: traza en el log del cliente (que figura llega y si el cliente ya conoce la entidad) / ejecutor: cliente / forzar: la invocacion
+        var lv = Minecraft.getInstance().level;
+        dpb.core.Dpb.LOG.info("[DPB] cliente figura {} vida {} entidad {}", name, life, lv == null ? "sin mundo" : lv.getEntity(ent) != null ? "si" : "no");
         if ("prison".equals(name)) { prison(at, scale, life); return; }
         if ("dragons".equals(name)) { IntroFx.dragons(at, life); return; }
         if ("eggfx".equals(name)) { IntroFx.egg(ent, at, life); return; }
