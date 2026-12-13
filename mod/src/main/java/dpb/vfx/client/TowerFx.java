@@ -52,7 +52,7 @@ public final class TowerFx {
     /** Cara visible de un bloque de la torre: centro de la cara y direccion (Direction.ordinal). */
     private record Face(float x, float y, float z, int dir) {}
 
-    private static final class Tower { double x, y, z; List<Face> faces; double bottom, top; int age, life, quiet; float prog, shown, shownO; }
+    private static final class Tower { double x, y, z, rad = 5; List<Face> faces; double bottom, top; int age, life, quiet; float prog, shown, shownO; }
 
     private static final class Flame { Vec3 base, dir; float len, width; int color, age, life, seed; }
 
@@ -146,6 +146,9 @@ public final class TowerFx {
                     }
                 }
         t.faces = out;
+        double rr = 3;   // DPB mod 1.0.43: radio de la torre (para el anillo de regeneracion)
+        for (Face f : out) rr = Math.max(rr, Math.sqrt((f.x - t.x) * (f.x - t.x) + (f.z - t.z) * (f.z - t.z)));
+        t.rad = rr;
         t.bottom = out.isEmpty() ? t.y - 20 : lo;
         t.top = out.isEmpty() ? t.y : hi;
     }
@@ -187,12 +190,7 @@ public final class TowerFx {
             if (++t.quiet > 40) { it.remove(); continue; }
             t.shownO = t.shown;
             t.shown += (t.prog - t.shown) * 0.1f;
-            if (t.age % 2 == 0) {   // motas que suben girando alrededor de la parte cubierta
-                double fill = t.bottom + (t.top - t.bottom) * t.shown, an = RND.nextDouble() * Math.PI * 2, r = 4 + RND.nextDouble() * 4;
-                ClientVfx.P q = ClientVfx.add(8, t.x + Math.cos(an) * r, t.bottom + RND.nextDouble() * Math.max(1, fill - t.bottom), t.z + Math.sin(an) * r,
-                        RND.nextBoolean() ? 0xFFFFFF : Duo.at(age / 200f + (float) RND.nextDouble(), RND.nextInt(2)), 0.12f + RND.nextFloat() * 0.1f, 30 + RND.nextInt(20));
-                q.vx = -Math.sin(an) * 0.12; q.vz = Math.cos(an) * 0.12; q.vy = 0.04; q.drag = 0.99f; q.round = true;
-            }
+            // DPB mod 1.0.43: sin motas: solo el anillo que sube (regenDraw)
         }
         for (Iterator<Eye> it = EYES.values().iterator(); it.hasNext(); ) {
             Eye e = it.next();
@@ -287,7 +285,7 @@ public final class TowerFx {
 
         // capa de regeneracion (mezcla normal, 35 %)
         if (!REGEN.isEmpty()) {
-            RenderType rt = ClientVfx.spriteType("px", true, false);
+            RenderType rt = ClientVfx.spriteType("glow", false, true);   // DPB mod 1.0.43: anillo aditivo en vez de la capa
             VertexConsumer vc = bs.getBuffer(rt);
             for (Tower tw : REGEN.values()) regenDraw(vc, m, cp, tw, t, Mth.lerp(pt, tw.shownO, tw.shown));
             bs.endBatch(rt);
@@ -301,7 +299,7 @@ public final class TowerFx {
             for (Eye ey : EYES.values()) eyeGlow(g, m, l, u, cp, ey, pt);
             for (Shot s : SHOTS.values()) shotTrail(g, m, cp, s, pt);
             bs.endBatch(gt);
-            RenderType rt = ClientVfx.spriteType("px", true, false);
+            RenderType rt = ClientVfx.spriteType("flame_anim", false, true);   // DPB mod 1.0.43: llama por fotogramas (aditiva)
             VertexConsumer vc = bs.getBuffer(rt);
             for (Flame f : FLAMES) flameBody(vc, m, cp, f, pt);
             bs.endBatch(rt);
@@ -319,26 +317,25 @@ public final class TowerFx {
         vc.addVertex(m, (float) x, (float) y, (float) z).setUv(uu, vv).setColor(c >> 16 & 255, c >> 8 & 255, c & 255, a).setLight(ClientVfx.FULL_LIGHT);
     }
 
-    // DPB mod 1.0.35: franjas de color sobre las caras visibles hasta la altura de relleno; las franjas suben despacio y el borde
-    // de arriba brilla / ejecutor: cliente (onRender) / forzar: /dpbhook tower regen encima de una torre
+    // DPB mod 1.0.43: la torre que se va a regenerar solo lleva un anillo de luz que la rodea y sube despacio desde la base hasta
+    // el cristal segun el progreso (sin capa sobre la obsidiana ni motas) / ejecutor: cliente (onRender) / forzar: /dpbhook tower regen
+    // encima de una torre
     private static void regenDraw(VertexConsumer vc, Matrix4f m, Vec3 cp, Tower tw, float t, float prog) {
-        if (tw.faces.isEmpty()) return;
-        double fill = tw.bottom + (tw.top - tw.bottom) * Math.max(0.04f, prog);
+        double y = tw.bottom + (tw.top - tw.bottom) * Mth.clamp(prog, 0.02f, 1f) - cp.y;
         float fade = Math.min(1, (tw.age + 1) / 20f) * Math.min(1, (40 - tw.quiet) / 10f);
-        float base = (float) (tw.x * 0.013 + tw.z * 0.017);
-        for (Face f : tw.faces) {
-            if (f.y - 0.5 > fill) continue;
-            double dx = f.x - cp.x, dy = f.y - cp.y, dz = f.z - cp.z;
-            if (dx * dx + dy * dy + dz * dz > 160 * 160) continue;
-            // franja: posicion en altura que sube con el tiempo; dentro de la franja degradado de la pareja (principal -> complementario)
-            float band = (float) (f.y * 0.11 - t * 0.012) + base;
-            int ca = Duo.at(band, 0), cb = Duo.at(band, 1);
-            float w = 0.5f + 0.5f * Mth.sin(band * Mth.TWO_PI);
-            int col = Duo.mix(Duo.mix(ca, cb, w), 0x1A0820, 0.35f);
-            float edge = (float) Mth.clamp(1 - (fill - f.y) / 2.5, 0, 1);
-            if (edge > 0) col = Duo.mix(col, 0xFFFFFF, 0.45f * edge);
-            int a = (int) (255 * (0.35f + 0.15f * edge) * fade);
-            quadFace(vc, m, dx, dy, dz, f.dir, col, a);
+        double r = tw.rad + 1.2;
+        int ca = Duo.at((float) (tw.x * 0.013 + tw.z * 0.017) + t / 300f, 0);
+        float pulse = 0.8f + 0.2f * Mth.sin(t * 0.15f);
+        int seg = 64;
+        for (int k = 0; k < 2; k++) {
+            double w = k == 0 ? 0.9 : 0.22;
+            int col = k == 0 ? ca : 0xFFFFFF, a = (int) (255 * fade * pulse * (k == 0 ? 0.7f : 0.95f));
+            for (int i = 0; i < seg; i++) {
+                double a0 = i * Math.PI * 2 / seg, a1 = (i + 1) * Math.PI * 2 / seg;
+                double x0 = tw.x + Math.cos(a0) * r - cp.x, z0 = tw.z + Math.sin(a0) * r - cp.z, x1 = tw.x + Math.cos(a1) * r - cp.x, z1 = tw.z + Math.sin(a1) * r - cp.z;
+                vtx(vc, m, x0, y - w, z0, 0.5f, 0, col, a); vtx(vc, m, x1, y - w, z1, 0.5f, 0, col, a);
+                vtx(vc, m, x1, y + w, z1, 0.5f, 1, col, a); vtx(vc, m, x0, y + w, z0, 0.5f, 1, col, a);
+            }
         }
     }
 
@@ -375,39 +372,44 @@ public final class TowerFx {
         return a < 0.7f ? 1 : Math.max(0, 1 - (a - 0.7f) / 0.3f);
     }
 
-    // DPB mod 1.0.35: lengua de fuego 2D en 3 capas (color, clara y nucleo blanco), de cara a la camara / ejecutor: cliente /
-    // forzar: /dpbhook tower broken encima de una torre
+    // DPB mod 1.0.43: lengua de fuego animada por fotogramas (flame_anim.png, 16 fotogramas de kit/tools/gen_flame.py, ~13 por segundo,
+    // cada llama con su desfase), en 3 capas (color, clara y nucleo blanco) de cara a la camara; sirve al atacar la torre (carga) y
+    // al romperse / ejecutor: cliente / forzar: /dpbhook tower broken encima de una torre
+    private static final int FRAMES = 16;
     private static void flameBody(VertexConsumer vc, Matrix4f m, Vec3 cp, Flame f, float pt) {
         float t = f.age + pt, gr = grow(f, t), al = alpha(f, t);
         if (al <= 0) return;
-        int light = Duo.mix(f.color, 0xFFFFFF, 0.5f);
-        strip(vc, m, cp, f, t, gr, 1f, 1f, f.color, al * 0.92f);
-        strip(vc, m, cp, f, t, gr, 0.62f, 0.85f, light, al * 0.95f);
-        strip(vc, m, cp, f, t, gr, 0.28f, 0.6f, 0xFFFFFF, al);
+        int light = Duo.mix(f.color, 0xFFFFFF, 0.5f), fr = Math.floorMod((int) (t * 0.65f) + (f.seed & 15), FRAMES);
+        strip(vc, m, cp, f, t, gr, 1.5f, 1f, f.color, al * 0.95f, fr);
+        strip(vc, m, cp, f, t, gr, 1.0f, 0.85f, light, al * 0.8f, (fr + 5) % FRAMES);
+        strip(vc, m, cp, f, t, gr, 0.55f, 0.6f, 0xFFFFFF, al * 0.7f, (fr + 11) % FRAMES);
     }
 
-    /** Hoja ahusada a lo largo del eje: ancho w(s) = sin(pi * s^0.55) (gorda cerca de la base, punta fina). */
-    private static void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, Flame f, float t, float gr, float wk, float lk, int col, float al) {
+    /** DPB mod 1.0.43: cinta a lo largo del eje con la textura del fotograma fr (la forma de la llama la da la textura). */
+    private static void strip(VertexConsumer vc, Matrix4f m, Vec3 cp, Flame f, float t, float gr, float wk, float lk, int col, float al, int fr) {
         int a = (int) (Mth.clamp(al, 0, 1) * 255);
         if (a <= 0) return;
         final int N = 8;
+        float v0 = fr / (float) FRAMES, dv = 1f / FRAMES;
         Vec3 prevL = null, prevR = null;
+        float prevV = 0;
         for (int i = 0; i <= N; i++) {
             float s = i / (float) N * lk;
             Vec3 p = flameAt(f, s, t, gr), q = flameAt(f, Math.min(1, s + 0.05f), t, gr);
             Vec3 tan = q.subtract(p), toCam = cp.subtract(p);
             Vec3 side = tan.cross(toCam);
             if (side.lengthSqr() < 1e-8) side = new Vec3(0, 1, 0);
-            float w = f.width * gr * wk * (float) Math.sin(Math.PI * Math.pow(i / (float) N, 0.55)) * (0.9f + 0.1f * Mth.sin(t * 0.8f + f.seed));
+            float w = f.width * gr * wk * (1.1f - 0.3f * i / N);
             side = side.normalize().scale(w * 0.5);
             Vec3 L = p.add(side).subtract(cp), R = p.subtract(side).subtract(cp);
+            float vv = v0 + dv * (1 - (i / (float) N) * 0.995f) - 0.0005f;
             if (prevL != null) {
-                vtx(vc, m, prevL.x, prevL.y, prevL.z, 0, 0, col, a);
-                vtx(vc, m, prevR.x, prevR.y, prevR.z, 1, 0, col, a);
-                vtx(vc, m, R.x, R.y, R.z, 1, 1, col, a);
-                vtx(vc, m, L.x, L.y, L.z, 0, 1, col, a);
+                vtx(vc, m, prevL.x, prevL.y, prevL.z, 0, prevV, col, a);
+                vtx(vc, m, prevR.x, prevR.y, prevR.z, 1, prevV, col, a);
+                vtx(vc, m, R.x, R.y, R.z, 1, vv, col, a);
+                vtx(vc, m, L.x, L.y, L.z, 0, vv, col, a);
             }
-            prevL = L; prevR = R;
+            prevL = L; prevR = R; prevV = vv;
         }
     }
 

@@ -1,3 +1,4 @@
+# DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v160: coloca un item de la espiral: angulo = dke.sxa + $sang; altura = (dke.sxh + onda triangular de 2,7 bloques) * r/30; deja estela / ejecutor: item dke.p1orb / forzar: automatico (sp_step)
 scoreboard players operation #a dke.p1s = @s dke.sxa
 scoreboard players operation #a dke.p1s += $sang dke.p1s
@@ -19,9 +20,9 @@ scoreboard players operation #t dke.p1s /= #c dke.p1s
 execute store result storage dke:p1s sp.y double 0.01 run scoreboard players get #t dke.p1s
 execute store result storage dke:p1s sp.r double 0.01 run scoreboard players get #r dke.p1s
 function dke:p1s/sp_tp with storage dke:p1s sp
-execute if entity @s[tag=dke.p1sh] at @s run particle minecraft:dust{color:[0.25,0.6,1.0],scale:1.8} ~ ~ ~ 0.15 0.15 0.15 0 3 force @a[distance=..200]
-execute if entity @s[tag=dke.p1sh] at @s run particle minecraft:sculk_soul ~ ~ ~ 0.1 0.1 0.1 0.01 1 force @a[distance=..200]
-execute if entity @s[tag=dke.p1sh] if score #m dke.p1s matches 0 at @s run particle minecraft:sculk_charge_pop ~ ~ ~ 0.2 0.2 0.2 0.02 2 force @a[distance=..200]
-execute if entity @s[tag=dke.p1ns] at @s run particle minecraft:dust{color:[1.0,1.0,1.0],scale:1.8} ~ ~ ~ 0.15 0.15 0.15 0 3 force @a[distance=..200]
-execute if entity @s[tag=dke.p1ns] at @s run particle minecraft:end_rod ~ ~ ~ 0.1 0.1 0.1 0.01 1 force @a[distance=..200]
-execute if entity @s[tag=dke.p1ns] if score #m dke.p1s matches 0 at @s run particle minecraft:electric_spark ~ ~ ~ 0.2 0.2 0.2 0.05 2 force @a[distance=..200]
+execute if entity @s[tag=dke.p1sh] at @s run dpbvfx shape glow 1.8 0 [0.25,0.6,1.0] 0,0,0,0.15,0.15,0.15,0,3
+execute if entity @s[tag=dke.p1sh] at @s run dpbvfx shape soul 0.8 0 2EE6FF 0,0,0,0.1,0.1,0.1,0.01,1
+execute if entity @s[tag=dke.p1sh] if score #m dke.p1s matches 0 at @s run dpbvfx shape glow 0.6 0 2EE6FF 0,0,0,0.2,0.2,0.2,0.02,2
+execute if entity @s[tag=dke.p1ns] at @s run dpbvfx shape glow 1.8 0 [1.0,1.0,1.0] 0,0,0,0.15,0.15,0.15,0,3
+execute if entity @s[tag=dke.p1ns] at @s run dpbvfx shape spark 1 0 FFFFFF 0,0,0,0.1,0.1,0.1,0.01,1
+execute if entity @s[tag=dke.p1ns] if score #m dke.p1s matches 0 at @s run dpbvfx shape spark 1 0 A0E8FF 0,0,0,0.2,0.2,0.2,0.05,2

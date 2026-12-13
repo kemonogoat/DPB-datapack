@@ -67,6 +67,8 @@ public final class DpbCommand {
                         .then(Commands.literal("green_fast").executes(c -> { Garden.startFast(end(c)); return 1; }))
                         // DPB mod 1.0.2g: /dpbhook island wreck: las torres quedan totalmente destrozadas (dragon muerto)
                         .then(Commands.literal("wreck").executes(c -> { dpb.island.Pillars.wreckAll(end(c)); return 1; }))
+                        // DPB mod 1.0.43: /dpbhook island cages: rehace las jaulas de barrotes de las torres (Pillars.fixCages) / ejecutor: f1/init, f1/regen_one
+                        .then(Commands.literal("cages").executes(c -> dpb.island.Pillars.fixCages(end(c))))
                         // DPB mod 1.0.27: grieta grande / borde que cae (Final Roar) / ejecutor: servidor / forzar: /dpbhook island greatcrack|edgefall
                         .then(Commands.literal("greatcrack").executes(c -> { dpb.island.IslandBreak.greatCrack(end(c), end(c).random, 0.5f); return 1; }))
                         .then(Commands.literal("edgefall").executes(c -> dpb.island.IslandBreak.edgeStart(end(c), end(c).random, 0.5f) ? 1 : 0))

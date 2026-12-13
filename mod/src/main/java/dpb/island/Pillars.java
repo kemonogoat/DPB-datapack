@@ -157,6 +157,44 @@ public final class Pillars {
         return true;
     }
 
+    /**
+     * DPB mod 1.0.43: rehace la jaula de barrotes de las torres que la tienen (pillar_guarded_N): busca barrotes alrededor del
+     * cristal, los quita todos y vuelve a poner los de la plantilla con el mismo giro (outward) y con sus conexiones bien
+     * calculadas. Arregla barrotes sueltos, flotando o mal girados tras explosiones, regeneraciones o recargas de chunk /
+     * ejecutor: servidor (/dpbhook island cages, desde f1/init y f1/regen_one) / forzar: /dpbhook island cages
+     */
+    public static int fixCages(ServerLevel end) {
+        int n = 0;
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (EndSpike s : spikes(end)) {
+            int cx = s.getCenterX(), cz = s.getCenterZ(), cy = crystalY(s), v = variant(s);
+            end.getChunk(new BlockPos(cx, 0, cz));
+            java.util.List<BlockPos> old = new java.util.ArrayList<>();
+            for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) for (int y = cy - 4; y <= cy + 8; y++)
+                if (end.getBlockState(p.set(cx + dx, y, cz + dz)).is(Blocks.IRON_BARS)) old.add(p.immutable());
+            if (old.isEmpty()) continue;
+            StructureTemplate t = end.getStructureManager().get(ResourceLocation.fromNamespaceAndPath(Dpb.MODID, "yung/pillar_guarded_" + v)).orElse(null);
+            if (t == null) continue;
+            for (BlockPos b : old) end.setBlock(b, Blocks.AIR.defaultBlockState(), 2 | 16);
+            Rotation rot = outward(s);
+            BlockPos top = new BlockPos(cx, TOP_Y, cz);
+            Vec3i size = t.getSize();
+            BlockPos corner = top.offset(-size.getX() / 2, 0, -size.getZ() / 2);
+            StructurePlaceSettings set = new StructurePlaceSettings().setRotation(rot).setRotationPivot(new BlockPos(9, 0, 9));
+            java.util.List<BlockPos> put = new java.util.ArrayList<>();
+            for (StructureTemplate.StructureBlockInfo bi : t.filterBlocks(corner, set, Blocks.IRON_BARS)) {
+                end.setBlock(bi.pos(), bi.state().rotate(rot), 2 | 16);
+                put.add(bi.pos());
+            }
+            for (BlockPos b : put) {
+                BlockState st = end.getBlockState(b), up = net.minecraft.world.level.block.Block.updateFromNeighbourShapes(st, end, b);
+                if (up != st) end.setBlock(b, up, 2 | 16);
+            }
+            n++;
+        }
+        return n;
+    }
+
     /** Pone los 10 pilares (tras {@link #clearAll}). */
     public static void placeAll(ServerLevel end, boolean calm) {
         RandomSource r = end.getRandom();

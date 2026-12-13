@@ -3,4 +3,6 @@
 execute if score $big dke.f1 matches 1 run return 0
 summon minecraft:end_crystal ~ ~ ~ {ShowBottom:1b,Tags:[dke.end_crystal,dke.entity,dke.ticking,smithed.entity,smithed.strict]}
 execute as @a[predicate=dke:dragon_lair] at @s run function dke:crystals/regenerate/end_crystal_effects
+# DPB mod 1.0.43: rehace las jaulas de barrotes al regenerar / ejecutor: marcador dke.f1next / forzar: /dpbhook island cages
+dpbhook island cages
 dpbvfx puff boom ~ ~1.5 ~ 3 3 3 0 10 1 FFD0A0

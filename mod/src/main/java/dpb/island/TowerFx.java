@@ -51,7 +51,7 @@ public final class TowerFx {
         }
         if (end.getDragons().isEmpty()) return;
         int p2 = Scores.get(end.getServer(), "$p2", "dke.f1", 0);
-        float prog = Math.min(1f, Math.max(0f, p2 / 400f));
+        float prog = Math.min(1f, Math.max(0f, p2 / 900f));   // DPB mod 1.0.43: regeneracion cada 900 ticks (f1/passives)
         for (Entity m : end.getEntities(net.minecraft.world.entity.EntityType.MARKER, new AABB(-160, -64, -160, 160, 320, 160), x -> x.getTags().contains("dke.f1next")))
             send(end, REGEN, 0, m.position(), Vec3.ZERO, 0, prog, 40);
     }

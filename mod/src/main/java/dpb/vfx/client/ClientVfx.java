@@ -1697,6 +1697,7 @@ public final class ClientVfx {
             pillar(vc, m, x, y0, y1, z, 4.2, cb, 0.26f * a * pulse);
             pillar(vc, m, x, y0, y1, z, 1.7, ca, 0.85f * a * pulse);
             pillar(vc, m, x, y0, y1, z, 0.55, 0xFFFFFF, a);
+            beamDress(vc, m, x, g - cp.y, z, now + lp.ent * 7, ca, cb, a);
         }
         VertexConsumer gv = bs.getBuffer(spriteType("glow", false));
         for (LPillar lp : LPILLARS) {
@@ -1713,6 +1714,46 @@ public final class ClientVfx {
                 v(gv, m, x + r, y, z + r, 1, 1, col, al);
                 v(gv, m, x + r, y, z - r, 1, 0, col, al);
             }
+        }
+    }
+
+    /**
+     * DPB mod 1.0.43: adorno de los laseres que orbitan (capturas/beams recursos.png, rayo TE.png): dos cintas en espiral que
+     * suben girando alrededor del haz (colores de la pareja Duo), anillos que nacen en el suelo y suben abriendose, y chispas
+     * de luz que trepan por el nucleo. x/z relativos a la camara, y0 = suelo relativo / ejecutor: cliente (lightPillarsDraw) /
+     * forzar: Chaos Prison (rayos de la jaula, /dpb attack cp/a<N>).
+     */
+    static void beamDress(VertexConsumer vc, Matrix4f m, double x, double y0, double z, float t, int ca, int cb, float a) {
+        if (a <= 0) return;
+        for (int k = 0; k < 2; k++) {                        // doble helice
+            int col = k == 0 ? ca : cb;
+            Vec3 prev = null;
+            for (int i = 0; i <= 48; i++) {
+                double h = i * 1.25, an = h * 0.32 - t * 0.35 + k * Math.PI, r = 1.25 + 0.35 * Math.sin(h * 0.15 + t * 0.1);
+                Vec3 q = new Vec3(x + Math.cos(an) * r, y0 + h, z + Math.sin(an) * r);
+                float fa = a * (1 - i / 48f);
+                if (prev != null) {
+                    Intro.ribbon(vc, m, prev, q, 0.55f, col, 0.75f * fa);
+                    Intro.ribbon(vc, m, prev, q, 0.18f, 0xFFFFFF, 0.8f * fa);
+                }
+                prev = q;
+            }
+        }
+        for (int k = 0; k < 3; k++) {                        // anillos que suben
+            float q = ((t * 0.018f) + k / 3f) % 1f, h = 1 + q * 38, r = 1.4f + q * 2.6f, fa = a * (1 - q) * Math.min(1, q * 8);
+            Vec3 prev = null;
+            for (int i = 0; i <= 24; i++) {
+                double an = i * Mth.TWO_PI / 24;
+                Vec3 p = new Vec3(x + Math.cos(an) * r, y0 + h, z + Math.sin(an) * r);
+                if (prev != null) Intro.ribbon(vc, m, prev, p, 0.35f, k == 1 ? cb : ca, 0.85f * fa);
+                prev = p;
+            }
+        }
+        for (int i = 0; i < 6; i++) {                        // chispas que trepan por el nucleo
+            float q = ((t * (0.02f + i * 0.003f)) + i * 0.17f) % 1f;
+            double h = q * 60, an = i * 1.7 + t * 0.05;
+            Vec3 b = new Vec3(x + Math.cos(an) * 0.4, y0 + h, z + Math.sin(an) * 0.4);
+            Intro.ribbon(vc, m, b, b.add(0, 2.4, 0), 0.22f, 0xFFFFFF, a * (1 - q));
         }
     }
 

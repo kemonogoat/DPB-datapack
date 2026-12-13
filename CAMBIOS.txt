@@ -1,5 +1,16 @@
-Dragon Prime Battle - DPB mod 1.0.42 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.43 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.43]
+- Intro de Chaos Prison sin particulas vanilla (todo con VFX del mod).
+- Laseres que orbitan (rayos de la jaula) y rafaga de beacons del dragon: haz con doble espiral que gira, anillos que suben y chispas por el nucleo (beams recursos / rayo TE). Los beacons ya no son un modelo: los dibuja el mod.
+- Al tocar un laser orbital o un beacon: sin creeper ni nube; dano de explosion con estallido del mod.
+- Los cristales tardan mas en regenerarse: cada 45 s (antes 20 s) y de uno en uno.
+- Torre que se va a regenerar: solo un anillo de luz que la rodea y sube despacio (sin capa ni motas).
+- Llamaradas de las torres (al cargar ataque y al romperse) animadas por fotogramas (16 fotogramas, kit/tools/gen_flame.py).
+- Barrotes de los cristales: se rehacen con la plantilla al empezar la Chaos Prison y al regenerar un cristal (/dpbhook island cages).
+- Liberacion del dragon un 15 % mas lenta y con rugido al romperse la jaula.
+  Probar: /dpb skip towers (intro); /dpb attack cp/a<N>; romper un cristal y esperar 45 s; /dpb skip chaos (liberacion)
 
 [DPB mod 1.0.42]
 - Set of Fools: la camara de la invocacion ya no se corta en mitad del aleteo de las alas (dura hasta t341).
@@ -24,8 +35,3 @@ LOG DE CAMBIOS (ultimos 5)
 - El tick del dragon y los cristales del End pasan de funciones a Java: inicio del dragon, limpieza de agua y camas/explosivos junto a el, marcadores de los cristales y su regeneracion, y el contador de las torres en Set of Fools.
 - Fuera el sistema de dificultad del DKE (Easy/Medium/.../Ascended, ominous), la curacion del dragon por cristales y los tipos de cristal del DKE (forcefield, witch, item drop, 10k, cursed...). Los ataques de torre de DPB que los reutilizaban (laser, antigravedad, portal, fuego, lanzador) siguen igual.
   Probar: /dpb summon y pelea normal; romper torres en Chaos Prison y ver que regeneran
-
-[DPB mod 1.0.38]
-- Quitados los 13 encantamientos del DKE (Dragonbane, Wingspan, Dragonsight, Voidwalk, Pillaring...), sus 12 objetos de dragon (armadura Dragonhide, Dragonslayer Sword, Draconic Scepter, Dragonheart Anchor...), el botin del dragon y de cada variante, y los 27 logros del DKE. Se hara un botin propio con sus logros mas adelante; por ahora el dragon no suelta nada propio.
-- Los logros ocultos que usa DPB (raid, ojo, blazes, torres, camas) siguen igual. El totem de los evocadores de la raid tambien.
-  Probar: matar al dragon: no debe soltar objetos del DKE

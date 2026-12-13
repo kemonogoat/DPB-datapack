@@ -119,7 +119,7 @@ final class BattleFx {
                 case Fx.SLAM -> slam(g, px, m, l, u, f, a, t);
                 case Fx.SCULKMARK -> sculkMark(g, px, m, l, u, f, a, t);
                 case Fx.SCULKBEAM -> sculkBeam(g, px, m, l, u, f, a, t);
-                case Fx.PRISON -> prison(g, px, m, l, u, f, a, f.size > 1.5f ? t + CUT : t);
+                case Fx.PRISON -> prison(g, px, m, l, u, f, a, f.size > 1.5f ? t + CUT : t / 1.15f);   // DPB mod 1.0.43: con llaves, 15 % mas lenta (pk_seq x1,15) / ejecutor: cliente / forzar: function dke:force/free_dragon
                 default -> { }
             }
         }

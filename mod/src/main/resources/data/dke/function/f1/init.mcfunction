@@ -14,6 +14,8 @@ scoreboard players set $p3 dke.f1 0
 scoreboard players set $p5 dke.f1 0
 kill @e[type=minecraft:marker,tag=dke.f1pos]
 execute as @e[type=minecraft:end_crystal,nbt={ShowBottom:1b},predicate=dke:dragon_lair] at @s run summon minecraft:marker ~ ~ ~ {Tags:["dke.f1pos"]}
+# DPB mod 1.0.43: jaulas de barrotes de las torres rehechas al empezar la Chaos Prison / ejecutor: dragon / forzar: /dpbhook island cages
+dpbhook island cages
 scoreboard players set $hzt dke.f1 0
 scoreboard players set $big dke.f1 0
 scoreboard players set $hr dke.f1 0
