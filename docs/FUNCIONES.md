@@ -1,0 +1,8279 @@
+# Funciones de Dragon Prime Battle
+
+Generado por `tools/gen_docs.py` (no editar a mano: se rehace en cada version).
+Las rutas sin espacio de nombres son de `dke:`. "Llamada por" incluye `schedule`, etiquetas,
+logros y Java. La descripcion es el primer comentario de cada archivo (la mas reciente primero).
+
+Total: 2824 funciones en 77 carpetas; 2577 alcanzables cada tick desde `gate/tick`.
+
+## Carpetas
+
+- [`dke:bed`](#dkebed) (10)
+- [`dke:bq`](#dkebq) (8)
+- [`dke:cb`](#dkecb) (170)
+- [`dke:cbf`](#dkecbf) (62)
+- [`dke:compat`](#dkecompat) (146)
+- [`dke:cpn`](#dkecpn) (39)
+- [`dke:cr`](#dkecr) (156)
+- [`dke:crystals`](#dkecrystals) (12)
+- [`dke:dg`](#dkedg) (4)
+- [`dke:ds`](#dkeds) (34)
+- [`dke:dv`](#dkedv) (1)
+- [`dke:dvx`](#dkedvx) (18)
+- [`dke:ebl`](#dkeebl) (147)
+- [`dke:ebt`](#dkeebt) (1)
+- [`dke:edh`](#dkeedh) (53)
+- [`dke:(raiz)`](#dkeraiz) (10)
+- [`dke:ender_dragon_death`](#dkeender_dragon_death) (2)
+- [`dke:ev`](#dkeev) (71)
+- [`dke:f1`](#dkef1) (286)
+- [`dke:fbl`](#dkefbl) (20)
+- [`dke:fdk`](#dkefdk) (34)
+- [`dke:fdr`](#dkefdr) (25)
+- [`dke:fi`](#dkefi) (23)
+- [`dke:force`](#dkeforce) (147)
+- [`dke:fs`](#dkefs) (12)
+- [`dke:fx`](#dkefx) (29)
+- [`dke:gate`](#dkegate) (1)
+- [`dke:gm`](#dkegm) (19)
+- [`dke:grid`](#dkegrid) (25)
+- [`dke:gsh`](#dkegsh) (19)
+- [`dke:gsp`](#dkegsp) (15)
+- [`dke:hc`](#dkehc) (43)
+- [`dke:isl`](#dkeisl) (9)
+- [`dke:lzr`](#dkelzr) (20)
+- [`dke:mb`](#dkemb) (11)
+- [`dke:mgd`](#dkemgd) (1)
+- [`dke:music`](#dkemusic) (37)
+- [`dke:mv`](#dkemv) (14)
+- [`dke:omt`](#dkeomt) (56)
+- [`dke:osl`](#dkeosl) (23)
+- [`dke:p1s`](#dkep1s) (72)
+- [`dke:p2`](#dkep2) (71)
+- [`dke:pz`](#dkepz) (11)
+- [`dke:ra`](#dkera) (23)
+- [`dke:raid`](#dkeraid) (79)
+- [`dke:rc`](#dkerc) (1)
+- [`dke:ring`](#dkering) (6)
+- [`dke:rpr`](#dkerpr) (27)
+- [`dke:sb`](#dkesb) (6)
+- [`dke:sd`](#dkesd) (147)
+- [`dke:sdv`](#dkesdv) (9)
+- [`dke:sfx`](#dkesfx) (6)
+- [`dke:si`](#dkesi) (31)
+- [`dke:sk`](#dkesk) (14)
+- [`dke:spawns`](#dkespawns) (7)
+- [`dke:stw`](#dkestw) (4)
+- [`dke:tag_entities`](#dketag_entities) (1)
+- [`dke:test`](#dketest) (3)
+- [`dke:tick_1s_entities`](#dketick_1s_entities) (1)
+- [`dke:tick_1s_player`](#dketick_1s_player) (2)
+- [`dke:tick_entities`](#dketick_entities) (15)
+- [`dke:tri`](#dketri) (6)
+- [`dke:trn`](#dketrn) (4)
+- [`dke:tt`](#dkett) (21)
+- [`dke:ui`](#dkeui) (18)
+- [`dke:vfx`](#dkevfx) (25)
+- [`dke:vrt`](#dkevrt) (291)
+- [`tornado:core`](#tornadocore) (2)
+- [`tornado:(raiz)`](#tornadoraiz) (4)
+- [`true_ending:(raiz)`](#true_endingraiz) (3)
+- [`true_ending:action`](#true_endingaction) (23)
+- [`true_ending:ambience`](#true_endingambience) (13)
+- [`true_ending:boss`](#true_endingboss) (41)
+- [`true_ending:clocks`](#true_endingclocks) (5)
+- [`true_ending:other`](#true_endingother) (6)
+- [`true_ending:respawning`](#true_endingrespawning) (8)
+- [`true_ending:settings`](#true_endingsettings) (5)
+
+## dke:bed
+
+- **`bed/boom`**: v231: sin /kill, la muerte la causa solo el dano de los sonic booms (damage 1000). 10 sonic booms desde todas las direcciones (un solo sonido audible: dedupe sfx/sb9) -> muerte instantanea; el martillo cae sobre el punto de la muerte
+  - llamada por: `bed/ptick`
+  - llama: `sfx/sb9`
+- **`bed/fallback`**: no se hallo el bloque con el raycast: se barre el alcance del jugador
+  - llamada por: `bed/placed`
+  - llama: `bed/fx`
+- **`bed/found`**: en la posicion del bloque colocado
+  - llamada por: `bed/ray_step`
+  - llama: `bed/fx`
+- **`bed/fx`**: Chaos Prison (fase <=1): un rayo (el de los beacons de Chaos Prison) cae sobre la cama y la hace desaparecer. En Prime solo humo.
+  - llamada por: `bed/fallback`, `bed/found`
+- **`bed/gtick`**: global (desde p2/tick): rayos de camas (duran 8 ticks), castigos en curso y martillos
+  - llamada por: `p2/tick`
+  - llama: `bed/mtick`, `bed/ptick`
+- **`bed/mtick`**: ejecutor: marcador del martillo, en el punto de la muerte. 0-29: martillo de ENDER BLADE levantado (axe_a); 30: golpe (explosion + se destruyen objetos y XP); despues martillo clavado hasta el tick 100.
+  - llamada por: `bed/gtick`
+  - llama: `ebl/axe_a`, `ebl/axe_hit`
+- **`bed/placed`**: v228: un jugador coloca una cama / ancla de reaparicion (bloques de #dke:bed_blocks) en el End. Ejecutor: jugador. Solo actua si el dragon sigue vivo.
+  - llamada por: `logro dke:bed_placed`
+  - llama: `bed/fallback`, `bed/punish`, `bed/ray_step`
+- **`bed/ptick`**: ejecutor: jugador castigado, en su posicion
+  - llamada por: `bed/gtick`
+  - llama: `bed/boom`
+- **`bed/punish`**: Ender Dragon Prime. Ejecutor: jugador. Texto DO NOT + lentitud 25 (amplificador 24) y ceguera; a los 3 s, 10 sonic booms de todas direcciones que lo matan, y despues el martillo de ENDER BLADE que destruye sus cosas.
+  - llamada por: `bed/placed`
+- **`bed/ray_step`**: raycast desde los ojos (0,1 bloques/paso, 7 de alcance) hasta tocar el bloque colocado
+  - llamada por: `bed/placed`, `bed/ray_step`
+  - llama: `bed/found`, `bed/ray_step`
+
+## dke:bq
+
+- **`bq/end`**: el dragon murio: se deja de vigilar los bloques y los que quedan se mantienen
+  - llamada por: `compat/roar_lost`, ender_dragon_death
+- **`bq/expire`**
+  - llamada por: `bq/m`
+- **`bq/m`**
+  - llamada por: `bq/tick`
+  - llama: `bq/expire`
+- **`bq/mark`**: posicionado dentro del bloque colocado
+  - llamada por: `bq/ray`
+  - llama: `bq/new`
+- **`bq/new`**
+  - llamada por: `bq/mark`
+- **`bq/placed`**: v45: un jugador coloca un bloque en el End. Si el shulker de Crystal Raid ya aparecio ($bqon) y el dragon sigue vivo, el bloque se destruira a los 20 s. Ejecutor: jugador
+  - llamada por: `logro dke:bq_placed`
+  - llama: `bq/ray`
+- **`bq/ray`**: avanza 0,05 bloques hasta el primer bloque que no sea reemplazable (el recien colocado, al estar mas cerca que el bloque de apoyo)
+  - llamada por: `bq/placed`, `bq/ray`
+  - llama: `bq/mark`, `bq/ray`
+- **`bq/tick`**: cada tick mientras $bqon = 1 (desde compat/phase_tick): cuenta atras de 400 ticks (20 s) de cada bloque colocado
+  - llamada por: `compat/phase_tick`
+  - llama: `bq/m`
+
+## dke:cb
+
+- **`cb/ai`**: manda una orden al mod DPB AI (vuelo natural de Chimera): roam / hover / off / goto x y z vel / speed m. Ejecutor: cualquiera. Forzar: /function dke:cb/ai {c:"hover"}
+  - llamada por: `cb/ai_m`, `cb/boss_mk`, `cb/entry_end`, `cb/pause_end`, `cb/pause_start`, `cb/wings_tick`, `cbf/finish`, `cbf/go_m`, `cbf/orb_m`
+- **`cb/ai_m`**: macro de ai_spd ({m} = multiplicador). Ejecutor: global. Forzar: /function dke:cb/ai_m {m:1.0}
+  - llamada por: `cb/ai_spd`
+  - llama: `cb/ai`
+- **`cb/ai_spd`**: pasa la velocidad $vm dke.cb (%) al mod DPB AI. Ejecutor: global. Forzar: /function dke:cb/ai_spd
+  - llamada por: `cb/bb_init`, `cb/vs_norm`, `cb/vs_pick`
+  - llama: `cb/ai_m`
+- **`cb/at_end`**: fin de la rafaga: vuelve el glow naranja de descanso y 1 s de pausa antes de la siguiente
+  - llamada por: `cb/at_wait`
+  - llama: `cb/glow_cd`
+- **`cb/at_pick`**: elige una variante al azar (fuego, hielo, blast, sonic, fang, spark, necro, mine; sin guardian ni life steal), distinta de la anterior, y lanza su rafaga completa (con su carga y tiempos propios) mientras rebota
+  - llamada por: `cb/at_pick`, `cb/sm`
+  - llama: `cb/at_pick`, `cb/bstart`, `cb/pick_v`, `cbf/begin`
+- **`cb/at_rest`**
+  - llamada por: `cb/sm`
+- **`cb/at_wait`**: espera a que termine la rafaga (cba=0); seguridad: 30 s
+  - llamada por: `cb/sm`
+  - llama: `cb/at_end`
+- **`cb/bb_init`**: preparacion de los ataques al empezar el combate (la posicion ya no se usa: la mueve el mod DPB AI) y velocidad normal al mod. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/sm`
+  - llama: `cb/ai_spd`, `cb/glow_cd`
+- **`cb/bf_0`**
+  - llamada por: `cb/bu`
+  - llama: `cb/lk_f`, `cb/s_fire`
+- **`cb/bf_1`**
+  - llamada por: `cb/bu`
+  - llama: `cb/lk_i`, `cb/s_ice`
+- **`cb/bf_10`**
+  - llamada por: `cb/bu`
+  - llama: `cb/s_mine`
+- **`cb/bf_3`**
+  - llamada por: `cb/bu`
+  - llama: `cb/s_blastsel`
+- **`cb/bf_4`**
+  - llamada por: `cb/bu`
+  - llama: `cb/s_sonic1`, `cb/s_sonic2`, `cb/s_sonic3`
+- **`cb/bf_6`**
+  - llamada por: `cb/bu`
+  - llama: `cb/s_fang`
+- **`cb/bf_8`**
+  - llamada por: `cb/bu`
+  - llama: `cb/s_necro`
+- **`cb/bf_9`**
+  - llamada por: `cb/bu`
+  - llama: `cr/sp_shot`
+- **`cb/bn_arr`**
+  - llamada por: `cb/bn_l1`, `cb/bn_l2`, `cb/bn_l3`, `cb/bn_l4`
+- **`cb/bn_arr5`**
+  - llamada por: `cb/bn_l5`
+- **`cb/bn_hit`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cr/bt_hit`
+- **`cb/bn_l1`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cb/bn_arr`
+- **`cb/bn_l2`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cb/bn_arr`
+- **`cb/bn_l3`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cb/bn_arr`
+- **`cb/bn_l4`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cb/bn_arr`
+- **`cb/bn_l5`**
+  - llamada por: `cb/bn_tick`
+  - llama: `cb/bn_arr5`
+- **`cb/bn_l6`**
+  - llamada por: `cb/bn_tick`
+- **`cb/bn_tick`**: ejecutor: proyectil rebotante (dke.cb.bn). dke.cbi = vara destino (1..5) o 6 = jugador; 0,9 bloques/tick; cualquier jugador que cruce un tramo recibe el efecto/dano del blast
+  - llamada por: `cb/tick`
+  - llama: `cb/bn_hit`, `cb/bn_l1`, `cb/bn_l2`, `cb/bn_l3`, `cb/bn_l4`, `cb/bn_l5`, `cb/bn_l6`
+- **`cb/body`**: ejecutor: Chimera/clon. Crea el marcador dke.cr.t en el pecho del objetivo
+  - llamada por: `cb/s_blast`, `cb/s_sonic`
+  - llama: `cr/body`
+- **`cb/boss_mk`**: crea Chimera Blaze x3 (escala 6, hitbox incluida), invisible, con el modelo wildfire (mdl_mk) y alas; el mod DPB AI la baja despacio en la intro (goto 0 75.4 0 a 0.041/tick). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/entry_boom`
+  - llama: `cb/ai`, `cb/mdl_mk`, `cb/wings_mk`
+- **`cb/bstart`**: ejecutor: Chimera o clon. Entrada: $bv variante (crv: 0 fuego, 1 hielo, 3 blast, 4 sonic, 6 fang, 8 necro, 9 spark, 10 mine), $bs tick inicial (salta la carga), $bn parametro, $bg grupo de minas, $gl glow
+  - llamada por: `cb/at_pick`
+- **`cb/bu`**: ejecutor: Chimera o clon con rafaga activa (cba=1); despacha por variante (cbv)
+  - llamada por: `cb/run`
+  - llama: `cb/bf_0`, `cb/bf_1`, `cb/bf_10`, `cb/bf_3`, `cb/bf_4`, `cb/bf_6`, `cb/bf_8`, `cb/bf_9`
+- **`cb/clear_ents`**: borra tambien el modelo de Chimera (dke.cb.mdl). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/end`, `cb/start`, `force/end_reset`
+  - llama: `cbf/clear`
+- **`cb/done`**: fin de un movimiento: limpia marcadores y vuelve a elegir
+- **`cb/dr_hide`**: el dragon se queda quieto y se esconde bajo la isla durante la intro (guarda su posicion)
+  - llamada por: `cb/start`
+  - llama: `cb/dr_hide_do`, `p2/fd_end`
+- **`cb/dr_hide_do`**
+  - llamada por: `cb/dr_hide`
+- **`cb/dr_show`**: el dragon vuelve a su posicion y retoma la batalla
+  - llamada por: `cb/end`, `cb/entry_end`, `cb/reset`
+  - llama: `cb/dr_show_do`
+- **`cb/dr_show_do`**
+  - llamada por: `cb/dr_show`
+  - llama: `cb/dr_tp`
+- **`cb/dr_tp`**
+  - llamada por: `cb/dr_show_do`
+- **`cb/dragon`**: el dragon no puede morir mientras Chimera viva: al llegar al 25 % empieza la pausa (cb/pause_start) y su vida nunca baja de ese 25 %
+  - llamada por: `cb/run`
+  - llama: `cb/dragon_hp`
+- **`cb/dragon_hp`**: ejecutor: dragon
+  - llamada por: `cb/dragon`
+  - llama: `cb/pause_start`
+- **`cb/end`**: Chimera ha muerto (o se limpia): vuelve Crystal Raid y el dragon puede morir otra vez
+  - llamada por: `cb/reset`, `cb/run`
+  - llama: `cb/clear_ents`, `cb/dr_show`, `cb/fr_clear`, `cb/mus_end`, `compat/raid_bar_hide`
+- **`cb/entry`**: ejecutor: global, st=2. $t = tick de la animacion de entrada = INTRO de Chimera (426 ticks = 21,29 s; si un jugador dana al blaze se salta)
+  - llamada por: `cb/tick`
+  - llama: `cb/entry_boom`, `cb/entry_ph1`, `cb/ep_0`, `cb/ep_1`, `cb/ep_2`, `cb/ep_3`, `cb/ep_4`, `cb/ep_5`, `cb/ep_6`, `cb/ep_7`, `cb/ep_8`, `cb/ep_9`
+- **`cb/entry_boom`**: explosion visual en el centro (sin dano al dragon ni al blaze) y aparece Chimera Blaze, que cae despacio
+  - llamada por: `cb/entry`
+  - llama: `cb/boss_mk`
+- **`cb/entry_end`**: fin de la intro; el mod DPB AI pasa a vuelo libre (roam). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/entry_ph1`
+  - llama: `cb/ai`, `cb/dr_show`, `cb/mus_theme`
+- **`cb/entry_fall`**: particulas de Chimera durante la intro (la bajada la hace el mod DPB AI, sin tp). Ejecutor: Chimera. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/entry_ph1`
+- **`cb/entry_ph1`**: intro con Chimera ya aparecida: recibe cargas de las torres, cae lento (0,041/tick), si un jugador la dana se salta la intro
+  - llamada por: `cb/entry`
+  - llama: `cb/entry_end`, `cb/entry_fall`, `cb/ep_rnd`, `cb/imm`
+- **`cb/ep_0`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_1`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_2`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_3`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_4`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_5`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_6`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_7`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_8`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_9`**
+  - llamada por: `cb/entry`, `cb/ep_rnd`
+- **`cb/ep_arrive`**
+  - llamada por: `cb/ep_tick`
+- **`cb/ep_rnd`**
+  - llamada por: `cb/entry_ph1`
+  - llama: `cb/ep_0`, `cb/ep_1`, `cb/ep_2`, `cb/ep_3`, `cb/ep_4`, `cb/ep_5`, `cb/ep_6`, `cb/ep_7`, `cb/ep_8`, `cb/ep_9`
+- **`cb/ep_tick`**: ejecutor: carga de torre (item_display dke.cb.ep). Vuela 1,3 bloques/tick al centro (0,92,0); estela del color de su variante
+  - llamada por: `cb/tick`
+  - llama: `cb/ep_arrive`
+- **`cb/fr_clear`**: apaga el magic fire 5x5 alrededor del marcador
+  - llamada por: `cb/end`, `cb/fr_tick`
+- **`cb/fr_tick`**
+  - llamada por: `cb/tick`
+  - llama: `cb/fr_clear`
+- **`cb/fw_chimera`**: 4 fuegos artificiales amarillo/naranja/rojo hacia el medio (cambio a tema de Chimera)
+  - llamada por: `cb/mus_to_cb`
+- **`cb/fw_dragon`**: 4 fuegos artificiales morados hacia el medio de la isla (cambio a tema de Prime)
+  - llamada por: `cb/mus_to_prime`
+- **`cb/glow_cd`**: descanso (cooldown): Chimera brilla en naranja mientras no ataca (equipo gold); cb/done lo quita
+  - llamada por: `cb/at_end`, `cb/bb_init`
+- **`cb/go`**: mueve a Chimera en horizontal hacia el marcador dke.cb.tgt a $sp decimas de bloque/tick. $arr=1 si llego (caja de +-2 bloques)
+  - llama: `cb/go_m`
+- **`cb/go_m`**
+  - llamada por: `cb/go`
+- **`cb/hb_die`**: ejecutor: blaze 11, 20 golpes: derrotado, no se activa Chimera
+  - llamada por: `cb/hb_hit`
+- **`cb/hb_expire`**: ejecutor: blaze 11, pasaron los 35 s: desaparece y se activa Chimera Blaze
+  - llamada por: `cb/hb_tick`
+  - llama: `cb/start`
+- **`cb/hb_hit`**: ejecutor: blaze 11 golpeado por un jugador
+  - llamada por: `cb/hb_tick`
+  - llama: `cb/hb_die`
+- **`cb/hb_init`**: ejecutor: blaze 11, t=0. Aviso WARNING en la hotbar + sonido de alerta propio
+  - llamada por: `cb/hb_tick`
+- **`cb/hb_mk`**: ejecutor: marcador de cristal, en su posicion (donde iria el cristal)
+  - llamada por: `cb/hb_start`
+- **`cb/hb_start`**: Blaze 11 de Crystal Raid: aparece justo donde va un cristal del End (marcador dke.crystal), preferente en una torre desactivada (sin cristal); hay que golpearlo 20 veces antes de 35 s o se activa Chimera Blaze (solo una vez por pelea)
+  - llamada por: `cr/hit_raid`, `force/hypercharge_blaze`
+  - llama: `cb/hb_mk`
+- **`cb/hb_tick`**: ejecutor: blaze 11 (dke.crv=11), en su posicion. Vida falsa 1000: cada golpe de jugador (cr/imm deja pasar solo los suyos) cuenta 1; 20 golpes = muerto. 700 ticks (35 s) activo, explosion de creeper sin cargar cada 140 ticks
+  - llamada por: `cr/sh_tick`
+  - llama: `cb/hb_expire`, `cb/hb_hit`, `cb/hb_init`, `cr/bl_boom`
+- **`cb/ib_spawn_lk`**: ejecutor: la vara (en su posicion, orientada a la marca). Crea el proyectil (marcador dke.cr.ib) con la direccion de la vara y calcula cuantos sub-pasos de 0,325 hay hasta el jugador + 10 bloques (31 sub-pasos mas). $t = id del jugador objetivo
+  - llamada por: `cb/ice_lk`
+  - llama: `cr/ib_go`, `cr/ib_len`
+- **`cb/ice_lk`**: crea la marca de destino (dke.cr.t) en el punto bloqueado y dispara desde la mano
+  - llamada por: `cb/s_ice`
+  - llama: `cb/ib_spawn_lk`
+- **`cb/imm`**: Chimera es vulnerable siempre, pero SOLO a jugadores: si su vida baja sin marca de jugador (dke.crph, ver cb/pl_hit) se restaura (dragon, torres, explosiones...)
+  - llamada por: `cb/entry_ph1`, `cb/run`
+- **`cb/init`**: v64: Chimera Blaze + blaze hypercharge (11). Objetivos, equipos y constantes
+  - llamada por: load
+- **`cb/las_b`**: linea de redstone GRANDE hacia el dragon
+  - llamada por: `cb/las_b`, `cb/las_go`
+  - llama: `cb/las_b`
+- **`cb/las_go`**: ejecutor: Chimera. $ls: 1 laser pequeno, 2 grande
+  - llamada por: `cb/pause_tick`
+  - llama: `cb/las_b`, `cb/las_s`
+- **`cb/las_s`**: ejecutor: Chimera, mirando al dragon (facing). Linea de redstone pequena hacia el dragon
+  - llamada por: `cb/las_go`, `cb/las_s`
+  - llama: `cb/las_s`
+- **`cb/lk_aim`**: orienta la mano (item_display dke.cr.h) hacia el punto bloqueado dke.cb.lk; el giro del cuerpo lo hace el mod DPB AI (mira al marcador). Ejecutor: Chimera. Forzar: ataque de bloqueo de Chimera
+  - llamada por: `cb/s_fire`, `cb/s_ice`
+- **`cb/lk_f`**
+  - llamada por: `cb/bf_0`
+  - llama: `cb/lk_set`
+- **`cb/lk_i`**
+  - llamada por: `cb/bf_1`
+  - llama: `cb/lk_set`
+- **`cb/lk_line`**: linea de aviso = rayo fino del mod de 122 bloques (antes polvo cada 2 bloques) / ejecutor: blaze de Chimera mirando a dke.cb.lk / forzar: ataques de fuego/hielo de Chimera
+  - llamada por: `cb/lk_tick`
+  - llama: `dv/c`
+- **`cb/lk_set`**: ejecutor: Chimera. Marca al jugador objetivo (marcador dke.cb.lk en el centro de su cuerpo). Se llama cada tick durante 0,9 s (18 ticks, el blaze lo sigue) y se deja de llamar 0,1 s (2 ticks de espera) antes del disparo, igual que el fire blaze y el ice breeze. Mientras exista se dibuja la linea de aviso (cb/lk_tick)
+  - llamada por: `cb/lk_f`, `cb/lk_i`, `cbf/lock`
+  - llama: `cr/body`
+- **`cb/lk_tick`**: linea de aviso (cada tick mientras exista el bloqueo): del blaze hacia el punto bloqueado y mas alla (120 bloques)
+  - llamada por: `cb/tick`
+  - llama: `cb/lk_line`, `cbf/lk_vfx`
+- **`cb/mc_boom`**
+  - llamada por: `cb/mc_tick`
+  - llama: `cr/bl_boom`, `cr/mn_fire`
+- **`cb/mc_mk`**
+  - llamada por: `cb/mc_spawn`
+- **`cb/mc_spawn`**
+  - llama: `cb/mc_mk`
+- **`cb/mc_tick`**: ejecutor: magic charge de la lluvia. Cae a 0,5 bloques/tick (mitad que una bola de ghast); al tocar suelo explota (creeper sin cargar) y deja magic fire 10 s
+  - llamada por: `cb/tick`
+  - llama: `cb/mc_boom`
+- **`cb/mdl_mk`**: modelo de Chimera (wildfire de kit/texturas, generado con kit/tools/gen_cbm.py): cuerpo (cmd 4220003) y 4 escudos (cmd 4220004), escala 10.8, 2.5 bloques por debajo de los pies del blaze (translation y 2.9) para que alas y ataques salgan del cuerpo. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/boss_mk`
+- **`cb/mdl_tick`**: modelo 2.5 bloques mas abajo (translation y 2.9). v218: cada tick el modelo sigue al blaze (posicion y giro del mod DPB AI), los escudos giran (45 grados cada 10 ticks, interpolado) y el brillo del blaze pasa al modelo (el blaze invisible no brilla: se veria su silueta). Ejecutor: global (desde wings_tick). Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/wings_tick`
+- **`cb/mine3`**
+  - llamada por: `cb/s_mine`
+  - llama: `cb/mn_mk`
+- **`cb/mk_p1`**
+  - llama: `cb/rp`
+- **`cb/mk_p2`**: segundo punto: al menos 25 bloques del primero
+  - llama: `cb/mk_p2_try`
+- **`cb/mk_p2_raw`**
+  - llamada por: `cb/mk_p2_try`
+  - llama: `cb/rp`
+- **`cb/mk_p2_try`**
+  - llamada por: `cb/mk_p2`, `cb/mk_p2_try`
+  - llama: `cb/mk_p2_raw`, `cb/mk_p2_try`
+- **`cb/mk_tp`**
+  - llama: `cb/rp`
+- **`cb/mn_boom`**
+  - llamada por: `cb/mn_trig`
+  - llama: `cr/bl_boom`, `cr/mn_fire`
+- **`cb/mn_mk`**
+  - llamada por: `cb/mine3`
+- **`cb/mn_tick`**: ejecutor: mina de Chimera (dke.cb.mn). Se arma a los 40 ticks, vive 15 s; si un jugador la toca explotan todas las de su grupo (dke.cbg). Ignora al dragon (explosion simulada, solo jugadores)
+  - llamada por: `cb/tick`
+  - llama: `cb/mn_trig`, `cr/mn_arm`, `cr/mn_gone`
+- **`cb/mn_trig`**
+  - llamada por: `cb/mn_tick`
+  - llama: `cb/mn_boom`
+- **`cb/mus_end`**: Chimera muerta: ya no suena su tema; si sonaba su intro/tema vuelve Prime
+  - llamada por: `cb/end`, `cb/reset`
+- **`cb/mus_intro`**: intro de Chimera Blaze (21,29 s): corta el tema de Prime
+  - llamada por: `cb/start`
+- **`cb/mus_theme`**: suena el tema de Chimera Blaze (124,12 s = 2482 ticks)
+  - llamada por: `cb/entry_end`
+- **`cb/mus_tick`**: 2 = tema de Chimera (2482 ticks) -> 3 = tema de Prime (4053 ticks) -> 2 ...
+  - llamada por: `cb/tick`
+  - llama: `cb/mus_to_cb`, `cb/mus_to_prime`
+- **`cb/mus_to_cb`**
+  - llamada por: `cb/mus_tick`
+  - llama: `cb/fw_chimera`
+- **`cb/mus_to_prime`**
+  - llamada por: `cb/mus_tick`
+  - llama: `cb/fw_dragon`, `music/final_start`
+- **`cb/pause_end`**: al final Chimera vuelve a volar (roam). Antes: el 3.er laser cura al dragon de golpe al 50 %, risa maligna + HA HA HA HA y todo se reanuda
+  - llamada por: `cb/pause_tick`
+  - llama: `cb/ai`
+- **`cb/pause_start`**: ademas Chimera frena y flota (mod DPB AI hover). Antes: ejecutor: dragon al 25 %. Pausa amigable: no se inician ataques nuevos (p2/sched), el dragon y Chimera se quedan quietos, lo que ya volaba sigue; Furious Dive se cancela y se repetira
+  - llamada por: `cb/dragon_hp`
+  - llama: `cb/ai`, `cbf/clear`, `p2/fd_end`
+- **`cb/pause_tick`**: (Chimera quieta = mod DPB AI hover, sin Motion). Antes: pausa del 25 %: $pt = ticks. warden sorprendido, 3 lasers de redstone (2 pequenos y 1 grande, con el sonido de xp nivel 5); solo el 3.o cura al dragon al 50 %; risa + mensaje y se reanuda todo
+  - llamada por: `cb/run`
+  - llama: `cb/las_go`, `cb/pause_end`
+- **`cb/pick_1`**
+  - llama: `cb/pick_v`
+- **`cb/pick_2`**
+  - llamada por: `cb/pick_2`
+  - llama: `cb/pick_2`, `cb/pick_v`
+- **`cb/pick_3`**
+  - llamada por: `cb/pick_3`
+  - llama: `cb/pick_3`, `cb/pick_v`
+- **`cb/pick_7`**
+- **`cb/pick_v`**
+  - llamada por: `cb/at_pick`, `cb/pick_1`, `cb/pick_2`, `cb/pick_3`
+- **`cb/pj_init`**: ejecutor: el que dispara, en su posicion. Inicia el proyectil marcado dke.cr.pjn y lo orienta al centro del cuerpo (+0.9) del jugador mas cercano
+  - llamada por: `cb/s_blast`, `cb/sn_mk`
+  - llama: `cr/sn_dev`
+- **`cb/pl_hit`**: ejecutor: jugador que dano a Chimera (advancement cb_hurt)
+  - llamada por: `logro dke:cb_hurt`
+- **`cb/place`**: ejecutor: Chimera/clon/marcador. Altura $(h) bloques sobre el suelo, siguiendo el relieve pero acotado a y=56..66 (las torres de obsidiana y el vacio no la hacen saltar)
+- **`cb/reset`**: reinicio completo (al empezar/terminar fase 3, force/stop, muerte del dragon)
+  - llamada por: ender_dragon_death, `force/chimera_blaze`, `force/chimera_restart`, `force/end_reset`
+  - llama: `cb/dr_show`, `cb/end`, `cb/mus_end`
+- **`cb/ring`**: ejecutor: marcador, en su posicion. Circulo de fuego de radio 3 adaptado al relieve
+- **`cb/rod_ok`**
+  - llamada por: `cb/rod_try`
+- **`cb/rod_rej`**
+  - llamada por: `cb/rod_try`
+  - llama: `cb/rod_try`
+- **`cb/rod_try`**
+  - llamada por: `cb/rod_rej`, `cb/rod_try`
+  - llama: `cb/rod_ok`, `cb/rod_rej`, `cb/rod_try`, `cb/rp`
+- **`cb/rp`**
+  - llamada por: `cb/mk_p1`, `cb/mk_p2_raw`, `cb/mk_tp`, `cb/rod_try`
+- **`cb/run`**: st=3: combate
+  - llamada por: `cb/tick`
+  - llama: `cb/bu`, `cb/dragon`, `cb/end`, `cb/imm`, `cb/pause_tick`, `cb/sm`, `cb/tgt`
+- **`cb/s_blast`**
+  - llamada por: `cb/s_blastsel`
+  - llama: `cb/body`, `cb/pj_init`
+- **`cb/s_blastsel`**
+  - llamada por: `cb/bf_3`
+  - llama: `cb/s_blast`, `cb/s_bounce`
+- **`cb/s_bounce`**: ejecutor: Chimera. Proyectil de blast que rebota en las 5 varas y acaba en el jugador
+  - llamada por: `cb/s_blastsel`
+- **`cb/s_fang`**
+  - llamada por: `cb/bf_6`
+  - llama: `cr/fg_line`
+- **`cb/s_fire`**: $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
+  - llamada por: `cb/bf_0`
+  - llama: `cb/lk_aim`, `cr/ray`, `cr/sh_new`, `cr/sh_track`
+- **`cb/s_ice`**: ejecutor: Chimera. Un disparo de hielo (rayo tipo shocktrain, cr/ib_*) a la posicion BLOQUEADA 15 ticks antes (linea de aviso: hay que moverse)
+  - llamada por: `cb/bf_1`
+  - llama: `cb/ice_lk`, `cb/lk_aim`, `cr/ib_spawn`, `cr/sh_new`, `cr/sh_track`
+- **`cb/s_mine`**: ejecutor: Chimera/clon. 3 minas bajo el jugador objetivo (grupo $grp)
+  - llamada por: `cb/bf_10`
+  - llama: `cb/mine3`
+- **`cb/s_necro`**: ejecutor: Chimera/clon. Esqueleto wither alrededor (tope 6 vivos), alterna netherite / oro
+  - llamada por: `cb/bf_8`
+  - llama: `cb/skel_g`, `cb/skel_n`
+- **`cb/s_sonic`**
+  - llamada por: `cb/s_sonic1`, `cb/s_sonic2`, `cb/s_sonic3`
+  - llama: `cb/body`, `cb/sn_mk`
+- **`cb/s_sonic1`**
+  - llamada por: `cb/bf_4`
+  - llama: `cb/s_sonic`
+- **`cb/s_sonic2`**
+  - llamada por: `cb/bf_4`
+  - llama: `cb/s_sonic`
+- **`cb/s_sonic3`**
+  - llamada por: `cb/bf_4`
+  - llama: `cb/s_sonic`
+- **`cb/skel_g`**
+  - llamada por: `cb/s_necro`
+  - llama: `cb/skel_g_raw`
+- **`cb/skel_g_raw`**: esqueleto wither con armadura de netherite (proteccion, fuego, explosion, proyectil, caida IV) y espada con filo V, invocado en la magic charge
+  - llamada por: `cb/skel_g`
+- **`cb/skel_n`**
+  - llamada por: `cb/s_necro`
+  - llama: `cr/nb_wither`
+- **`cb/sl_a`**
+  - llamada por: `cb/sl_tick`
+- **`cb/sl_b`**
+  - llamada por: `cb/sl_tick`
+  - llama: `cb/sl_fall`
+- **`cb/sl_c`**
+  - llamada por: `cb/sl_tick`
+  - llama: `cb/sl_end`
+- **`cb/sl_end`**
+  - llamada por: `cb/sl_c`
+- **`cb/sl_fall`**
+  - llamada por: `cb/sl_b`
+  - llama: `cb/sl_land`
+- **`cb/sl_fire`**: ejecutor: Chimera. Marca 2 bloques sobre el objetivo y dibuja el rayo hasta ahi
+  - llama: `cb/sl_line`, `cb/sl_mk`
+- **`cb/sl_land`**: impacto: piramide 3x3 de nieve en polvo (centro 5 de alto, resto 2)
+  - llamada por: `cb/sl_fall`
+- **`cb/sl_line`**
+  - llamada por: `cb/sl_fire`, `cb/sl_line`
+  - llama: `cb/sl_line`
+- **`cb/sl_mk`**
+  - llamada por: `cb/sl_fire`
+- **`cb/sl_tick`**: ejecutor: marcador del proyectil de aguanieve (cba 0 = flota 1 s, 1 = cae recto, 2 = aguanieve 10 s)
+  - llamada por: `cb/tick`
+  - llama: `cb/sl_a`, `cb/sl_b`, `cb/sl_c`
+- **`cb/sm`**: MOVIMIENTO BASE de Chimera Blaze = mod DPB AI (vuelo libre con inercia alrededor del jugador objetivo, caja +-70 X/Z, Y 60-110, atraviesa bloques). Aqui solo cambia la velocidad (vs_tick) y ataca con una variante al azar (at_*), 1 s de pausa entre rafagas. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/run`
+  - llama: `cb/at_pick`, `cb/at_rest`, `cb/at_wait`, `cb/bb_init`, `cb/vs_tick`, `cbf/tick`
+- **`cb/sn_mk`**
+  - llamada por: `cb/s_sonic`
+  - llama: `cb/pj_init`
+- **`cb/sqrt`**: entrada $q, salida $sr = raiz entera aproximada (Newton, 6 iteraciones desde $sg)
+  - llamada por: `cb/wave_mk`
+- **`cb/start`**: activa Chimera Blaze: el dragon desactiva Crystal Raid hasta que muera. Animacion de entrada: cada torre dispara una carga al centro
+  - llamada por: `cb/hb_expire`, `force/chimera_blaze`, `force/chimera_restart`
+  - llama: `cb/clear_ents`, `cb/dr_hide`, `cb/mus_intro`, `cb/towers`, `cr/reset`
+- **`cb/sw_ring`**
+  - llamada por: `cb/sw_tick`
+- **`cb/sw_tick`**: ejecutor: marcador de la onda expansiva (no hace dano ni sigue el suelo); radio en dke.cbw (decimas de bloque)
+  - llamada por: `cb/tick`
+  - llama: `cb/sw_ring`
+- **`cb/tgt`**: objetivo de Chimera: 1 jugador de la isla, cambia cada minuto; si muere o sale de la isla, cambia al instante. $tp = dke.pid
+  - llamada por: `cb/run`
+  - llama: `cb/tgt_new`, `cr/idnew`
+- **`cb/tgt_new`**
+  - llamada por: `cb/tgt`
+- **`cb/tick`**: llamado cada tick desde p2/tick
+  - llamada por: `p2/tick`
+  - llama: `cb/bn_tick`, `cb/entry`, `cb/ep_tick`, `cb/fr_tick`, `cb/lk_tick`, `cb/mc_tick`, `cb/mn_tick`, `cb/mus_tick`, `cb/run`, `cb/sl_tick`, `cb/sw_tick`, `cb/wings_tick`, `cb/wv_tick`, `cbf/ent`
+- **`cb/towers`**: marcadores en las cimas de las 10 torres (y=64; solo importa x,z)
+  - llamada por: `cb/start`
+- **`cb/vs_norm`**: vuelve a velocidad normal y se la pasa al mod DPB AI. Ejecutor: global. Forzar: /function dke:cb/vs_norm
+  - llamada por: `cb/vs_tick`
+  - llama: `cb/ai_spd`
+- **`cb/vs_pick`**: elige velocidad al azar y se la pasa al mod DPB AI (ai_spd). Ejecutor: global. Forzar: /function dke:cb/vs_pick
+  - llamada por: `cb/vs_pick`, `cb/vs_tick`
+  - llama: `cb/ai_spd`, `cb/vs_pick`
+- **`cb/vs_tick`**: multiplicador de velocidad del vuelo (mod DPB AI) ($vm, %): cada 15 s (300 ticks) se elige al azar mitad (50, 15 s), doble (200, 1 s), triple (300, 1 s) o cuadruple (400, 5 s), distinto del anterior; despues de doble/triple/cuadruple vuelve la velocidad normal (100) hasta completar los 15 s
+  - llamada por: `cb/sm`
+  - llama: `cb/vs_norm`, `cb/vs_pick`
+- **`cb/wave_mk`**: ejecutor: Chimera. Crea la onda en la posicion del objetivo; empieza cuando la linea de fangs (1,5 bloques/tick) llega
+  - llama: `cb/sqrt`
+- **`cb/wings_k`**: una pose del aleteo: ala izquierda rota $(s)/$(c) (cuaternion en Z) y la derecha $(n) = -s, altura $(y), en $(d) ticks. Ejecutor: global. Forzar: /function dke:cb/wings_k {s:0.4617,n:-0.4617,c:0.8870,y:1.2,d:9}
+  - llamada por: `cb/wings_tick`
+- **`cb/wings_mk`**: alas x3 (escala 40.2, separacion +-3.3) para Chimera escala 6. Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/boss_mk`
+- **`cb/wings_tick`**: alas (billboard: siempre miran al jugador) en la espalda de Chimera x3 y aleteo amplio segun capturas/alas.png: sube despacio casi vertical (+55, 9 ticks), baja de golpe (-70, 4 ticks) y se recoloca (-15); ciclo de 18 ticks; cada golpe hacia abajo empuja el cuerpo hacia arriba (impulso del mod DPB AI). Tambien mueve el modelo (mdl_tick). Ejecutor: global. Forzar: /function dke:force/chimera_blaze
+  - llamada por: `cb/tick`
+  - llama: `cb/ai`, `cb/mdl_tick`, `cb/wings_k`
+- **`cb/wv_ring`**
+  - llamada por: `cb/wv_tick`
+  - llama: `cb/wv_ring_m`
+- **`cb/wv_ring_m`**
+  - llamada por: `cb/wv_ring`
+- **`cb/wv_tick`**: ejecutor: marcador de onda de fangs. dke.cbw < 0: espera a que llegue la linea; despues 1 circulo de fangs por segundo, radio = segundos transcurridos (hasta 15)
+  - llamada por: `cb/tick`
+  - llama: `cb/wv_ring`
+
+## dke:cbf
+
+- **`cbf/b_go`**: lanza la vara gigante (1,4 bloques/tick, sigue girando) / ejecutor: item_display dke.cbf.or (mirando al objetivo) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/bshot`
+  - llama: `cbf/vfx`
+- **`cbf/b_hit`**: la vara gigante golpea a un jugador: el doble de dano (cbf/bhit) y estalla (efecto) / ejecutor: item_display dke.cbf.bp / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/bp_tick`
+  - llama: `cbf/bhit`, `cbf/vfx`
+- **`cbf/b_stick`**: la vara gigante se clava en el suelo 15 s (dke.cbf.st); si un jugador la toca explota / ejecutor: item_display dke.cbf.bp / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/bp_tick`
+  - llama: `cbf/vfx`
+- **`cbf/begin`**: lanza el ataque FIRE de Chimera (variante 0 de cb/at_pick): se entierra, viaja bajo tierra, sale 3 veces y termina orbitando con la vara gigante / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cb/at_pick`, `force/chimera_fire`
+  - llama: `cbf/start`
+- **`cbf/bhit`**: golpe del fireshot grande (vara gigante): el doble (40) + ceguera y veneno como el fireshot / ejecutor: jugador / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/b_hit`
+- **`cbf/bp_tick`**: vara gigante en vuelo: avanza, golpea a jugadores a 2,4 del pecho (cbf/b_hit), se clava al tocar suelo (cbf/b_stick); 90 ticks max / ejecutor: item_display dke.cbf.bp / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/b_hit`, `cbf/b_stick`, `cbf/spin`, `cbf/vfx`
+- **`cbf/bshot`**: fireshot grande: la vara gigante sale disparada hacia el punto bloqueado (o al jugador mas cercano) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p7`
+  - llama: `cbf/b_go`
+- **`cbf/clear`**: corta FIRE y borra todas sus entidades (pausa, fin o limpieza de Chimera) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cb/clear_ents`, `cb/pause_start`, `force/chimera_fire`
+- **`cbf/dig_fx`**: efecto de excavar en el suelo (humo oscuro + chispas + sonido) / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p2`
+  - llama: `cbf/vfx`
+- **`cbf/ent`**: tick de las entidades de FIRE (varas, fireshots, magma, vara gigante), aunque Chimera no ataque / ejecutor: global (cb/tick) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cb/tick`
+  - llama: `cbf/bp_tick`, `cbf/m_tick`, `cbf/or_tick`, `cbf/rd_tick`, `cbf/st_tick`, `cbf/um_tick`, `cbf/up_tick`
+- **`cbf/exit_boom`**: explosion de creeper cargado (vanilla) + efecto grande del mod / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/to_exit`
+  - llama: `cbf/vfx`
+- **`cbf/finish`**: fin de FIRE: quita la vara gigante, vuelve a volar libre (roam) y termina la rafaga (cb/at_wait -> at_end) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p7`
+  - llama: `cb/ai`
+- **`cbf/gnd`**: guarda en $gy (decimas) la altura del suelo del marcador dke.cbf.pt (debe estar en el suelo) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/pt_new`, `cbf/start`
+- **`cbf/go`**: Chimera va al punto dke.cbf.pt con altura suelo ($gy) + $off (decimas) a la velocidad storage dke:cbf p.s; el marcador baja/sube a esa altura para medir la llegada / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/rebury`, `cbf/start`, `cbf/to_emerge`, `cbf/to_exit`, `cbf/to_travel`
+  - llama: `cbf/go_m`
+- **`cbf/go_m`**: macro: manda a Chimera a un punto con el mod DPB AI (goto x y z vel) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/go`
+  - llama: `cb/ai`
+- **`cbf/hit`**: golpe de un fireshot vertical: mismo dano que el fireshot (cr/hit_ray fuego) / ejecutor: jugador / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/up_hit`
+  - llama: `cr/hit_ray`
+- **`cbf/lk_vfx`**: linea de aviso fina hacia el punto bloqueado (desde el pecho a medio cuerpo en $ph 5, desde la vara gigante en $ph 7) / ejecutor: global (cb/lk_tick) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cb/lk_tick`
+  - llama: `cbf/vfx`
+- **`cbf/lock`**: bloquea al jugador objetivo (marcador dke.cb.lk); $lkc 3 = linea de aviso con el mod (cbf/lk_vfx) en vez de particulas / ejecutor: Chimera / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p5`, `cbf/p7`
+  - llama: `cb/lk_set`
+- **`cbf/m_init`**: velocidad al azar del magma (centesimas/tick: horizontal -55..55, subida 70..110) y estela del mod / ejecutor: block_display dke.cbf.m / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/magma`
+  - llama: `cbf/vfx`
+- **`cbf/m_land`**: el magma cae: 1 bloque de fuego vanilla encima del bloque donde cae (si cabe) y chispas / ejecutor: block_display dke.cbf.m / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/m_tick`
+  - llama: `cbf/vfx`
+- **`cbf/m_tick`**: vuelo del magma (gravedad 6, tope -120); al tocar un bloque solido cae (cbf/m_land) / ejecutor: block_display dke.cbf.m / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/m_land`
+- **`cbf/magma`**: 8 bloques de magma salen dispersados alrededor (parabola, cbf/m_tick) / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/out_fx`
+  - llama: `cbf/m_init`
+- **`cbf/or_init`**: vara gigante nueva: estela, destello y sonido / ejecutor: item_display dke.cbf.or / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/or_new`
+  - llama: `cbf/vfx`
+- **`cbf/or_new`**: vara de blaze gigante (escala 6) delante de Chimera, girando sobre si misma, con estela del mod / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p7`, `cbf/to_orbit`
+  - llama: `cbf/or_init`
+- **`cbf/or_tick`**: la vara gigante sigue delante de Chimera (5 arriba, 9 delante) y gira / ejecutor: item_display dke.cbf.or / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/spin`
+- **`cbf/orb_m`**: macro: orbita lenta alrededor del centro de la isla (radio 32, 0.45 grados/tick) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/to_orbit`
+  - llama: `cb/ai`
+- **`cbf/out_fx`**: salida de la tierra: explosion visual, magma dispersado (dke:cbf/magma) y varas / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/to_shoot`
+  - llama: `cbf/magma`, `cbf/rods`, `cbf/vfx`
+- **`cbf/p1`**: baja hasta medio cuerpo bajo el suelo (llega o 5 s) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/to_bury`
+- **`cbf/p2`**: enterrandose: tierra y humo cada 20 ticks; t60 las varas se hunden; t80 viaja / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/dig_fx`, `cbf/to_travel`
+- **`cbf/p3`**: viaje bajo tierra: cada 7 ticks un fireshot vertical desde su rastro (aviso + disparo), polvo en el suelo cada 4; llega o 13 s / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/to_emerge`, `cbf/um_new`, `cbf/vfx`
+- **`cbf/p4`**: saliendo a medio cuerpo (llega o 2 s) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/to_shoot`
+- **`cbf/p5`**: medio cuerpo: carga 2 s y 4 fireshots cada 20 ticks (bloqueo de 18 ticks antes de cada uno, como el blaze de fuego de Crystal Raid); t125 vuelve a enterrarse o sale del todo tras la 3a vez / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/lock`, `cbf/rebury`, `cbf/shot`, `cbf/to_exit`, `cbf/vfx`
+- **`cbf/p6`**: subiendo; a los 35 ticks empieza a orbitar / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/to_orbit`
+- **`cbf/p7`**: orbita: 4 fireshots grandes (uno cada 2 s, bloqueo de 18 ticks antes), vara nueva 10 ticks despues de cada disparo; fin a los 200 ticks / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/tick`
+  - llama: `cbf/bshot`, `cbf/finish`, `cbf/lock`, `cbf/or_new`
+- **`cbf/pt_new`**: nuevo destino: punto al azar de la isla; si no hay, el suelo bajo Chimera / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/start`, `cbf/to_travel`
+  - llama: `cbf/gnd`, `cbf/pt_pick`
+- **`cbf/pt_ok`**: borra el marcador dke.cbf.pt si no es suelo valido (bloque #dke:fdr_bad o y < 30) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/pt_pick`, `cbf/start`
+- **`cbf/pt_pick`**: punto al azar de la isla (15-55 del centro, hasta 15 intentos; sin vacio ni pilares/pincho/portal/agua #dke:fdr_bad) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/pt_new`, `cbf/pt_pick`
+  - llama: `cbf/pt_ok`, `cbf/pt_pick`, `cbf/pt_try`
+- **`cbf/pt_try`**: macro de pt_pick: marcador dke.cbf.pt en el suelo a r bloques del centro con angulo a / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/pt_pick`
+- **`cbf/ray`**: paso del rayo (0,5 bloques, 200 pasos, sin particulas); golpe = esfera de 0,5 en el pecho -> cr/hit_ray / ejecutor: Chimera (posicion del rayo) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ray`, `cbf/shot_ray`
+  - llama: `cbf/ray`, `cr/hit_ray`
+- **`cbf/rd_tick`**: vara enterrada: sale del suelo (tick 2, 8 ticks); con 1000 se hunde (18 ticks) y desaparece; seguridad 45 s / ejecutor: item_display dke.cbf.rd / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+- **`cbf/rebury`**: se hunde del todo en 4 s (80 ticks) desde medio cuerpo / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p5`, `cbf/to_bury`
+  - llama: `cbf/go`
+- **`cbf/rod`**: macro de cbf/rods: una vara vertical enterrada a medias (escala 3) a r bloques con angulo a, giro y / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/rods`
+- **`cbf/rods`**: 10 varas de blaze (sprite 2D de 1 pixel) enterradas a medias en un anillo de 6-10 bloques; salen del suelo en 8 ticks (cbf/rd_tick) / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/out_fx`, `cbf/to_bury`
+  - llama: `cbf/rod`
+- **`cbf/shot`**: fireshot a medio cuerpo hacia el punto bloqueado (mismo dano que el de Crystal Raid: cr/hit_ray fuego) / ejecutor: Chimera / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p5`
+  - llama: `cbf/shot_ray`
+- **`cbf/shot_ray`**: rayo instantaneo de 100 bloques (atraviesa bloques) dibujado con el mod (rayo + destello) / ejecutor: Chimera (en el origen, mirando al objetivo) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/shot`
+  - llama: `cbf/ray`, `cbf/vfx`
+- **`cbf/spin`**: giro de la vara (60 grados cada 2 ticks, interpolado) segun su contador dke.cbf / ejecutor: item_display dke.cbf.or/bp / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/bp_tick`, `cbf/or_tick`
+- **`cbf/st_boom`**: un jugador toca la vara clavada: explosion de creeper (vanilla, sin romper bloques) + efecto / ejecutor: item_display dke.cbf.st / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/st_tick`
+  - llama: `cbf/vfx`
+- **`cbf/st_tick`**: vara clavada: brillo cada 20 ticks; un jugador a 2,5 la hace explotar (creeper); a los 300 ticks (15 s) se apaga / ejecutor: item_display dke.cbf.st / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/st_boom`, `cbf/vfx`
+- **`cbf/start`**: empieza FIRE: rafaga ocupada (dke.cba 1, cbv 20 = cb/bu no hace nada), glow de fuego; baja al suelo de debajo (o a un punto de la isla) hasta medio cuerpo / ejecutor: Chimera / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/begin`
+  - llama: `cbf/gnd`, `cbf/go`, `cbf/pt_new`, `cbf/pt_ok`
+- **`cbf/tick`**: fases de FIRE ($ph: 1 baja, 2 se entierra 4 s, 3 viaja bajo tierra, 4 sale a medio cuerpo, 5 dispara x4, 6 sale del todo, 7 orbita con la vara gigante) / ejecutor: global (cb/sm) / forzar: /function dke:force/chimera_fire
+  - llamada por: `cb/sm`
+  - llama: `cbf/p1`, `cbf/p2`, `cbf/p3`, `cbf/p4`, `cbf/p5`, `cbf/p6`, `cbf/p7`
+- **`cbf/to_bury`**: medio cuerpo en el suelo: salen las varas de blaze enterradas y empieza a hundirse (4 s) / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p1`
+  - llama: `cbf/rebury`, `cbf/rods`
+- **`cbf/to_emerge`**: llega al punto: sube a medio cuerpo / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p3`
+  - llama: `cbf/go`
+- **`cbf/to_exit`**: 3a salida: sale de la tierra del todo con una explosion de creeper cargado donde salio (no rompe bloques: mobGriefing apagado con el dragon) y sube 22 bloques / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p5`
+  - llama: `cbf/exit_boom`, `cbf/go`
+- **`cbf/to_orbit`**: orbita lenta alrededor del centro de la isla (radio 32, a 22 bloques del suelo de salida) y aparece la vara gigante / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p6`
+  - llama: `cbf/or_new`, `cbf/orb_m`
+- **`cbf/to_shoot`**: sale a medio cuerpo: lanza bloques de magma alrededor, salen las varas y carga los 4 fireshots / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p4`
+  - llama: `cbf/out_fx`
+- **`cbf/to_travel`**: enterrado: elige un punto al azar de la isla y viaja bajo tierra hacia el / ejecutor: global / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p2`
+  - llama: `cbf/go`, `cbf/pt_new`
+- **`cbf/um_new`**: aviso de fireshot vertical en el rastro: marcador dke.cbf.um en el suelo (anillo naranja; dispara a los 8 ticks) / ejecutor: posicion del suelo / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/p3`
+  - llama: `cbf/vfx`
+- **`cbf/um_tick`**: aviso del fireshot vertical: a los 8 ticks sale el disparo hacia arriba (dke.cbf.up) / ejecutor: marcador dke.cbf.um / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/up_new`
+- **`cbf/up_hit`**: el fireshot vertical golpea: dano y destello / ejecutor: item_display dke.cbf.up / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/up_tick`
+  - llama: `cbf/hit`, `cbf/vfx`
+- **`cbf/up_new`**: fireshot vertical: bola de fuego con estela y orbe de luz (mod), sube 1,5 bloques/tick / ejecutor: marcador dke.cbf.um / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/um_tick`
+  - llama: `cbf/vfx`
+- **`cbf/up_tick`**: fireshot vertical: sube; golpea a un jugador a 1,3 bloques del pecho; desaparece a los 26 ticks / ejecutor: item_display dke.cbf.up / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/ent`
+  - llama: `cbf/up_hit`
+- **`cbf/vfx`**: macro: comando /dpbvfx del mod DPB AI (efectos sin particulas) con el contexto actual (posicion y giro) / ejecutor: cualquiera / forzar: /function dke:force/chimera_fire
+  - llamada por: `cbf/b_go`, `cbf/b_hit`, `cbf/b_stick`, `cbf/bp_tick`, `cbf/dig_fx`, `cbf/exit_boom`, `cbf/lk_vfx`, `cbf/m_init`, `cbf/m_land`, `cbf/or_init`, `cbf/out_fx`, `cbf/p3`, `cbf/p5`, `cbf/shot_ray`, `cbf/st_boom`, `cbf/st_tick`, `cbf/um_new`, `cbf/up_hit`, `cbf/up_new`
+
+## dke:compat
+
+- **`compat/bar_hide`**: oculta la barra de fase (rosa + sin nombre = transparente)
+  - llamada por: `compat/bar_init`, `compat/bar_keep`, `compat/phase_clean_soft`, `compat/phase_dragon`, `compat/phase_tick`, `compat/seq_start`
+- **`compat/bar_init`**: crea las barras y deja el modo de barras en automatico si no estaba puesto ($barm). Ejecutor: global (load). Forzar: /reload
+  - llamada por: load
+  - llama: `compat/bar_hide`, `compat/bar_keep`, `compat/raid_bar_hide`
+- **`compat/bar_keep`**: barras propias (dke:phase, dke:raid) visibles solo si toca. $barm dke.compat: 0 = automatico (por defecto: ocultas hasta que empieza la pelea al disparar al shulker), 1 = siempre visibles, 2 = siempre ocultas. $bars = estado actual (1 visibles). Ejecutor: global, cada tick desde compat/phase_tick. Forzar: /function dke:bars/toggle (o bars/on, bars/off, bars/auto)
+  - llamada por: `compat/bar_init`, `compat/phase_tick`
+  - llama: `compat/bar_hide`, `compat/bar_reveal`, `compat/raid_bar_hide`
+- **`compat/bar_reveal`**: v116: las barras pasan de ocultas a visibles: nombre, color y estilo al instante. Ejecutor: global (compat/bar_keep)
+  - llamada por: `compat/bar_keep`
+  - llama: `compat/bar_show`, `compat/phase_name`
+- **`compat/bar_show`**: ejecutor: dragon. Color/estilo de la barra segun la fase (cada segundo)
+  - llamada por: `compat/bar_reveal`, `compat/phase_bar`
+- **`compat/beacon_aura`**: DPB mod 1.0.2g: todos los beacons llevan la estela de fuego morado del mod (firetrail) / DPB mod 1.0.2h: y en vez del modelo de beacon un pilar de luz de 500 bloques (/dpbvfx pillar, chispas de corte delante) / ejecutor: servidor (compat/phase_tick, cada tick) / forzar: automatico
+  - llamada por: `compat/phase_tick`
+  - llama: `tick_entities/hazards/thunder/lightning_damage`
+  - ganchos: `dpbvfx firetrail`, `dpbvfx pillar`
+- **`compat/cloud_cap`**: Limita la vida de toda nube (aliento de dragon) a 7 s (140 ticks); se procesa una sola vez por nube
+  - llamada por: tick
+- **`compat/cpd_hold`**: dragon de Chaos Prison durante su muerte vanilla: visible, mudo, quieto y subiendo 0,1 bloques por tick (como la muerte vanilla) / ejecutor: el dragon (compat/seq_dragon_hold) / forzar: /dpb skip chaos
+  - llamada por: `compat/seq_dragon_hold`
+  - ganchos: `dpbhook dset`
+- **`compat/death_tick`**: espera de la muerte vanilla del dragon de Chaos Prison (200 ticks, compat/egg_drop + vfx.client.CpDeath; sin particulas vanilla propias); al acabar el dragon se oculta y nace el huevo / ejecutor: marcador dke.eggw / forzar: /dpb skip chaos
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/egg_birth`
+  - ganchos: `dpbhook cpdeath`
+- **`compat/dragon_bounds`**: DragonPhase leida con dpbhook dget (sin NBT) / ejecutor: dragon / forzar: pelea normal
+  - llamada por: `compat/phase_pin`
+  - ganchos: `dpbhook dget`
+- **`compat/egg_birth`**: Como el marcador dke.eggw, al acabar la animacion de muerte (v308): el huevo NACE (crece desde casi cero con luz y particulas) y empieza a caer despacio mientras suena glow_soul (5,8 s)
+  - llamada por: `compat/death_tick`
+  - ganchos: `dpbvfx orb`
+- **`compat/egg_drop`**: Como el dragon, en su posicion (v308). Genera un bloque de bedrock en el suelo bajo el (heightmap) y empieza la ANIMACION DE MUERTE (sin huevo, particulas hacia arriba, 100 ticks: compat/death_tick). Al acabar, el marcador dke.eggw hace aparecer el huevo (compat/egg_birth)
+  - llamada por: `compat/seq_start`
+  - ganchos: `dpbhook cpdeath`
+- **`compat/egg_grow`**: Como el marcador dke.eggm: el huevo crece hasta su tamano real en 40 ticks (2 s)
+  - llamada por: `compat/egg_tick`
+- **`compat/egg_land`**: v308: el huevo llega a la bedrock: suena broken_soul (cristal rompiendose: algo se ha liberado) y empieza el dialogo
+  - llamada por: `compat/egg_tick`
+  - llama: `compat/seq_land`
+  - ganchos: `dpbvfx orb`, `dpbvfx shake`
+- **`compat/egg_tick`**: Como el marcador dke.eggm (centro del huevo). v308: cae 0,0925 bloques/tick (~117 ticks = lo que dura glow_soul) con el huevo creciendo (primer 2 s) y particulas envolventes; rayos de luz (end_rod) que giran. Al tocar la bedrock coloca el huevo.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/egg_grow`, `compat/egg_land`
+  - ganchos: `dpbvfx orb`
+- **`compat/ender_peace_check`**
+  - llamada por: `compat/ender_peace_dragon`
+- **`compat/ender_peace_dragon`**: Se ejecuta como cada dragon: los endermen enfadados con ESTE dragon pierden la ira (AngerTime 1 -> vanilla les quita el objetivo).
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/ender_peace_check`
+- **`compat/final_broken_play`**: v309: acaba la animacion de muerte del Ender Dragon: suena final_broken_soul a todos los jugadores de la guarida
+  - llamada por: ender_dragon_death
+- **`compat/final_roar_start`**: THE FINAL ROAR: al perder Prime el dragon no muere: le sale la luz, vuela al centro, ruge (temblor, rayos, empujon) y queda suspendido en un pilar de luz lanzando la espiral de pilares hasta el golpe cuerpo a cuerpo final (todo en el mod: dpb.ai.dragon.FinalRoar) / ejecutor: dragon / forzar: /dpb skip prime y quitarle la vida, o /execute as @e[type=ender_dragon] run dpbhook roar
+  - llamada por: `compat/phase_next`
+  - llama: `music/stop_all`
+  - ganchos: `dpbhook roar`
+- **`compat/hold_begin`**
+  - llamada por: `compat/hold_tick`
+  - llama: `compat/intro_mobs`
+  - ganchos: `dpbhook dset`
+- **`compat/hold_release`**: El drop de HATE: el dragon aparece en el centro con su titulo (phase1_start), rayos sobre el warden y el wither de la intro, y empieza la pelea
+  - llamada por: `compat/hold_tick`
+  - llama: `compat/intro_bolts`
+  - programa: `compat/intro_mobs_die`
+  - ganchos: `dpbhook dset`
+- **`compat/hold_tick`**: v70: dragon de la fase 1 recien aparecido. Invisible, callado, invulnerable y fijo en el centro (phase_pin) hasta que suena el drop de HATE.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/hold_begin`, `compat/hold_release`
+- **`compat/intro_bolts`**: Empieza la fase 1: rayo SOLO sobre el warden y el wither de la intro (v53: ya no caen rayos sobre las torres, las destruian)
+  - llamada por: `compat/hold_release`, `compat/intro_step`
+- **`compat/intro_mobs`**: Un warden (+8 en X) y un wither (-8 en X, +2 de altura) cerca del centro, mirando al centro. Sin IA (no atacan), invulnerables y en silencio; sus rugidos los pone intro_roar.
+  - llamada por: `compat/hold_begin`, `compat/intro_step`
+- **`compat/intro_mobs_die`**: Tras el rayo (tick 206) mueren al instante
+  - llamada por: `compat/hold_release`, `compat/intro_step`
+- **`compat/intro_roar`**: Rugidos justo antes de empezar la fase 1: warden (rugido de cuando te encuentra) y wither (rugido normal)
+  - llamada por: `compat/intro_step`
+- **`compat/intro_step`**: Ejecutor: dragon de la fase 1 durante la intro. Cae 62 bloques (0,3/tick) desde encima del punto de fijacion hasta quedar inmovil en el.
+  - llamada por: `compat/intro_tick`
+  - llama: `compat/intro_bolts`, `compat/intro_mobs`, `compat/intro_mobs_die`, `compat/intro_roar`
+- **`compat/intro_tick`**: v51: intro del dragon de la fase 1 (dura lo que la pista HATE intro: 206 ticks). dke.intro: 0..205 cayendo, 206 rayos, 210 fin (el ciclo de ataques de f1/run espera a que llegue a 210)
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/intro_step`
+- **`compat/is_phase9`**: devuelve 1 si el ejecutor (dragon) esta en DragonPhase 9 = muriendo (sustituye a nbt={DragonPhase:9}) / ejecutor: dragon / forzar: /execute as @n[type=ender_dragon] if function dke:compat/is_phase9
+  - llamada por: `music/final_run`
+  - ganchos: `dpbhook dget`
+- **`compat/is_silent`**: devuelve 1 si el ejecutor esta en silencio (sustituye a nbt={Silent:1b}, que serializa la entidad entera) / ejecutor: la entidad / forzar: /execute as @n[type=ender_dragon] if function dke:compat/is_silent
+  - llamada por: `p2/tick`
+  - ganchos: `dpbhook dget`
+- **`compat/mob_team`**: Dragon, endermen, sirvientes DKE y fantasmas del lair en el mismo equipo: los mobs no lo eligen como objetivo ni se vuelven contra el dragon.
+  - llamada por: `compat/phase_tick`
+- **`compat/music2_begin`**: v70: la musica de Prime siempre arranca al empezar su pelea (si quedara un ciclo de Chimera colgado, se limpia)
+  - llamada por: `compat/music_tick`, `compat/seq_end`
+  - llama: `music/final_begin`
+- **`compat/music_anim_begin`**: Detectada la animacion de aparicion (cristales con rayo, sin dragon). El valor de $intro_at es el tick de la animacion en que se lanza la intro (354 = 29 s de animacion - 11,3 s). Ajustable: /scoreboard players set $intro_at dke.compat <ticks>
+  - llamada por: `compat/music_tick`
+- **`compat/music_off`**
+  - llamada por: `p2/skip_do`
+  - llama: `music/stop_all`
+- **`compat/music_reset`**: Nueva pelea / carga: se para todo lo de la pelea (el ambiente welcome se gestiona solo; Ultimate v162)
+  - llamada por: `compat/music_tick`, load
+  - llama: `p1s/reset`
+- **`compat/music_tick`**: arranque retrasado de la musica de Prime tras saltar el dialogo ($m2d, lo pone compat/seq_end). Ejecutor: global, cada tick. Forzar: golpear al mob central durante el dialogo
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/music2_begin`, `compat/music_anim_begin`, `compat/music_reset`, `music/ambient_tick`, `music/final_fade_tick`, `music/final_run`, `music/inter_play`, `music/rejoin`
+- **`compat/neon_bolt`**: rayo de neon morado del mod (dpbvfx bolt: emisivo, con ramas y destello en el suelo) en vez del rayo vanilla, con su trueno / ejecutor: marcador en el suelo (seq_bolt, sp_drop) / forzar: execute positioned ~ ~ ~ run function dke:compat/neon_bolt
+  - llamada por: `compat/seq_bolt`, `compat/sp_drop`, `vrt/fire_v_bc`
+  - ganchos: `dpbvfx bolt`
+- **`compat/perch_lift`**
+  - llamada por: `compat/phase_pin`
+- **`compat/perch_lower`**: Quita el barrier del aterrizaje elevado (al morir el dragon).
+  - llamada por: ender_dragon_death
+- **`compat/perch_raise`**: v13: ya NO se usa bloque invisible (bloqueaba los ataques). Solo limpia barriers de versiones anteriores en la columna (0,0).
+  - llamada por: Java DragonTick
+- **`compat/phase1_start`**: v57: empieza de verdad la fase 1 (suena la 2a pista, "fase1"). Ejecutor: dragon de fase 1. Una vez por pelea ($p1t).
+  - llamada por: `compat/phase_tick`, `p1s/chaos_begin`
+  - llama: `compat/phase_intro`, `compat/seq_regen`
+- **`compat/phase_advance`**: Fases 1..4 del dragon. Si el dragon (que siempre lleva un totem en la mano) ya no lo tiene y esta en fase 1-3, pasa a la siguiente.
+  - llamada por: `pz/g_advance`
+  - llama: `compat/phase_next`, `compat/phase_return_start`, `compat/seq_start`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`compat/phase_apply`**
+  - llamada por: `compat/phase_init`, `compat/phase_next`, `compat/seq_release`, `p1s/begin`, `p1s/chaos_begin`, `p1s/fix`
+  - llama: `compat/phase_clean`, `compat/phase_clean_soft`, `compat/phase_name`, `p2/sq_reset`
+- **`compat/phase_bar`**: Como el dragon, cada tick: valor de la barra de color.
+  - llamada por: `compat/phase_dragon`
+  - llama: `compat/bar_show`, `compat/phase_name`
+  - ganchos: `dpbhook dget`
+- **`compat/phase_clean`**: limpieza completa (saltos a Prime / Final Roar): lo de phase_clean_soft + toda la musica de fases anteriores y su estado
+  - llamada por: `compat/phase_apply`, `force/monologue`, `p2/skip_do`
+  - llama: `compat/phase_clean_soft`, `music/ambient_off`, `music/stop_all`
+- **`compat/phase_clean_soft`**: al cambiar de fase (o saltarla) se limpian restos de la seccion anterior: barras, efectos, entidades y musicas ajenas. No inicia nada. (No toca el estado de la musica de la fase propia.)
+  - llamada por: `compat/phase_apply`, `compat/phase_clean`
+  - llama: `compat/bar_hide`, `compat/raid_bar_hide`, `music/rm_stop`, `p2/chg_clr`
+- **`compat/phase_dragon`**: Durante la secuencia del huevo (dke.seq=1) solo se oculta la barra; todo lo demas lo gobierna seq_tick
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/bar_hide`, `compat/phase_bar`, `compat/shield_check`
+- **`compat/phase_free`**: sin particulas: la rotura la dibuja el mod (dpbvfx fx prison) / ejecutor: dragon / forzar: function dke:force/free_dragon
+  - llamada por: `compat/phase_pin`, `force/free_dragon`
+  - llama: `p1s/free`
+  - ganchos: `dpbhook dset`, `dpbvfx fog`
+- **`compat/phase_init`**: Una vez por dragon real (cuando DKE y TRU.E ya lo inicializaron): arranca la coreografia en Fase 1.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/phase_apply`, `p1s/begin`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_intro`**: Entrada epica de cada fase: titulo morado cada vez mas amenazante + sonidos. Se ejecuta como el dragon.
+  - llamada por: `compat/phase1_start`, `compat/phase_next`, `compat/seq_release`
+- **`compat/phase_name`**: en Set of Fools (fase 0) el nombre va con la fuente invisible dke:blank (antes texto vacio, y la barra vanilla podia mostrar "Ender Dragon"). Ejecutor: dragon. Forzar: automatico cada segundo
+  - llamada por: `compat/bar_reveal`, `compat/phase_apply`, `compat/phase_bar`, `compat/seq_release`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_next`**: Fase 2 eliminada (v28): 1 -> 3 directamente (ids internos 1 / 3 / 4)
+  - llamada por: `compat/phase_advance`, `force/roar_go`
+  - llama: `compat/final_roar_start`, `compat/phase_apply`, `compat/phase_intro`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_pin`**: nombre invisible en Set of Fools y antes de empezar. Ejecutor: global (despues de TRU.E). Forzar: automatico cada tick
+  - llamada por: `pz/g_pin`
+  - llama: `compat/dragon_bounds`, `compat/perch_lift`, `compat/phase_free`, `compat/phase_return`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_return`**: Como el dragon (tag dke.ret), cada tick despues de TRU.E: vuela hacia el marcador del centro a 1,5 bloques/tick; al llegar (o tras 20 s) empieza la secuencia del huevo
+  - llamada por: `compat/phase_pin`
+  - llama: `compat/phase_return_done`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_return_done`**
+  - llamada por: `compat/phase_return`, `compat/phase_return_start`
+  - llama: `compat/seq_start`
+- **`compat/phase_return_start`**: v308: Chaos Prison a 60 HP o menos (antes 40): se TELETRANSPORTA al instante al centro de la isla (mismo punto elevado de la fase 1) y empieza la secuencia; invulnerable
+  - llamada por: `compat/phase_advance`
+  - llama: `compat/phase_return_done`
+  - ganchos: `dpbhook dset`
+- **`compat/phase_tick`**: los efectos que quedan de los ataques llevan "if score $run dke.gate matches 1" (modo reposo de dke:gate/tick: 1 vez por segundo tras 60 s sin pelea). Ejecutor: servidor. Forzar: /function dke:gate/on
+  - llamada por: `gate/tick`
+  - llama: `bq/tick`, `compat/bar_hide`, `compat/bar_keep`, `compat/beacon_aura`, `compat/death_tick`, `compat/egg_tick`, `compat/ender_peace_dragon`, `compat/hold_tick`, `compat/intro_tick`, `compat/mob_team`, `compat/music_tick`, `compat/phase1_start`, `compat/phase_dragon`, `compat/phase_init`, `compat/pillars`, `compat/seq_tick`, `compat/sp_mv`, `compat/talk_tick`, `edh/tick`, `f1/ar_tick`, `f1/fw_tick`, `f1/sk_guard`, `f1/sk_hit`, `fbl/b_tick`, `fbl/m_tick`, `fbl/pl`, `fbl/z_tick`, `fdk/m_tick`, `fdk/rb_tick`, `fdk/tick`, `fdr/mc_tick`, `fdr/vol_tick`, `fx/storm_tick`, `music/p1m_tick`, `osl/tick`, `p1s/cpx_tick`, `p1s/cube_tick`, `p1s/gw_tick`, `p1s/pk_tick`, `p1s/tick`, `p2/chg_ft`, `p2/chg_mv`, `p2/chg_q`, `p2/chg_w`, `p2/fd_rs`, `p2/tick`, `pz/hold`, `ring/tick`, `sb/tick`, `sd/ch_tick`, `sd/fb_tick`, `sd/fi_tick`, `sd/gw_tick`, `sd/q_tick`, `sd/x_tick`, `test/tick`, `tri/cover_tick`, `vfx/lng`
+- **`compat/pillar_fire`**: Como el cristal, en su posicion: dispara un ojo de ender (teledirigido por DKE) al jugador mas cercano a 90 bloques; si no hay jugador no dispara.
+  - llamada por: `compat/pillars`
+  - llama: `crystals/launcher/fire`
+- **`compat/pillars`**: Como el dragon real, cada segundo: los cristales (pilares) disparan ojos de ender (proyectil de DKE) al jugador.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/pillar_fire`
+- **`compat/raid_bar_hide`**: oculta la barra de la raid
+  - llamada por: `cb/end`, `compat/bar_init`, `compat/bar_keep`, `compat/phase_clean_soft`, `raid/start`, `raid/stop`, `raid/victory`
+- **`compat/roar_lost`**: DPB mod 1.0.2g: DERROTA en The Final Roar (nadie mato al dragon en 1 minuto; lo llama el mod tras la mega explosion, el dragon ya no esta): sin botin ni musica de victoria, se para todo, se quitan cristales y marcadores y la isla vuelve a quedar lista para las perlas (si/pl_chk) / ejecutor: servidor (mod FinalRoar) / forzar: function dke:compat/roar_lost
+  - llamada por: Java FinalRoar
+  - llama: `bq/end`, `ender_dragon_death/kill_crystal`, `force/end_reset`, `music/stop_all`, `p1s/reset`
+  - programa: `isl/green`
+  - ganchos: `dpbvfx fog`
+- **`compat/seq_abort`**: El dragon desaparecio durante la secuencia: limpiar todo
+  - llamada por: `compat/seq_tick`
+  - llama: `compat/seq_cleanup`
+  - ganchos: `dpbhook cpdeath`, `dpbvfx orb`
+- **`compat/seq_all_skip`**: salto de TODA la intro de Prime (dos clics, CineSkip estados 3 y 4: muerte vanilla, caida del huevo, monologo e invocacion): corta la muerte y el huevo, y $qt pasa a 1975 para que el siguiente tick haga la onda y el final (compat/sp_drop + sp_wave + seq_end: dragon libre en Prime) / ejecutor: global (vfx.CineSkip) / forzar: function dke:compat/seq_all_skip
+  - llamada por: Java CineSkip, SkipTo
+  - ganchos: `dpbhook cpdeath`, `dpbvfx cinestop`, `dpbvfx orb`
+- **`compat/seq_bolt`**: rayo en un punto aleatorio de la isla (hasta 48 bloques del centro), nunca a menos de 8 bloques de un jugador
+  - llamada por: `compat/seq_run`
+  - llama: `compat/neon_bolt`
+- **`compat/seq_cleanup`**
+  - llamada por: `compat/seq_abort`, `compat/seq_end`
+  - ganchos: `dpbvfx orb`
+- **`compat/seq_clear_mobs`**
+  - llamada por: `compat/seq_land`
+- **`compat/seq_crystal_boom`**
+  - llamada por: `compat/seq_start`
+- **`compat/seq_dragon_hold`**: Como el dragon real, cada tick durante la secuencia: quieto. Oculto (bajo la isla) hasta que aparece en el dialogo; luego en el centro elevado (como la fase 1).
+  - llamada por: `compat/seq_release`, `compat/seq_start`, `compat/seq_tick`
+  - llama: `compat/cpd_hold`
+  - ganchos: `dpbhook dset`
+- **`compat/seq_end`**: si el dialogo se SALTA (golpe al mob central antes de qt=1976) se para TODA la musica (intermission/intro a medias) y la de Prime arranca 6 ticks despues (compat/music_tick), no en el mismo tick que los stopsound. Ejecutor: global (seq_run/seq_tick). Forzar: golpear al mob central durante el dialogo
+  - llamada por: `compat/seq_run`, `compat/seq_tick`, `p2/skip_do`
+  - llama: `compat/music2_begin`, `compat/seq_cleanup`, `compat/seq_regen`, `compat/seq_release`, `music/stop_all`
+  - ganchos: `dpbhook island`, `dpbvfx fog`, `dpbvfx skyclear`
+- **`compat/seq_land`**: El huevo toco la bedrock (marcador dke.seqpos en el huevo): mata endermen/zombies/mutantes del lair (sin chat) y empieza el dialogo.
+  - llamada por: `compat/egg_land`
+  - llama: `compat/seq_clear_mobs`
+- **`compat/seq_regen`**: Fase 2: todos los cristales se regeneran a la vez
+  - llamada por: `compat/phase1_start`, `compat/seq_end`
+  - llama: `compat/seq_regen_one`
+- **`compat/seq_regen_one`**: sin tipos de cristal del DKE (set_type borrado) / ejecutor: el de siempre / forzar: regeneracion de torres
+  - llamada por: `compat/seq_regen`
+- **`compat/seq_release`**
+  - llamada por: `compat/seq_end`
+  - llama: `compat/phase_apply`, `compat/phase_intro`, `compat/phase_name`, `compat/seq_dragon_hold`, `nv_cut`
+  - ganchos: `dpbhook dset`, `dpbvfx shake`
+- **`compat/seq_run`**: v188: Darkness (el del warden) durante el dialogo: UNA sola aplicacion larga (78 s = 1560 ticks) en qt=1, sin renovarla cada segundo (renovarla reiniciaba el pulso y palpitaba muy rapido); asi el pulso es el nativo y lento. El efecto agota su duracion justo al empezar la pista intro (qt~1549) y se desvanece solo con el fundido nativo de ~1 s (no de golpe).
+  - llamada por: `compat/seq_tick`
+  - llama: `compat/seq_bolt`, `compat/seq_end`, `compat/sp_drop`, `compat/sp_emit`, `compat/sp_wave`
+  - ganchos: `dpbvfx shake`
+- **`compat/seq_start`**: Como el dragon (fase 1 derrotada, ya sin totem), en su posicion. "Muerte" de la fase 1: SIN xp y SIN portal (el dragon no muere de verdad: se oculta).
+  - llamada por: `compat/phase_advance`, `compat/phase_return_done`, `force/monologue`
+  - llama: `compat/bar_hide`, `compat/egg_drop`, `compat/seq_crystal_boom`, `compat/seq_dragon_hold`, `cr/reset`, `music/seq_begin`, `p1s/reset`
+  - ganchos: `dpbhook dset`
+- **`compat/seq_tick`**: Global, cada tick (desde phase_tick). Secuencia del huevo / dialogo de fin de fase 1.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/seq_abort`, `compat/seq_dragon_hold`, `compat/seq_end`, `compat/seq_run`
+- **`compat/shield_check`**: Fase 1 (cada 5 ticks): cuando se destruyen TODOS los cristales, se quita la invulnerabilidad. No vuelve aunque se regeneren.
+  - llamada por: `compat/phase_dragon`
+  - llama: `compat/shield_off`
+- **`compat/shield_off`**
+  - llamada por: `compat/shield_check`, `true_ending:boss/phase_end_crystals_destroyed_init`
+  - ganchos: `dpbhook dset`
+- **`compat/sp_arrive`**
+  - llamada por: `compat/sp_mv`
+  - llama: `compat/sp_pil`
+- **`compat/sp_beam`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/sp_new`
+- **`compat/sp_col`**: elige color al azar: blanco, rosa, magenta, purpura oscuro, negro
+  - llamada por: `compat/sp_new`, `compat/sp_pil`
+- **`compat/sp_drop`**: el drop: el pilar y los ojos se funden (flash) y aparece el dragon con una lluvia de rayos; ya no caen mas
+  - llamada por: `compat/seq_run`
+  - llama: `compat/neon_bolt`
+  - ganchos: `dpbvfx lines`, `dpbvfx orb`
+- **`compat/sp_el_0`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_1`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_10`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_11`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_12`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_13`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_14`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_15`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_16`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_17`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_18`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_19`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_2`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_3`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_4`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_5`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_6`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_7`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_8`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_el_9`**
+  - llamada por: `compat/sp_eye_tick`
+  - llama: `compat/yaw_add`
+- **`compat/sp_emit`**: Ultimate v56 (sobre v34): INVOCACION. qt 1549: salen 10 beacons simetricos (anillo cada 36 grados) y son los primeros en llegar; desde 1719 (1,5 s antes que en v34) llega el chorro cada vez mas rapido. Antes: qt 1549..1975. Beacons que vienen desde fuera de la isla hacia dentro y se acumulan en un pilar central; torbellino de particulas; ojos de ender (ultimos 5 s); pulsos de vision nocturna.
+  - llamada por: `compat/seq_run`
+  - llama: `compat/sp_eye_spawn`, `compat/sp_eye_tick`, `compat/sp_init`, `compat/sp_nv`, `compat/sp_ring`, `compat/sp_step`, `compat/sp_vortex`
+- **`compat/sp_eye_spawn`**
+  - llamada por: `compat/sp_emit`
+  - ganchos: `dpbhook endeyes`, `dpbvfx orb`
+- **`compat/sp_eye_tick`**: ejecutor: pivote. Ultimos 5 s (qt 1876..1975): 12 ojos giran alrededor del pilar, cada vez mas rapido y mas cerca, hasta fundirse
+  - llamada por: `compat/sp_emit`
+  - llama: `compat/sp_el_0`, `compat/sp_el_1`, `compat/sp_el_10`, `compat/sp_el_11`, `compat/sp_el_12`, `compat/sp_el_13`, `compat/sp_el_14`, `compat/sp_el_15`, `compat/sp_el_16`, `compat/sp_el_17`, `compat/sp_el_18`, `compat/sp_el_19`, `compat/sp_el_2`, `compat/sp_el_3`, `compat/sp_el_4`, `compat/sp_el_5`, `compat/sp_el_6`, `compat/sp_el_7`, `compat/sp_el_8`, `compat/sp_el_9`, `compat/sp_eyes`
+- **`compat/sp_eyes`**
+  - llamada por: `compat/sp_eye_tick`
+- **`compat/sp_go`**: los pilares de la invocacion de Prime llegan en espiral (35 grados de desvio) pero el desvio baja al acercarse (15 grados a menos de 16 bloques, recto a menos de 7): antes a toda velocidad se pasaban del centro y daban vueltas sin llegar / ejecutor: pilar dke.sp.bm / forzar: automatico (compat/sp_mv)
+  - llamada por: `compat/sp_mv`
+- **`compat/sp_init`**
+  - llamada por: `compat/sp_emit`
+- **`compat/sp_lv_0`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_1`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_10`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_11`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_12`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_13`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_14`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_15`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_16`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_17`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_18`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_19`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_2`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_20`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_21`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_22`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_23`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_3`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_4`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_5`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_6`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_7`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_8`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_lv_9`**
+  - llamada por: `compat/sp_step`
+  - llama: `compat/yaw_add`
+- **`compat/sp_mv`**: ejecutor: beacon. Avanza hacia el centro describiendo una espiral horaria (rumbo = hacia el centro girado 35 grados); al llegar se funde en el pilar
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/sp_arrive`, `compat/sp_go`
+  - ganchos: `dpbhook pillarhit`, `dpbvfx pillar`
+- **`compat/sp_new`**: ejecutor: emisor en la posicion de salida (fuera de la isla). Crea un beacon de color al azar con la velocidad #v0
+  - llamada por: `compat/sp_beam`, `compat/sp_ring`
+  - llama: `compat/sp_col`, `compat/sp_sum`
+- **`compat/sp_nv`**: pulsos de vision nocturna y latido cada vez mas seguidos y largos justo antes del drop (qt 1976)
+  - llamada por: `compat/sp_emit`
+- **`compat/sp_pil`**: cada 2 llegadas se anade un beacon fijo al pilar central (max 60); el pilar se ensancha con la acumulacion
+  - llamada por: `compat/sp_arrive`
+  - llama: `compat/sp_col`, `compat/sp_sump`
+- **`compat/sp_ring`**: ejecutor: emisor en el centro (qt 1549). 10 beacons a 100 bloques, uno cada 36 grados, todos a la misma velocidad (0,42 b/tick) y con la misma espiral: llegan a la vez y de forma simetrica, justo antes de que empiece a llegar el chorro
+  - llamada por: `compat/sp_emit`
+  - llama: `compat/sp_new`
+- **`compat/sp_step`**: ejecutor: emisor. 24 niveles (qt 1719..1975, v56: 1,5 s antes): cadencia, velocidad inicial y giro del emisor crecen exponencialmente
+  - llamada por: `compat/sp_emit`
+  - llama: `compat/sp_beam`, `compat/sp_lv_0`, `compat/sp_lv_1`, `compat/sp_lv_10`, `compat/sp_lv_11`, `compat/sp_lv_12`, `compat/sp_lv_13`, `compat/sp_lv_14`, `compat/sp_lv_15`, `compat/sp_lv_16`, `compat/sp_lv_17`, `compat/sp_lv_18`, `compat/sp_lv_19`, `compat/sp_lv_2`, `compat/sp_lv_20`, `compat/sp_lv_21`, `compat/sp_lv_22`, `compat/sp_lv_23`, `compat/sp_lv_3`, `compat/sp_lv_4`, `compat/sp_lv_5`, `compat/sp_lv_6`, `compat/sp_lv_7`, `compat/sp_lv_8`, `compat/sp_lv_9`
+- **`compat/sp_sum`**
+  - llamada por: `compat/sp_new`
+- **`compat/sp_sump`**
+  - llamada por: `compat/sp_pil`
+- **`compat/sp_vortex`**: ejecutor: pivote. Capas de torbellino (estilo del golpe de gracia de TRU.E): brazos de dust de varios colores + enchant/portal/aliento/alma convergiendo, a varias alturas
+  - llamada por: `compat/sp_emit`
+  - llama: `compat/sp_vx`, `compat/yaw_add`
+- **`compat/sp_vx`**: macro: vr = radio de los brazos (tenths->bloques). Ejecutor: pivote giratorio en el centro
+  - llamada por: `compat/sp_vortex`
+- **`compat/sp_wave`**: INVOCACION DE PRIME: al aparecer el dragon (qt 1976, sp_drop) onda expansiva gigante desde la fuente, como la
+  - llamada por: `compat/seq_run`
+  - ganchos: `dpbvfx divewave`, `dpbvfx flash`, `dpbvfx shake`
+- **`compat/talk_say`**: Frase siguiente en orden ($tn 1..11; despues ya no se llama) + rugido grave suave
+  - llamada por: `compat/talk_tick`
+- **`compat/talk_tick`**: Fase 2 (dke.phase=3, fuera del dialogo): una frase en orden cada 60 s (1200 ticks; la primera a los 60 s de empezar la fase). $tk -1 = sin armar.
+  - llamada por: `compat/phase_tick`
+  - llama: `compat/talk_say`
+- **`compat/yaw_add`**: Sustituto de /rotate (1.21.2+) para display entities montadas (hats). Macro: d = grados*100
+  - llamada por: `compat/sp_el_0`, `compat/sp_el_1`, `compat/sp_el_10`, `compat/sp_el_11`, `compat/sp_el_12`, `compat/sp_el_13`, `compat/sp_el_14`, `compat/sp_el_15`, `compat/sp_el_16`, `compat/sp_el_17`, `compat/sp_el_18`, `compat/sp_el_19`, `compat/sp_el_2`, `compat/sp_el_3`, `compat/sp_el_4`, `compat/sp_el_5`, `compat/sp_el_6`, `compat/sp_el_7`, `compat/sp_el_8`, `compat/sp_el_9`, `compat/sp_lv_0`, `compat/sp_lv_1`, `compat/sp_lv_10`, `compat/sp_lv_11`, `compat/sp_lv_12`, `compat/sp_lv_13`, `compat/sp_lv_14`, `compat/sp_lv_15`, `compat/sp_lv_16`, `compat/sp_lv_17`, `compat/sp_lv_18`, `compat/sp_lv_19`, `compat/sp_lv_2`, `compat/sp_lv_20`, `compat/sp_lv_21`, `compat/sp_lv_22`, `compat/sp_lv_23`, `compat/sp_lv_3`, `compat/sp_lv_4`, `compat/sp_lv_5`, `compat/sp_lv_6`, `compat/sp_lv_7`, `compat/sp_lv_8`, `compat/sp_lv_9`, `compat/sp_vortex`, `crystals/fiery`
+
+## dke:cpn
+
+- **`cpn/a20`**: SHULKERS | Chaos Prison (fase 1) | id a20: 6 balas de shulker teledirigidas en anillo / ejecutor: dragon / forzar: /dpb attack cp/a20
+  - llamada por: `f1/atk_tick`
+  - llama: `cpn/sb_ring`, `f1/atk_end`
+- **`cpn/a21`**: ARROW STORM | Chaos Prison (fase 1) | id a21: 20 flechas Poder 5 al jugador mas cercano, una por tick / ejecutor: dragon / forzar: /dpb attack cp/a21
+  - llamada por: `f1/atk_tick`
+  - llama: `cpn/ar_one`, `f1/atk_end`
+- **`cpn/a22`**: GROUND SWORDS | Chaos Prison (fase 1) | id a22: 20 veces se marca el suelo bajo cada jugador y 1 s despues sale una espada / ejecutor: dragon / forzar: /dpb attack cp/a22
+  - llamada por: `f1/atk_tick`
+  - llama: `cpn/sw_tick`, `cpn/sw_wave`, `f1/atk_end`
+- **`cpn/a23`**: SWEEP LASER | Chaos Prison (fase 1) | id a23: laser grueso que barre 140 grados pasando por el jugador (CpLasers dlaser) / ejecutor: dragon / forzar: /dpb attack cp/a23
+  - llamada por: `f1/atk_tick`
+  - llama: `cpn/lz_charge`, `cpn/lz_end`, `cpn/lz_fire`, `cpn/lz_start`, `cpn/lz_tick`
+- **`cpn/a25`**: BABY JOCKEY | Chaos Prison (fase 1) | id a25: zombie bebe con creeper cargado que explota a los 10 s / ejecutor: dragon / forzar: /dpb attack cp/a25
+  - llamada por: `f1/atk_tick`
+  - llama: `cpn/jk_boom`, `cpn/jk_spawn`, `f1/atk_end`
+- **`cpn/a26`**: SLAM | Chaos Prison (fase 1) | id a26: 3 ondas que salen del suelo bajo la jaula; se esquivan saltando (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a26
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a27`**: METEORS | Chaos Prison (fase 1) | id a27: 16 meteoritos con marca en el suelo, la mitad sobre jugadores (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a27
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a28`**: END RODS | Chaos Prison (fase 1) | id a28: 3 anillos de varas del End que brotan del suelo hacia fuera (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a28
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a29`**: SERVANTS | Chaos Prison (fase 1) | id a29: 3 sirvientes de un tipo al azar junto a cada jugador (max 3) (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a29
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a30`**: BOUNCE | Chaos Prison (fase 1) | id a30: 3 pulsos; quien esta en el suelo sale despedido hacia arriba (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a30
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a31`**: SONIC BOOM | Chaos Prison (fase 1) | id a31: 3 rayos sonicos a jugadores en el suelo (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a31
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a32`**: IGLOO | Chaos Prison (fase 1) | id a32: cupula de hielo sobre hasta 3 jugadores; al romperse congela a quien siga dentro (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a32
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a33`**: SPELL | Chaos Prison (fase 1) | id a33: al azar: colmillos que se cierran, levitacion o 3 vex por jugador (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a33
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a34`**: LASER | Chaos Prison (fase 1) | id a34: 2 haces opuestos que barren el suelo dando una vuelta entera (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a34
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a35`**: FIREBALLS | Chaos Prison (fase 1) | id a35: 10 bolas de fuego que estallan al chocar (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a35
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a36`**: THUNDER | Chaos Prison (fase 1) | id a36: 3 tandas de rayos con marca previa (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a36
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a37`**: MISSILES | Chaos Prison (fase 1) | id a37: 6 cohetes que suben y caen sobre marcas en el suelo (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a37
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a38`**: AMETHYSTS | Chaos Prison (fase 1) | id a38: 3 rafagas de amatistas que persiguen un poco a los jugadores (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a38
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/a39`**: LASERS + WAVE | Chaos Prison (fase 1) | id a39: un laser por jugador (max 5) que lo persigue y al final una onda desde la jaula (Java PrisonAttacks) / ejecutor: dragon / forzar: /dpb attack cp/a39
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbhook cpx`
+- **`cpn/ar_aim`**: a21 MACRO ($(y), $(p) = desvio): apunta a los ojos del objetivo con el desvio / ejecutor: dragon / forzar: /function dke:force/cp/a21
+  - llamada por: `cpn/ar_one`
+  - llama: `cpn/ar_shot`
+- **`cpn/ar_one`**: menos dispersion (2,5 y 1,2 grados) / ejecutor: dragon / forzar: /dpb attack cp/a21
+  - llamada por: `cpn/a21`
+  - llama: `cpn/ar_aim`
+- **`cpn/ar_shot`**: flecha del dragon como las de las torres (dpbhook tower shot: atraviesa la jaula y apunta compensando la gravedad) / ejecutor: dragon, mirando al blanco / forzar: /dpb attack cp/a21
+  - llamada por: `cpn/ar_aim`
+  - ganchos: `dpbhook tower`
+- **`cpn/clean`**: borra las piezas de los ataques a20-a25 (marcadores, espadas, huevo, creepers, zombie); las balas de shulker y las flechas ya lanzadas siguen / ejecutor: cualquiera (f1/atk_end) / forzar: /function dke:cpn/clean
+  - llamada por: `f1/atk_end`
+- **`cpn/jk_boom`**: Ultimate v209 (dano por jugador con execute as, antes no cargaba): a25: explosion falsa del creeper cargado (30 a <=3, 18 a <=5.5, 8 a <=8 bloques) y se borran creeper y zombie / ejecutor: creeper dke.cpnjc / forzar: /function dke:force/cp/a25
+  - llamada por: `cpn/a25`
+- **`cpn/jk_spawn`**: a25: zombie bebe (dke.cpnjz) + creeper cargado encendido (dke.cpnjc; Fuse 230 y ExplosionRadius 0: la explosion de verdad nunca rompe nada) en el suelo hacia el jugador / ejecutor: dragon / forzar: /function dke:force/cp/a25
+  - llamada por: `cpn/a25`
+- **`cpn/lz_beam`**: laser nuevo del dragon (a23, lines dlaser, vfx.client.CpLasers): rojo grueso y animado con charcos de lava morada donde choca; dano como f1/lc_beam / ejecutor: marcador dke.cpnlr, en la boca y con el giro del laser / forzar: /dpb attack cp/a23
+  - llamada por: `cpn/lz_tick`
+  - llama: `cpn/lz_ray`
+  - ganchos: `dpbvfx lines`
+- **`cpn/lz_charge`**: a23: carga: solo sonidos, la energia la dibuja el mod desde lz_start / ejecutor: dragon / forzar: /function dke:force/cp/a23
+  - llamada por: `cpn/a23`
+- **`cpn/lz_end`**: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `cpn/a23`
+  - llama: `f1/atk_end`
+  - ganchos: `dpbvfx flash`
+- **`cpn/lz_fire`**: a23: fija la inclinacion hacia los pies del jugador (entre 15 y 70 grados) y empieza 70 grados a un lado / ejecutor: dragon / forzar: /function dke:force/cp/a23
+  - llamada por: `cpn/a23`
+- **`cpn/lz_hit`**: dano en el choque del laser 11 sin fuego ni aliento (el rastro de lava morada lo dibuja el mod) / ejecutor: marcador dke.cpnlr, sobre el choque / forzar: /dpb attack cp/a23
+  - llamada por: `cpn/lz_stop`
+  - llama: `ds/hit_e`, `true_ending:other/shatter_ender_pearl`
+- **`cpn/lz_ray`**: rayo de a23 (copia de f1/lc_ray que para en cpn/lz_stop) / ejecutor: marcador dke.cpnlr, avanzando / forzar: /dpb attack cp/a23
+  - llamada por: `cpn/lz_beam`, `cpn/lz_ray`
+  - llama: `cpn/lz_ray`, `cpn/lz_stop`, `ds/hit_e`
+- **`cpn/lz_start`**: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `cpn/a23`
+  - ganchos: `dpbvfx fx`
+- **`cpn/lz_stop`**: choque del rayo de a23 / ejecutor: marcador dke.cpnlr, en el bloque del choque / forzar: /dpb attack cp/a23
+  - llamada por: `cpn/lz_ray`
+  - llama: `cpn/lz_hit`
+- **`cpn/lz_tick`**: el laser va por cpn/lz_beam (laser 16 + charcos de lava morada; DPB mod 1.0.52) / ejecutor: dragon / forzar: /dpb attack cp/a23
+  - llamada por: `cpn/a23`
+  - llama: `cpn/lz_beam`, `f1/lc_rot`
+- **`cpn/sb_one`**: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `cpn/sb_ring`
+  - ganchos: `dpbvfx zone`
+- **`cpn/sb_ring`**: a20: anillo de 6 balas (cada 60 grados, a 9 bloques para no tocar al dragon) / ejecutor: dragon / forzar: /function dke:force/cp/a20
+  - llamada por: `cpn/a20`
+  - llama: `cpn/sb_one`
+- **`cpn/sw_tick`**: a22: aviso 1 s (1-19), sale la espada (20) y golpea (20-24), se hunde (36) y se borra (43) / ejecutor: marcador dke.cpnsw / forzar: /function dke:force/cp/a22
+  - llamada por: `cpn/a22`
+  - llama: `cpn/sw_up`, `f1/cph`
+- **`cpn/sw_up`**: a22: crea la espada bajo tierra (punta hacia arriba, sube en sw_tick 21) con polvo de end stone y sonido / ejecutor: marcador dke.cpnsw / forzar: /function dke:force/cp/a22
+  - llamada por: `cpn/sw_tick`
+- **`cpn/sw_wave`**: a22: marca el suelo bajo cada jugador (marcador dke.cpnsw) / ejecutor: dragon / forzar: /function dke:force/cp/a22
+  - llamada por: `cpn/a22`
+
+## dke:cr
+
+- **`cr/bg_apply`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador objetivo (posicion de contexto = breeze). $bgv = 1 si hay linea de vision
+  - llamada por: `cr/bg_mark`
+  - llama: `cr/bg_fire`, `cr/bg_reset`
+- **`cr/bg_cyc`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: breeze. Fase del ciclo = (crw-60) % 200; marca cada 10 ticks en 0..99
+  - llamada por: `cr/bg_tick`
+  - llama: `cr/bg_mark`
+- **`cr/bg_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bg_tick`
+- **`cr/bg_f1`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bg_fire`
+  - programa: `cr/bg_f2`
+- **`cr/bg_f2`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bg_f1`
+  - programa: `cr/bg_f3`
+- **`cr/bg_f3`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bg_f2`
+  - programa: `cr/bg_f4`
+- **`cr/bg_f4`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bg_f3`
+- **`cr/bg_final`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: breeze, fin del tiempo: dispara solo si el jugador objetivo tiene >= 5 cargas
+  - llamada por: `cr/bg_tick`
+  - llama: `cr/bg_fire`
+- **`cr/bg_fire`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] laser con rayo del mod hasta el pecho (beamto), destello y chispas; ejecutor: jugador objetivo / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/bg_apply`, `cr/bg_final`
+  - llama: `cr/body`, `dv/c`
+  - programa: `cr/bg_f1`
+- **`cr/bg_mark`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] linea blanca fina del mod (beamto) si no hay bloque en medio; ejecutor: breeze guardian / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/bg_cyc`
+  - llama: `cr/bg_apply`, `cr/bg_ray`, `cr/body`, `dv/c`
+- **`cr/bg_ray`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] sin particulas (la linea la dibuja cr/bg_mark con el mod); ejecutor: breeze guardian / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/bg_mark`, `cr/bg_ray`
+  - llama: `cr/bg_ray`
+- **`cr/bg_reset`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador objetivo escondido tras un bloque: la carga acumulada se pierde
+  - llamada por: `cr/bg_apply`
+- **`cr/bg_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v43 BREEZE GUARDIAN (breeze, crv 5, glow blanco, sonidos de guardian): 600 ticks (30 s). 0-59 invulnerable (3 s). Desde 60: ciclos de 200 ticks; en cada uno marca al jugador objetivo cada 10 ticks durante 100 ticks (linea de particulas blancas, +1 carga = +2 hp). Sin linea de vision (bloque en medio) la carga vuelve a 0. A 10 cargas (20 hp) dispara el laser y la carga se reinicia; descanso de 100 ticks. A los 600 ticks, si el jugador tiene >= 5 cargas dispara con el dano acumulado; si no, desaparece sin disparar.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/bg_cyc`, `cr/bg_end`, `cr/bg_final`, `cr/boom`, `cr/sh_hit`, `cr/sh_new`, `cr/sh_track`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/bl_boom`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion del mod; ejecutor: blaze BLAST / forzar: Crystal Raid o Chimera
+  - llamada por: `cb/hb_tick`, `cb/mc_boom`, `cb/mn_boom`, `cr/bl_tick`
+  - llama: `dv/c`
+- **`cr/bl_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/bl_tick`, `cr/sn_tick`
+- **`cr/bl_shot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fogonazo mas grande (1.6 -> 2.6), a juego con el cometa doble (cr/pj_init) / ejecutor: blaze / forzar: /function dke:force/crystal_raid_mob_v {v:3}
+  - llamada por: `cr/bl_tick`, `fs/sh_tick`
+  - llama: `cr/pj_init`, `dv/c`
+- **`cr/bl_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] carga de la explosion con destellos y chispas del mod cada 4 ticks; ejecutor: blaze BLAST / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/bl_boom`, `cr/bl_end`, `cr/bl_shot`, `cr/sh_hit`, `cr/sh_new`, `cr/sh_track`, `dv/c`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/blind_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador cegado por el shulker. La ceguera se da 1 s (minimo de /effect) y se quita a los 10 ticks
+  - llamada por: `p2/tick`
+- **`cr/body`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador, en su posicion. Crea el marcador dke.cr.t en el centro de su cuerpo segun la pose (de pie +0.9, agachado +0.75, nadando/gateando +0.3, durmiendo +0.1). La altura se deduce de su hitbox (cajas de 1 bloque de alto a 0.4 / 1.2 / 1.6 de los pies).
+  - llamada por: `cb/body`, `cb/lk_set`, `cr/bg_fire`, `cr/bg_mark`, `cr/fg_line`, `cr/ib_aim`, `cr/ib_spawn`, `cr/sh_track`, `cr/shoot`, `cr/sp_shot`, `fs/sh_track`
+- **`cr/boom`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion del mod; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/bg_tick`, `cr/fg_tick`, `cr/sn_tick`, `cr/sp_tick`, `cr/st0`
+  - llama: `dv/c`
+- **`cr/bp_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: proyectil, en su posicion (rincon de la caja). Marca muerto y llama al impacto del jugador mas cercano de la caja
+  - llamada por: `cr/bp_sub`
+  - llama: `cr/bt_hit`, `cr/sn_hit`
+- **`cr/bp_sub`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] sin humo de particulas (la estela la dibuja el mod); ejecutor: proyectil / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/bp_tick`
+  - llama: `cr/bp_hit`
+- **`cr/bp_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] pulso cian del mod en los fragmentos sonic; ejecutor: proyectil / forzar: Crystal Raid o Chimera
+  - llamada por: `p2/tick`
+  - llama: `cr/bp_sub`, `dv/c`
+- **`cr/bt_boom`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion de BLAST sin creeper: efecto del mod (/dpbvfx blastwave: destello, 3 ondas, bolitas, humo negro, chispas, llamitas solo visuales) + dano por franjas parecido al creeper normal (radio 6, 40 en el centro) / ejecutor: jugador con 100 de carga / forzar: /function dke:force/crystal_raid_mob_v {v:3} y recibir 5 impactos
+  - llamada por: `cr/bt_hit`
+  - llama: `cr/bt_wave`
+- **`cr/bt_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] chispas y destello del mod; ejecutor: jugador / forzar: Crystal Raid o Chimera
+  - llamada por: `cb/bn_hit`, `cr/bp_hit`
+  - llama: `cr/bt_boom`, `dv/c`
+- **`cr/bt_wave`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion de BLAST en el punto: efecto del mod + sonido + dano por franjas (sin romper bloques) / ejecutor: jugador (posicion = centro de la explosion) / forzar: /function dke:force/crystal_raid_mob_v {v:3} y recibir 5 impactos
+  - llamada por: `cr/bt_boom`
+  - llama: `dv/c`
+- **`cr/ct_b`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ct_tick`
+- **`cr/ct_dead`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ct_tick`
+- **`cr/ct_s`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ct_tick`
+- **`cr/ct_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v368: temporizadores de carga (blast) / impactos (sonic) de los jugadores, HUD y reinicio por muerte
+  - llamada por: `p2/tick`
+  - llama: `cr/ct_b`, `cr/ct_dead`, `cr/ct_s`
+- **`cr/end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] limpia las amatistas del dragon en vuelo
+  - llamada por: `cr/reset`
+- **`cr/far_place`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v57 ejecutor: jugador alcanzado. Coloca el mob nuevo (tag dke.cr.nsh) detras de la torre mas lejana del jugador, a ras de suelo (como el life steal)
+  - llamada por: `cr/hit_raid`
+  - llama: `cr/fp_tp`, `cr/ls_mk`
+- **`cr/fg_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/fg_tick`
+- **`cr/fg_head`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: cabeza de la linea de fangs (marker dke.cr.fh), en su posicion. v61: 50 % mas rapida (1,5 bloques/tick = 2 sub-pasos de 0,75). Pegada al suelo; llega hasta el jugador (cualquiera en su columna) y sigue 13 bloques mas
+  - llamada por: `p2/tick`
+  - llama: `cr/fg_hs`
+- **`cr/fg_hs`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] humo y chispas grises del mod cada 3 bloques de la linea; ejecutor: cabeza de la linea de colmillos / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/fg_head`
+  - llama: `dv/c`
+- **`cr/fg_line`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: blaze. Lanza una linea de invoker_fangs hacia el jugador objetivo (dke.crp = pid): una cabeza (marker dke.cr.fh) orientada una sola vez
+  - llamada por: `cb/s_fang`, `cr/fg_tick`
+  - llama: `cr/body`
+- **`cr/fg_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v43 BLAZE FANG (blaze, crv 6, sonido de blaze por defecto, glow gris oscuro): 0-59 invulnerable (3 s). Rafaga de 7 lineas de illagerinvasion:invoker_fangs hacia el jugador, una por segundo (ticks 60..180); recarga de 4 s con sonidos de blaze (181-259, invulnerable); segunda rafaga de 7 lineas (260..380). Termina en 500.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/boom`, `cr/fg_end`, `cr/fg_line`, `cr/sh_hit`, `cr/sh_new`, `cr/sh_track`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/fire`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] Ejecutor: dragon, en su posicion. Una amatista hacia un jugador al azar; siguiente en 2 s
+  - llamada por: `cr/ptick`
+  - llama: `cr/idnew`, `cr/shoot`
+- **`cr/fp_tp`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: en un marcador de torre (y=64). Igual que ls_place pero para el mob con tag dke.cr.fpn
+  - llamada por: `cr/far_place`
+- **`cr/hit_raid`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador alcanzado por una amatista del dragon (la primera). Crea el shulker, borra las demas amatistas del dragon y termina el ataque del dragon.
+  - llamada por: `cr/s_sub`, `force/crystal_raid_mob`, `force/crystal_raid_mob_v`
+  - llama: `cb/hb_start`, `cr/far_place`, `cr/idnew`, `cr/ls_spawn`, `cr/pick`
+- **`cr/hit_ray`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fuego: ademas del impacto 3D, sprite 2D pixelado fire_impact (estrella de 8 puntas, modo dir: fijo de cara al blaze) / ejecutor: jugador / forzar: /function dke:force/crystal_raid_mob_v {v:0}
+  - llamada por: `cbf/hit`, `cbf/ray`, `cr/ib_hit`, `cr/ray_end`
+  - llama: `dv/c`
+- **`cr/hit_sh`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador alcanzado por una amatista del shulker (nunca crea otro shulker). 10 de dano como golpe de jugador.
+  - llamada por: `cr/s_tick`
+- **`cr/ib_aim`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] alcance maximo 70 bloques (140 pasos) / ejecutor: esfera de hielo detenida / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/ib_ball`
+  - llama: `cr/body`, `cr/ib_len`
+- **`cr/ib_ball`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] esfera de hielo = orbe azul con nucleo blanco cada 2 ticks (continuo) + chispas cada 4; ejecutor: proyectil de hielo detenido / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/ib_tick`
+  - llama: `cr/ib_aim`, `cr/ib_hit`, `cr/ib_refire`, `dv/c`
+- **`cr/ib_go`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] nieve (snowto) a lo largo del rayo / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cb/ib_spawn_lk`, `cr/ib_refire`, `cr/ib_spawn`
+  - llama: `cr/ib_step`, `dv/c`
+- **`cr/ib_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] nieve (snowto) a lo largo del rayo / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/ib_ball`, `cr/ib_step`
+  - llama: `cr/hit_ray`, `dv/c`
+- **`cr/ib_len`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] cuenta pasos de 0,5 hasta quedar a <= 0,6 del marcador del jugador (max 250)
+  - llamada por: `cb/ib_spawn_lk`, `cr/ib_aim`, `cr/ib_len`, `cr/ib_spawn`
+  - llama: `cr/ib_len`
+- **`cr/ib_refire`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 1 s despues: dispara al instante en la direccion bloqueada (menos preciso que el primer disparo: apunta 0,8 s y espera 0,2 s con la direccion fija)
+  - llamada por: `cr/ib_ball`
+  - llama: `cr/ib_go`
+- **`cr/ib_snow`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] nevada suave debajo del ice breeze: cada segundo renueva el emisor del mod (snowfall, 30 ticks) / ejecutor: ice breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/sh_tick`
+  - llama: `dv/c`
+- **`cr/ib_spawn`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] alcance maximo 70 bloques (140 pasos) / ejecutor: vara del ice breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cb/s_ice`, `cr/ice_shot`
+  - llama: `cr/body`, `cr/ib_go`, `cr/ib_len`
+- **`cr/ib_step`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] un paso de 0,5 del disparo de hielo (sin efectos: el rayo entero lo dibuja cr/ib_go) / ejecutor: proyectil de hielo (marcador) / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/ib_go`, `cr/ib_step`
+  - llama: `cr/ib_hit`, `cr/ib_step`, `cr/ib_stop`
+- **`cr/ib_stop`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] nieve (snowto) en el rayo del rebote / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/ib_step`
+  - llama: `dv/c`
+- **`cr/ib_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: proyectil de hielo (marcador) ya detenido en el aire, en su posicion, global cada tick (cr/ib_ball). Los disparos son instantaneos (cr/ib_go): tramo 1 hasta el jugador + 10 bloques, se detiene 1 s en una esfera de particulas y vuelve a dispararse hacia el jugador (tramo 2) y desaparece
+  - llamada por: `p2/tick`
+  - llama: `cr/ib_ball`
+- **`cr/ice_bullet`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
+  - llamada por: `cr/st7`
+  - llama: `cr/ray`, `dv/c`
+- **`cr/ice_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/st7`
+  - ganchos: `dpbhook dset`
+- **`cr/ice_shot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] destello del mod; ejecutor: breeze de hielo / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/st1`
+  - llama: `cr/ib_spawn`, `dv/c`
+  - ganchos: `dpbhook dset`
+- **`cr/idnew`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cb/tgt`, `cr/fire`, `cr/hit_raid`, `stw/start`
+- **`cr/imm`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v58 ejecutor: mob de Crystal Raid. Inmune a cualquier dano que no venga de un jugador (ataques del dragon, torres, explosiones...): si la vida baja sin marca de jugador (dke.crph), se restaura
+  - llamada por: `cr/sh_tick`
+  - ganchos: `dpbhook dget`
+- **`cr/ls_acc`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ls_tick`
+  - llama: `cr/ls_launch`, `cr/ls_tovul`
+  - ganchos: `dpbhook dset`
+- **`cr/ls_arr`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ls_p`
+  - llama: `cr/ls_get`, `dv/c`
+- **`cr/ls_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/ls_heal`, `cr/ls_tick`
+- **`cr/ls_far`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador mas cercano al blaze, en su posicion
+  - llamada por: `cr/ls_move`
+  - llama: `cr/ls_mk`, `cr/ls_place`
+- **`cr/ls_get`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] destello rojo del mod; ejecutor: blaze LIFE STEAL / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/ls_arr`
+  - llama: `dv/c`
+- **`cr/ls_heal`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] no lo mataron: manda lo acumulado al dragon y suena la xp (nivel)
+  - llamada por: `cr/ls_vul`
+  - llama: `cr/ls_end`, `cr/ls_heal_d`, `cr/ls_move`
+- **`cr/ls_heal_d`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion y anillo rojos del mod; ejecutor: dragon curado / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/ls_heal`
+  - llama: `dv/c`
+  - ganchos: `dpbhook dget`
+- **`cr/ls_init`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] inicio de ronda (primera o tras moverse): reinicia contadores y vuelve invulnerable
+  - llamada por: `cr/ls_tick`
+  - ganchos: `dpbhook dset`
+- **`cr/ls_launch`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] cada robo hace 1 de dano (player_attack) al jugador / ejecutor: blaze LIFE STEAL / forzar: /function dke:force/crystal_raid_mob_v {v:7}
+  - llamada por: `cr/ls_acc`
+  - llama: `cr/ls_pm`, `dv/c`
+- **`cr/ls_mk`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] crea 10 marcadores en las cimas de las torres (y=64 fijo: solo importa la distancia horizontal al ordenar)
+  - llamada por: `cr/far_place`, `cr/ls_far`, `cr/ls_spawn`
+- **`cr/ls_move`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] tras los primeros 100 hp: va a la torre mas lejana del jugador mas cercano al blaze
+  - llamada por: `cr/ls_heal`
+  - llama: `cr/ls_far`
+- **`cr/ls_p`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] solo el contorno del corazon (16 px, linea de 1 pixel cerrada) en rojo brillante aditivo + pixeles sueltos, estela que encoge / ejecutor: marcador viajero / forzar: /function dke:force/crystal_raid_mob_v {v:7}
+  - llamada por: `p2/tick`
+  - llama: `cr/ls_arr`, `cr/ls_wave`
+- **`cr/ls_place`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: en un marcador de torre (y=64). Coloca al blaze DETRAS de la torre (7 bloques mas lejos del centro de la isla) a ras de suelo, en su base. Si ahi no hay suelo (vacio), lo deja sobre la cima de la torre
+  - llamada por: `cr/ls_far`, `cr/ls_spawn`
+- **`cr/ls_pm`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v58: cada 2 particulas que salen, el jugador oye a la bruja bebiendo
+  - llamada por: `cr/ls_launch`
+- **`cr/ls_spawn`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v47 LIFE STEAL. Ejecutor: jugador alcanzado, en su posicion. El blaze nace detras de la torre mas lejana del jugador, en su base (v48)
+  - llamada por: `cr/hit_raid`
+  - llama: `cr/ls_mk`, `cr/ls_place`
+- **`cr/ls_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v47 LIFE STEAL (blaze, crv 7, glow rojo). 2 rondas. crs 0 inicio | 1 acumulando (invulnerable; cada 20 ticks sale una particula de redstone del jugador al blaze, +10 hp al llegar; 10 = 100 hp) | 2 vulnerable 200 ticks (1 golpe lo mata) y al acabar cura 100 hp al dragon (acumulado en dke.lsh). dke.crn = rondas hechas
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/ls_acc`, `cr/ls_end`, `cr/ls_init`, `cr/ls_vul`
+- **`cr/ls_tovul`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 100 hp acumulados: 10 s vulnerable
+  - llamada por: `cr/ls_acc`
+  - ganchos: `dpbhook dset`
+- **`cr/ls_vul`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] pulso rojo del mod cada 4 ticks; ejecutor: blaze LIFE STEAL / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/ls_tick`
+  - llama: `cr/ls_heal`, `cr/sh_die`, `dv/c`
+  - ganchos: `dpbhook dget`
+- **`cr/ls_wave`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] dibuja el corazon (y sus chispas) desplazado en vertical segun la fase (dke.lst % 8): onda que sube y baja de 0,6 bloques / ejecutor: marcador viajero dke.ls.p / forzar: /function dke:force/crystal_raid_mob_v {v:7}
+  - llamada por: `cr/ls_p`
+  - llama: `dv/c`
+- **`cr/mb_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] el blaze no fue derrotado en 50 s: se va y sus minas se quedan 30 s (600 ticks)
+  - llamada por: `cr/mb_tick`
+- **`cr/mb_init`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/mb_tick`
+  - ganchos: `dpbhook dset`
+- **`cr/mb_mine`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: blaze. v63: pone una mina en el suelo bajo CADA jugador de la isla (antes solo el objetivo)
+  - llamada por: `cr/mb_tick`
+  - llama: `cr/mb_place`
+- **`cr/mb_place`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador, en su posicion
+  - llamada por: `cr/mb_mine`
+- **`cr/mb_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v51 MINES BLAZE (blaze, crv 10, glow rosado, sonidos de piston). 0-79 invulnerable; una mina bajo el jugador cada 3 s (crw 80,140..1040 = 17 minas, 50 s); a los 1080 desaparece y las minas se quedan 30 s mas.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/mb_end`, `cr/mb_init`, `cr/mb_mine`, `cr/sh_hit`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/mkshard`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] en la posicion de origen; $kind dke.cr = 0 (dragon) / 1 (shulker); marcador dke.cr.t ya creado. La amatista mira al objetivo y vuela recta (sin teledireccion).
+  - llamada por: `cr/shoot`
+  - ganchos: `dpbvfx trail`
+- **`cr/mn_arm`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] anillo rojo del mod al armarse; ejecutor: mina / forzar: Crystal Raid o Chimera
+  - llamada por: `cb/mn_tick`, `cr/mn_tick`
+  - llama: `dv/c`
+- **`cr/mn_boom`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion del mod; ejecutor: mina / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/mn_trig`
+  - llama: `cr/mn_fire_c`, `dv/c`
+- **`cr/mn_fire`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fuego morado (magic_fire de Illager Invasion) en 5x5 alrededor de la mina, sobre el suelo (solo donde hay aire y bloque debajo)
+  - llamada por: `cb/mc_boom`, `cb/mn_boom`
+- **`cr/mn_fire_c`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fuego morado de la explosion de mina en CIRCULO (radio 3) en vez del cuadrado 5x5. Ejecutor: mina dke.cr.mn (cr/mn_boom). Forzar: tocar una mina de Mines Blaze o de /function dke:force/furious_blast
+  - llamada por: `cr/mn_boom`
+- **`cr/mn_gone`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] humo del mod; ejecutor: mina / forzar: Crystal Raid o Chimera
+  - llamada por: `cb/mn_tick`, `cr/mn_tick`
+  - llama: `dv/c`
+- **`cr/mn_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: mina (global, cada tick). Se arma a los 40 ticks (2 s); si el jugador la toca explotan todas las minas existentes. Si es huerfana (el blaze acabo) caduca a los 30 s sin explotar
+  - llamada por: `p2/tick`
+  - llama: `cr/mn_arm`, `cr/mn_gone`, `cr/mn_trig`
+- **`cr/mn_trig`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explotan TODAS las minas existentes
+  - llamada por: `cr/mn_tick`
+  - llama: `cr/mn_boom`
+- **`cr/nb_boom`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion de creeper cargado (vanilla, encendido, fuse 0) en el breeze y aparece la magic charge de Illager Invasion encima
+  - llamada por: `cr/nb_tick`
+- **`cr/nb_cyc`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] aura morada del mod (destello cada 4 ticks + humo); ejecutor: breeze NECRO / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/nb_tick`
+  - llama: `cr/nb_wither`, `dv/c`
+- **`cr/nb_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion morada del mod; ejecutor: breeze NECRO / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/nb_tick`
+  - llama: `dv/c`
+- **`cr/nb_init`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/nb_tick`
+  - ganchos: `dpbhook dset`
+- **`cr/nb_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v49 NECROBREEZE (breeze, crv 8, glow morado). 0-79 (4 s): cargando, invulnerable, siseo de creeper. 80: explosion de creeper cargado + aparece la magic charge grande encima. Desde ahi es vulnerable (2 golpes, al morir se va la carga). Esqueleto wither cada 7 s (crw 220,360,500,640,780 = 35 s tras la carga); a los 782 el breeze muere.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/nb_boom`, `cr/nb_cyc`, `cr/nb_end`, `cr/nb_init`, `cr/sh_hit`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/nb_wither`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion morada del mod; ejecutor: breeze NECRO / forzar: Crystal Raid o Chimera
+  - llamada por: `cb/skel_n`, `cr/nb_cyc`
+  - llama: `dv/c`
+- **`cr/pick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v59 baraja: cada variante sale una vez hasta que han salido las 10; entonces se reinicia. Escribe $cvr
+  - llamada por: `cr/hit_raid`, `cr/pick`
+  - llama: `cr/pick`, `cr/pick_reset`
+- **`cr/pick_reset`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] reinicia la baraja de variantes
+  - llamada por: `cr/pick`, load
+- **`cr/pj_init`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] SONIC: proyectil del mod (bola cian pixelada + linea blanca + ondas sculk) / ejecutor: el que dispara / forzar: /function dke:force/crystal_raid_mob_v {v:4}
+  - llamada por: `cr/bl_shot`, `cr/sn_mk`
+  - llama: `cr/sn_dev`, `dv/c`
+- **`cr/pl_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v58: un jugador (melee o proyectil) dano a un mob de Crystal Raid. Marca al mas cercano durante 3 ticks: solo esos danos cuentan. Ejecutor: jugador
+  - llamada por: `logro dke:cr_hurt`
+- **`cr/ptick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] CRYSTAL RAID del dragon, ahora PASIVO (v260, como omnitrident). Llamado cada tick desde p2/tick. 1 amatista cada 2 s ($crcd, ticks) hacia un jugador al azar. No dispara mientras exista un shulker morado (su ataque dura hasta que acabe o lo destruyan). Si lo destruye el jugador: 10 s de cooldown (cr/sh_die); si acaba solo: vuelve al ritmo normal (cr/st6). Interruptor: $p2cr dke.compat
+  - llamada por: `p2/tick`
+  - llama: `cr/fire`, `cr/reset`
+- **`cr/ray`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] arreglo: al tocar al jugador ray_end se ejecuta a la altura del rayo (antes 0,9 mas abajo: el rayo acababa en los pies y hit_ray no encontraba al jugador) / ejecutor: vara del blaze / forzar: /function dke:force/crystal_raid_mob_v {v:0}
+  - llamada por: `cb/s_fire`, `cr/ice_bullet`, `cr/ray`, `cr/sh_shoot`, `fs/ice_bullet`, `fs/sh_shoot`
+  - llama: `cr/ray`, `cr/ray_end`
+- **`cr/ray_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] hielo: suelta nieve (snowto del mod) a lo largo del rayo / ejecutor: vara del blaze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/ray`
+  - llama: `cr/hit_ray`, `dv/c`
+- **`cr/reset`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cb/start`, `compat/seq_start`, `cr/ptick`, `force/end_reset`, `p2/sq_reset`
+  - llama: `cr/end`
+- **`cr/s_sub`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] un subpaso de 0,65 bloques de la amatista del dragon. v263: 'at @s' en cada tp (tras un tp la posicion del contexto no se actualiza; antes todos los subpasos partian del inicio del tick y solo avanzaba 0,65 por tick)
+  - llamada por: `cr/s_tick`
+  - llama: `cr/hit_raid`
+- **`cr/s_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: amatista (atraviesa bloques). v261: la del dragon (kind 0) vuela a 2,6 bloques/tick, igual que el tridente de omnitrident (4 subpasos de 0,65 con comprobacion de impacto en cada uno); alcance maximo 125 bloques (48 ticks x 2,6 = 124,8). La del shulker (kind 1) ya no se usa (el shulker dispara con rayo).
+  - llamada por: `p2/tick`
+  - llama: `cr/hit_sh`, `cr/s_sub`
+- **`cr/sh_die`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] explosion morada del mod; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/ls_vul`, `cr/sh_hit`
+  - llama: `cr/stop_b`, `cr/stop_f`, `cr/stop_g`, `cr/stop_l`, `cr/stop_m`, `cr/stop_n`, `cr/stop_p`, `cr/stop_s`, `dv/c`
+- **`cr/sh_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] Ejecutor: blaze/breeze golpeado (solo llega aqui cuando es vulnerable). Cuenta el golpe y restaura la vida; al 2.o golpe se destruye
+  - llamada por: `cr/bg_tick`, `cr/bl_tick`, `cr/fg_tick`, `cr/mb_tick`, `cr/nb_tick`, `cr/sh_tick`, `cr/sn_tick`, `cr/sp_tick`
+  - llama: `cr/sh_die`
+- **`cr/sh_new`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] crea la amatista en mano (sprite 2D de 1 px, el mismo item que las del dragon)
+  - llamada por: `cb/s_fire`, `cb/s_ice`, `cr/bg_tick`, `cr/bl_tick`, `cr/fg_tick`, `cr/sh_shoot`, `cr/sn_tick`, `cr/st0`, `cr/st2`
+- **`cr/sh_shoot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] hielo con los mismos efectos que el fuego en azul (shockwave_ice, casquillo azul, chispas); ejecutor: blaze/breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `cr/st1`
+  - llama: `cr/ray`, `cr/sh_new`, `dv/c`
+  - ganchos: `dpbhook dset`
+- **`cr/sh_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ice breeze: nevada debajo (cr/ib_snow) / ejecutor: blaze o breeze de Crystal Raid / forzar: /function dke:force/crystal_raid_mob_v {v:1}
+  - llamada por: `p2/tick`
+  - llama: `cb/hb_tick`, `cr/bg_tick`, `cr/bl_tick`, `cr/fg_tick`, `cr/ib_snow`, `cr/imm`, `cr/ls_tick`, `cr/mb_tick`, `cr/nb_tick`, `cr/sh_hit`, `cr/sn_tick`, `cr/snd_tick`, `cr/sp_tick`, `cr/st0`, `cr/st1`, `cr/st2`, `cr/st3`, `cr/st5`, `cr/st6`, `cr/st7`
+  - ganchos: `dpbhook dget`
+- **`cr/sh_track`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] apunta la amatista (0,9 bloques delante del shulker) al centro del cuerpo del jugador objetivo
+  - llamada por: `cb/s_fire`, `cb/s_ice`, `cr/bg_tick`, `cr/bl_tick`, `cr/fg_tick`, `cr/sn_tick`, `cr/st0`, `cr/st3`, `cr/st7`
+  - llama: `cr/body`
+- **`cr/shoot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: dragon, en su posicion. Dispara 1 amatista al centro del cuerpo del jugador marcado.
+  - llamada por: `cr/fire`
+  - llama: `cr/body`, `cr/mkshard`
+- **`cr/sn_dev`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: fragmento recien creado (en su posicion). Desvio aleatorio +-17 grados en yaw y pitch
+  - llamada por: `cb/pj_init`, `cr/pj_init`
+  - llama: `cr/sn_dev2`
+- **`cr/sn_dev2`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sn_dev`
+- **`cr/sn_dmg`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] nausea 9 s (antes 15) / ejecutor: jugador alcanzado / forzar: /function dke:force/crystal_raid_mob_v (breeze sonico)
+  - llamada por: `cr/sn_hit`
+- **`cr/sn_f1`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sn_tick`, `fs/sh_tick`
+  - llama: `cr/sn_shot`
+- **`cr/sn_f2`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sn_tick`
+  - llama: `cr/sn_shot`
+- **`cr/sn_f3`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sn_tick`
+  - llama: `cr/sn_shot`
+- **`cr/sn_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] impacto: explosion sonora grande del mod (sonicburst 1.8) / ejecutor: jugador / forzar: /function dke:force/crystal_raid_mob_v {v:4}
+  - llamada por: `cr/bp_hit`
+  - llama: `cr/sn_dmg`, `cr/sn_snd`, `dv/c`
+- **`cr/sn_mk`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sn_shot`
+  - llama: `cr/pj_init`
+- **`cr/sn_shot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] disparo: estrella cian + ondas + rayitas grandes del mod (sonicburst 1.2) / ejecutor: breeze SONIC / forzar: /function dke:force/crystal_raid_mob_v {v:4}
+  - llamada por: `cr/sn_f1`, `cr/sn_f2`, `cr/sn_f3`
+  - llama: `cr/sn_mk`, `dv/c`
+- **`cr/sn_snd`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] un solo sonido de impacto por disparo y jugador
+  - llamada por: `cr/sn_hit`
+- **`cr/sn_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v30 SONIC (breeze, crv 4): 840 ticks, 4 ciclos de recarga 118 + rafaga 92 (7 disparos de escopeta de 8 fragmentos). Ejecutor: el breeze.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/bl_end`, `cr/boom`, `cr/sh_hit`, `cr/sh_new`, `cr/sh_track`, `cr/sn_f1`, `cr/sn_f2`, `cr/sn_f3`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/snd_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/snd_tick`
+- **`cr/snd_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] SHULKER DE SONIDO (v268): solo existe (glow blanco); su mecanica se desarrollara mas adelante. Vulnerable (muere con cualquier golpe como los otros). Seguridad: si nadie lo destruye desaparece a los 20 s para no bloquear al dragon.
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/snd_end`
+- **`cr/sp_cage`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador (3 impactos), en su posicion. Jaula electrica 4x4 sin techo y 3 de alto durante 10 s: 4 breeze rod en las esquinas y 2 lineas de cable (alturas 0,8 y 2,2) alrededor. Tocar el cable = 10 hp cada 0,5 s
+  - llamada por: `cr/sp_hurt`
+- **`cr/sp_cg`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: marcador de la jaula, en su posicion (global, cada tick). Dura 200 ticks
+  - llamada por: `p2/tick`
+  - llama: `cr/sp_cg_end`, `cr/sp_draw`, `cr/sp_spark`, `cr/sp_zapall`
+- **`cr/sp_cg_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fin de la jaula con explosion amarilla del mod; ejecutor: marcador de la jaula / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/sp_cg`
+  - llama: `dv/c`
+- **`cr/sp_draw`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] jaula de cables con rayos finos del mod (4 lados x 3 alturas, vida 3 = se redibuja cada 2 ticks) / ejecutor: marcador de la jaula / forzar: breeze SPARK de Crystal Raid
+  - llamada por: `cr/sp_cg`
+  - llama: `dv/c`
+- **`cr/sp_end`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sp_tick`
+- **`cr/sp_fly`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: tridente en vuelo (global, cada tick). 8 sub-pasos de 0,325 = 2,6 bloques/tick (como Omnitrident), atraviesa bloques; vida maxima 60 ticks
+  - llamada por: `p2/tick`
+  - llama: `cr/sp_step`
+- **`cr/sp_hit`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sp_step`
+  - llama: `cr/sp_hurt`, `dv/c`
+- **`cr/sp_hurt`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] ejecutor: jugador alcanzado por el tridente. 10 hp, sonido de tridente golpeando una entidad, +1 impacto; a los 3 se genera la jaula
+  - llamada por: `cr/sp_hit`
+  - llama: `cr/sp_cage`
+- **`cr/sp_init`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sp_tick`
+  - ganchos: `dpbhook dset`
+- **`cr/sp_shot`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] el tridente lleva estela amarilla del mod / forzar: breeze SPARK de Crystal Raid
+  - llamada por: `cb/bf_9`, `cr/sp_tick`
+  - llama: `cr/body`, `dv/c`
+- **`cr/sp_spark`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] chispas amarillas del mod en las 4 esquinas de la jaula (cada 8 ticks) / ejecutor: marcador de la jaula / forzar: breeze SPARK de Crystal Raid
+  - llamada por: `cr/sp_cg`
+  - llama: `dv/c`
+- **`cr/sp_step`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sp_fly`, `cr/sp_step`
+  - llama: `cr/sp_hit`, `cr/sp_step`
+- **`cr/sp_tick`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] v51 SPARK BREEZE (breeze, crv 9, glow negro, sonidos de electricidad de omnitrident). 0-79 (4 s) invulnerable; desde 80 un tridente cada 2 s durante 30 s (15 tridentes, el ultimo a los 640); muere a los 700. Un jugador impactado 3 veces queda en una jaula electrica (cr/sp_cage).
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/boom`, `cr/sh_hit`, `cr/sp_end`, `cr/sp_init`, `cr/sp_shot`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`cr/sp_zap`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] chispas y destello amarillos del mod; ejecutor: jugador electrocutado / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/sp_zapall`
+  - llama: `dv/c`
+- **`cr/sp_zapall`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] cada 0,5 s: quien toca una de las 4 paredes del cable recibe 10 hp (una sola vez aunque toque dos)
+  - llamada por: `cr/sp_cg`
+  - llama: `cr/sp_zap`
+- **`cr/st0`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] chispas del mod cada 4 ticks en los 3 s iniciales; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/boom`, `cr/sh_new`, `cr/sh_track`, `dv/c`
+  - ganchos: `dpbhook dset`
+- **`cr/st1`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] espera de 0,1 s (2 ticks, igual que el fuego) y disparo hacia la ultima marca (fuego: 1 bala instantanea; hielo v53: 1 proyectil tipo SHOCKTRAIN, cr/ice_shot)
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/ice_shot`, `cr/sh_shoot`
+- **`cr/st2`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sh_tick`, `cr/st5`
+  - llama: `cr/sh_new`
+- **`cr/st3`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/sh_track`
+- **`cr/st5`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] fire blaze: aura de fuego volumetrica del mod (planos cruzados + brasas) SOLO durante la recarga de 5 s (vida 100) / ejecutor: blaze / forzar: /function dke:force/crystal_raid_mob_v {v:0}
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/st2`, `dv/c`
+  - ganchos: `dpbhook dset`
+- **`cr/st6`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sh_tick`
+- **`cr/st7`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] rafaga de hielo en curso: balas 2 y 3 a los 10 y 20 ticks (0,5 s entre balas = justo la inmunidad al dano de 10 ticks, asi las 3 hacen dano)
+  - llamada por: `cr/sh_tick`
+  - llama: `cr/ice_bullet`, `cr/ice_end`, `cr/sh_track`
+- **`cr/stop_b`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sh_die`
+- **`cr/stop_f`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] BLAZE FANG cancelado: se retiran las lineas de fangs en camino
+  - llamada por: `cr/sh_die`
+- **`cr/stop_g`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] BREEZE GUARDIAN cancelado: las cargas de los jugadores se borran
+  - llamada por: `cr/sh_die`
+- **`cr/stop_l`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] LIFE STEAL cancelado
+  - llamada por: `cr/sh_die`
+- **`cr/stop_m`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] MINES BLAZE derrotado: las minas desaparecen sin explotar
+  - llamada por: `cr/sh_die`
+- **`cr/stop_n`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] NECROBREEZE cancelado: la magic charge desaparece (los withers ya invocados siguen)
+  - llamada por: `cr/sh_die`
+- **`cr/stop_p`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] SPARK BREEZE cancelado: los tridentes en vuelo desaparecen (una jaula ya creada sigue hasta acabar)
+  - llamada por: `cr/sh_die`
+- **`cr/stop_s`**: [parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)] 
+  - llamada por: `cr/sh_die`
+
+## dke:crystals
+
+- **`crystals/antigrav`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t12`
+  - ganchos: `dpbvfx shape`
+- **`crystals/fiery`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t14`
+  - llama: `compat/yaw_add`
+  - ganchos: `dpbvfx shape`
+- **`crystals/laser/end_crystal_laser_charging`**
+  - llamada por: `f1/t10`
+  - llama: `crystals/laser/end_crystal_laser_charging/end_crystal_laser_aim`, `crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire`, `crystals/laser/end_crystal_laser_charging/end_crystal_laser_reset`
+- **`crystals/laser/end_crystal_laser_charging/end_crystal_laser_aim`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/laser/end_crystal_laser_charging`, `crystals/laser/end_crystal_laser_charging/end_crystal_laser_aim`
+  - llama: `crystals/laser/end_crystal_laser_charging/end_crystal_laser_aim`
+  - ganchos: `dpbvfx puff`
+- **`crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/laser/end_crystal_laser_charging`, `crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire`
+  - llama: `crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire`, `crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire/end_crystal_laser_hit`
+  - ganchos: `dpbvfx puff`
+- **`crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire/end_crystal_laser_hit`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/laser/end_crystal_laser_charging/end_crystal_laser_fire`
+  - ganchos: `dpbvfx puff`
+- **`crystals/laser/end_crystal_laser_charging/end_crystal_laser_reset`**
+  - llamada por: `crystals/laser/end_crystal_laser_charging`
+- **`crystals/laser/end_crystal_laser_trigger`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t10`
+  - llama: `fx/cp/laser`
+- **`crystals/launcher/fire`**: el item_display va vacio y el ojo lo dibuja el mod girando, con aura, aro, estela y chispas (TowerFx) / ejecutor: torre / forzar: /dpb attack cp/t3
+  - llamada por: `compat/pillar_fire`, `f1/t3_fire`, `gsh/shoot_ec`
+  - ganchos: `dpbhook tower`
+- **`crystals/portal/trigger`**: v112: teletransporte de los cristales/torres DESACTIVADO en fases 1 y 2 (lo llaman crystals/portal y f1/t13). Reactivar: /scoreboard players set $ptp dke.compat 1
+  - llamada por: `f1/t13`
+  - llama: `crystals/portal/trigger/teleport`
+- **`crystals/portal/trigger/teleport`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/portal/trigger`
+  - llama: `fx/cp/portal`
+  - ganchos: `dpbvfx shape`
+- **`crystals/regenerate/end_crystal_effects`**: sonidos al regenerar un cristal (sin el aviso del cristal 10k) / ejecutor: jugador de la guarida / forzar: f1/regen_one
+  - llamada por: `f1/a13_regen_one`, `f1/regen_one`
+
+## dke:dg
+
+- **`dg/go`**: DODGE | Prime (fase 3) | id -: esquiva rapida con onda sonica (DragonBrain.dodgeFx) / ejecutor: dragon / forzar: /dpb attack dodge
+  - llamada por: `dg/tick`, `force/dodge`, `fs/dodge`, `hc/next`
+  - ganchos: `dpbhook dodge`
+- **`dg/move`**: [parte de DODGE (Prime)] ejecutor: dragon. Se desplaza 5x su movimiento actual extra (+500 %, velocidad total 6x). Se calcula con scores y un marcador (sin macros).
+  - llamada por: `dg/tick`
+  - llama: `dg/set`
+  - ganchos: `dpbhook dget`
+- **`dg/set`**: [parte de DODGE (Prime)] 
+  - llamada por: `dg/move`
+- **`dg/tick`**: [parte de DODGE (Prime)] DODGE pasivo (v195). Cada intervalo aleatorio de 6, 12 o 10 s (120/240/200 ticks, se vuelve a sortear tras cada dodge) el dragon real de Prime se mueve 200 % mas rapido durante 0,5 s (10 ticks) y suena dke:dodge. No se activa durante DEATHSTRIKE ni FISSION (queda quieto).
+  - llamada por: `p2/tick`
+  - llama: `dg/go`, `dg/move`, `p2/perch_chk`
+
+## dke:ds
+
+- **`ds/ash`**: [parte de DEATHSTRIKE (Prime)] el kanji se deshace en ceniza los ultimos 24 ticks y se dispersa al terminar. Ejecutor: marcador dke.ds.kj. Forzar: /function dke:force/deathstrike
+  - llamada por: `ds/pre_tick`
+  - llama: `ds/ash_p`
+- **`ds/ash_end`**: [parte de DEATHSTRIKE (Prime)] el kanji se dispersa: ceniza, humo y dust rojo. Ejecutor: marcador dke.ds.kj. Forzar: /function dke:force/deathstrike
+  - llamada por: `ds/pre_tick`
+- **`ds/ash_p`**: [parte de DEATHSTRIKE (Prime)] particulas de ceniza sobre el kanji. Ejecutor: marcador dke.ds.kj. Forzar: /function dke:force/deathstrike
+  - llamada por: `ds/ash`
+- **`ds/end`**: [parte de DEATHSTRIKE (Prime)] tambien corta el laser nuevo dke:fx.ds.beam / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/round_end`, `ds/run`, `ds/tick`
+  - llama: `ds/unmark`, `gsp/clear`
+  - ganchos: `dpbhook deathstrike`
+- **`ds/hit_e`**: [parte de DEATHSTRIKE (Prime)] v28: igual que true_ending:boss/laser/hit_entity pero sin particulas (solo sonido y dano). Ejecutor: entidad alcanzada
+  - llamada por: `cpn/lz_hit`, `cpn/lz_ray`, `ds/impact`, `f1/lc_hit`, `f1/lc_ray`
+- **`ds/hold`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/run`
+  - ganchos: `dpbhook dset`
+- **`ds/impact`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: cabeza de laser, en su posicion
+  - llamada por: `ds/ph4`
+  - llama: `ds/hit_e`
+- **`ds/lz_sfx`**: [parte de DEATHSTRIKE (Prime)] sonido del laser al barrer el suelo (ejecutor: cabeza del laser, en el suelo; cada 2 ticks desde ds/ph4): impacto
+  - llamada por: `ds/ph4`
+- **`ds/meet`**: [parte de DEATHSTRIKE (Prime)] Los 2 lasers se cruzan. Ejecutor: global.
+  - llamada por: `ds/ph4`
+  - llama: `ds/meet_do`
+- **`ds/meet_do`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: dragon, en su posicion. escopeta de sonic booms dispersados (5 puntos al azar cerca del mismo jugador)
+  - llamada por: `ds/meet`
+  - llama: `ds/sg_start`
+- **`ds/pass_init`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: empieza una pasada: ruta nueva y marca completa en el suelo / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/ph5`, `ds/to_warn`
+  - ganchos: `dpbhook deathstrike`
+- **`ds/ph2`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: aviso: la marca se dibuja entera en 1 s y 0,8 s despues salen los lasers / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/run`
+  - llama: `ds/to_fire`
+- **`ds/ph4`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: barrido a 2,2 bloques por tick (antes 2,6-3,3); la pasada acaba al completar la ruta (4-7 s). El mod mueve las cabezas, dibuja los haces y borra la marca recorrida / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/run`
+  - llama: `ds/impact`, `ds/lz_sfx`, `ds/meet`, `ds/round_end`, `ds/vsel`
+  - ganchos: `dpbhook deathstrike`
+- **`ds/ph5`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: pausa de 10 ticks entre pasadas / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/run`
+  - llama: `ds/pass_init`
+- **`ds/pre`**: DEATHSTRIKE | Prime (fase 3) al 66 % y 33 % | id -: 2 laseres dibujan figuras simetricas en el suelo (Java DeathRoutes); el dragon es invulnerable mientras / ejecutor: dragon / forzar: /dpb attack deathstrike
+  - llamada por: `ds/pre_33`, `ds/pre_66`, `force/deathstrike`
+  - llama: `ds/pre_mk`
+- **`ds/pre_33`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `p2/sched`
+  - llama: `ds/pre`
+- **`ds/pre_66`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `p2/sched`
+  - llama: `ds/pre`
+- **`ds/pre_end`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/pre_tick`
+  - llama: `ds/start`
+- **`ds/pre_mk`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: dragon. El marcador del kanji queda 7 bloques sobre el dragon (el glifo ocupa 14 de alto) y mirando al jugador mas cercano.
+  - llamada por: `ds/pre`
+  - ganchos: `dpbvfx dskanji`, `dpbvfx flash`
+- **`ds/pre_tick`**: [parte de DEATHSTRIKE (Prime)] el kanji se deshace en ceniza. Forzar: /function dke:force/deathstrike
+  - llamada por: `p2/sched`
+  - llama: `ds/ash`, `ds/ash_end`, `ds/pre_end`
+- **`ds/round_end`**: [parte de DEATHSTRIKE (Prime)] corta el laser nuevo (dke:fx.ds.beam) / ejecutor: global / forzar: /function dke:force/deathstrike
+  - llamada por: `ds/ph4`
+  - llama: `ds/end`, `ds/to_pause`
+  - ganchos: `dpbhook deathstrike`
+- **`ds/run`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/tick`
+  - llama: `ds/end`, `ds/hold`, `ds/ph2`, `ds/ph4`, `ds/ph5`, `ds/sg_tick`, `ds/sp_wave`, `ds/to_warn`
+- **`ds/sg_fire`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/sg_tick`
+  - llama: `f1/sonic_start`
+- **`ds/sg_spawn`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: jugador objetivo, en su posicion. Como a10 de la fase 1: 5 puntos al azar a 3-9 bloques del jugador
+  - llamada por: `ds/sg_start`
+- **`ds/sg_start`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: dragon, en su posicion. Escopeta de sonic booms dispersados sobre el jugador $dke.ds.t (como la fase 1)
+  - llamada por: `ds/meet_do`
+  - llama: `ds/sg_spawn`
+- **`ds/sg_tick`**: [parte de DEATHSTRIKE (Prime)] Global. $sg 1.. : 40 ticks marcando los puntos (particulas + linea del dragon, como la fase 1) y en 41 disparan los sonic booms
+  - llamada por: `ds/run`
+  - llama: `ds/sg_fire`, `f1/line_go`
+- **`ds/sp_wave`**: [parte de DEATHSTRIKE (Prime)] Cada 5 s: una GOLDEN SPEAR sobre cada jugador (dke:gsp/spawn)
+  - llamada por: `ds/run`
+  - llama: `gsp/spawn`
+- **`ds/start`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres (antes 8 recorridos fijos de torre a torre y una espiral sin marcar)
+  - llamada por: `ds/pre_end`
+  - llama: `gsp/clear`
+  - ganchos: `dpbhook dget`
+- **`ds/tick`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE (v140). Llamada cada tick desde dke:p2/tick. Interruptor: $p2ds dke.compat (1 = activo). Espera inicial $dcd, $dpm milesimas por tick con el dragon quieto (bosstime 219..220); espera $dcdn tras cada uso. Estado en dke.ds: $act/$t/$ph/$s/$w.
+  - llamada por: `p2/tick`
+  - llama: `ds/end`, `ds/run`, `ds/unmark`
+- **`ds/to_fire`**: [parte de DEATHSTRIKE (Prime)] DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: las 2 cabezas (marcadores que hacen el dano) al principio de su ruta
+  - llamada por: `ds/ph2`
+  - ganchos: `dpbhook deathstrike`, `dpbvfx flash`
+- **`ds/to_pause`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/round_end`
+- **`ds/to_warn`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/run`
+  - llama: `ds/pass_init`
+- **`ds/unmark`**: [parte de DEATHSTRIKE (Prime)] 
+  - llamada por: `ds/end`, `ds/tick`, load
+  - ganchos: `dpbhook dset`
+- **`ds/vsel`**: [parte de DEATHSTRIKE (Prime)] Ejecutor: dragon. Con el laser disparando, VIRTUE-H se repite sin pausa (VIRTUE-V desactivado en DEATHSTRIKE desde v149)
+  - llamada por: `ds/ph4`
+  - llama: `vrt/start`
+
+## dke:dv
+
+- **`dv/c`**: macro: comando /dpbvfx del mod DPB AI (efectos sin particulas) con el contexto actual (posicion y giro) / ejecutor: cualquiera / forzar: lo usan los blazes/breezes de Crystal Raid y Chimera
+  - llamada por: `cb/lk_line`, `cr/bg_fire`, `cr/bg_mark`, `cr/bl_boom`, `cr/bl_shot`, `cr/bl_tick`, `cr/boom`, `cr/bp_tick`, `cr/bt_hit`, `cr/bt_wave`, `cr/fg_hs`, `cr/hit_ray`, `cr/ib_ball`, `cr/ib_go`, `cr/ib_hit`, `cr/ib_snow`, `cr/ib_stop`, `cr/ice_bullet`, `cr/ice_shot`, `cr/ls_arr`, `cr/ls_get`, `cr/ls_heal_d`, `cr/ls_launch`, `cr/ls_vul`, `cr/ls_wave`, `cr/mn_arm`, `cr/mn_boom`, `cr/mn_gone`, `cr/nb_cyc`, `cr/nb_end`, `cr/nb_wither`, `cr/pj_init`, `cr/ray_end`, `cr/sh_die`, `cr/sh_shoot`, `cr/sn_hit`, `cr/sn_shot`, `cr/sp_cg_end`, `cr/sp_draw`, `cr/sp_hit`, `cr/sp_shot`, `cr/sp_spark`, `cr/sp_zap`, `cr/st0`, `cr/st5`, `fs/sh_die`, `fs/sh_spawn`
+
+## dke:dvx
+
+- **`dvx/colors`**: [parte de DIVE COMBO (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/dsd_start`, `sdv/start`
+- **`dvx/deb`**: [parte de DIVE COMBO (Prime)] un bloque de end stone grande con brillo rosa (armor stand invisible + item_display a 1,7x con Glowing) con velocidad al azar hacia arriba y fuera, mas esparcido. Ejecutor: impacto, en el suelo. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/impact`
+  - llama: `dvx/deb_sum`
+- **`dvx/deb_near`**: [parte de DIVE COMBO (Prime)] un bloque de end stone que apenas se aleja (cae a 1-2 bloques del centro del impacto). Ejecutor: impacto, en el suelo. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/impact`, `gsh/post`
+  - llama: `dvx/deb_sum`
+- **`dvx/deb_sum`**: [parte de DIVE COMBO (Prime)] invoca el bloque: falling_block INVISIBLE (structure_void, el dragon no lo empuja; antes era un armor stand y las alas lo lanzaban de lado) con Motion $(x) $(y) $(z), que lleva un item_display de end stone grande con brillo rosa girado $(r). Ejecutor: impacto. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/deb`, `dvx/deb_near`
+- **`dvx/decoy`**: [parte de DIVE COMBO (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `dvx/tick`
+  - llama: `dvx/ghost`
+  - ganchos: `dpbvfx groundring`
+- **`dvx/dragon`**: [parte de DIVE COMBO (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `dvx/tick`, `gsh/run`
+  - ganchos: `dpbvfx auraboost`, `dpbvfx groundring`
+- **`dvx/ghost`**: [parte de DIVE COMBO (Prime)] estela fantasma del senuelo: almas, dust blanco translucido y sculk_soul. Ejecutor: senuelo. Forzar: /function dke:force/triple_dive (o super_dive)
+  - llamada por: `dvx/decoy`
+- **`dvx/gw_end`**: [parte de DIVE COMBO (Prime)] quita el end_gateway: devuelve el bloque guardado en el hueco $(i) y vacia el hueco. Ejecutor: marcador dke.dvgw. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/gws`
+- **`dvx/gw_place`**: [parte de DIVE COMBO (Prime)] guarda el bloque en el hueco $(i) y pone el end_gateway con un marcador que lo quitara. No hace nada si el hueco no esta cargado o ya hay un gateway. Ejecutor: impacto, posicion: bloque enterrado. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/gw_start`
+- **`dvx/gw_start`**: [parte de DIVE COMBO (Prime)] rayo del impacto: pone un end_gateway "recien nacido" (Age 100 = rayo en su punto mas alto que va bajando, como los atajos del End) enterrado 2 bloques bajo el impacto, guardando antes el bloque original en un hueco del vacio (x 0..15, y 2, z 0). Ejecutor: impacto, posicion: primer aire sobre el suelo. Forzar: /function dke:force/dive_combo
+  - llamada por: `gsh/lift_fx`, `p2/fd_mkb`, `sdv/go`
+  - llama: `dvx/gw_place`
+- **`dvx/gws`**: [parte de DIVE COMBO (Prime)] cuenta el tiempo de cada rayo; a los 100 ticks (cuando el rayo ya bajo del todo) devuelve el bloque original. Ejecutor: global (desde p2/sched si existe algun dke.dvgw). Forzar: /function dke:force/dive_combo
+  - llamada por: `p2/sched`
+  - llama: `dvx/gw_end`
+- **`dvx/impact`**: [parte de DIVE COMBO (Prime)] rayo de luz que baja sobre el impacto (end_gateway temporal, dvx/gw_start). Forzar: /function dke:force/dive_combo
+  - llamada por: `true_ending:boss/dive/hit`
+  - llama: `dvx/deb`, `dvx/deb_near`
+- **`dvx/items`**: [parte de DIVE COMBO (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/sched`
+  - llama: `dvx/land`, `dvx/rm`
+- **`dvx/land`**: [parte de DIVE COMBO (Prime)] el bloque toco el suelo: el structure_void que dejo el falling_block se cambia por magic fire de 1 bloque (si no lo dejo, se pone donde esta el bloque) + sonido fx.dive.ignite. Ejecutor: el item_display dke.dvid. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/items`
+- **`dvx/rm`**: [parte de DIVE COMBO (Prime)] borra un bloque de end stone (el display y, si sigue, su falling_block). Ejecutor: el item_display dke.dvid. Forzar: /function dke:force/dive_combo
+  - llamada por: `dvx/items`
+- **`dvx/tick`**: [parte de DIVE COMBO (Prime)] DIVE COMBO mejorado, cada tick con $dvc dke.sq = 1 (desde p2/sched). Se apaga solo al terminar el combo. Ejecutor: global. Forzar: /function dke:force/dive_combo
+  - llamada por: `p2/sched`
+  - llama: `dvx/decoy`, `dvx/dragon`
+- **`dvx/wave_one`**: [parte de DIVE COMBO (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `dvx/waves`
+  - ganchos: `dpbvfx divewave`
+- **`dvx/waves`**: [parte de DIVE COMBO (Prime)] avanza todas las ondas de impacto (1 fotograma por tick, 16 fotogramas) y borra el marcador al terminar. Ejecutor: global (desde p2/sched si existe algun dke.dvsw). Forzar: /function dke:force/dive_combo
+  - llamada por: `p2/sched`
+  - llama: `dvx/wave_one`
+
+## dke:ebl
+
+- **`ebl/ath_land`**: [parte de ENDER BLADE (Prime)] el hacha lanzada llega al suelo: se pone en C (marcador dke.ebl.c con su id) con la pose del hacha clavada (ebl/axe_s), interpolada en 1 tick / ejecutor: item_display dke.ebl.ath / forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/ath_one`
+- **`ebl/ath_one`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`
+  - llama: `ebl/ath_land`
+  - ganchos: `dpbvfx shape`
+- **`ebl/axe_a`**: [parte de ENDER BLADE (Prime)] el dragon lanza el hacha desde su posicion (sin dragon: desde ~12 ~22 ~) hacia el objetivo C; vuela en arco 40 ticks girando (ebl/ath_one) y en 160 la borra axe_hit. Ejecutor: marcador C (fijo desde $t 120). Forzar: /function dke:force/ender_blade
+  - llamada por: `bed/mtick`, `ebl/run`
+  - llama: `ebl/axe_t`
+- **`ebl/axe_b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`
+  - ganchos: `dpbvfx shape`
+- **`ebl/axe_chg`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`
+  - ganchos: `dpbvfx shape`
+- **`ebl/axe_hit`**: [parte de ENDER BLADE (Prime)] crea el hacha clavada antes de borrar la lanzada (para copiar su giro). Ejecutor: marcador C. Forzar: /function dke:force/ender_blade
+  - llamada por: `bed/mtick`, `ebl/run`
+  - llama: `ebl/axe_s`, `p2/hwave_g`
+- **`ebl/axe_s`**: [parte de ENDER BLADE (Prime)] el hacha clavada queda en C con la misma orientacion (giro) con que la lanzo el dragon: copia el giro del hacha lanzada (dke.ebl.ath, mismo dke.ebl); la cabeza va en C por translation, asi C = posicion del hacha. Ejecutor: marcador C. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/axe_hit`
+- **`ebl/axe_t`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/axe_a`
+  - ganchos: `dpbhook dget`, `dpbvfx shape`
+- **`ebl/axe_warn`**: [parte de ENDER BLADE (Prime)] ademas suena fx.ebl.charge (carga del hacha) al dueno. Ejecutor: marcador en C. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+- **`ebl/beam`**: [parte de ENDER BLADE (Prime)] v112 (visual, sin dano): ejecutor = marcador de la espada, en su posicion. Dibuja un rayo de particulas desde el dragon hasta la espada.
+  - llamada por: `ebl/run`
+  - llama: `ebl/beam_step`
+- **`ebl/beam_step`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/beam`, `ebl/beam_step`
+  - llama: `ebl/beam_step`
+  - ganchos: `dpbvfx shape`
+- **`ebl/blk_l`**: [parte de ENDER BLADE (Prime)] borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`, `ebl/x_slash`
+- **`ebl/blk_r`**: [parte de ENDER BLADE (Prime)] borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+- **`ebl/crack`**: [parte de ENDER BLADE (Prime)] grieta grande que sigue el relieve, aparece con la onda (radio = t-160) y se difumina (color/tamano/densidad) hacia fuera y al final. $cw = t-160, $cp = paridad de frame
+  - llamada por: `ebl/frame3`
+  - llama: `ebl/crack_b0a`, `ebl/crack_b0b`, `ebl/crack_b1a`, `ebl/crack_b1b`, `ebl/crack_b2a`, `ebl/crack_b2b`, `ebl/crack_b3a`, `ebl/crack_b3b`, `ebl/crack_b4a`, `ebl/crack_b4b`, `ebl/crack_b5a`, `ebl/crack_b5b`
+- **`ebl/crack_b0a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b0b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b1a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b1b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b2a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b2b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b3a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b3b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b4a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b4b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b5a`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/crack_b5b`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/crack`
+  - ganchos: `dpbvfx shape`
+- **`ebl/dtick`**: [parte de ENDER BLADE (Prime)] v230: vida util de las armas 3D (item_display dke.ebl.d). Llamada cada tick desde ebl/tick solo si existe alguna.
+  - llamada por: `ebl/tick`
+- **`ebl/end`**: [parte de ENDER BLADE (Prime)] 
+  - llamada por: `ebl/run`, `ebl/tick`
+  - llama: `ebl/unmark`
+- **`ebl/follow`**: [parte de ENDER BLADE (Prime)] v112: ejecutor global. Cada espada (marcador C) sigue a SU jugador, a la altura de sus pies, mientras este en el suelo (en el aire se queda donde estaba).
+  - llamada por: `ebl/run`
+  - llama: `ebl/follow_one`
+- **`ebl/follow_one`**: [parte de ENDER BLADE (Prime)] 
+  - llamada por: `ebl/follow`
+- **`ebl/frame3`**: [parte de ENDER BLADE (Prime)] v230: frame final: el hacha es el modelo 3D (ya clavado); solo grietas. Ejecutor: marcador en C.
+  - llamada por: `ebl/run`
+  - llama: `ebl/crack`
+- **`ebl/hit_do`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/hit_l`, `ebl/hit_r`
+  - ganchos: `dpbvfx shape`
+- **`ebl/hit_l`**: [parte de ENDER BLADE (Prime)] Ejecutor: marcador de la espada, en C (suelo/pies del jugador marcado). Impacto: puntos sobre la media luna; cualquier entidad (jugador o no; v117) a <=1,6 del punto (medido a sus pies, punto a y-0,3: saltar con salto 2 lo esquiva) sin etiqueta de impacto recibe 15.
+  - llamada por: `ebl/run`
+  - llama: `ebl/hit_do`
+- **`ebl/hit_r`**: [parte de ENDER BLADE (Prime)] Ejecutor: marcador de la espada, en C (suelo/pies del jugador marcado). Impacto: puntos sobre la media luna; cualquier entidad (jugador o no; v117) a <=1,6 del punto (medido a sus pies, punto a y-0,3: saltar con salto 2 lo esquiva) sin etiqueta de impacto recibe 15.
+  - llamada por: `ebl/run`
+  - llama: `ebl/hit_do`
+- **`ebl/mk`**: [parte de ENDER BLADE (Prime)] v112: ejecutor = un jugador (en su posicion). Crea su marcador C y los enlaza con el mismo id.
+  - llamada por: `ebl/start`
+- **`ebl/parry_fx`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/q_s_ok`, `ebl/run`, `ebl/x_slash`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ebl/q_axe`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/q_tick`
+  - llama: `ebl/q_click`, `ebl/q_rm`
+  - ganchos: `dpbvfx shape`
+- **`ebl/q_chk`**: [parte de ENDER BLADE (Prime)] seguridad: si el jugador del QTE ya no tiene hacha enlazada (clavada o voladora), se le quita la inmunidad (ebl/q_done). Ejecutor: jugador con dke.ebq.p. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
+  - llamada por: `ebl/q_tick`
+  - llama: `ebl/q_done`
+- **`ebl/q_click`**: [parte de ENDER BLADE (Prime)] clic derecho en el hacha clavada: el jugador que hizo clic (on target), si no esta ya en un QTE, lo empieza (ebl/q_engage). Ejecutor: interaction dke.ebq.int (el hacha lleva dke.ebq.cur). Forzar: /function dke:force/ender_blade y clic derecho al hacha
+  - llamada por: `ebl/q_axe`
+  - llama: `ebl/q_engage`
+- **`ebl/q_done`**: [parte de ENDER BLADE (Prime)] tambien borra la cuenta de 4 s. Ejecutor: jugador. Forzar: /function dke:ebl/q_done
+  - llamada por: `ebl/q_chk`, `ebl/q_pen`, `ebl/x_break`, `ebl/x_cut`, `ebl/x_hit`, `ebl/x_land`
+- **`ebl/q_engage`**: [parte de ENDER BLADE (Prime)] QTE propio del mod (/dpbqte) en vez de qte_engine; W 12 veces en 60 ticks (3 s), quieto mientras dura (freeze). Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/q_click`
+  - llama: `ebl/q_w_ok`, `ebl/q_w_retry`
+  - ganchos: `dpbqte play`
+- **`ebl/q_fail`**: [parte de ENDER BLADE (Prime)] QTE de ENDER BLADE fallado o tiempo agotado: no pasa nada extra (el tajo/hacha sigue su curso normal). Ejecutor: jugador (lo llama el mod). Forzar: /function dke:ebl/q_fail
+  - llamada por: `ebl/x_q`, `ebl/x_sq`
+- **`ebl/q_pen`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/q_wtime`
+  - llama: `ebl/q_done`, `ebl/q_rm`, `ebl/sword_l`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ebl/q_rm`**: [parte de ENDER BLADE (Prime)] borra el hacha clavada con su texto y su interaccion (mismo dke.ebqi). Ejecutor: item_display dke.ebq. Forzar: /function dke:ebl/q_rm como el hacha
+  - llamada por: `ebl/q_axe`, `ebl/q_pen`
+- **`ebl/q_s2_ok`**: [parte de ENDER BLADE (Prime)] tajo sorpresa bloqueado (QTE dke_ebl_s): el tajo no hace dano y luego se puede lanzar el hacha. Ejecutor: jugador (lo llama el mod via ebl/q_s_ok). Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
+  - llamada por: `ebl/q_s_ok`
+- **`ebl/q_s_ok`**: [parte de ENDER BLADE (Prime)] QTE de espada superado: el tajo que viene no le hace dano (tag dke.ebl.b1/b2/b3 segun $t) y suma 1 bloqueo (dke.eblq). Ejecutor: jugador (lo llama el mod). Forzar: /function dke:ebl/q_s_ok durante el ataque
+  - llamada por: `ebl/x_sq`
+  - llama: `ebl/parry_fx`, `ebl/q_s2_ok`
+- **`ebl/q_t_ok`**: [parte de ENDER BLADE (Prime)] QTE de lanzar superado: su hacha sale desde sus ojos hacia donde mira (ebl/x_throw). Enlace por dke.ebqi. Ejecutor: jugador (lo llama el mod). Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
+  - llamada por: `ebl/x_q`
+  - llama: `ebl/x_throw`
+- **`ebl/q_tick`**: [parte de ENDER BLADE (Prime)] cuenta de 4 s para sacar el hacha (ebl/q_wtime). Ejecutor: global. Forzar: /function dke:force/ender_blade y clic derecho al hacha
+  - llamada por: `ebl/tick`
+  - llama: `ebl/q_axe`, `ebl/q_chk`, `ebl/q_wt`, `ebl/q_wtime`
+- **`ebl/q_w_ok`**: [parte de ENDER BLADE (Prime)] el hacha clavada ya esta en C (sin desfase -3,75 -4,74). Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/q_engage`, `ebl/q_wt`
+  - llama: `ebl/x_start`
+- **`ebl/q_w_retry`**: [parte de ENDER BLADE (Prime)] se acabo el tiempo de la W: vuelve a empezar a los 3 ticks (ebl/q_wt), sin castigo. Ejecutor: jugador (lo llama el mod). Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
+  - llamada por: `ebl/q_engage`, `ebl/q_wt`
+- **`ebl/q_wt`**: [parte de ENDER BLADE (Prime)] QTE propio del mod (/dpbqte) en vez de qte_engine; reintento: W 12 veces en 60 ticks, quieto (freeze). Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/q_tick`
+  - llama: `ebl/q_w_ok`, `ebl/q_w_retry`
+  - ganchos: `dpbqte play`
+- **`ebl/q_wtime`**: [parte de ENDER BLADE (Prime)] resta 1 tick a la cuenta de 4 s del jugador; al llegar a 0 sin sacar el hacha: castigo (ebl/q_pen). Ejecutor: jugador con dke.ebq.p y dke.ebqw. Forzar: /scoreboard players set @s dke.ebqw 1 durante la W
+  - llamada por: `ebl/q_tick`
+  - llama: `ebl/q_pen`
+- **`ebl/ring_0`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_1`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_10`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_11`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_12`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_13`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_14`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_15`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_16`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_17`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_18`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_19`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_2`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_3`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_4`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_5`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_6`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_7`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_8`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/ring_9`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/roll`**: [parte de ENDER BLADE (Prime)] Ejecutor: dragon real de fase 2 (quieto). $epm = probabilidad por tick en milesimas.
+  - llamada por: `ebl/tick`
+  - llama: `ebl/start`
+- **`ebl/run`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/tick`
+  - llama: `ebl/ath_one`, `ebl/axe_a`, `ebl/axe_b`, `ebl/axe_chg`, `ebl/axe_hit`, `ebl/axe_warn`, `ebl/beam`, `ebl/blk_l`, `ebl/blk_r`, `ebl/end`, `ebl/follow`, `ebl/frame3`, `ebl/hit_l`, `ebl/hit_r`, `ebl/parry_fx`, `ebl/ring_0`, `ebl/ring_1`, `ebl/ring_10`, `ebl/ring_11`, `ebl/ring_12`, `ebl/ring_13`, `ebl/ring_14`, `ebl/ring_15`, `ebl/ring_16`, `ebl/ring_17`, `ebl/ring_18`, `ebl/ring_19`, `ebl/ring_2`, `ebl/ring_3`, `ebl/ring_4`, `ebl/ring_5`, `ebl/ring_6`, `ebl/ring_7`, `ebl/ring_8`, `ebl/ring_9`, `ebl/sg_run`, `ebl/slam_fx`, `ebl/snd_w1`, `ebl/snd_w2`, `ebl/snd_w3`, `ebl/sword_l`, `ebl/sword_r`, `ebl/tr_l_0`, `ebl/tr_l_1`, `ebl/tr_l_2`, `ebl/tr_l_3`, `ebl/tr_l_4`, `ebl/tr_l_5`, `ebl/tr_l_6`, `ebl/tr_l_7`, `ebl/tr_l_8`, `ebl/tr_l_9`, `ebl/tr_r_0`, `ebl/tr_r_1`, `ebl/tr_r_2`, `ebl/tr_r_3`, `ebl/tr_r_4`, `ebl/tr_r_5`, `ebl/tr_r_6`, `ebl/tr_r_7`, `ebl/tr_r_8`, `ebl/tr_r_9`, `ebl/vol`, `ebl/x_start`, `vrt/conv_0`, `vrt/conv_1`, `vrt/conv_10`, `vrt/conv_11`, `vrt/conv_12`, `vrt/conv_13`, `vrt/conv_14`, `vrt/conv_15`, `vrt/conv_16`, `vrt/conv_17`, `vrt/conv_18`, `vrt/conv_19`, `vrt/conv_2`, `vrt/conv_3`, `vrt/conv_4`, `vrt/conv_5`, `vrt/conv_6`, `vrt/conv_7`, `vrt/conv_8`, `vrt/conv_9`
+  - ganchos: `dpbvfx puff`
+- **`ebl/sb_fly`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/sb_one`
+  - llama: `ebl/sb_land`
+  - ganchos: `dpbvfx shape`
+- **`ebl/sb_land`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/sb_fly`
+  - ganchos: `dpbvfx shape`
+- **`ebl/sb_one`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/tick`
+  - llama: `ebl/sb_fly`, `ebl/sb_stuck`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ebl/sb_stuck`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/sb_one`
+  - ganchos: `dpbvfx shape`
+- **`ebl/sg_f`**: [parte de ENDER BLADE (Prime)] elige el fotograma $f dke.ebx (1..9) de la espada que crece. Ejecutor: item_display dke.ebl.sg. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_tick`
+  - llama: `ebl/sg_l_1`, `ebl/sg_l_2`, `ebl/sg_l_3`, `ebl/sg_l_4`, `ebl/sg_l_5`, `ebl/sg_l_6`, `ebl/sg_l_7`, `ebl/sg_l_8`, `ebl/sg_l_9`, `ebl/sg_r_1`, `ebl/sg_r_2`, `ebl/sg_r_3`, `ebl/sg_r_4`, `ebl/sg_r_5`, `ebl/sg_r_6`, `ebl/sg_r_7`, `ebl/sg_r_8`, `ebl/sg_r_9`
+- **`ebl/sg_l`**: [parte de ENDER BLADE (Prime)] espada del tajo que aparece pequena (15 %) y crece 10 ticks: toma impulso hacia atras (100 grados contra el tajo) y corta de golpe (DPB mod 1.0, antes daba vueltas) (fotogramas ebl/sg_l_1..9 via ebl/sg_tick); la borra la espada real (sword_l) o blk_*. Ejecutor: marcador C (o jugador del tajo sorpresa) en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_run`, `ebl/x_sq`
+- **`ebl/sg_l_1`**: [parte de ENDER BLADE (Prime)] fotograma 1/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_2`**: [parte de ENDER BLADE (Prime)] fotograma 2/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_3`**: [parte de ENDER BLADE (Prime)] fotograma 3/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_4`**: [parte de ENDER BLADE (Prime)] fotograma 4/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_5`**: [parte de ENDER BLADE (Prime)] fotograma 5/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_6`**: [parte de ENDER BLADE (Prime)] fotograma 6/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_7`**: [parte de ENDER BLADE (Prime)] fotograma 7/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_8`**: [parte de ENDER BLADE (Prime)] fotograma 8/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_l_9`**: [parte de ENDER BLADE (Prime)] fotograma 9/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgl. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r`**: [parte de ENDER BLADE (Prime)] espada del tajo que aparece pequena (15 %) y crece 10 ticks: toma impulso hacia atras (100 grados contra el tajo) y corta de golpe (DPB mod 1.0, antes daba vueltas) (fotogramas ebl/sg_r_1..9 via ebl/sg_tick); la borra la espada real (sword_r) o blk_*. Ejecutor: marcador C (o jugador del tajo sorpresa) en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_run`
+- **`ebl/sg_r_1`**: [parte de ENDER BLADE (Prime)] fotograma 1/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_2`**: [parte de ENDER BLADE (Prime)] fotograma 2/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_3`**: [parte de ENDER BLADE (Prime)] fotograma 3/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_4`**: [parte de ENDER BLADE (Prime)] fotograma 4/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_5`**: [parte de ENDER BLADE (Prime)] fotograma 5/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_6`**: [parte de ENDER BLADE (Prime)] fotograma 6/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_7`**: [parte de ENDER BLADE (Prime)] fotograma 7/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_8`**: [parte de ENDER BLADE (Prime)] fotograma 8/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_r_9`**: [parte de ENDER BLADE (Prime)] fotograma 9/10 de la espada que crece tomando impulso hacia atras y luego corta (DPB mod 1.0: sin vueltas). Ejecutor: item_display dke.ebl.sgr. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/sg_f`
+- **`ebl/sg_run`**: [parte de ENDER BLADE (Prime)] espadas que crecen girando antes de los 3 tajos ($t 50/70/90, corte en 60/80/100). Ejecutor: global (desde ebl/run). Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+  - llama: `ebl/sg_l`, `ebl/sg_r`, `ebl/sg_tick`
+- **`ebl/sg_tick`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/sg_run`, `ebl/x_sgt`
+  - llama: `ebl/sg_f`
+  - ganchos: `dpbvfx shape`
+- **`ebl/slam_fx`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ebl/snd_w1`**: [parte de ENDER BLADE (Prime)] aviso 1/3: sonido fx.ebl.warn (pling original + amatista + filo metalico, 3 variantes). Ejecutor: jugador. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+- **`ebl/snd_w2`**: [parte de ENDER BLADE (Prime)] aviso 2/3: sonido fx.ebl.warn (pling original + amatista + filo metalico, 3 variantes). Ejecutor: jugador. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+- **`ebl/snd_w3`**: [parte de ENDER BLADE (Prime)] aviso 3/3: sonido fx.ebl.warn (pling original + amatista + filo metalico, 3 variantes). Ejecutor: jugador. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`
+- **`ebl/start`**: ENDER BLADE | Prime (fase 3) | id 2: espadas de ender que cortan en X alrededor del jugador; QTE propio (/dpbqte, W 12 veces en 60 ticks) para bloquearlas / ejecutor: dragon / forzar: /dpb attack ender_blade
+  - llamada por: `ebl/roll`, `force/ender_blade`, `hc/next`, `p2/sq_pick`
+  - llama: `ebl/mk`
+- **`ebl/sword_l`**: [parte de ENDER BLADE (Prime)] borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/q_pen`, `ebl/run`, `ebl/x_cut`, `rpr/slash`
+- **`ebl/sword_r`**: [parte de ENDER BLADE (Prime)] borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/run`, `rpr/slash`
+- **`ebl/tick`**: [parte de ENDER BLADE (Prime)] ENDER BLADE (v124). Llamada cada tick desde dke:p2/tick. Interruptor: $p2ebl dke.compat (1 = activo). Espera inicial $ecd, luego $epm milesimas por tick con el dragon quieto (bosstime 219..220).
+  - llamada por: `p2/tick`
+  - llama: `ebl/dtick`, `ebl/end`, `ebl/q_tick`, `ebl/roll`, `ebl/run`, `ebl/sb_one`, `ebl/unmark`, `ebl/x_tick`
+- **`ebl/tr_l_0`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_1`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_2`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_3`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_4`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_5`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_6`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_7`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_8`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_l_9`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_0`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_1`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_2`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_3`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_4`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_5`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_6`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_7`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_8`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/tr_r_9`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`, `rpr/trail_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ebl/unmark`**: [parte de ENDER BLADE (Prime)] v124. Ejecutor: dragon con la marca de ENDER BLADE sin ataque activo. Quita la marca y trueEnding_inattack.
+  - llamada por: `ebl/end`, `ebl/tick`
+- **`ebl/vol`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/run`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_break`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_fly`, `ebl/x_step`
+  - llama: `ebl/q_done`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_cut`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_slash`
+  - llama: `ebl/q_done`, `ebl/sword_l`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_dmg`**: [parte de ENDER BLADE (Prime)] quita 40 HP al dragon (por el dueno del hacha si existe). Ejecutor: dragon. Forzar: /execute as @n[type=ender_dragon] run function dke:ebl/x_dmg
+  - llamada por: `ebl/x_hit`
+  - ganchos: `dpbhook dget`
+- **`ebl/x_fly`**: [parte de ENDER BLADE (Prime)] hacha lanzada: 6 bloques por tick en 3 tramos de 2 (ebl/x_step comprueba el golpe en cada tramo), giro rapido de punta a mango (90 grados por tick, una vuelta cada 4 ticks). Se rompe a los 20 ticks. Ejecutor: hacha dke.ebx.th, en su posicion. Forzar: /function dke:ebl/q_t_ok
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/x_break`, `ebl/x_step`
+- **`ebl/x_hit`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_step`
+  - llama: `ebl/q_done`, `ebl/x_dmg`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ebl/x_land`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/q_done`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_one`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_tick`
+  - llama: `ebl/x_fly`, `ebl/x_land`, `ebl/x_q`, `ebl/x_sgt`, `ebl/x_slash`, `ebl/x_sq`, `ebl/x_stuck`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_q`**: [parte de ENDER BLADE (Prime)] QTE propio del mod (/dpbqte) en vez de qte_engine; clic izquierdo 10 ticks (0,5 s) para lanzar el hacha. Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/q_fail`, `ebl/q_t_ok`
+  - ganchos: `dpbqte play`
+- **`ebl/x_sgt`**: [parte de ENDER BLADE (Prime)] espada del tajo sorpresa crece girando junto al dueno (ticks 9..17 del hacha). Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/sg_tick`
+- **`ebl/x_slash`**: [parte de ENDER BLADE (Prime)] el tajo sorpresa llega al dueno: bloqueado (dke.ebq.b) = espada expulsada (ebl/blk_l) + chispas; fallado = ebl/x_cut. Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/blk_l`, `ebl/parry_fx`, `ebl/x_cut`
+- **`ebl/x_sq`**: [parte de ENDER BLADE (Prime)] QTE propio del mod (/dpbqte) en vez de qte_engine; clic izquierdo 10 ticks (0,5 s) para el tajo sorpresa. Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
+  - llamada por: `ebl/x_one`
+  - llama: `ebl/q_fail`, `ebl/q_s_ok`, `ebl/sg_l`
+  - ganchos: `dpbqte play`
+- **`ebl/x_start`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/q_w_ok`, `ebl/run`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_step`**: [parte de ENDER BLADE (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_fly`
+  - llama: `ebl/x_break`, `ebl/x_hit`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_stuck`**: [parte de ENDER BLADE (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ebl/x_one`
+  - ganchos: `dpbvfx shape`
+- **`ebl/x_throw`**: [parte de ENDER BLADE (Prime)] teleport_duration 1. Ejecutor: hacha. Forzar: /function dke:ebl/q_t_ok
+  - llamada por: `ebl/q_t_ok`
+- **`ebl/x_tick`**: [parte de ENDER BLADE (Prime)] hachas voladoras de ENDER BLADE (dke.ebx). Llamada cada tick desde ebl/tick solo si existe alguna. Ejecutor: cualquiera. Forzar: /function dke:ebl/x_tick
+  - llamada por: `ebl/tick`
+  - llama: `ebl/x_one`
+
+## dke:ebt
+
+- **`ebt/start`**: ENDERBITE | Prime (fase 3) | id 37: ruge, embiste al jugador mas cercano, lo agarra con la boca, lo muerde 3 veces y lo suelta (Java EnderBite) / ejecutor: dragon / forzar: /dpb attack enderbite
+  - llamada por: `force/enderbite`, `p2/sq_pick`
+  - ganchos: `dpbhook enderbite`
+
+## dke:edh
+
+- **`edh/c_dust`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/c_fx`
+  - ganchos: `dpbvfx puff`
+- **`edh/c_fx`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] las particulas que iban a la rueda las hace ahora el mod (efecto charge, edh/w_chg) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_chg`
+  - llama: `edh/c_dust`, `edh/c_glow`
+- **`edh/c_glow`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] brillo de la obsidiana con el color $(c) de la lista (rojo, naranja, amarillo, verde, cian, azul, morado, rosa) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/c_fx`
+- **`edh/clean`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] devuelve el magma a su bloque, quita el volcan y las columnas de fuego / ejecutor: global / forzar: /function dke:force/furious_eye_dash
+  - llamada por: Java RaidChest, `edh/start`, `edh/tick`, `rc/eye`
+  - llama: `edh/mg_rv`
+- **`edh/d_one`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: un cuadrado: tp al centro (rotacion de la rueda) y fotograma ($k + desfase) % 64 / ejecutor: block_display dke.edh.d / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/d_upd`
+  - llama: `edh/d_set`
+- **`edh/d_set`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: copia el fotograma de la tabla (dke:edh/tbl) e interpola 1 tick / ejecutor: block_display dke.edh.d / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/d_one`
+- **`edh/d_upd`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: mueve los 4 cuadrados de la rueda a su centro y les pone el fotograma de giro / ejecutor: rueda (posicion y rotacion de la rueda) / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_tick`
+  - llama: `edh/d_one`
+- **`edh/e_bounce`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/e_tick`
+  - llama: `edh/e_stop`
+  - ganchos: `dpbvfx puff`
+- **`edh/e_init`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] el ojo del dragon forma la rueda grande (nivel 1) / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/start`, `rc/eye`
+  - llama: `edh/e_sim`
+  - ganchos: `dpbhook dget`
+- **`edh/e_kid`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] ojo hijo de una rueda rota (vuelve el reparto de Ultimate v214): item_display vacio (lo dibuja el mod, spin eye) que sale hacia el lado a 0.7 por tick con un salto de 0.5, rebota (edh/e_bounce) y forma la rueda de nivel $l (edh/e_stop) / ejecutor: rueda que se rompe (posicion = salida, rotacion = direccion) / forzar: /dpbhook chest eye y dejarse golpear 3 veces
+  - llamada por: `edh/split`
+  - llama: `edh/e_kid2`
+  - ganchos: `dpbvfx spin`
+- **`edh/e_kid2`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] datos del ojo hijo: posicion en centesimas, velocidad hacia el marcador dke.edh.tmp, salto 0.5 y nivel $l / ejecutor: ojo nuevo dke.edh.en / forzar: /dpbhook chest eye y dejarse golpear 3 veces
+  - llamada por: `edh/e_kid`
+  - ganchos: `dpbhook dget`
+- **`edh/e_sim`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] simula la caida del ojo (sube 0.2, gravedad 0.06, tope -1.5; centesimas) y cuenta los ticks $sn hasta llegar a la altura del suelo del jugador $ty (maximo 200) / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/e_init`, `edh/e_sim`
+  - llama: `edh/e_sim`
+- **`edh/e_stop`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] el ojo forma la rueda de su nivel (dke.edhl: centro a 3.1 / 2.33 / 0.78 del suelo) y queda enlazado a ella por dke.edhi / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/e_bounce`, `edh/e_tick`
+  - llama: `edh/mk`
+- **`edh/e_tick`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/tick`
+  - llama: `edh/e_bounce`, `edh/e_stop`
+  - ganchos: `dpbvfx puff`
+- **`edh/f_air`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] fuego morado del mod en vez de llamas vanilla / ejecutor: rueda dke.edh.f / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `edh/w_tick`
+  - llama: `edh/f_bounce`
+- **`edh/f_bounce`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/f_air`
+  - llama: `edh/f_land`
+  - ganchos: `dpbvfx puff`
+- **`edh/f_hit`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_hit`
+  - llama: `edh/f_hit3`, `edh/hit`
+  - ganchos: `dpbhook dget`, `dpbvfx lines`, `dpbvfx puff`
+- **`edh/f_hit3`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] arreglada (no cargaba: "fire" no es un comando; ahora dpbhook ignite 120 = 6 s ardiendo). DPB mod 1.0.34: tercer choque de la rueda FURIOSA: erupcion de fuego (VFX lines flare, sin volcan de bloques) que quema y empuja, y
+  - llamada por: `edh/f_hit`
+  - llama: `edh/hit`, `edh/split_fx`
+  - ganchos: `dpbhook ignite`, `dpbvfx lines`
+- **`edh/f_land`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] FURIOUS EYE DASH: la rueda se posa tras el salto y vuelve a cargar y marcar (estado 2, edh/w_chg0) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `edh/f_bounce`
+  - llama: `edh/w_chg0`
+- **`edh/fc_hit`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/fc_tick`
+  - ganchos: `dpbvfx puff`
+- **`edh/fc_new`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/mg_tick`
+  - ganchos: `dpbvfx lines`
+- **`edh/fc_tick`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] la columna se dibuja con lines flare (fc_new); aqui solo el dano. Antes: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/tick`
+  - llama: `edh/fc_hit`
+- **`edh/fstart`**: FURIOUS EYE DASH | Prime (fase 3), FURIOUS | id 36: EYE DASH con obsidiana llorosa, rastro de magma y 3 choques (creeper, creeper cargado, volcan) / ejecutor: dragon / forzar: /dpb attack furious_eye_dash
+  - llamada por: `force/furious_eye_dash`, `p2/sq_pick`
+  - llama: `edh/start`
+- **`edh/hit`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/f_hit`, `edh/f_hit3`, `edh/w_boom`, `edh/w_hit`
+  - ganchos: `dpbvfx puff`
+- **`edh/k`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: constantes / ejecutor: cualquiera / forzar: /function dke:edh/k
+  - llamada por: `edh/start`, load, `rc/eye`
+- **`edh/mg_put`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/mg_try`
+  - ganchos: `dpbhook tempblock`, `dpbvfx puff`
+- **`edh/mg_rv`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/clean`, `edh/mg_tick`
+  - ganchos: `dpbvfx puff`
+- **`edh/mg_tick`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/tick`
+  - llama: `edh/fc_new`, `edh/mg_rv`
+  - ganchos: `dpbvfx puff`
+- **`edh/mg_try`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] FURIOUS EYE DASH: rastro de magma de 1 bloque bajo la rueda (bloque del suelo bajo el centro; si es aire prueba 1 mas abajo) / ejecutor: rueda dke.edh.w (rueda grande, centro a 3.1 del suelo) / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `edh/w_step`
+  - llama: `edh/mg_put`
+- **`edh/mk`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: crea una rueda (marcador dke.edh.w) de nivel $l (1 grande, 2 al 75 %, 3 al 25 %) en estado $st (1 formacion / 2 carga) / ejecutor: cualquiera (posicion = centro, rotacion = direccion) / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/e_stop`
+  - llama: `edh/mk_w`
+- **`edh/mk_d`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] sin cuadrados de obsidiana: la rueda (cuadrados, aro y ojo) la dibuja el mod (dpbvfx spin ... eyewheel); se deja la funcion para no romper llamadas / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/mk_w`, `edh/w_form`
+- **`edh/mk_w`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] con $fur 1 la rueda lleva el tag dke.edh.f (FURIOUS EYE DASH) / ejecutor: rueda nueva / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `edh/mk`
+  - llama: `edh/mk_d`, `edh/w_chg0`
+- **`edh/n_hit`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] al tercer choque la rueda se parte en 2 ruedas menores (edh/split) / ejecutor: rueda dke.edh.w / forzar: /dpbhook chest eye y dejarse golpear
+  - llamada por: `edh/w_hit`
+  - llama: `edh/split`, `edh/split_fx`, `edh/w_chg0`
+  - ganchos: `dpbvfx lines`
+- **`edh/split`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] la rueda normal que se rompe (3.er choque, edh/n_hit, o pared, edh/w_boom) se parte en 2: suelta 2 ojos hacia los lados (edh/e_kid) que rebotan y forman cada uno una rueda menor (grande -> 75 %, 75 % -> 25 %; la de 25 % no se parte: maximo 7 ruedas) / ejecutor: rueda dke.edh.w (en su centro) / forzar: /dpbhook chest eye y dejarse golpear 3 veces
+  - llamada por: `edh/n_hit`, `edh/w_boom`
+  - llama: `edh/e_kid`
+- **`edh/split_fx`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/f_hit3`, `edh/n_hit`, `edh/w_boom`, `edh/w_dash`
+  - ganchos: `dpbvfx puff`
+- **`edh/start`**: EYE DASH | Prime (fase 3) | id 35: ojo de ender con rueda de engranaje que carga y recorre el suelo, explota y se parte / ejecutor: dragon / forzar: /dpb attack eye_dash
+  - llamada por: `edh/fstart`, `force/eye_dash`, `p2/sq_pick`
+  - llama: `edh/clean`, `edh/e_init`, `edh/k`
+  - ganchos: `dpbvfx spin`
+- **`edh/tbl`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] rueda de 4 bloques de ancho (3 y 1 en las hijas). v211: EYE DASH: tabla de fotogramas (storage dke:edh t.l1/l2/l3, 64 cada uno; generado por kit/tools/gen_edh.py) / ejecutor: servidor (load) / forzar: /function dke:edh/tbl
+  - llamada por: load
+- **`edh/tick`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `edh/clean`, `edh/e_tick`, `edh/fc_tick`, `edh/mg_tick`, `edh/w_tick`
+  - ganchos: `dpbvfx spin`
+- **`edh/vd`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: $vd 1 si no hay suelo en los 3 bloques bajo la parte baja de la rueda / ejecutor: rueda (en su posicion) / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_fall`, `edh/w_step`
+- **`edh/w_boom`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] la rueda normal que explota contra una pared se parte en 2 (edh/split) / ejecutor: rueda dke.edh.w / forzar: /dpbhook chest eye cerca de una pared
+  - llamada por: `edh/w_gr`
+  - llama: `edh/hit`, `edh/split`, `edh/split_fx`
+  - ganchos: `dpbvfx lines`
+- **`edh/w_chg`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_tick`
+  - llama: `edh/c_fx`, `edh/w_shot`
+  - ganchos: `dpbvfx fx`, `dpbvfx puff`
+- **`edh/w_chg0`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: empieza la carga: suena spindash charging (dke:fx.edh.charge, 96 ticks) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/f_land`, `edh/mk_w`, `edh/n_hit`, `edh/w_formed`
+- **`edh/w_dash`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_tick`
+  - llama: `edh/split_fx`, `edh/w_step`
+  - ganchos: `dpbvfx puff`
+- **`edh/w_fall`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] 2 bloques por tick como en la carrera, y tambien se parte si choca con un muro cayendo / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_tick`
+  - llama: `edh/vd`, `edh/w_hit`, `edh/w_wall`
+  - ganchos: `dpbhook dget`
+- **`edh/w_form`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_tick`
+  - llama: `edh/mk_d`, `edh/w_formed`
+  - ganchos: `dpbvfx puff`
+- **`edh/w_formed`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_form`
+  - llama: `edh/w_chg0`
+  - ganchos: `dpbvfx puff`
+- **`edh/w_gr`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] escalones de la rueda: pared de 3+ bloques = explota; 1-2 bloques = sube; hueco de 1-2 bloques = baja (solo rodando, estado 4; de 3+ cae con edh/vd) / ejecutor: rueda dke.edh.w, posicionada en su punto de apoyo un poco por delante / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_wall`
+  - llama: `edh/w_boom`
+- **`edh/w_hit`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] la rueda ya no desaparece ni se parte al golpear a alguien: sigue de largo (cada jugador, un golpe por segundo como mucho: dke.edhc). La furiosa conserva lo suyo (edh/f_hit) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_fall`, `edh/w_step`
+  - llama: `edh/f_hit`, `edh/hit`, `edh/n_hit`
+- **`edh/w_kill`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] EYE DASH: quita la rueda y sus 4 cuadrados / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_tick`
+- **`edh/w_shot`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `edh/w_chg`
+  - ganchos: `dpbvfx puff`
+- **`edh/w_step`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] tras cada paso la rueda sigue el suelo y solo explota contra paredes de 3+ bloques (edh/w_wall) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_dash`
+  - llama: `edh/mg_try`, `edh/vd`, `edh/w_hit`, `edh/w_wall`
+- **`edh/w_tick`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] estado 6 = salto tras el choque furioso (edh/f_air) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `edh/tick`
+  - llama: `edh/d_upd`, `edh/f_air`, `edh/w_chg`, `edh/w_dash`, `edh/w_fall`, `edh/w_form`, `edh/w_kill`
+- **`edh/w_wall`**: [parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)] la rueda ya no se parte con los bloques: sigue la altura del suelo (sube o baja escalones de 1-2 bloques, edh/w_gr, mirando un poco por delante) y explota contra una pared de 3 o mas (edh/w_boom) / ejecutor: rueda dke.edh.w (en su centro y con su rotacion) / forzar: /function dke:force/eye_dash
+  - llamada por: `edh/w_fall`, `edh/w_step`
+  - llama: `edh/w_gr`
+
+## dke:(raiz)
+
+- **`ender_dragon_death`**: sin iglus del DKE (el del ataque 32 es temporal, TempBlocks) / ejecutor: dragon al morir / forzar: matar al dragon
+  - llamada por: tick_1s
+  - llama: `bq/end`, `cb/reset`, `compat/perch_lower`, `ender_dragon_death/ender_dragon_loot`, `ender_dragon_death/kill_crystal`
+  - programa: `compat/final_broken_play`
+  - ganchos: `dpbhook tempblock`, `dpbvfx fog`, `dpbvfx skyclear`
+- **`load`**: v34: FURIOUS HYPERCHARGE
+  - llamada por: `etiqueta #minecraft:load`
+  - llama: `cb/init`, `compat/bar_init`, `compat/music_reset`, `cr/pick_reset`, `ds/unmark`, `edh/k`, `edh/tbl`, `fbl/rv`, `fdk/clean`, `fdr/vb_rv`, `grid/init`, `gsp/clear`, `omt/unmark`, `osl/clean`, `p1s/reset`, `p2/sq_reset`, `sd/clean`, `sd/gw_end`
+  - programa: `tick_1s`
+- **`nv_cut`**: ejecutor: jugador. Vision nocturna larga -> 1 s de duracion (se apaga con el parpadeo normal del efecto)
+  - llamada por: `compat/seq_release`, tick_1s_player
+- **`tag_entities`**: sin nubes de aliento por variante / ejecutor: entidad nueva de la guarida / forzar: corre solo
+  - llamada por: tick
+  - llama: `tag_entities/tag_ticking`
+- **`tick`**
+  - llamada por: `pz/g_tick`
+  - llama: `compat/cloud_cap`, `tag_entities`, `tick_entities`, `tick_player`
+- **`tick_1s`**: cristales y tick del dragon pasados a Java (dpb.ai.dragon.DragonTick, dpb.island.EndCrystals) / ejecutor: servidor cada segundo / forzar: corre solo
+  - llamada por: load, tick_1s
+  - llama: `ender_dragon_death`, `isl/cull`, `raid/cg_clear`, `tick_1s_entities`, `tick_1s_player`
+  - programa: `tick_1s`
+- **`tick_1s_entities`**: el iglu va en Java (PrisonAttacks) / ejecutor: entidad dke.ticking / forzar: corre solo
+  - llamada por: tick_1s
+  - llama: `tick_1s_entities/enderman_behavior`
+- **`tick_1s_player`**: sin encantamientos ni objetos del DKE (borrados para un botin propio) / ejecutor: cada jugador / forzar: corre solo
+  - llamada por: tick_1s
+  - llama: `nv_cut`, `tick_1s_player/forced_land_countdown`
+- **`tick_entities`**: fuera colmillos, varas, onda y nubes de aliento de las variantes del DKE (borradas) / ejecutor: entidad dke.ticking / forzar: corre solo
+  - llamada por: tick
+  - llama: `tick_entities/clean_island`, `tick_entities/hazards`, `tick_entities/hazards/arm`, `tick_entities/landmine`, `tick_entities/projectile_behavior`
+- **`tick_player`**: sin encantamientos ni objetos del DKE (borrados para un botin propio) / ejecutor: cada jugador / forzar: corre solo
+  - llamada por: tick
+
+## dke:ender_dragon_death
+
+- **`ender_dragon_death/ender_dragon_loot`**: hueco para el botin personalizado del dragon (el del DKE se borro); por ahora no suelta nada / ejecutor: jugador mas cercano al morir el dragon / forzar: /function dke:ender_dragon_death/ender_dragon_loot
+  - llamada por: ender_dragon_death
+- **`ender_dragon_death/kill_crystal`**
+  - llamada por: `compat/roar_lost`, ender_dragon_death
+  - ganchos: `dpbhook dset`
+
+## dke:ev
+
+- **`ev/arm`**: [parte de EVOLVED VORTEX (Prime)] ejecutor: brazo (marker en el CENTRO, ya girado este tick), en su posicion y rotacion. Desde el tick 102 aumenta el radio (centesimas de bloque) sin dejar de girar; luego coloca su beacon.
+  - llamada por: `ev/tick`
+  - llama: `ev/arm_die`, `ev/b`
+- **`ev/arm_die`**: [parte de EVOLVED VORTEX (Prime)] 
+  - llamada por: `ev/arm`
+- **`ev/b`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/arm`
+  - llama: `ev/b_fx`, `ev/hit`, `ev/w1`, `ev/w2`
+  - ganchos: `dpbvfx shape`
+- **`ev/b_fx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/b`
+  - ganchos: `dpbvfx shape`
+- **`ev/circle`**: [parte de EVOLVED VORTEX (Prime)] 3 s tras la caida: circulo de 5 beacons negros (radio 4) girando alrededor del tridente
+  - llamada por: `ev/vtick`
+  - llama: `ev/mk`
+- **`ev/cl_0`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_1`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_2`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_3`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_4`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_5`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_6`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_7`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_8`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/cl_9`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/colors`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/start`
+- **`ev/end`**: [parte de EVOLVED VORTEX (Prime)] 
+  - llamada por: `ev/tick`, `p2/sq_reset`
+- **`ev/finish`**: [parte de EVOLVED VORTEX (Prime)] segundo ciclo hecho: desaparece el tridente y el centro
+  - llamada por: `ev/vtick`
+- **`ev/fly`**: [parte de EVOLVED VORTEX (Prime)] tridente volando (2 b/tick en 8 sub-pasos de 0,25). Ejecutor: el tridente. Cae al chocar con un bloque.
+  - llamada por: `ev/tick`
+  - llama: `ev/fly_fx`, `ev/fly_step`, `ev/land`
+- **`ev/fly_fx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/fly`
+  - ganchos: `dpbvfx shape`
+- **`ev/fly_step`**: [parte de EVOLVED VORTEX (Prime)] 
+  - llamada por: `ev/fly`, `ev/fly_step`
+  - llama: `ev/fly_step`, `ev/land`
+- **`ev/hit`**: [parte de EVOLVED VORTEX (Prime)] ejecutor: jugador tocado por un beacon negro. Explosion de creeper (radio 2) con etiqueta PROPIA dke.ev.cre: f1/off (corre cada tick fuera de la fase 1) mata todo creeper dke.f1cre antes de que explote, por eso no se usa f1/hz_hit. Cooldown 20 ticks (dke.hzx).
+  - llamada por: `ev/b`
+  - llama: `ev/hit_fx`
+- **`ev/hit_fx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/hit`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_0`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_1`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_10`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_11`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_12`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_13`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_14`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_15`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_2`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_3`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_4`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_5`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_6`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_7`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_8`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/hx_9`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/land`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/fly`, `ev/fly_step`
+  - llama: `ev/land_fx`, `ev/sw_start`
+  - ganchos: `dpbvfx shape`
+- **`ev/land_fx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/land`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ev/mc_0`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_1`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_10`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_11`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_12`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_13`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_14`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_15`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_2`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_3`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_4`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_5`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_6`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_7`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_8`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mc_9`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`ev/mk`**: [parte de EVOLVED VORTEX (Prime)] crea el beacon negro (el brazo ya esta invocado con tag dke.ev.new) y reparte ids
+  - llamada por: `ev/circle`
+- **`ev/path`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx`
+  - ganchos: `dpbvfx puff`
+- **`ev/rel_fx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vfx`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ev/release`**: [parte de EVOLVED VORTEX (Prime)] 2 s despues del circulo: los beacons de este vortice se alejan a 3 b/s (15 centesimas por tick) sin dejar de girar
+  - llamada por: `ev/vtick`
+- **`ev/start`**: EVOLVED VORTEX | Prime (fase 3) | id 16: tridente negro; donde cae, vortice con columna de humo y 5 beacons negros que giran y se alejan / ejecutor: dragon / forzar: /dpb attack evolved_vortex
+  - llamada por: `force/evolved_vortex`, `p2/sq_pick`
+  - llama: `ev/colors`
+- **`ev/sw_m`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/tick`
+  - ganchos: `dpbvfx puff`
+- **`ev/sw_start`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/land`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`ev/throw`**: [parte de EVOLVED VORTEX (Prime)] ejecutor: dragon. Lanza el tridente (glow negro) hacia un jugador al azar (a sus pies).
+  - llamada por: `ev/tick`
+- **`ev/tick`**: [parte de EVOLVED VORTEX (Prime)] cada tick mientras $va>=1 (desde p2/sched)
+  - llamada por: `p2/sched`
+  - llama: `ev/arm`, `ev/end`, `ev/fly`, `ev/sw_m`, `ev/throw`, `ev/vtick`
+- **`ev/vfx`**: [parte de EVOLVED VORTEX (Prime)] colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/vtick`
+  - llama: `ev/path`, `ev/rel_fx`, `ev/vfx_m`
+  - ganchos: `dpbvfx shape`
+- **`ev/vfx_m`**: [parte de EVOLVED VORTEX (Prime)] dibuja el fotograma $(k) de la espiral y del circulo magico (ticks pares) y el $(c) del cierre (si 0..9). Ejecutor: marcador dke.ev.c. Forzar: /function dke:force/evolved_vortex
+  - llamada por: `ev/vfx`
+  - llama: `ev/cl_$(c)`, `ev/hx_$(k)`, `ev/mc_$(k)`
+- **`ev/vtick`**: [parte de EVOLVED VORTEX (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ev/tick`
+  - llama: `ev/circle`, `ev/finish`, `ev/release`, `ev/vfx`
+  - ganchos: `dpbvfx shape`
+- **`ev/w1`**: [parte de EVOLVED VORTEX (Prime)] 
+  - llamada por: `ev/b`, `ev/w1`, `p2/fd_bk`
+  - llama: `ev/w1`
+- **`ev/w2`**: [parte de EVOLVED VORTEX (Prime)] 
+  - llamada por: `ev/b`, `ev/w2`, `p2/fd_bk`
+  - llama: `ev/w2`
+
+## dke:f1
+
+- **`f1/a1`**: WITHER STREAM | Chaos Prison (fase 1) | id a1: chorro de calaveras wither al jugador; cada 10, escopeta de 5 / ejecutor: dragon / forzar: /dpb attack cp/a1
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a1_fire`
+- **`f1/a10`**: SONIC BOOM x5 | Chaos Prison (fase 1) | id a10: 5 sonic booms a puntos cerca del jugador mas lejano / ejecutor: dragon / forzar: /dpb attack cp/a10
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a10_fire`, `f1/a10_init`, `f1/atk_end`, `f1/d5_line`, `f1/drm_part`
+- **`f1/a10_fire`**: [parte de SONIC BOOM x5 (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a10`, `f1/hc_sonic`
+  - llama: `f1/sonic_start`, `fx/cp/sonic`
+- **`f1/a10_init`**: [parte de SONIC BOOM x5 (Chaos Prison)] 
+  - llamada por: `f1/a10`, `f1/hc_sonic`
+  - llama: `f1/drm_spawn`
+- **`f1/a11`**: TOWER BEACONS | Chaos Prison (fase 1) | id a11: las torres marcan al dragon 5 s y el dragon lanza 5 rafagas de 5 beacons / ejecutor: dragon / forzar: /dpb attack cp/a11
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a11_crit`, `f1/a11_end`, `f1/a11_init`, `f1/a11_lines`, `f1/a11_volley`, `f1/walls_on_big`
+- **`f1/a11_crit`**: [parte de TOWER BEACONS (Chaos Prison)] t101-110: las 3 filas se sustituyen por particulas de critico (cada 2 ticks)
+  - llamada por: `f1/a11`
+  - llama: `f1/crit_go`
+- **`f1/a11_end`**: [parte de TOWER BEACONS (Chaos Prison)] 
+  - llamada por: `f1/a11`
+  - llama: `f1/atk_end`, `f1/walls_off`
+- **`f1/a11_init`**: [parte de TOWER BEACONS (Chaos Prison)] 
+  - llamada por: `f1/a11`
+- **`f1/a11_lines`**: [parte de TOWER BEACONS (Chaos Prison)] carga de las torres al dragon con el rayo violeta con textura (lines cbeam: 1, 2 y 3 hebras) en vez de lineas de end_rod / ejecutor: dragon (as marcadores dke.f1bpos) / forzar: /dpb attack cp/a11
+  - llamada por: `f1/a11`
+  - ganchos: `dpbvfx lines`
+- **`f1/a11_volley`**: [parte de TOWER BEACONS (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a11`
+  - llama: `f1/bm_d`, `f1/bm_p`, `fx/cp/beacon`
+- **`f1/a12`**: CREEPER MARK | Chaos Prison (fase 1) | id a12: 3 veces marca al jugador mas lejano y deja un creeper inmovil / ejecutor: dragon / forzar: /dpb attack cp/a12
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a12_init`, `f1/a12_mark`, `f1/a12_spawn`, `f1/atk_end`
+- **`f1/a12_init`**: [parte de CREEPER MARK (Chaos Prison)] 
+  - llamada por: `f1/a12`
+- **`f1/a12_mark`**: [parte de CREEPER MARK (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a12`
+- **`f1/a12_spawn`**: [parte de CREEPER MARK (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a12`
+  - llama: `fx/cp/smoke`
+- **`f1/a13`**: HYPERCHARGE (CP) | Chaos Prison (fase 1) | id a13: ghast inmovil 12 s sobre el dragon; si no muere, 3 laseres de TRU.E, calaveras y escopeta / ejecutor: dragon / forzar: /dpb attack cp/a13
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a13_ghast`, `f1/a13_init`, `f1/a13_laser`, `f1/a13_tower`
+- **`f1/a13_cancel`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] Ghast destruido: se cancela la hiper carga (cooldown normal, sin descanso)
+  - llamada por: `f1/a13_ghast`
+  - llama: `f1/a13_tower_off`, `f1/atk_end`
+- **`f1/a13_finish`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] Fin de la hiper carga: sin obsidiana; descanso de 10 s (torres, dragon y pasivos quietos)
+  - llamada por: `f1/a13_laser`
+  - llama: `f1/a13_tower_off`, `f1/atk_end`, `f1/walls_off`
+- **`f1/a13_ghast`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a13`
+  - llama: `f1/a13_cancel`, `f1/a13_start`
+- **`f1/a13_init`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a13`
+  - llama: `f1/a13_regen`, `fx/cp/ghast`
+- **`f1/a13_laser`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] 
+  - llamada por: `f1/a13`
+  - llama: `f1/a13_finish`, `f1/a13_next`, `f1/hc_skull`, `f1/hc_sonic`
+- **`f1/a13_next`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] Siguiente laser sin recarga: salta directo al disparo (bosstime 2251 = inicio del laser TRU.E, el dragon ya esta arriba)
+  - llamada por: `f1/a13_laser`
+- **`f1/a13_regen`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] 
+  - llamada por: `f1/a13_init`
+  - llama: `f1/a13_regen_one`
+- **`f1/a13_regen_one`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] sin tipos de cristal del DKE (set_type borrado) / ejecutor: el de siempre / forzar: regeneracion de torres
+  - llamada por: `f1/a13_regen`
+  - llama: `crystals/regenerate/end_crystal_effects`
+  - ganchos: `dpbvfx puff`
+- **`f1/a13_start`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a13_ghast`
+  - llama: `f1/walls_on_big`
+- **`f1/a13_tower`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] La torre regenerada (dke.f1hc) repite el abanico de 7 sonic booms (t16) sin descanso mientras dure la hiper carga. $tt solo lo usa esta funcion ($big=1 congela las torres normales)
+  - llamada por: `f1/a13`
+  - llama: `f1/t16`
+- **`f1/a13_tower_off`**: [parte de HYPERCHARGE (CP) (Chaos Prison)] 
+  - llamada por: `f1/a13_cancel`, `f1/a13_finish`
+- **`f1/a14`**: WITHER BURST | Chaos Prison (fase 1) | id a14: 5 rafagas de 5 calaveras wither en abanico / ejecutor: dragon / forzar: /dpb attack wither_burst_dragon
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/x1d_end`, `f1/x1d_fire`
+- **`f1/a15`**: FIRE BARRAGE | Chaos Prison (fase 1) | id a15: 10 cargas igneas, una cada 0,3 s / ejecutor: dragon / forzar: /dpb attack fire_barrage_dragon
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/x2d_end`, `f1/x2d_fire`
+- **`f1/a16`**: FANG LINES | Chaos Prison (fase 1) | id a16: 5 lineas de colmillos de evoker hacia el jugador mas lejano / ejecutor: dragon / forzar: /dpb attack fang_lines_dragon
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/x3d_end`, `f1/x3d_head`, `f1/x3d_new`
+- **`f1/a17`**: FANG CROSS | Chaos Prison (fase 1) | id a17: un + de colmillos sobre el jugador que se cierra hacia el centro / ejecutor: dragon / forzar: /dpb attack fang_cross_dragon
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/x4d_end`, `f1/x4d_init`, `f1/x4d_r0`, `f1/x4d_r1`, `f1/x4d_r2`, `f1/x4d_r3`, `f1/x4d_r4`, `f1/x4d_r5`, `f1/x4d_r6`, `f1/x4d_r7`, `f1/x4d_r8`, `f1/x4d_warn`
+- **`f1/a19`**: ARROW RAIN | Chaos Prison (fase 1) | id a19: marca 6 puntos y cae una lluvia de flechas en cada uno / ejecutor: dragon / forzar: /dpb attack arrow_rain_dragon
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/x6d_drop`, `f1/x6d_end`, `f1/x6d_init`, `f1/x6d_mark`
+  - ganchos: `dpbvfx groundring`
+- **`f1/a1_fire`**: [parte de WITHER STREAM (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a1`
+  - llama: `f1/atk_end`, `f1/d_shotgun`, `f1/shoot_skull_d`, `f1/untag`, `fx/cp/skull`
+- **`f1/a2`**: SHULKER VOLLEY | Chaos Prison (fase 1) | id a2: 12 balas de shulker rectas hacia el jugador, una cada 4 ticks / ejecutor: dragon / forzar: /dpb attack cp/a2
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`, `f1/bullets`
+- **`f1/a3`**: BLIND SHOT | Chaos Prison (fase 1) | id a3: bola de fuego ultra de TRU.E hacia el jugador mas cercano / ejecutor: dragon / forzar: /dpb attack cp/a3
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`, `f1/shoot_blind`, `f1/untag`
+- **`f1/a4`**: TRU.E LASER | Chaos Prison (fase 1) | id a4: el laser de TRU.E (bosstime 2001; vfx.client.TeLaser) / ejecutor: dragon / forzar: /dpb attack cp/a4
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`
+- **`f1/a5`**: WIND BARRAGE | Chaos Prison (fase 1) | id a5: cargas de viento hacia el jugador mas lejano / ejecutor: dragon / forzar: /dpb attack cp/a5
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a5_fire`
+- **`f1/a5_fire`**: [parte de WIND BARRAGE (Chaos Prison)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a5`
+  - llama: `f1/atk_end`, `f1/shoot_wind`, `f1/untag`, `fx/cp/wind`
+- **`f1/a6`**: LANDMINES | Chaos Prison (fase 1) | id a6: vuelve a poner las minas en 8 puntos fijos alrededor del centro / ejecutor: dragon / forzar: /dpb attack cp/a6
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`, `f1/mines_reset`
+- **`f1/a7`**: DOUBLE TRU.E LASER | Chaos Prison (fase 1) | id a7: dos laseres de TRU.E seguidos / ejecutor: dragon / forzar: /dpb attack cp/a7
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/a7_second`, `f1/atk_end`
+- **`f1/a7_second`**: [parte de DOUBLE TRU.E LASER (Chaos Prison)] 
+  - llamada por: `f1/a7`
+- **`f1/a8`**: THUNDER MARK | Chaos Prison (fase 1) | id a8: 4 marcas de rayo sobre cada jugador, cada 1 s / ejecutor: dragon / forzar: /dpb attack cp/a8
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`, `f1/bolt_mark`, `f1/bolt_mark_last`
+- **`f1/a9`**: SONIC BOOM x3 | Chaos Prison (fase 1) | id a9: 3 sonic booms: 2 s siguiendo, 1 s fijo y dispara / ejecutor: dragon / forzar: /dpb attack cp/a9
+  - llamada por: `f1/atk_tick`
+  - llama: `f1/atk_end`, `f1/d_fire`, `f1/d_hold`, `f1/d_init`, `f1/d_mark`
+- **`f1/ar_tick`**: flechas de los pillagers de t20: se borran al clavarse o a los 3 s (no se pueden recoger). Ejecutor: global, cada tick desde compat/phase_tick si hay alguna. Forzar: /function dke:force/cp/t20
+  - llamada por: `compat/phase_tick`
+- **`f1/atk_end`**: ataques nuevos del dragon a20-a25 (dke:cpn/*: shulkers, flechas, espadas del suelo, laser, huevo de creeper, bebe jinete) en la bolsa de Chaos Prison. Al acabar un ataque se borran sus piezas (cpn/clean). Ejecutor: dragon. Forzar: /function dke:force/cp/a<N>
+  - llamada por: `cpn/a20`, `cpn/a21`, `cpn/a22`, `cpn/a25`, `cpn/a26`, `cpn/a27`, `cpn/a28`, `cpn/a29`, `cpn/a30`, `cpn/a31`, `cpn/a32`, `cpn/a33`, `cpn/a34`, `cpn/a35`, `cpn/a36`, `cpn/a37`, `cpn/a38`, `cpn/a39`, `cpn/lz_end`, `f1/a10`, `f1/a11_end`, `f1/a12`, `f1/a13_cancel`, `f1/a13_finish`, `f1/a1_fire`, `f1/a2`, `f1/a3`, `f1/a4`, `f1/a5_fire`, `f1/a6`, `f1/a7`, `f1/a8`, `f1/a9`, `f1/x1d_end`, `f1/x2d_end`, `f1/x3d_end`, `f1/x4d_end`, `f1/x6d_end`, `force/cp/a1`, `force/cp/a10`, `force/cp/a11`, `force/cp/a12`, `force/cp/a13`, `force/cp/a14`, `force/cp/a15`, `force/cp/a16`, `force/cp/a17`, `force/cp/a19`, `force/cp/a2`, `force/cp/a20`, `force/cp/a21`, `force/cp/a22`, `force/cp/a23`, `force/cp/a25`, `force/cp/a26`, `force/cp/a27`, `force/cp/a28`, `force/cp/a29`, `force/cp/a3`, `force/cp/a30`, `force/cp/a31`, `force/cp/a32`, `force/cp/a33`, `force/cp/a34`, `force/cp/a35`, `force/cp/a36`, `force/cp/a37`, `force/cp/a38`, `force/cp/a39`, `force/cp/a4`, `force/cp/a5`, `force/cp/a6`, `force/cp/a7`, `force/cp/a8`, `force/cp/all_a`, `force/cp/stop`
+  - llama: `cpn/clean`
+- **`f1/atk_tick`**: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
+  - llamada por: `f1/cycle`
+  - llama: `cpn/a20`, `cpn/a21`, `cpn/a22`, `cpn/a23`, `cpn/a25`, `cpn/a26`, `cpn/a27`, `cpn/a28`, `cpn/a29`, `cpn/a30`, `cpn/a31`, `cpn/a32`, `cpn/a33`, `cpn/a34`, `cpn/a35`, `cpn/a36`, `cpn/a37`, `cpn/a38`, `cpn/a39`, `f1/a1`, `f1/a10`, `f1/a11`, `f1/a12`, `f1/a13`, `f1/a14`, `f1/a15`, `f1/a16`, `f1/a17`, `f1/a19`, `f1/a2`, `f1/a3`, `f1/a4`, `f1/a5`, `f1/a6`, `f1/a7`, `f1/a8`, `f1/a9`, `fx/cp/a_start`
+- **`f1/beam_park`**: "apaga" el rayo de un cristal (ejecutor: cristal). beam_target no se puede borrar (MC-122840): se apunta al bloque del propio cristal
+  - llamada por: `f1/lc_end`
+  - ganchos: `dpbhook dget`
+- **`f1/beam_to`**: rayo del cristal (ejecutor) al marcador con tag dke.f1bto
+  - llamada por: `f1/lc_start`
+- **`f1/bm_d`**: el beacon ya no es un modelo: item_display vacio que el mod dibuja como laser (dpbvfx pillar en bm_tick, con espiral y anillos) / ejecutor: marcador de referencia / forzar: /dpb attack cp/a<N> (rafaga de beacons)
+  - llamada por: `f1/a11_volley`
+- **`f1/bm_fire`**: v37: fuego en cada bloque por el que pasa un beacon de la rafaga (avanza 0,45/tick, sin huecos). Solo sobre suelo (no en el vacio).
+  - llamada por: `vrt/mv_tick`
+  - llama: `f1/bm_fire_at`
+- **`f1/bm_fire_at`**
+  - llamada por: `f1/bm_fire`
+  - llama: `#dke:bm_fire_mod`
+- **`f1/bm_fire_mod`**: Requiere Illager Invasion. Sin el mod esta funcion no se carga (id de bloque desconocido) y no pasa nada mas.
+  - llamada por: `etiqueta #dke:bm_fire_mod`, `f1/bm_fire_at`, `lzr/fire_at`
+- **`f1/bm_hit_d`**: sin creeper ni nube: dano de explosion y estallido del mod / ejecutor: jugador tocado / forzar: /dpb attack cp/a<N>
+  - llamada por: `f1/bm_tick`
+  - ganchos: `dpbvfx lines`
+- **`f1/bm_hit_p`**: sin creeper ni nube: dano de explosion y estallido del mod / ejecutor: jugador tocado / forzar: /dpb attack cp/a<N>
+  - llamada por: `f1/bm_tick`
+  - ganchos: `dpbvfx lines`
+- **`f1/bm_p`**: el beacon ya no es un modelo: item_display vacio que el mod dibuja como laser (dpbvfx pillar en bm_tick, con espiral y anillos) / ejecutor: marcador de referencia / forzar: /dpb attack cp/a<N> (rafaga de beacons)
+  - llamada por: `f1/a11_volley`, `f1/t21_fire`
+- **`f1/bm_tick`**: rayos del dragon cargado con el rayo violeta con textura (lines pbeam) que deja un rastro de charcos de lava morada (VFX) en vez de fuego magico / ejecutor: item_display dke.f1bm / forzar: /dpb attack cp/a11
+  - llamada por: `f1/run`, `vrt/tick`
+  - llama: `f1/bm_hit_d`, `f1/bm_hit_p`
+  - ganchos: `dpbvfx lines`
+- **`f1/bolt_mark`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a8`
+  - llama: `fx/cp/bolt`
+- **`f1/bolt_mark_last`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a8`
+  - llama: `fx/cp/bolt`
+- **`f1/bolt_tick`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/run`
+  - ganchos: `dpbvfx shape`
+- **`f1/bullets`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a2`
+  - llama: `fx/cp/void`, `sb/volley`
+- **`f1/circ_start`**: Circulo de invocacion: radio 22 alrededor del centro de la isla (entre los circulos de rayos 13 y 30), angulo inicial aleatorio
+  - llamada por: `f1/spawn_ender`
+- **`f1/cph`**: golpe de los ataques nuevos de Chaos Prison / torres de Prime. Ejecutor: jugador. $(d) = dano (magia: ignora armadura). Enfriamiento de 1 s por jugador (dke.f1cd) para que un ataque no golpee cada tick
+  - llamada por: Java ChestAttacks, PrisonAttacks, `cpn/sw_tick`, `fdr/mc_boom`, `mb/boom`
+- **`f1/cq_a`**: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
+  - llamada por: `f1/pick`
+- **`f1/cq_t`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/tpick`
+- **`f1/crit_go`**
+  - llamada por: `f1/a11_crit`
+  - llama: `f1/crit_step`
+- **`f1/crit_step`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/crit_go`, `f1/crit_step`
+  - llama: `f1/crit_step`
+- **`f1/cycle`**
+  - llamada por: `f1/run`
+  - llama: `f1/atk_tick`, `f1/pick`, `f1/rest_tick`
+- **`f1/d5_line`**: mira de fijado nueva (lines aim, a = ticks hasta quedar fija: 40 en a9, 60 en a10) / ejecutor: dragon (as marcador) / forzar: /dpb attack cp/a9 o cp/a10
+  - llamada por: `f1/a10`, `f1/hc_sonic`
+  - ganchos: `dpbvfx lines`
+- **`f1/d_fire`**
+  - llamada por: `f1/a9`
+  - llama: `f1/sonic_start`
+- **`f1/d_hold`**: sin groundring (la mira nueva de lines aim ya marca al jugador) / ejecutor: dragon / forzar: /dpb attack cp/a9 o cp/a10
+  - llamada por: `f1/a9`
+  - llama: `f1/dline`
+- **`f1/d_init`**
+  - llamada por: `f1/a9`
+- **`f1/d_mark`**: sin groundring (la mira nueva de lines aim ya marca al jugador) / ejecutor: dragon / forzar: /dpb attack cp/a9 o cp/a10
+  - llamada por: `f1/a9`
+  - llama: `f1/dline`
+- **`f1/d_shotgun`**: Dragon (ejecutor): 5 calaveras wither en abanico (-24,-12,0,12,24) hacia el jugador con dke.f1t
+  - llamada por: `f1/a1_fire`, `f1/hc_skull_fire`
+  - llama: `f1/sk_d`
+- **`f1/dline`**: mira de fijado nueva (lines aim, a = ticks hasta quedar fija: 40 en a9, 60 en a10) / ejecutor: dragon (as marcador) / forzar: /dpb attack cp/a9 o cp/a10
+  - llamada por: `f1/d_hold`, `f1/d_mark`
+  - ganchos: `dpbvfx lines`
+- **`f1/drm_part`**: sin groundring (la mira nueva de lines aim ya marca al jugador) / ejecutor: dragon / forzar: /dpb attack cp/a9 o cp/a10
+  - llamada por: `f1/a10`, `f1/hc_sonic`
+- **`f1/drm_spawn`**
+  - llamada por: `f1/a10_init`
+- **`f1/ender_one`**
+  - llamada por: `f1/spawn_ender`
+- **`f1/eye_fire`**: el disparo pasivo es una TNT animada (lines tnt: gira, parpadea, brillo rojo, estela y humo) en vez del atomo / ejecutor: dragon / forzar: automatico en Chaos Prison (f1/passives)
+  - llamada por: `f1/p5`
+  - ganchos: `dpbvfx lines`
+- **`f1/eye_hit`**: explosion de la TNT (roja; el humo lo pone el mod al desaparecer la entidad) / ejecutor: item_display dke.f1eye / forzar: automatico en Chaos Prison
+  - llamada por: `f1/eye_tick`
+  - ganchos: `dpbvfx lines`
+- **`f1/eye_tick`**: sin el atomo: la TNT la dibuja el mod siguiendo a la entidad / ejecutor: item_display dke.f1eye / forzar: automatico en Chaos Prison
+  - llamada por: `f1/run`
+  - llama: `f1/eye_hit`
+- **`f1/flap`**: v214: aleteo del dragon repuesto en Chaos Prison y Ender Dragon Prime (el dragon va Silent para quitar el rugido ambiente, y Silent tambien quita el aleteo del cliente). ~1 aleteo cada 20 ticks con tono aleatorio, volumen 5 como el vanilla.
+  - llamada por: `p2/tick`
+- **`f1/fw_one`**: ejecutor: cohete de ballesta. Sin tiempo de vida propio (no explota en el aire); al impactar con una entidad explota normalmente
+  - llamada por: `f1/fw_tick`
+- **`f1/fw_tick`**: v307: cohetes de las ballestas (ataque pillagers de t20): solo explotan si IMPACTAN al jugador. Si van a chocar con un bloque o llevan demasiado tiempo en el aire se eliminan SIN explosion (evita las particulas y el lag). Se llama cada tick desde compat/phase_tick
+  - llamada por: `compat/phase_tick`
+  - llama: `f1/fw_one`
+- **`f1/hc_arrow`**: Una flecha en la direccion actual (rotacion del contexto), a 3 bloques de la torre
+  - llamada por: `f1/hc_shotgun`
+  - ganchos: `dpbhook tower`
+- **`f1/hc_shotgun`**
+  - llamada por: `f1/t23_arrows`
+  - llama: `f1/hc_arrow`
+- **`f1/hc_skull`**
+  - llamada por: `f1/a13_laser`
+  - llama: `f1/hc_skull_fire`
+- **`f1/hc_skull_fire`**
+  - llamada por: `f1/hc_skull`
+  - llama: `f1/d_shotgun`, `f1/shoot_skull_d`, `f1/untag`
+- **`f1/hc_sonic`**: Escopeta warden en bucle: 3 s marcando + 1 s de espera, dispara en 81, reinicia en 83
+  - llamada por: `f1/a13_laser`
+  - llama: `f1/a10_fire`, `f1/a10_init`, `f1/d5_line`, `f1/drm_part`
+- **`f1/hit_blind`**
+  - llamada por: `true_ending:boss/ultra_fireball_hit`
+  - llama: `true_ending:boss/shockwave/find_ground`
+- **`f1/hit_speed`**
+  - llamada por: `true_ending:boss/ultra_fireball_hit`
+  - llama: `true_ending:boss/shockwave/find_ground`
+- **`f1/hit_wither`**
+  - llamada por: `true_ending:boss/ultra_fireball_hit`
+  - llama: `true_ending:boss/shockwave/find_ground`
+- **`f1/hz_hit`**: golpe del rayo de la jaula sin creeper ni nube de explosion: dano de explosion, empujon hacia arriba, estallido del mod (lines blast) y sonido; cooldown 20 ticks por jugador / ejecutor: jugador alcanzado por un rayo (thunder/lightning_damage) / forzar: tocar un rayo en Chaos Prison
+  - llamada por: `tick_entities/hazards/thunder/lightning_damage`
+  - ganchos: `dpbvfx lines`
+- **`f1/hz_speed`**: Velocidad de los rayos (beacons): ciclo de 70 s = 35 s sentido normal + 35 s sentido inverso.
+  - llamada por: `f1/run`
+- **`f1/hz_summon`**: rayos de la jaula de la Chaos Prison (antes dragons/thunder_dragon/summon_hazards; las variantes se borraron) / ejecutor: posicion del centro (f1/run) / forzar: empieza la Chaos Prison
+  - llamada por: `f1/run`
+- **`f1/init`**: ataques 33-39 de la Chaos Prison (Java PrisonAttacks: spell, sweep, fireballs, thunder, missiles, amethysts, lasers) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a33..a39
+  - llamada por: `f1/prime_towers`, `f1/run`
+  - ganchos: `dpbhook island`
+- **`f1/lc_beam`**: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo): un tick del haz: raycast, cuenta de ticks fuera de la isla ($lcx) y dibujo. Fuera de la isla el mod lo desvanece en 14 ticks / ejecutor: marcador que gira, en el origen del haz y con su rotacion / forzar: /function dke:force/cp/t31 o a23
+  - llamada por: `f1/lc_tick`
+  - llama: `f1/lc_ray`
+  - ganchos: `dpbvfx dslineto`
+- **`f1/lc_charge`**: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo): carga (1 s): solo sonidos, la energia la dibuja el mod desde lc_start / ejecutor: cristal de la torre / forzar: /function dke:force/cp/t31
+  - llamada por: `f1/t31`
+- **`f1/lc_clean`**: borra el cristal del laser y sus marcadores. Ejecutor: cualquiera. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/lc_end`, `f1/lc_start`, `f1/off`, `f1/tower_end`
+- **`f1/lc_end`**: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t31`
+  - llama: `f1/beam_park`, `f1/lc_clean`, `f1/tower_end`
+  - ganchos: `dpbvfx flash`
+- **`f1/lc_fire`**: antes de subir el laser se toma la ultima posicion del jugador mas cercano y la direccion queda fija. Ejecutor: cristal de la torre. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/t31`
+- **`f1/lc_hit`**: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo): impacto: nube de aliento invisible, dano en 4,5 bloques y rompe perlas, sin particulas / ejecutor: marcador que gira, posicion = impacto / forzar: /function dke:force/cp/t31
+  - llamada por: `f1/lc_stop`
+  - llama: `ds/hit_e`, `true_ending:other/shatter_ender_pearl`
+  - ganchos: `dpbhook fire`
+- **`f1/lc_ray`**: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo): raycast sin particulas: solo dano (24) y final del haz; si lleva mas de 3 ticks fuera de la isla ($lcx) ya no hace dano / ejecutor: marcador dke.f1lr o dke.cpnlr, posicion = punto del rayo / forzar: /function dke:force/cp/t31 o a23
+  - llamada por: `f1/lc_beam`, `f1/lc_ray`
+  - llama: `ds/hit_e`, `f1/lc_ray`, `f1/lc_stop`
+- **`f1/lc_rot`**: aplica la rotacion del laser ($(y), $(p)). Ejecutor: marcador dke.f1lr. Forzar: /function dke:force/cp/t31
+  - llamada por: `cpn/lz_tick`, `f1/lc_tick`
+- **`f1/lc_start`**: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t31`
+  - llama: `f1/beam_to`, `f1/lc_clean`
+  - ganchos: `dpbvfx fx`
+- **`f1/lc_stop`**: LASER DE BARRIDO con el mod (magenta, como el DEATHSTRIKE, con impacto pixelado en el suelo): el haz toca un bloque: final marcado como "sobre la isla" (dke.f1lh) e impacto / ejecutor: f1/lc_ray / forzar: /function dke:force/cp/t31
+  - llamada por: `f1/lc_ray`
+  - llama: `f1/lc_hit`
+- **`f1/lc_tick`**: cada tick del laser: la direccion horizontal ya no sigue al jugador (se fija en lc_fire con su ultima posicion antes de subir); sube de 90 (abajo) a -10 en 100 ticks. Ejecutor: cristal de la torre. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/t31`
+  - llama: `f1/lc_beam`, `f1/lc_rot`
+- **`f1/line_go`**
+  - llamada por: `ds/sg_tick`
+  - llama: `f1/line_step`
+- **`f1/line_step`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/line_go`, `f1/line_step`
+  - llama: `f1/line_step`
+- **`f1/mine_at`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/mine_one`
+  - llama: `fx/cp/mine`
+- **`f1/mine_one`**: Una mina en una de 8 posiciones fijas alrededor del centro (suelo por heightmap). Sin spreadplayers.
+  - llamada por: `f1/mines_reset`
+  - llama: `f1/mine_at`
+- **`f1/mines_reset`**
+  - llamada por: `f1/a6`
+  - llama: `f1/mine_one`
+- **`f1/mute`**: v206: dragon SILENCIADO en Chaos Prison (fase 1): Silent + corta sus sonidos (tambien los de los playsound de TRU.E)
+  - llamada por: `f1/tick`
+  - ganchos: `dpbhook dset`
+- **`f1/next_pick`**: elige (hasta 2) las proximas torres que se regeneran (dke.f1next en su marcador dke.f1pos): esas llevan la capa de
+  - llamada por: `f1/p2`, `f1/passives`
+- **`f1/off`**: ataques 26-32 de la Chaos Prison (Java PrisonAttacks: slam, meteors, rods, servants, bounce, sonic, igloo) en la bolsa / ejecutor: dragon / forzar: /dpb attack cp/a26..a32
+  - llamada por: `f1/tick`, `p1s/chaos_begin`, `p2/skip_do`
+  - llama: `f1/lc_clean`, `f1/walls_off`
+  - ganchos: `dpbhook cpx`, `dpbhook tower`
+- **`f1/p2`**: se regeneran las torres preseleccionadas (dke.f1next, las que llevan la capa de TowerFx) / ejecutor: dragon / forzar: romper un cristal y esperar 20 s en Chaos Prison
+  - llamada por: `f1/passives`
+  - llama: `f1/next_pick`, `f1/regen_one`
+- **`f1/p3`**
+  - llamada por: `f1/passives`
+  - llama: `f1/spawn_ender`
+- **`f1/p5`**: v317: antes bola de fuego ultra (shoot_ultra); ahora 1 ojo de ender recto (no teledirigido)
+  - llamada por: `f1/passives`
+  - llama: `f1/eye_fire`, `f1/untag`
+- **`f1/passives`**: sin enderman mutante ni zombies en la pelea con el dragon (solo en la raid) / ejecutor: dragon / forzar: automatico en Chaos Prison
+  - llamada por: `f1/run`
+  - llama: `f1/next_pick`, `f1/p2`, `f1/p3`, `f1/p5`
+- **`f1/pick`**: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
+  - llamada por: `f1/cycle`
+  - llama: `f1/cq_a`, `f1/pick_cnt`, `f1/pick_reset`, `f1/pick_rnd`, `f1/pick_take`, `f1/pick_wait`
+- **`f1/pick_cnt`**: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
+  - llamada por: `f1/pick`
+- **`f1/pick_reset`**: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
+  - llamada por: `f1/pick`
+- **`f1/pick_rnd`**: Ultimate v87-v88 MACRO ($n): numero al azar 1..n
+  - llamada por: `f1/pick`
+- **`f1/pick_take`**: a9 (sonic boom x3) vuelve a la bolsa: llevaba fuera desde v87 y nunca salia / ejecutor: dragon / forzar: /dpb attack cp/a9
+  - llamada por: `f1/pick`
+- **`f1/pick_wait`**: a11/a13 sin usar que no pueden salir solo porque una torre esta atacando ($ta) -> $wbig 1: el dragon espera y f1/towers no empieza otro ataque / ejecutor: dragon / forzar: automatico (f1/pick)
+  - llamada por: `f1/pick`
+- **`f1/pil_end`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/pil_tick`
+  - ganchos: `dpbvfx shape`
+- **`f1/pil_fire`**: dispara flechas Power 2 en vez de cohetes. Ejecutor: pillager de t20. Forzar: /function dke:force/cp/t20
+  - llamada por: `f1/pil_tick`
+  - llama: `f1/pil_shot`
+- **`f1/pil_shot`**: flecha de los saqueadores como las de las torres (dpbhook tower shot: atraviesa bloques y apunta compensando la gravedad) / ejecutor: saqueador de t20, en la boca de la ballesta / forzar: /dpb attack cp/t20
+  - llamada por: `f1/pil_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/pil_spawn`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t20_init`
+  - ganchos: `dpbvfx shape`
+- **`f1/pil_tick`**: Ejecutor: illager invocado (t20, NoAI). Desaparece a los 15 s (300 ticks)
+  - llamada por: `f1/run`
+  - llama: `f1/pil_end`, `f1/pil_fire`
+- **`f1/prime_off`**: v315: limpia el estado de los ataques de torre usados en Ender Dragon Prime (sin tocar peligros/minas de Prime)
+  - llamada por: `f1/prime_off_chk`, `f1/prime_towers`, `p2/sched`
+- **`f1/prime_off_chk`**: v322: limpia el estado de torres de Prime solo si estaba activo
+  - llamada por: `f1/prime_towers`
+  - llama: `f1/prime_off`
+- **`f1/prime_towers`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `p2/sched`
+  - llama: `f1/init`, `f1/prime_off`, `f1/prime_off_chk`, `f1/towers`, `fx/cp/trail`
+- **`f1/ray_go`**: sonic boom con la textura vanilla del warden (lines sboom) / ejecutor: el que dispara, mirando al blanco / forzar: /dpb attack cp/a10
+  - llamada por: `f1/t16_fire`
+  - llama: `f1/sonic_ray`
+  - ganchos: `dpbvfx lines`
+- **`f1/regen_one`**: sin tipos de cristal del DKE (set_type borrado) / ejecutor: el de siempre / forzar: regeneracion de torres
+  - llamada por: `f1/p2`
+  - llama: `crystals/regenerate/end_crystal_effects`
+  - ganchos: `dpbhook island`, `dpbvfx puff`
+- **`f1/rest_tick`**: Descanso de 10 s tras la hiper carga: $big=1 mantiene torres y pasivos pausados; cycle no inicia ataques
+  - llamada por: `f1/cycle`
+- **`f1/rm_spawn`**
+  - llamada por: `f1/t15_init`, `f1/t19_init`
+- **`f1/run`**: los rayos los crea f1/hz_summon / ejecutor: el de siempre / forzar: empieza la Chaos Prison
+  - llamada por: `f1/tick`
+  - llama: `f1/bm_tick`, `f1/bolt_tick`, `f1/cycle`, `f1/eye_tick`, `f1/hz_speed`, `f1/hz_summon`, `f1/init`, `f1/passives`, `f1/pil_tick`, `f1/towers`, `f1/wall_tick`, `f1/wmine_tick`, `f1/wsk_tick`, `fx/cp/trail`
+- **`f1/sculk_hit`**: golpe del laser de sculk / ejecutor: jugador alcanzado / forzar: /function dke:force/cp/t15
+  - llamada por: `f1/sculk_ray`
+- **`f1/sculk_ray`**: dano del laser de sculk, bloque a bloque hacia arriba y sin particulas; cada jugador una sola vez / ejecutor: f1/sculk_up / forzar: /function dke:force/cp/t15
+  - llamada por: `f1/sculk_ray`, `f1/sculk_up`
+  - llama: `f1/sculk_hit`, `f1/sculk_ray`
+- **`f1/sculk_up`**: laser de sculk hacia arriba con ondas del warden que suben pegadas a el (lo dibuja el mod; antes sonic_boom de particulas). Mismo dano que antes: 10 en un cilindro de 1,6 hasta 128 bloques / ejecutor y posicion: punto del suelo / forzar: /function dke:force/cp/t15 o t17
+  - llamada por: `f1/t15_fire`, `f1/t17_fire`
+  - llama: `f1/sculk_ray`, `sfx/sb2`
+  - ganchos: `dpbvfx fx`
+- **`f1/shoot_blind`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a3`
+  - llama: `fx/cp/blind`
+- **`f1/shoot_skull_d`**: calavera wither propia del mod (dpbhook tower skull: atraviesa paredes, 3D con estela negra) en vez de la vanilla / ejecutor: dragon o torre, con el giro del disparo / forzar: /dpb attack cp/a14
+  - llamada por: `f1/a1_fire`, `f1/hc_skull_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/shoot_skull_t`**: calavera wither propia del mod (dpbhook tower skull: atraviesa paredes, 3D con estela negra) en vez de la vanilla / ejecutor: dragon o torre, con el giro del disparo / forzar: /dpb attack cp/a14
+  - llamada por: `f1/t2_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/shoot_wind`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a5_fire`
+  - llama: `f1/vec`, `f1/vec_kill`
+- **`f1/sk_boom`**: explosion de calavera wither hecha por script (como la vanilla de potencia 1: impacto directo 8 + Wither II 10 s, onda 5 hasta 2,5 bloques; no rompe bloques) con el sonido al 30 % del volumen vanilla. Ejecutor: calavera dke.f1sk (desde f1/sk_hit). Forzar: /function dke:force/wither_burst_dragon o /function dke:force/cp/t2
+  - llamada por: `f1/sk_hit`
+  - llama: `f1/sk_snd`
+- **`f1/sk_d`**: calavera wither propia del mod (dpbhook tower skull: atraviesa paredes, 3D con estela negra) en vez de la vanilla / ejecutor: dragon o torre, con el giro del disparo / forzar: /dpb attack cp/a14
+  - llamada por: `f1/d_shotgun`, `f1/x1d_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/sk_guard`**: particulas forzadas solo a jugadores a <=96 bloques (rendimiento). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `compat/phase_tick`
+- **`f1/sk_hit`**: si la calavera wither de DKE va a chocar (jugador o bloque en este tick o el siguiente) explota por script (f1/sk_boom) con el sonido al 30 %, antes de que lo haga la vanilla (volumen fijo). Ejecutor: calavera dke.f1sk, cada tick desde compat/phase_tick. Forzar: /function dke:force/wither_burst_dragon o /function dke:force/cp/t2
+  - llamada por: `compat/phase_tick`
+  - llama: `f1/sk_boom`
+- **`f1/sk_s`**: calavera wither propia del mod (dpbhook tower skull: atraviesa paredes, 3D con estela negra) en vez de la vanilla / ejecutor: dragon o torre, con el giro del disparo / forzar: /dpb attack cp/a14
+  - llamada por: `f1/t3_bonus`, `f1/x1t_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/sk_snd`**: sonido de explosion de calavera al 30 % (vanilla: volumen 1 que baja hasta 0 a 64 bloques). Se toca a 2 bloques del jugador en la direccion de la calavera, con el volumen ya calculado por distancia (asi se oye de donde viene). Ejecutor: jugador a <=64 bloques de la calavera dke.f1skb. Forzar: /function dke:force/wither_burst_dragon o /function dke:force/cp/t2
+  - llamada por: `f1/sk_boom`
+- **`f1/sonic_ray`**: sin puff sonic (no se veia): el rayo entero lo dibuja lines sboom en sonic_start/ray_go; aqui solo el dano / ejecutor: el que dispara, avanzando / forzar: /dpb attack cp/a9
+  - llamada por: `f1/ray_go`, `f1/sonic_ray`, `f1/sonic_start`
+  - llama: `f1/sonic_ray`
+- **`f1/sonic_start`**: sonic boom con la textura vanilla del warden (lines sboom, 64 bloques) / ejecutor: dragon o torre, mirando al blanco / forzar: /dpb attack cp/a9
+  - llamada por: `ds/sg_fire`, `f1/a10_fire`, `f1/d_fire`, `f1/t1_fire`
+  - llama: `f1/sonic_ray`, `fx/cp/sonic_hit`, `sfx/sb2`
+  - ganchos: `dpbvfx lines`
+- **`f1/spawn_ender`**: Executor: jugador elegido. 2 endermen en circulo (opuestos), enfadados con el
+  - llamada por: `f1/p3`
+  - llama: `f1/circ_start`, `f1/ender_one`
+- **`f1/spots`**: Ejecutor: jugador (en su posicion). Crea 2 marcadores dke.f1prm a 10-18 bloques de el (spreadplayers, separados al menos 10), como los pillagers de v51
+  - llamada por: `f1/t20_init`, `f1/t22_init`
+- **`f1/t1`**: TOWER SONIC | Torres (Chaos Prison y Prime) | id t1: marca que sigue al jugador por el suelo y sonic boom desde la torre / ejecutor: cristal torre / forzar: /dpb attack cp/t1
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t1_fire`, `f1/t1_hold`, `f1/t1_init`, `f1/t1_mark`, `f1/tower_end`
+- **`f1/t10`**: TOWER LASER (apagado) | Torres (Chaos Prison y Prime) | id t10: laser del DKE; desactivado, acaba al momento / ejecutor: cristal torre / forzar: /dpb attack cp/t10
+  - llamada por: `f1/tower_tick`
+  - llama: `crystals/laser/end_crystal_laser_charging`, `crystals/laser/end_crystal_laser_trigger`, `f1/tower_end`
+- **`f1/t12`**: ANTIGRAVITY | Torres (Chaos Prison y Prime) | id t12: columna de levitacion de 9x9 durante 4 s / ejecutor: cristal torre / forzar: /dpb attack cp/t12
+  - llamada por: `f1/tower_tick`
+  - llama: `crystals/antigrav`, `f1/tower_end`
+- **`f1/t13`**: PORTAL | Torres (Chaos Prison y Prime) | id t13: teletransporta hasta 3 jugadores junto a otro cristal / ejecutor: cristal torre / forzar: /dpb attack cp/t13
+  - llamada por: `f1/tower_tick`
+  - llama: `crystals/portal/trigger`, `f1/tower_end`
+- **`f1/t14`**: FIERY | Torres (Chaos Prison y Prime) | id t14: aura de fuego (3 de dano, radio 3,5) durante 4 s / ejecutor: cristal torre / forzar: /dpb attack cp/t14
+  - llamada por: `f1/tower_tick`
+  - llama: `crystals/fiery`, `f1/tower_end`
+- **`f1/t15`**: SCULK VERTICAL | Torres (Chaos Prison y Prime) | id t15: 5 circulos en el suelo y laseres hacia arriba con ondas del warden / ejecutor: cristal torre / forzar: /dpb attack cp/t15
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t15_fire`, `f1/t15_init`, `f1/tower_end`
+- **`f1/t15_fire`**: [parte de SCULK VERTICAL (torres)] sale el laser de cada circulo (f1/sculk_up) / ejecutor: cristal torre / forzar: /function dke:force/cp/t15
+  - llamada por: `f1/t15`
+  - llama: `f1/sculk_up`
+- **`f1/t15_init`**: [parte de SCULK VERTICAL (torres)] 
+  - llamada por: `f1/t15`
+  - llama: `f1/rm_spawn`
+  - ganchos: `dpbvfx fx`
+- **`f1/t16`**: SONIC FAN | Torres (Chaos Prison y Prime) | id t16: abanico vertical de 7 sonic booms / ejecutor: cristal torre / forzar: /dpb attack cp/t16
+  - llamada por: `f1/a13_tower`, `f1/tower_tick`
+  - llama: `f1/t16_fire`, `f1/t16_pts`, `f1/t1_hold`, `f1/t1_init`, `f1/t1_mark`, `f1/tower_end`
+- **`f1/t16_fire`**: [parte de SONIC FAN (torres)] Abanico de 7 sonic booms desde el cristal hacia el marcador del jugador (centro = directo al jugador; resto a +-2,5, +-5 y +-8,5 bloques en Y)
+  - llamada por: `f1/t16`
+  - llama: `f1/ray_go`, `sfx/sb2`
+- **`f1/t16_pts`**: [parte de SONIC FAN (torres)] particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t16`
+  - ganchos: `dpbvfx shape`
+- **`f1/t17`**: SCULK VERTICAL x5 | Set of Fools (fase 0) | id t17: 5 ciclos de SCULK VERTICAL con marca que salta / ejecutor: cristal torre / forzar: /dpb attack cp/t17
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t17_fire`, `f1/t17_mark`, `f1/t1_hold`, `f1/t1_init`, `f1/tower_end`
+  - ganchos: `dpbvfx fx`, `dpbvfx groundring`
+- **`f1/t17_fire`**: [parte de SCULK VERTICAL x5 (torres)] laser de sculk hacia arriba desde la marca (f1/sculk_up) / ejecutor: cristal torre / forzar: /function dke:force/cp/t17
+  - llamada por: `f1/t17`
+  - llama: `f1/sculk_up`
+- **`f1/t17_mark`**: [parte de SCULK VERTICAL x5 (torres)] punteria del sonic boom vertical: ya no sigue al jugador: cada 10 ticks la marca salta a un punto al azar
+  - llamada por: `f1/t17`
+  - llama: `f1/t17_pick`, `f1/tline`
+- **`f1/t17_pick`**: [parte de SCULK VERTICAL x5 (torres)] la marca del sonic boom vertical salta a un punto al azar (radio 6, sobre el suelo) junto a un jugador al azar / ejecutor: cristal torre (f1/t17_mark) / forzar: /function dke:force/cp/t17
+  - llamada por: `f1/t17_mark`
+- **`f1/t19`**: WIND MINES | Torres (Chaos Prison y Prime) | id t19: 5 minas alrededor del jugador que estallan en cargas de viento / ejecutor: cristal torre / forzar: /dpb attack cp/t19
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t19_init`, `f1/tower_end`
+- **`f1/t19_init`**: [parte de WIND MINES (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t19`
+  - llama: `f1/rm_spawn`, `f1/wmine_spawn`, `fx/cp/mine`
+- **`f1/t1_fire`**: [parte de TOWER SONIC (torres)] 
+  - llamada por: `f1/t1`, `f1/t7`
+  - llama: `f1/sonic_start`
+- **`f1/t1_hold`**: [parte de TOWER SONIC (torres)] Marca fija (ya no sigue al jugador) durante la espera de 1 s antes del sonic boom
+  - llamada por: `f1/t1`, `f1/t16`, `f1/t17`, `f1/t7`
+  - llama: `f1/tline`
+- **`f1/t1_init`**: [parte de TOWER SONIC (torres)] 
+  - llamada por: `f1/t1`, `f1/t16`, `f1/t17`, `f1/t7`
+- **`f1/t1_mark`**: [parte de TOWER SONIC (torres)] la marca sigue al jugador por el suelo (si salta o vuela no sube con el) / ejecutor: cristal torre / forzar: /function dke:force/cp/t1
+  - llamada por: `f1/t1`, `f1/t16`, `f1/t7`
+  - llama: `f1/tline`
+- **`f1/t2`**: TOWER SKULLS | Torres (Chaos Prison y Prime) | id t2: calaveras wither hacia el jugador mas lejano / ejecutor: cristal torre / forzar: /dpb attack cp/t2
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t2_fire`, `f1/tower_end`
+- **`f1/t20`**: PILLAGERS | Torres (Chaos Prison y Prime) | id t20: 2 saqueadores inmoviles con ballesta multishot / ejecutor: cristal torre / forzar: /dpb attack cp/t20
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t20_init`, `f1/tower_end`
+- **`f1/t20_init`**: [parte de PILLAGERS (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t20`
+  - llama: `f1/pil_spawn`, `f1/spots`, `fx/cp/summon_p`
+- **`f1/t21`**: BEACON SHOT | Torres (Chaos Prison y Prime) | id t21: un beacon desde la base de la torre al jugador mas lejano / ejecutor: cristal torre / forzar: /dpb attack cp/t21
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t21_fire`, `f1/tower_end`
+- **`f1/t21_fire`**: [parte de BEACON SHOT (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t21`
+  - llama: `f1/bm_p`, `fx/cp/beacon`
+- **`f1/t22`**: WITHER SKELETONS | Torres (Chaos Prison y Prime) | id t22: 2 esqueletos wither que desaparecen a los 30 s / ejecutor: cristal torre / forzar: /dpb attack cp/t22
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t22_init`, `f1/tower_end`
+- **`f1/t22_init`**: [parte de WITHER SKELETONS (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t22`
+  - llama: `f1/spots`, `f1/wsk_spawn`, `fx/cp/summon_w`
+- **`f1/t23`**: ARROW SHOTGUN | Torres (Chaos Prison y Prime) | id t23: 5 escopetas de 10 flechas al jugador mas cercano / ejecutor: cristal torre / forzar: /dpb attack cp/t23
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t23_arrows`, `f1/tower_end`
+- **`f1/t23_arrows`**: [parte de ARROW SHOTGUN (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t23`
+  - llama: `f1/hc_shotgun`, `fx/cp/arrows`
+- **`f1/t24`**: WITHER BURST (torre) | Torres (Chaos Prison y Prime) | id t24: 5 rafagas de 5 calaveras en abanico / ejecutor: cristal torre / forzar: /dpb attack wither_burst_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/x1t_end`, `f1/x1t_fire`
+- **`f1/t25`**: FIRE BARRAGE (torre) | Torres (Chaos Prison y Prime) | id t25: 10 cargas igneas, una cada 0,3 s / ejecutor: cristal torre / forzar: /dpb attack fire_barrage_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/x2t_end`, `f1/x2t_fire`
+- **`f1/t26`**: FANG LINES (torre) | Torres (Chaos Prison y Prime) | id t26: 5 lineas de colmillos seguidas / ejecutor: cristal torre / forzar: /dpb attack fang_lines_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/x3t_end`, `f1/x3t_head`, `f1/x3t_new`
+- **`f1/t27`**: FANG CROSS (torre) | Torres (Chaos Prison y Prime) | id t27: un + de colmillos que se cierra / ejecutor: cristal torre / forzar: /dpb attack fang_cross_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/x4t_end`, `f1/x4t_init`, `f1/x4t_r0`, `f1/x4t_r1`, `f1/x4t_r2`, `f1/x4t_r3`, `f1/x4t_r4`, `f1/x4t_r5`, `f1/x4t_r6`, `f1/x4t_r7`, `f1/x4t_r8`, `f1/x4t_warn`
+- **`f1/t29`**: ARROW RAIN (torre) | Torres (Chaos Prison y Prime) | id t29: 6 puntos marcados y lluvia de flechas / ejecutor: cristal torre / forzar: /dpb attack arrow_rain_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/x6t_drop`, `f1/x6t_end`, `f1/x6t_init`, `f1/x6t_mark`
+  - ganchos: `dpbvfx groundring`
+- **`f1/t2_fire`**: [parte de TOWER SKULLS (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t2`
+  - llama: `f1/shoot_skull_t`, `f1/untag`, `fx/cp/skull`
+- **`f1/t3`**: TOWER EYES | Torres (Chaos Prison y Prime) | id t3: ojos lanzados al jugador; al acabar, escopeta de 5 calaveras / ejecutor: cristal torre / forzar: /dpb attack cp/t3
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t3_bonus`, `f1/t3_fire`, `f1/tower_end`
+- **`f1/t30`**: BOW TOWER | Torres (Chaos Prison y Prime) | id t30: arco que dispara 10 flechas Poder 5 y Empuje 2 / ejecutor: cristal torre / forzar: /dpb attack bow_tower
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/tb_end`, `f1/tb_fire`, `f1/tb_start`
+- **`f1/t31`**: CRYSTAL LASER | Torres (Chaos Prison y Prime) | id t31: cristal extra sobre la torre que dispara el laser de TRU.E / ejecutor: cristal torre / forzar: /dpb attack cp/t31
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/lc_charge`, `f1/lc_end`, `f1/lc_fire`, `f1/lc_start`, `f1/lc_tick`
+- **`f1/t3_bonus`**: [parte de TOWER EYES (torres)] Torre (ejecutor: el cristal): 5 calaveras wither en abanico (-24,-12,0,12,24 grados) hacia el jugador mas lejano
+  - llamada por: `f1/t3`
+  - llama: `f1/sk_s`, `f1/untag`
+- **`f1/t3_fire`**: [parte de TOWER EYES (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t3`
+  - llama: `crystals/launcher/fire`, `fx/cp/void`
+- **`f1/t4`**: OBSIDIAN RING | Torres (Chaos Prison y Prime) | id t4: anillo de muros de obsidiana durante 10 s / ejecutor: cristal torre / forzar: /dpb attack cp/t4
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/tower_end`, `f1/walls_on`
+- **`f1/t7`**: TOWER SONIC x2 | Torres (Chaos Prison y Prime) | id t7: dos sonic booms seguidos como t1 / ejecutor: cristal torre / forzar: /dpb attack cp/t7
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t1_fire`, `f1/t1_hold`, `f1/t1_init`, `f1/t1_mark`, `f1/tower_end`
+- **`f1/t8`**: FANG WAVE | Torres (Chaos Prison y Prime) | id t8: ola de colmillos que viaja de la torre al jugador / ejecutor: cristal torre / forzar: /dpb attack cp/t8
+  - llamada por: `f1/tower_tick`
+  - llama: `f1/t8_head`, `f1/t8_init`, `f1/tower_end`
+- **`f1/t8_head`**: [parte de FANG WAVE (torres)] 
+  - llamada por: `f1/t8`
+- **`f1/t8_init`**: [parte de FANG WAVE (torres)] mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t8`
+  - llama: `fx/cp/fang`
+- **`f1/tb_arrow`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/tb_fire`
+  - ganchos: `dpbhook tower`
+- **`f1/tb_end`**
+  - llamada por: `f1/t30`
+  - llama: `f1/tower_end`
+  - ganchos: `dpbhook tower`
+- **`f1/tb_fire`**: ejecutor: cristal. Una flecha del arco hacia el jugador marcado (si ya no esta, el mas cercano)
+  - llamada por: `f1/t30`
+  - llama: `f1/tb_arrow`
+- **`f1/tb_hit`**: ejecutor: jugador alcanzado por una flecha del arco (advancement dke:tb_hit). Empuje 2: lo empuja 3 bloques alejandose del arco (1,5 si hay pared)
+  - llamada por: `logro dke:tb_hit`
+  - llama: `f1/tb_push`
+- **`f1/tb_push`**
+  - llamada por: `f1/tb_hit`
+- **`f1/tb_start`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t30`
+  - llama: `fx/cp/arrows`
+- **`f1/tick`**: v315: f1/off solo cuando f1 estaba activo ($dke.f1 o $init); antes corria cada tick en fase 3 y habria borrado los marcadores de los ataques de torre de Ender Dragon Prime
+  - llamada por: `pz/g_f1`
+  - llama: `f1/mute`, `f1/off`, `f1/run`
+  - ganchos: `dpbhook dset`
+- **`f1/tline`**: punteria de la torre = laser azul del mod de la torre a la marca; el final sigue al jugador con un poco de retraso (antes linea de particulas de warden) / ejecutor: cristal torre / forzar: /function dke:force/cp/t1
+  - llamada por: `f1/t17_mark`, `f1/t1_hold`, `f1/t1_mark`
+  - ganchos: `dpbvfx laser`
+- **`f1/tower_end`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/lc_end`, `f1/t1`, `f1/t10`, `f1/t12`, `f1/t13`, `f1/t14`, `f1/t15`, `f1/t16`, `f1/t17`, `f1/t19`, `f1/t2`, `f1/t20`, `f1/t21`, `f1/t22`, `f1/t23`, `f1/t3`, `f1/t4`, `f1/t7`, `f1/t8`, `f1/tb_end`, `f1/tower_tick`, `f1/x1t_end`, `f1/x2t_end`, `f1/x3t_end`, `f1/x4t_end`, `f1/x6t_end`, `force/arrow_rain_tower`, `force/bow_tower`, `force/cp/all_t`, `force/cp/stop`, `force/cp/t1`, `force/cp/t10`, `force/cp/t12`, `force/cp/t13`, `force/cp/t14`, `force/cp/t15`, `force/cp/t16`, `force/cp/t17`, `force/cp/t19`, `force/cp/t2`, `force/cp/t20`, `force/cp/t21`, `force/cp/t22`, `force/cp/t23`, `force/cp/t24`, `force/cp/t25`, `force/cp/t26`, `force/cp/t27`, `force/cp/t29`, `force/cp/t3`, `force/cp/t30`, `force/cp/t31`, `force/cp/t4`, `force/cp/t7`, `force/cp/t8`, `force/fang_cross_tower`, `force/fang_lines_tower`, `force/fire_barrage_tower`, `force/tnt_toss_tower`, `force/wither_burst_tower`, `p1s/to_s2`
+  - llama: `f1/lc_clean`
+- **`f1/tower_tick`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/towers`
+  - llama: `f1/t1`, `f1/t10`, `f1/t12`, `f1/t13`, `f1/t14`, `f1/t15`, `f1/t16`, `f1/t17`, `f1/t19`, `f1/t2`, `f1/t20`, `f1/t21`, `f1/t22`, `f1/t23`, `f1/t24`, `f1/t25`, `f1/t26`, `f1/t27`, `f1/t29`, `f1/t3`, `f1/t30`, `f1/t31`, `f1/t4`, `f1/t7`, `f1/t8`, `f1/tower_end`, `fx/cp/t_start`
+- **`f1/towers`**: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: global. Forzar: /function dke:force/cp/a<N> o t<N>
+  - llamada por: `f1/prime_towers`, `f1/run`
+  - llama: `f1/tower_tick`, `f1/tpick`
+- **`f1/tpick`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/towers`
+  - llama: `f1/cq_t`, `f1/tpick_cnt`, `f1/tpick_reset`, `f1/tpick_rnd`, `f1/tpick_take`
+- **`f1/tpick_cnt`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/tpick`
+- **`f1/tpick_reset`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/tpick`
+- **`f1/tpick_rnd`**: Ultimate v87-v88 MACRO ($n): numero al azar 1..n
+  - llamada por: `f1/tpick`
+- **`f1/tpick_take`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `f1/tpick`
+- **`f1/untag`**
+  - llamada por: `f1/a1_fire`, `f1/a3`, `f1/a5_fire`, `f1/hc_skull_fire`, `f1/p5`, `f1/t2_fire`, `f1/t3_bonus`
+- **`f1/vec`**
+  - llamada por: `f1/shoot_wind`, `f1/x2d_sh`, `f1/x2t_sh`, `raid/hs_shot`
+- **`f1/vec_kill`**
+  - llamada por: `f1/shoot_wind`, `f1/x2d_sh`, `f1/x2t_sh`, `raid/hs_shot`
+- **`f1/wall_tick`**: Como el marcador dke.f1tw (en el cristal). 200 ticks = 10 s; se retira antes si la torre muere.
+  - llamada por: `f1/run`
+  - llama: `f1/walls_off`
+- **`f1/walls_off`**
+  - llamada por: `f1/a11_end`, `f1/a13_finish`, `f1/off`, `f1/wall_tick`
+  - llama: `f1/walls_off_b`, `f1/walls_off_big`
+- **`f1/walls_off_b`**: v39: capa extra inferior del cubo (y-1). Solo retira lo colocado: nunca el obsidiana propia del pilar (tiene obsidiana/bedrock debajo).
+  - llamada por: `f1/walls_off`
+- **`f1/walls_off_big`**
+  - llamada por: `f1/walls_off`
+  - llama: `f1/walls_off_big_b`
+- **`f1/walls_off_big_b`**: v39: capa extra inferior del cubo (y-1). Solo retira lo colocado: nunca el obsidiana propia del pilar (tiene obsidiana/bedrock debajo).
+  - llamada por: `f1/walls_off_big`
+- **`f1/walls_on`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t4`
+  - llama: `f1/walls_on_b`, `fx/cp/obsid`
+- **`f1/walls_on_b`**: v39: capa extra inferior del cubo (y-1). Solo sobre aire.
+  - llamada por: `f1/walls_on`
+- **`f1/walls_on_big`**: Como el marcador dke.f1bpos (posicion del cristal). Anillo de obsidiana de radio 3 (7x7, 4 de alto) hasta a11_end (sin temporizador de 10 s)
+  - llamada por: `f1/a11`, `f1/a13_start`
+  - llama: `f1/walls_on_big_b`
+- **`f1/walls_on_big_b`**: v39: capa extra inferior del cubo (y-1). Solo sobre aire.
+  - llamada por: `f1/walls_on_big`
+- **`f1/wmine_boom`**: 3x3 de wind charges (9) para que alcancen al jugador
+  - llamada por: `f1/wmine_tick`
+- **`f1/wmine_spawn`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t19_init`
+  - ganchos: `dpbvfx shape`
+- **`f1/wmine_tick`**: Ejecutor: mina de viento (item_display). Explota si un jugador se acerca a 2,5 bloques o a los 5 s (100 ticks)
+  - llamada por: `f1/run`
+  - llama: `f1/wmine_boom`
+- **`f1/wsk_end`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/wsk_tick`
+  - ganchos: `dpbvfx shape`
+- **`f1/wsk_spawn`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t22_init`
+  - ganchos: `dpbvfx shape`
+- **`f1/wsk_tick`**: Ejecutor: esqueleto wither invocado. Desaparece a los 30 s (600 ticks)
+  - llamada por: `f1/run`
+  - llama: `f1/wsk_end`
+- **`f1/x1d_end`**
+  - llamada por: `f1/a14`
+  - llama: `f1/atk_end`
+- **`f1/x1d_fire`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a14`
+  - llama: `f1/sk_d`, `fx/cp/skull`
+- **`f1/x1t_end`**
+  - llamada por: `f1/t24`
+  - llama: `f1/tower_end`
+- **`f1/x1t_fire`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t24`
+  - llama: `f1/sk_s`, `fx/cp/skull`
+- **`f1/x2d_end`**
+  - llamada por: `f1/a15`
+  - llama: `f1/atk_end`
+- **`f1/x2d_fire`**: sin llamas en la boca: lanza atomos / ejecutor: dragon / forzar: /function dke:force/cp/a2
+  - llamada por: `f1/a15`
+  - llama: `f1/x2d_sh`
+- **`f1/x2d_sh`**: el proyectil se ve como un atomo (tag dke.atom: el mod dibuja nucleo y orbitas y oculta la bola de fuego) / ejecutor: dragon / forzar: /function dke:force/cp/a2
+  - llamada por: `f1/x2d_fire`
+  - llama: `f1/vec`, `f1/vec_kill`
+- **`f1/x2t_end`**
+  - llamada por: `f1/t25`
+  - llama: `f1/tower_end`
+- **`f1/x2t_fire`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t25`
+  - llama: `f1/x2t_sh`, `fx/cp/fire`
+- **`f1/x2t_sh`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/x2t_fire`
+  - llama: `f1/vec`, `f1/vec_kill`
+- **`f1/x3d_end`**
+  - llamada por: `f1/a16`
+  - llama: `f1/atk_end`
+- **`f1/x3d_head`**
+  - llamada por: `f1/a16`
+- **`f1/x3d_new`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a16`
+  - llama: `fx/cp/fang`
+- **`f1/x3t_end`**
+  - llamada por: `f1/t26`
+  - llama: `f1/tower_end`
+- **`f1/x3t_head`**
+  - llamada por: `f1/t26`
+- **`f1/x3t_new`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t26`
+  - llama: `fx/cp/fang`
+- **`f1/x4d_end`**
+  - llamada por: `f1/a17`
+  - llama: `f1/atk_end`
+- **`f1/x4d_init`**: aviso de la cruz con VFX (lines cross, 40 ticks) en vez de particulas dust / ejecutor: dragon / forzar: /dpb attack cp/a17
+  - llamada por: `f1/a17`
+  - llama: `fx/cp/fang`
+  - ganchos: `dpbvfx lines`
+- **`f1/x4d_r0`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r1`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r2`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r3`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r4`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r5`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r6`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r7`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_r8`**
+  - llamada por: `f1/a17`
+- **`f1/x4d_warn`**: vacio: el aviso de la cruz lo dibuja el mod (lines cross en f1/x4d_init) / ejecutor: dragon / forzar: /dpb attack cp/a17
+  - llamada por: `f1/a17`
+- **`f1/x4t_end`**
+  - llamada por: `f1/t27`
+  - llama: `f1/tower_end`
+- **`f1/x4t_init`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t27`
+  - llama: `fx/cp/fang`
+- **`f1/x4t_r0`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r1`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r2`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r3`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r4`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r5`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r6`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r7`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_r8`**
+  - llamada por: `f1/t27`
+- **`f1/x4t_warn`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t27`
+  - ganchos: `dpbvfx shape`
+- **`f1/x6d_drop`**: DPB mod 1.0.2g: contorno morado
+  - llamada por: `f1/a19`
+- **`f1/x6d_end`**
+  - llamada por: `f1/a19`
+  - llama: `f1/atk_end`
+- **`f1/x6d_init`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a19`
+  - llama: `f1/x6d_pt`, `fx/cp/arrows`
+  - ganchos: `dpbvfx zone`
+- **`f1/x6d_mark`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/a19`
+- **`f1/x6d_pt`**
+  - llamada por: `f1/x6d_init`
+  - llama: `f1/x6d_pt2`
+- **`f1/x6d_pt2`**
+  - llamada por: `f1/x6d_pt`
+- **`f1/x6t_drop`**: cada flecha cae en un punto al azar hasta 2,5 bloques del centro de la marca (antes todas en el centro). Ejecutor: marker del punto. Forzar: /function dke:force/cp/t29
+  - llamada por: `f1/t29`
+  - llama: `f1/x6t_drop2`
+- **`f1/x6t_drop2`**: suelta la flecha en el punto desplazado ($(dx), $(dz)). Ejecutor: marker del punto. Forzar: /function dke:force/cp/t29
+  - llamada por: `f1/x6t_drop`
+  - ganchos: `dpbhook tower`
+- **`f1/x6t_end`**
+  - llamada por: `f1/t29`
+  - llama: `f1/tower_end`
+- **`f1/x6t_init`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t29`
+  - llama: `f1/x6t_pt`, `fx/cp/arrows`
+  - ganchos: `dpbvfx zone`
+- **`f1/x6t_mark`**: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
+  - llamada por: `f1/t29`
+- **`f1/x6t_pt`**: los puntos se reparten mas (hasta 12 bloques del jugador en X y Z, antes 6). Ejecutor: global, posicion = jugador mas lejano. Forzar: /function dke:force/cp/t29
+  - llamada por: `f1/x6t_init`
+  - llama: `f1/x6t_pt2`
+- **`f1/x6t_pt2`**
+  - llamada por: `f1/x6t_pt`
+
+## dke:fbl
+
+- **`fbl/b_tick`**: [parte de FURIOUS BLAST (Prime)] sin polvo morado (lo cubre el VFX de grietas). Ejecutor: marcador dke.fbl.b. Forzar: /dpb attack furious_blast
+  - llamada por: `compat/phase_tick`
+  - llama: `fbl/rv`
+- **`fbl/blk_0`**: [parte de FURIOUS BLAST (Prime)] un bloque del suelo (anillo 0): obsidiana o llorosa y su marcador dke.fbl.b (se encoge de fuera adentro). Ejecutor: centro del bloque (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+- **`fbl/blk_1`**: [parte de FURIOUS BLAST (Prime)] un bloque del suelo (anillo 1): obsidiana o llorosa y su marcador dke.fbl.b (se encoge de fuera adentro). Ejecutor: centro del bloque (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/blk_1f`, `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+- **`fbl/blk_1f`**: [parte de FURIOUS BLAST (Prime)] bloque de grieta (anillo 1) con magic fire encima: obsidiana + fuego + marcador dke.fbl.b con tag dke.fbl.f. Ejecutor: centro del bloque (fbl/sh_*). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+  - llama: `fbl/blk_1`
+- **`fbl/blk_2`**: [parte de FURIOUS BLAST (Prime)] un bloque del suelo (anillo 2): obsidiana o llorosa y su marcador dke.fbl.b (se encoge de fuera adentro). Ejecutor: centro del bloque (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/blk_2f`, `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+- **`fbl/blk_2f`**: [parte de FURIOUS BLAST (Prime)] bloque de grieta (anillo 2) con magic fire encima: obsidiana + fuego + marcador dke.fbl.b con tag dke.fbl.f. Ejecutor: centro del bloque (fbl/sh_*). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+  - llama: `fbl/blk_2`
+- **`fbl/blk_3`**: [parte de FURIOUS BLAST (Prime)] un bloque del suelo (anillo 3): obsidiana o llorosa y su marcador dke.fbl.b (se encoge de fuera adentro). Ejecutor: centro del bloque (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/blk_3f`, `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+- **`fbl/blk_3f`**: [parte de FURIOUS BLAST (Prime)] bloque de grieta (anillo 3) con magic fire encima: obsidiana + fuego + marcador dke.fbl.b con tag dke.fbl.f. Ejecutor: centro del bloque (fbl/sh_*). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+  - llama: `fbl/blk_3`
+- **`fbl/impact`**: [parte de FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/hit`
+  - llama: `fbl/launch`, `fbl/sh_1`, `fbl/sh_2`, `fbl/sh_3`, `fbl/sh_4`
+  - ganchos: `dpbvfx fx`, `dpbvfx smoke`, `dpbvfx sparks`
+- **`fbl/land`**: [parte de FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fbl/m_tick`
+  - ganchos: `dpbvfx flash`, `dpbvfx sparks`
+- **`fbl/launch`**: [parte de FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fbl/impact`
+  - ganchos: `dpbvfx trail`
+- **`fbl/m_tick`**: [parte de FURIOUS BLAST (Prime)] la estela morada de la mina es un VFX trail (fbl/launch). Ejecutor: item_display dke.fbl.m. Forzar: /dpb attack furious_blast
+  - llamada por: `compat/phase_tick`
+  - llama: `fbl/land`
+- **`fbl/pl`**: [parte de FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - ganchos: `dpbvfx fx`, `dpbvfx sparks`
+- **`fbl/rv`**: [parte de FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fbl/b_tick`, load
+  - ganchos: `dpbvfx smoke`
+- **`fbl/sh_1`**: [parte de FURIOUS BLAST (Prime)] forma 1/4 del suelo de FURIOUS BLAST: impacto agrietado de 12x12 (centro irregular y brazos anchos de obsidiana) con una grieta fina de magic fire encima de la mitad de los brazos. Ejecutor: marcador dke.lzr.zone (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/impact`
+  - llama: `fbl/blk_0`, `fbl/blk_1`, `fbl/blk_1f`, `fbl/blk_2`, `fbl/blk_2f`, `fbl/blk_3`, `fbl/blk_3f`
+- **`fbl/sh_2`**: [parte de FURIOUS BLAST (Prime)] forma 2/4 del suelo de FURIOUS BLAST: impacto agrietado de 12x12 (centro irregular y brazos anchos de obsidiana) con una grieta fina de magic fire encima de la mitad de los brazos. Ejecutor: marcador dke.lzr.zone (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/impact`
+  - llama: `fbl/blk_0`, `fbl/blk_1`, `fbl/blk_1f`, `fbl/blk_2`, `fbl/blk_2f`, `fbl/blk_3`, `fbl/blk_3f`
+- **`fbl/sh_3`**: [parte de FURIOUS BLAST (Prime)] forma 3/4 del suelo de FURIOUS BLAST: impacto agrietado de 12x12 (centro irregular y brazos anchos de obsidiana) con una grieta fina de magic fire encima de la mitad de los brazos. Ejecutor: marcador dke.lzr.zone (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/impact`
+  - llama: `fbl/blk_0`, `fbl/blk_1`, `fbl/blk_1f`, `fbl/blk_2`, `fbl/blk_2f`, `fbl/blk_3`, `fbl/blk_3f`
+- **`fbl/sh_4`**: [parte de FURIOUS BLAST (Prime)] forma 4/4 del suelo de FURIOUS BLAST: impacto agrietado de 12x12 (centro irregular y brazos anchos de obsidiana) con una grieta fina de magic fire encima de la mitad de los brazos. Ejecutor: marcador dke.lzr.zone (fbl/impact). Forzar: /function dke:force/furious_blast
+  - llamada por: `fbl/impact`
+  - llama: `fbl/blk_0`, `fbl/blk_1`, `fbl/blk_1f`, `fbl/blk_2`, `fbl/blk_2f`, `fbl/blk_3`, `fbl/blk_3f`
+- **`fbl/start`**: FURIOUS BLAST | Prime (fase 3), FURIOUS | id 30: BLAST con suelo de obsidiana agrietada que quema y minas en cada impacto / ejecutor: dragon / forzar: /dpb attack furious_blast
+  - llamada por: `force/furious_blast`, `p2/sq_pick`
+  - llama: `lzr/start`
+- **`fbl/z_tick`**: [parte de FURIOUS BLAST (Prime)] las grietas las dibuja el VFX fx crack (fbl/impact); aqui solo el tiempo de vida del centro. Ejecutor: marcador dke.fbl.z. Forzar: /dpb attack furious_blast
+  - llamada por: `compat/phase_tick`
+
+## dke:fdk
+
+- **`fdk/adv`**: [parte de FURIOUS DISK (Prime)] el disco $(i) avanza una punta ($v$(i) + 1, modulo 3): su linea dke.fdk.nx$(i) pasa a ser su eje dke.fdk.ax$(i) / ejecutor: global (fdk/cross) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/cross`
+- **`fdk/aim`**: [parte de FURIOUS DISK (Prime)] marcador dke.fdk.$(tg)$(i) en el eje de la torre dke.fdk.v$(v), a la altura del disco $(i) / ejecutor: global (fdk/aim_s) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/aim_s`
+- **`fdk/aim_s`**: [parte de FURIOUS DISK (Prime)] calcula la punta del disco $(i) ($v$(i) + $(d), modulo 3) y pone ahi su marcador dke.fdk.$(tg)$(i) (fdk/aim) / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/all_arr`, `fdk/sum_done`
+  - llama: `fdk/aim`
+- **`fdk/all_arr`**: [parte de FURIOUS DISK (Prime)] los 3 discos han llegado: $n + 1, corte ($ph 3, 600 ticks); si $n <= 3 cada uno marca la linea a la punta siguiente (dke.fdk.nx1..3) / ejecutor: global (fdk/p_mv) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_mv`
+  - llama: `fdk/aim_s`
+- **`fdk/arrive`**: [parte de FURIOUS DISK (Prime)] el disco $(i) se clava en su torre ($ar$(i) 1) / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/mv`
+- **`fdk/burst`**: [parte de FURIOUS DISK (Prime)] un disco estalla: 8 bloques de magma (block_display dke.fdk.m) salen en parabola (fdk/m_init) / ejecutor: global (posicion del disco) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/shatter`
+  - llama: `fdk/m_init`
+- **`fdk/clean`**: [parte de FURIOUS DISK (Prime)] limpia FURIOUS DISK (discos, centros y marcadores; los bloques de magma y agujeros de lava siguen solos) / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/shatter`, `fdk/start`, `fdk/tick`, load
+- **`fdk/cross`**: [parte de FURIOUS DISK (Prime)] alguien cruzo una linea: cada disco pasa a la punta siguiente (fdk/adv) y salen los 3 (fdk/go) / ejecutor: global (fdk/p_cut) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_cut`
+  - llama: `fdk/adv`, `fdk/go`
+- **`fdk/cut_fx`**: [parte de FURIOUS DISK (Prime)] el fuego del corte es del mod / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/cut_one`, `fdk/wait_cut`
+  - ganchos: `dpbvfx fx`
+- **`fdk/cut_one`**: [parte de FURIOUS DISK (Prime)] cada cuanto se redibuja la linea ($m12: cada 12 ticks; el mod la mantiene entre medias) y un tramo por cada 2 bloques ($e2) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_cut`
+  - llama: `fdk/cut_fx`, `fdk/ln_step`
+- **`fdk/go`**: [parte de FURIOUS DISK (Prime)] los 3 discos salen hacia su eje dke.fdk.ax1..3 ($ph 2) / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/cross`, `fdk/sum_done`
+- **`fdk/grow`**: [parte de FURIOUS DISK (Prime)] los 3 discos crecen a 9.625 bloques en 20 ticks / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_sum`
+- **`fdk/hit`**: [parte de FURIOUS DISK (Prime)] golpe del disco: 40 de dano player_attack (del dragon si esta), una vez por viaje (tag dke.fdk.hit) / ejecutor: jugador / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/mv_one`
+- **`fdk/ln_next`**: [parte de FURIOUS DISK (Prime)] la linea sigue el suelo (+-3 bloques) y se para en la pared de la torre destino (dke.fdk.lt) / ejecutor: global (recursivo) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/ln_step`
+  - llama: `fdk/ln_step`
+- **`fdk/ln_step`**: [parte de FURIOUS DISK (Prime)] la linea es una cinta de luz del mod con pulsos (antes polvo de particulas) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/cut_one`, `fdk/ln_next`
+  - llama: `fdk/ln_next`
+  - ganchos: `dpbvfx fx`
+- **`fdk/m_hole`**: [parte de FURIOUS DISK (Prime)] guarda el bloque en la columna a y=2 (clone), pone lava y crea el marcador dke.fdk.rb que lo devuelve a los 20 s (fdk/rb_tick); no toca #dke:fdr_bad, lava ni bloques ya guardados / ejecutor: global (centro del bloque) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/m_land`
+  - ganchos: `dpbhook tempblock`
+- **`fdk/m_init`**: [parte de FURIOUS DISK (Prime)] velocidad al azar del bloque de magma (centesimas por tick: horizontal -45..45, subida 60..110) y posicion en dke.fmx/fmy/fmz / ejecutor: block_display dke.fdk.m / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/burst`
+  - ganchos: `dpbhook dget`
+- **`fdk/m_land`**: [parte de FURIOUS DISK (Prime)] el bloque de magma cae: quita el bloque donde entro y deja lava (fdk/m_hole) y desaparece / ejecutor: block_display dke.fdk.m / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/m_tick`
+  - llama: `fdk/m_hole`
+- **`fdk/m_tick`**: [parte de FURIOUS DISK (Prime)] estela de fuego del mod / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `compat/phase_tick`
+  - llama: `fdk/m_land`
+  - ganchos: `dpbvfx fx`
+- **`fdk/mk_disc`**: [parte de FURIOUS DISK (Prime)] la llamarada al aparecer es del mod / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/st_one`
+  - ganchos: `dpbvfx fx`
+- **`fdk/mv`**: [parte de FURIOUS DISK (Prime)] un paso de 0.18 del disco $(i) hacia su eje dke.fdk.ax$(i) (a su altura); se clava (fdk/arrive) si esta a 4.95 del eje o si a <=14 el borde toca un bloque solido; sigue el suelo con osl/gnd / ejecutor: marcador dke.fdk.c$(i) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/mv_one`
+  - llama: `fdk/arrive`, `osl/gnd`
+  - ganchos: `dpbhook dget`
+- **`fdk/mv_one`**: [parte de FURIOUS DISK (Prime)] sin llamas vanilla: el fuego del borde lo dibuja el mod (SPIN, disco) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_mv`
+  - llama: `fdk/hit`, `fdk/mv`
+- **`fdk/p_cut`**: [parte de FURIOUS DISK (Prime)] corte: chispas en las 3 torres, lineas cada 2 ticks; si alguien cruza una linea se mueven los 3 (fdk/cross); a los 600 ticks estallan (fdk/shatter) / ejecutor: global (fdk/tick) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/tick`
+  - llama: `fdk/cross`, `fdk/cut_one`, `fdk/shatter`
+- **`fdk/p_mv`**: [parte de FURIOUS DISK (Prime)] los discos que ya llegaron cortan su torre mientras esperan (fdk/wait_cut); las lineas solo salen cuando los 3 estan cortando a la vez (fdk/all_arr) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/tick`
+  - llama: `fdk/all_arr`, `fdk/mv_one`, `fdk/wait_cut`
+- **`fdk/p_sum`**: [parte de FURIOUS DISK (Prime)] sin llamas vanilla: el fuego del borde lo dibuja el mod (SPIN, disco) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/tick`
+  - llama: `fdk/grow`, `fdk/sum_done`, `fdk/sum_one`
+- **`fdk/rb_tick`**: [parte de FURIOUS DISK (Prime)] Ultimate v207 / DPB mod 1.0.6: cuenta atras del agujero de lava (el bloque lo devuelve el mod, TempBlocks, a los 300 ticks) / ejecutor: marker dke.fdk.rb (compat/phase_tick) / forzar: /function dke:force/furious_disk
+  - llamada por: `compat/phase_tick`
+- **`fdk/shatter`**: [parte de FURIOUS DISK (Prime)] final: los 3 discos estallan en bloques de magma (fdk/burst) y se limpia el ataque / ejecutor: global / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_cut`, `fdk/sum_done`
+  - llama: `fdk/burst`, `fdk/clean`
+- **`fdk/spin`**: [parte de FURIOUS DISK (Prime)] sin fdk/rim (el fuego del borde lo dibuja el mod) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/tick`
+- **`fdk/st_one`**: [parte de FURIOUS DISK (Prime)] prepara el disco $(i): punto de bajada en el suelo bajo su centro (si es vacio, a 8 bloques del jugador mas cercano, girado $(r)) y crea el disco / ejecutor: global (fdk/start) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/start`
+  - llama: `fdk/mk_disc`
+- **`fdk/start`**: FURIOUS DISK | Prime (fase 3), FURIOUS | id 34: 3 discos que bajan al suelo, van a las puntas de un triangulo y estallan en bloques de magma / ejecutor: dragon / forzar: /dpb attack furious_disk
+  - llamada por: `force/furious_disk`, `p2/sq_pick`
+  - llama: `fdk/clean`, `fdk/st_one`
+- **`fdk/sum_done`**: [parte de FURIOUS DISK (Prime)] TRIANGULO: punta 0 (dke.fdk.v0) = torre mas cercana al jugador mas cercano al dragon; puntas 1 y 2 = torres a 120/240 grados alrededor de 0,0; el disco i va a la punta i-1 ($v1..$v3) / ejecutor: global (fdk/p_sum) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_sum`
+  - llama: `fdk/aim_s`, `fdk/go`, `fdk/shatter`
+- **`fdk/sum_one`**: [parte de FURIOUS DISK (Prime)] baja el disco $(i) 0.8/tick hacia dke.fdk.ds$(i); al llegar se posa y borra el punto / ejecutor: global (fdk/p_sum) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_sum`
+- **`fdk/tick`**: [parte de FURIOUS DISK (Prime)] tick de FURIOUS DISK: $ph dke.fdk 1 invocacion / 2 viaje / 3 corte (600 ticks) ; sin dragon en Prime se limpia / ejecutor: global (compat/phase_tick) / forzar: /function dke:force/furious_disk
+  - llamada por: `compat/phase_tick`
+  - llama: `fdk/clean`, `fdk/p_cut`, `fdk/p_mv`, `fdk/p_sum`, `fdk/spin`
+  - ganchos: `dpbvfx spin`
+- **`fdk/wait_cut`**: [parte de FURIOUS DISK (Prime)] el disco $(i) ya clavado corta su torre (chispas y sierra) mientras espera a los otros; la linea no sale hasta que los 3 cortan a la vez (fdk/all_arr) / ejecutor: global (fdk/p_mv) / forzar: /function dke:force/furious_disk
+  - llamada por: `fdk/p_mv`
+  - llama: `fdk/cut_fx`
+
+## dke:fdr
+
+- **`fdr/boom`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/jump`
+  - ganchos: `dpbvfx puff`
+- **`fdr/jump`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/jw_tick`
+  - llama: `fdr/boom`, `fdr/rt_pick`, `sd/stop`
+  - ganchos: `dpbhook dget`, `dpbvfx puff`
+- **`fdr/jump_tick`**: [parte de FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - llama: `sd/to_fall`
+  - ganchos: `dpbvfx puff`
+- **`fdr/jw_tick`**: [parte de FURIOUS DRILL (Prime)] espera de 4 s tras 3 grietas de FURIOUS DRILL: baja $jw dke.sd y al llegar a 0 salta (fdr/jump) / ejecutor: global (sd/drill) / forzar: /function dke:force/furious_drill
+  - llamada por: `sd/drill`
+  - llama: `fdr/jump`
+- **`fdr/k_done`**: [parte de FURIOUS DRILL (Prime)] cuenta las grietas acabadas: a las 3 salta (fdr/jump, maximo 2 saltos); tras el 2o salto, a las 3 grietas termina (sd/stop -> volcan); si no, nueva grieta / ejecutor: global / forzar: /function dke:force/furious_drill
+  - llamada por: `sd/k_end`
+  - llama: `fdr/rt_mark`, `sd/k_reset`, `sd/stop`
+- **`fdr/mc_aim`**: [parte de FURIOUS DRILL (Prime)] al salir del volcan la carga elige un jugador al azar del nido, marca el suelo (dke.lng.mk) y calcula su parabola: subida al azar 0.9-1.1 por tick, ticks de vuelo hasta la altura del objetivo (fdr/mc_sim) y velocidad horizontal para caer alli; sin jugador cae cerca del volcan / ejecutor: item_display dke.fdr.mc / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/mc_tick`
+  - llama: `fdr/mc_sim`
+  - ganchos: `dpbhook dget`
+- **`fdr/mc_boom`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/mc_tick`
+  - llama: `f1/cph`, `fdr/mc_fire`, `vfx/burst`
+  - ganchos: `dpbvfx puff`
+- **`fdr/mc_fire`**: [parte de FURIOUS DRILL (Prime)] magic fire en un area de 4x4 alrededor del impacto (cada columna busca el suelo con mb/fire_col) / ejecutor: item_display dke.fdr.mc / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/mc_boom`
+  - llama: `mb/fire_col`
+- **`fdr/mc_sim`**: [parte de FURIOUS DRILL (Prime)] simula la parabola de la carga (sube $sv, gravedad 6, tope -120, centesimas) y cuenta los ticks $sn hasta bajar a la altura del objetivo $ty (maximo 120) / ejecutor: item_display dke.fdr.mc / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/mc_aim`, `fdr/mc_sim`
+  - llama: `fdr/mc_sim`
+- **`fdr/mc_tick`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `fdr/mc_aim`, `fdr/mc_boom`
+  - ganchos: `dpbvfx puff`
+- **`fdr/rt_mark`**: [parte de FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/k_done`
+  - ganchos: `dpbvfx puff`
+- **`fdr/rt_pick`**: [parte de FURIOUS DRILL (Prime)] busca un punto al azar de la isla para el salto (angulo 0-359, 15-55 bloques del centro 0,0; hasta 10 intentos): descarta el vacio y pilares/pincho/portal/agua (#dke:fdr_bad) / ejecutor: global / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/jump`, `fdr/rt_pick`
+  - llama: `fdr/rt_pick`, `fdr/rt_try`
+- **`fdr/rt_try`**: [parte de FURIOUS DRILL (Prime)] macro de fdr/rt_pick: pone el marcador dke.fdr.rt en el suelo a $(r) bloques del centro con angulo $(a) / ejecutor: global / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/rt_pick`
+- **`fdr/start`**: FURIOUS DRILL | Prime (fase 3), FURIOUS | id 32: SOUL DRILL con grietas al doble (reusa sd/) / ejecutor: dragon / forzar: /dpb attack furious_drill
+  - llamada por: `force/furious_drill`, `p2/sq_pick`
+  - llama: `sd/start`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vb`**: [parte de FURIOUS DRILL (Prime)] pone un bloque del volcan (obsidiana o llorosa) solo si el sitio esta libre y deja el marcador dke.fdr.vb para quitarlo al final / ejecutor: posicion del bloque / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/vol_l0`, `fdr/vol_l1`, `fdr/vol_l2`, `fdr/vol_l3`
+- **`fdr/vb_rv`**: [parte de FURIOUS DRILL (Prime)] quita un bloque del volcan (obsidiana, llorosa o magma) y su marcador / ejecutor: marcador dke.fdr.vb / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/vol_end`, load
+- **`fdr/vbm`**: [parte de FURIOUS DRILL (Prime)] fondo del crater: bloque de magma (marcador dke.fdr.vb) / ejecutor: posicion del bloque / forzar: /function dke:force/furious_drill
+  - llamada por: `fdr/vol_l1`
+- **`fdr/vol_end`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - llama: `fdr/vb_rv`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_l0`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - llama: `fdr/vb`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_l1`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - llama: `fdr/vb`, `fdr/vbm`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_l2`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - llama: `fdr/vb`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_l3`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - llama: `fdr/vb`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_shot`**: [parte de FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/vol_tick`
+  - ganchos: `dpbvfx puff`
+- **`fdr/vol_start`**: [parte de FURIOUS DRILL (Prime)] crea el volcan de FURIOUS DRILL (marcador dke.fdr.v, dura 20 s) / ejecutor: marcador dke.sd.g (sd/stop) / forzar: /function dke:force/furious_drill
+  - llamada por: `sd/stop`
+- **`fdr/vol_tick`**: [parte de FURIOUS DRILL (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `fdr/vol_end`, `fdr/vol_l0`, `fdr/vol_l1`, `fdr/vol_l2`, `fdr/vol_l3`, `fdr/vol_shot`
+  - ganchos: `dpbvfx puff`
+
+## dke:fi
+
+- **`fi/boom`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] v28: sin particulas de explosion repartidas (explosion / explosion_emitter): solo una explosion de creeper (explosion_emitter + sonido) en el centro; se mantienen las particulas que se alejan (end_rod, flame, flash).
+  - llamada por: `fi/run`
+  - llama: `fi/boom_big`, `fi/boom_fx`, `fi/hex_hit`
+  - ganchos: `dpbvfx lines`
+- **`fi/boom_big`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fi/boom`
+  - llama: `fi/boom_fx`, `fi/sn_start`
+  - ganchos: `dpbvfx lines`
+- **`fi/boom_fx`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] destello final de FISSION con lineas del mod: explosion roja y onda por el suelo (antes flash, estallido, anillos de puntos y onda de marcadores). Ejecutor: centro. Forzar: /dpb attack ender_fission (o furious_fission)
+  - llamada por: `fi/boom`, `fi/boom_big`
+  - ganchos: `dpbvfx lines`
+- **`fi/cancel`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] aborta FISSION/FURIOUS FISSION (sin dragon, o reinicio del planificador)
+  - llamada por: `fi/tick`, `p2/sq_reset`
+  - llama: `fi/end`
+  - ganchos: `dpbvfx lines`
+- **`fi/cube`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] prisma HEXAGONAL de FISSION (apotema 15, altura 30; vertices al N y S, lados planos al E y O) dibujado con lineas del mod y descargas por las aristas, en lugar de puntos. Ejecutor: dragon (centro). Forzar: /dpb attack ender_fission
+  - llamada por: `fi/run`
+  - ganchos: `dpbvfx lines`
+- **`fi/cube_big`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] prisma HEXAGONAL grande de la 3a FURIOUS FISSION (apotema 32, altura 64) con lineas del mod. Ejecutor: dragon (centro). Forzar: /dpb attack furious_fission
+  - llamada por: `fi/run`
+  - ganchos: `dpbvfx lines`
+- **`fi/done`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] fin de una fision. En FURIOUS FISSION encadena la siguiente (1 -> 2 -> 3) en el mismo tick
+  - llamada por: `fi/tick`
+  - llama: `fi/end`, `fi/ff_next`
+- **`fi/end`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] 
+  - llamada por: `fi/cancel`, `fi/done`
+  - ganchos: `dpbhook dset`
+- **`fi/ff_next`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] 
+  - llamada por: `fi/done`
+  - llama: `fi/start`
+- **`fi/ff_spears`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] ejecutor: dragon. 10 golden spears en puntos al azar dentro del radio (spreadplayers sobre suelo), todas a la vez, 1 solo sonido. Caen 20 ticks despues (todas juntas) y desaparecen al explotar
+  - llamada por: `fi/run`
+  - llama: `gsp/new_q`
+- **`fi/ff_start`**: FURIOUS FISSION | Prime (fase 3), FURIOUS | id 25: 3 ENDER FISSION seguidas; la 3.a con cubo de 60x60x60, 10 s y 10 golden spears / ejecutor: dragon / forzar: /dpb attack furious_fission
+  - llamada por: `force/furious_fission`, `p2/cry_go`, `p2/sq_pick`
+  - llama: `fi/start`
+- **`fi/fx`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fi/run`
+  - llama: `fi/fx_ring`
+  - ganchos: `dpbvfx lines`
+- **`fi/fx_ring`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] circulo de la cuenta atras con lineas del mod (radio $(r), color hex $(c)). Ejecutor: centro, sobre el suelo (fi/fx). Forzar: /dpb attack ender_fission
+  - llamada por: `fi/fx`
+  - ganchos: `dpbvfx lines`
+- **`fi/hex_hit`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] ejecutor: jugador dentro de la caja que contiene al hexagono. $cx/$cz = centro (centesimas). Hexagono: |x| <= apotema y |x/2 +- z*0,866| <= apotema
+  - llamada por: `fi/boom`
+- **`fi/ring`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] perimetro HEXAGONAL del prisma (apotema 32) que sube, con lineas del mod y nodos blancos en los vertices. Ejecutor: marcador de anillo (cada tick). Forzar: /dpb attack furious_fission
+  - llamada por: `fi/ring_tick`
+  - ganchos: `dpbvfx lines`
+- **`fi/ring_tick`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] anillo que sube 1 bloque/tick durante 60 ticks (de la base a la cima del cubo), dibujando las 4 paredes
+  - llamada por: `fi/run`
+  - llama: `fi/ring`
+- **`fi/run`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] ejecutor: dragon (quieto), en su posicion. $fx = progreso 0-99 (fa*100/fb) para efectos/cubo; $fbig = 1 en la 3a de FURIOUS FISSION
+  - llamada por: `fi/tick`
+  - llama: `fi/boom`, `fi/cube`, `fi/cube_big`, `fi/ff_spears`, `fi/fx`, `fi/ring_tick`, `fi/wave`
+  - ganchos: `dpbvfx lines`
+- **`fi/sn_loop`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] v351: bucle de la supernova (cada tick mientras haya marcadores)
+  - llamada por: `fi/sn_loop`, `fi/sn_start`
+  - llama: `fi/sn_tick`
+  - programa: `fi/sn_loop`
+- **`fi/sn_start`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fi/boom_big`
+  - programa: `fi/sn_loop`
+  - ganchos: `dpbvfx lines`
+- **`fi/sn_tick`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] tick del nucleo de la supernova: solo sonidos (la imagen la dibuja el mod, lines nova). Vive 46 ticks. Ejecutor: marcador dke.snk. Forzar: /dpb attack furious_fission
+  - llamada por: `fi/sn_loop`
+- **`fi/start`**: ENDER FISSION | Prime (fase 3) | id 15: teletransporte hacia un jugador, 5 s quieto con un cubo de 30x30x30 marcado y explosion de 100 de dano dentro / ejecutor: dragon / forzar: /dpb attack ender_fission
+  - llamada por: `fi/ff_next`, `fi/ff_start`, `force/ender_fission`, `hc/next`, `p2/sched`, `p2/sq_pick`
+- **`fi/tick`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] cada tick mientras $fa>=1. 1 = tp (ya hecho en start) / carga (100 ticks = 5 s; 300 = 15 s en la 3a de FURIOUS FISSION) / $fb = explosion / $fb+8 = fin
+  - llamada por: `p2/sched`
+  - llama: `fi/cancel`, `fi/done`, `fi/run`
+- **`fi/wave`**: [parte de ENDER FISSION y FURIOUS FISSION (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fi/run`
+  - ganchos: `dpbvfx lines`
+
+## dke:force
+
+- **`force/arrow_rain_dragon`**: forzar DRAGON: arrow_rain (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/arrow_rain_tower`**: forzar TORRE: arrow_rain (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/bilinear_bouncing`**: BILINEAR / TRILINEAR BOUNCING en Java (dpb.ai.dragon.Bouncing) / ejecutor: el que fuerza / forzar: /dpb attack bilinear_bouncing
+  - llamada por: `/dpb attack`
+  - ganchos: `dpbhook bouncing`
+- **`force/blackhole`**: forzar AGUJERO NEGRO (antes tornado; mismo ataque: dke:trn/start -> tornado:* -> /dpbhook blackhole)
+  - llamada por: `/dpb attack`
+  - llama: `trn/start`
+- **`force/blast`**: forzar blast
+  - llamada por: `/dpb attack`
+  - llama: `lzr/start`
+- **`force/bow_tower`**: forzar TORRE: arco con Poder 5 y Empuje 2 (v336). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/chimera_blaze`**: activa directamente Chimera Blaze (sin el blaze 11): /function dke:force/chimera_blaze
+  - llamada por: `/dpb attack`
+  - llama: `cb/reset`, `cb/start`
+- **`force/chimera_fire`**: fuerza el ataque FIRE de Chimera Blaze (hace falta Chimera activo: /function dke:force/chimera_blaze) / ejecutor: jugador / forzar: /function dke:force/chimera_fire
+  - llamada por: `/dpb attack`
+  - llama: `cbf/begin`, `cbf/clear`
+- **`force/chimera_restart`**: reinicia Chimera Blaze desde su animacion de spawn (cada torre dispara al centro -> aparece el blaze): limpia todo lo anterior y vuelve a empezar
+  - llamada por: `/dpb attack`
+  - llama: `cb/reset`, `cb/start`
+- **`force/clear_junk`**: DPB mod 1.0.2g: borra TODA la basura cerca de la fuente y por la isla del End tras un reinicio: cualquier entidad menos jugadores, cristales del End, marcadores, el dragon, los animales/peces de la isla (dke.isl.an) y las perlas de invocacion (dke.si.pl); los hostiles se mandan al vacio (sin botin). Se repite a los 2 s y a los 10 s (lo que suelta el reinicio) / ejecutor: cualquiera (lo llama force/end_reset) / forzar: function dke:force/clear_junk
+  - llamada por: `/dpb attack`, `force/clear_junk_later`, `force/end_reset`
+  - ganchos: `dpbhook tempblock`
+- **`force/clear_junk_later`**: DPB mod 1.0.2g: repite la limpieza del reinicio (force/clear_junk) para lo que aparece despues / ejecutor: servidor (schedule desde force/end_reset) / forzar: function dke:force/clear_junk_later
+  - llamada por: `/dpb attack`, `force/end_reset`
+  - llama: `force/clear_junk`
+- **`force/corona_shotgun`**: forzar CORONA SHOTGUN (variante de omnitrident) (v262: corta antes cualquier omnitrident/corona en curso, crea el marcador dke.omc si faltara y avisa si no hay dragon en fase 3)
+  - llamada por: `/dpb attack`
+  - llama: `omt/end`, `omt/start`
+- **`force/cp/a1`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a1 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a10`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a10 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a11`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a11 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a12`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a12 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a13`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a13 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a14`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a14 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a15`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a15 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a16`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a16 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a17`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a17 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a19`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a19 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a2`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a2 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a20`**: Ultimate v198 PRUEBA: lanza YA el ataque nuevo del dragon a20 de Chaos Prison (dke:cpn/a20; corta el que este en curso) / ejecutor: jugador / forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a21`**: Ultimate v198 PRUEBA: lanza YA el ataque nuevo del dragon a21 de Chaos Prison (dke:cpn/a21; corta el que este en curso) / ejecutor: jugador / forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a22`**: Ultimate v198 PRUEBA: lanza YA el ataque nuevo del dragon a22 de Chaos Prison (dke:cpn/a22; corta el que este en curso) / ejecutor: jugador / forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a23`**: Ultimate v198 PRUEBA: lanza YA el ataque nuevo del dragon a23 de Chaos Prison (dke:cpn/a23; corta el que este en curso) / ejecutor: jugador / forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a25`**: Ultimate v198 PRUEBA: lanza YA el ataque nuevo del dragon a25 de Chaos Prison (dke:cpn/a25; corta el que este en curso) / ejecutor: jugador / forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a26`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 26 de la Chaos Prison (cpn/a26, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a26
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a27`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 27 de la Chaos Prison (cpn/a27, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a27
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a28`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 28 de la Chaos Prison (cpn/a28, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a28
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a29`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 29 de la Chaos Prison (cpn/a29, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a29
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a3`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a3 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a30`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 30 de la Chaos Prison (cpn/a30, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a30
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a31`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 31 de la Chaos Prison (cpn/a31, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a31
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a32`**: DPB mod 1.0.40 PRUEBA: lanza YA el ataque 32 de la Chaos Prison (cpn/a32, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a32
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a33`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 33 de la Chaos Prison (cpn/a33, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a33
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a34`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 34 de la Chaos Prison (cpn/a34, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a34
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a35`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 35 de la Chaos Prison (cpn/a35, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a35
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a36`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 36 de la Chaos Prison (cpn/a36, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a36
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a37`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 37 de la Chaos Prison (cpn/a37, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a37
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a38`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 38 de la Chaos Prison (cpn/a38, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a38
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a39`**: DPB mod 1.0.41 PRUEBA: lanza YA el ataque 39 de la Chaos Prison (cpn/a39, Java PrisonAttacks; corta el que este en curso) / ejecutor: jugador / forzar: /dpb attack cp/a39
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a4`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a4 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a5`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a5 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a6`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a6 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a7`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a7 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/a8`**: Ultimate v88 PRUEBA: lanza YA el ataque del dragon a8 de Chaos Prison (corta el que este en curso). Requiere el dragon en Chaos Prison (dke.phase=1)
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/all_a`**: quitados a20-a24 (a23 pasa a Prime como METEOR BURST, dke:mb/*) y t31-t34. Ejecutor: jugador. Forzar: este comando
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`
+- **`force/cp/all_t`**: nuevo ataque de torre t31 CRISTAL LASER (dke:f1/t31, lc_*). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/t31
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/stop`**: Ultimate v88 PRUEBA: para los modos all_a / all_t y corta los ataques en curso
+  - llamada por: `/dpb attack`
+  - llama: `f1/atk_end`, `f1/tower_end`
+- **`force/cp/t1`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t1 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t10`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t10 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t12`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t12 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t13`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t13 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t14`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t14 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t15`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t15 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t16`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t16 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t17`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t17 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t19`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t19 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t2`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t2 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t20`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t20 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t21`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t21 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t22`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t22 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t23`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t23 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t24`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t24 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t25`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t25 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t26`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t26 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t27`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t27 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t29`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t29 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t3`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t3 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t30`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t30 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t31`**: Ultimate v97 PRUEBA (Ejecutor: jugador. Forzar: este comando): lanza YA el ataque de torre t31 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t4`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t4 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t7`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t7 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp/t8`**: Ultimate v88 PRUEBA: lanza YA el ataque de torre t8 desde una torre al azar (corta el que este en curso). Funciona en "¿?", Chaos Prison y Prime (con torres activas)
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/cp_intro`**: prueba de la intro de Chaos Prison: con el ojo esperando ($p1s 2) la lanza como si se golpeara; si aun quedan cristales de Set of Fools, los rompe primero (ws_crystals) y hay que volver a ejecutarlo / ejecutor: jugador / forzar: /function dke:force/cp_intro
+  - llamada por: `/dpb attack`
+  - llama: `force/ws_crystals`, `p1s/eye_go`
+- **`force/crystal_raid`**: forzar CRYSTAL RAID (ahora pasivo): el dragon dispara una amatista ya y sigue su ritmo de 3 s
+  - llamada por: `/dpb attack`
+- **`force/crystal_raid_mob`**: invoca un blaze/breeze de crystal raid con variante al azar junto a quien ejecuta (/function dke:force/crystal_raid_mob)
+  - llamada por: `/dpb attack`
+  - llama: `cr/hit_raid`
+- **`force/crystal_raid_mob_v`**: /function dke:force/crystal_raid_mob_v {v:N}  N: 0 fuego, 1 hielo, 3 blast, 4 sonic, 5 breeze guardian, 6 blaze fang, 7 life steal, 8 necrobreeze, 9 spark breeze, 10 mines blaze
+  - llamada por: `/dpb attack`
+  - llama: `cr/hit_raid`
+- **`force/deathstrike`**: forzar deathstrike
+  - llamada por: `/dpb attack`
+  - llama: `ds/pre`
+- **`force/dive`**: forzar dive
+  - llamada por: `/dpb attack`
+- **`force/dive_combo`**: forzar TRIPLE DIVE + SUPER DIVE (un solo ataque)
+  - llamada por: `/dpb attack`
+  - llama: `p2/dsd_start`
+- **`force/dodge`**: forzar dodge
+  - llamada por: `/dpb attack`
+  - llama: `dg/go`
+- **`force/end_reset`**: reinicia el End: borra Chimera Blaze (aunque se quedara sin estado), todos los blazes/breezes de Crystal Raid y sus restos, y reinicia la isla (/end_island reset + isla jardin, quita el dragon) / ejecutor: jugador / forzar: /function dke:force/end_reset
+  - llamada por: `/dpb attack`, Java DpbCommand, `compat/roar_lost`
+  - llama: `cb/clear_ents`, `cb/reset`, `cr/reset`, `force/clear_junk`, `force/stop`, `isl/reset`
+  - programa: `force/clear_junk_later`
+  - ganchos: `dpbvfx fog`
+- **`force/ender_blade`**: forzar ender_blade
+  - llamada por: `/dpb attack`
+  - llama: `ebl/start`
+- **`force/ender_fission`**: forzar ender_fission
+  - llamada por: `/dpb attack`
+  - llama: `fi/start`
+- **`force/ender_grid`**: forzar ENDER GRID (dke:grid, v347)
+  - llamada por: `/dpb attack`
+  - llama: `grid/start`
+- **`force/enderbite`**: ENDERBITE: forzar el mordisco / ejecutor: cualquiera / forzar: /function dke:force/enderbite
+  - llamada por: `/dpb attack`
+  - llama: `ebt/start`
+- **`force/evolved_vortex`**: forzar evolved_vortex
+  - llamada por: `/dpb attack`
+  - llama: `ev/start`
+- **`force/eye_dash`**: EYE DASH: forzar EYE DASH / ejecutor: dragon / forzar: /function dke:force/eye_dash
+  - llamada por: `/dpb attack`
+  - llama: `edh/start`
+- **`force/fang_cross_dragon`**: forzar DRAGON: fang_cross (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/fang_cross_tower`**: forzar TORRE: fang_cross (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/fang_lines_dragon`**: forzar DRAGON: fang_lines (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/fang_lines_tower`**: forzar TORRE: fang_lines (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/fire_barrage_dragon`**: forzar DRAGON: fire_barrage (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/fire_barrage_tower`**: forzar TORRE: fire_barrage (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/free_dragon`**: v86: salta la Chaos Prison: el dragon se libera al instante (rompe el cubo, rugido, intro de la liberacion). Uso: /function dke:force/free_dragon
+  - llamada por: `/dpb attack`, Java DpbCommand, SkipTo
+  - llama: `compat/phase_free`
+- **`force/furious_blast`**: fuerza FURIOUS BLAST. Ejecutor: cualquiera. Forzar: /function dke:force/furious_blast
+  - llamada por: `/dpb attack`
+  - llama: `fbl/start`
+- **`force/furious_disk`**: forzar FURIOUS DISK / ejecutor: dragon / forzar: /function dke:force/furious_disk
+  - llamada por: `/dpb attack`
+  - llama: `fdk/start`
+- **`force/furious_dive`**: forzar FURIOUS DIVE
+  - llamada por: `/dpb attack`
+  - llama: `p2/fd_start`
+- **`force/furious_drill`**: fuerza FURIOUS DRILL / ejecutor: cualquiera / forzar: /function dke:force/furious_drill
+  - llamada por: `/dpb attack`
+  - llama: `fdr/start`
+- **`force/furious_eye_dash`**: FURIOUS EYE DASH: forzar FURIOUS EYE DASH / ejecutor: dragon / forzar: /function dke:force/furious_eye_dash
+  - llamada por: `/dpb attack`
+  - llama: `edh/fstart`
+- **`force/furious_fission`**: forzar FURIOUS FISSION (v338)
+  - llamada por: `/dpb attack`
+  - llama: `fi/ff_start`
+- **`force/furious_hypercharge`**: forzar FURIOUS HYPERCHARGE
+  - llamada por: `/dpb attack`
+  - llama: `hc/start`
+- **`force/furious_shot`**: forzar FURIOUS SHOT
+  - llamada por: `/dpb attack`
+  - llama: `fs/start`
+- **`force/furious_virtue_h`**: forzar FURIOUS VIRTUE-H
+  - llamada por: `/dpb attack`
+  - llama: `vrt/start_fh`
+- **`force/furious_virtue_v`**: forzar FURIOUS VIRTUE-V
+  - llamada por: `/dpb attack`
+  - llama: `vrt/start_fv`
+- **`force/ghastmine`**: forzar ghastmine
+  - llamada por: `/dpb attack`
+  - llama: `gm/start`
+- **`force/golden_spear`**: forzar golden_spear
+  - llamada por: `/dpb attack`
+  - llama: `gsp/atk_start`
+- **`force/gravity_shock`**: forzar gravity_shock
+  - llamada por: `/dpb attack`
+  - llama: `gsh/start`
+- **`force/hypercharge_blaze`**: invoca el blaze 11 (hypercharge) de Crystal Raid: /function dke:force/hypercharge_blaze
+  - llamada por: `/dpb attack`
+  - llama: `cb/hb_start`
+- **`force/megadive`**: MEGADIVE: forzar el picado vertical / ejecutor: cualquiera / forzar: /function dke:force/megadive
+  - llamada por: `/dpb attack`
+  - llama: `mgd/start`
+- **`force/meteor_burst`**: forzar METEOR BURST (Prime). Ejecutor: jugador. Forzar: /function dke:force/meteor_burst
+  - llamada por: `/dpb attack`
+  - llama: `mb/end`, `mb/start`
+- **`force/mono_dragon`**: pone al dragon en fase 1 sin secuencia para el monologo (antes 3 lineas con la misma busqueda de entidades) / ejecutor: dragon / forzar: /dpb skip monologue
+  - llamada por: `/dpb attack`, `force/monologue`
+- **`force/monologue`**: /function dke:force/monologue : salta directo al monologo (secuencia del huevo/dialogo, despues Prime). Limpia raid, prision, barras y musica de antes.
+  - llamada por: `/dpb attack`, Java DpbCommand, SkipTo
+  - llama: `compat/phase_clean`, `compat/seq_start`, `force/mono_dragon`, `force/raid_clear`, `isl/to_barren`, `raid/stop`
+- **`force/obsidian_disk`**: fuerza OBSIDIAN DISK / ejecutor: cualquiera / forzar: /function dke:force/obsidian_disk
+  - llamada por: `/dpb attack`
+  - llama: `osl/start`
+- **`force/omnitrident`**: forzar OMNITRIDENT clasico (v262: corta antes cualquier omnitrident/corona en curso, crea el marcador dke.omc si faltara y avisa si no hay dragon en fase 3)
+  - llamada por: `/dpb attack`
+  - llama: `omt/end`, `omt/start`
+- **`force/raid`**: v236: fuerza la raid de 7 oleadas sin Bad Omen 5 (solo funciona durante la fase 1 'Set of Fools', etapa de cristales)
+  - llamada por: `/dpb attack`
+  - llama: `raid/start`
+- **`force/raid_clear`**: cuerpo de force/raid_skip sin la musica (lo usa force/monologue: antes lanzaba el tema de la oleada 7 y lo paraba en el mismo tick y se quedaba sonando) / ejecutor: jugador / forzar: /function dke:force/raid_clear
+  - llamada por: `/dpb attack`, `force/monologue`, `force/raid_skip`
+  - llama: `raid/bs_kill`, `raid/start`, `raid/victory`
+- **`force/raid_skip`**: SALTA la raid (force/raid_clear) y pone el tema final de la raid; el ojo del centro sale ya ($rfx 2, sin esperar el final del cofre); con el ojo ya fuera ($p1s 2) hace como si lo golpearas (p1s/eye_go) / ejecutor: jugador o servidor / forzar: /dpb skip raid
+  - llamada por: `/dpb attack`, Java DpbCommand, SkipTo, `force/ws_crystals`
+  - llama: `force/raid_clear`, `music/rm_set`, `p1s/eye_go`
+- **`force/rain_amethyst`**: forzar RAIN AMETHYST (Prime). Ejecutor: jugador. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `/dpb attack`
+  - llama: `ra/end`, `ra/start`
+- **`force/reaper`**: forzar reaper
+  - llamada por: `/dpb attack`
+  - llama: `rpr/start`
+- **`force/roar_go`**: el dragon pasa de Prime a THE FINAL ROAR (compat/phase_next) / ejecutor: dragon / forzar: /dpb skip roar
+  - llamada por: `/dpb attack`, `force/roar_skip`
+  - llama: `compat/phase_next`
+- **`force/roar_skip`**: salta a THE FINAL ROAR: si el dragon aun no esta en Prime pasa antes por p2/skip_do; corta los ataques en curso y pasa de Prime a la fase 4 como al perder el totem (compat/phase_next) / ejecutor: jugador / forzar: /dpb skip roar o /function dke:force/roar_skip
+  - llamada por: `/dpb attack`, Java DpbCommand, SkipTo
+  - llama: `force/roar_go`, `force/stop`, `p2/skip_do`
+- **`force/shocktrain`**: forzar SHOCKTRAIN
+  - llamada por: `/dpb attack`
+  - llama: `sk/start`
+- **`force/sniper_tower`**: forzar SNIPER TOWER
+  - llamada por: `/dpb attack`
+  - llama: `stw/start`
+- **`force/soul_drill`**: fuerza SOUL DRILL. Ejecutor: cualquiera. Forzar: /function dke:force/soul_drill
+  - llamada por: `/dpb attack`
+  - llama: `sd/start`
+- **`force/stop`**: cancela cualquier ataque forzado y reinicia la secuencia
+  - llamada por: `/dpb attack`, Java DpbCommand, `force/end_reset`, `force/roar_skip`
+  - llama: `mv/stop`, `p2/sq_reset`
+- **`force/summon_intro`**: PRUEBA: lanza la animacion de invocacion sin recoger las perlas (solo sin dragon) / ejecutor: cualquiera / forzar: function dke:force/summon_intro
+  - llamada por: `/dpb attack`, Java DpbCommand, SkipTo
+  - llama: `si/start`
+- **`force/summon_pearls`**: PRUEBA: vuelve a poner las 4 perlas ahora / ejecutor: cualquiera / forzar: function dke:force/summon_pearls
+  - llamada por: `/dpb attack`
+  - llama: `si/abort`, `si/pl_spawn`
+- **`force/super_dive`**: forzar super_dive
+  - llamada por: `/dpb attack`
+  - llama: `sdv/start`
+- **`force/test_r13`**: Ultimate v185 (volumen 1, barra de Musica) / v183: PRUEBA: hace sonar el tema 1-3 de la raid (dke:music.sof_r13) solo a quien lo ejecuta, sin tocar la pelea; sirve para saber si el cliente lo puede reproducir / ejecutor: jugador / forzar: function dke:force/test_r13
+  - llamada por: `/dpb attack`
+- **`force/tnt_toss_dragon`**: forzar DRAGON: tnt_toss (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/tnt_toss_tower`**: forzar TORRE: tnt_toss (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/towertrident`**: forzar towertrident
+  - llamada por: `/dpb attack`
+  - llama: `tt/start`
+- **`force/trilinear_bouncing`**: BILINEAR / TRILINEAR BOUNCING en Java (dpb.ai.dragon.Bouncing) / ejecutor: el que fuerza / forzar: /dpb attack trilinear_bouncing
+  - llamada por: `/dpb attack`
+  - ganchos: `dpbhook bouncing`
+- **`force/triple_dive`**: forzar triple_dive
+  - llamada por: `/dpb attack`
+- **`force/ugly_impact`**: forzar UGLY IMPACT
+  - llamada por: `/dpb attack`
+  - llama: `ui/start`
+- **`force/virtue_h`**: forzar virtue_h
+  - llamada por: `/dpb attack`
+  - llama: `vrt/start`
+- **`force/virtue_v`**: forzar virtue_v
+  - llamada por: `/dpb attack`
+  - llama: `vrt/start_v`
+- **`force/wave_skip`**: SALTA la oleada actual de Set of Fools. Oleada en curso: quita sus mobs (sin botin) y la cola -> descanso de 15 s (o victoria en la 7). En un descanso: empieza ya la siguiente. En la oleada 7 (o con la raid superada) ademas rompe los 4 cristales -> outro, ojo de ender (v160), gateway e intro de la Chaos Prison / ejecutor: jugador / forzar: /function dke:force/wave_skip
+  - llamada por: `/dpb attack`, Java DpbCommand
+  - llama: `force/ws_crystals`, `force/ws_last`, `raid/bs_kill`
+- **`force/wither_burst_dragon`**: forzar DRAGON: wither_burst (v299). Solo con el ciclo f1 activo en la Chaos Prison
+  - llamada por: `/dpb attack`
+- **`force/wither_burst_tower`**: forzar TORRE: wither_burst (v299). Solo con el ciclo f1 activo (Set of Fools / Chaos Prison) y algun cristal con torre
+  - llamada por: `/dpb attack`
+  - llama: `f1/tower_end`
+- **`force/ws_boom`**: revienta un cristal de torre de la Chaos Prison / ejecutor: cristal / forzar: /dpb skip towers
+  - llamada por: `/dpb attack`, `force/ws_crystals`
+- **`force/ws_crystals`**: SALTA las torres: en Set of Fools (ya sin cristales desde 1.0.20) salta la raid; en la Chaos Prison revienta los cristales de las torres y el escudo cae solo (compat/shield_check). Antes solo buscaba cristales dke.p1c, que ya no existen / ejecutor: jugador / forzar: /dpb skip towers
+  - llamada por: `/dpb attack`, Java DpbCommand, `force/cp_intro`, `force/wave_skip`
+  - llama: `force/raid_skip`, `force/ws_boom`
+- **`force/ws_last`**: oleada 7 saltada: da la oleada por superada (raid/cleared -> victoria); ya no hay cristales que romper / ejecutor: jugador / forzar: /dpb skip wave en la oleada 7
+  - llamada por: `/dpb attack`, `force/wave_skip`
+  - llama: `raid/cleared`
+
+## dke:fs
+
+- **`fs/dodge`**: [parte de FURIOUS SHOT (Prime)] ejecutor: dragon, en su posicion. Dodge (dg/go: 0,5 s a velocidad x6 y sonido) y deja 3 shulkers donde estaba (a los lados y debajo). v285: disparan escalonados, el 1.o a 1 s, el 2.o 0,5 s despues y el 3.o 0,5 s despues (indice $fsi -> dke.crt)
+  - llamada por: `fs/tick`
+  - llama: `dg/go`, `fs/sh_spawn`
+- **`fs/dodge_fx`**: [parte de FURIOUS SHOT (Prime)] rastro del dodge con chispas del mod (sin particulas vanilla) / ejecutor: dragon / forzar: /function dke:force/furious_shot
+  - llamada por: `fs/tick`
+  - ganchos: `dpbvfx sparks`
+- **`fs/end`**: [parte de FURIOUS SHOT (Prime)] 
+  - llamada por: `fs/tick`, `p2/sq_reset`
+- **`fs/ice_bullet`**: [parte de FURIOUS SHOT (Prime)] $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
+  - llamada por: `fs/sh_tick`
+  - llama: `cr/ray`
+- **`fs/sh_die`**: [parte de FURIOUS SHOT (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fs/sh_tick`
+  - llama: `dv/c`
+- **`fs/sh_item`**: [parte de FURIOUS SHOT (Prime)] crea la vara de blaze (marca de apuntado)
+  - llamada por: `fs/sh_tick`
+- **`fs/sh_shoot`**: [parte de FURIOUS SHOT (Prime)] $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
+  - llamada por: `fs/sh_tick`
+  - llama: `cr/ray`
+- **`fs/sh_spawn`**: [parte de FURIOUS SHOT (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fs/dodge`
+  - llama: `dv/c`
+- **`fs/sh_tick`**: [parte de FURIOUS SHOT (Prime)] ejecutor: shulker de FURIOUS SHOT, en su posicion. dke.crw = ticks de vida, dke.crt = indice (0,1,2) -> retraso de 10 ticks (0,5 s) por indice, dke.crv = variante (0 fuego, 1 hielo). Invulnerable (vida restaurada para creativo).
+  - llamada por: `fs/tick`
+  - llama: `cr/bl_shot`, `cr/sn_f1`, `fs/ice_bullet`, `fs/sh_die`, `fs/sh_item`, `fs/sh_shoot`, `fs/sh_track`
+- **`fs/sh_track`**: [parte de FURIOUS SHOT (Prime)] ejecutor: shulker. Apunta la vara (0,9 bloques delante) al centro del cuerpo del jugador mas cercano
+  - llamada por: `fs/sh_tick`
+  - llama: `cr/body`, `vfx/sight`
+- **`fs/start`**: FURIOUS SHOT | Prime (fase 3), FURIOUS | id 20: 3 dodges seguidos; en cada uno deja 3 shulkers que apuntan 0,8 s y disparan una vez / ejecutor: dragon / forzar: /dpb attack furious_shot
+  - llamada por: `force/furious_shot`, `hc/ffgo`, `p2/cry_go`, `p2/sq_pick`
+- **`fs/tick`**: [parte de FURIOUS SHOT (Prime)] FURIOUS SHOT en curso ($fsa >= 1), llamado cada tick desde p2/sched
+  - llamada por: `p2/sched`
+  - llama: `fs/dodge`, `fs/dodge_fx`, `fs/end`, `fs/sh_tick`
+
+## dke:fx
+
+- **`fx/cp/a_start`**: efectos al empezar un ataque del dragon (carga + extra por ataque). Ejecutor: dragon. Forzar: /function dke:force/cp/a<N>
+  - llamada por: `f1/atk_tick`
+  - llama: `fx/cp/ch_dragon`, `fx/cp/sonic`, `fx/cp/te`
+- **`fx/cp/arrows`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t23_arrows`, `f1/tb_start`, `f1/x6d_init`, `f1/x6t_init`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/beacon`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/a11_volley`, `f1/t21_fire`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/blind`**: efecto CHAOS PRISON "blind": bola cegadora: tinta y almas. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: dragon. Forzar: /function dke:fx/cp/blind
+  - llamada por: `f1/shoot_blind`
+- **`fx/cp/bolt`**: efecto CHAOS PRISON "bolt": marca electrica sobre el jugador. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: jugador. Forzar: /function dke:fx/cp/bolt
+  - llamada por: `f1/bolt_mark`, `f1/bolt_mark_last`
+- **`fx/cp/ch_dragon`**: efecto CHAOS PRISON "ch_dragon": carga del dragon al empezar un ataque (aliento + portal inverso). Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: dragon. Forzar: /function dke:fx/cp/ch_dragon
+  - llamada por: `fx/cp/a_start`
+- **`fx/cp/ch_tower`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fx/cp/t_start`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/fang`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t8_init`, `f1/x3d_new`, `f1/x3t_new`, `f1/x4d_init`, `f1/x4t_init`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/fiery`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fx/cp/t_start`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/fire`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/x2t_fire`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/ghast`**: efecto CHAOS PRISON "ghast": hiper carga: ghast en llamas. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: dragon. Forzar: /function dke:fx/cp/ghast
+  - llamada por: `f1/a13_init`
+- **`fx/cp/grav`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fx/cp/t_start`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/laser`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/laser/end_crystal_laser_trigger`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/mine`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/mine_at`, `f1/t19_init`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/obsid`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/walls_on`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/portal`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `crystals/portal/trigger/teleport`, `fx/cp/t_start`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/skull`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/a1_fire`, `f1/t2_fire`, `f1/x1d_fire`, `f1/x1t_fire`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/smoke`**: efecto CHAOS PRISON "smoke": creeper en humo: humareda negra. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: punto del creeper. Forzar: /function dke:fx/cp/smoke
+  - llamada por: `f1/a12_spawn`
+- **`fx/cp/sonic`**: menos particulas (3 brillos, sin almas) / ejecutor: dragon / forzar: /dpb attack cp/a10
+  - llamada por: `f1/a10_fire`, `fx/cp/a_start`, `fx/cp/t_start`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/sonic_hit`**: sin particulas (menos particulas en el sonic boom) / ejecutor: origen del rayo / forzar: /dpb attack cp/a9
+  - llamada por: `f1/sonic_start`
+- **`fx/cp/summon_p`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t20_init`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/summon_w`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/t22_init`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/t_start`**: efectos al empezar un ataque de torre (carga + extra por ataque). Ejecutor: cristal de la torre. Forzar: /function dke:force/cp/t<N>
+  - llamada por: `f1/tower_tick`
+  - llama: `fx/cp/ch_tower`, `fx/cp/fiery`, `fx/cp/grav`, `fx/cp/portal`, `fx/cp/sonic`
+  - ganchos: `dpbhook tower`
+- **`fx/cp/te`**: efecto CHAOS PRISON "te": ataque de TRU.E: rugido y remolino de aliento. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: dragon. Forzar: /function dke:fx/cp/te
+  - llamada por: `fx/cp/a_start`
+- **`fx/cp/trail`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/prime_towers`, `f1/run`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/void`**: particulas vanilla de las torres cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `f1/bullets`, `f1/t3_fire`
+  - ganchos: `dpbvfx shape`
+- **`fx/cp/wind`**: efecto CHAOS PRISON "wind": rafaga de viento. Solo sonidos vanilla, particulas limitadas a 96 bloques. Ejecutor/posicion: dragon. Forzar: /function dke:fx/cp/wind
+  - llamada por: `f1/a5_fire`
+- **`fx/storm_bolt`**
+  - llamada por: `fx/storm_tick`
+- **`fx/storm_tick`**: rayos ambientales (cada segundo, tirada). Solo durante la raid (poco comunes) y en Chaos Prison con la vida del dragon <= 50 %
+  - llamada por: `compat/phase_tick`
+  - llama: `fx/storm_bolt`
+  - ganchos: `dpbhook dget`
+
+## dke:gate
+
+- **`gate/tick`**: unica entrada del tick. La pelea esta APAGADA hasta que un jugador entra por primera vez al End ($on dke.gate = 1, se guarda en el mundo).
+  - llamada por: `etiqueta #minecraft:tick`
+  - llama: `compat/phase_tick`, `isl/fall_save`, `isl/init`, `pz/g_advance`, `pz/g_f1`, `pz/g_pin`, `pz/g_te`, `pz/g_tick`, `pz/g_tornado`, `si/tick`
+
+## dke:gm
+
+- **`gm/ch1`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/g`
+- **`gm/ch2`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/g`
+- **`gm/ch3`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/g`
+- **`gm/die`**: [parte de GHASTMINE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `gm/g`, `hc/end`, `hc/on_finish`
+  - llama: `vfx/burst`
+- **`gm/drop`**: [parte de GHASTMINE (Prime)] suelta un ghast bajo el dragon (misma X,Z que el dragon; Y = 5 bajo el dragon pero nunca por debajo de 40). Silent: los ghasts no hacen ruido hasta que van a disparar. NoAI: quedan flotando.
+  - llamada por: `gm/tick`
+- **`gm/emit`**: [parte de GHASTMINE (Prime)] un rayo por tick desde el ghast con su rotacion actual. DPB mod 1.0.8: el laser lo dibuja el mod en violeta (dslineto
+  - llamada por: `gm/g`
+  - llama: `gm/ray`
+  - ganchos: `dpbvfx dslineto`
+- **`gm/end`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/tick`
+- **`gm/ex`**: [parte de GHASTMINE (Prime)] explosion (origen del laser) segun el ghast; la carga ya termino
+  - llamada por: `gm/g`
+- **`gm/g`**: [parte de GHASTMINE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/tick`
+  - llama: `gm/ch1`, `gm/ch2`, `gm/ch3`, `gm/die`, `gm/emit`, `gm/ex`, `gm/start_spiral`
+  - ganchos: `dpbhook dset`, `dpbvfx fx`
+- **`gm/hit`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/impact`, `gm/ray`
+- **`gm/impact`**: [parte de GHASTMINE (Prime)] el impacto lo dibuja el mod (laser violeta: destello, anillos y trozos pixelados); aqui solo el dano de area
+  - llamada por: `gm/ray`
+  - llama: `gm/hit`
+- **`gm/lost1`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/watch`
+- **`gm/lost2`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/watch`
+- **`gm/lost3`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/watch`
+- **`gm/ray`**: [parte de GHASTMINE (Prime)] laser del raycast de TRUE ENDING (misma forma que true_ending:boss/laser/raycast) pero el dano solo afecta a jugadores.
+  - llamada por: `gm/emit`, `gm/ray`
+  - llama: `gm/hit`, `gm/impact`, `gm/ray`
+- **`gm/start`**: GHASTMINE | Prime (fase 3) | id 14: deja un rastro de 3 ghasts (uno cada 3 s) que viven por su cuenta / ejecutor: dragon / forzar: /dpb attack ghastmine
+  - llamada por: `force/ghastmine`, `p2/sched`, `p2/sq_pick`
+- **`gm/start_spiral`**: [parte de GHASTMINE (Prime)] 
+  - llamada por: `gm/g`
+- **`gm/tick`**: [parte de GHASTMINE (Prime)] cada tick mientras $gta>=1 (desde p2/sched)
+  - llamada por: `p2/sched`
+  - llama: `gm/drop`, `gm/end`
+- **`gm/watch`**: [parte de GHASTMINE (Prime)] cada tick: si un ghast en carga desaparece (muerto) se corta su sonido de carga
+  - llamada por: `p2/tick`
+  - llama: `gm/lost1`, `gm/lost2`, `gm/lost3`
+
+## dke:grid
+
+- **`grid/fx/emit`**: [parte de ENDER GRID (Prime)] dke:grid/fx/emit   MACRO ($x $y $z)
+  - llamada por: `grid/fx/one`
+- **`grid/fx/one`**: [parte de ENDER GRID (Prime)] dke:grid/fx/one   una celda al azar (-3..3 celdas del jugador) -> destello
+  - llamada por: `grid/fx/player`
+  - llama: `grid/fx/emit`
+- **`grid/fx/player`**: [parte de ENDER GRID (Prime)] dke:grid/fx/player   (as player, at player) Al aterrizar la cuadricula: destellos (particula flash) en celdas al azar alrededor del jugador
+  - llamada por: `grid/wave/land`
+  - llama: `grid/fx/one`
+- **`grid/hit/check`**: [parte de ENDER GRID (Prime)] dke:grid/hit/check   (as player vivo en la arena, at player, mientras cae). Impacto si el plano cruza su cuerpo en este tick y esta sobre una linea.
+  - llamada por: `grid/tick`
+  - llama: `grid/hit/damage`, `grid/hit/lat_a`, `grid/hit/lat_b`
+  - ganchos: `dpbhook dget`
+- **`grid/hit/damage`**: [parte de ENDER GRID (Prime)] dke:grid/hit/damage   (as player) 10 corazones, tipo magic = ignora la armadura. Una vez por oleada (tag eg_hit)
+  - llamada por: `grid/hit/check`
+- **`grid/hit/lat_a`**: [parte de ENDER GRID (Prime)] dke:grid/hit/lat_a   red alineada: impacto si x o z esta a <= 0.8 bloques de una linea (x=o1+5k, z=o2+5k)
+  - llamada por: `grid/hit/check`
+- **`grid/hit/lat_b`**: [parte de ENDER GRID (Prime)] dke:grid/hit/lat_b   red girada 45: u=(x+z)/r2, v=(x-z)/r2; impacto si u o v esta a <= 0.8 bloques de una linea (u=o1+5k, v=o2+5k)
+  - llamada por: `grid/hit/check`
+- **`grid/init`**: [parte de ENDER GRID (Prime)] dke:grid/init  (idempotente; lo llaman start y test)
+  - llamada por: `grid/start`, `hc/go`, load
+  - llama: `grid/reset_cfg`
+- **`grid/loop`**: [parte de ENDER GRID (Prime)] dke:grid/loop  (se re-agenda cada tick mientras #run = 1; sin tick.json)
+  - llamada por: `grid/loop`, `grid/start`
+  - llama: `grid/tick`
+  - programa: `grid/loop`
+- **`grid/reset_cfg`**: [parte de ENDER GRID (Prime)] dke:grid/reset_cfg  valores por defecto v2: la cuadricula cae en 1.5 s (#fall 30) (sobrescribe valores antiguos una sola vez)
+  - llamada por: `grid/init`
+- **`grid/sound/land`**: [parte de ENDER GRID (Prime)] dke:grid/sound/land   (as player) aterrizaje de la cuadricula: golpe energetico y oscuro en capas (sin rugidos, sin amatista, sin notas, sin yunque)
+  - llamada por: `grid/wave/land`
+- **`grid/sound/play`**: [parte de ENDER GRID (Prime)] dke:grid/sound/play   (as player, at player, cada tick). Avisos y caida. Tiempos en #t (espera) y #k (caida)
+  - llamada por: `grid/tick`
+- **`grid/start`**: ENDER GRID | Prime (fase 3) | id 1: oleadas de una cuadricula de rayos que aparece en lo alto, se queda 1 s quieta y cae 2 s; al caer sale la siguiente / ejecutor: dragon / forzar: /dpb attack ender_grid
+  - llamada por: `force/ender_grid`, `hc/go`, `p2/sq_pick`
+  - llama: `grid/init`, `grid/loop`
+- **`grid/stop`**: [parte de ENDER GRID (Prime)] dke:grid/stop   Cancela el ataque
+  - llamada por: `hc/end`, `p2/sq_reset`
+  - ganchos: `dpbvfx grid`
+- **`grid/tick`**: [parte de ENDER GRID (Prime)] dke:grid/tick   (as server, in the_end) Una llamada por tick
+  - llamada por: `grid/loop`
+  - llama: `grid/hit/check`, `grid/sound/play`, `grid/wave/height`, `grid/wave/land`, `grid/wave/start`
+- **`grid/vfx`**: [parte de ENDER GRID (Prime)] dke:grid/vfx   manda la oleada al mod: desfase de la red (#o1 #o2), alturas, variante (1 = girada 45), espera y caida
+  - llamada por: `grid/wave/start`
+  - llama: `grid/vfx_go`
+- **`grid/vfx_go`**: [parte de ENDER GRID (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `grid/vfx`
+  - ganchos: `dpbvfx grid`
+- **`grid/wave/diag_a`**: [parte de ENDER GRID (Prime)] dke:grid/wave/diag_a   red alineada: 2 bloques en X y 2 en Z (signos aleatorios) = 2.83 bloques en diagonal
+  - llamada por: `grid/wave/start`
+- **`grid/wave/diag_b`**: [parte de ENDER GRID (Prime)] dke:grid/wave/diag_b   red girada 45: un desplazamiento mundial de (+-2, +-2) equivale a 2.83 bloques a lo largo de UNO de los ejes (u o v) de la red girada
+  - llamada por: `grid/wave/start`
+- **`grid/wave/finish`**: [parte de ENDER GRID (Prime)] dke:grid/wave/finish   Terminan todas las oleadas
+  - llamada por: `grid/wave/land`
+  - llama: `hc/on_finish`
+- **`grid/wave/height`**: [parte de ENDER GRID (Prime)] dke:grid/wave/height   altura del plano (#gy, centibloques): quieto arriba y luego cae con aceleracion (cuadratica)
+  - llamada por: `grid/tick`
+  - llama: `grid/wave/height_fall`
+- **`grid/wave/height_fall`**: [parte de ENDER GRID (Prime)] dke:grid/wave/height_fall   gy = floor + (top-floor) * (T^2 - k^2) / T^2     (k = ticks de caida, T = #fall)
+  - llamada por: `grid/wave/height`
+- **`grid/wave/land`**: [parte de ENDER GRID (Prime)] dke:grid/wave/land   La cuadricula toca el suelo: fin de la oleada; la siguiente empieza en el tick siguiente
+  - llamada por: `grid/tick`
+  - llama: `grid/fx/player`, `grid/sound/land`, `grid/wave/finish`, `hc/on_land`
+- **`grid/wave/rand`**: [parte de ENDER GRID (Prime)] dke:grid/wave/rand   posicion al azar
+  - llamada por: `grid/wave/start`
+- **`grid/wave/start`**: [parte de ENDER GRID (Prime)] dke:grid/wave/start   Nueva oleada: variante (cuadrados / girada 45 = X) y posicion distintas de la anterior
+  - llamada por: `grid/tick`
+  - llama: `grid/vfx`, `grid/wave/diag_a`, `grid/wave/diag_b`, `grid/wave/rand`, `hc/on_wave`
+
+## dke:gsh
+
+- **`gsh/col`**: [parte de GRAVITY-SHOCK (Prime)] columna bajo el jugador mientras sube (it 1..20): end_rod + dust $(rc). Ejecutor: jugador. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/post`
+- **`gsh/colors`**: [parte de GRAVITY-SHOCK (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `gsh/start`
+- **`gsh/end`**: [parte de GRAVITY-SHOCK (Prime)] 
+  - llamada por: `gsh/post`, `gsh/run`
+- **`gsh/eye_burst`**: [parte de GRAVITY-SHOCK (Prime)] impacto del ojo de GRAVITY-SHOCK: explosion pequena de color. Ejecutor: ojo, al impactar (desde eye_projectile_hit). Forzar: /function dke:force/gravity_shock
+  - llamada por: `tick_entities/projectile_behavior/eye_projectile/eye_projectile_hit`
+- **`gsh/eye_chg`**: [parte de GRAVITY-SHOCK (Prime)] carga del cristal antes de disparar el ojo (10 ticks): particulas que convergen y destello final. Ejecutor: cristal dke.gs.ec. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/post`
+- **`gsh/eye_trail`**: [parte de GRAVITY-SHOCK (Prime)] estela del ojo de ender de GRAVITY-SHOCK. Ejecutor: ojo (dke.gs.eye). Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/post`
+- **`gsh/fx_impact`**: [parte de GRAVITY-SHOCK (Prime)] impacto del dive de GRAVITY-SHOCK: flash, fx.gs.shock, anillos de end_rod que suben (tiron hacia arriba), onda animada, rayo de gateway y 10 rocas flotantes. Ejecutor: dragon en el impacto (desde true_ending:boss/dive/hit). Forzar: /function dke:force/gravity_shock
+  - llamada por: `true_ending:boss/dive/hit`
+  - llama: `gsh/rock`
+  - ganchos: `dpbvfx divewave`
+- **`gsh/impact`**: [parte de GRAVITY-SHOCK (Prime)] Ejecutor: global. El dragon acaba de golpear el suelo con el dive de TRU.E: TODOS los jugadores del lair reciben levitacion 75 durante 1 s de forma instantanea.
+  - llamada por: `gsh/run`
+  - llama: `gsh/lift_fx`
+- **`gsh/land`**: [parte de GRAVITY-SHOCK (Prime)] el jugador lanzado por GRAVITY-SHOCK toca el suelo: onda expansiva SOLO visual (los 8 primeros fotogramas de dvx/wave, radio 1,5 a 8) + sonido fx.gs.land + polvo. Una vez por jugador. Ejecutor: jugador. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/post`
+- **`gsh/lift_fx`**: [parte de GRAVITY-SHOCK (Prime)] jugador lanzado por la levitacion: sonido fx.gs.lift, anillo de dust $(rc) en sus pies y rayo de gateway bajo el. Ejecutor: jugador. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/impact`
+  - llama: `dvx/gw_start`
+- **`gsh/post`**: [parte de GRAVITY-SHOCK (Prime)] Global, cada tick con $ph=3 ($it = ticks desde el impacto). v102: solo ojos de ender de las torres (cada 30 ticks, it 20..180) a jugadores en el aire; fin a los 200 ticks (10 s). Sin amatistas, sin onda, sin niebla, sin caida lenta.
+  - llamada por: `gsh/run`
+  - llama: `dvx/deb_near`, `gsh/col`, `gsh/end`, `gsh/eye_chg`, `gsh/eye_trail`, `gsh/land`, `gsh/shoot_e`
+- **`gsh/rock`**: [parte de GRAVITY-SHOCK (Prime)] una roca flotante en un punto al azar a <= 9 bloques del impacto. Ejecutor: dragon en el impacto. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/fx_impact`
+  - llama: `gsh/rock_sum`
+- **`gsh/rock_sum`**: [parte de GRAVITY-SHOCK (Prime)] invoca la roca (item_display de end stone 1,5x con brillo cian) en el suelo en ~$(x) ~$(z); gsh/post la sube, la hace flotar y al final la suelta. Ejecutor: dragon en el impacto. Forzar: /function dke:force/gravity_shock
+  - llamada por: `gsh/rock`
+- **`gsh/roll`**: [parte de GRAVITY-SHOCK (Prime)] Ejecutor: dragon real de fase 2 (quieto). $gpm = probabilidad por tick en milesimas (v98 test: 50 = 5 % por tick, casi inmediato; version rara original: 3 = 0,3 %).
+  - llamada por: `gsh/tick`
+  - llama: `gsh/start`
+- **`gsh/run`**: [parte de GRAVITY-SHOCK (Prime)] Global, cada tick mientras $act=1. $ph: 1 = dive normal de TRU.E en curso; 3 = ya impacto (ojos de las torres, fin).
+  - llamada por: `gsh/tick`
+  - llama: `dvx/dragon`, `gsh/end`, `gsh/impact`, `gsh/post`
+- **`gsh/shoot_e`**: [parte de GRAVITY-SHOCK (Prime)] v102 (ojos de ender, unico ataque de torre): un OJO DE ENDER (el de las torres de la fase 1: teledirigido, 10 de dano magico) de una torre al azar contra un jugador al azar en el aire. Cada 30 ticks (el mismo ritmo medio que antes).
+  - llamada por: `gsh/post`
+  - llama: `gsh/shoot_ec`
+- **`gsh/shoot_ec`**: [parte de GRAVITY-SHOCK (Prime)] Ejecutor: torre (cristal), en su posicion.
+  - llamada por: `gsh/shoot_e`
+  - llama: `crystals/launcher/fire`
+- **`gsh/start`**: GRAVITY-SHOCK | Prime (fase 3) | id 3: dive de TRU.E; al tocar suelo, onda de gravedad que tira a los jugadores hacia el impacto / ejecutor: dragon / forzar: /dpb attack gravity_shock
+  - llamada por: `force/gravity_shock`, `gsh/roll`, `p2/sq_pick`
+  - llama: `gsh/colors`
+- **`gsh/tick`**: [parte de GRAVITY-SHOCK (Prime)] GRAVITY-SHOCK (v97). Llamada cada tick desde dke:p2/tick (antes que VIRTUE/BLAST). Interruptor: $p2gs dke.compat (1 = activo). Ataque RARO: espera $gcd ($gcd: 100 ticks tras cargar y $gcdn=200 tras cada uso en el modo test v98; originales 600 y 2400) y luego $gpm milesimas por tick (test 50; original 3) con el dragon quieto.
+  - llamada por: `p2/tick`
+  - llama: `gsh/roll`, `gsh/run`
+
+## dke:gsp
+
+- **`gsp/atk_start`**: GOLDEN SPEAR | Prime (fase 3) | id -: 5 oleadas (cada 30 ticks) de lanzas doradas sobre cada jugador / ejecutor: global / forzar: /dpb attack golden_spear
+  - llamada por: `force/golden_spear`
+- **`gsp/atk_tick`**: [parte de GOLDEN SPEAR (Prime)] cada tick mientras $ga>=1 (llamado desde p2/sched)
+  - llamada por: `p2/sched`
+  - llama: `gsp/spawn`
+- **`gsp/clear`**: [parte de GOLDEN SPEAR (Prime)] apaga la lanza de lineas del mod antes de quitar el marcador (si no, se quedaba hasta 10 ticks). Ejecutor: el de la linea siguiente. Forzar: /dpb attack golden_spear
+  - llamada por: `ds/end`, `ds/start`, load
+  - ganchos: `dpbvfx lines`
+- **`gsp/fall`**: [parte de GOLDEN SPEAR (Prime)] Cae al instante hasta el suelo y se clava (punta 1,6 bajo la superficie, ligeramente inclinada)
+  - llamada por: `gsp/hover`, `hc/spear`
+  - llama: `gsp/fall_fx`, `gsp/light`, `gsp/touch`
+- **`gsp/fall_fx`**: [parte de GOLDEN SPEAR (Prime)] caida de la lanza con lineas del mod: columna de luz hasta el suelo, rayas, anillos y chispas en linea (antes columna de puntos, estallido y chispas). Ejecutor: marcador de la lanza (antes de bajar). Forzar: /dpb attack golden_spear
+  - llamada por: `gsp/fall`
+  - ganchos: `dpbvfx lines`
+- **`gsp/full`**: [parte de GOLDEN SPEAR (Prime)] GOLDEN SPEAR en el aire dibujada con lineas del mod (punta en piramide invertida con el vertice en el marcador y mango de 8 bloques por su eje), en lugar de 50 puff de llamas. Ejecutor: marcador de la lanza, en su posicion y con su giro (cada 2 ticks). Forzar: /dpb attack golden_spear
+  - llamada por: `gsp/hover`
+  - ganchos: `dpbvfx lines`
+- **`gsp/hit`**: [parte de GOLDEN SPEAR (Prime)] Ejecutor: jugador tocado. Vanilla no puede poner la comida a 0 por comando: Hambre 255 (la barra y la saturacion se vacian en ~2-6 s)
+  - llamada por: `gsp/touch`
+- **`gsp/hover`**: [parte de GOLDEN SPEAR (Prime)] Ejecutor: lanza en espera, en su posicion. 20 ticks (1 s) flotando y cae
+  - llamada por: `gsp/tick`
+  - llama: `gsp/fall`, `gsp/full`
+  - ganchos: `dpbvfx lines`
+- **`gsp/light`**: [parte de GOLDEN SPEAR (Prime)] GOLDEN SPEAR clavada con lineas del mod (late; el vertice queda bajo tierra). Ejecutor: marcador de la lanza clavada (cada 8 ticks, por eso dura 10). Forzar: /dpb attack golden_spear
+  - llamada por: `gsp/fall`, `gsp/stuck`
+  - ganchos: `dpbvfx lines`
+- **`gsp/new`**: [parte de GOLDEN SPEAR (Prime)] 
+  - llamada por: `gsp/spawn`
+- **`gsp/new_q`**: [parte de GOLDEN SPEAR (Prime)] GOLDEN SPEAR silenciosa (FURIOUS FISSION): igual que gsp/new pero sin sonido propio (dke.gsp.q: tampoco suena al caer) y marcada dke.gsp.f para borrarse con la explosion
+  - llamada por: `fi/ff_spears`
+- **`gsp/spawn`**: [parte de GOLDEN SPEAR (Prime)] GOLDEN SPEAR (lanza dorada de particulas flame). USO desde cualquier ataque: /execute as <jugador> run function dke:gsp/spawn
+  - llamada por: `ds/sp_wave`, `gsp/atk_tick`
+  - llama: `gsp/new`
+  - ganchos: `dpbvfx lines`
+- **`gsp/stuck`**: [parte de GOLDEN SPEAR (Prime)] 
+  - llamada por: `gsp/tick`
+  - llama: `gsp/light`, `gsp/touch`
+- **`gsp/tick`**: [parte de GOLDEN SPEAR (Prime)] Global, cada tick (desde dke:p2/tick). GOLDEN SPEAR: lanzas en espera (dke.gsp.w) y clavadas (dke.gsp.s)
+  - llamada por: `p2/tick`
+  - llama: `gsp/hover`, `gsp/stuck`
+- **`gsp/touch`**: [parte de GOLDEN SPEAR (Prime)] Ejecutor: lanza clavada, en su posicion. Hitbox de 1 bloque alrededor del eje. GOLDEN SPEAR: ceguera 1 s en cada toque (se refresca mientras toque); el hambre solo se reaplica si el jugador no la tiene ya
+  - llamada por: `gsp/fall`, `gsp/stuck`
+  - llama: `gsp/hit`
+
+## dke:hc
+
+- **`hc/aura`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/t1`
+  - llama: `hc/bar`, `vfx/ar_2`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar`**: [parte de FURIOUS HYPERCHARGE (Prime)] dibuja la barra $(k). Ejecutor: encima del mutante. Forzar: /function dke:force/furious_hypercharge
+  - llamada por: `hc/aura`
+  - llama: `hc/bar_$(k)`
+- **`hc/bar_0`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_1`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_10`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_2`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_3`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_4`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_5`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_6`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_7`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_8`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/bar_9`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/bar (macro)`
+  - ganchos: `dpbvfx shape`
+- **`hc/cc`**: [parte de FURIOUS HYPERCHARGE (Prime)] ejecutor: jugador cercano al marcador. Alineada: |dx|,|dz| <= 1.7; girada: |dx|+|dz| <= 2.4
+  - llamada por: `hc/cell_chk`
+  - llama: `hc/spear`
+- **`hc/cell_chk`**: [parte de FURIOUS HYPERCHARGE (Prime)] ejecutor: marcador de celda (en su posicion), al caer la cuadricula. Jugador dentro de la celda (a mas de 0,8 de las lineas) = golden spear
+  - llamada por: `hc/on_land`
+  - llama: `hc/cc`
+- **`hc/chain`**: [parte de FURIOUS HYPERCHARGE (Prime)] apenas termina un ataque empieza el siguiente. FURIOUS SHOT (pendiente desde la caida 15) tiene prioridad
+  - llamada por: `hc/t2`
+  - llama: `hc/ffgo`, `hc/idle`, `hc/next`
+- **`hc/dive`**: [parte de FURIOUS HYPERCHARGE (Prime)] solo el rugido y el dive central de FURIOUS DIVE (p2/fd_tick: rugido t=370, dive central t=390)
+  - llamada por: `hc/t3`
+- **`hc/end`**: [parte de FURIOUS HYPERCHARGE (Prime)] fin / cancelacion de FURIOUS HYPERCHARGE (tambien desde sq_reset)
+  - llamada por: `hc/saved`, `hc/t3`, `hc/tick`, `p2/sq_reset`
+  - llama: `gm/die`, `grid/stop`
+  - ganchos: `dpbvfx lines`
+- **`hc/fc_cell`**: [parte de FURIOUS HYPERCHARGE (Prime)] #ca/#cb = celda del jugador, #di/#dj = desplazamiento. 30 % de marcarla
+  - llamada por: `hc/flag_cells`
+  - llama: `hc/fc_mk`, `hc/fc_wb`
+- **`hc/fc_mk`**: [parte de FURIOUS HYPERCHARGE (Prime)] marcador de cuadro con flash, a la altura en la que aparece la cuadricula (#top_y); no cae
+  - llamada por: `hc/fc_cell`
+- **`hc/fc_pa`**: [parte de FURIOUS HYPERCHARGE (Prime)] indice de celda del jugador, red alineada: celda = floor((pos - offset)/500)
+  - llamada por: `hc/flag_cells`
+- **`hc/fc_pb`**: [parte de FURIOUS HYPERCHARGE (Prime)] indice de celda del jugador, red girada 45 (u=(x+z)/r2, v=(x-z)/r2)
+  - llamada por: `hc/flag_cells`
+- **`hc/fc_wb`**: [parte de FURIOUS HYPERCHARGE (Prime)] centro de celda girada: (u,v) -> (x,z) = ((u+v)/r2, (u-v)/r2)
+  - llamada por: `hc/fc_cell`
+- **`hc/ffgo`**: [parte de FURIOUS HYPERCHARGE (Prime)] 
+  - llamada por: `hc/chain`
+  - llama: `fs/start`
+- **`hc/flag_cells`**: [parte de FURIOUS HYPERCHARGE (Prime)] ejecutor: jugador. Cada una de las 9 celdas (la suya y las 8 vecinas, red de 5x5) se marca con 30 % de probabilidad
+  - llamada por: `hc/on_wave`
+  - llama: `hc/fc_cell`, `hc/fc_pa`, `hc/fc_pb`
+- **`hc/focus`**: [parte de FURIOUS HYPERCHARGE (Prime)] cada segundo (fase 1): aviso en la hotbar (el enderman mutante ya no se teletransporta al jugador)
+  - llamada por: `hc/t1`
+- **`hc/gdrop`**: [parte de FURIOUS HYPERCHARGE (Prime)] ejecutor: dragon. Suelta un ghast de GHASTMINE que dispara al instante (dke.gm = 339 -> el laser sale en el tick siguiente), inmortal
+  - llamada por: `hc/t2`
+- **`hc/go`**: [parte de FURIOUS HYPERCHARGE (Prime)] tiempo agotado: arranca la secuencia (25 caidas de ender grid, ritmo normal sin pausa extra)
+  - llamada por: `hc/t1`
+  - llama: `grid/init`, `grid/start`, `hc/go_fx`, `hc/rm_e`
+- **`hc/go_fx`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/go`
+  - llama: `vfx/ar_8`, `vfx/burst`, `vfx/swave`
+- **`hc/idle`**: [parte de FURIOUS HYPERCHARGE (Prime)] $hci = 1 si ningun ataque de la cadena sigue activo
+  - llamada por: `hc/chain`, `hc/t1`
+- **`hc/next`**: [parte de FURIOUS HYPERCHARGE (Prime)] siguiente ataque de la lista: 1 ender blade, 2 ugly impact, 3 blast, 4 furious virtue-v, 5 ender fission, 6 furious dodge, 7 shocktrain, 8 furious virtue-h
+  - llamada por: `hc/chain`
+  - llama: `dg/go`, `ebl/start`, `fi/start`, `lzr/start`, `sk/start`, `ui/start`, `vrt/start_fh`, `vrt/start_fv`
+- **`hc/on_finish`**: [parte de FURIOUS HYPERCHARGE (Prime)] hook de dke:grid/finished (cayo la ultima cuadricula): dive final
+  - llamada por: `grid/wave/finish`
+  - llama: `gm/die`
+- **`hc/on_land`**: [parte de FURIOUS HYPERCHARGE (Prime)] hook de dke:grid/wave_land (una cuadricula acaba de caer)
+  - llamada por: `grid/wave/land`
+  - llama: `hc/cell_chk`
+- **`hc/on_wave`**: [parte de FURIOUS HYPERCHARGE (Prime)] hook de dke:grid/wave_start (ya elegidos #variant, #o1, #o2): marca cuadros con flash alrededor de cada jugador; al caer la cuadricula, quien este dentro recibe una GOLDEN SPEAR al instante
+  - llamada por: `grid/wave/start`
+  - llama: `hc/flag_cells`
+  - ganchos: `dpbvfx lines`
+- **`hc/pick_t`**: [parte de FURIOUS HYPERCHARGE (Prime)] v36: jugador aleatorio al que se enfoca el enderman mutante
+  - llamada por: `hc/start`
+- **`hc/rm_e`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/go`
+  - ganchos: `dpbvfx shape`
+- **`hc/saved`**: [parte de FURIOUS HYPERCHARGE (Prime)] el enderman mutante murio a tiempo: no hay hypercharge
+  - llamada por: `hc/t1`
+  - llama: `hc/end`
+- **`hc/spear`**: [parte de FURIOUS HYPERCHARGE (Prime)] ejecutor: jugador, en su posicion. GOLDEN SPEAR instantanea sobre el (cae y se clava al momento: gsp/fall)
+  - llamada por: `hc/cc`
+  - llama: `gsp/fall`
+- **`hc/start`**: FURIOUS HYPERCHARGE | Prime (fase 3), FURIOUS | id -: enderman mutante; si no muere en 60 s, cadena de 5 ENDER GRID, 8 ataques, FURIOUS FISSION y dive final / ejecutor: dragon / forzar: /dpb attack furious_hypercharge
+  - llamada por: `force/furious_hypercharge`, `p2/sq_done`
+  - llama: `hc/pick_t`
+- **`hc/t1`**: [parte de FURIOUS HYPERCHARGE (Prime)] fase 1: cuenta atras de 60 s
+  - llamada por: `hc/tick`
+  - llama: `hc/aura`, `hc/focus`, `hc/go`, `hc/idle`, `hc/saved`
+- **`hc/t2`**: [parte de FURIOUS HYPERCHARGE (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `hc/tick`
+  - llama: `hc/chain`, `hc/gdrop`
+  - ganchos: `dpbvfx puff`
+- **`hc/t3`**: [parte de FURIOUS HYPERCHARGE (Prime)] fase 3: espera a que termine una ender fission de la cadena (si sigue) y lanza el impacto final de furious dive
+  - llamada por: `hc/tick`
+  - llama: `hc/dive`, `hc/end`
+- **`hc/tick`**: [parte de FURIOUS HYPERCHARGE (Prime)] v34: cada tick mientras $hca>=1 (desde p2/sched). $hcb: 1 = enderman mutante, 2 = secuencia, 3 = final (dive)
+  - llamada por: `p2/sched`
+  - llama: `hc/end`, `hc/t1`, `hc/t2`, `hc/t3`
+
+## dke:isl
+
+- **`isl/barren`**: ISLA JARDIN: Chaos Prison: todo vuelve a end stone desde el centro, quita farolas y bancos, terremoto (Java: dpb.island.Garden) / ejecutor: servidor (p1s/chaos_begin) / forzar: /dpbhook island barren
+  - llamada por: `isl/to_barren`, `p1s/chaos_begin`, `p1s/s3`, `p1s/skip_intro`
+  - ganchos: `dpbhook island`
+- **`isl/cull`**: ISLA JARDIN: cada segundo, fuera de la pelea (sin dragon con dke.started), los endermans y mutant endermans sin tags de la isla central desaparecen (al vacio, sin soltar nada); v164: antes no corria si habia cualquier dragon / ejecutor: servidor (tick_1s) / forzar: function dke:isl/cull
+  - llamada por: tick_1s
+- **`isl/fall_save`**: PROTECCION DE CAIDA: el jugador que cae de la isla (por debajo de y=10) vuelve a un punto al azar de la isla central (radio 15..45) 10 bloques sobre el suelo: recibe el dano de caida normal al aterrizar. Activa hasta que muere el dragon ($fpo dke.isl = 1); se reactiva al empezar cada pelea (p1s/begin) / ejecutor: jugador en el End / forzar: tp @s 200 0 0 (con la proteccion activa)
+  - llamada por: `gate/tick`
+  - llama: `isl/fall_tp`
+- **`isl/fall_tp`**: PROTECCION DE CAIDA: macro: lleva al jugador al angulo a y radio r, 10 bloques sobre el suelo, con particulas y sonido / ejecutor: jugador / forzar: function dke:isl/fall_tp {a:0,r:30}
+  - llamada por: `isl/fall_save`
+- **`isl/green`**: ISLA JARDIN: el pasto vuelve desde el centro y al final estanques, rio y adornos (Java: dpb.island.Garden) / ejecutor: servidor (ender_dragon_death, 200t) / forzar: /dpbhook island green
+  - llamada por: `compat/roar_lost`
+  - ganchos: `dpbhook island`
+- **`isl/init`**: ISLA JARDIN: la primera vez que se entra al End (al encenderse la pelea, $init dke.isl distinto de 4) reinicia la isla completa (pilares, portal, jardin). Si ya hay una pelea en marcha no toca nada; el dragon vanilla de la primera entrada (esperando en el ojo del inicio, $p1w 1) no cuenta: se quita con todo lo suyo y salen las 4 perlas de la invocacion / ejecutor: servidor (gate/tick) / forzar: scoreboard players reset $init dke.isl
+  - llamada por: Java DragonPrimeBattle, `gate/tick`
+  - llama: `isl/reset`, `p1s/reset`
+- **`isl/reset`**: ISLA JARDIN: REINICIO DE LA ISLA (Java: dpb.island.IslandService.reset): quita el dragon, pilares sin cristales, pincho con el portal apagado, plataforma de llegada y jardin nuevo; pone $init dke.isl 4 / ejecutor: cualquiera / forzar: /dpb reset island
+  - llamada por: `force/end_reset`, `isl/init`
+  - ganchos: `dpbhook island`
+- **`isl/sof`**: ISLA JARDIN: empieza Set of Fools: los animales se van en una nube y el agua de estanques y rio pasa a cristal azul (Java: dpb.island.Garden.setOfFools) / ejecutor: servidor (p1s/begin) / forzar: /dpbhook island sof
+  - llamada por: `isl/to_barren`, `p1s/begin`
+  - ganchos: `dpbhook island`
+- **`isl/to_barren`**: deja la isla yerma como en la Chaos Prison si aun no lo esta (los skips se saltaban isl/sof e isl/barren); si nunca paso por Set of Fools, antes quita animales y agua (isl/sof). Lee $state dke.isl (Garden: 0 jardin, 1 Set of Fools, 2 raid, 3 yerma) / ejecutor: cualquiera / forzar: /function dke:isl/to_barren
+  - llamada por: `force/monologue`, `p2/skip_do`
+  - llama: `isl/barren`, `isl/sof`
+
+## dke:lzr
+
+- **`lzr/collapse`**: [parte de BLAST y FURIOUS BLAST (Prime)] el sello se cierra: energia que converge al centro (VFX fx charge, color de la ronda) en vez del anillo de particulas. Ejecutor: marcador dke.lzr.zone, suelo +0,4. Forzar: /dpb attack blast
+  - llamada por: `lzr/run`
+  - ganchos: `dpbvfx fx`
+- **`lzr/end`**: [parte de BLAST y FURIOUS BLAST (Prime)] borra el origen de la estela (dke.lzr.org). Ejecutor: global. Forzar: /function dke:force/blast
+  - llamada por: `lzr/next`, `lzr/run`
+- **`lzr/fire`**: [parte de BLAST y FURIOUS BLAST (Prime)] anade dke:lzr/fx_fire (sonido del disparo y origen de la estela). Ejecutor: dragon. Forzar: /function dke:force/blast
+  - llamada por: `lzr/run`
+  - llama: `lzr/fx_fire`, `lzr/ray`, `lzr/v_beam`
+- **`lzr/fire9`**: [parte de BLAST y FURIOUS BLAST (Prime)] v71: fuego morado (magic_fire de Illager Invasion; sin el mod, fuego normal) en 3x3 bloques sobre el suelo bajo la explosion. Ejecutor: zona. Se lanza 2 ticks despues de la explosion para que esta no lo borre.
+  - llamada por: `lzr/run`
+  - llama: `lzr/fire_at`
+- **`lzr/fire_at`**: [parte de BLAST y FURIOUS BLAST (Prime)] 1) fuego morado del mod (si el mod no esta, el tag #dke:bm_fire_mod queda vacio; mismo mecanismo que los beacons)  2) respaldo: fuego normal (keep: si ya hay magic_fire el bloque esta ocupado y no hace nada)
+  - llamada por: `lzr/fire9`
+  - llama: `#dke:bm_fire_mod`
+- **`lzr/fx_fire`**: [parte de BLAST y FURIOUS BLAST (Prime)] disparo del laser: chasquido con eco (dke:fx.blast.shot, 3 variantes) + disparo vanilla del dragon; guarda el origen del rayo para la estela. Ejecutor: dragon. Forzar: /function dke:force/blast
+  - llamada por: `lzr/fire`
+- **`lzr/fx_round`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/run`
+- **`lzr/hit`**: [parte de BLAST y FURIOUS BLAST (Prime)] anade dke:lzr/impact en la zona. Ejecutor: dragon (punta del rayo). Forzar: /function dke:force/blast
+  - llamada por: `lzr/ray`
+  - llama: `fbl/impact`, `lzr/impact`
+- **`lzr/impact`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/hit`
+  - llama: `lzr/impact_fire`
+  - ganchos: `dpbvfx blastwave`, `dpbvfx burst`, `dpbvfx flash`, `dpbvfx fx`, `dpbvfx smoke`, `dpbvfx sparks`
+- **`lzr/impact_fire`**: [parte de BLAST y FURIOUS BLAST (Prime)] ronda 3: segunda onda de fuego por el suelo (VFX fx wave naranja) en vez del anillo de llamas. Ejecutor: marcador dke.lzr.zone. Forzar: /dpb attack blast
+  - llamada por: `lzr/impact`
+  - ganchos: `dpbvfx fx`
+- **`lzr/next`**: [parte de BLAST y FURIOUS BLAST (Prime)] borra el origen de la estela (dke.lzr.org). Ejecutor: global. Forzar: /function dke:force/blast
+  - llamada por: `lzr/run`
+  - llama: `lzr/end`, `lzr/zone`
+- **`lzr/ray`**: [parte de BLAST y FURIOUS BLAST (Prime)] solo logica (el laser se dibuja con VFX beamto en lzr/fire). Recursivo: avanza 1 bloque por paso hasta la zona marcada (max 220). Ejecutor: dragon. Forzar: /dpb attack blast
+  - llamada por: `lzr/fire`, `lzr/ray`
+  - llama: `lzr/hit`, `lzr/ray`
+- **`lzr/run`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/tick`
+  - llama: `lzr/collapse`, `lzr/end`, `lzr/fire`, `lzr/fire9`, `lzr/fx_round`, `lzr/next`, `lzr/seal_snd`, `lzr/v_burst`, `lzr/v_seal`
+  - ganchos: `dpbvfx sparks`
+- **`lzr/seal_snd`**: [parte de BLAST y FURIOUS BLAST (Prime)] aparece una figura del sello: resonancia de amatista (dke:fx.blast.seal, 3 variantes) + campanilla vanilla, tono $(k). Ejecutor: marcador dke.lzr.zone. Forzar: /function dke:force/blast
+  - llamada por: `lzr/run`
+- **`lzr/start`**: BLAST | Prime (fase 3) | id 6: el dragon carga un sello y dispara un rayo de energia que estalla en el suelo con onda / ejecutor: dragon / forzar: /dpb attack blast
+  - llamada por: `fbl/start`, `force/blast`, `hc/next`, `lzr/tick`, `p2/sq_pick`
+  - llama: `lzr/zone`
+- **`lzr/tick`**: [parte de BLAST y FURIOUS BLAST (Prime)] Ataque del dragon (fase 2): 4 formas de aviso (blanco -> negro) sobre el jugador mas cercano, laser instantaneo y explosion de creeper cargado en el suelo marcado.
+  - llamada por: `p2/tick`
+  - llama: `lzr/run`, `lzr/start`
+- **`lzr/v_beam`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/fire`
+  - ganchos: `dpbvfx beamto`
+- **`lzr/v_burst`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/run`
+  - ganchos: `dpbvfx flash`, `dpbvfx ring`, `dpbvfx sparks`
+- **`lzr/v_seal`**: [parte de BLAST y FURIOUS BLAST (Prime)] colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `lzr/run`
+  - ganchos: `dpbvfx fx`
+- **`lzr/zone`**: [parte de BLAST y FURIOUS BLAST (Prime)] v72: crea la zona de ESTA ronda (suelo bajo el jugador mas cercano al dragon, fija toda la ronda). Si no hay jugador no crea nada.
+  - llamada por: `lzr/next`, `lzr/start`
+
+## dke:mb
+
+- **`mb/aim`**: [parte de METEOR BURST (Prime)] Ultimate v89 METEOR BURST (Prime, antes a23 de Chaos Prison): apunta el bloque a un jugador al azar. Ejecutor: bloque lanzado. Forzar: /function dke:force/meteor_burst
+  - llamada por: `mb/launch`
+- **`mb/boom`**: [parte de METEOR BURST (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `mb/fly`
+  - llama: `f1/cph`, `mb/fire`, `vfx/burst`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`mb/end`**: [parte de METEOR BURST (Prime)] ahora son item_display (magical fire charge de Illager Invasion). Ejecutor: igual que abajo. Forzar: /function dke:force/meteor_burst
+  - llamada por: `force/meteor_burst`, `mb/tick`, `p2/sq_reset`
+- **`mb/fire`**: [parte de METEOR BURST (Prime)] cubre de magic fire un area de 5x5 bloques alrededor del impacto (cada columna busca el suelo con mb/fire_col). Ejecutor: carga lanzada (mb/boom). Forzar: /function dke:force/meteor_burst
+  - llamada por: `mb/boom`
+  - llama: `mb/fire_col`
+- **`mb/fire_col`**: [parte de METEOR BURST (Prime)] pone magic fire en el primer hueco de aire con suelo solido, buscando de 2 bloques arriba a 5 abajo del impacto. Ejecutor: carga lanzada (mb/fire). Forzar: /function dke:force/meteor_burst
+  - llamada por: `fdr/mc_fire`, `mb/fire`
+- **`mb/fly`**: [parte de METEOR BURST (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `mb/tick`
+  - llama: `mb/boom`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`mb/init`**: [parte de METEOR BURST (Prime)] sin aviso en la barra de accion. Ejecutor: dragon. Forzar: /function dke:force/meteor_burst
+  - llamada por: `mb/tick`
+- **`mb/launch`**: [parte de METEOR BURST (Prime)] ahora son item_display (magical fire charge de Illager Invasion). Ejecutor: igual que abajo. Forzar: /function dke:force/meteor_burst
+  - llamada por: `mb/tick`
+  - llama: `mb/aim`
+- **`mb/orbit`**: [parte de METEOR BURST (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `mb/tick`
+  - ganchos: `dpbvfx shape`
+- **`mb/start`**: METEOR BURST | Prime (fase 3) | id 28: 6 cargas de fuego magico orbitan al dragon 2 s y luego salen hacia los jugadores / ejecutor: dragon / forzar: /dpb attack meteor_burst
+  - llamada por: `force/meteor_burst`, `p2/sq_pick`
+- **`mb/tick`**: [parte de METEOR BURST (Prime)] colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/sched`
+  - llama: `mb/end`, `mb/fly`, `mb/init`, `mb/launch`, `mb/orbit`, `vfx/ar_10`
+
+## dke:mgd
+
+- **`mgd/start`**: MEGADIVE | Prime (fase 3) | id 38: sube muy alto, 2 s de aviso en el suelo y cae en vertical: onda, explosion y temblor (Java MegaDive) / ejecutor: dragon / forzar: /dpb attack megadive
+  - llamada por: `force/megadive`, `p2/sq_pick`
+  - ganchos: `dpbhook megadive`
+
+## dke:music
+
+- **`music/ambient_off`**: apaga el ambiente (el mod funde ascent a silencio) / ejecutor: servidor / forzar: function dke:music/ambient_off
+  - llamada por: `compat/phase_clean`, `music/ambient_tick`
+- **`music/ambient_run`**: ambiente del jardin tranquilo = ascent en bucle con fundidos; lo toca el mod (dpb.vfx.client.GardenMusic) mientras $amb = 1 / ejecutor: servidor
+  - llamada por: `music/ambient_tick`
+- **`music/ambient_tick`**: el ambiente no suena durante la animacion de invocacion (dke:si/*) / ejecutor: servidor / forzar: automatico
+  - llamada por: `compat/music_tick`
+  - llama: `music/ambient_off`, `music/ambient_run`
+- **`music/clip_ff`**: v116: macro: lanza dke:music.ff_$(n) al jugador
+  - llamada por: `music/final_fade_go`
+- **`music/clip_pf`**: v116: macro: lanza dke:music.pf_$(n) al jugador
+  - llamada por: `music/pf_go`
+- **`music/final_begin`**
+  - llamada por: `compat/music2_begin`
+  - llama: `music/final_run`
+- **`music/final_fade_begin`**
+  - llamada por: `music/final_run`
+- **`music/final_fade_end`**
+  - llamada por: `music/final_fade_tick`
+- **`music/final_fade_go`**: v116 (optimizado): antes 102 lineas "if score ... matches N run playsound ...ff_N"; ahora una macro. Clip ff_N = tramo N (2 s) del bucle final con fade-out de 3 s
+  - llamada por: `music/final_fade_player`
+  - llama: `music/clip_ff`
+- **`music/final_fade_player`**
+  - llamada por: `music/final_fade_tick`
+  - llama: `music/final_fade_go`
+- **`music/final_fade_tick`**
+  - llamada por: `compat/music_tick`
+  - llama: `music/final_fade_end`, `music/final_fade_player`
+- **`music/final_leave`**
+  - llamada por: `music/final_run`
+- **`music/final_player`**: v68: mientras suena el ciclo de Chimera Blaze (intro/tema/Prime alternado) lo controla cb/mus_tick
+  - llamada por: `music/final_run`
+  - llama: `music/final_start`
+- **`music/final_run`**
+  - llamada por: `compat/music_tick`, `music/final_begin`
+  - llama: `compat/is_phase9`, `music/final_fade_begin`, `music/final_leave`, `music/final_player`
+- **`music/final_start`**
+  - llamada por: `cb/mus_to_prime`, `music/final_player`
+- **`music/inter_play`**
+  - llamada por: `compat/music_tick`
+- **`music/p1m_brk`**: la intro del dragon libre dura 71 ticks (3,53 s); despues empieza su bucle
+  - llamada por: `music/p1m_tick`
+- **`music/p1m_leave`**: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
+  - llamada por: `music/p1m_tick`
+  - llama: `music/rm_stop`
+- **`music/p1m_player`**: relanza en bucle la pista de cada jugador; $pmn 6 = tema de la oleada actual ($pmlt ticks) / ejecutor: jugador / forzar: function dke:music/p1m_tick
+  - llamada por: `music/p1m_tick`
+  - llama: `music/p1m_start`
+- **`music/p1m_start`**: 5 = intro 4-6, 6 = tema de la pista $rmw (1 tema 1-3, 2 tema 4-5, 3 break, 4 finals), 9 = outro / Ultimate v154: lanza la pista de $pmn al jugador; 5/6 = intro/tema de la oleada $rmw, 9 = outro de la raid / ejecutor: jugador / forzar: execute as @p at @s run function dke:music/p1m_start
+  - llamada por: `music/p1m_player`, `music/rm_go`, `music/rm_set9`
+- **`music/p1m_stop`**: para la musica nueva de la raid (intros/temas de las oleadas 3-7 y outro)
+  - llamada por: `music/stop_all`, `p1s/reset`
+  - llama: `music/rm_stop`
+- **`music/p1m_tick`**: v180: musica de la fase 1 del dragon (global, cada tick). $pmn: 1 = fase "¿?" (dke:music.p1_pre, bucle) | 2 = Chaos Prison (dke:music.chaos_prison, bucle) | 3 = intro de cuando el dragon se libera (dke:music.cp_break_intro, una vez) | 4 = dragon libre (dke:music.cp_break, bucle)
+  - llamada por: `compat/phase_tick`
+  - llama: `music/p1m_brk`, `music/p1m_leave`, `music/p1m_player`, `music/pf_tick`, `music/rm_adv`
+- **`music/pf_done`**: fin del fade de p1_pre (ya no se usa en la raid): pasa a la musica de la oleada $rw / ejecutor: servidor / forzar: function dke:music/pf_done
+  - llamada por: `music/pf_tick`
+  - llama: `music/rm_set`
+- **`music/pf_go`**: v116 (optimizado): antes eran 65 lineas "if score ... matches N run playsound ...pf_N"; ahora una macro. Clip pf_N = tramo N (2 s) de la pista con fade-out de 3 s
+  - llamada por: `music/pf_player`
+  - llama: `music/clip_pf`
+- **`music/pf_player`**: cada jugador entra en el fade en el siguiente limite de 2 s de SU pista (el clip pf_N es el tramo N de p1_pre con fade-out)
+  - llamada por: `music/pf_tick`
+  - llama: `music/pf_go`
+- **`music/pf_tick`**: v363: la intro/silencio NO empieza hasta que el clip de fade (3 s) ha terminado ($pfw cuenta ticks desde que el ultimo jugador entro en el fade; antes se llamaba a pf_done en el mismo tick y la intro se montaba encima del fade)
+  - llamada por: `music/p1m_tick`
+  - llama: `music/pf_done`, `music/pf_player`
+- **`music/rejoin`**: v116: el jugador acaba de volver a entrar al mundo. Su cliente perdio toda la musica, pero sus marcas de inicio seguian puestas => silencio hasta el siguiente bucle (hasta 4 min).
+  - llamada por: `compat/music_tick`
+- **`music/rm_adv`**: avance de la musica de la raid (cada tick con $pmn 5 o 9). 5 = intro de la oleada $rmw ($pmli ticks) -> 6 su tema en bucle | 9 = outro (Ultimate v160: 942 ticks) -> 0 silencio. Al cambiar de pista se borra dke.pmh para que cada jugador arranque la nueva / ejecutor: servidor (p1m_tick) / forzar: function dke:music/rm_set
+  - llamada por: `music/p1m_tick`
+- **`music/rm_go`**: macro: corte directo a la pista t ($rmw); i=1 suena antes la intro 4-6 ($pmn 5, 160 ticks) y luego el tema en bucle ($pmn 6) / ejecutor: servidor / forzar: function dke:music/rm_go {t:2,i:1}
+  - llamada por: `music/rm_keep`, `music/rm_rest`, `music/rm_set`
+  - llama: `music/p1m_start`, `music/rm_len`
+- **`music/rm_keep`**: macro: deja sonar la pista t si ya suena (o su intro); si no, la lanza sin intro / ejecutor: servidor / forzar: function dke:music/rm_keep {t:1}
+  - llamada por: `music/rm_set`
+  - llama: `music/rm_go`
+- **`music/rm_len`**: duracion en ticks de la intro 4-6 ($pmli) y del tema de la pista $rmw ($pmlt) / ejecutor: servidor / forzar: function dke:music/rm_len
+  - llamada por: `music/rm_go`
+- **`music/rm_rest`**: descanso tras la oleada $rw: solo tras la 5 cambia la musica (break before final waves en bucle, pista 3); tras la 1-3 sigue el tema 1-3 / ejecutor: servidor (raid/cleared) / forzar: scoreboard players set $rw dke.raid 5 y function dke:music/rm_rest
+  - llamada por: `raid/cleared`
+  - llama: `music/rm_go`
+- **`music/rm_set`**: musica al empezar la oleada $rw. Pistas ($rmw): 1 tema 1-3, 2 tema 4-5, 3 break before final waves, 4 tema finals 6-7. Oleadas 4 y 6: intro 4-6 y luego su tema; las demas siguen la pista si ya suena / ejecutor: servidor (raid/next) / forzar: scoreboard players set $rw dke.raid N y function dke:music/rm_set
+  - llamada por: `force/raid_skip`, `music/pf_done`, `raid/next`
+  - llama: `music/rm_go`, `music/rm_keep`
+- **`music/rm_set9`**: fin de la raid (torres destruidas): corte directo al outro dke:music.sof_outro ($pmn 9, una vez, 942 ticks) y luego silencio (welcome no vuelve) / ejecutor: servidor (p1s/to_s2) / forzar: function dke:music/rm_set9
+  - llamada por: `p1s/to_s2`
+  - llama: `music/p1m_start`
+- **`music/rm_stop`**: para toda la musica de la raid de Set of Fools (intro 4-6, temas 1-3/4-5/finals, break y outro) / ejecutor: jugador (@s) / forzar: execute as @a run function dke:music/rm_stop
+  - llamada por: `compat/phase_clean_soft`, `music/p1m_leave`, `music/p1m_stop`, `p1s/chaos_begin`
+- **`music/seq_begin`**: v70: se llama desde seq_start (el dragon de la fase 1 "muere": explosion + huevo). la intermission (1727 ticks) arranca para acabar justo cuando empieza la intro final (qt=1549):
+  - llamada por: `compat/seq_start`
+- **`music/stop_all`**
+  - llamada por: `compat/final_roar_start`, `compat/music_off`, `compat/phase_clean`, `compat/roar_lost`, `compat/seq_end`
+  - llama: `music/p1m_stop`
+
+## dke:mv
+
+- **`mv/abort`**
+  - llamada por: `mv/finish`, `mv/run`
+- **`mv/finish`**: fin del dash (con el dragon como ejecutor): quita su marca de ataque y espera 8-15 s
+  - llamada por: `mv/s4`
+  - llama: `mv/abort`
+- **`mv/hit`**: ejecutor: dragon. Contacto: 16 de dano (8 corazones) y empuje de 5 bloques lejos del dragon, una vez por jugador y dash
+  - llamada por: `mv/s2a`, `mv/s2b`, `mv/s3`
+  - llama: `mv/hit_one`
+- **`mv/hit_one`**: ejecutor: jugador golpeado por el dash del dragon
+  - llamada por: `mv/hit`
+- **`mv/idle`**
+  - llamada por: `mv/tick`
+- **`mv/run`**: ejecutor: dragon, en su posicion. Si TRU.E empieza un ataque propio (bosstime >= 900) se aborta sin tocar su estado
+  - llamada por: `mv/tick`
+  - llama: `mv/abort`, `mv/s1`, `mv/s2a`, `mv/s2b`, `mv/s3`, `mv/s4`
+- **`mv/s1`**: subida con dash: 14 ticks, ~25 bloques arriba
+  - llamada por: `mv/run`
+  - llama: `mv/target`
+- **`mv/s2a`**: A: picada con dash, 18 ticks (~38 bloques abajo); dano de contacto en los ultimos ticks
+  - llamada por: `mv/run`
+  - llama: `mv/hit`
+- **`mv/s2b`**: B: se lanza contra el punto objetivo a 2.3 bloques/tick (dive diagonal)
+  - llamada por: `mv/run`
+  - llama: `mv/hit`
+- **`mv/s3`**: B: arrastre a ras de suelo (22 ticks a 2 bloques/tick, rumbo horizontal), empujando y dañando
+  - llamada por: `mv/run`
+  - llama: `mv/hit`
+- **`mv/s4`**: salida: vuelve a subir (12 ticks) y termina
+  - llamada por: `mv/run`
+  - llama: `mv/finish`
+- **`mv/stop`**: sin dragon de Prime (o reinicio): limpia. Solo quita trueEnding_inattack si el dash lo habia puesto
+  - llamada por: `force/stop`, `mv/tick`
+- **`mv/target`**: B: marca el punto del jugador mas cercano (a la altura de su cuerpo) como objetivo de la picada
+  - llamada por: `mv/s1`
+- **`mv/tick`**: v353: MOVILIDAD VERTICAL del dragon de Prime. Cada 8-15 s (cuando no esta en ningun ataque) hace un DASH: sube rapido y (A, 50 %) pica hacia abajo o (B, 50 %) se lanza contra un jugador y arrasa a ras de suelo empujandolo y haciendo gran dano por contacto, y vuelve a subir. Global, cada tick (desde p2/tick). Estado: $mvs 0 idle | 1 subida | 2 picada | 3 arrastre (B) | 4 salida
+  - llamada por: `p2/tick`
+  - llama: `mv/idle`, `mv/run`, `mv/stop`
+
+## dke:omt
+
+- **`omt/aim`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: tridente en el aire sobre el dragon (no lo sigue), en su posicion. 30 ticks apuntando al jugador mas cercano y sale
+  - llamada por: `omt/run`
+  - llama: `omt/draw`, `omt/launch`
+- **`omt/axis`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: tridente clavado y conectado por cables. Toca = explosion de creeper cargado (siempre, desde la conexion); brilla solo en la fase letal (hitbox ~1 bloque, cuerpo de 2,4 bloques)
+  - llamada por: `omt/ph5`
+  - llama: `omt/boom`
+  - ganchos: `dpbvfx lines`
+- **`omt/boom`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/axis`
+- **`omt/cab_line`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] horizontal (pitch 0): el cable sigue el suelo
+  - llamada por: `omt/ph5`
+  - llama: `omt/cab_ray`
+- **`omt/cab_one`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/to_cab`
+- **`omt/cab_ray`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] colores complementarios (morado -> FFC23D, blanco -> 3D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `omt/cab_line`, `omt/cab_ray`
+  - llama: `omt/cab_ray`, `omt/zap`
+  - ganchos: `dpbvfx boltline`
+- **`omt/crown`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria sobre el dragon mientras sostiene los tridentes (fase 1, antes de lanzar). Ejecutor: global. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/run`
+  - llama: `omt/crown_m`
+  - ganchos: `dpbvfx lines`
+- **`omt/crown_0`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 0 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_1`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 1 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_2`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 2 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_3`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 3 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_4`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 4 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_5`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 5 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_6`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 6 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_7`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] corona giratoria, fotograma 7 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown_m (macro)`
+- **`omt/crown_m`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] dibuja el fotograma $(k) de la corona. Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
+  - llamada por: `omt/crown`, `omt/crown_m (macro)`
+  - llama: `omt/crown_$(k)`
+- **`omt/cs_cab`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] los 6 clavados: puntos extremos (cola) y 7 cables al instante. Blancos (fila): 1-2, 2-3, 4-5, 5-6. Azules (columna): 1-4, 2-5, 3-6
+  - llamada por: `omt/cs_ph7`
+  - llama: `omt/cs_mk`, `omt/cs_pt`
+- **`omt/cs_init`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] CORONA SHOTGUN (v253): empieza el ciclo de 6 tridentes. $ph 7 = lanzar/volar; el primer lanzamiento es inmediato
+  - llamada por: `omt/run`
+- **`omt/cs_line`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: marcador de cable, en su posicion y mirando al destino
+  - llamada por: `omt/ph5`
+  - llama: `omt/cs_ray`
+- **`omt/cs_mk`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] crea un cable de la cola $ca a la cola $cb ($cc 1 = blanco, 2 = azul). El marcador del cable lleva en dke.omc el id del destino
+  - llamada por: `omt/cs_cab`
+- **`omt/cs_one1`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_one2`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_one3`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_one4`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_one5`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_one6`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/cs_throw`
+  - llama: `omt/spawn_b`
+- **`omt/cs_ph7`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] espera (0 tridentes lanzados) -> lanza los 6 a la vez; cuando los 6 estan clavados se crean los cables al instante
+  - llamada por: `omt/run`
+  - llama: `omt/cs_cab`, `omt/cs_throw`
+- **`omt/cs_pt`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: tridente clavado, posicionado en su cola. Marcador de extremo con el mismo id
+  - llamada por: `omt/cs_cab`
+- **`omt/cs_ray`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] recta de 1 bloque por paso hasta el extremo con id $id (max 100). Blanco / azul
+  - llamada por: `omt/cs_line`, `omt/cs_ray`
+  - llama: `omt/cs_ray`, `omt/zap`
+  - ganchos: `dpbvfx boltline`
+- **`omt/cs_shot_snd`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Sonido de disparo de Corona Shotgun (una vez por salva): trident.return de Minecraft
+  - llamada por: `omt/launch`
+- **`omt/cs_throw`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: global. 6 tridentes sobre el dragon: fila de arriba (ids 1,2,3 = izq/centro/der, 9 bloques sobre el dragon) y fila de abajo (ids 4,5,6, 2 bloques mas abajo). Las 3 columnas salen del mismo punto y se abren en abanico (+-30 grados, ver omt/aim)
+  - llamada por: `omt/cs_ph7`
+  - llama: `omt/cs_one1`, `omt/cs_one2`, `omt/cs_one3`, `omt/cs_one4`, `omt/cs_one5`, `omt/cs_one6`
+  - ganchos: `dpbvfx trail`
+- **`omt/cycle_end`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Pasaron los 5 s de electricidad: desaparecen todos los tridentes (azules y dorado) y cables, y el ciclo vuelve a empezar ($ocyc ciclos en total)
+  - llamada por: `omt/ph5`
+  - llama: `omt/end`
+  - ganchos: `dpbvfx lines`
+- **`omt/draw`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Dibujo antiguo con particulas: solo si $pdraw dke.omt = 1 (respaldo si el item_display no se ve bien)
+  - llamada por: `omt/aim`, `omt/fly`, `omt/run`, `omt/stick`
+  - llama: `omt/tri_b`, `omt/tri_g`
+- **`omt/elec`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] repite el sonido de electricidad (dura 4,2 s) mientras los cables siguen activos
+  - llamada por: `omt/ph5`
+- **`omt/end`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `force/corona_shotgun`, `force/omnitrident`, `omt/cycle_end`, `omt/run`, `omt/tick`
+  - llama: `omt/unmark`
+- **`omt/fly`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Ejecutor: tridente volando, en su posicion. Velocidad de los ojos de ender de las torres: 2 bloques/tick (40 b/s), en 8 sub-pasos de 0,25 comprobando bloque y jugador en cada uno; se clava en el primer bloque solido. Dano de 10 al primer jugador que toque (y sigue hasta clavarse)
+  - llamada por: `omt/run`
+  - llama: `omt/draw`, `omt/fly_step`, `omt/stick`
+- **`omt/fly_step`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Un sub-paso de 0,325 bloques (v252: antes 0,25; 8 sub-pasos = 2,6 bloques/tick, +30 %). IMPORTANTE: tras un tp la posicion del contexto no se actualiza, por eso cada comprobacion usa 'execute at @s' (posicion actual del tridente)
+  - llamada por: `omt/fly`, `omt/fly_step`
+  - llama: `omt/fly_step`, `omt/hurt`, `omt/stick`
+- **`omt/hurt`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/fly_step`
+- **`omt/launch`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/aim`
+  - llama: `omt/cs_shot_snd`
+- **`omt/ph2`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] lanza 7 tridentes azules, uno cada 3 s; cuando los 7 estan clavados sale el dorado
+  - llamada por: `omt/run`
+  - llama: `omt/throw_b`, `omt/to_gold`
+- **`omt/ph5`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] cables: 2 s en silencio; luego sonido de electricidad (dke:omt.electric, a poner en el resourcepack) y 8 s brillando, letales
+  - llamada por: `omt/run`
+  - llama: `omt/axis`, `omt/cab_line`, `omt/cs_line`, `omt/cycle_end`, `omt/elec`, `omt/to_glow`
+- **`omt/run`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/tick`
+  - llama: `omt/aim`, `omt/crown`, `omt/cs_init`, `omt/cs_ph7`, `omt/draw`, `omt/end`, `omt/fly`, `omt/ph2`, `omt/ph5`, `omt/to_cab`, `omt/to_throw`
+- **`omt/spawn_b`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Tridente como item_display (2D, igual que los ojos de ender de las torres: fixed, brillante, con contorno de color). item_display:"none" lo mostraria en 3D
+  - llamada por: `omt/cs_one1`, `omt/cs_one2`, `omt/cs_one3`, `omt/cs_one4`, `omt/cs_one5`, `omt/cs_one6`, `omt/throw_b`
+- **`omt/spawn_g`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 6.o tridente (antes dorado): el mismo tridente que los azules pero con efecto Glowing en celeste (#55D5FF). Tridente como item_display (2D, igual que los ojos de ender de las torres: fixed, brillante, con contorno de color). item_display:"none" lo mostraria en 3D
+  - llamada por: `omt/to_gold`
+- **`omt/start`**: OMNI-TRIDENT / CORONA SHOTGUN | Prime (fase 3) | id -: cada vez que acaba su enfriamiento (aunque haga otro ataque): corona giratoria de tridentes que se lanzan, o (50 %) CORONA SHOTGUN / ejecutor: dragon / forzar: /dpb attack omnitrident
+  - llamada por: `force/corona_shotgun`, `force/omnitrident`, `omt/tick`
+- **`omt/stick`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] azules: sonido de impacto local (volumen 1 = se oye a ~16 bloques)
+  - llamada por: `omt/fly`, `omt/fly_step`
+  - llama: `omt/draw`, `vfx/burst`
+  - ganchos: `dpbvfx lines`, `dpbvfx untrail`
+- **`omt/throw_b`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/ph2`
+  - llama: `omt/spawn_b`
+- **`omt/tick`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] OMNI-TRIDENT (v156). Llamada cada tick desde dke:p2/tick. Interruptor: $p2omt dke.compat (1 = activo). Espera inicial $ocd, $opm milesimas por tick con el dragon quieto (bosstime 219..220); espera $ocdn tras cada uso
+  - llamada por: `p2/tick`
+  - llama: `omt/end`, `omt/run`, `omt/start`, `omt/unmark`
+- **`omt/to_cab`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] el dorado se clavo: cada tridente azul crea al instante un cable desde su extremo al extremo del dorado
+  - llamada por: `omt/run`
+  - llama: `omt/cab_one`
+- **`omt/to_glow`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/ph5`
+- **`omt/to_gold`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/ph2`
+  - llama: `omt/spawn_g`
+- **`omt/to_throw`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: `omt/run`
+- **`omt/tri_b`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] Tridente azul (color de la imagen). Marcador = punta, cuerpo hacia atras (7 bloques), plano vertical
+  - llamada por: `omt/draw`
+- **`omt/tri_g`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 6.o tridente (celeste)
+  - llamada por: `omt/draw`
+- **`omt/unmark`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] 
+  - llamada por: load, `omt/end`, `omt/tick`
+- **`omt/zap`**: [parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)] cooldown propio: 10 ticks entre danos (0,5 s)
+  - llamada por: `omt/cab_ray`, `omt/cs_ray`
+
+## dke:osl
+
+- **`osl/aim`**: [parte de OBSIDIAN DISK (Prime)] marca la torre dke.osl.nx: eje dke.osl.ax2 a la altura del disco (el disco y la linea van en horizontal hacia el) / ejecutor: marcador dke.crystal de la torre / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/next`, `osl/p_sum`
+- **`osl/arrive`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/mv`
+  - llama: `osl/next`
+- **`osl/clean`**: [parte de OBSIDIAN DISK (Prime)] quita el disco y sus marcadores / ejecutor: cualquiera / forzar: /function dke:force/obsidian_disk
+  - llamada por: load, `osl/start`, `osl/tick`
+- **`osl/cross`**: [parte de OBSIDIAN DISK (Prime)] un jugador cruzo la linea: el disco sale de la torre y va a la marcada (osl/go) / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/ln_go`
+  - llama: `osl/go`
+- **`osl/cut_fx`**: [parte de OBSIDIAN DISK (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `osl/p_cut`
+  - ganchos: `dpbvfx fx`
+- **`osl/gnd`**: [parte de OBSIDIAN DISK (Prime)] sigue el suelo: el disco va a 1 bloque sobre el suelo (heightmap + 1), maximo 0.5 bloques por tick; si el suelo cambia mas de 3 bloques (pincho, pilar o vacio) mantiene la altura / ejecutor: marcador dke.osl.c / forzar: /function dke:force/obsidian_disk
+  - llamada por: `fdk/mv`, `osl/mv`
+  - ganchos: `dpbhook dget`
+- **`osl/go`**: [parte de OBSIDIAN DISK (Prime)] el disco sale hacia la torre marcada (dke.osl.ax2 pasa a dke.osl.ax): 3 bloques/s al principio, 6 bloques/s entre torres ($n >= 1) / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/cross`, `osl/p_sum`
+- **`osl/grow`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/p_sum`
+- **`osl/hit`**: [parte de OBSIDIAN DISK (Prime)] 40 de dano (player_attack, del dragon) al jugador en el camino del disco, una vez por viaje / ejecutor: jugador / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/p_mv`
+- **`osl/ln_go`**: [parte de OBSIDIAN DISK (Prime)] cada cuanto se redibuja la linea ($m12: cada 12 ticks; el mod la mantiene entre medias) y un tramo por cada 2 bloques ($e2) / ejecutor: igual que antes / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/p_cut`
+  - llama: `osl/cross`, `osl/ln_step`
+- **`osl/ln_next`**: [parte de OBSIDIAN DISK (Prime)] siguiente bloque de la linea: termina en la pared de la torre (4 de alto a <=14 de su eje); si no, sube o baja hasta 3 bloques para seguir el suelo; si no hay suelo cerca (pincho o vacio) sigue a la misma altura / ejecutor: siguiente punto de la linea / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/ln_step`
+  - llama: `osl/ln_step`
+- **`osl/ln_step`**: [parte de OBSIDIAN DISK (Prime)] la linea roja es una cinta de luz del mod con pulsos (antes polvo de particulas) / ejecutor: igual que antes / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/ln_go`, `osl/ln_next`
+  - llama: `osl/ln_next`
+  - ganchos: `dpbvfx fx`
+- **`osl/mk_disc`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK 25 % mas grande (8.75 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/start`
+- **`osl/mv`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/p_mv`
+  - llama: `osl/arrive`, `osl/gnd`
+  - ganchos: `dpbhook dget`
+- **`osl/next`**: [parte de OBSIDIAN DISK (Prime)] TRIANGULO: marca la siguiente torre: tras A ($n 1) la mas cercana a 120 grados de A alrededor del centro (0,0), tras B ($n 2) la de 240 grados, tras C ($n 3) vuelve a A (dke.osl.a); activa la linea ($ln 1) / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/arrive`
+  - llama: `osl/aim`
+- **`osl/p_cut`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/tick`
+  - llama: `osl/cut_fx`, `osl/ln_go`, `osl/vanish`
+- **`osl/p_mv`**: [parte de OBSIDIAN DISK (Prime)] OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/tick`
+  - llama: `osl/hit`, `osl/mv`
+- **`osl/p_sum`**: [parte de OBSIDIAN DISK (Prime)] invocacion: el disco se abre (t2) mientras baja recto a 0.8 bloques/tick hasta dke.osl.ds; al llegar va a la torre (pilar dke.crystal) mas cercana al jugador, que sera la punta A del triangulo / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/tick`
+  - llama: `osl/aim`, `osl/go`, `osl/grow`, `osl/vanish`
+- **`osl/rim`**: [parte de OBSIDIAN DISK (Prime)] el fuego del borde lo dibuja el mod (SPIN, disco) / ejecutor: igual que antes / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/tick`
+- **`osl/shrink`**: [parte de OBSIDIAN DISK (Prime)] el disco se cierra en 10 ticks (desaparece) / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/vanish`
+- **`osl/start`**: OBSIDIAN DISK | Prime (fase 3) | id 33: disco de obsidiana giratorio de 7 bloques a ras de suelo que sigue solo / ejecutor: dragon / forzar: /dpb attack obsidian_disk
+  - llamada por: `force/obsidian_disk`, `p2/sq_pick`
+  - llama: `osl/clean`, `osl/mk_disc`
+- **`osl/tick`**: [parte de OBSIDIAN DISK (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `osl/clean`, `osl/p_cut`, `osl/p_mv`, `osl/p_sum`, `osl/rim`
+  - ganchos: `dpbvfx spin`
+- **`osl/vanish`**: [parte de OBSIDIAN DISK (Prime)] el disco desaparece (sin cruce en 30 s o tras la 3a torre): se cierra 12 ticks y osl/clean / ejecutor: global / forzar: /function dke:force/obsidian_disk
+  - llamada por: `osl/p_cut`, `osl/p_sum`
+  - llama: `osl/shrink`
+
+## dke:p1s
+
+- **`p1s/begin`**: v176: SUBFASE INICIAL de la Chaos Prison (solo 4 cristales). Ejecutor: dragon recien inicializado. Interruptor: /scoreboard players set $p1on dke.compat 0
+  - llamada por: `compat/phase_init`
+  - llama: `compat/phase_apply`, `isl/sof`, `p1s/crystal_off`, `p1s/park`, `p1s/tag_c0`, `p1s/tag_c1`, `p1s/tag_c2`, `p1s/tag_c3`, `raid/stop`, `si/sof`
+  - ganchos: `dpbhook dset`, `dpbhook nofight`, `dpbvfx fog`, `dpbvfx skyclear`
+- **`p1s/chaos_begin`**: Termina la secuencia de la estrella: termina la fase 1 "¿?" y empieza la fase 2: Chaos Prison. Ejecutor: dragon. Aparece en el centro (12 sobre el suelo, como en la fase 1 original) y se generan TODOS los cristales a la vez (phase1_start -> seq_regen)
+  - llamada por: `p1s/cpi_end`
+  - llama: `compat/phase1_start`, `compat/phase_apply`, `f1/off`, `isl/barren`, `music/rm_stop`
+  - ganchos: `dpbhook dset`, `dpbvfx cinema`, `dpbvfx fog`, `dpbvfx shake`
+- **`p1s/cpi_end`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - llama: `p1s/chaos_begin`, `p1s/cpx_burst`, `p1s/star_break`
+  - ganchos: `dpbvfx orb`, `dpbvfx shake`, `dpbvfx shape`, `dpbvfx shockwave`
+- **`p1s/cpi_mid`**: tick 40: suena 1 vez el tema de la intro de Chaos Prison (dke:music.cp_intro_theme, fade in, 171 ticks hasta la pausa del tick 211), el ojo baja lento al centro de la figura (60 ticks) y empieza la orbita horizontal / ejecutor: servidor (s3) / forzar: automatico
+  - llamada por: `p1s/s3`
+  - llama: `p1s/sp_init`
+- **`p1s/cpi_pause`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - ganchos: `dpbvfx shape`
+- **`p1s/cpi_shake`**: la estrella, el eco y el ojo tiemblan antes de chocar, cada vez mas fuerte (211-220 suave, 221-226 medio, 227-232 fuerte) / ejecutor: servidor (s3 ticks 211-232) / forzar: automatico
+  - llamada por: `p1s/s3`
+  - llama: `p1s/shk`
+- **`p1s/cpi_start`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`, `p1s/skip_intro`
+  - llama: `p1s/rl_fall`
+  - ganchos: `dpbvfx shape`
+- **`p1s/cpx_burst`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/cpi_end`, `p1s/cpx_tick`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`p1s/cpx_tick`**: sin los anillos de particulas redondas (cpx_ring) alrededor del dragon al explotar al empezar la Chaos Prison / ejecutor: el de siempre / forzar: la intro de Chaos Prison (/dpb skip towers)
+  - llamada por: `compat/phase_tick`
+  - llama: `p1s/cpx_burst`
+- **`p1s/crystal_off`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/begin`, `raid/victory`
+  - ganchos: `dpbvfx shape`
+- **`p1s/cube_break`**: sin particulas: la rotura la dibuja el mod (dpbvfx fx prison) / ejecutor: marcador dke.p1cube / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/cube_off`
+- **`p1s/cube_off`**: (antes dentro de p1s/free) el cubo de la prision se rompe con sonido de cristal / ejecutor: cualquiera / forzar: function dke:force/free_dragon en Chaos Prison
+  - llamada por: `p1s/free`, `p1s/pk_cut`
+  - llama: `p1s/cube_break`
+  - ganchos: `dpbvfx cage`
+- **`p1s/cube_tick`**: v182: cubo de end_rod que cubre al dragon durante la Chaos Prison (global, cada tick desde compat/phase_tick). Se quita al liberarse el dragon (p1s/free)
+  - llamada por: `compat/phase_tick`
+  - ganchos: `dpbvfx cage`
+- **`p1s/eye_at`**: crea en esta posicion (cima del pilar central) el ojo, su hitbox y el texto / ejecutor: posicion del pilar / forzar: function dke:p1s/eye_spawn
+  - llamada por: `p1s/eye_spawn`
+  - ganchos: `dpbvfx lines`
+- **`p1s/eye_fx`**: + latido y aura de orbe que crece (p1s/eye_pulse) / ejecutor: ojo dke.p1star / forzar: automatico (s3)
+  - llamada por: `p1s/s3`
+  - llama: `p1s/eye_pulse`, `p1s/eye_ring`
+  - ganchos: `dpbvfx lines`
+- **`p1s/eye_go`**: + estallido de orbe al golpear el ojo / ejecutor: servidor (p1s/s2) / forzar: golpear el ojo en la etapa 2
+  - llamada por: Java SkipTo, `force/cp_intro`, `force/raid_skip`, `p1s/eye_hit`, `p1s/s2`
+  - llama: `p1s/rl_take`
+  - ganchos: `dpbvfx lines`, `dpbvfx orb`
+- **`p1s/eye_hit`**: un jugador dano al shulker invisible del ojo (proyectil o golpe; advancement dke:p1s_eye_hit) -> eye_go / ejecutor: el jugador / forzar: function dke:p1s/eye_go
+  - llamada por: `logro dke:p1s_eye_hit`
+  - llama: `p1s/eye_go`
+- **`p1s/eye_pulse`**: el ojo del final de Set of Fools late (escala 2,5 <-> 3, interpolada en 20 ticks) y lleva aura de orbe (OrbFx WISP, orbe 4 de "orb recurso 2": esfera teal con lenguas de energia que suben); k = intensidad del aura (macro) / ejecutor: ojo dke.p1star (en su posicion) / forzar: function dke:p1s/eye_pulse {k:1,s:2}
+  - llamada por: `p1s/eye_fx`, `p1s/s2`
+  - ganchos: `dpbvfx orb`
+- **`p1s/eye_ring`**: anillo morado alrededor del ojo (VFX lines ring) y pulso sonoro / ejecutor: ojo dke.p1star / forzar: automatico (eye_fx)
+  - llamada por: `p1s/eye_fx`
+  - ganchos: `dpbvfx lines`
+- **`p1s/eye_spawn`**: crea el ojo de ender del centro (sobre el pilar): display dke.p1star, shulker invisible dke.p1eh (flechas, advancement dke:p1s_eye_hit) e interaccion dke.p1ei (cuerpo a cuerpo) / ejecutor: servidor / forzar: function dke:p1s/eye_spawn
+  - llamada por: `p1s/s2`, `p1s/to_s2`
+  - llama: `p1s/eye_at`
+- **`p1s/fix`**
+  - llamada por: `p1s/reset`
+  - llama: `compat/phase_apply`
+- **`p1s/free`**: Llamado desde compat/phase_free: el dragon se libera de la Chaos Prison (misma fase). Suena la intro de la liberacion y despues su bucle
+  - llamada por: `compat/phase_free`
+  - llama: `p1s/cube_off`, `p1s/pk_free`, `pz/start`
+  - ganchos: `dpbvfx fx`
+- **`p1s/gw_fx`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/gw_tick`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`p1s/gw_open`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/gw_tick`
+  - ganchos: `dpbvfx puff`
+- **`p1s/gw_tick`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `p1s/gw_fx`, `p1s/gw_open`
+  - ganchos: `dpbvfx shape`
+- **`p1s/key_down`**: las llaves recien aparecidas bajan 2 bloques lentamente (48 ticks) / ejecutor: servidor (s3 tick 101) / forzar: automatico
+  - llamada por: `p1s/s3`
+- **`p1s/key_end`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - ganchos: `dpbvfx shape`
+- **`p1s/key_fx`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - llama: `p1s/key_sw`
+  - ganchos: `dpbvfx shape`
+- **`p1s/key_go`**: las llaves vuelan juntas al ojo del centro (20 ticks) / ejecutor: servidor (s3 tick 150) / forzar: automatico
+  - llamada por: `p1s/s3`
+- **`p1s/key_spawn`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - ganchos: `dpbvfx puff`
+- **`p1s/key_sw`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/key_fx`
+  - ganchos: `dpbvfx puff`
+- **`p1s/orb_go`**: DPB mod 1.0.2g: van al ojo despacio (22 ticks, desde t211) y chocan igual en t233. Ultimate v190: tras la pausa, la estrella y el eco van al ojo en 2 ticks; chocan en el tick 233 / ejecutor: servidor (s3 tick 231) / forzar: automatico
+  - llamada por: `p1s/s3`
+- **`p1s/park`**: Ejecutor: dragon. v353: oculto lejos (0,-10,130), a mas de 110 bloques de la isla, para que no se oiga el aleteo (antes 0,15,0 bajo la isla)
+  - llamada por: `p1s/begin`
+  - ganchos: `dpbhook dset`
+- **`p1s/pk/s1`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 1/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s10`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 10/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s2`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 2/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s3`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 3/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s4`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 4/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s5`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 5/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s6`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 6/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s7`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 7/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s8`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 8/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk/s9`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos: fotograma 9/10: solo mueve las llaves por su arco / ejecutor: marcador dke.pkm / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+- **`p1s/pk_cut`**: el corte llega al dragon: se rompe el cubo (cube_off), destello y las llaves desaparecen (el marcador sigue para dibujar la X hasta el tick 60) / ejecutor: servidor (pk_seq 45) / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_seq`
+  - llama: `p1s/cube_off`
+  - ganchos: `dpbvfx shake`
+- **`p1s/pk_free`**: empieza el corte de las llaves (dragon a 512 HP): el marcador mira al jugador mas cercano y las llaves vuelan en 18 ticks arriba a los lados del dragon (naranja a la izquierda, celeste a la derecha, como capturas/keys.png) / ejecutor: dragon (p1s/free) / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/free`
+  - ganchos: `dpbvfx fx`
+- **`p1s/pk_kill`**: quita las llaves de la prision y su marcador / ejecutor: cualquiera / forzar: function dke:p1s/pk_kill
+  - llamada por: `p1s/pk_seq`, `p1s/pk_tick`
+- **`p1s/pk_seq`**: liberacion de la Chaos Prison dibujada por el mod (fx prison: carga de las llaves, dos tajos en X y la jaula que revienta), sin particulas y con los mismos tiempos / ejecutor: servidor (pk_tick) / forzar: function dke:force/free_dragon
+  - llamada por: `p1s/pk_tick`
+  - llama: `p1s/pk/s1`, `p1s/pk/s10`, `p1s/pk/s2`, `p1s/pk/s3`, `p1s/pk/s4`, `p1s/pk/s5`, `p1s/pk/s6`, `p1s/pk/s7`, `p1s/pk/s8`, `p1s/pk/s9`, `p1s/pk_cut`, `p1s/pk_kill`
+- **`p1s/pk_spawn`**: aparecen las 2 llaves dentro de la prision (trial key naranja dke.pk1, ominosa celeste dke.pk2) y su marcador de giro dke.pkm (centro del dragon) / ejecutor: marcador del cubo dke.p1cube / forzar: automatico (p1s/pk_tick, en Chaos Prison)
+  - llamada por: `p1s/pk_tick`
+  - ganchos: `dpbhook tower`, `dpbvfx flash`, `dpbvfx trail`
+- **`p1s/pk_tick`**: las llaves orbitan FUERA de la jaula (radio 17, 2 grados/tick) / ejecutor: servidor / forzar: entrar en la Chaos Prison
+  - llamada por: `compat/phase_tick`
+  - llama: `p1s/pk_kill`, `p1s/pk_seq`, `p1s/pk_spawn`
+- **`p1s/reset`**: tambien quita el ojo del inicio (kill @e[tag=dke.gsh])
+  - llamada por: `compat/music_reset`, `compat/roar_lost`, `compat/seq_start`, `isl/init`, load, `p1s/tick`
+  - llama: `music/p1m_stop`, `p1s/fix`, `raid/stop`
+  - ganchos: `dpbhook dset`
+- **`p1s/rl_fall`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/cpi_start`
+  - ganchos: `dpbvfx puff`
+- **`p1s/rl_fx`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - ganchos: `dpbvfx shape`
+- **`p1s/rl_take`**: reliquias para la intro de Chaos Prison: si falta el fragmento (dke.rbrw) o la estrella (dke.rbrt) se crea flotando en el cielo, 25 bloques sobre el ojo y 20 al este/oeste; pasan a ser items de la espiral (dke.p1orb + dke.p1sh/dke.p1ns) / ejecutor: cualquiera / forzar: function dke:p1s/eye_go (con el ojo esperando)
+  - llamada por: `p1s/eye_go`
+- **`p1s/s1`**: Etapa 1: los cristales atacan (ataques de torre de f1/run con el doble de espera). Paridad para que la recarga de las habilidades propias corra a mitad de velocidad
+  - llamada por: `p1s/tick`
+  - llama: `p1s/to_s2`, `raid/tick`
+- **`p1s/s2`**: el ojo late y lleva aura de orbe (p1s/eye_pulse) / ejecutor: servidor (p1s/tick) / forzar: automatico (etapa 2)
+  - llamada por: `p1s/tick`
+  - llama: `p1s/eye_go`, `p1s/eye_pulse`, `p1s/eye_spawn`
+  - ganchos: `dpbvfx lines`
+- **`p1s/s3`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/tick`
+  - llama: `isl/barren`, `p1s/cpi_end`, `p1s/cpi_mid`, `p1s/cpi_pause`, `p1s/cpi_shake`, `p1s/cpi_start`, `p1s/eye_fx`, `p1s/key_down`, `p1s/key_end`, `p1s/key_fx`, `p1s/key_go`, `p1s/key_spawn`, `p1s/orb_go`, `p1s/rl_fx`, `p1s/sp_step`, `p1s/tr_end`, `p1s/tr_go`
+  - ganchos: `dpbvfx cinefollow`, `dpbvfx figure`, `dpbvfx shake`, `dpbvfx shape`
+- **`p1s/shk`**: macro a: temblor: desplaza el modelo (transformation.translation) al azar entre -a y a centesimas en cada eje, sin mover la entidad / ejecutor: estrella, eco u ojo de la intro (p1s/cpi_shake) / forzar: automatico
+  - llamada por: `p1s/cpi_shake`
+- **`p1s/skip_intro`**: se salta la intro de Chaos Prison (dos clics, CineSkip): pone la musica de despues, prepara la arena si aun no estaba y deja $p1i en 232 para que el siguiente tick de p1s/s3 haga el final (cpi_end: la prision estalla y empieza Chaos Prison). Ejecutor: servidor. Forzar: durante la intro, mantener los dos clics
+  - llamada por: Java CineSkip, SkipTo
+  - llama: `isl/barren`, `p1s/cpi_start`
+  - ganchos: `dpbvfx cinestop`
+- **`p1s/sp_init`**: inicio de la orbita: guarda en cada item su angulo respecto al centro dke.cpc (dke.sxa, grados) y su altura relativa (dke.sxh, centesimas); velocidad a 1 tick / ejecutor: servidor (cpi_mid) / forzar: automatico
+  - llamada por: `p1s/cpi_mid`
+  - llama: `p1s/sp_one`
+- **`p1s/sp_move`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/sp_step`
+  - llama: `p1s/sp_tp`
+  - ganchos: `dpbvfx shape`
+- **`p1s/sp_one`**: angulo y altura iniciales de un item de la orbita respecto al centro de la figura dke.cpc / ejecutor: item dke.p1orb / forzar: automatico (sp_init)
+  - llamada por: `p1s/sp_init`
+  - ganchos: `dpbhook dget`
+- **`p1s/sp_step`**: un paso de la orbita horizontal (ticks 40-210, 171 pasos): radio de 30 a 3 bloques, giro de 3 a 15 grados/tick (unas 4 vueltas), altura que ondula / ejecutor: servidor (s3) / forzar: automatico
+  - llamada por: `p1s/s3`
+  - llama: `p1s/sp_move`
+- **`p1s/sp_tp`**: macro: tp del item a (centro dke.cpc + altura y) girado a grados, a r bloques / ejecutor: item dke.p1orb / forzar: automatico (sp_move)
+  - llamada por: `p1s/sp_move`
+- **`p1s/star_break`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/cpi_end`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`p1s/tag_c0`**: v302: torre 0 (0 N, 1 E, 2 S, 3 O) de Set of Fools: dke.p1c + dke.sof0
+  - llamada por: `p1s/begin`
+- **`p1s/tag_c1`**: v302: torre 1 (0 N, 1 E, 2 S, 3 O) de Set of Fools: dke.p1c + dke.sof1
+  - llamada por: `p1s/begin`
+- **`p1s/tag_c2`**: v302: torre 2 (0 N, 1 E, 2 S, 3 O) de Set of Fools: dke.p1c + dke.sof2
+  - llamada por: `p1s/begin`
+- **`p1s/tag_c3`**: v302: torre 3 (0 N, 1 E, 2 S, 3 O) de Set of Fools: dke.p1c + dke.sof3
+  - llamada por: `p1s/begin`
+- **`p1s/tick`**: las reliquias de la raid suben en Java (island.Relics), ya no con raid/bs_rtick / ejecutor: servidor / forzar: automatico
+  - llamada por: `compat/phase_tick`
+  - llama: `p1s/reset`, `p1s/s1`, `p1s/s2`, `p1s/s3`
+- **`p1s/to_s2`**: Los 4 cristales rotos: se cancela el ataque de torre en curso y empieza la secuencia
+  - llamada por: `p1s/s1`
+  - llama: `f1/tower_end`, `music/rm_set9`, `p1s/eye_spawn`, `raid/stop`
+- **`p1s/tr_end`**: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p1s/s3`
+  - ganchos: `dpbvfx shape`
+- **`p1s/tr_go`**: DPB mod 1.0.2g: vuelan muy despacio y suave (50 ticks, desde t155). Ultimate v190: la estrella y el eco ya estan cerca: todos los trims vuelan al ojo (15 ticks) / ejecutor: servidor (s3 tick 190) / forzar: automatico
+  - llamada por: `p1s/s3`
+
+## dke:p2
+
+- **`p2/chg_boom`**: [parte de ABYSSAL CHARGES (Prime)] estallido de la carga al caer: burst con anillo de radio $(r) y onda pequena. Ejecutor: punto de impacto (suelo). Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
+  - llamada por: `p2/chg_hit`
+  - llama: `vfx/burst`, `vfx/swave`
+- **`p2/chg_clr`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: marcador de fuego en su posicion
+  - llamada por: `compat/phase_clean_soft`, `p2/chg_ft`
+  - llama: `p2/chg_f2c`, `p2/chg_f4c`, `p2/chg_f6c`
+- **`p2/chg_colors`**: [parte de ABYSSAL CHARGES (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/chg_go`
+- **`p2/chg_f2c`**: [parte de ABYSSAL CHARGES (Prime)] quita el fuego morado del disco de radio 2
+  - llamada por: `p2/chg_clr`
+- **`p2/chg_f2p`**: [parte de ABYSSAL CHARGES (Prime)] fuego morado en un disco de radio 2 (ejecutor: marcador de impacto)
+  - llamada por: `p2/chg_ft`
+- **`p2/chg_f4c`**: [parte de ABYSSAL CHARGES (Prime)] quita el fuego morado del disco de radio 4
+  - llamada por: `p2/chg_clr`
+- **`p2/chg_f4p`**: [parte de ABYSSAL CHARGES (Prime)] fuego morado en un disco de radio 4 (ejecutor: marcador de impacto)
+  - llamada por: `p2/chg_ft`
+- **`p2/chg_f6c`**: [parte de ABYSSAL CHARGES (Prime)] quita el fuego morado del disco de radio 6
+  - llamada por: `p2/chg_clr`
+- **`p2/chg_f6p`**: [parte de ABYSSAL CHARGES (Prime)] fuego morado en un disco de radio 6 (ejecutor: marcador de impacto)
+  - llamada por: `p2/chg_ft`
+- **`p2/chg_ft`**: [parte de ABYSSAL CHARGES (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `p2/chg_clr`, `p2/chg_f2p`, `p2/chg_f4p`, `p2/chg_f6p`
+- **`p2/chg_go`**: ABYSSAL CHARGES | Prime (fase 3) | id 10: 6 cargas de fuego morado de radios y velocidades distintas en unos 2,5 s / ejecutor: dragon / forzar: automatico
+  - llamada por: `p2/sq_pick`
+  - llama: `p2/chg_colors`
+- **`p2/chg_hit`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: charge en su posicion. Explota en el suelo
+  - llamada por: `p2/chg_mv`
+  - llama: `p2/chg_boom`, `p2/chg_land_2`, `p2/chg_land_4`, `p2/chg_land_6`
+- **`p2/chg_land_2`**: [parte de ABYSSAL CHARGES (Prime)] impacto de una charge de radio 2: marcador de fuego (7 s = 140 ticks), fuego, efecto wither y aliento de dragon
+  - llamada por: `p2/chg_hit`
+- **`p2/chg_land_4`**: [parte de ABYSSAL CHARGES (Prime)] impacto de una charge de radio 4: marcador de fuego (7 s = 140 ticks), fuego, efecto wither y aliento de dragon
+  - llamada por: `p2/chg_hit`
+- **`p2/chg_land_6`**: [parte de ABYSSAL CHARGES (Prime)] impacto de una charge de radio 6: marcador de fuego (7 s = 140 ticks), fuego, efecto wither y aliento de dragon
+  - llamada por: `p2/chg_hit`
+- **`p2/chg_mv`**: [parte de ABYSSAL CHARGES (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `p2/chg_hit`, `p2/chg_trail`
+- **`p2/chg_q`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: marcador de la rafaga (cada tick)
+  - llamada por: `compat/phase_tick`
+  - llama: `p2/chg_shot_l`, `p2/chg_shot_m`, `p2/chg_shot_s`, `vfx/conv`
+- **`p2/chg_shot_l`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: dragon. Dispara 1 charge (radio 6) contra un punto al azar a <=7 bloques de un jugador de la guarida
+  - llamada por: `p2/chg_q`
+- **`p2/chg_shot_m`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: dragon. Dispara 1 charge (radio 4) contra un punto al azar a <=7 bloques de un jugador de la guarida
+  - llamada por: `p2/chg_q`
+- **`p2/chg_shot_s`**: [parte de ABYSSAL CHARGES (Prime)] ejecutor: dragon. Dispara 1 charge (radio 2) contra un punto al azar a <=7 bloques de un jugador de la guarida
+  - llamada por: `p2/chg_q`
+- **`p2/chg_trail`**: [parte de ABYSSAL CHARGES (Prime)] estela de la carga: dust $(c)/$(k) y llama de alma. Ejecutor: carga (item_display dke.chg). Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
+  - llamada por: `p2/chg_mv`
+- **`p2/chg_w`**: [parte de ABYSSAL CHARGES (Prime)] marca de impacto: anillo del radio del fuego que se dibuja cada 3 ticks y una cruz en el centro; dura hasta que cae la carga (max 10 s). Ejecutor: marcador dke.chg.w. Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
+  - llamada por: `compat/phase_tick`
+  - llama: `p2/chg_w_m`
+- **`p2/chg_w_m`**: [parte de ABYSSAL CHARGES (Prime)] dibuja el anillo de radio $(r) en el suelo con color $(c). Ejecutor: marcador dke.chg.w. Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
+  - llamada por: `p2/chg_w`
+  - llama: `vfx/gr_$(r)`
+- **`p2/cry_go`**: v339: ejecutor: dragon (libre), en su posicion. Un cristal acaba de ser destruido: ataque FURIOUS al azar (1 FURIOUS DIVE, 2 FURIOUS SHOT, 3 FURIOUS VIRTUE-H, 4 FURIOUS FISSION). Si el elegido no se puede usar, prueba el siguiente
+  - llamada por: `p2/sched`
+  - llama: `fi/ff_start`, `fs/start`, `p2/fd_start`, `vrt/start_fh`
+- **`p2/dsd_roar`**: [parte de DIVE COMBO (Prime)] rugido previo al SUPER DIVE. Ejecutor: dragon (en su posicion)
+  - llamada por: `p2/dsd_tick`
+  - llama: `sdv/start`
+- **`p2/dsd_start`**: DIVE COMBO (TRIPLE DIVE + SUPER DIVE) | Prime (fase 3) | id 9: triple dive de TRU.E y al acabar un SUPER DIVE con rugido / ejecutor: dragon / forzar: /dpb attack dive_combo
+  - llamada por: `force/dive_combo`, `p2/sq_pick`
+  - llama: `dvx/colors`
+- **`p2/dsd_tick`**: [parte de DIVE COMBO (Prime)] v320: espera a que acabe el triple dive y entonces ruge y lanza el SUPER DIVE (sdv/start). $tsd dke.sq: 0 = inactivo, n>=1 = ticks desde el inicio.
+  - llamada por: `p2/sched`
+  - llama: `p2/dsd_roar`
+- **`p2/fd_after`**: [parte de FURIOUS DIVE (Prime)] $fdb = ticks desde la explosion central (ultimo dive). v343: el ataque TERMINA aqui (a los 6 ticks, tras retirar al creeper mutante). Los 4 beacons N/S/E/O salen a los 3 ticks; los 4 diagonales los lanza 3 s despues p2/fd_late (fuera del ataque). La vuelta de los beacons al centro no cuenta como ataque.
+  - llamada por: `p2/fd_tick`
+  - llama: `p2/fd_b4`, `p2/fd_end`
+- **`p2/fd_arm`**: [parte de FURIOUS DIVE (Prime)] ejecutor: brazo (marker en el CENTRO), cada tick (desde p2/sched, aunque FURIOUS DIVE ya haya terminado). Gira -1 grado/tick como los brazos de EVOLVED VORTEX. v343: el beacon se aleja 223 ticks (0,45 b/tick) y VUELVE al centro otros 223 ticks (en espiral) y al llegar EXPLOTA de nuevo (fd_rboom). El viaje de vuelta ya no cuenta como ataque en curso.
+  - llamada por: `p2/sched`
+  - llama: `p2/fd_bk`, `p2/fd_rboom`
+- **`p2/fd_armdie`**: [parte de FURIOUS DIVE (Prime)] 
+  - llamada por: `p2/fd_rboom`
+- **`p2/fd_b4`**: [parte de FURIOUS DIVE (Prime)] 4 beacons (brazos que giran alrededor del centro, como los beacons de EVOLVED VORTEX). Contexto: centro en el suelo
+  - llamada por: `p2/fd_after`
+  - llama: `p2/fd_mkb`
+- **`p2/fd_b4d`**: [parte de FURIOUS DIVE (Prime)] 4 beacons (brazos que giran alrededor del centro, como los beacons de EVOLVED VORTEX). Contexto: centro en el suelo
+  - llamada por: `p2/fd_late`
+  - llama: `p2/fd_mkb`
+- **`p2/fd_bk`**: [parte de FURIOUS DIVE (Prime)] ejecutor: beacon, en la posicion y rotacion de su brazo. Se coloca en el centro mirando como el brazo y camina el radio hacia delante (reutiliza ev/w1 y ev/w2). Explosion de creeper cargado al tocar a un jugador (vrt/mv_hit), como antes.
+  - llamada por: `p2/fd_arm`
+  - llama: `ev/w1`, `ev/w2`, `vrt/mv_hit`
+- **`p2/fd_boom`**: [parte de FURIOUS DIVE (Prime)] explosion del dive central (ejecutor: el dive central, en el suelo). Se invoca un creeper mutante (mutantmonsters:mutant_creeper) y se da la explosion de creeper cargado (creeper vanilla powered con fuse 0 y radio grande, porque no se conoce el NBT de carga/explosion del mutante).
+  - llamada por: `p2/fd_tick`
+  - llama: `p2/fd_boom_fx`
+- **`p2/fd_boom_fx`**: [parte de FURIOUS DIVE (Prime)] explosion central de FURIOUS DIVE: estallido rojo, anillos y onda expansiva animada roja. Ejecutor: punto de la explosion. Forzar: /function dke:force/furious_dive
+  - llamada por: `p2/fd_boom`, `p2/fd_rboom`
+  - llama: `vfx/ar_10`, `vfx/burst`
+- **`p2/fd_d0`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 1/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d1`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 2/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d2`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 3/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d3`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 4/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d4`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 5/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d5`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 6/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d6`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 7/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d7`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 8/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_d8`**: [parte de FURIOUS DIVE (Prime)] v329: FURIOUS DIVE, dive 9/9: 1 dive cada 2 s (antes 3 a la vez por ronda) con su ojo de ender de aviso
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_end`**: [parte de FURIOUS DIVE (Prime)] 
+  - llamada por: `cb/dr_hide`, `cb/pause_start`, `p2/fd_after`, `p2/fd_tick`
+- **`p2/fd_fx`**: [parte de FURIOUS DIVE (Prime)] efectos de FURIOUS DIVE: estela roja de los dragones espejo, anillo rojo bajo cada ojo objetivo y pulso de los faros. Ejecutor: global (desde p2/fd_tick). Forzar: /function dke:force/furious_dive
+  - llamada por: `p2/fd_tick`
+  - llama: `vfx/gr_3`, `vfx/gr_5`
+- **`p2/fd_guard`**: [parte de FURIOUS DIVE (Prime)] v58 ejecutor: dragon cerca del centro cuando un beacon del furious dive vuelve y explota. Guarda su vida (x10) para anular el dano de la explosion ($fdrs = 5 ticks de restauracion) y dispara 3 beacons como el furious virtue (centro hacia el jugador mas cercano y +-30 grados). Con 4 brazos a la vez solo dispara una vez
+  - llamada por: `p2/fd_rboom`
+  - llama: `vrt/launch_go_f`
+  - ganchos: `dpbhook dget`
+- **`p2/fd_late`**: [parte de FURIOUS DIVE (Prime)] cada tick mientras $fdl>=1 (desde p2/sched, independiente de FURIOUS DIVE): 3 s (60 ticks) tras la explosion central salen los 4 beacons diagonales
+  - llamada por: `p2/sched`
+  - llama: `p2/fd_b4d`
+- **`p2/fd_mkb`**: [parte de FURIOUS DIVE (Prime)] crea el beacon (amatista, mismo modelo que los del SUPER DIVE) de un brazo recien invocado (dke.fdarm.new) y los empareja por id
+  - llamada por: `p2/fd_b4`, `p2/fd_b4d`
+  - llama: `dvx/gw_start`
+- **`p2/fd_rboom`**: [parte de FURIOUS DIVE (Prime)] ejecutor: brazo en el centro, el beacon ha vuelto: explosion de creeper cargado (como la explosion central del dive), y desaparecen beacon y brazo
+  - llamada por: `p2/fd_arm`
+  - llama: `p2/fd_armdie`, `p2/fd_boom_fx`, `p2/fd_guard`
+- **`p2/fd_roar`**: [parte de FURIOUS DIVE (Prime)] rugido previo al dive central. Ejecutor: dragon
+  - llamada por: `p2/fd_tick`
+- **`p2/fd_rs`**: [parte de FURIOUS DIVE (Prime)] cada tick mientras $fdrs >= 1 (desde compat/phase_tick): si la explosion bajo la vida del dragon, se le devuelve la guardada
+  - llamada por: `compat/phase_tick`
+  - ganchos: `dpbhook dget`
+- **`p2/fd_start`**: FURIOUS DIVE | Prime (fase 3), FURIOUS | id 24: 3 rondas de 3 dives, rugido, dive central con explosion de creeper mutante y 8 beacons / ejecutor: dragon / forzar: /dpb attack furious_dive
+  - llamada por: `force/furious_dive`, `p2/cry_go`, `p2/sq_pick`
+- **`p2/fd_tick`**: [parte de FURIOUS DIVE (Prime)] v321: FURIOUS DIVE, cada tick mientras $fd>=1 (desde p2/sched). $fd = ticks desde el inicio; $fdb = ticks desde la explosion central (0 = aun no).
+  - llamada por: `p2/sched`
+  - llama: `p2/fd_after`, `p2/fd_boom`, `p2/fd_d0`, `p2/fd_d1`, `p2/fd_d2`, `p2/fd_d3`, `p2/fd_d4`, `p2/fd_d5`, `p2/fd_d6`, `p2/fd_d7`, `p2/fd_d8`, `p2/fd_end`, `p2/fd_fx`, `p2/fd_roar`
+- **`p2/hwave`**: v96: onda expansiva de TRU.E HORIZONTAL (anillo de 270 marcadores, 1,333 grados entre si, pitch 0) que NO sigue el suelo: se mueve recto y a la altura donde se invoca (misma onda de vwave_tick: mismas particulas, 16 de dano en 1,4 bloques, 1 bloque/tick, 105 ticks, atraviesa paredes). Ejecutor: posicion del centro.
+  - llamada por: `vrt/fire_v`
+- **`p2/hwave_g`**: v125: onda expansiva de TRU.E HORIZONTAL que SIGUE EL RELIEVE (anillo de 270 marcadores con la etiqueta dke.hwg; p2/vwave_tick ajusta cada tick su y al suelo + 0,2 con positioned over motion_blocking_no_leaves, como boss/shockwave/root2 de TRU.E). Misma onda y mismo dano que hwave (16 en 1,4 bloques, 1 b/tick, 105 ticks). Ejecutor: posicion del centro (suelo). Solo la usa el hacha de ENDER BLADE; VIRTUE-V sigue con p2/hwave (a la altura de la figura).
+  - llamada por: `ebl/axe_hit`
+- **`p2/perch_chk`**: $prc dke.sq = 1 si el dragon real de Prime va a posarse o esta posado (DragonPhase 2..3 o 5..7) sin ataque en curso. Bloquea ataques nuevos (p2/sched) y el dodge (dg/tick). Ejecutor: global. Forzar: esperar a que el dragon se pose
+  - llamada por: `dg/tick`, `p2/sched`
+- **`p2/sched`**: lista de ataques de Prime completa (sorteo directo p2/sq_pick, fin de lista p2/sq_end_chk). Ejecutor: global. Forzar: /function dke:p2/skip
+  - llamada por: `p2/tick`
+  - llama: `ds/pre_33`, `ds/pre_66`, `ds/pre_tick`, `dvx/gws`, `dvx/items`, `dvx/tick`, `dvx/waves`, `ev/tick`, `f1/prime_off`, `f1/prime_towers`, `fi/start`, `fi/tick`, `fs/tick`, `gm/start`, `gm/tick`, `gsp/atk_tick`, `hc/tick`, `mb/tick`, `p2/cry_go`, `p2/dsd_tick`, `p2/fd_arm`, `p2/fd_late`, `p2/fd_tick`, `p2/perch_chk`, `p2/sq_end_chk`, `p2/sq_pick`, `p2/sq_reset`, `ra/tick`, `rpr/start`, `rpr/tick`, `sdv/charge`, `sdv/mv_tick`, `sdv/tick`, `sk/tick`, `stw/tick`, `trn/start`, `trn/step`, `tt/start`, `tt/tick`
+  - ganchos: `dpbhook dget`
+- **`p2/skip`**: /function dke:p2/skip : salta directamente a la fase 2 (Ender Dragon Prime), sin fase 1, sin sus intros (caida del dragon, musica), sin huevo ni dialogo
+  - llamada por: Java DpbCommand, SkipTo
+  - llama: `p2/skip_do`
+- **`p2/skip_do`**: Ejecutor: dragon real (en su posicion). Deja el estado como al terminar el dialogo de la fase 1 y llama al final normal de la secuencia (seq_end: seq_release, regenera cristales, musica de la fase 2)
+  - llamada por: `force/roar_skip`, `p2/skip`
+  - llama: `compat/music_off`, `compat/phase_clean`, `compat/seq_end`, `f1/off`, `isl/to_barren`, `raid/stop`
+  - ganchos: `dpbvfx fog`, `dpbvfx skyclear`
+- **`p2/sq_clear_used`**: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global. Forzar: automatico
+  - llamada por: `p2/sq_done`, `p2/sq_pick`
+- **`p2/sq_cnt`**: cuenta en $sqa los ataques de la lista de Prime activos ($p2xxx), sin usar y distintos de $sqx (ultimo ataque) / ejecutor: global / forzar: automatico (p2/sq_pick, p2/sq_end_chk)
+  - llamada por: `p2/sq_end_chk`, `p2/sq_pick`
+- **`p2/sq_done`**: v362: lista completa: nueva lista, sin pausa extra (el cooldown lo decide sched: 4 s)
+  - llamada por: `p2/sq_end_chk`
+  - llama: `hc/start`, `p2/sq_clear_used`
+- **`p2/sq_end_chk`**: al acabar un ataque: si ya salieron TODOS los ataques activos de la lista, lista nueva (p2/sq_done, con FURIOUS HYPERCHARGE cada 2 listas). Sustituye al limite $lim que acortaba la lista con los cristales / ejecutor: global / forzar: automatico (p2/sched)
+  - llamada por: `p2/sched`
+  - llama: `p2/sq_cnt`, `p2/sq_done`
+- **`p2/sq_mark`**: marca como usado el ataque $pk al lanzarlo (si su inicio falla no bloquea la lista) / ejecutor: global / forzar: automatico (p2/sq_pick)
+  - llamada por: `p2/sq_pick`
+- **`p2/sq_pick`**: SOUL DRILL usa su propio marcador $usdr (antes compartia $usd con SUPER DIVE). Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `p2/sched`
+  - llama: `ebl/start`, `ebt/start`, `edh/fstart`, `edh/start`, `ev/start`, `fbl/start`, `fdk/start`, `fdr/start`, `fi/ff_start`, `fi/start`, `fs/start`, `gm/start`, `grid/start`, `gsh/start`, `lzr/start`, `mb/start`, `mgd/start`, `osl/start`, `p2/chg_go`, `p2/dsd_start`, `p2/fd_start`, `p2/sq_clear_used`, `p2/sq_cnt`, `p2/sq_mark`, `p2/sq_rnd`, `p2/sq_walk`, `ra/start`, `rpr/start`, `sd/start`, `sk/start`, `stw/start`, `trn/start`, `tt/start`, `ui/start`, `vrt/start`, `vrt/start_fh`, `vrt/start_fv`, `vrt/start_v`
+  - ganchos: `dpbhook bouncing`
+- **`p2/sq_reset`**: RAIN AMETHYST (id 29, dke:ra/*, interruptor $p2ra dke.compat, usado $ura dke.sq). Ejecutor: global. Forzar: automatico
+  - llamada por: `compat/phase_apply`, `force/stop`, load, `p2/sched`
+  - llama: `cr/reset`, `ev/end`, `fi/cancel`, `fs/end`, `grid/stop`, `hc/end`, `mb/end`, `ra/end`, `sk/end`, `stw/end`, `tornado:stop`, `ui/stop`
+  - ganchos: `dpbhook bouncing`
+- **`p2/sq_rnd`**: MACRO ($(n)): numero al azar 1..n en $sqk / ejecutor: global / forzar: automatico (p2/sq_pick)
+  - llamada por: `p2/sq_pick`
+- **`p2/sq_walk`**: elige el candidato numero $sqk (mismo orden y condiciones que p2/sq_cnt) y lo deja en $pk / ejecutor: global / forzar: automatico (p2/sq_pick)
+  - llamada por: `p2/sq_pick`
+- **`p2/tick`**: los efectos que quedan de los ataques llevan "if score $run dke.gate matches 1" (modo reposo de dke:gate/tick). Ejecutor: servidor. Forzar: /function dke:gate/on
+  - llamada por: `compat/phase_tick`
+  - llama: `bed/gtick`, `cb/tick`, `compat/is_silent`, `cr/blind_tick`, `cr/bp_tick`, `cr/ct_tick`, `cr/fg_head`, `cr/ib_tick`, `cr/ls_p`, `cr/mn_tick`, `cr/ptick`, `cr/s_tick`, `cr/sh_tick`, `cr/sp_cg`, `cr/sp_fly`, `dg/tick`, `ds/tick`, `ebl/tick`, `f1/flap`, `gm/g`, `gm/watch`, `gsh/tick`, `gsp/tick`, `lzr/tick`, `mv/tick`, `omt/tick`, `p2/sched`, `p2/vwave_tick`, `sd/p_tick`, `sd/tick`, `ui/mini_tick`, `ui/tick`, `vrt/tick`
+- **`p2/vwave_tick`**: colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/tick`
+  - llama: `true_ending:other/shatter_ender_pearl`
+
+## dke:pz
+
+- **`pz/end`**: acaba el sonido de la intro: todo se reanuda
+  - llamada por: `pz/hold`
+- **`pz/g_advance`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre dke:compat/phase_advance
+  - llamada por: `gate/tick`
+  - llama: `compat/phase_advance`
+- **`pz/g_f1`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre dke:f1/tick
+  - llamada por: `gate/tick`
+  - llama: `f1/tick`
+- **`pz/g_pin`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre dke:compat/phase_pin
+  - llamada por: `gate/tick`
+  - llama: `compat/phase_pin`
+- **`pz/g_te`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre true_ending:tick
+  - llamada por: `gate/tick`
+  - llama: `true_ending:tick`
+- **`pz/g_tick`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre dke:tick
+  - llamada por: `gate/tick`
+  - llama: `tick`
+- **`pz/g_tornado`**: v227: pausa de la liberacion de Chaos Prison: mientras $pz=1 no corre tornado:tick
+  - llamada por: `gate/tick`
+  - llama: `tornado:tick`
+- **`pz/hold`**: cada tick de la pausa (desde compat/phase_tick, que no se pausa)
+  - llamada por: `compat/phase_tick`
+  - llama: `pz/end`, `pz/proj`
+  - ganchos: `dpbvfx fx`
+- **`pz/proj`**: proyectiles quietos (sin gravedad ni velocidad) mientras dura la pausa
+  - llamada por: `pz/hold`, `pz/start`
+- **`pz/sounds`**
+  - llamada por: `pz/start`
+- **`pz/start`**: v227: el dragon se libera de la Chaos Prison: durante la intro de cp_break_intro (3,53 s = 71 ticks) se PAUSA todo: no corre ningun tick de dke/TRU.E/tornado (ataques, temporizadores, rayos), los mobs y proyectiles quedan quietos y se cortan los sonidos existentes (todas las categorias salvo musica). Al acabar el sonido se reanuda todo.
+  - llamada por: `p1s/free`
+  - llama: `pz/proj`, `pz/sounds`
+
+## dke:ra
+
+- **`ra/arc`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/arc`, `ra/circle`
+  - llama: `ra/arc`
+  - ganchos: `dpbvfx puff`
+- **`ra/chk`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): marca al jugador (dke.ra.in) si su distancia horizontal a algun centro esta entre $(a) y $(b). Ejecutor: jugador. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/wave`
+  - llama: `ra/chk_c`
+- **`ra/chk_c`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): distancia horizontal del jugador dke.ra.pl a este centro (marker dke.ra.h a la altura del centro con la X y Z del jugador). Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/chk`
+- **`ra/circle`**: [parte de RAIN AMETHYST (Prime)] Ultimate v91 RAIN AMETHYST (Prime, id 29): dibuja un circulo de partículas de radio $(r) con $(n) puntos (paso $(s) grados). Ejecutor: global, posicion = centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/tick`
+  - llama: `ra/arc`
+- **`ra/clean`**: [parte de RAIN AMETHYST (Prime)] Ultimate v91 RAIN AMETHYST (Prime, id 29): borra las entidades del ataque. Ejecutor: cualquiera. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/end`, `ra/start`
+- **`ra/end`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `force/rain_amethyst`, `p2/sq_reset`, `ra/tick`
+  - llama: `ra/clean`
+  - ganchos: `dpbvfx shape`
+- **`ra/ground`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): baja el marker bloque a bloque hasta que debajo haya suelo (max 60 bloques). Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/ground`, `ra/place_at`, `ra/place_pl`
+  - llama: `ra/ground`
+- **`ra/hit`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/wave`
+  - ganchos: `dpbvfx shape`
+- **`ra/land`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/tick`
+  - llama: `vfx/burst`
+  - ganchos: `dpbvfx shape`
+- **`ra/pfly`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): manda el proyectil (interpolado 1 s) a su centro (mismo id). Ejecutor: proyectil dke.ra.p. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/tick`
+- **`ra/place`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): calcula un punto (angulo $rag + -20..20, radio 10..30) y pone ahi el marker del centro con id $rak. Ejecutor: global. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/start`
+  - llama: `ra/place_at`
+- **`ra/place_at`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): pone el marker del centro en el angulo $(y) y radio $(d) desde 0,0 y lo baja hasta el suelo (ra/ground). Ejecutor: global. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/place`
+  - llama: `ra/ground`
+- **`ra/place_pl`**: [parte de RAIN AMETHYST (Prime)] pone el centro 1 en la X/Z del jugador mas cercano y lo baja hasta el suelo (ra/ground). Ejecutor: dragon, posicion = jugador objetivo. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/start`
+  - llama: `ra/ground`
+- **`ra/shoot`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): crea el proyectil de este centro en el dragon, con el mismo id. Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/start`
+- **`ra/spike`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/sprout_col`
+  - ganchos: `dpbvfx shape`
+- **`ra/sprout`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): hace brotar $(n) amatistas en puntos al azar del area de la ola (radio $(a)..$(b) de este centro) para que se vea que se activo. Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/wave`
+  - llama: `ra/sprout_one`
+- **`ra/sprout_at`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): busca el suelo en ese punto (de 4 arriba a 6 abajo) y pone la amatista (ra/spike). Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/sprout_one`
+  - llama: `ra/sprout_col`
+- **`ra/sprout_col`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): primer hueco de aire con suelo debajo en esta columna y pone ahi la amatista. Ejecutor: marker del centro, posicion = columna. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/sprout_at`
+  - llama: `ra/spike`
+- **`ra/sprout_one`**: [parte de RAIN AMETHYST (Prime)] Ultimate v93 RAIN AMETHYST (Prime, id 29): una amatista en un punto al azar del area y repite ($rn). Ejecutor: marker del centro. Forzar: /function dke:force/rain_amethyst
+  - llamada por: `ra/sprout`, `ra/sprout_one`
+  - llama: `ra/sprout_at`, `ra/sprout_one`
+- **`ra/start`**: RAIN AMETHYST | Prime (fase 3) | id 29: 3 racimos de amatista (1 al jugador mas cercano, 2 al azar); el que acierta crea un shulker / ejecutor: dragon / forzar: /dpb attack rain_amethyst
+  - llamada por: `force/rain_amethyst`, `p2/sq_pick`
+  - llama: `ra/clean`, `ra/place`, `ra/place_pl`, `ra/shoot`
+- **`ra/tick`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/sched`
+  - llama: `ra/circle`, `ra/end`, `ra/land`, `ra/pfly`, `ra/trail`, `ra/wave`, `vfx/gr_3`
+  - ganchos: `dpbvfx shape`
+- **`ra/trail`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/tick`
+  - ganchos: `dpbvfx shape`
+- **`ra/wave`**: [parte de RAIN AMETHYST (Prime)] colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `ra/tick`
+  - llama: `ra/chk`, `ra/hit`, `ra/sprout`
+  - ganchos: `dpbvfx shape`
+
+## dke:raid
+
+- **`raid/bs_free`**: se libera el warden/wither quieto (murio el resto de la oleada): IA y dano; warden con lentitud II (y enfadado con el jugador mas cercano, bw_anger), wither con velocidad I / ejecutor: servidor (raid/run) / forzar: function dke:raid/bs_free
+  - llamada por: `raid/run`
+  - llama: `raid/bw_anger`, `raid/cg_off`
+- **`raid/bs_kill`**: tambien quita el marcador del punto de caida del orbe (dke.rbland) / ejecutor: servidor / forzar: function dke:raid/bs_kill
+  - llamada por: `force/raid_clear`, `force/wave_skip`, `raid/stop`
+- **`raid/bs_relic`**: sin particulas vanilla (destello = dpbvfx orb burst del color de la reliquia); sube y tiene aura en Java (island.Relics) / ejecutor: marcador dke.rbm / forzar: execute at @p summon marker run function dke:raid/bs_relic {it:"minecraft:nether_star",c:16777215,s:4,k:"t"}
+  - llamada por: `raid/bs_tick`
+  - ganchos: `dpbvfx orb`
+- **`raid/bs_sum`**: el orbe baja del pincho al suelo (BossOrb.land, marcador dke.rbland) y estalla alli (explosion mas grande, 4,5 / 5,5, + orbe burst y temblor); el jefe sale en ese punto (bs_warden/bs_wither) / ejecutor: servidor (raid/run) / forzar: /dpb skip wave hasta la 5 o la 7 y matar la oleada
+  - llamada por: `raid/run`
+  - llama: `raid/bs_warden`, `raid/bs_wither`
+  - ganchos: `dpbvfx fx`, `dpbvfx orb`, `dpbvfx shake`
+- **`raid/bs_t_at`**: crea el wither quieto de la oleada 7 (500 HP, sin la carga de aparicion) y su marcador de seguimiento (dke.rbmt) / ejecutor: servidor, encima del pincho / forzar: function dke:raid/bs_wither
+  - llamada por: `raid/bs_wither`
+- **`raid/bs_tick`**: las reliquias ya no suben aqui: las mueve Java (island.Relics) / ejecutor: servidor / forzar: automatico
+  - llamada por: `raid/tick`
+  - llama: `raid/bs_relic`, `raid/bw_anger`
+- **`raid/bs_w_at`**: crea el warden quieto de la oleada 5 y su marcador de seguimiento (dke.rbmw) / ejecutor: servidor, sobre la punta del pincho / forzar: function dke:raid/bs_warden
+  - llamada por: `raid/bs_warden`
+- **`raid/bs_warden`**: el warden sale donde cayo el orbe (marcador dke.rbland); sin el, encima del pincho como antes / ejecutor: servidor (raid/bs_sum) / forzar: /dpb skip wave hasta la 5 y matar la oleada
+  - llamada por: `raid/bs_sum`
+  - llama: `raid/bs_w_at`
+- **`raid/bs_wither`**: el wither sale donde cayo el orbe (marcador dke.rbland); sin el, encima del pincho como antes / ejecutor: servidor (raid/bs_sum) / forzar: /dpb skip wave hasta la 7 y matar la oleada
+  - llamada por: `raid/bs_sum`
+  - llama: `raid/bs_t_at`
+- **`raid/bw_anger`**: llamada al liberarlo y cada 50 s (dke.rfs a 0) / ejecutor: warden dke.rbw libre / forzar: execute as @e[tag=dke.rbw] run function dke:raid/bw_anger
+  - llamada por: `raid/bs_free`, `raid/bs_tick`
+- **`raid/cg_clear`**: quita la obsidiana de la jaula de la raid (3x3x3 sobre el cristal, el pilar no se toca) alrededor de TODOS los cristales del End; antes se quedaba en Chaos Prison y Prime cuando cg_off no llegaba a correr / ejecutor: servidor (tick_1s, solo con el dragon en Chaos Prison/Prime/Final Roar) / forzar: function dke:raid/cg_clear
+  - llamada por: tick_1s
+- **`raid/cg_off`**: quita la jaula de obsidiana de los cristales de torre y los hace vulnerables (con glow) / ejecutor: servidor (bs_free del wither, raid/victory) / forzar: function dke:raid/cg_off
+  - llamada por: `raid/bs_free`, `raid/stop`, `raid/victory`
+- **`raid/cg_on`**: jaula de obsidiana (3x3x3, solo en aire) sobre cada cristal de torre de Set of Fools; quedan invulnerables hasta liberar al wither / ejecutor: servidor (raid/start) / forzar: function dke:raid/cg_on
+  - llamada por: `raid/start`
+- **`raid/cleared`**: Oleada superada: siguiente (10 s) o victoria
+  - llamada por: `force/ws_last`, `raid/run`
+  - llama: `music/rm_rest`, `raid/victory`
+  - ganchos: `dpbvfx musicfade`
+- **`raid/fence`**: v306: barrera invisible de la raid. Area cilindrica centrada en (0, 60, 0): radio 70 (horizontal) y altura de y=0 a y=120. Los mobs de la raid que la sobrepasan vuelven al centro de la isla (los que van montados no se tocan: se mueve su montura)
+  - llamada por: `raid/run`
+  - llama: `raid/fence_p`, `raid/fence_tp`
+- **`raid/fence_p`**: v324: la misma barrera de la raid (radio 70 desde 0,0; altura y=0..120) aplicada a los JUGADORES (supervivencia/aventura). En vez de ir al centro, el jugador vuelve 2 bloques dentro del limite: radio 68 en la misma direccion (conserva y y rotacion), o y=118 / y=2.
+  - llamada por: `raid/fence`
+- **`raid/fence_tp`**: ejecutor: mob de la raid fuera del area -> al centro de la isla (sobre el suelo)
+  - llamada por: `raid/fence`
+- **`raid/hs_b`**: disparo extra del blaze hacia el jugador mas cercano / ejecutor: blaze de la raid / forzar: execute as @e[type=blaze,tag=dke.raider] at @s run function dke:raid/hs_b
+  - llamada por: `raid/hs_tick`
+  - llama: `raid/hs_shot`
+- **`raid/hs_g`**: disparo extra del ghast hacia el jugador mas cercano / ejecutor: ghast de la raid / forzar: execute as @e[type=ghast,tag=dke.raider] at @s run function dke:raid/hs_g
+  - llamada por: `raid/hs_tick`
+  - llama: `raid/hs_shot`
+- **`raid/hs_shot`**: macro e (entidad), x (nbt extra): bola de fuego en la direccion de la mirada del contexto, con el mob como dueno / ejecutor: ghast o blaze (posicion y giro del disparo) / forzar: hs_g o hs_b
+  - llamada por: `raid/hs_b`, `raid/hs_g`
+  - llama: `f1/vec`, `f1/vec_kill`
+- **`raid/hs_tick`**: reloj de disparo extra: ghast 1 bola de fuego cada 60 ticks (como el suyo); blaze rafaga de 3 cada 100 ticks (ticks 50/56/62); solo con un jugador a <=64 bloques / ejecutor: ghast o blaze de la raid / forzar: automatico
+  - llamada por: `raid/rules`
+  - llama: `raid/hs_b`, `raid/hs_g`
+- **`raid/i/c`**: v306: los endermen mutantes brillan para distinguirlos de los demas
+  - llamada por: `raid/i/evk`, `raid/i/pig_gold`, `raid/i/pil_cb`, `raid/i/plain`, `raid/i/rav`, `raid/i/sk_dia`, `raid/i/sk_iron`, `raid/i/sk_neth`, `raid/i/wsk_iron`, `raid/i/wsk_neth`, `raid/i/zom_neth`, `raid/i/zom_neth5`, `raid/sk (macro)`
+- **`raid/i/evk`**
+  - llamada por: `raid/i/rav`, `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/gear`**: v310: zombies, esqueletos, wither esqueletos y zombified piglins de la raid: armadura completa de netherite con Proteccion 4 + Proteccion contra explosiones 4 + Proteccion contra proyectiles 4 + Proteccion contra el fuego 4 (v311); espada de netherite con Filo 5 (arco con Poder 5 los esqueletos). Se aplica DESPUES de la variante (sk) y la sustituye
+  - llamada por: `raid/sk`, `raid/sk (macro)`
+- **`raid/i/pig_gold`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/pil_cb`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/plain`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/rav`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`, `raid/i/evk`
+- **`raid/i/sk_dia`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/sk_iron`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/sk_neth`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/wsk_iron`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/wsk_neth`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/zom_neth`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/i/zom_neth5`**
+  - llamada por: `raid/sk (macro)`
+  - llama: `raid/i/c`
+- **`raid/kill`**: v236: un jugador derroto a un mob de la raid -> 5 s de Regeneracion 2
+  - llamada por: `logro dke:raid_kill`
+- **`raid/lift`**: v332: ghasts y blazes de la raid: 30 bloques por encima del suelo (una sola vez). Ejecutor: el mob
+  - llamada por: `raid/rules`
+- **`raid/next`**: fin del descanso ($rr) / ejecutor: servidor / forzar: function dke:raid/next
+  - llamada por: `raid/run`
+  - llama: `music/rm_set`, `raid/w1`, `raid/w2`, `raid/w3`, `raid/w4`, `raid/w5`, `raid/w6`, `raid/w7`
+  - ganchos: `dpbhook island`
+- **`raid/nl`**
+  - llamada por: `raid/rules`
+- **`raid/put`**: los mobs de la oleada ya no aparecen de golpe: se anaden a la cola storage dke:raid q (sale 1 cada 10 ticks, raid/q_tick) / ejecutor: servidor (raid/wN) / forzar: function dke:raid/put {id:"minecraft:zombie",v:"plain"}
+  - llamada por: `raid/w1`, `raid/w2`, `raid/w3`, `raid/w4`, `raid/w5`, `raid/w6`, `raid/w7`
+- **`raid/put_f`**: macro: id, v. RESPALDO 1: una de las 10 torres de la isla por coordenadas fijas
+  - llamada por: `raid/put_now`
+  - llama: `raid/put_ft`
+- **`raid/put_fb`**: aviso (una vez por oleada) de que el spawn por cristal-torre fallo y se uso un respaldo
+  - llamada por: `raid/put_now`
+- **`raid/put_ft`**: macro: id, v, lx, dd, tx, tz. (respaldo 1) punto a dd bloques de la torre (tx,tz) hacia el centro y lx de lado
+  - llamada por: `raid/put_f`
+  - llama: `raid/sk`
+- **`raid/put_m`**: macro: k. Crea el marcador dke.rp a 12-15 bloques del CENTRO de la isla (v306), en la direccion de la torre k (cristal dke.sof<k>: N/E/S/O); si ese cristal no existe, usa uno dke.sof al azar.  dd = distancia al centro
+  - llamada por: `raid/put_now`
+- **`raid/put_now`**: aparece YA un mob de la raid (antes raid/put; ahora lo llama la cola raid/q_tick) / ejecutor: servidor / forzar: function dke:raid/put_now {id:"minecraft:zombie",v:"plain"}
+  - llamada por: `raid/q_tick`
+  - llama: `raid/put_f`, `raid/put_fb`, `raid/put_m`, `raid/put_p`, `raid/put_t`, `raid/put_t2`, `raid/sk`
+- **`raid/put_p`**: macro: id, v, lx, dd. RESPALDO 2: junto a un jugador de la guarida (a 7-9 bloques)
+  - llamada por: `raid/put_now`
+  - llama: `raid/sk`
+- **`raid/put_t`**: macro: id, v, lx, dd, k. Se ejecuta ya en the_end. Punto a dd bloques de un cristal dke.sof al azar, hacia el centro de la isla (fuera del pilar) y lx de lado; suelo = heightmap
+  - llamada por: `raid/put_now`
+  - llama: `raid/sk`
+- **`raid/put_t2`**: macro: id, v, lx, dd, k. Si ese cristal concreto no existe: cualquier cristal dke.sof al azar
+  - llamada por: `raid/put_now`
+  - llama: `raid/sk`
+- **`raid/q_tick`**: cola de la oleada: cada 10 ticks saca el primer mob de storage dke:raid q y lo hace aparecer (put_now; el rayo y el sonido van en sk -> sp_fx). $rq = mobs que faltan / ejecutor: servidor (raid/run con oleada activa) / forzar: function dke:raid/q_tick
+  - llamada por: `raid/run`
+  - llama: `raid/put_now`
+- **`raid/rules`**: v236: reglas de la raid, cada tick mientras esta en curso
+  - llamada por: `raid/run`
+  - llama: `raid/hs_tick`, `raid/lift`, `raid/nl`, `raid/x3`
+- **`raid/run`**: Cada tick con la raid en curso. $rt > 0: cuenta atras a la siguiente oleada | $rt = -1: oleada activa
+  - llamada por: `raid/tick`
+  - llama: `raid/bs_free`, `raid/bs_sum`, `raid/cleared`, `raid/fence`, `raid/next`, `raid/q_tick`, `raid/rules`, `raid/target`
+- **`raid/sk`**: ademas pone el rayo de particulas y el sonido de aparicion (sp_fx) en el mob nuevo / ejecutor: posicion de aparicion / forzar: function dke:raid/sk {id:"minecraft:zombie",v:"plain"}
+  - llamada por: `raid/put_ft`, `raid/put_now`, `raid/put_p`, `raid/put_t`, `raid/put_t2`
+  - llama: `raid/i/$(v)`, `raid/i/gear`, `raid/sp_fx`
+- **`raid/so_go`**: la chispa de invocacion sale de dentro del cofre de ender (dke.rchest, Java: dpb.island.RaidChest), ya no de la punta del pincho; vuela (marcador dke.rso) hacia donde empezara el rayo de aparicion (24 bloques sobre el mob); destino en data x/y/z. Sin cofre, el rayo cae solo a los 30 ticks (sp_wait) / ejecutor: el mob nuevo, en su posicion / forzar: /function dke:force/wave_skip
+  - llamada por: `raid/sp_fx`
+  - llama: `raid/so_vfx`
+  - ganchos: `dpbhook dget`
+- **`raid/so_hit`**: la particula del pincho llega al inicio del rayo: suelta el rayo que la esperaba (sp_go) y desaparece / ejecutor: marcador dke.rso, en el destino / forzar: automatico (so_mv)
+  - llamada por: `raid/so_mv`
+  - llama: `raid/sp_go`
+- **`raid/so_mv`**: macro x, y, z: la particula del pincho vuela 8 bloques/tick hacia el inicio del rayo con estela; al llegar (o a los 20 ticks) suelta el rayo (so_hit) / ejecutor: marcador dke.rso / forzar: automatico (raid/tick)
+  - llamada por: `raid/tick`
+  - llama: `raid/so_hit`, `raid/so_step`
+- **`raid/so_step`**: un tramo de la particula del pincho: estela blanca/morada en 8 bloques y avanza / ejecutor: marcador dke.rso, mirando al destino / forzar: automatico (so_mv)
+  - llamada por: `raid/so_mv`
+- **`raid/so_vfx`**: macro x, y, z: chispa morada del mod desde el cofre de ender hasta donde nace el rayo (8 bloques por tick, como so_mv) / ejecutor: marcador dke.rso en el cofre / forzar: /function dke:force/wave_skip
+  - llamada por: `raid/so_go`
+  - ganchos: `dpbvfx raid`
+- **`raid/sp_fx`**: aparicion de un mob de la raid: rayo de particulas que cae del cielo (marcador dke.rsb, sp_tick) + sonido en capas (inicio) / ejecutor: el mob nuevo, en su posicion / forzar: execute as @n[tag=dke.raider] at @s run function dke:raid/sp_fx (v170: destello flash donde empieza el rayo)
+  - llamada por: `raid/sk`
+  - llama: `raid/so_go`
+  - ganchos: `dpbvfx zone`
+- **`raid/sp_go`**: suelta el rayo de aparicion (empieza a bajar desde arriba) con destello / ejecutor: marcador dke.rsb / forzar: automatico (so_hit o sp_wait)
+  - llamada por: `raid/so_hit`, `raid/sp_wait`
+  - ganchos: `dpbvfx raid`, `dpbvfx ring`
+- **`raid/sp_hit`**: impacto del rayo de aparicion: destello, anillo de llamas de alma, chispas y la segunda capa del sonido (trueno, ancla, hechizo, amatista) / ejecutor: marcador dke.rsb en el suelo / forzar: execute at @p summon marker run function dke:raid/sp_hit (v170: el mob que cae brilla en blanco 1 s)
+  - llamada por: `raid/sp_tick`
+  - ganchos: `dpbvfx raid`, `dpbvfx sigil`
+- **`raid/sp_tick`**: rayo de aparicion: baja 6 bloques por tick dejando una columna de particulas; a los 4 ticks llega al suelo (sp_hit) / ejecutor: marcador dke.rsb / forzar: automatico (raid/tick)
+  - llamada por: `raid/tick`
+  - llama: `raid/sp_hit`, `raid/sp_wait`
+- **`raid/sp_wait`**: rayo de aparicion esperando a la particula del pincho: cuenta; a los 30 ticks se suelta solo (seguro) / ejecutor: marcador dke.rsb con dke.rsw / forzar: automatico (raid/sp_tick)
+  - llamada por: `raid/sp_tick`
+  - llama: `raid/sp_go`
+- **`raid/start`**: Empieza la raid (v303: automaticamente al abrirse Set of Fools, ya sin aldeano; o /function dke:force/raid): ataques de torre espaciados y 100 ticks hasta la 1a oleada
+  - llamada por: `force/raid`, `force/raid_clear`, `raid/tick`, `si/sof`
+  - llama: `compat/raid_bar_hide`, `raid/cg_on`
+- **`raid/stop`**: Limpieza (reset de p1s, begin, to_s2): sin raid, sin barra, jugadores otra vez en supervivencia y los illagers/mobs restantes desaparecen sin botin
+  - llamada por: `force/monologue`, `p1s/begin`, `p1s/reset`, `p1s/to_s2`, `p2/skip_do`
+  - llama: `compat/raid_bar_hide`, `raid/bs_kill`, `raid/cg_off`
+- **`raid/target`**: v332: reparte los mobs de la raid entre los jugadores (supervivencia/aventura en la isla): mob n -> jugador (n mod nº de jugadores). Con 1 jugador, todos a el. Se "fija" haciendo 0,01 de dano generico (sin empuje) del jugador al mob: el mob lo toma como atacante (HurtByTargetGoal) sin importar distancia (follow_range 128) ni linea de vision.
+  - llamada por: `raid/run`
+  - llama: `raid/tg_mob`, `raid/tg_num`, `raid/tg_pl`
+- **`raid/tg_mob`**
+  - llamada por: `raid/target`
+- **`raid/tg_num`**
+  - llamada por: `raid/target`
+- **`raid/tg_pl`**
+  - llamada por: `raid/target`
+- **`raid/tick`**: v236: RAID DE 7 OLEADAS en la fase 1 "Set of Fools". Se llama cada tick durante la etapa 1 de p1s. $rd: 0 = sin empezar | 1 = en curso | 2 = superada.
+  - llamada por: `p1s/s1`
+  - llama: `raid/bs_tick`, `raid/run`, `raid/so_mv`, `raid/sp_tick`, `raid/start`
+  - ganchos: `dpbhook dset`
+- **`raid/victory`**: Victoria (7 oleadas): los cristales dejan de ser invulnerables y hay que DESTRUIRLOS para que empiece la Chaos Prison (p1s/s1 lo detecta)
+  - llamada por: `force/raid_clear`, `raid/cleared`
+  - llama: `compat/raid_bar_hide`, `p1s/crystal_off`, `raid/cg_off`
+  - ganchos: `dpbhook dset`, `dpbhook island`
+- **`raid/w1`**: oleada 1/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w2`**: oleada 2/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w3`**: oleada 3/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w4`**: oleada 4/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w5`**: oleada 5/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w6`**: oleada 6/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/w7`**: oleada 7/7 (lista del usuario; los ravager llevan un evoker montado)
+  - llamada por: `raid/next`
+  - llama: `raid/put`
+- **`raid/x3`**: la orbe original + 2 copias = x3. Ejecutor: orbe
+  - llamada por: `raid/rules`
+  - llama: `raid/x3s`
+- **`raid/x3s`**
+  - llamada por: `raid/x3`
+
+## dke:rc
+
+- **`rc/eye`**: [parte de EYE DASH del cofre (Set of Fools)] ataque del cofre de ender: EYE DASH ($(f) 0) o FURIOUS EYE DASH ($(f) 1), ya no de Prime: el ojo (dibujado por el mod) sale del cofre y cae rebotando hacia el jugador; luego la rueda VFX carga (orbes de colores la hacen crecer) y sale al doble de velocidad (edh/*) / ejecutor: servidor, en la posicion del cofre (Java: dpb.island.RaidChest) / forzar: execute at @n[type=minecraft:item_display,tag=dke.rchest] run function dke:rc/eye {f:0}
+  - llamada por: Java RaidChest
+  - llama: `edh/clean`, `edh/e_init`, `edh/k`
+  - ganchos: `dpbvfx spin`
+
+## dke:ring
+
+- **`ring/guard`**: macro: Ri, Ro. Mobs de la raid que han estado dentro del anillo (etiqueta dke.rin) y salen de el vuelven hacia el centro
+  - llamada por: `ring/tick`
+  - llama: `ring/push`
+- **`ring/p`**: sin las particulas moradas que subian del suelo (ahora viento, ring/wind) / ejecutor: servidor / forzar: Set of Fools
+  - llamada por: `ring/pts`
+- **`ring/pts`**: ejecutor: marcador del centro (0,64,0) con rotacion aleatoria cada tick; R = radio de las torres (macro). 36 radios a 10 grados, cada uno con un desfase fijo de -1,5 a 1,5 (anillo de 3 bloques de grosor, bordes irregulares)
+  - llamada por: `ring/tick`
+  - llama: `ring/p`
+- **`ring/push`**: ejecutor: mob fuera del anillo. Lo devuelve 2 bloques hacia el centro
+  - llamada por: `ring/guard`
+- **`ring/slice`**: macro: R (radio de las torres), dy (altura relativa a y=64). Fuego morado sobre CUALQUIER superficie del anillo a esa altura (suelo bajo las anillas, repisas y caras de los pilares): aire con bloque solido debajo
+  - llamada por: `ring/tick`
+- **`ring/tick`**: ANILLO DE FUEGO MORADO de Set of Fools ($p1s 1..3): pasa por las torres (radio = distancia de la torre este, dke.sof1), 3 bloques de grosor, permanente mientras dure Set of Fools. Los mobs de la raid que estaban dentro no pueden salir.
+  - llamada por: `compat/phase_tick`
+  - llama: `ring/guard`, `ring/pts`, `ring/slice`
+  - ganchos: `dpbvfx firering`
+
+## dke:rpr
+
+- **`rpr/charge`**: [parte de REAPER (Prime)] carga del rayo en la boca del dragon (ticks 28..39): particulas que convergen y destello final. Ejecutor: dragon. Forzar: /function dke:force/reaper
+  - llamada por: `rpr/tick`
+  - llama: `rpr/charge_p`
+- **`rpr/charge_p`**: [parte de REAPER (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/charge`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`rpr/colors`**: [parte de REAPER (Prime)] colores de REAPER (cambiar aqui [r,g,b]): rc anillo, s0/s1 estela del tajo, hc punta del tajo, bk negro (mango y espiral), cr nucleo del rayo. Ejecutor: cualquiera. Forzar: /function dke:force/reaper
+  - llamada por: `rpr/start`
+- **`rpr/end`**: [parte de REAPER (Prime)] 
+  - llamada por: `rpr/slashes`, `rpr/tick`
+- **`rpr/fire`**: [parte de REAPER (Prime)] ejecutor: marcador de origen (dragon+1) ya orientado al punto bloqueado. Raycast estilo laser de TRUE ENDING, en rojo, SIN dano.
+  - llamada por: `rpr/tick`
+  - llama: `rpr/ray`
+- **`rpr/mark`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/tick`
+  - ganchos: `dpbvfx shape`
+- **`rpr/mark_fx`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/tick`
+  - llama: `rpr/mark_m`
+  - ganchos: `dpbvfx shape`
+- **`rpr/mark_m`**: [parte de REAPER (Prime)] dibuja el fotograma $(k) de la guadana y el $(r) del anillo (reusa dke:ebl/ring_N con los colores de REAPER). Ejecutor: jugador marcado. Forzar: /function dke:force/reaper
+  - llamada por: `rpr/mark_fx`
+  - llama: `ebl/ring_$(r)`, `rpr/scy_$(k)`
+- **`rpr/ray`**: [parte de REAPER (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/fire`, `rpr/ray`
+  - llama: `rpr/ray`, `rpr/ray_fx`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`rpr/ray_fx`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/ray`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`rpr/reap`**: [parte de REAPER (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/slashes`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`rpr/scy_0`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_1`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_2`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_3`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_4`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_5`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_6`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/scy_7`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/mark_m (macro)`
+  - ganchos: `dpbvfx shape`
+- **`rpr/slash`**: [parte de REAPER (Prime)] colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/slashes`
+  - llama: `ebl/sword_l`, `ebl/sword_r`
+  - ganchos: `dpbvfx shape`
+- **`rpr/slashes`**: [parte de REAPER (Prime)] tras el impacto del laser: tajos de la ender blade (solo espada) en rs=8,16,24,32,40; alternan IZQ/DER y NO se pueden esquivar (golpean directo al jugador marcado)
+  - llamada por: `rpr/tick`
+  - llama: `rpr/end`, `rpr/reap`, `rpr/slash`, `rpr/trail`
+- **`rpr/start`**: REAPER | Prime (fase 3) | id 11: marca a un jugador, dispara un laser sin dano; si le da, 5 tajos de ENDER BLADE que ya no se esquivan / ejecutor: dragon / forzar: /dpb attack reaper
+  - llamada por: `force/reaper`, `p2/sched`, `p2/sq_pick`
+  - llama: `rpr/colors`
+- **`rpr/tick`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/sched`
+  - llama: `rpr/charge`, `rpr/end`, `rpr/fire`, `rpr/mark`, `rpr/mark_fx`, `rpr/slashes`, `rpr/warn_go`, `sfx/sb1`
+  - ganchos: `dpbvfx shape`
+- **`rpr/trail`**: [parte de REAPER (Prime)] estela del tajo de guadana en el jugador, un fotograma por tick (0..7), alternando izq/der; el ultimo tajo (rs 40..47) dibuja los dos lados. Ejecutor: jugador objetivo. Forzar: /function dke:force/reaper
+  - llamada por: `rpr/slashes`
+  - llama: `rpr/trail_m`
+- **`rpr/trail_m`**: [parte de REAPER (Prime)] dibuja el fotograma $(f) de la estela (reusa dke:ebl/tr_l_N / tr_r_N con los colores de REAPER). Ejecutor: jugador objetivo (C+1). Forzar: /function dke:force/reaper
+  - llamada por: `rpr/trail`
+  - llama: `ebl/tr_l_$(f)`, `ebl/tr_r_$(f)`
+- **`rpr/warn`**: [parte de REAPER (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `rpr/warn`, `rpr/warn_go`
+  - llama: `rpr/warn`
+  - ganchos: `dpbvfx shape`
+- **`rpr/warn_go`**: [parte de REAPER (Prime)] 
+  - llamada por: `rpr/tick`
+  - llama: `rpr/warn`
+
+## dke:sb
+
+- **`sb/launch`**: ejecutor: bala, en su posicion. Elige un jugador al azar y sale en linea recta hacia sus ojos a 0,8 bloques/tick (Motion calculado con un marcador en 0 0 0)
+  - llamada por: `sb/step`
+- **`sb/ring`**: v116: 12 balas en circulo (radio 2) mirando al jugador; retraso 0,4..44 ticks (dke.sbd). Ejecutor: posicion del racimo (sb/volley)
+  - llamada por: `sb/volley`
+  - llama: `sb/spawn`
+- **`sb/spawn`**: v116: una bala quieta (sin objetivo = sin homing, sin gravedad) que espera $sbd ticks antes de salir recta. Queda con la etiqueta dke.sbn hasta que el que llama la quita.
+  - llamada por: `sb/ring`
+- **`sb/step`**: ejecutor: bala dke.sb. dke.sbd = ticks que faltan para salir (-1 = ya en vuelo), dke.sbl = ticks de vida (15 s maximo)
+  - llamada por: `sb/tick`
+  - llama: `sb/launch`
+- **`sb/tick`**: v116: balas rectas (dke.sb). Ejecutor: global, cada tick desde compat/phase_tick (solo si hay alguna)
+  - llamada por: `compat/phase_tick`
+  - llama: `sb/step`
+- **`sb/volley`**: v116 BALAS DE SHULKER RECTAS. Sustituye al anillo de 12 balas teledirigidas (hacian una "pared" y zigzagueaban).
+  - llamada por: `f1/bullets`
+  - llama: `sb/ring`
+
+## dke:sd
+
+- **`sd/b/0`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 0 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/1`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 1 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/10`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 10 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/11`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 11 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/12`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 12 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/13`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 13 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/14`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 14 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/15`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 15 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/16`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 16 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/17`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 17 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/18`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 18 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/19`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 19 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/2`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 2 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/20`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 20 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/21`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 21 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/22`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 22 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/23`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 23 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/24`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 24 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/25`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 25 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/26`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 26 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/27`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 27 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/28`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 28 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/29`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 29 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/3`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 3 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/30`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 30 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/31`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 31 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/32`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 32 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/33`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 33 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/34`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 34 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/35`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 35 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/36`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 36 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/37`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 37 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/38`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 38 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/39`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 39 (fila 1): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/4`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 4 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/40`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 40 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/41`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 41 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/42`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 42 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/43`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 43 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/44`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 44 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/45`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 45 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/46`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 46 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/47`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 47 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/48`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 48 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/49`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 49 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/5`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 5 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/50`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 50 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/51`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 51 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/52`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 52 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/53`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 53 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/54`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 54 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/55`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 55 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/56`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 56 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/57`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 57 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/58`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 58 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/59`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 59 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/6`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 6 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/60`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 60 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/61`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 61 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/62`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 62 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/63`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 63 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/64`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 64 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/65`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 65 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/66`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 66 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/67`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 67 (fila 3): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/68`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 68 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/69`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 69 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/7`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 7 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/70`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 70 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/71`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 71 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/72`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 72 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/73`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 73 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/74`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 74 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/75`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 75 (fila 4): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/76`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 76 (fila 5): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/77`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 77 (fila 5): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/78`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 78 (fila 5): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/79`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 79 (fila 5): posicion en el marco inclinado del taladro segun el fotograma $fb (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/8`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 8 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/80`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 80 (fila 6): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/b/9`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque 9 (fila 0): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt_m (macro)`
+- **`sd/bt`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] coloca un bloque de la piramide en su fotograma (macro con su id). Ejecutor: bloque dke.sd.b. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/tick`
+  - llama: `sd/bt_m`
+- **`sd/bt_m`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] macro de sd/bt. Ejecutor: bloque dke.sd.b. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/bt`
+  - llama: `sd/b/$(i)`
+- **`sd/build`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] solo la punta brilla. Antes v135: piramide con filas etiquetadas dke.sd.l0..l6; la punta y la fila baja brillan moradas. Antes: crea la piramide invertida x2 (7 filas cada 2 bloques, base 13x13, bloques de 1,5) como silueta de bloques sueltos; cada bloque lleva id dke.sdi y gira por fotogramas (sd/b/<id>), filas alternando sentido. Ejecutor: centro dke.sd.c. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/form_go`
+- **`sd/ch_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] trozo de obsidiana en el suelo: dura 4 s y se encoge. Ejecutor: block_display dke.sd.ch (compat/phase_tick). Forzar: /function dke:force/soul_drill
+  - llamada por: `compat/phase_tick`
+- **`sd/clean`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] borra restos de un SOUL DRILL anterior (suelo vuelve a end stone ya). Ejecutor: cualquiera. Forzar: /function dke:force/soul_drill
+  - llamada por: load, `sd/start`
+  - llama: `sd/rv`
+- **`sd/crack`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - llama: `sd/gw`, `sd/k_end`, `sd/k_len`, `sd/obk`, `sd/spark`
+  - ganchos: `dpbvfx puff`
+- **`sd/drill`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - llama: `fdr/jw_tick`, `sd/crack`, `sd/heat`, `sd/k_reset`, `sd/pulse`, `sd/quake`, `sd/rg_0`, `sd/rg_1`, `sd/rg_2`, `sd/rg_3`, `sd/rg_4`, `sd/rg_5`, `sd/rg_6`, `sd/rg_7`, `sd/rg_8`, `sd/rg_9`, `sd/snd`, `sd/stop`, `sd/throw`
+  - ganchos: `dpbvfx puff`
+- **`sd/fall`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - llama: `sd/fall_step`, `sd/impact`, `sd/sp_0`, `sd/sp_1`, `sd/sp_10`, `sd/sp_11`, `sd/sp_2`, `sd/sp_3`, `sd/sp_4`, `sd/sp_5`, `sd/sp_6`, `sd/sp_7`, `sd/sp_8`, `sd/sp_9`
+  - ganchos: `dpbvfx puff`
+- **`sd/fall_step`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] un paso de caida en diagonal (0,5 a lo largo del eje); si la punta toca bloque, impacto. Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/fall`
+  - llama: `sd/impact`
+- **`sd/fb_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - llama: `sd/rv`
+  - ganchos: `dpbvfx puff`
+- **`sd/fi_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] apaga el fuego temporal del rayo a los 15 ticks. Ejecutor: marcador dke.sd.fi (compat/phase_tick). Forzar: /function dke:force/soul_drill
+  - llamada por: `compat/phase_tick`
+- **`sd/form`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - llama: `sd/orb`, `sd/to_fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/form_go`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/orb_fly`
+  - llama: `sd/build`
+  - ganchos: `dpbvfx puff`
+- **`sd/form_push`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] los bloques llegan desde fuera: tras ponerse en su sitio (sd/bt) se alejan del centro 23..0 bloques segun el tick, asi se juntan poco a poco. Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/tick`
+- **`sd/gw`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/crack`
+  - llama: `sd/gw_hit`, `sd/gw_start`, `vfx/gr_2`, `vfx/gr_3`
+  - ganchos: `dpbvfx puff`
+- **`sd/gw_end`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] quita el gateway: devuelve el bloque del hueco $(i). Ejecutor: marcador dke.sd.gw. Forzar: /function dke:force/soul_drill
+  - llamada por: load, `sd/gw_tick`
+- **`sd/gw_hit`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/gw`
+  - ganchos: `dpbvfx puff`
+- **`sd/gw_place`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] macro de sd/gw_start: guarda el bloque y pone el gateway con su marcador dke.sd.gw. Ejecutor: bloque enterrado. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/gw_start`
+- **`sd/gw_start`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] rayo de gateway propio de SOUL DRILL: guarda el bloque en el hueco $(i) (x 0..47, y 2, z 1) y pone el end_gateway 2 bloques bajo el suelo. Ejecutor: punta de la grieta (en el suelo). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/gw`
+  - llama: `sd/gw_place`
+- **`sd/gw_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] cuenta la vida del rayo; a los 100 ticks devuelve el bloque. Ejecutor: marcador dke.sd.gw (compat/phase_tick). Forzar: /function dke:force/soul_drill
+  - llamada por: `compat/phase_tick`
+  - llama: `sd/gw_end`
+- **`sd/heat`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] el calor ya no anade brillo (solo la punta brilla). Antes v135: la piramide se calienta de la punta hacia arriba: cada 50 ticks de taladro otra fila pasa a obsidiana llorosa y brilla. Ejecutor: global (sd/drill). Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/drill`
+- **`sd/impact`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`, `sd/fall_step`
+  - llama: `sd/k_reset`, `sd/ob`
+  - ganchos: `dpbvfx puff`
+- **`sd/jet`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - ganchos: `dpbvfx puff`
+- **`sd/k_end`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] una grieta termino: en FURIOUS DRILL la cuenta fdr/k_done; si no, sd/k_reset (nueva grieta) / ejecutor: global / forzar: /function dke:force/soul_drill
+  - llamada por: `sd/crack`
+  - llama: `fdr/k_done`, `sd/k_reset`
+- **`sd/k_len`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] la grieta llego a donde estaba el jugador: seguira 15 bloques mas. Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/crack`
+- **`sd/k_reset`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] marca donde esta el jugador (dke.sd.pt) para medir el largo. Antes v133: la grieta vuelve al taladro y fija su direccion hacia el jugador mas cercano (ya no lo persigue). Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `fdr/k_done`, `sd/drill`, `sd/impact`, `sd/k_end`
+- **`sd/ob`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque del suelo: obsidiana o llorosa + marcador dke.sd.fb (vuelve a end stone al acabar). Ejecutor: centro del bloque. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/impact`
+- **`sd/obk`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] bloque de grieta (lanza fuego al aire): obsidiana o llorosa + marcador dke.sd.fb (vuelve a end stone al acabar). Ejecutor: centro del bloque. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/crack`
+- **`sd/orb`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/form`, `sd/orb_fly`
+  - ganchos: `dpbvfx puff`
+- **`sd/orb_fly`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/tick`
+  - llama: `sd/form_go`, `sd/orb`
+  - ganchos: `dpbvfx puff`
+- **`sd/p_break`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/p_tick`
+  - ganchos: `dpbvfx puff`
+- **`sd/p_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/tick`, `sd/tick`
+  - llama: `sd/p_break`
+  - ganchos: `dpbvfx puff`
+- **`sd/pulse`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/q_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - ganchos: `dpbvfx puff`
+- **`sd/quake`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] un trozo de end stone del suelo salta y vuelve a caer (temblor). Ejecutor: marcador dke.sd.g. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/drill`
+- **`sd/rg_0`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_1`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_2`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_3`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_4`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_5`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_6`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_7`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_8`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rg_9`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/drill`
+  - ganchos: `dpbvfx puff`
+- **`sd/rv`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/clean`, `sd/fb_tick`
+  - ganchos: `dpbvfx puff`
+- **`sd/snd`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] sonido de taladro: bloques rompiendose y golpes metalicos al azar. Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/drill`
+- **`sd/sp_0`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_1`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_10`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_11`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_2`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_3`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_4`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_5`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_6`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_7`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_8`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/sp_9`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/fall`
+  - ganchos: `dpbvfx puff`
+- **`sd/spark`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sd/crack`
+  - ganchos: `dpbvfx puff`
+- **`sd/start`**: SOUL DRILL | Prime (fase 3) | id 31: dispara una esfera al suelo y alli se forma un taladro de almas / ejecutor: dragon / forzar: /dpb attack soul_drill
+  - llamada por: `fdr/start`, `force/soul_drill`, `p2/sq_pick`
+  - llama: `sd/clean`
+  - ganchos: `dpbvfx puff`
+- **`sd/stop`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `fdr/jump`, `fdr/k_done`, `sd/drill`, `sd/tick`
+  - llama: `fdr/vol_start`
+  - ganchos: `dpbvfx puff`
+- **`sd/throw`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] lanza un bloque de obsidiana en arco en direccion y fuerza al azar (cae a 5, 8 u 11 bloques). Ejecutor: marcador dke.sd.g. Forzar: /function dke:force/soul_drill
+  - llamada por: `sd/drill`
+- **`sd/tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] $ph 1 = esfera en vuelo, 4 = los bloques llegan de fuera y forman el taladro (24 ticks). Antes v133: tick de SOUL DRILL. $ph: 1 vuela desde la boca | 2 cae en diagonal (75 grados) | 3 taladra 400 ticks (20 s). Giro por fotogramas ($f +1 en vuelo, +3 al taladrar; $fa horario, $fb antihorario). Propulsor morado en la base. Ejecutor: global (p2/tick). Forzar: /function dke:force/soul_drill
+  - llamada por: `p2/tick`
+  - llama: `fdr/jump_tick`, `sd/bt`, `sd/drill`, `sd/fall`, `sd/form`, `sd/form_push`, `sd/jet`, `sd/orb_fly`, `sd/p_tick`, `sd/stop`
+- **`sd/to_fall`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] el taladro formado empieza a caer en diagonal. Ejecutor: global. Forzar: /function dke:force/soul_drill
+  - llamada por: `fdr/jump_tick`, `sd/form`
+- **`sd/x_tick`**: [parte de SOUL DRILL y FURIOUS DRILL (Prime)] colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `compat/phase_tick`
+  - ganchos: `dpbvfx puff`
+
+## dke:sdv
+
+- **`sdv/charge`**: [parte de SUPER DIVE (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `p2/sched`
+  - ganchos: `dpbvfx groundring`
+- **`sdv/end`**: [parte de SUPER DIVE (Prime)] 
+  - llamada por: `sdv/tick`
+- **`sdv/go`**: [parte de SUPER DIVE (Prime)] ejecutor/posicion: suelo del impacto, rotacion hacia el jugador. Igual que vrt/launch_go pero con tag dke.sdv.mv (sin rastro de fuego)
+  - llamada por: `sdv/launch`
+  - llama: `dvx/gw_start`
+- **`sdv/hit`**: [parte de SUPER DIVE (Prime)] Llamado desde true_ending:boss/dive/hit (ejecutor: dragon, posicion del impacto). La onda vertical ya la lanza dive/hit en la fase 3; aqui los 3 beacons.
+  - llamada por: `true_ending:boss/dive/hit`
+- **`sdv/launch`**: [parte de SUPER DIVE (Prime)] beacon NUEVO desde el punto del impacto, orientado (horizontal) hacia el jugador mas cercano. Ejecutor: global.
+  - llamada por: `sdv/tick`
+  - llama: `sdv/go`
+  - ganchos: `dpbvfx auraboost`
+- **`sdv/mv_fx`**: [parte de SUPER DIVE (Prime)] rayo animado sobre cada "beacon" del SUPER DIVE: columna de dust que late y sube, y chispas. Ejecutor: beacon (item_display dke.sdv.mv). Forzar: /function dke:force/triple_dive (o super_dive)
+  - llamada por: `sdv/mv_tick`
+- **`sdv/mv_tick`**: [parte de SUPER DIVE (Prime)] beacon del SUPER DIVE. Ejecutor: el display. 0,45 b/tick, 223 ticks, SIN rastro de fuego; explosion de creeper cargado (vrt/mv_hit) al tocar a un jugador.
+  - llamada por: `p2/sched`
+  - llama: `sdv/mv_fx`, `vrt/mv_hit`
+- **`sdv/start`**: SUPER DIVE | Prime (fase 3) | id -: carga y dive de TRU.E; al impactar, onda vertical y horizontal y 3 beacons hacia el jugador (tambien lo lanza DragonBrain) / ejecutor: dragon / forzar: /dpb attack super_dive
+  - llamada por: Java DragonBrain, `force/super_dive`, `p2/dsd_roar`
+  - llama: `dvx/colors`
+- **`sdv/tick`**: [parte de SUPER DIVE (Prime)] cada tick mientras $sd>=1 (desde p2/sched): beacons en sd=2, 22 y 42 (1 s entre ellos)
+  - llamada por: `p2/sched`
+  - llama: `sdv/end`, `sdv/launch`
+
+## dke:sfx
+
+- **`sfx/sb1`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `rpr/tick`
+- **`sfx/sb2`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `f1/sculk_up`, `f1/sonic_start`, `f1/t16_fire`
+- **`sfx/sb3`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `vrt/ra_60`
+- **`sfx/sb4`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `vrt/fire`
+- **`sfx/sb5`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `vrt/fire`
+- **`sfx/sb9`**: SONIC BOOM sin solapar: si ya sono uno en los ultimos 3 ticks (en cualquier ataque, torres o dragon) no suena otro
+  - llamada por: `bed/boom`, `true_ending:boss/dive/hit`
+
+## dke:si
+
+- **`si/abort`**: aparecio un dragon por otro lado: se cancela la animacion / ejecutor: servidor (si/run) / forzar: function dke:si/abort
+  - llamada por: `force/summon_pearls`, `si/run`
+  - llama: `si/kill`
+  - ganchos: `dpbvfx cinestop`
+- **`si/after`**: tras la explosion caen chispas moradas y amarillas (t 342-440) / ejecutor: servidor (si/run) / forzar: automatico
+  - llamada por: `si/run`
+- **`si/boom`**: Ultimate v188 (huevo = block_display): el dragon y el ojo explotan en el cielo; queda el marcador dke.si.x para las chispas que caen / ejecutor: servidor (si/run, t 341) / forzar: automatico
+  - llamada por: `si/run`
+  - llama: `si/boom_fx`
+  - ganchos: `dpbvfx figure`
+- **`si/boom_fx`**: efectos de la explosion del cielo / ejecutor: punto de la explosion / forzar: execute positioned ~ ~10 ~ run function dke:si/boom_fx
+  - llamada por: `si/boom`
+- **`si/cr_chk`**: DPB mod 1.0.2g: isla tras matar al dragon: sin perlas; si hay un cristal del End en cada uno de los 4 sitios de las perlas (bordes N, E, S, O del portal, a 7 bloques) empieza la invocacion completa igual que con las perlas / ejecutor: servidor (si/pl_chk, cada s) / forzar: poner los 4 cristales o function dke:si/cr_go
+  - llamada por: `si/pl_chk`
+  - llama: `si/cr_go`, `si/pl_off`
+- **`si/cr_fx`**: explosion de aparicion de cada cristal, solo particulas (v182: el sonido es uno solo, en si/finish) / ejecutor: cristal / forzar: execute as @n[type=end_crystal] at @s run function dke:si/cr_fx
+  - llamada por: `si/finish`
+- **`si/cr_go`**: DPB mod 1.0.2g: los 4 cristales del End se rompen en luz (sin explosion) y empieza la invocacion / ejecutor: servidor (si/cr_chk) / forzar: function dke:si/cr_go
+  - llamada por: `si/cr_chk`
+  - llama: `si/cr_pop`, `si/start`
+- **`si/cr_pop`**: DPB mod 1.0.2g: un cristal de la reinvocacion desaparece con destello y el sonido del ojo de ender / ejecutor: cristal del End / forzar: function dke:si/cr_go
+  - llamada por: `si/cr_go`
+- **`si/dragons`**: 2 dragones blancos de luz, uno a cada lado del pincho central, brotan del suelo, se forman por etapas (dibujo capturas/dragones.png) y vuelan en arco al punto donde sale el huevo (70 ticks = 3,5 s, los dibuja el mod: IntroFx) / ejecutor: servidor (si/run, t-28) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+  - ganchos: `dpbvfx figure`
+- **`si/e_mv`**: macro d: el ojo sube d bloques y la interaccion lo sigue / ejecutor: ojo dke.si.e / forzar: automatico
+  - llamada por: `si/run`, `si/up_mv`
+- **`si/eye_on`**: segundo 2,10: aparece el huevo de dragon como bloque (block_display dke.si.e, centrado con translation, glow morado) y su interaccion dke.si.ei (cuerpo a cuerpo) 4 bloques sobre el pincho / ejecutor: servidor (si/run) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+  - ganchos: `dpbvfx cinefollow`, `dpbvfx eye`, `dpbvfx figure`
+- **`si/finish`**: el inicio del dragon va en Java (/dpbhook dragonstart -> DragonTick.start) / ejecutor: el de siempre / forzar: /dpb summon
+  - llamada por: `si/run`, `si/skip`
+  - llama: `si/cr_fx`, `si/kill`, `si/mk_pos`
+  - ganchos: `dpbhook dragonstart`, `dpbhook summon`
+- **`si/kill`**: borra todo lo de la invocacion (perlas, marcadores, ojo, interaccion) / ejecutor: cualquiera / forzar: function dke:si/kill
+  - llamada por: `si/abort`, `si/finish`, `si/start`
+- **`si/mk_pos`**: guarda la posicion de cada pilar con cristal (marcador dke.crystal) antes de que si/finish quite los cristales extra; asi Chaos Prison/Prime regeneran y activan los 10 (seq_regen, f1/init) / ejecutor: cristal / forzar: execute as @e[type=end_crystal,nbt={ShowBottom:1b}] at @s run function dke:si/mk_pos
+  - llamada por: `si/finish`
+- **`si/p2`**: el aleteo y el viento de la subida pasan a si/snd (t327-338) / ejecutor: servidor (si/run, t327) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+- **`si/pl_chk`**: cada segundo: pone las 4 perlas si se puede invocar al dragon (sin dragon, sin Set of Fools, isla hecha, alguien cerca) y las quita si no / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_pearls
+  - llamada por: `si/tick`
+  - llama: `si/cr_chk`, `si/pl_off`, `si/pl_spawn`
+  - ganchos: `dpbhook nofight`
+- **`si/pl_off`**: quita las perlas (hay dragon o pelea) / ejecutor: servidor (si/pl_chk) / forzar: function dke:si/pl_off
+  - llamada por: `si/cr_chk`, `si/pl_chk`
+- **`si/pl_one`**: macro r: una perla plana (item_display fixed = 1 pixel de grosor) que gira y flota / ejecutor: servidor en su sitio (si/pl_spawn) / forzar: function dke:force/summon_pearls
+  - llamada por: `si/pl_spawn`
+- **`si/pl_spawn`**: 4 perlas de ender en el borde del portal (N, E, S, O a 7 bloques del centro, donde iban los cristales de invocacion) / ejecutor: servidor (si/pl_chk) / forzar: function dke:force/summon_pearls
+  - llamada por: `force/summon_pearls`, `si/pl_chk`
+  - llama: `si/pl_one`
+- **`si/pl_take`**: la perla desaparece con el sonido del ojo de ender que se rompe; con las 4 empieza la animacion / ejecutor: perla dke.si.pl / forzar: automatico
+  - llamada por: `si/pl_tick`
+  - llama: `si/start`
+- **`si/pl_tick`**: cada perla: gira, sube y baja, brilla; si un jugador esta a 2 bloques desaparece / ejecutor: perla dke.si.pl / forzar: automatico
+  - llamada por: `si/tick`
+  - llama: `si/pl_take`
+- **`si/run`**: -28 a 41 dos dragones de luz; 0 musica parte 1; 42 huevo con luz debajo; 178 caen 2 esferas, 214 lo orbitan; 230 alas de plumas; 276 climax (pico de la musica); 341 explosion y techo de cristal, que se rompe en 356; sonidos por capas en si/snd / ejecutor: servidor (si/tick) / forzar: function dke:force/summon_intro
+  - llamada por: `si/tick`
+  - llama: `si/abort`, `si/after`, `si/boom`, `si/dragons`, `si/e_mv`, `si/eye_on`, `si/finish`, `si/p2`, `si/snd`, `si/sw`, `si/up_mv`, `si/wing_fx`, `si/wings`
+- **`si/skip`**: se salta la invocacion (dos clics, CineSkip, o golpe al ojo, si/hit_chk): sin particulas vanilla; quita los proyectiles del ojo, para la musica de la invocacion, acaba como al final (si/finish: dragon, cristales, Set of Fools) y devuelve la camara; el cliente apaga los VFX de la invocacion al recibir el salto. Ejecutor: servidor. Forzar: function dke:si/skip
+  - llamada por: Java CineSkip, SkipTo
+  - llama: `si/finish`
+  - ganchos: `dpbvfx cinestop`
+- **`si/snd`**: sonidos vanilla de la invocacion, en capas y al compas de cada fase; salen del centro o del huevo, y el volumen (alcance) marca la mezcla con la musica / ejecutor: servidor (si/run, t -28 a 372) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+- **`si/sof`**: la pelea viene de la invocacion nueva: Set of Fools empieza sin el ojo del inicio (la raid arranca sola con $p1w 0); v181: la raid empieza ya (oleada 1 en el siguiente tick de la raid) sin titulos; v182: sin welcome (antes sonaba 1 tick y se cortaba junto al tema 1-3): v184: el dragon aparece durante el fade out de la parte 2 y la oleada 1 + tema 1-3 (raid/next -> music/rm_set) empiezan 24 ticks despues, al acabar la parte 2, separados del tick del dragon; el ojo de los descansos sigue / ejecutor: dragon (p1s/begin) / forzar: automatico
+  - llamada por: `p1s/begin`
+  - llama: `raid/start`
+- **`si/start`**: empieza la animacion de invocacion: la cuenta $t arranca en -28 con los dragones de luz (si/dragons) y el intro theme parte 1 entra en t0 (si/run), asi todo lo demas sigue en sus golpes / ejecutor: servidor / forzar: function dke:force/summon_intro
+  - llamada por: `force/summon_intro`, `si/cr_go`, `si/pl_take`
+  - llama: `si/kill`
+  - ganchos: `dpbhook nofight`
+- **`si/sw`**: onda expansiva en el aire tras la explosion (t 341-372) / DPB mod 1.0.2b: la dibuja el mod (/dpbvfx shockwave): 22 anillos concentricos colores del End hasta 680 bloques (los de dentro mas debiles) con 3 ecos, fogonazo de luz en pantalla (1.0.2e) y temblor de camara / ejecutor: servidor (si/run) / forzar: automatico
+  - llamada por: `si/run`
+  - ganchos: `dpbvfx shake`, `dpbvfx shockwave`
+- **`si/tick`**: INVOCACION NUEVA (sustituye la del mod BEI): perlas de ender en el borde del portal y animacion sincronizada con el intro theme / ejecutor: servidor (gate/tick) / forzar: function dke:force/summon_intro (animacion) | dke:force/summon_pearls (perlas)
+  - llamada por: `gate/tick`
+  - llama: `si/pl_chk`, `si/pl_tick`, `si/run`
+- **`si/up_mv`**: Ultimate v188 (huevo = block_display): subida rapida del ojo y el dragon (t 327-340, cada vez mas rapido) / ejecutor: servidor (si/run) / forzar: automatico
+  - llamada por: `si/run`
+  - llama: `si/e_mv`
+- **`si/wing_fx`**: DPB mod 1.0.9 (antes v188, t268): climax de las alas en el pico de la musica: onda, destello y motas magenta, cian y amarillas; el sonido va en si/snd / ejecutor: servidor (si/run, t276) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+- **`si/wings`**: DPB mod 1.0.11 (redibujadas pluma a pluma): alas de plumas blancas dibujadas por fotogramas (dibujo capturas/alas.png): nacen de las esferas, climax en t276 con venas magenta, bordes cian y amarillo y haces de luz, y gran aletazo al subir (t327) / ejecutor: servidor (si/run, t230) / forzar: function dke:force/summon_intro
+  - llamada por: `si/run`
+  - ganchos: `dpbvfx figure`
+
+## dke:sk
+
+- **`sk/beam_fx`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/ray`
+  - ganchos: `dpbvfx puff`
+- **`sk/charge`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/tick`
+  - llama: `vfx/conv`
+  - ganchos: `dpbvfx shape`
+- **`sk/end`**: [parte de SHOCKTRAIN (Prime)] 
+  - llamada por: `p2/sq_reset`, `sk/tick`
+- **`sk/fire`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/tick`
+  - llama: `sk/mark`, `sk/ray`
+  - ganchos: `dpbvfx puff`
+- **`sk/follow`**: [parte de SHOCKTRAIN (Prime)] la marca sigue al jugador objetivo durante el 1.er segundo (si ya no esta, pasa a otro al azar)
+  - llamada por: `sk/tick`
+- **`sk/hit`**: [parte de SHOCKTRAIN (Prime)] 
+  - llamada por: `sk/ray`
+- **`sk/mark`**: [parte de SHOCKTRAIN (Prime)] marca la posicion actual (pecho) del jugador objetivo (dke.sk.t). Si ya no esta, elige otro. Global.
+  - llamada por: `sk/fire`, `sk/start`
+- **`sk/pl`**: [parte de SHOCKTRAIN (Prime)] marca del disparo anterior (origen po -> marca pm, +$pext bloques): bordes blancos, hasta que se dispare el siguiente
+  - llamada por: `sk/tick`
+  - llama: `sk/ray`
+- **`sk/ray`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/fire`, `sk/pl`, `sk/ray`, `sk/tele`
+  - llama: `sk/beam_fx`, `sk/hit`, `sk/ray`, `sk/ray_fx`
+  - ganchos: `dpbvfx puff`
+- **`sk/ray_fx`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/ray`
+  - ganchos: `dpbvfx puff`
+- **`sk/ring`**: [parte de SHOCKTRAIN (Prime)] colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `sk/tele`
+  - ganchos: `dpbvfx shape`
+- **`sk/start`**: SHOCKTRAIN | Prime (fase 3) | id 23: marca a un jugador y 1 s despues una franja de laser de 2 bloques que pasa 10 bloques del punto y se ramifica / ejecutor: dragon / forzar: /dpb attack shocktrain
+  - llamada por: `force/shocktrain`, `hc/next`, `p2/sq_pick`
+  - llama: `sk/mark`
+- **`sk/tele`**: [parte de SHOCKTRAIN (Prime)] aviso: misma franja que el disparo pero solo bordes blancos (modo 0)
+  - llamada por: `sk/tick`
+  - llama: `sk/ray`, `sk/ring`
+- **`sk/tick`**: [parte de SHOCKTRAIN (Prime)] v296: ronda 1: marca 1 s (hasta $skm=20) + espera 1 s, disparo en $skf=40. Rondas 2-5: marca 0,1 s ($skm=2) tras el disparo anterior + espera 1 s, disparo en $skf=22.
+  - llamada por: `p2/sched`
+  - llama: `sk/charge`, `sk/end`, `sk/fire`, `sk/follow`, `sk/pl`, `sk/tele`
+
+## dke:spawns
+
+- **`spawns/desert_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+- **`spawns/elder_servants`**: 3 vex del HECHIZO (ataque 33 de la Chaos Prison; sin particulas vanilla) / ejecutor: posicion del jugador / forzar: /dpb attack cp/a33
+  - llamada por: Java PrisonAttacks
+- **`spawns/moss_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+- **`spawns/nether_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+- **`spawns/skeletal_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+- **`spawns/tyrant_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+- **`spawns/zombie_servant`**: sirviente del ataque 29 de la Chaos Prison (sin particulas vanilla: el VFX lo pone PrisonAttacks) / ejecutor: posicion en el suelo / forzar: /dpb attack cp/a29
+  - llamada por: Java PrisonAttacks
+
+## dke:stw
+
+- **`stw/end`**: [parte de SNIPER TOWER (Prime)] 
+  - llamada por: `p2/sq_reset`, `stw/tick`
+- **`stw/spawn`**: [parte de SNIPER TOWER (Prime)] colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `stw/start`
+  - ganchos: `dpbvfx puff`, `dpbvfx shape`
+- **`stw/start`**: SNIPER TOWER | Prime (fase 3) | id 21: una torre genera un blaze (fuego) o breeze (hielo) que dispara 10 veces y muere / ejecutor: dragon / forzar: /dpb attack sniper_tower
+  - llamada por: `force/sniper_tower`, `p2/sq_pick`
+  - llama: `cr/idnew`, `stw/spawn`
+- **`stw/tick`**: [parte de SNIPER TOWER (Prime)] SNIPER TOWER en curso ($sta >= 1), llamado cada tick desde p2/sched. Termina cuando el blaze/breeze ya no existe (10 disparos hechos o destruido por el jugador) o a los 60 s
+  - llamada por: `p2/sched`
+  - llama: `stw/end`
+
+## dke:tag_entities
+
+- **`tag_entities/tag_ticking`**: marca entidades de la guarida como del DKE (ya solo endermen; dragon y cristales los marca Java) / ejecutor: entidad / forzar: corre solo
+  - llamada por: tag_entities
+
+## dke:test
+
+- **`test/off`**: quita el MODO TEST: vuelven los ataques automaticos. Ejecutor: cualquiera. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+  - llamada por: Java DpbCommand, prueba a mano
+- **`test/on`**: MODO TEST en las 3 fases (Set of Fools, Chaos Prison y Prime). Antes v117: MODO TEST: el dragon y las torres no empiezan ataques solos (ni dodge, ni DEATHSTRIKE/FURIOUS automaticos, ni bolas de TRU.E); los /function dke:force/* siguen funcionando. Ejecutor: cualquiera. Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+  - llamada por: Java DpbCommand, prueba a mano
+- **`test/tick`**: ademas pone $p2off = 1 (tambien fuera de Prime). Antes v117: con MODO TEST: el dragon que no esta atacando no lanza las bolas de TRU.E (bosstime 0..218 pasa a 219, reposo). Ejecutor: global (desde compat/phase_tick). Activar: /function dke:test/on (o test/toggle), quitar: /function dke:test/off
+  - llamada por: `compat/phase_tick`, prueba a mano
+
+## dke:tick_1s_entities
+
+- **`tick_1s_entities/enderman_behavior`**
+  - llamada por: tick_1s_entities
+
+## dke:tick_1s_player
+
+- **`tick_1s_player/forced_land_countdown`**
+  - llamada por: tick_1s_player
+  - llama: `tick_1s_player/forced_land_countdown/forced_land_expire`
+- **`tick_1s_player/forced_land_countdown/forced_land_expire`**
+  - llamada por: `tick_1s_player/forced_land_countdown`
+
+## dke:tick_entities
+
+- **`tick_entities/clean_island`**
+  - llamada por: tick_entities
+  - llama: `tick_entities/clean_island/clean_sector`
+- **`tick_entities/clean_island/clean_sector`**
+  - llamada por: `tick_entities/clean_island`
+- **`tick_entities/hazards`**
+  - llamada por: tick_entities
+  - llama: `tick_entities/hazards/thunder`
+- **`tick_entities/hazards/arm`**: Brazo (marker en el centro): mueve SU rayo en orbita circular. Angulo guardado en centesimas de grado (dke.hzang); velocidad/sentido desde f1/hz_speed ($hi1..3).
+  - llamada por: tick_entities
+  - llama: `tick_entities/hazards/arm_grow`
+- **`tick_entities/hazards/arm_grow`**: el rayo nace en el centro y se abre hasta su orbita en ~3 s (radio dke.hzr en decimas: r1 +2/tick hasta 130, r2 +5 hasta 300, r3 +8 hasta 490, DPB mod 1.0.35: r4 +11 hasta 690), girando ya a la velocidad de su fila; al llegar quita dke.hzg y sigue el arm normal / ejecutor: brazo dke.hz_arm (en el centro) / forzar: function dke:dragons/thunder_dragon/reset_hazards en Chaos Prison
+  - llamada por: `tick_entities/hazards/arm`
+  - llama: `tick_entities/hazards/arm_tp`
+- **`tick_entities/hazards/arm_tp`**: macro r: pone el rayo dke.hzcur a r bloques del centro en la direccion del brazo / ejecutor: brazo dke.hz_arm / forzar: automatico (arm_grow)
+  - llamada por: `tick_entities/hazards/arm_grow`
+- **`tick_entities/hazards/thunder`**: rastro de FUEGO (flame + un poco de soul_fire_flame) en vez de las particulas witch; sin dano mientras el rayo se abre desde el centro (dke.hzg) / ejecutor: rayo dke.hazard.thunder / forzar: automatico en Chaos Prison
+  - llamada por: `tick_entities/hazards`
+  - llama: `tick_entities/hazards/thunder/lightning_damage`
+  - ganchos: `dpbvfx firetrail`, `dpbvfx lines`
+- **`tick_entities/hazards/thunder/lightning_damage`**: sin la nube de particulas (wax_off) al golpear / ejecutor: entidad tocada por el rayo / forzar: tocar un rayo en Chaos Prison
+  - llamada por: `compat/beacon_aura`, `tick_entities/hazards/thunder`
+  - llama: `f1/hz_hit`
+- **`tick_entities/landmine`**
+  - llamada por: tick_entities
+  - llama: `tick_entities/landmine/bury`, `tick_entities/landmine/explode`
+- **`tick_entities/landmine/bury`**
+  - llamada por: `tick_entities/landmine`
+- **`tick_entities/landmine/explode`**
+  - llamada por: `tick_entities/landmine`
+- **`tick_entities/projectile_behavior`**: solo queda el ojo del lanzador de las torres (crystals/launcher/fire) / ejecutor: proyectil dke.projectile / forzar: torre lanzadora
+  - llamada por: tick_entities
+  - llama: `tick_entities/projectile_behavior/eye_projectile`
+- **`tick_entities/projectile_behavior/eye_projectile`**: sin particulas vanilla (las chispas y la estela las pone TowerFx) / ejecutor: ojo / forzar: /dpb attack cp/t3
+  - llamada por: `tick_entities/projectile_behavior`
+  - llama: `tick_entities/projectile_behavior/eye_projectile/eye_projectile_hit`, `tick_entities/projectile_behavior/eye_projectile/eye_projectile_realign`
+- **`tick_entities/projectile_behavior/eye_projectile/eye_projectile_hit`**: los ojos de GRAVITY-SHOCK (dke.gs.eye) explotan con color. Ejecutor: ojo. Forzar: /function dke:force/gravity_shock
+  - llamada por: `tick_entities/projectile_behavior/eye_projectile`, `vrt/eye_tick`
+  - llama: `gsh/eye_burst`
+  - ganchos: `dpbvfx burst`
+- **`tick_entities/projectile_behavior/eye_projectile/eye_projectile_realign`**
+  - llamada por: `tick_entities/projectile_behavior/eye_projectile`
+
+## dke:tri
+
+- **`tri/cov_one`**: ejecutor: cristal, en su posicion. Marcador dke.trc + caja de obsidiana (solo sobre aire: respeta jaulas de barras y bloques existentes)
+  - llamada por: `tri/cover_on`
+- **`tri/cov_rm`**: ejecutor: marcador de cobertura. Solo se retira si no es el anillo del ataque de torres de la fase 1 (dke.f1tw), que lo retira por su cuenta
+  - llamada por: `tri/cover_off`
+  - llama: `tri/cov_rm_do`
+- **`tri/cov_rm_do`**
+  - llamada por: `tri/cov_rm`
+- **`tri/cover_off`**
+  - llamada por: `tri/cover_tick`
+  - llama: `tri/cov_rm`
+- **`tri/cover_on`**
+  - llamada por: `tri/cover_tick`
+  - llama: `tri/cov_one`
+- **`tri/cover_tick`**: v33: mientras dura TRILINEAR BOUNCING (#run ender_tri) los cristales del end se cubren con obsidiana (caja hueca 5x5: paredes de 4 de alto y techo); al terminar se retira. Se llama cada tick desde compat/phase_tick
+  - llamada por: `compat/phase_tick`
+  - llama: `tri/cover_off`, `tri/cover_on`
+
+## dke:trn
+
+- **`trn/end`**: [parte de BLACK HOLE (Prime)] 
+  - llamada por: `trn/step`
+  - llama: `tornado:stop`
+- **`trn/flight`**: [parte de BLACK HOLE (Prime)] v276: wind charge del dragon en vuelo ($twc=1). Se sigue su posicion con un marcador; cuando desaparece (impacto en suelo/bloque/jugador) o pasan 6 s, nace el tornado en el ultimo punto conocido
+  - llamada por: `trn/step`
+  - llama: `tornado:start`
+- **`trn/start`**: BLACK HOLE (TORNADO) | Prime (fase 3) | id 12: dispara una carga de viento; donde cae nace un agujero negro (aviso 2 s + 15 s activo) que atrae (Java BlackHole) / ejecutor: dragon / forzar: /dpb attack blackhole
+  - llamada por: `force/blackhole`, `p2/sched`, `p2/sq_pick`
+- **`trn/step`**: [parte de BLACK HOLE (Prime)] 
+  - llamada por: `p2/sched`
+  - llama: `trn/end`, `trn/flight`
+
+## dke:tt
+
+- **`tt/cable`**: [parte de TOWERTRIDENT (Prime)] ejecutor: marcador del cable, en el extremo del tridente, ya orientado a la torre. dke.ttf = ticks de vida (140).
+  - llamada por: `tt/tick`
+  - llama: `tt/cable_off`, `tt/elec_k`, `tt/ray`
+- **`tt/cable_off`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/cable`
+- **`tt/chg`**: [parte de TOWERTRIDENT (Prime)] particulas de la carga en la cima de la torre. Ejecutor: cima de la torre. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/pre_fx`
+  - llama: `vfx/ar_2`, `vfx/conv`
+- **`tt/colors`**: [parte de TOWERTRIDENT (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `tt/start`
+- **`tt/elec_k`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/cable`
+- **`tt/end`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/tick`
+- **`tt/fly`**: [parte de TOWERTRIDENT (Prime)] tridente volando (2 b/tick en 8 sub-pasos de 0,25, como OMNI-TRIDENT). Ejecutor: el tridente.
+  - llamada por: `tt/tick`
+  - llama: `tt/fly_fx`, `tt/fly_step`, `tt/stick`
+- **`tt/fly_fx`**: [parte de TOWERTRIDENT (Prime)] estela del tridente en vuelo: dust $(c)/$(h) y chispa. Ejecutor: tridente. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/fly`
+- **`tt/fly_step`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/fly`, `tt/fly_step`
+  - llama: `tt/fly_step`, `tt/hurt`, `tt/stick`
+- **`tt/hurt`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/fly_step`
+- **`tt/pre`**: [parte de TOWERTRIDENT (Prime)] elige la torre del proximo disparo 12 ticks antes para cargarla (tt/pre_fx). Ejecutor: global. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/tick`
+- **`tt/pre_fx`**: [parte de TOWERTRIDENT (Prime)] carga electrica en la torre elegida antes del disparo: converge, chispas y anillo. Ejecutor: global. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/tick`
+  - llama: `tt/chg`
+- **`tt/pulse`**: [parte de TOWERTRIDENT (Prime)] un pulso del cable: dust grande $(h) con halo $(c). Ejecutor: punto del cable. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/ray`
+- **`tt/ray`**: [parte de TOWERTRIDENT (Prime)] colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `tt/cable`, `tt/ray`
+  - llama: `tt/pulse`, `tt/ray`, `tt/zap`
+  - ganchos: `dpbvfx boltline`
+- **`tt/shot`**: [parte de TOWERTRIDENT (Prime)] elige torre al azar (los 10 pilares de la isla) y un jugador al azar; la torre dispara. Ejecutor: global.
+  - llamada por: `tt/tick`
+  - llama: `tt/spawn`
+- **`tt/spawn`**: [parte de TOWERTRIDENT (Prime)] ejecutor: global, posicionado sobre la cima del pilar. Marcador-fuente (extremo del cable en la torre) y el tridente, que sale ya apuntando al jugador elegido.
+  - llamada por: `tt/shot`
+- **`tt/start`**: TOWERTRIDENT | Prime (fase 3) | id 13: 3 torres disparan tridentes; de cada tridente clavado sale un cable a su torre que quema 7 s / ejecutor: dragon (solo marca) / forzar: /dpb attack towertrident
+  - llamada por: `force/towertrident`, `p2/sched`, `p2/sq_pick`
+  - llama: `tt/colors`
+- **`tt/stick`**: [parte de TOWERTRIDENT (Prime)] el tridente se clava y crea su cable (7 s = 140 ticks) hacia la torre que lo disparo (mismo id en dke.tt)
+  - llamada por: `tt/fly`, `tt/fly_step`
+  - llama: `tt/stick_fx`
+- **`tt/stick_fx`**: [parte de TOWERTRIDENT (Prime)] el tridente se clava: chispas, estallido y 6 grietas electricas. Ejecutor: tridente. Forzar: /function dke:force/towertrident
+  - llamada por: `tt/stick`
+  - llama: `vfx/burst`
+- **`tt/tick`**: [parte de TOWERTRIDENT (Prime)] cada tick mientras $ta>=1 (desde p2/sched). Disparos en ta=20, 40 y 60 (1 s entre ellos).
+  - llamada por: `p2/sched`
+  - llama: `tt/cable`, `tt/end`, `tt/fly`, `tt/pre`, `tt/pre_fx`, `tt/shot`
+- **`tt/zap`**: [parte de TOWERTRIDENT (Prime)] 
+  - llamada por: `tt/ray`
+
+## dke:ui
+
+- **`ui/col_hit`**: [parte de UGLY IMPACT (Prime)] hitbox de la X 50% mas grande (puntos x1,5, radio 1,8). Ejecutor: marcador central con rotacion del eje. Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/tick`
+  - llama: `ui/hit`
+- **`ui/col_pair`**: [parte de UGLY IMPACT (Prime)] X 50% mas grande (espadas 6,75, cruce a 3,9 de alto). Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/collide`
+- **`ui/collide`**: [parte de UGLY IMPACT (Prime)] t=50: las espadas pasan de la espera al cruce. Sin dano de explosion: solo efectos; el dano (30) lo hace la hitbox de las hojas (col_hit) y el area aplica nauseas+debilidad
+  - llamada por: `ui/tick`
+  - llama: `ui/col_pair`, `ui/impact`
+- **`ui/end`**: [parte de UGLY IMPACT (Prime)] apaga el aviso de lineas (uiring, vida 0) antes de quitar el marcador. Ejecutor: global. Forzar: /dpb attack ugly_impact y /dpb attack cp/stop
+  - llamada por: `ui/rep`, `ui/stop`, `ui/tick`
+  - ganchos: `dpbvfx lines`
+- **`ui/hit`**: [parte de UGLY IMPACT (Prime)] golpe con un zap de lineas en vez de chispas. Ejecutor: jugador tocado. Forzar: /dpb attack ugly_impact
+  - llamada por: `ui/col_hit`, `ui/sw_tick`
+  - ganchos: `dpbvfx lines`
+- **`ui/impact`**: [parte de UGLY IMPACT (Prime)] t=50: efectos del choque (sin dano de explosion). Sonido propio dke:ui.impact
+  - llamada por: `ui/collide`
+  - llama: `ui/impact_at`
+- **`ui/impact_at`**: [parte de UGLY IMPACT (Prime)] sin particulas amarillas ni rojas (ahora rosa), centro a 3,9 de alto. Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/impact`
+  - llama: `ui/minis`, `ui/xfx`
+  - ganchos: `dpbvfx lines`
+- **`ui/mini`**: [parte de UGLY IMPACT (Prime)] una espada diminuta mirando hacia donde sale disparada (dke.ui = ticks de vida). Ejecutor: centro del cruce con la rotacion de salida (ui/minis). Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/minis`
+- **`ui/mini_tick`**: [parte de UGLY IMPACT (Prime)] sin particulas (solo la espada). Ejecutor: espada diminuta. Forzar: /dpb attack ugly_impact
+  - llamada por: `p2/tick`
+- **`ui/minis`**: [parte de UGLY IMPACT (Prime)] metralla desde 3,9 de alto. Antes v126: metralla: 16 espadas diminutas salen disparadas del cruce como una explosion (SIN dano, solo efecto). Ejecutor: marcador dke.ui.c (rotado como el eje). Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/impact_at`
+  - llama: `ui/mini`
+- **`ui/rep`**: [parte de UGLY IMPACT (Prime)] una repeticion: elige jugador al azar, crea el centro en el suelo bajo el y dos espadas a 7,2 bloques a cada lado
+  - llamada por: `ui/start`, `ui/tick`
+  - llama: `ui/end`, `ui/wait`
+- **`ui/start`**: UGLY IMPACT | Prime (fase 3) | id 27: 3 veces: area de radio 10 en un jugador y 2 s despues 2 espadas se cruzan en X con onda (Java UglyBlades) / ejecutor: dragon / forzar: /dpb attack ugly_impact
+  - llamada por: `force/ugly_impact`, `hc/next`, `p2/sq_pick`
+  - llama: `ui/rep`
+- **`ui/stop`**: [parte de UGLY IMPACT (Prime)] para UGLY IMPACT (sq_reset / force/stop)
+  - llamada por: `p2/sq_reset`
+  - llama: `ui/end`
+- **`ui/sw_pop`**: [parte de UGLY IMPACT (Prime)] aparicion de la espada con impacto electrico de lineas (zap) en vez de particulas. Ejecutor: posicion de la espada (ui/wait). Forzar: /dpb attack ugly_impact
+  - llamada por: `ui/wait`
+  - ganchos: `dpbvfx lines`
+- **`ui/sw_tick`**: [parte de UGLY IMPACT (Prime)] el movimiento lo hace Java (UglyBlades, curva) y la estela /dpbvfx trail: aqui solo giro, sonido y dano / ejecutor: cada espada dke.ui.sw (ui/tick) / forzar: /dpb attack ugly_impact
+  - llamada por: `ui/tick`
+  - llama: `ui/hit`
+- **`ui/tick`**: [parte de UGLY IMPACT (Prime)] espadas que llegan girando desde lejos (ui/sw_tick), aviso de runas con parpadeo blanco en t=40..50, sonido de carga en t=40. Ejecutor: global (p2/tick). Forzar: /function dke:force/ugly_impact
+  - llamada por: `p2/tick`
+  - llama: `ui/col_hit`, `ui/collide`, `ui/end`, `ui/rep`, `ui/sw_tick`
+  - ganchos: `dpbvfx lines`
+- **`ui/wait`**: [parte de UGLY IMPACT (Prime)] espadas 50% mas grandes (6,75). Antes v126: UGLY IMPACT: las 2 espadas aparecen LEJOS (a 20 bloques a cada lado del eje, 7 de alto) y se acercan girando con estela rosa hasta cruzarse en t=50. Ejecutor: marcador central dke.ui.c (rotado como el eje). Forzar: /function dke:force/ugly_impact
+  - llamada por: `ui/rep`
+  - llama: `ui/sw_pop`
+  - ganchos: `dpbhook uiblades`, `dpbvfx trail`
+- **`ui/xfx`**: [parte de UGLY IMPACT (Prime)] sin destello, anillo de polvo, humo ni chispas: solo la onda sqboom (carmesi). Ejecutor: marcador dke.ui.c rotado. Forzar: /dpb attack ugly_impact
+  - llamada por: `ui/impact_at`
+  - ganchos: `dpbvfx lines`
+
+## dke:vfx
+
+- **`vfx/ar_10`**: LIBRERIA: anillo horizontal de radio 10 a la altura del ejecutor, dust $(c) escala $(s). Uso: function dke:vfx/ar {r:10,c:"[r,g,b]",s:1.2}.
+  - llamada por: `mb/tick`, `p2/fd_boom_fx`
+- **`vfx/ar_2`**: LIBRERIA: anillo horizontal de radio 2 a la altura del ejecutor, dust $(c) escala $(s). Uso: function dke:vfx/ar {r:2,c:"[r,g,b]",s:1.2}.
+  - llamada por: `hc/aura`, `tt/chg`
+- **`vfx/ar_8`**: LIBRERIA: anillo horizontal de radio 8 a la altura del ejecutor, dust $(c) escala $(s). Uso: function dke:vfx/ar {r:8,c:"[r,g,b]",s:1.2}.
+  - llamada por: `hc/go_fx`
+- **`vfx/burst`**: LIBRERIA: estallido de color: flash, dust $(c), end_rod y anillo en el suelo de radio $(r). Ejecutor: punto del estallido. Uso: function dke:vfx/burst {r:3,c:"[r,g,b]"}.
+  - llamada por: `fdr/mc_boom`, `gm/die`, `hc/go_fx`, `mb/boom`, `omt/stick`, `p2/chg_boom`, `p2/fd_boom_fx`, `ra/land`, `tt/stick_fx`
+  - llama: `vfx/gr_$(r)`
+- **`vfx/conv`**: LIBRERIA: carga que converge (portal + dust $(c)). Ejecutor: punto de carga. Uso: function dke:vfx/conv {c:"[r,g,b]"}.
+  - llamada por: `p2/chg_q`, `sk/charge`, `tt/chg`
+- **`vfx/gr_1`**: LIBRERIA: anillo de radio 1 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:1,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_10`**: LIBRERIA: anillo de radio 10 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:10,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_11`**: LIBRERIA: anillo de radio 11 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:11,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_12`**: LIBRERIA: anillo de radio 12 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:12,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_13`**: LIBRERIA: anillo de radio 13 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:13,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_14`**: LIBRERIA: anillo de radio 14 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:14,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_15`**: LIBRERIA: anillo de radio 15 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:15,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_16`**: LIBRERIA: anillo de radio 16 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:16,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_2`**: LIBRERIA: anillo de radio 2 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:2,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `sd/gw`, `vfx/burst (macro)`
+- **`vfx/gr_3`**: LIBRERIA: anillo de radio 3 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:3,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `p2/fd_fx`, `ra/tick`, `sd/gw`, `vfx/burst (macro)`, `vfx/lng`
+- **`vfx/gr_4`**: LIBRERIA: anillo de radio 4 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:4,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_5`**: LIBRERIA: anillo de radio 5 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:5,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `p2/fd_fx`, `vfx/burst (macro)`
+- **`vfx/gr_6`**: LIBRERIA: anillo de radio 6 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:6,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_7`**: LIBRERIA: anillo de radio 7 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:7,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_8`**: LIBRERIA: anillo de radio 8 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:8,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/gr_9`**: LIBRERIA: anillo de radio 9 pegado al suelo, dust $(c) escala $(s). Ejecutor: centro. Uso: function dke:vfx/gr {r:9,c:"[r,g,b]",s:1.2}.
+  - llamada por: `p2/chg_w_m (macro)`, `vfx/burst (macro)`
+- **`vfx/lng`**: LIBRERIA: restos visuales que duran unos segundos (grietas dke.lng.ck, brasas dke.lng.em, marca de meteorito dke.lng.mk, brillo de amatista dke.lng.gl). Vida en dke.cgt. Ejecutor: marcador dke.lng. Se crean desde SHOCKTRAIN, METEOR BURST y RAIN AMETHYST.
+  - llamada por: `compat/phase_tick`
+  - llama: `vfx/gr_3`
+- **`vfx/sight`**: LIBRERIA: mira laser punteada $(c) hacia delante (cada 2 bloques, max 48 o hasta chocar). Ejecutor: punto de salida, mirando al objetivo. Uso: function dke:vfx/sight {c:"[r,g,b]"}
+  - llamada por: `fs/sh_track`
+  - llama: `vfx/sight_s`
+- **`vfx/sight_s`**: LIBRERIA: un paso de vfx/sight. Ejecutor: punto de la mira.
+  - llamada por: `vfx/sight`, `vfx/sight_s`
+  - llama: `vfx/sight_s`
+- **`vfx/swave`**: LIBRERIA: onda animada pequena (8 fotogramas, radio 1,5 a 8). Ejecutor: centro (en el suelo).
+  - llamada por: `hc/go_fx`, `p2/chg_boom`
+
+## dke:vrt
+
+- **`vrt/beam_tick`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] ondas de VIRTUE (planewave y sigil) del mismo color que la figura (c68cff) / ejecutor: el de VIRTUE / forzar: /dpb attack virtue_v
+  - llamada por: `vrt/run`
+  - llama: `vrt/conv`, `vrt/eye_fire`, `vrt/flash`, `vrt/line_b0`, `vrt/line_f0`, `vrt/touch_b0`, `vrt/touch_f0`
+  - ganchos: `dpbvfx planewave`
+- **`vrt/beam_v`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V t=41..100 (3 s): reloj de flame, flashes (3 por segundo), anillos que convergen y contacto con TODO el cuadrado grande de la figura (v128: +-4,82 en horizontal, antes radio 3 alrededor del beacon; toda la altura) -> explosion de creeper cargado. Ejecutor: global.
+  - llamada por: `vrt/run`
+  - llama: `vrt/boom`, `vrt/corners`, `vrt/flash`, `vrt/vconv`
+- **`vrt/boom`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] ondas de VIRTUE (planewave y sigil) del mismo color que la figura (c68cff) / ejecutor: el de VIRTUE / forzar: /dpb attack virtue_v
+  - llamada por: `vrt/beam_v`, `vrt/touch_b`, `vrt/touch_f`
+  - ganchos: `dpbvfx sigil`
+- **`vrt/cdrop_0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 0/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_1`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 1/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_10`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 10/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_11`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 11/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_12`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 12/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_13`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 13/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_14`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 14/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_15`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 15/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_16`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 16/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_17`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 17/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_18`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 18/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_19`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 19/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_2`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 2/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_3`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 3/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 4/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_5`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 5/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_6`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 6/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_7`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 7/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_8`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 8/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/cdrop_9`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v129 VIRTUE-V: columna de chispas en las 4 esquinas y en el centro de cada lado del cuadrado de dano (+-4.82; 8 columnas), misma animacion que las diagonales de la figura: 3 `electric_spark` por columna que bajan 0,5 por tick (ciclo 20), de la altura de la figura a 10 bloques mas abajo. Paso 9/19. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/corners`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: particulas que convergen hacia el centro de la figura (anillos que se cierran, como las de los cristales del Better End Island). Ciclo de 20 ticks mientras sale el laser. Ejecutor: marcador de la figura.
+  - llamada por: `vrt/beam_tick`
+  - llama: `vrt/conv_0`, `vrt/conv_1`, `vrt/conv_10`, `vrt/conv_11`, `vrt/conv_12`, `vrt/conv_13`, `vrt/conv_14`, `vrt/conv_15`, `vrt/conv_16`, `vrt/conv_17`, `vrt/conv_18`, `vrt/conv_19`, `vrt/conv_2`, `vrt/conv_3`, `vrt/conv_4`, `vrt/conv_5`, `vrt/conv_6`, `vrt/conv_7`, `vrt/conv_8`, `vrt/conv_9`
+- **`vrt/conv_0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 0/19; radio 5.50 y, desfasado medio ciclo, 3.00). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_1`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 1/19; radio 5.25 y, desfasado medio ciclo, 2.75). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_10`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 10/19; radio 3.00 y, desfasado medio ciclo, 5.50). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_11`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 11/19; radio 2.75 y, desfasado medio ciclo, 5.25). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_12`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 12/19; radio 2.50 y, desfasado medio ciclo, 5.00). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_13`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 13/19; radio 2.25 y, desfasado medio ciclo, 4.75). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_14`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 14/19; radio 2.00 y, desfasado medio ciclo, 4.50). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_15`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 15/19; radio 1.75 y, desfasado medio ciclo, 4.25). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_16`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 16/19; radio 1.50 y, desfasado medio ciclo, 4.00). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_17`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 17/19; radio 1.25 y, desfasado medio ciclo, 3.75). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_18`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 18/19; radio 1.00 y, desfasado medio ciclo, 3.50). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_19`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 19/19; radio 0.75 y, desfasado medio ciclo, 3.25). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_2`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 2/19; radio 5.00 y, desfasado medio ciclo, 2.50). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_3`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 3/19; radio 4.75 y, desfasado medio ciclo, 2.25). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 4/19; radio 4.50 y, desfasado medio ciclo, 2.00). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_5`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 5/19; radio 4.25 y, desfasado medio ciclo, 1.75). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_6`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 6/19; radio 4.00 y, desfasado medio ciclo, 1.50). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_7`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 7/19; radio 3.75 y, desfasado medio ciclo, 1.25). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_8`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 8/19; radio 3.50 y, desfasado medio ciclo, 1.00). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/conv_9`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE v86: anillo que se cierra hacia el centro de la figura (paso 9/19; radio 3.25 y, desfasado medio ciclo, 0.75). Ejecutor: marcador de la figura.
+  - llamada por: `ebl/run`, `vrt/conv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/corners`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v126 VIRTUE-V: animacion de particulas hacia abajo en las esquinas del cuadrado grande (t=41..100, mientras el beacon y la zona de dano estan activos). Ejecutor: global (llamado desde beam_v).
+  - llamada por: `vrt/beam_v`
+  - llama: `vrt/cdrop_0`, `vrt/cdrop_1`, `vrt/cdrop_10`, `vrt/cdrop_11`, `vrt/cdrop_12`, `vrt/cdrop_13`, `vrt/cdrop_14`, `vrt/cdrop_15`, `vrt/cdrop_16`, `vrt/cdrop_17`, `vrt/cdrop_18`, `vrt/cdrop_19`, `vrt/cdrop_2`, `vrt/cdrop_3`, `vrt/cdrop_4`, `vrt/cdrop_5`, `vrt/cdrop_6`, `vrt/cdrop_7`, `vrt/cdrop_8`, `vrt/cdrop_9`
+- **`vrt/ea_0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 0
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_1`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 1
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_10`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 10
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_102`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 102
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_105`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 105
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_108`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 108
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_11`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 11
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_111`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 111
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_114`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 114
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_117`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 117
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_12`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 12
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_120`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 120
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_123`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 123
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_126`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 126
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_129`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 129
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_13`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 13
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_132`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 132
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_135`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 135
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_138`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 138
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_14`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 14
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_141`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 141
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_144`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 144
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_147`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 147
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_15`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 15
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_150`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 150
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_153`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 153
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_156`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 156
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_159`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 159
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_16`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 16
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_162`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 162
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_165`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 165
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_168`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 168
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_17`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 17
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_171`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 171
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_174`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 174
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_177`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 177
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_18`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 18
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_180`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 180
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_19`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 19
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_2`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 2
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_20`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 20
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_21`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 21
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_22`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 22
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_23`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 23
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_24`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 24
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_25`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 25
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_26`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 26
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_27`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 27
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_28`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 28
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_29`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 29
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_3`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 3
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_30`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 30
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_31`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 31
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_32`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 32
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_33`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 33
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_34`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 34
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_35`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 35
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_36`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 36
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_37`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 37
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_38`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 38
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_39`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 39
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 4
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_40`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 40
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_41`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 41
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_42`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 42
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_43`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 43
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_44`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 44
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_45`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 45
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_46`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 46
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_47`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 47
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_48`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 48
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_49`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 49
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_5`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 5
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_50`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 50
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_51`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 51
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_52`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 52
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_53`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 53
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_54`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 54
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_55`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 55
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_56`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 56
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_57`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 57
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_58`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 58
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_59`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 59
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_6`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 6
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_60`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] t=60 (3.0 s exactos): FRAME 4 listo -> dispara el hook #end_magic:eye_ready
+  - llamada por: `vrt/run`
+  - llama: `vrt/ea_f4`, `vrt/ea_g4`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_63`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 63
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_66`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 66
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_69`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 69
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_7`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 7
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_72`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 72
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_75`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 75
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_78`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 78
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_8`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 8
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_81`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 81
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_84`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 84
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_87`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 87
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_9`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye tick 9
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_90`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 90
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_93`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 93
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_96`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 96
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_99`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] eye HOLD tick 99
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_f4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FRAME 4 (eye) - frame final (dust). Llamalo cada ~3 ticks para MANTENERLO.
+  - llamada por: `vrt/ea_60`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ea_g4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FRAME 4 (eye) - nodos EMISIVOS (end_rod, duran ~3 s). Llamalo cada ~15 ticks, no cada tick.
+  - llamada por: `vrt/ea_60`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/end`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] 
+  - llamada por: `vrt/launch_v`, `vrt/launch_vf`, `vrt/run`
+- **`vrt/eye_fire`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] el ojo de atras sale justo al reves del laser (tambien en vertical: la figura va inclinada)
+  - llamada por: `vrt/beam_tick`
+- **`vrt/eye_tick`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v89: ojo del laser (ejecutor: el ojo). Igual que el de las torres (2 bloques/tick, particulas glow/portal, mismo impacto) pero SIN buscar al jugador: sigue la recta del laser. Vive 40 ticks (80 bloques, como las lineas del laser).
+  - llamada por: `vrt/tick`
+  - llama: `tick_entities/projectile_behavior/eye_projectile/eye_projectile_hit`
+- **`vrt/fh_mark`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FURIOUS VIRTUE-H (v289; v345: 4 rayos extra a +-9 y +-18 bloques, separacion 9). Ejecutor: marcador de la figura (en su posicion y rotacion), durante la animacion de aparicion (ai 1-180). Telegrafia de los 4 rayos extra: 4 circulos blancos a +-9 y +-18 bloques (laterales, en el plano perpendicular al laser) unidos por una linea de particulas blancas que pasa por la figura morada.
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/fh_one`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] ejecutor: marcador de la figura original, en su posicion y rotacion. Crea los 4 rayos extra paralelos a +-9 y +-18 bloques (marcadores de figura con tag dke.vrt.fx: reciben las mismas lineas, contacto -> explosion de creeper cargado, flashes, ojos, particulas y la 2.a onda que el original)
+  - llamada por: `vrt/fh_spawn`
+- **`vrt/fh_spawn`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] t=41 de FURIOUS VIRTUE-H, justo tras `fire`. Global. v290: los extra no tienen onda ni animacion de carga: solo el rayo y los ojos
+  - llamada por: `vrt/run`
+  - llama: `vrt/fh_one`
+- **`vrt/fire`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] ondas de VIRTUE (planewave y sigil) del mismo color que la figura (c68cff) / ejecutor: el de VIRTUE / forzar: /dpb attack virtue_v
+  - llamada por: `vrt/run`
+  - llama: `sfx/sb4`, `sfx/sb5`
+  - ganchos: `dpbvfx planewave`, `dpbvfx sigil`
+- **`vrt/fire_v`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] ondas de VIRTUE (planewave y sigil) del mismo color que la figura (c68cff) / ejecutor: el de VIRTUE / forzar: /dpb attack virtue_v
+  - llamada por: `vrt/run`
+  - llama: `p2/hwave`, `vrt/fire_v_bc`
+  - ganchos: `dpbvfx sigil`
+- **`vrt/fire_v_bc`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/fire_v`
+  - llama: `compat/neon_bolt`
+  - ganchos: `dpbvfx lightbeam`
+- **`vrt/flash`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/beam_tick`, `vrt/beam_v`
+  - ganchos: `dpbvfx flash`
+- **`vrt/launch_go`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v95: ejecutor = marcador de la figura; posicion = suelo bajo la figura; rotacion = hacia el jugador (horizontal). Se crea un beacon NUEVO e independiente (tag dke.vrv.mv, lo mueve vrt/mv_tick sin depender de f1/bm_*).
+  - llamada por: `vrt/launch_v`
+- **`vrt/launch_go_f`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v361: sale el trio: centro hacia el jugador, los otros dos a -30 y +30 grados. Ejecutor: marcador de la figura, rotacion = hacia el jugador
+  - llamada por: `p2/fd_guard`, `vrt/launch_vf`
+  - llama: `vrt/launch_go_one`
+- **`vrt/launch_go_one`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v361: un beacon rapido del FURIOUS VIRTUE-V. Ejecutor: marcador de la figura; posicion = suelo bajo la figura; rotacion de la ejecucion = rumbo de este beacon
+  - llamada por: `vrt/launch_go_f`
+- **`vrt/launch_v`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V t=101 (v129) (v95): la figura desaparece y sale un beacon NUEVO desde el suelo hacia el jugador. Objetivo: el jugador marcado dke.vrt.t; si no esta, el mas cercano; si no hay ninguno, sale en la direccion del marcador. Ejecutor: global.
+  - llamada por: `vrt/run`
+  - llama: `vrt/end`, `vrt/launch_go`
+- **`vrt/launch_vf`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FURIOUS VIRTUE-V t=61 (1 s tras aparecer los 3 beacons); base VIRTUE-V t=101 (v129) (v95): la figura desaparece y sale un beacon NUEVO desde el suelo hacia el jugador. Objetivo: el jugador marcado dke.vrt.t; si no esta, el mas cercano; si no hay ninguno, sale en la direccion del marcador. Ejecutor: global.
+  - llamada por: `vrt/run`
+  - llama: `vrt/end`, `vrt/launch_go_f`
+- **`vrt/line_b0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/beam_tick`
+  - ganchos: `dpbvfx beam`
+- **`vrt/line_f0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/beam_tick`
+  - ganchos: `dpbvfx beam`
+- **`vrt/mk_fig`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] t=1: aparece la figura donde esta el jugador objetivo, A SU ALTURA (centro 1 bloque sobre sus pies = pecho), horizontal, de frente al dragon: la direccion dragon -> jugador es la del laser (cualquier direccion horizontal). Ejecutor: global.
+  - llamada por: `vrt/run`
+  - ganchos: `dpbhook dget`
+- **`vrt/mk_fig_v`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V t=1: figura HORIZONTAL (plano del suelo, mirando hacia abajo: pitch 90, sin diagonal) centrada 10 bloques POR ENCIMA del jugador objetivo (v93). Ejecutor: global.
+  - llamada por: `vrt/run`
+- **`vrt/mv_hit`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v96: jugador tocado por el beacon lanzado de VIRTUE-V (ejecutor: el jugador, en su posicion). Explosion de creeper CARGADO con etiqueta propia dke.vrt.cre.
+  - llamada por: `p2/fd_bk`, `sdv/mv_tick`, `vrt/mv_tick`
+- **`vrt/mv_tick`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/tick`
+  - llama: `f1/bm_fire`, `vrt/mv_hit`
+  - ganchos: `dpbvfx pillar`
+- **`vrt/pick`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v94: VIRTUE-H DESACTIVADO (sin borrar): por defecto solo sale VIRTUE-V. Para reactivar H: /scoreboard players set $vh dke.vrt 1 (entonces H o V al azar). Ejecutor: dragon.
+  - llamada por: `vrt/tick`
+  - llama: `vrt/start`, `vrt/start_v`
+- **`vrt/ra_0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 0
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_1`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 1
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_10`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 10
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_102`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 102
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_105`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 105
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_108`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 108
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_11`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 11
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_111`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 111
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_114`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 114
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_117`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 117
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_12`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 12
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_120`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 120
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_123`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 123
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_126`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 126
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_129`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 129
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_13`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 13
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_132`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 132
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_135`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 135
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_138`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 138
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_14`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 14
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_141`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 141
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_15`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 15
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_16`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 16
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_17`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 17
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_18`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 18
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_19`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 19
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_2`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 2
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_20`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 20
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_21`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 21
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_22`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 22
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_23`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 23
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_24`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 24
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_25`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 25
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_26`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 26
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_27`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 27
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_28`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 28
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_29`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 29
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_3`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 3
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_30`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 30
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_31`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 31
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_32`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 32
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_33`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 33
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_34`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 34
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_35`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 35
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_36`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 36
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_37`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 37
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_38`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 38
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_39`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 39
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 4
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_40`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 40
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_41`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 41
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_42`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 42
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_43`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 43
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_44`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 44
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_45`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 45
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_46`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 46
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_47`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 47
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_48`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 48
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_49`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 49
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_5`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 5
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_50`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 50
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_51`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 51
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_52`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 52
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_53`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 53
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_54`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 54
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_55`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 55
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_56`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 56
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_57`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 57
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_58`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 58
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_59`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 59
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_6`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 6
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_60`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] t=60 (3.0 s exactos): FRAME 4 listo -> dispara el hook #end_magic:rune_ready
+  - llamada por: `vrt/run`
+  - llama: `sfx/sb3`, `vrt/ra_f4`, `vrt/ra_g4`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_63`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 63
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_66`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 66
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_69`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 69
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_7`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 7
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_72`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 72
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_75`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 75
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_78`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 78
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_8`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 8
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_81`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 81
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_84`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 84
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_87`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 87
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_9`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune tick 9
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_90`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 90
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_93`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 93
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_96`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 96
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_99`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] rune HOLD tick 99
+  - llamada por: `vrt/run`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_f4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FRAME 4 (rune) - frame final (dust). Llamalo cada ~3 ticks para MANTENERLO.
+  - llamada por: `vrt/ra_60`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/ra_g4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] FRAME 4 (rune) - nodos EMISIVOS (end_rod, duran ~3 s). Llamalo cada ~15 ticks, no cada tick.
+  - llamada por: `vrt/ra_60`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/run`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+  - llamada por: `vrt/tick`
+  - llama: `vrt/beam_tick`, `vrt/beam_v`, `vrt/ea_0`, `vrt/ea_1`, `vrt/ea_10`, `vrt/ea_102`, `vrt/ea_105`, `vrt/ea_108`, `vrt/ea_11`, `vrt/ea_111`, `vrt/ea_114`, `vrt/ea_117`, `vrt/ea_12`, `vrt/ea_120`, `vrt/ea_123`, `vrt/ea_126`, `vrt/ea_129`, `vrt/ea_13`, `vrt/ea_132`, `vrt/ea_135`, `vrt/ea_138`, `vrt/ea_14`, `vrt/ea_141`, `vrt/ea_144`, `vrt/ea_147`, `vrt/ea_15`, `vrt/ea_150`, `vrt/ea_153`, `vrt/ea_156`, `vrt/ea_159`, `vrt/ea_16`, `vrt/ea_162`, `vrt/ea_165`, `vrt/ea_168`, `vrt/ea_17`, `vrt/ea_171`, `vrt/ea_174`, `vrt/ea_177`, `vrt/ea_18`, `vrt/ea_180`, `vrt/ea_19`, `vrt/ea_2`, `vrt/ea_20`, `vrt/ea_21`, `vrt/ea_22`, `vrt/ea_23`, `vrt/ea_24`, `vrt/ea_25`, `vrt/ea_26`, `vrt/ea_27`, `vrt/ea_28`, `vrt/ea_29`, `vrt/ea_3`, `vrt/ea_30`, `vrt/ea_31`, `vrt/ea_32`, `vrt/ea_33`, `vrt/ea_34`, `vrt/ea_35`, `vrt/ea_36`, `vrt/ea_37`, `vrt/ea_38`, `vrt/ea_39`, `vrt/ea_4`, `vrt/ea_40`, `vrt/ea_41`, `vrt/ea_42`, `vrt/ea_43`, `vrt/ea_44`, `vrt/ea_45`, `vrt/ea_46`, `vrt/ea_47`, `vrt/ea_48`, `vrt/ea_49`, `vrt/ea_5`, `vrt/ea_50`, `vrt/ea_51`, `vrt/ea_52`, `vrt/ea_53`, `vrt/ea_54`, `vrt/ea_55`, `vrt/ea_56`, `vrt/ea_57`, `vrt/ea_58`, `vrt/ea_59`, `vrt/ea_6`, `vrt/ea_60`, `vrt/ea_63`, `vrt/ea_66`, `vrt/ea_69`, `vrt/ea_7`, `vrt/ea_72`, `vrt/ea_75`, `vrt/ea_78`, `vrt/ea_8`, `vrt/ea_81`, `vrt/ea_84`, `vrt/ea_87`, `vrt/ea_9`, `vrt/ea_90`, `vrt/ea_93`, `vrt/ea_96`, `vrt/ea_99`, `vrt/end`, `vrt/fh_mark`, `vrt/fh_spawn`, `vrt/fire`, `vrt/fire_v`, `vrt/launch_v`, `vrt/launch_vf`, `vrt/mk_fig`, `vrt/mk_fig_v`, `vrt/ra_0`, `vrt/ra_1`, `vrt/ra_10`, `vrt/ra_102`, `vrt/ra_105`, `vrt/ra_108`, `vrt/ra_11`, `vrt/ra_111`, `vrt/ra_114`, `vrt/ra_117`, `vrt/ra_12`, `vrt/ra_120`, `vrt/ra_123`, `vrt/ra_126`, `vrt/ra_129`, `vrt/ra_13`, `vrt/ra_132`, `vrt/ra_135`, `vrt/ra_138`, `vrt/ra_14`, `vrt/ra_141`, `vrt/ra_15`, `vrt/ra_16`, `vrt/ra_17`, `vrt/ra_18`, `vrt/ra_19`, `vrt/ra_2`, `vrt/ra_20`, `vrt/ra_21`, `vrt/ra_22`, `vrt/ra_23`, `vrt/ra_24`, `vrt/ra_25`, `vrt/ra_26`, `vrt/ra_27`, `vrt/ra_28`, `vrt/ra_29`, `vrt/ra_3`, `vrt/ra_30`, `vrt/ra_31`, `vrt/ra_32`, `vrt/ra_33`, `vrt/ra_34`, `vrt/ra_35`, `vrt/ra_36`, `vrt/ra_37`, `vrt/ra_38`, `vrt/ra_39`, `vrt/ra_4`, `vrt/ra_40`, `vrt/ra_41`, `vrt/ra_42`, `vrt/ra_43`, `vrt/ra_44`, `vrt/ra_45`, `vrt/ra_46`, `vrt/ra_47`, `vrt/ra_48`, `vrt/ra_49`, `vrt/ra_5`, `vrt/ra_50`, `vrt/ra_51`, `vrt/ra_52`, `vrt/ra_53`, `vrt/ra_54`, `vrt/ra_55`, `vrt/ra_56`, `vrt/ra_57`, `vrt/ra_58`, `vrt/ra_59`, `vrt/ra_6`, `vrt/ra_60`, `vrt/ra_63`, `vrt/ra_66`, `vrt/ra_69`, `vrt/ra_7`, `vrt/ra_72`, `vrt/ra_75`, `vrt/ra_78`, `vrt/ra_8`, `vrt/ra_81`, `vrt/ra_84`, `vrt/ra_87`, `vrt/ra_9`, `vrt/ra_90`, `vrt/ra_93`, `vrt/ra_96`, `vrt/ra_99`
+  - ganchos: `dpbvfx pillar`
+- **`vrt/start`**: VIRTUE-H | Prime (fase 3) | id 5: rayo horizontal (estilo Virtues de ULTRAKILL) que barre la isla hacia el jugador / ejecutor: dragon / forzar: /dpb attack virtue_h
+  - llamada por: `ds/vsel`, `force/virtue_h`, `p2/sq_pick`, `vrt/pick`, `vrt/start_fh`, `vrt/start_v`
+- **`vrt/start_fh`**: FURIOUS VIRTUE-H | Prime (fase 3), FURIOUS | id 22: VIRTUE-H con 4 rayos paralelos extra a +-9 y +-18 bloques / ejecutor: dragon / forzar: /dpb attack furious_virtue_h
+  - llamada por: `force/furious_virtue_h`, `hc/next`, `p2/cry_go`, `p2/sq_pick`
+  - llama: `vrt/start`
+- **`vrt/start_fv`**: FURIOUS VIRTUE-V | Prime (fase 3), FURIOUS | id 26: VIRTUE-V con 3 beacons (centro al jugador, +-30 grados) al doble de velocidad / ejecutor: dragon / forzar: /dpb attack furious_virtue_v
+  - llamada por: `force/furious_virtue_v`, `hc/next`, `p2/sq_pick`
+  - llama: `vrt/start_v`
+- **`vrt/start_v`**: VIRTUE-V | Prime (fase 3) | id 4: figura en el suelo bajo el jugador, beacon de 3 s y luego el rayo avanza hacia el jugador / ejecutor: dragon / forzar: /dpb attack virtue_v
+  - llamada por: `force/virtue_v`, `p2/sq_pick`, `vrt/pick`, `vrt/start_fv`
+  - llama: `vrt/start`
+- **`vrt/tick`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] Llamada cada tick desde dke:p2/tick. Interruptor: $p2vrt dke.compat (1 = activo). Cooldown de 1 s ($cd) entre ataques, sin probabilidad.
+  - llamada por: `p2/tick`
+  - llama: `f1/bm_tick`, `vrt/eye_tick`, `vrt/mv_tick`, `vrt/pick`, `vrt/run`
+- **`vrt/touch_b`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] Contacto con el laser hacia atras (1 bloque por paso, radio 2 (v90)). Ejecutor: marcador de la figura. El jugador tocado recibe una explosion de creeper cargado (espera propia de 1 s en su score dke.vrt).
+  - llamada por: `vrt/touch_b`, `vrt/touch_b0`
+  - llama: `vrt/boom`, `vrt/touch_b`
+- **`vrt/touch_b0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v292: contador propio por figura (antes $n se reiniciaba una sola vez y el primer rayo gastaba los 80 pasos: los extra no tenian hitbox ni lineas)
+  - llamada por: `vrt/beam_tick`
+  - llama: `vrt/touch_b`
+- **`vrt/touch_f`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] Contacto con el laser hacia adelante (1 bloque por paso, radio 2 (v90)). Ejecutor: marcador de la figura. El jugador tocado recibe una explosion de creeper cargado (espera propia de 1 s en su score dke.vrt).
+  - llamada por: `vrt/touch_f`, `vrt/touch_f0`
+  - llama: `vrt/boom`, `vrt/touch_f`
+- **`vrt/touch_f0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] v292: contador propio por figura (antes $n se reiniciaba una sola vez y el primer rayo gastaba los 80 pasos: los extra no tenian hitbox ni lineas)
+  - llamada por: `vrt/beam_tick`
+  - llama: `vrt/touch_f`
+- **`vrt/vconv`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: chispas que convergen por las diagonales; ciclo de 20 ticks desde que sale el beacon (t=41). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/beam_v`
+  - llama: `vrt/vconv_0`, `vrt/vconv_1`, `vrt/vconv_10`, `vrt/vconv_11`, `vrt/vconv_12`, `vrt/vconv_13`, `vrt/vconv_14`, `vrt/vconv_15`, `vrt/vconv_16`, `vrt/vconv_17`, `vrt/vconv_18`, `vrt/vconv_19`, `vrt/vconv_2`, `vrt/vconv_3`, `vrt/vconv_4`, `vrt/vconv_5`, `vrt/vconv_6`, `vrt/vconv_7`, `vrt/vconv_8`, `vrt/vconv_9`
+- **`vrt/vconv_0`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 0/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_1`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 1/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_10`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 10/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_11`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 11/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_12`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 12/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_13`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 13/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_14`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 14/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_15`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 15/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_16`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 16/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_17`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 17/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_18`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 18/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_19`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 19/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_2`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 2/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_3`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 3/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_4`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 4/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_5`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 5/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_6`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 6/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_7`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 7/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_8`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 8/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+- **`vrt/vconv_9`**: [parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)] VIRTUE-V v96: particulas rosa del dibujo = chispas que viajan por las 4 diagonales hacia el centro (paso 9/19 de 20). Ejecutor: marcador de la figura.
+  - llamada por: `vrt/vconv`
+  - ganchos: `dpbvfx vfig`
+
+## tornado:core
+
+- **`tornado:core/end`**: tornado:core/end   (as core, at core)
+  - llamada por: `tornado:core/tick`
+  - ganchos: `dpbvfx flash`, `dpbvfx ring`
+- **`tornado:core/tick`**: tornado:core/tick   (as marker tornado_core, at @s)
+  - llamada por: `tornado:tick`
+  - llama: `tornado:core/end`
+  - ganchos: `dpbhook blackhole`
+
+## tornado:(raiz)
+
+- **`tornado:load`**: tornado:load  (al cargar el mundo o hacer /reload)
+  - llamada por: `etiqueta #minecraft:load`
+- **`tornado:start`**: tornado:start
+  - llamada por: `trn/flight`
+- **`tornado:stop`**: tornado:stop
+  - llamada por: `p2/sq_reset`, `trn/end`
+- **`tornado:tick`**: solo mueve los nucleos del agujero negro (tornado:core/tick); quitados los asientos y jugadores del tornado viejo (sin uso desde 1.0.6) / ejecutor: servidor (dke:pz/g_tornado) / forzar: /function dke:force/blackhole
+  - llamada por: `pz/g_tornado`
+  - llama: `tornado:core/tick`
+
+## true_ending:(raiz)
+
+- **`true_ending:_settings`**
+  - llamada por: `true_ending:settings/set_value_dragonhealth`
+  - llama: `true_ending:settings/1`
+- **`true_ending:load`**
+  - llamada por: `etiqueta #minecraft:load`
+  - llama: `true_ending:other/default_settings`
+  - programa: `true_ending:clocks/10tick`, `true_ending:clocks/1min`, `true_ending:clocks/20tick`, `true_ending:clocks/2tick`, `true_ending:clocks/5tick`
+- **`true_ending:tick`**: COUNTERS AND CLOCKS
+  - llamada por: `pz/g_te`
+  - llama: `true_ending:ambience/a_main`, `true_ending:ambience/a_main_no_dragon`, `true_ending:ambience/dragon_entity`, `true_ending:ambience/exitportal`, `true_ending:boss/a_main`, `true_ending:boss/dive/decoy_enderdragon`, `true_ending:boss/phantom/entity`, `true_ending:boss/phantom/summon`, `true_ending:boss/shockwave/pad`, `true_ending:boss/shockwave/root`, `true_ending:boss/shockwave/root2`, `true_ending:boss/summon_ultra_fireball`, `true_ending:boss/ultra_fireball`, `true_ending:other/xp`, `true_ending:respawning/a_main`, `true_ending:settings/set_value_dragonhealth`
+
+## true_ending:action
+
+- **`true_ending:action/ambience_0`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/ambience_1`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/ambience_2`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/crystal_beacon_0`**
+  - llamada por: `true_ending:settings/4`
+  - llama: `true_ending:settings/4`
+- **`true_ending:action/crystal_beacon_1`**
+  - llamada por: `true_ending:settings/4`
+  - llama: `true_ending:settings/4`
+- **`true_ending:action/crystalcount_0`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+- **`true_ending:action/crystalcount_1`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+- **`true_ending:action/dragontrail_0`**
+  - llamada por: `true_ending:settings/4`
+  - llama: `true_ending:settings/4`
+- **`true_ending:action/dragontrail_1`**
+  - llamada por: `true_ending:settings/4`
+  - llama: `true_ending:settings/4`
+- **`true_ending:action/globalsound_0`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/globalsound_1`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/globalsound_preview`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:settings/1`
+- **`true_ending:action/guardphantom_0`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+- **`true_ending:action/guardphantom_1`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+- **`true_ending:action/music_boss_0`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_boss_1`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_defeat_0`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_defeat_1`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_slider_1`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_slider_2`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/music_slider_3`**
+  - llamada por: `true_ending:settings/2`
+  - llama: `true_ending:settings/2`
+- **`true_ending:action/pearlbreaking_0`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+- **`true_ending:action/pearlbreaking_1`**
+  - llamada por: `true_ending:settings/3`
+  - llama: `true_ending:settings/3`
+
+## true_ending:ambience
+
+- **`true_ending:ambience/a_main`**: particulas moradas (rayas de dragon_breath que suben y las de los cristales) solo con el dragon en Chaos Prison, Prime o Final Roar (dke.phase 1..4); nada en Set of Fools ni fuera de la pelea / ejecutor: servidor (true_ending:tick) / forzar: automatico
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:ambience/dragon_entity_summon`, `true_ending:ambience/end_crystal`, `true_ending:ambience/particle`
+- **`true_ending:ambience/a_main_no_dragon`**: particulas moradas (rayas de dragon_breath que suben y las de los cristales) sin dragon no salen; solo con el dragon en Chaos Prison, Prime o Final Roar (dke.phase 1..4); nada en Set of Fools ni fuera de la pelea / ejecutor: servidor (true_ending:tick) / forzar: automatico
+  - llamada por: `true_ending:tick`
+- **`true_ending:ambience/dragon_entity`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:ambience/dragon_entity_direction`
+- **`true_ending:ambience/dragon_entity_direction`**
+  - llamada por: `true_ending:ambience/dragon_entity`
+- **`true_ending:ambience/dragon_entity_summon`**
+  - llamada por: `true_ending:ambience/a_main`
+  - llama: `true_ending:ambience/wave_particle`
+- **`true_ending:ambience/end_crystal`**
+  - llamada por: `true_ending:ambience/a_main`
+- **`true_ending:ambience/exitportal`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:ambience/wave_particle2_offset2`
+- **`true_ending:ambience/exitportal_summon`**
+  - llamada por: `true_ending:ambience/exitportal_summon`, `true_ending:other/kill_dragon`
+  - llama: `true_ending:ambience/exitportal_summon`
+- **`true_ending:ambience/particle`**
+  - llamada por: `true_ending:ambience/a_main`
+- **`true_ending:ambience/wave_particle`**
+  - llamada por: `true_ending:ambience/dragon_entity_summon`
+- **`true_ending:ambience/wave_particle2`**
+  - llamada por: `true_ending:ambience/wave_particle2`, `true_ending:respawning/a_main`, `true_ending:respawning/end`
+  - llama: `true_ending:ambience/wave_particle2`
+- **`true_ending:ambience/wave_particle2_offset2`**
+  - llamada por: `true_ending:ambience/exitportal`, `true_ending:ambience/wave_particle2_offset2`
+  - llama: `true_ending:ambience/wave_particle2_offset2`
+- **`true_ending:ambience/wave_particle3`**
+  - llamada por: `true_ending:ambience/wave_particle3`, `true_ending:respawning/a_main`
+  - llama: `true_ending:ambience/wave_particle3`
+
+## true_ending:boss
+
+- **`true_ending:boss/a_main`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:boss/a_main_final`, `true_ending:boss/crystal_count`, `true_ending:boss/dive/phase`, `true_ending:boss/extra_health`, `true_ending:boss/init/init`, `true_ending:boss/phase_end_crystals_destroyed`, `true_ending:boss/phase_extra_ultra`, `true_ending:boss/phase_laser`, `true_ending:boss/phase_totem`, `true_ending:boss/phase_ultra_fireball`
+  - ganchos: `dpbhook dget`, `dpbhook dset`
+- **`true_ending:boss/a_main_final`**: after 30 seconds, the dragon is forced into its perching phase
+  - llamada por: `true_ending:boss/a_main`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/crystal_count`**: subtracts to find the difference between the crystals in the last tick and current tick
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/phase_end_crystals_destroyed_init`
+- **`true_ending:boss/dive/circle_ring_warn`**
+  - llamada por: `true_ending:boss/dive/phase`
+- **`true_ending:boss/dive/decoy_enderdragon`**: un senuelo que cae fuera de la isla (por debajo de y33 sin tocar suelo) desaparece en el borde, sin impacto en el vacio / ejecutor: senuelo / forzar: /function dke:force/triple_dive
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:boss/dive/hit`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/dive/decoy_enderdragon_summon`**
+  - llamada por: `true_ending:boss/dive/phase`
+- **`true_ending:boss/dive/hit`**: en DIVE COMBO ($dvc dke.sq = 1) cada impacto anade dke:dvx/impact. Ejecutor: dragon/senuelo en el impacto. Forzar: /function dke:force/dive_combo
+  - llamada por: `true_ending:boss/dive/decoy_enderdragon`, `true_ending:boss/dive/phase`
+  - llama: `dvx/impact`, `gsh/fx_impact`, `sdv/hit`, `sfx/sb9`, `true_ending:other/shatter_ender_pearl`
+  - ganchos: `dpbvfx divewave`
+- **`true_ending:boss/dive/phase`**: antes de cada picado gana mas del doble de altura (44 bloques en vez de 20) / ejecutor: dragon / forzar: /function dke:force/dive_combo
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/dive/circle_ring_warn`, `true_ending:boss/dive/decoy_enderdragon_summon`, `true_ending:boss/dive/hit`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/extra_health`**: get current health
+  - llamada por: `true_ending:boss/a_main`
+  - ganchos: `dpbhook dget`
+- **`true_ending:boss/init/1024_2048_make_bossbars_proportionate`**: splits the dragon health value between the main dragon health bar and the extra health bar
+  - llamada por: `true_ending:boss/init/init`
+- **`true_ending:boss/init/2048_above`**: calculate extra health
+  - llamada por: `true_ending:boss/init/init`
+  - ganchos: `dpbhook dget`
+- **`true_ending:boss/init/init`**: id del atributo de 1.21.1 (generic.max_health; minecraft:max_health no existe y la vida no se ponia) / ejecutor: dragon / forzar: empezar la pelea
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/init/1024_2048_make_bossbars_proportionate`, `true_ending:boss/init/2048_above`, `true_ending:boss/phantom/summon_marker`
+- **`true_ending:boss/laser/hit`**: sin la nube de aliento de vanilla en el choque (el humo, el destello y el rastro los dibuja vfx.client.TeLaser) / ejecutor: punto del choque del laser TRU.E / forzar: /dpb attack cp/a7
+  - llamada por: `true_ending:boss/laser/raycast`
+  - llama: `true_ending:boss/laser/hit_entity`, `true_ending:other/shatter_ender_pearl`
+- **`true_ending:boss/laser/hit_entity`**: estallido rojo como el laser 14 / ejecutor: la entidad golpeada / forzar: /dpb attack cp/a4
+  - llamada por: `true_ending:boss/laser/hit`, `true_ending:boss/laser/raycast`
+- **`true_ending:boss/laser/init`**: laser TRU.E hecho desde cero (lines telaser, vfx.client.TeLaser): haz magenta con nucleo blanco, helices y orbe en la boca; humo, destello y chispas en el choque y rastro quemado en el suelo; el cliente lo dibuja desde el dragon en cada fotograma (fluido) / ejecutor: dragon TRU.E / forzar: /dpb attack cp/a7
+  - llamada por: `true_ending:boss/phase_laser`
+  - llama: `true_ending:boss/laser/raycast`
+  - ganchos: `dpbvfx lines`
+- **`true_ending:boss/laser/raycast`**: raycast del laser de TRU.E sin particulas (lo dibuja el mod en laser/init); hace el dano y para en el primer bloque. Ejecutor: dragon TRU.E, avanzando por el laser. Forzar: el laser de la Chaos Prison
+  - llamada por: `true_ending:boss/laser/init`, `true_ending:boss/laser/raycast`
+  - llama: `true_ending:boss/laser/hit`, `true_ending:boss/laser/hit_entity`, `true_ending:boss/laser/raycast`
+- **`true_ending:boss/phantom/entity`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:boss/phantom/entity_2`, `true_ending:boss/phantom/entity_spin`
+- **`true_ending:boss/phantom/entity_2`**
+  - llamada por: `true_ending:boss/phantom/entity`, `true_ending:boss/phantom/entity_spin`
+  - llama: `true_ending:boss/phantom/explode`
+- **`true_ending:boss/phantom/entity_spin`**
+  - llamada por: `true_ending:boss/phantom/entity`
+  - llama: `true_ending:boss/phantom/entity_2`
+- **`true_ending:boss/phantom/explode`**
+  - llamada por: `true_ending:boss/phantom/entity_2`
+- **`true_ending:boss/phantom/summon`**
+  - llamada por: `true_ending:boss/phantom/summon`, `true_ending:tick`
+  - llama: `true_ending:boss/phantom/summon`, `true_ending:boss/phantom/summon_setbedrock`
+- **`true_ending:boss/phantom/summon_marker`**
+  - llamada por: `true_ending:boss/init/init`
+- **`true_ending:boss/phantom/summon_setbedrock`**
+  - llamada por: `true_ending:boss/phantom/summon`
+- **`true_ending:boss/phase_end_crystals_destroyed`**
+  - llamada por: `true_ending:boss/a_main`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/phase_end_crystals_destroyed_init`**: v10: al aparecer por primera vez el aviso de 'todos los cristales destruidos', termina el escudo/bloqueo de vida de la Fase 1.
+  - llamada por: `true_ending:boss/crystal_count`
+  - llama: `compat/shield_off`
+- **`true_ending:boss/phase_extra_ultra`**
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/summon_ultra_fireball_offset`
+- **`true_ending:boss/phase_laser`**: ###############################################
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/laser/init`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/phase_totem`**
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/phase_totem_growl`, `true_ending:boss/shockwave/summon_pad`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/phase_totem_growl`**: particle dragon_breath ~ ~1.5 ~ 0 0 0 0.4 100 force @a[distance=..128]
+  - llamada por: `true_ending:boss/phase_totem`
+  - llama: `true_ending:boss/shockwave/summon`
+  - ganchos: `dpbhook dset`
+- **`true_ending:boss/phase_ultra_fireball`**
+  - llamada por: `true_ending:boss/a_main`
+  - llama: `true_ending:boss/summon_ultra_fireball_offset`
+- **`true_ending:boss/shockwave/find_ground`**
+  - llamada por: `f1/hit_blind`, `f1/hit_speed`, `f1/hit_wither`, `true_ending:boss/shockwave/find_ground`, `true_ending:boss/shockwave/summon_pad`, `true_ending:boss/ultra_fireball_hit`
+  - llama: `true_ending:boss/shockwave/find_ground`
+- **`true_ending:boss/shockwave/pad`**
+  - llamada por: `true_ending:tick`
+- **`true_ending:boss/shockwave/root`**: execute if predicate true_ending:chance/5_percent run particle dragon_breath ~ ~ ~ ^ ^ ^-10000000000000000000 0.00000000000000000001 0 force @a[distance=..256]
+  - llamada por: `true_ending:tick`
+- **`true_ending:boss/shockwave/root2`**: sigue el relieve: se coloca sobre el bloque mas alto; sobre el vacio mantiene la altura
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:other/shatter_ender_pearl`
+- **`true_ending:boss/shockwave/summon`**
+  - llamada por: `true_ending:boss/phase_totem_growl`, `true_ending:boss/shockwave/summon`
+  - llama: `true_ending:boss/shockwave/summon`
+- **`true_ending:boss/shockwave/summon_pad`**
+  - llamada por: `true_ending:boss/phase_totem`
+  - llama: `true_ending:boss/shockwave/find_ground`
+- **`true_ending:boss/summon_ultra_fireball`**: if crystals are destroyed
+  - llamada por: `true_ending:boss/summon_ultra_fireball_offset`, `true_ending:tick`
+- **`true_ending:boss/summon_ultra_fireball_offset`**
+  - llamada por: `true_ending:boss/phase_extra_ultra`, `true_ending:boss/phase_ultra_fireball`
+  - llama: `true_ending:boss/summon_ultra_fireball`, `true_ending:boss/summon_ultra_fireball_offset_rotate`
+- **`true_ending:boss/summon_ultra_fireball_offset_rotate`**: execute if score randomizer trueEnding_storage matches 5 run tp @s ~ ~ ~ ~ ~
+  - llamada por: `true_ending:boss/summon_ultra_fireball_offset`
+- **`true_ending:boss/ultra_fireball`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:boss/ultra_fireball_hit`
+- **`true_ending:boss/ultra_fireball_hit`**
+  - llamada por: `true_ending:boss/ultra_fireball`
+  - llama: `f1/hit_blind`, `f1/hit_speed`, `f1/hit_wither`, `true_ending:boss/shockwave/find_ground`, `true_ending:other/shatter_ender_pearl`
+
+## true_ending:clocks
+
+- **`true_ending:clocks/10tick`**
+  - llamada por: `true_ending:clocks/10tick`, `true_ending:load`
+  - programa: `true_ending:clocks/10tick`
+- **`true_ending:clocks/1min`**
+  - llamada por: `true_ending:clocks/1min`, `true_ending:load`
+  - programa: `true_ending:clocks/1min`
+- **`true_ending:clocks/20tick`**
+  - llamada por: `true_ending:clocks/20tick`, `true_ending:load`
+  - programa: `true_ending:clocks/20tick`
+- **`true_ending:clocks/2tick`**
+  - llamada por: `true_ending:clocks/2tick`, `true_ending:load`
+  - programa: `true_ending:clocks/2tick`
+- **`true_ending:clocks/5tick`**
+  - llamada por: `true_ending:clocks/5tick`, `true_ending:load`
+  - programa: `true_ending:clocks/5tick`
+
+## true_ending:other
+
+- **`true_ending:other/default_settings`**
+  - llamada por: `true_ending:load`, `true_ending:other/reset_settings`
+- **`true_ending:other/kill_dragon`**
+  - llamada por: `logro true_ending:kill_dragon`
+  - llama: `true_ending:ambience/exitportal_summon`
+- **`true_ending:other/reset_settings`**
+  - llamada por: `true_ending:settings/1`
+  - llama: `true_ending:other/default_settings`, `true_ending:settings/1`
+- **`true_ending:other/shatter_ender_pearl`**
+  - llamada por: `cpn/lz_hit`, `f1/lc_hit`, `p2/vwave_tick`, `true_ending:boss/dive/hit`, `true_ending:boss/laser/hit`, `true_ending:boss/shockwave/root2`, `true_ending:boss/ultra_fireball_hit`
+- **`true_ending:other/teleport_end`**
+  - llamada por: `logro true_ending:enter_the_end`
+- **`true_ending:other/xp`**
+  - llamada por: `true_ending:tick`
+  - ganchos: `dpbhook dset`
+
+## true_ending:respawning
+
+- **`true_ending:respawning/a_main`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:ambience/wave_particle2`, `true_ending:ambience/wave_particle3`, `true_ending:respawning/end`, `true_ending:respawning/end2`, `true_ending:respawning/end2_nonglobal`, `true_ending:respawning/set`
+- **`true_ending:respawning/end`**
+  - llamada por: `true_ending:respawning/a_main`
+  - llama: `true_ending:ambience/wave_particle2`
+- **`true_ending:respawning/end2`**
+  - llamada por: `true_ending:respawning/a_main`
+- **`true_ending:respawning/end2_nonglobal`**
+  - llamada por: `true_ending:respawning/a_main`
+- **`true_ending:respawning/place_end_crystal`**
+  - llamada por: `logro true_ending:place_end_crystal_on_bedrock`
+  - llama: `true_ending:respawning/place_end_crystal_raycast`
+- **`true_ending:respawning/place_end_crystal_hit`**
+  - llamada por: `true_ending:respawning/place_end_crystal_raycast`
+- **`true_ending:respawning/place_end_crystal_raycast`**
+  - llamada por: `true_ending:respawning/place_end_crystal`, `true_ending:respawning/place_end_crystal_raycast`
+  - llama: `true_ending:respawning/place_end_crystal_hit`, `true_ending:respawning/place_end_crystal_raycast`
+- **`true_ending:respawning/set`**
+  - llamada por: `true_ending:respawning/a_main`
+
+## true_ending:settings
+
+- **`true_ending:settings/1`**
+  - llamada por: `true_ending:_settings`, `true_ending:action/ambience_0`, `true_ending:action/ambience_1`, `true_ending:action/ambience_2`, `true_ending:action/globalsound_0`, `true_ending:action/globalsound_1`, `true_ending:action/globalsound_preview`, `true_ending:other/reset_settings`, `true_ending:settings/2`
+  - llama: `true_ending:action/ambience_0`, `true_ending:action/ambience_1`, `true_ending:action/ambience_2`, `true_ending:action/globalsound_0`, `true_ending:action/globalsound_1`, `true_ending:action/globalsound_preview`, `true_ending:other/reset_settings`, `true_ending:settings/2`
+- **`true_ending:settings/2`**
+  - llamada por: `true_ending:action/music_boss_0`, `true_ending:action/music_boss_1`, `true_ending:action/music_defeat_0`, `true_ending:action/music_defeat_1`, `true_ending:action/music_slider_1`, `true_ending:action/music_slider_2`, `true_ending:action/music_slider_3`, `true_ending:settings/1`, `true_ending:settings/3`
+  - llama: `true_ending:action/music_boss_0`, `true_ending:action/music_boss_1`, `true_ending:action/music_defeat_0`, `true_ending:action/music_defeat_1`, `true_ending:action/music_slider_1`, `true_ending:action/music_slider_2`, `true_ending:action/music_slider_3`, `true_ending:settings/1`, `true_ending:settings/3`
+- **`true_ending:settings/3`**
+  - llamada por: `true_ending:action/crystalcount_0`, `true_ending:action/crystalcount_1`, `true_ending:action/guardphantom_0`, `true_ending:action/guardphantom_1`, `true_ending:action/pearlbreaking_0`, `true_ending:action/pearlbreaking_1`, `true_ending:settings/2`, `true_ending:settings/4`
+  - llama: `true_ending:action/crystalcount_0`, `true_ending:action/crystalcount_1`, `true_ending:action/guardphantom_0`, `true_ending:action/guardphantom_1`, `true_ending:action/pearlbreaking_0`, `true_ending:action/pearlbreaking_1`, `true_ending:settings/2`, `true_ending:settings/4`
+- **`true_ending:settings/4`**
+  - llamada por: `true_ending:action/crystal_beacon_0`, `true_ending:action/crystal_beacon_1`, `true_ending:action/dragontrail_0`, `true_ending:action/dragontrail_1`, `true_ending:settings/3`
+  - llama: `true_ending:action/crystal_beacon_0`, `true_ending:action/crystal_beacon_1`, `true_ending:action/dragontrail_0`, `true_ending:action/dragontrail_1`, `true_ending:settings/3`
+- **`true_ending:settings/set_value_dragonhealth`**
+  - llamada por: `true_ending:tick`
+  - llama: `true_ending:_settings`

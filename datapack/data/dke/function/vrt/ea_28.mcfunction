@@ -1,5 +1,0 @@
-# eye tick 28
-playsound minecraft:block.amethyst_block.chime master @a ~ ~ ~ 2.1 1.0
-# DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
-execute unless score $fv dke.vrt matches 1 run dpbvfx vfig ea_28 1
-execute if score $fv dke.vrt matches 1 run dpbvfx vfig ea_28 0

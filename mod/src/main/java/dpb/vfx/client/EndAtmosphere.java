@@ -21,7 +21,7 @@ public final class EndAtmosphere {
     /** 1.0.2g: fuerza de la niebla morada (0..1), a donde va y cuanto sube/baja por tick. */
     private static float fogK, fogTo, fogStep = 1f;
 
-    /** 1.0.2g: la niebla morada va hacia "to" en "ticks" ticks (lo manda el datapack con /dpbvfx fog). */
+    /** 1.0.2g: la niebla morada va hacia "to" en "ticks" ticks (lo mandan las funciones con /dpbvfx fog). */
     static void fog(float to, int ticks) {
         fogTo = Mth.clamp(to, 0f, 1f);
         fogStep = Math.max(1e-3f, Math.abs(fogTo - fogK) / Math.max(1, ticks));
@@ -40,7 +40,7 @@ public final class EndAtmosphere {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onFogColor);
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onFog);
-        NeoForge.EVENT_BUS.addListener(EndAtmosphere::onTick);
+        ClientHub.tick(EndAtmosphere::onTick);
         NeoForge.EVENT_BUS.addListener(EndAtmosphere::onRenderMob);
     }
 
@@ -68,7 +68,16 @@ public final class EndAtmosphere {
             e.setCanceled(true);
             return;
         }
-        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN || fogK <= 0.001f) return;
+        // DPB mod 1.0.57: sin niebla morada (Chaos Prison y Prime) tampoco queda la niebla espesa de la barra del dragon de vanilla
+        // (create_world_fog): niebla normal solo en el borde de la vista y cielo limpio / ejecutor: cliente / forzar: /dpbvfx fog 0 1
+        if (fogK <= 0.001f) {
+            float rd = Minecraft.getInstance().gameRenderer.getRenderDistance();
+            if (e.getMode() == FogRenderer.FogMode.FOG_SKY) { e.setNearPlaneDistance(0); e.setFarPlaneDistance(rd); }
+            else { e.setNearPlaneDistance(rd - Mth.clamp(rd / 10f, 4f, 64f)); e.setFarPlaneDistance(rd); }
+            e.setCanceled(true);
+            return;
+        }
+        if (e.getMode() != FogRenderer.FogMode.FOG_TERRAIN) return;
         float far = e.getFarPlaneDistance();
         e.setNearPlaneDistance(e.getNearPlaneDistance() + (far * 0.3f - e.getNearPlaneDistance()) * fogK);
         e.setFarPlaneDistance(far * (1f - 0.05f * fogK));

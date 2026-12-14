@@ -20,28 +20,34 @@ import java.util.Random;
  * horizonte negro con anillo de fotones, disco de acrecion morado inclinado que gira (mas rapido cerca del centro) y cae en
  * espiral, dos brazos de espiral, lineas de energia que vienen desde lejos curvandose hacia dentro, particulas de portal de
  * vanilla que llegan desde 30 bloques y la atraccion del jugador local (cada vez mas fuerte cuanto mas cerca).
- * Edad: 1..40 se forma (aviso en el suelo), 41..340 activo, despues se cierra.
+ * Edad: 1..70 se forma, 71..370 activo, despues se cierra. 1.0.16: ondas en el suelo que se cierran desde el alcance (30
+ * bloques) hacia el centro; todo sigue al nucleo, que se mueve.
  */
 final class BlackHoles {
     private BlackHoles() {}
 
-    private static final int WARN = 40;
-    private static final double R = 2.6, PULL = 20, LIFT = 3.5;   // 1.0.6: tiro constante en 20 bloques
+    private static final int WARN = 70;
+    private static final double R = 4.0, PULL = 30, LIFT = 5.0;   // 1.0.16: antes 2.6 y 20
     private static final Random RND = new Random();
 
     private static final class Streak { Vec3 p, v; int age, col; }
-    private static final class H { double x, y, z; int age, life, quiet; long seed; final List<Streak> st = new ArrayList<>(); }
+    private static final class H { int ent; double x, y, z, ox, oy, oz; int age, life, quiet; long seed; final List<Streak> st = new ArrayList<>(); }
     private static final List<H> HOLES = new ArrayList<>();
 
     static boolean empty() { return HOLES.isEmpty(); }
     static void clear() { HOLES.clear(); }
 
     /** Paquete del servidor: crea o sincroniza (edad) el agujero de esa posicion. */
-    static void sync(double x, double y, double z, int life, int age) {
-        for (H h : HOLES) if (Math.abs(h.x - x) < 1 && Math.abs(h.z - z) < 1) { h.age = age; h.life = life; h.quiet = 0; return; }
+    static void sync(int ent, double x, double y, double z, int life, int age) {
+        for (H h : HOLES) if (h.ent == ent) {
+            h.ox = h.x; h.oy = h.y; h.oz = h.z;
+            h.x = x; h.y = y; h.z = z;
+            h.age = age; h.life = life; h.quiet = 0;
+            return;
+        }
         if (HOLES.size() >= 4) return;
         H h = new H();
-        h.x = x; h.y = y; h.z = z; h.age = age; h.life = life; h.seed = RND.nextLong();
+        h.ent = ent; h.x = h.ox = x; h.y = h.oy = y; h.z = h.oz = z; h.age = age; h.life = life; h.seed = RND.nextLong();
         HOLES.add(h);
     }
 
@@ -65,7 +71,7 @@ final class BlackHoles {
             if (camD < 120) {
                 int n = active ? 10 : 3;
                 for (int i = 0; i < n; i++) {
-                    double r = 8 + RND.nextDouble() * 26, a = RND.nextDouble() * Math.PI * 2, yy = (RND.nextDouble() - 0.5) * r * 0.6;
+                    double r = 10 + RND.nextDouble() * 34, a = RND.nextDouble() * Math.PI * 2, yy = (RND.nextDouble() - 0.5) * r * 0.6;
                     mc.level.addAlwaysVisibleParticle(ParticleTypes.PORTAL, true, h.x, h.y, h.z, Math.cos(a) * r, yy, Math.sin(a) * r);
                 }
                 if (active && RND.nextInt(3) == 0) {   // aliento de dragon girando en el disco
@@ -82,7 +88,7 @@ final class BlackHoles {
             // lineas de energia que vienen de lejos y se curvan hacia dentro
             if (s > 0.05f && h.st.size() < 90) for (int i = 0; i < (active ? 3 : 1); i++) {
                 Streak k = new Streak();
-                double r = 16 + RND.nextDouble() * 24, a = RND.nextDouble() * Math.PI * 2, yy = (RND.nextDouble() - 0.5) * r * 0.5;
+                double r = 20 + RND.nextDouble() * 26, a = RND.nextDouble() * Math.PI * 2, yy = (RND.nextDouble() - 0.5) * r * 0.5;
                 k.p = c.add(Math.cos(a) * r, yy, Math.sin(a) * r);
                 Vec3 tg = new Vec3(-Math.sin(a), 0, Math.cos(a));
                 k.v = tg.scale(0.25).add(c.subtract(k.p).normalize().scale(0.15));
@@ -103,8 +109,8 @@ final class BlackHoles {
                 return false;
             });
             // atraccion del jugador local: cada vez mas fuerte al acercarse (el servidor lo traga en el horizonte)
-            // 1.0.6: tambien en creativo (antes no se notaba al probar); en el borde (20) un tiro leve que se escapa corriendo,
-            // a ~6 bloques iguala al sprint y mas cerca ya no se puede salir
+            // 1.0.6: tambien en creativo (antes no se notaba al probar); en el borde (30) un tiro leve que se escapa corriendo,
+            // a ~9 bloques iguala al sprint y mas cerca ya no se puede salir
             if (active && s > 0.5f && pl != null && !pl.isSpectator()) {
                 Vec3 d = c.subtract(pl.position().add(0, pl.getBbHeight() * 0.5, 0));
                 double dist = d.length();
@@ -131,7 +137,7 @@ final class BlackHoles {
         for (H h : HOLES) {
             float s = scale(h, pt);
             if (s <= 0.01f) continue;
-            Vec3 c = new Vec3(h.x, h.y, h.z);
+            Vec3 c = new Vec3(Mth.lerp(pt, h.ox, h.x), Mth.lerp(pt, h.oy, h.y), Mth.lerp(pt, h.oz, h.z));
             Vec3 toCam = cp.subtract(c);
             double rr = R * s;
             // plano del disco: inclinado 24 grados y con precesion lenta
@@ -139,20 +145,7 @@ final class BlackHoles {
             Vec3 n = new Vec3(Math.sin(tilt) * Math.cos(pre), Math.cos(tilt), Math.sin(tilt) * Math.sin(pre));
             Vec3 e1 = n.cross(new Vec3(0, 0, 1)).normalize(), e2 = n.cross(e1).normalize();
 
-            // aviso en el suelo durante la formacion: anillo de pixeles que se cierra
-            if (h.age < WARN + 10) {
-                VertexConsumer px = bs.getBuffer(tPx);
-                float wa = h.age < WARN ? 1f : Math.max(0f, 1 - (h.age + pt - WARN) / 10f);
-                double gr = 14 - 6 * Math.min(1, (h.age + pt) / WARN), gy = h.y - LIFT + 0.08;
-                int seg = 96;
-                for (int i = 0; i < seg; i++) {
-                    if ((i / 4) % 2 == 1) continue;
-                    double a = i * Math.PI * 2 / seg + time * 0.03;
-                    double x = h.x + Math.cos(a) * gr - cp.x, z = h.z + Math.sin(a) * gr - cp.z;
-                    flat(px, m, x, gy - cp.y, z, 0.16, 0xC68CFF, wa * (0.6f + 0.4f * Mth.sin(time * 0.4f)));
-                }
-            }
-
+            groundWaves(bs, m, cp, h, c, s, time, pt);
             // 1) halo grande detras (lente gravitacional)
             VertexConsumer gl = bs.getBuffer(tGl);
             float pulse = 0.85f + 0.15f * Mth.sin(time * 0.15f);
@@ -176,6 +169,55 @@ final class BlackHoles {
             quad(rg, m, c.subtract(cp), left, up, (float) (rr * 2.7) * pulse, 0xB04CFF, 0.45f * s);
             diskPass(bs, m, cp, h, c, e1, e2, n, toCam, rr, s, time, pt, left, up, false);
         }
+    }
+
+    /**
+     * 1.0.16: ondas del suelo: nacen en el borde del alcance (PULL) y se cierran hacia el centro, mas rapidas cuanto mas cerca, pegadas al
+     * terreno (altura del cliente en cada punto); el borde queda marcado con un anillo de rayas. En la formacion se ven mas lentas.
+     */
+    private static void groundWaves(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, H h, Vec3 c, float s, float time, float pt) {
+        Minecraft mc = Minecraft.getInstance();
+        VertexConsumer px = bs.getBuffer(ClientVfx.spriteType("px", false, false)), gl = bs.getBuffer(ClientVfx.spriteType("glow", false, true));
+        float in = Math.min(1f, (h.age + pt) / 12f) * Math.min(1f, (h.life - h.age - pt) / 15f);
+        if (in <= 0) return;
+        boolean active = h.age > WARN;
+        double base = c.y - LIFT;
+        int n = 5;
+        for (int k = 0; k < n; k++) {
+            double q = ((time * (active ? 0.016 : 0.009) + k / (double) n) % 1.0);
+            double r = PULL * (1 - Math.pow(q, 1.6));
+            float a = in * (float) (Mth.clamp(q * 8, 0, 1) * Mth.clamp((1 - q) * 5, 0, 1)) * 0.9f;
+            if (r > 1.5) ground(mc, gl, px, m, cp, c, base, r, 0.9 + 0.8 * (1 - q), k % 2 == 0 ? 0xB04CFF : 0xFF4FD8, a, 0, false);
+        }
+        ground(mc, gl, px, m, cp, c, base, PULL, 0.7, 0xC68CFF, in * (0.6f + 0.3f * Mth.sin(time * 0.2f)), time * 0.01, true);
+    }
+
+    private static void ground(Minecraft mc, VertexConsumer gl, VertexConsumer px, Matrix4f m, Vec3 cp, Vec3 c, double base, double r, double w,
+                               int col, float a, double turn, boolean dashed) {
+        int seg = (int) Mth.clamp(r * 4, 24, 112);
+        double[] y = new double[seg + 1];
+        for (int i = 0; i <= seg; i++) {
+            double an = i % seg * Math.PI * 2 / seg + turn;
+            int x = Mth.floor(c.x + Math.cos(an) * r), z = Mth.floor(c.z + Math.sin(an) * r);
+            int t = mc.level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+            y[i] = t <= mc.level.getMinBuildHeight() + 1 || Math.abs(t - base) > 14 ? base : t;   // vacio o torre: a la altura del agujero
+        }
+        for (int i = 0; i < seg; i++) {
+            if (dashed && (i / 3) % 2 == 1) continue;
+            double a0 = i * Math.PI * 2 / seg + turn, a1 = (i + 1) * Math.PI * 2 / seg + turn;
+            double h0 = Math.max(y[i], y[i + 1]) + 0.1 - cp.y;
+            band(gl, m, cp, c, a0, a1, r, w * 2.4, h0, col, a * 0.45f, true);
+            band(px, m, cp, c, a0, a1, r, w * 0.3, h0 + 0.01, mix(col, 0xFFFFFF, 0.45f), a, false);
+        }
+    }
+
+    private static void band(VertexConsumer vc, Matrix4f m, Vec3 cp, Vec3 c, double a0, double a1, double r, double w, double y, int col, float a, boolean soft) {
+        double r0 = Math.max(0, r - w / 2), r1 = r + w / 2, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1), x = c.x - cp.x, z = c.z - cp.z;
+        float v0 = soft ? 0f : 0.5f, v1 = soft ? 1f : 0.5f;
+        vtx(vc, m, x + c0 * r0, y, z + s0 * r0, 0.5f, v0, col, a);
+        vtx(vc, m, x + c1 * r0, y, z + s1 * r0, 0.5f, v0, col, a);
+        vtx(vc, m, x + c1 * r1, y, z + s1 * r1, 0.5f, v1, col, a);
+        vtx(vc, m, x + c0 * r1, y, z + s0 * r1, 0.5f, v1, col, a);
     }
 
     private static final int[] GRAD = {0xFFF4FF, 0xFF9CF0, 0xFF4FD8, 0xB04CFF, 0x6A1FB8, 0x3A0F70};
@@ -254,13 +296,6 @@ final class BlackHoles {
         vtx(vc, m, c.x - u.x() * h, c.y - u.y() * h, c.z - u.z() * h, 1, 0, col, a);
         vtx(vc, m, c.x + l.x() * h, c.y + l.y() * h, c.z + l.z() * h, 1, 1, col, a);
         vtx(vc, m, c.x + u.x() * h, c.y + u.y() * h, c.z + u.z() * h, 0, 1, col, a);
-    }
-
-    private static void flat(VertexConsumer vc, Matrix4f m, double x, double y, double z, double h, int col, float a) {
-        vtx(vc, m, x - h, y, z - h, 0, 0, col, a);
-        vtx(vc, m, x - h, y, z + h, 0, 1, col, a);
-        vtx(vc, m, x + h, y, z + h, 1, 1, col, a);
-        vtx(vc, m, x + h, y, z - h, 1, 0, col, a);
     }
 
     private static void vtx(VertexConsumer vc, Matrix4f m, double x, double y, double z, float uu, float vv, int c, float a) {

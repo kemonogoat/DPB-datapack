@@ -1,4 +1,0 @@
-# rune HOLD tick 90
-playsound minecraft:entity.dragon_fireball.explode master @a ~ ~ ~ 2.8 0.6
-# DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
-dpbvfx vfig ra_90 1
