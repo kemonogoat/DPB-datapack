@@ -75,6 +75,16 @@ final class AttackLines {
         if (kind == FLARE) flareEmbers(p, o.a, o.color);
     }
 
+    // DPB mod 1.0.68: llamarada pequena puesta desde el cliente (rastro del laser grueso de los rayos de la jaula) / ejecutor: cliente
+    // (ClientVfx.fireTrailTick) / forzar: /dpb attack cp/a34 o un rayo de la jaula que toque al jugador
+    static void flareAt(Vec3 p, float h, float w, int col, int life) {
+        if (LIST.size() > 200) return;
+        One o = new One();
+        o.kind = FLARE; o.color = col; o.a = h; o.b = w; o.life = Math.max(1, life);
+        o.p = o.p0 = p; o.d = o.d0 = p; o.seed = ++seeds * 131;
+        LIST.add(o);
+    }
+
     private static int tail(int kind) { return kind == SPEAR || kind == MARK || kind == HEX || kind == TBEAM || kind == ATOM || kind == CROWN || kind == UIRING ? 3 : 0; }
 
     private static void onTick(ClientTickEvent.Post e) {

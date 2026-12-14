@@ -97,6 +97,9 @@ final class CpLasers {
                 if (o.hold > 0) o.hold--;
                 o.heat = Mth.clamp(o.heat + (hot(o) ? 0.3f : -0.1f), 0, 1);
                 if (o.kind == HZRAY) { cutSparks(o); if (!hot(o) && RND.nextInt(22) == 0) zap(o); }   // DPB mod 1.0.60: + rayitos   // DPB mod 1.0.58: chispas de corte en el suelo, como antes
+                // DPB mod 1.0.66: los laseres que orbitan el dragon (34 LASER) dejan el aura de fuego morado de los rayos de la jaula
+                // donde tocan el suelo, siguiendo su giro / ejecutor: cliente / forzar: /dpb attack cp/a34
+                if (o.kind == ORBIT) ClientVfx.trailAt(-1_000_000 - o.key, o.d, 0xC060FF, 2f, 3);
                 if (o.touch && o.hit != null) {
                     sparks(o.hit, 4, 0xFF4030);
                     if (o.age % 5 == 0) shock(o.hit, 5f, 0xFF3A28);
@@ -133,11 +136,47 @@ final class CpLasers {
             q.vx = (-ox * back - oz * side) * sp; q.vz = (-oz * back + ox * side) * sp;
             q.vy = 0.14 + RND.nextDouble() * 0.25; q.grav = 0.05f; q.drag = 0.93f;
         }
+        // DPB mod 1.0.68: con el laser grueso (color fuego) saltan ademas chispas mas grandes de ese color / ejecutor: cliente / forzar: -
+        if (o.heat > 0.3f) for (int i = 0; i < 3; i++) {
+            ClientVfx.P q = ClientVfx.add(11, p.x + (RND.nextDouble() - 0.5) * 0.8, p.y + 0.1, p.z + (RND.nextDouble() - 0.5) * 0.8,
+                    RND.nextInt(3) == 0 ? 0xFFD080 : RND.nextBoolean() ? 0xFF7A1A : 0xFFB43D, 0.18f + RND.nextFloat() * 0.14f, 10 + RND.nextInt(12));
+            double an = RND.nextDouble() * Math.PI * 2, sp = 0.2 + RND.nextDouble() * 0.35;
+            q.vx = Math.cos(an) * sp - (moving ? dx * 0.2 : 0); q.vz = Math.sin(an) * sp - (moving ? dz * 0.2 : 0);
+            q.vy = 0.2 + RND.nextDouble() * 0.3; q.grav = 0.05f; q.drag = 0.92f;
+        }
         for (int i = 0; i < 3; i++) {
             double bx = p.x - dx * (0.5 + RND.nextDouble() * 3) + (RND.nextDouble() - 0.5) * 1.6, bz = p.z - dz * (0.5 + RND.nextDouble() * 3) + (RND.nextDouble() - 0.5) * 1.6;
             ClientVfx.P q = ClientVfx.add(0, bx, p.y + 0.2 + RND.nextDouble() * 0.6, bz, RND.nextInt(3) == 0 ? 0xFF9CF0 : RND.nextBoolean() ? 0xC060FF : 0xE070FF, 0.12f + RND.nextFloat() * 0.12f, 14 + RND.nextInt(14));
             q.vy = 0.05 + RND.nextDouble() * 0.07; q.vx = (RND.nextDouble() - 0.5) * 0.03; q.vz = (RND.nextDouble() - 0.5) * 0.03; q.drag = 0.96f;
         }
+    }
+
+    // DPB mod 1.0.68: rayo que lleva el rastro ftKey: rayo de la jaula (su clave) o laser que orbita el dragon (-1000000 - clave) /
+    // ejecutor: cliente / forzar: -
+    private static Beam trailBeam(int ftKey) {
+        for (Beam o : LIST) if (o.age <= o.life && ((o.kind == HZRAY && o.key == ftKey) || (o.kind == ORBIT && -1_000_000 - o.key == ftKey))) return o;
+        return null;
+    }
+
+    // DPB mod 1.0.68: calor del laser grueso (0 linea fina, 1 grueso color fuego) para el rastro / ejecutor: cliente (ClientVfx) / forzar: -
+    static float trailHeat(int ftKey) {
+        Beam o = trailBeam(ftKey);
+        return o == null ? 0 : o.heat;
+    }
+
+    // DPB mod 1.0.68: pie del laser tal como se dibuja este fotograma (para que el rastro salga pegado a el, no adelantado) /
+    // ejecutor: cliente (ClientVfx.fireTrailsDraw) / forzar: -
+    static Vec3 trailFoot(int ftKey, float pt) {
+        Beam o = trailBeam(ftKey);
+        if (o == null) return null;
+        float k = Mth.clamp(o.age - o.upd + pt, 0, 1);
+        return o.kind == HZRAY ? o.p0.lerp(o.p, k) : o.d0.lerp(o.d, k);
+    }
+
+    // DPB mod 1.0.63: color del rayo de la jaula (para su aura de rastro); morado si no esta / ejecutor: cliente (ClientVfx.fireTrailsDraw) / forzar: -
+    static int colorOf(int key) {
+        for (Beam o : LIST) if (o.kind == HZRAY && o.key == key) return o.col;
+        return 0xC060FF;
     }
 
     // DPB mod 1.0.59: pie del rayo de la jaula (para la llamarada si su entidad no esta en el cliente) / ejecutor: cliente (ClientVfx.fireTrailTick) / forzar: -
@@ -262,7 +301,7 @@ final class CpLasers {
         if (hs <= 0.01f) return;
         float al = fade * hs;
         Vec3 c = o.hit != null ? o.hit : b;
-        TexBeams.goldBeam(bs, m, cp, l, u, a, o.kind == HZRAY ? b : c, al, time);   // DPB mod 1.0.56: en los rayos de la jaula, toda la columna
+        TexBeams.goldBeam(bs, m, cp, l, u, a, o.kind == HZRAY ? b : c, al, time, o.kind != HZRAY);   // DPB mod 1.0.63: sin circulos magicos en los rayos de la jaula   // DPB mod 1.0.56: en los rayos de la jaula, toda la columna
         if (o.kind == HZRAY && !o.touch) return;   // DPB mod 1.0.57: el estallido solo mientras toca al jugador
         float pulse = 0.5f + 0.5f * Mth.sin(time * 1.7f);
         VertexConsumer fl = bs.getBuffer(ClientVfx.spriteType("cpl_flare", false, true));

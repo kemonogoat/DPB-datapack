@@ -276,16 +276,20 @@ final class TexBeams {
 
     // DPB mod 1.0.54: laser grueso dorado de "beams recursos" (cinta que late, circulo magico en la boca y en el choque); desde 1.0.54
     // lo usa CpLasers cuando un laser que gira alcanza a un jugador / ejecutor: cliente / forzar: /dpb attack cp/a7
-    static void goldBeam(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, float al, float time) {
+    static void goldBeam(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, float al, float time) { goldBeam(bs, m, cp, l, u, a, b, al, time, true); }
+    // DPB mod 1.0.63: sigils = circulos magicos de los extremos (los rayos de la jaula van sin ellos) / ejecutor: cliente / forzar: /dpb attack cp/a23
+    static void goldBeam(MultiBufferSource bs, Matrix4f m, Vec3 cp, Vector3f l, Vector3f u, Vec3 a, Vec3 b, float al, float time, boolean sigils) {
         VertexConsumer gl = bs.getBuffer(ClientVfx.spriteType("glow", false, true));
         texBeam(bs.getBuffer(ClientVfx.spriteType("beam_gold", false, true)), m, cp, a, b, 2.8f * (0.92f + 0.08f * Mth.sin(time * 1.7f)), 7f, time * 0.35f, 0xFFFFFF, al);
         Intro.ribbon(gl, m, a.subtract(cp), b.subtract(cp), 7f, 0xFF7A1A, al * 0.35f);
         Vec3 dn = b.subtract(a);
         if (dn.lengthSqr() < 1e-6) return;
         dn = dn.normalize();
-        VertexConsumer sg = bs.getBuffer(ClientVfx.spriteType("beam_sigil", false, true));
-        sigil(sg, m, cp, a.add(dn.scale(1.5)), dn, 4.5f, time * 0.08f, al);
-        sigil(sg, m, cp, b.subtract(dn.scale(0.3)), dn, 5f, -time * 0.1f, al * 0.8f);
+        if (sigils) {
+            VertexConsumer sg = bs.getBuffer(ClientVfx.spriteType("beam_sigil", false, true));
+            sigil(sg, m, cp, a.add(dn.scale(1.5)), dn, 4.5f, time * 0.08f, al);
+            sigil(sg, m, cp, b.subtract(dn.scale(0.3)), dn, 5f, -time * 0.1f, al * 0.8f);
+        }
         billboard(gl, m, a.subtract(cp), l, u, 4.5f, 0, 0xFFB43D, al * 0.8f);
         billboard(gl, m, b.subtract(cp), l, u, 5.5f + Mth.sin(time * 0.9f), 0, 0xFFB43D, al * 0.8f);
         billboard(gl, m, b.subtract(cp), l, u, 2.2f, 0, 0xFFFFFF, al * 0.8f);

@@ -132,7 +132,9 @@ public final class ClientVfx {
     private static final class Emit { int ent, life, age; }
     private static final List<Aura> AURAS = new ArrayList<>();
     /** 1.0.2g: estela de fuego por el suelo (pilares sueltos de Chaos Prison): puntos x, suelo, z del camino, el primero el mas nuevo. */
-    private static final class FTrail { int ent, life, age; float size = 1; final java.util.ArrayDeque<double[]> pts = new java.util.ArrayDeque<>(); }
+    private static final class FTrail { int ent, life, age, col = -1; float size = 1, heat; Vec3 at;   // DPB mod 1.0.68: heat = laser grueso
+         // DPB mod 1.0.66: at/col = rastro sin entidad (34 LASER)
+        final java.util.ArrayDeque<double[]> pts = new java.util.ArrayDeque<>(); }
     private static final List<FTrail> FTRAILS = new ArrayList<>();
     /** 1.0.2h: pilares de luz que sustituyen a los beacons (siguen a su entidad; el servidor los renueva cada tick). */
     private static final class LPillar { int ent, color, life, age, tot; double lx, ly, lz, dx, dz; boolean has; Vec3 at, atO; }   // 1.0.5: tot = ticks desde que aparecio (fade in)   // 1.0.2j: at = posicion del servidor (si la entidad no esta en el cliente)
@@ -2323,55 +2325,75 @@ public final class ClientVfx {
     private static boolean fireTrailTick(Minecraft mc, FTrail ft) {
         Entity en = mc.level.getEntity(ft.ent);
         // 1.0.5: sin la entidad en el cliente (lejos), el fuego sigue la posicion que manda el servidor para su pilar de luz
-        Vec3 ep = en != null ? en.position() : null;
+        Vec3 ep = CpLasers.trailFoot(ft.ent, 1f);   // DPB mod 1.0.68: el pie del laser primero (con la entidad el rastro iba adelantado)
+        if (ep == null && en != null) ep = en.position();
         if (ep == null) for (LPillar lp : LPILLARS) if (lp.ent == ft.ent && lp.at != null && lp.at.lengthSqr() > 0) { ep = lp.at; break; }
         if (ep == null) ep = CpLasers.groundOf(ft.ent);   // DPB mod 1.0.59: desde 1.0.56 los rayos de la jaula ya no tienen pilar de luz
+        if (ep == null) ep = ft.at;   // DPB mod 1.0.66: rastro puesto desde el cliente (trailAt)
         if (++ft.age >= ft.life + 16 || (ep == null && ft.pts.isEmpty())) return true;
+        ft.heat = CpLasers.trailHeat(ft.ent);
         if (ep != null && ft.age < ft.life) {
             int g = (int) Math.round(pillarGround(mc, ep.x, ep.y, ep.z));
             ft.pts.addFirst(new double[]{ep.x, g, ep.z});
+            // DPB mod 1.0.68: con el laser grueso deja pequenas llamaradas color fuego detras / ejecutor: cliente / forzar: -
+            if (ft.heat > 0.5f && ft.age % 4 == 0 && ft.pts.size() > 3) {
+                double[] q = ft.pts.toArray(new double[0][])[2 + RND.nextInt(Math.min(6, ft.pts.size() - 2))];
+                AttackLines.flareAt(new Vec3(q[0] + RND.nextGaussian() * 0.4, q[1], q[2] + RND.nextGaussian() * 0.4), 1.6f + RND.nextFloat() * 1.4f, 0.5f + RND.nextFloat() * 0.3f, RND.nextBoolean() ? 0xFF7A1A : 0xFF5A00, 12 + RND.nextInt(8));
+            }
             if (RND.nextInt(3) == 0) {   // DPB mod 1.0.58: brasa VFX morada en vez de la llama de alma vanilla / ejecutor: cliente / forzar: rayos de la jaula
                 P q = add(0, ep.x + RND.nextGaussian() * 0.5, g + 0.2, ep.z + RND.nextGaussian() * 0.5, RND.nextBoolean() ? 0xC060FF : 0xFF9CF0, 0.12f, 16 + RND.nextInt(10));
                 q.vy = 0.05; q.drag = 0.96f;
             }
         } else if (!ft.pts.isEmpty()) ft.pts.pollLast();   // al acabar se apaga de la cola hacia la cabeza
-        while (ft.pts.size() > (int) (28 * ft.size)) ft.pts.pollLast();   // 1.0.2g: mas larga con mas tamano; DPB mod 1.0.60: 16 -> 28 (rastro mas largo)
+        while (ft.pts.size() > (int) (20 * ft.size)) ft.pts.pollLast();   // DPB mod 1.0.65: 28 -> 20 (rastro mas corto)   // 1.0.2g: mas larga con mas tamano; DPB mod 1.0.60: 16 -> 28 (rastro mas largo)
         return false;
     }
 
-    /** Cinta de fuego morado (textura fire_wall animada) de 5 bloques que baja y se apaga hacia la cola, con una capa clara dentro. */
-    // DPB mod 1.0.62: una sola llama con la silueta de rastro.png (hz_fire 128x32 por fotograma, pixelada); sin la segunda capa
-    // DPB mod 1.0.61: mas baja y pixelada (hz_fire sin suavizar)
-    // DPB mod 1.0.60: llamarada 2D de los rayos de la jaula (como antes, pared de fuego por el rastro), con textura nueva hz_fire
-    // (kit/tools/gen_hzfire.py: 8 fotogramas de lenguas suaves en mosaico, sin estirarse) y un rastro mas largo y alto: capa morada
-    // ancha y capa rosa/blanca interior mas baja, que se apagan hacia la cola; resplandor en el suelo / ejecutor: cliente / forzar:
-    // automatico en Chaos Prison (dpbvfx firetrail)
+    // DPB mod 1.0.66: rastro de aura sin entidad: lo alarga y le pone el punto del suelo que sigue (key propia, negativa) /
+    // ejecutor: cliente (CpLasers.onTick, 34 LASER) / forzar: /dpb attack cp/a34
+    static void trailAt(int key, Vec3 p, int col, float size, int life) {
+        FTrail ft = null;
+        for (FTrail o : FTRAILS) if (o.ent == key) ft = o;
+        if (ft == null) { if (FTRAILS.size() >= 96) return; ft = new FTrail(); ft.ent = key; FTRAILS.add(ft); }
+        ft.at = p; ft.col = col; ft.size = size; ft.life = ft.age + life;
+    }
+
+    // DPB mod 1.0.67: rastro de los rayos de la jaula y de los laseres que orbitan el dragon (34 LASER) = la misma aura de fuego
+    // morado de los pilares del Final Roar (referencia.png): cinta fire_wall animada paralela al camino, capa morada B04CFF y capa
+    // clara E89AFF mas baja, que baja y se apaga hacia la cola; un poco mas alta que la del Final Roar (7,5 bloques en vez de 6).
+    // Sustituye al aura de 1.0.63-1.0.66 (hz_aura) / ejecutor: cliente / forzar: automatico en Chaos Prison, /dpb attack cp/a34
     private static void fireTrailsDraw(MultiBufferSource.BufferSource bs, Matrix4f m, Vec3 cp, Minecraft mc, Vector3f left, float pt) {
-        VertexConsumer fv = bs.getBuffer(spriteType("hz_fire", false)), gl = bs.getBuffer(spriteType("glow", false, true));
+        VertexConsumer fv = bs.getBuffer(spriteType("fire_wall", false));
         float time = (mc.level.getGameTime() % 100000L) + pt;
         int fi = Math.floorMod((int) (time / 2), 8);
-        float v0 = fi / 8f, v1 = (fi + 1) / 8f;
+        float fv0 = fi / 8f, fv1 = (fi + 1) / 8f;
         for (FTrail ft : FTRAILS) {
             float fade = Math.min(1f, (ft.life + 16 - ft.age) / 16f);
+            // DPB mod 1.0.68: con el laser grueso el rastro crece y toma su color fuego; empieza en el pie del laser dibujado
+            float hh = ft.heat * ft.heat * (3 - 2 * ft.heat), H = 7.5f * (1 + 0.6f * hh);
+            int c1 = mix(0xB04CFF, 0xFF7A1A, hh), c2 = mix(0xE89AFF, 0xFFD080, hh);
             int n = ft.pts.size(), k = 0;
             double[] a = null;
-            float u = 0;
-            for (double[] b : ft.pts) {
+            Vec3 foot = CpLasers.trailFoot(ft.ent, pt);
+            java.util.Iterator<double[]> itp = ft.pts.iterator();
+            if (foot != null && itp.hasNext()) { double[] h = itp.next(); a = new double[]{foot.x, h[1], foot.z}; k = 1; }
+            while (itp.hasNext()) {
+                double[] b = itp.next();
                 if (a != null) {
-                    double ddx = a[0] - b[0], ddz = a[2] - b[2], dl = Math.sqrt(ddx * ddx + ddz * ddz);
-                    if (dl > 8) break;
+                    double ddx = a[0] - b[0], ddz = a[2] - b[2];
+                    if (ddx * ddx + ddz * ddz > 400) break;   // salto: no es el mismo camino (como en el Final Roar)
                     float s0 = (k - 1f) / Math.max(1, n - 1), s1 = k / (float) Math.max(1, n - 1);
-                    // DPB mod 1.0.62: una sola llama por todo el rastro (como rastro.png): la textura lleva la silueta (alta junto al rayo,
-                    // dientes hacia atras, baja hacia la cola), asi que u va de 0 (rayo) a 1 (cola) y el alto es fijo
-                    float H = 4.5f * ft.size * (0.95f + 0.05f * Mth.sin(time * 0.3f + ft.ent));
-                    float a0 = fade * (1 - 0.5f * s0), a1 = fade * (1 - 0.5f * s1);
-                    float u0 = s0, u1 = s1;
-                    double ax = a[0] - cp.x, ay = a[1] - 0.1 - cp.y, az = a[2] - cp.z, bx = b[0] - cp.x, by = b[1] - 0.1 - cp.y, bz = b[2] - cp.z;
-                    v(fv, m, ax, ay, az, u0, v1, 0xC060FF, a0);
-                    v(fv, m, bx, by, bz, u1, v1, 0xC060FF, a1);
-                    v(fv, m, bx, by + H, bz, u1, v0, 0xC060FF, a1);
-                    v(fv, m, ax, ay + H, az, u0, v0, 0xC060FF, a0);
-                    if ((k & 3) == 1) Intro.annulus(gl, m, (float) ax, (float) ay + 0.25f, (float) az, 0.2f, 1.6f * ft.size * (1 - 0.5f * s0), 12, 0xB04CFF, a0 * 0.3f);
+                    float h0 = H * (1 - 0.8f * s0), h1 = H * (1 - 0.8f * s1);
+                    float a0 = fade * (1 - s0), a1 = fade * (1 - s1);
+                    double ax = a[0] - cp.x, az = a[2] - cp.z, bx = b[0] - cp.x, bz = b[2] - cp.z, ya = a[1] - 0.25 - cp.y, yb = b[1] - 0.25 - cp.y;
+                    v(fv, m, ax, ya, az, s0, fv1, c1, a0);
+                    v(fv, m, bx, yb, bz, s1, fv1, c1, a1);
+                    v(fv, m, bx, yb + h1, bz, s1, fv0, c1, a1);
+                    v(fv, m, ax, ya + h0, az, s0, fv0, c1, a0);
+                    v(fv, m, ax, ya, az, s0, fv1, c2, a0);
+                    v(fv, m, bx, yb, bz, s1, fv1, c2, a1);
+                    v(fv, m, bx, yb + h1 * 0.6, bz, s1, fv0, c2, a1);
+                    v(fv, m, ax, ya + h0 * 0.6, az, s0, fv0, c2, a0);
                 }
                 a = b; k++;
             }

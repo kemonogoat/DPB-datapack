@@ -1,25 +1,19 @@
-Dragon Prime Battle - DPB mod 1.0.62 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.68 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
 
-[DPB mod 1.0.62]
-- Llamarada de los rayos de la jaula como rastro.png: una sola llama pixelada por todo el rastro, alta junto al rayo y que baja hacia la cola, con el borde claro en dientes inclinados hacia atras que avanzan (ya no muchas llamas puntiagudas juntas). Siguen las chispas de corte.
-  Probar: /dpb goto chaos
+[DPB mod 1.0.68]
+- Laseres que orbitan el dragon en Chaos Prison: con el laser grueso (color fuego) el rastro crece y toma ese color, saltan chispas de corte mas grandes de ese color y deja pequenas llamaradas detras.
+- El rastro empieza en el pie del laser tal como se dibuja (antes iba un poco adelantado).
 
-[DPB mod 1.0.61]
-- Llamarada del rastro de los rayos de la jaula mas baja (7 -> 4,2 bloques) y pixelada (textura de 32x32 sin suavizar).
-  Probar: /dpb goto chaos
+[DPB mod 1.0.67]
+- Rastro de los rayos de la jaula y de los laseres que orbitan el dragon (34 LASER) = la misma aura de fuego morado de los pilares del Final Roar (referencia.png), un poco mas alta (7,5 bloques). Solo cambia el rastro: los laseres y el Final Roar siguen igual.
 
-[DPB mod 1.0.60]
-- Llamarada de los rayos de la jaula otra vez en 2D (pared de fuego por el rastro), con textura nueva (lenguas suaves animadas en 8 fotogramas, sin estirarse) y un rastro mas largo y alto; fuera la llama 3D.
-- La linea fina de los rayos suelta de vez en cuando rayitos en zigzag que aparecen de golpe (a veces con rama).
-  Probar: /dpb goto chaos
+[DPB mod 1.0.66]
+- Los laseres que orbitan el dragon (34 LASER) dejan el aura de fuego morado de los rayos de la jaula donde tocan el suelo, siguiendo su giro.
+- Textura del aura con menos pixeles (32x32, mechones mas gruesos) y bloom: capa suavizada mas alta y ancha detras y resplandor del suelo mas fuerte.
 
-[DPB mod 1.0.59]
-- Rayos de la jaula: vuelve la llamarada del rastro y con mejor animacion: lenguas de fuego animadas que se mecen y bajan hacia la cola (morado, rosa y blanco), llama 3D que ondula en la cabeza, resplandor en el suelo y pared de fuego mas suave. Sigue al rayo aunque su entidad no este en el cliente.
-  Probar: /dpb goto chaos
+[DPB mod 1.0.65]
+- Aura de rastro de los rayos de la jaula: textura nueva de mechones de llama finos y curvos (estilo "rastro referencia.png", pixelada y animada), en 3 capas con distinta opacidad, alto y desfase, y resplandor suave del color del laser. Rastro mas corto (28 -> 20).
 
-[DPB mod 1.0.58]
-- Rayos de la jaula: vuelven las chispas VFX que saltan del suelo como si lo cortaran (y brasas moradas detras); orbe pequena que late donde el rayo toca los bloques.
-- Fuera las particulas vanilla de los rayos: llama de alma del rastro de fuego, chispas de fuego al abrirse y flash/end_rod/flame al aparecer.
-- El laser grueso ya sale en todos los rayos: se mira la misma columna de 3x3 que hace dano (antes fallaba en rayos sobre torres o el vacio).
-  Probar: /dpb goto chaos
+[DPB mod 1.0.64]
+- Aura de rastro de los rayos de la jaula animada y con textura pixelada (hz_aura: lenguas que suben y motas, 8 fotogramas), con el mismo degradado de color a blanco.
