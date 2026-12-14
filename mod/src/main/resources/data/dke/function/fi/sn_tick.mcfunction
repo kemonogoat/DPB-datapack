@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # DPB mod 1.0.28: tick del nucleo de la supernova: solo sonidos (la imagen la dibuja el mod, lines nova). Vive 46 ticks. Ejecutor: marcador dke.snk. Forzar: /dpb attack furious_fission
 scoreboard players add @s dke.fi 1
 execute if score @s dke.fi matches 47.. run return run kill @s

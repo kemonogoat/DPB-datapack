@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # cada tick mientras $va>=1 (desde p2/sched)
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ev.mark,limit=1] run return run function dke:ev/end
 scoreboard players add $va dke.ev 1

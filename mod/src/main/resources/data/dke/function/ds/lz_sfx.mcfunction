@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # DPB mod 1.0.30: sonido del laser al barrer el suelo (ejecutor: cabeza del laser, en el suelo; cada 2 ticks desde ds/ph4): impacto
 # propio (dke:fx.laser.hit: chisporroteo + golpe seco + chasquido) con tono que varia, un zumbido grave y cada segundo un trueno
 # lejano. Antes: extinguish + guardian + trident thunder + sonic boom. Forzar: /function dke:force/deathstrike

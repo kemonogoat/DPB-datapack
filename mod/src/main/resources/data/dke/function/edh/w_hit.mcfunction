@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.16: la rueda ya no desaparece ni se parte al golpear a alguien: sigue de largo (cada jugador, un golpe por segundo como mucho: dke.edhc). La furiosa conserva lo suyo (edh/f_hit) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 # Ultimate v216: la rueda furiosa (dke.edh.f) no se parte: llama a edh/f_hit / ejecutor: rueda dke.edh.w / forzar: /function dke:force/furious_eye_dash
 # Ultimate v213: choca tambien con jugadores en creativo (se parte igual; el juego no les quita vida) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash

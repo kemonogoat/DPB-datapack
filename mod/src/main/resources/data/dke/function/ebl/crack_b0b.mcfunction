@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v1: grieta, banda 0 (radio 0-4), mitad b; sigue la superficie (positioned over motion_blocking_no_leaves)

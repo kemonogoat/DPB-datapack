@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # rune tick 27
 playsound minecraft:block.beacon.ambient master @a ~ ~ ~ 2.1 0.84
 playsound minecraft:entity.ender_dragon.flap master @a ~ ~ ~ 1.05 1.0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Ejecutor: tridente volando, en su posicion. Velocidad de los ojos de ender de las torres: 2 bloques/tick (40 b/s), en 8 sub-pasos de 0,25 comprobando bloque y jugador en cada uno; se clava en el primer bloque solido. Dano de 10 al primer jugador que toque (y sigue hasta clavarse)
 scoreboard players add @s dke.omt 1
 scoreboard players set $k dke.omt 0

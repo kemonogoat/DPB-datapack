@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0: el hacha lanzada llega al suelo: se pone en C (marcador dke.ebl.c con su id) con la pose del hacha clavada (ebl/axe_s), interpolada en 1 tick / ejecutor: item_display dke.ebl.ath / forzar: /function dke:force/ender_blade
 scoreboard players operation $k dke.ebl = @s dke.ebl
 execute as @e[type=minecraft:marker,tag=dke.ebl.c] if score @s dke.ebl = $k dke.ebl run tag @s add dke.ebl.tg

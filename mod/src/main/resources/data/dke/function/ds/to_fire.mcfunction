@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 stopsound @a hostile dke:deathstrike.charge
 scoreboard players set $ph dke.ds 4
 execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.8 0.5

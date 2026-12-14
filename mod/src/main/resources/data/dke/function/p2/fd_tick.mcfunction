@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # v321: FURIOUS DIVE, cada tick mientras $fd>=1 (desde p2/sched). $fd = ticks desde el inicio; $fdb = ticks desde la explosion central (0 = aun no).
 execute unless score $fd dke.sq matches 1.. run return 0
 scoreboard players add $fd dke.sq 1

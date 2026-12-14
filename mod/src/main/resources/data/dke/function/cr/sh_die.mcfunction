@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: explosion morada del mod; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
 # explosion falsa (solo particulas y sonido); los disparos pendientes se cancelan, los ya lanzados siguen hasta su alcance.
 function dke:dv/c {c:"burst ~ ~0.9 ~ 9933e6 3.5"}

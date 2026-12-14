@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE VIRTUE-H | Prime (fase 3) | id 5
+# DPB mod 1.0.69: ATAQUE que hace: rayo horizontal (estilo Virtues de ULTRAKILL) que barre la isla hacia el jugador / ejecutor: dragon / forzar: /dpb attack virtue_h
 # Ataque VIRTUE (inspirado en las Virtues de ULTRAKILL). Ejecutor: dragon real de fase 2, en su posicion. Forzar: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:vrt/start
 execute if score $act dke.vrt matches 1 run return 0
 tag @a remove dke.vrt.t

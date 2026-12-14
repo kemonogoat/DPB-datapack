@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: marcador de la jaula, en su posicion (global, cada tick). Dura 200 ticks
 scoreboard players add @s dke.lst 1
 scoreboard players operation $m dke.cr = @s dke.lst

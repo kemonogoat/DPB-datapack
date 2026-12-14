@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v134: marca donde esta el jugador (dke.sd.pt) para medir el largo. Antes v133: la grieta vuelve al taladro y fija su direccion hacia el jugador mas cercano (ya no lo persigue). Ejecutor: global. Forzar: /function dke:force/soul_drill
 execute at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run tp @e[type=minecraft:marker,tag=dke.sd.k,limit=1] ~ ~ ~
 scoreboard players set $kl dke.sd 0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v129: lanza una mina en direccion y fuerza al azar (cae a 6, 9 o 12 bloques). Ejecutor: marcador dke.lzr.zone. Forzar: /function dke:force/furious_blast
 summon minecraft:item_display ~ ~0.5 ~ {Tags:["dke.fbl.m","dke.fbl.mn"],item:{id:"illagerinvasion:magical_fire_charge",count:1},item_display:"fixed",teleport_duration:1,view_range:6f,brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[1.4f,1.4f,1.4f],translation:[0f,0f,0f]}}

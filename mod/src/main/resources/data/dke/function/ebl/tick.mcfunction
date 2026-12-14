@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # ENDER BLADE (v124). Llamada cada tick desde dke:p2/tick. Interruptor: $p2ebl dke.compat (1 = activo). Espera inicial $ecd, luego $epm milesimas por tick con el dragon quieto (bosstime 219..220).
 execute if entity @e[type=minecraft:item_display,tag=dke.ebl.d,limit=1] run function dke:ebl/dtick
 # Ultimate v143: hachas voladoras del QTE (dke.ebx). Ejecutor: global. Forzar: /function dke:force/ender_blade

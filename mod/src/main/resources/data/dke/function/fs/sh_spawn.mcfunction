@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # crea un shulker de FURIOUS SHOT en la posicion de contexto (invulnerable, glow amarillo como el de fuego)
 summon minecraft:shulker ~ ~ ~ {NoAI:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,Glowing:1b,Color:10b,Peek:100b,AttachFace:0b,PersistenceRequired:1b,Health:1000f,attributes:[{id:"minecraft:generic.max_health",base:1000}],Tags:["dke.fs.sh","dke.fs.new"]}

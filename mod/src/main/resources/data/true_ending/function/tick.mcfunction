@@ -21,7 +21,7 @@ execute if score ambience trueEnding_settings matches 1 in the_end positioned 0 
 execute in the_end positioned 0 80 0 if entity @p[distance=..128] if entity @e[type=ender_dragon,distance=..256,limit=1] run function true_ending:ambience/a_main
 
 #dragon
-execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,tag=!trueEnding_dragon_noAI] unless score @s dke.phase matches 0 if data entity @s DragonPhase at @s run function true_ending:boss/a_main
+execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,tag=!trueEnding_dragon_noAI] unless score @s dke.phase matches 0 at @s run function true_ending:boss/a_main
 
 #xp
 execute in the_end positioned 0 90 0 as @e[distance=..24,type=experience_orb] run function true_ending:other/xp

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: jugador alcanzado por el tridente. 10 hp, sonido de tridente golpeando una entidad, +1 impacto; a los 3 se genera la jaula
 damage @s 10 minecraft:trident
 playsound minecraft:item.trident.hit hostile @a[distance=..40] ~ ~ ~ 2 1

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: sin humo de particulas (la estela la dibuja el mod); ejecutor: proyectil / forzar: Crystal Raid o Chimera
 execute if score @s dke.cpd matches 1 run return 0
 $execute at @s run tp @s ^ ^ ^$(d)

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de RAIN AMETHYST (Prime)
 # Ultimate v93 RAIN AMETHYST (Prime, id 29): primer hueco de aire con suelo debajo en esta columna y pone ahi la amatista. Ejecutor: marker del centro, posicion = columna. Forzar: /function dke:force/rain_amethyst
 execute if block ~ ~4 ~ #dke:sk_pass unless block ~ ~3 ~ #dke:sk_pass positioned ~ ~4 ~ align y run return run function dke:ra/spike
 execute if block ~ ~3 ~ #dke:sk_pass unless block ~ ~2 ~ #dke:sk_pass positioned ~ ~3 ~ align y run return run function dke:ra/spike

@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE RAIN AMETHYST | Prime (fase 3) | id 29
+# DPB mod 1.0.69: ATAQUE que hace: 3 racimos de amatista (1 al jugador mas cercano, 2 al azar); el que acierta crea un shulker / ejecutor: dragon / forzar: /dpb attack rain_amethyst
 # Ultimate v94: 1 amatista va al jugador mas cercano al dragon y las otras 2 al azar. Ejecutor: dragon. Forzar: /function dke:force/rain_amethyst
 # Ultimate v93 RAIN AMETHYST (Prime, id 29): el dragon dispara 3 amethyst clusters: 1 al jugador mas cercano y 2 a partes al azar de la isla (separados unos 120 grados, a 10-30 bloques del centro, dentro del anillo de pilares). Cada uno hace 3 olas: circulo r5 (2 s de aviso), anillo 5-20 (3 s) y anillo 20-35 (3 s); al acabar cada aviso brotan amatistas en el area y quien este dentro recibe una amatista debajo (40 de dano tipo mob_attack del dragon). Ejecutor: dragon (p2/sq_pick, id 29). Forzar: /function dke:force/rain_amethyst
 execute if score $raa dke.ra matches 1.. run return 0

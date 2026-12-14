@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # Ultimate v207: OBSIDIAN DISK +20 % de velocidad (paso 0.18: 10.8 / 21.6 b/s) y +10 % de tamano (9.625 bloques) / forzar: /function dke:force/obsidian_disk
 # Ultimate v206: OBSIDIAN DISK 25 % mas grande (8.75 bloques) / forzar: /function dke:force/obsidian_disk
 # Ultimate v203: el disco se abre en 20 ticks (la llorosa un poco mas fina para que no parpadee) / ejecutor: global / forzar: /function dke:force/obsidian_disk

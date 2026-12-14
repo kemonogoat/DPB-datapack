@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: guarda el bloque en la columna a y=2 (clone), pone lava y crea el marcador dke.fdk.rb que lo devuelve a los 20 s (fdk/rb_tick); no toca #dke:fdr_bad, lava ni bloques ya guardados / ejecutor: global (centro del bloque) / forzar: /function dke:force/furious_disk
 execute if block ~ ~ ~ #dke:osl_soft run return 0
 execute if block ~ ~ ~ #dke:fdr_bad run return 0

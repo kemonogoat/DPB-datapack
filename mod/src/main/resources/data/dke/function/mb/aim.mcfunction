@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de METEOR BURST (Prime)
 # Ultimate v89 METEOR BURST (Prime, antes a23 de Chaos Prison): apunta el bloque a un jugador al azar. Ejecutor: bloque lanzado. Forzar: /function dke:force/meteor_burst
 tag @s add dke.mbfl
 scoreboard players set @s dke.mb 0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # siguiente ataque de la lista: 1 ender blade, 2 ugly impact, 3 blast, 4 furious virtue-v, 5 ender fission, 6 furious dodge, 7 shocktrain, 8 furious virtue-h
 scoreboard players add $hcn dke.hc 1
 scoreboard players set $hcd dke.hc 5

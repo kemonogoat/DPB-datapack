@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.28: onda expansiva de la 3a FURIOUS FISSION con lineas del mod (anillos horizontales, dos aros verticales y rayas por el suelo, 14 ticks) en lugar de shapes de puntos; se mantienen los sonidos. Ejecutor: dragon ($fw 1..14). Forzar: /dpb attack furious_fission
 execute if score $fw dke.fi matches 1 run dpbvfx lines wave ~ ~ ~ 44 0 FF7A1A 16

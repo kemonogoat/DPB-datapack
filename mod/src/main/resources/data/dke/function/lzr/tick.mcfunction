@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # Ataque del dragon (fase 2): 4 formas de aviso (blanco -> negro) sobre el jugador mas cercano, laser instantaneo y explosion de creeper cargado en el suelo marcado.
 # Llamada cada tick desde dke:p2/tick. Interruptor: $p2laser dke.compat (1 = activo). Estado: $act/$t/$n/$m en dke.lzr.
 # v73: cooldown de 1 s (20 ticks) entre ataques ($cd); se arma en lzr/end. Sin probabilidad: ataca en cuanto acaba el cooldown

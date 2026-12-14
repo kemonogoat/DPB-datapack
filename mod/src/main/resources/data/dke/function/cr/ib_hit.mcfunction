@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v233: nieve (snowto) a lo largo del rayo / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # Ultimate v224: si el impacto es del tramo en vuelo dibuja el rayo hasta aqui antes de borrarse / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # ejecutor: proyectil, posicionado 0,9 bajo el (como el rayo). Dano de hielo (4 + hambre III + cristal) y desaparece

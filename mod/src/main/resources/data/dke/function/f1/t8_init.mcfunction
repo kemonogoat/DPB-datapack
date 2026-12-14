@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FANG WAVE (torres)
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 function dke:fx/cp/fang
 kill @e[type=minecraft:marker,tag=dke.f1fh]

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v234: ice breeze: nevada debajo (cr/ib_snow) / ejecutor: blaze o breeze de Crystal Raid / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # ejecutor: shulker morado, en su posicion (v257, rework). Maquina de estados por shulker (dke.crs, ticks de la fase en dke.crw, disparos hechos en dke.crn). Cualquier dano lo destruye salvo los 3 s iniciales (Invulnerable).
 # 0 = 3 s inicial: invulnerable, amatista en mano que sigue al jugador (sin disparar); al acabar pasa a 1
@@ -26,7 +27,7 @@ execute unless score @s dke.crv matches 2 if score @s dke.crs matches 5 run data
 # hielo: invulnerable siempre salvo en el estado 1 (los 0,5 s previos al disparo, cuando dispara)
 # v53: hielo vulnerable mientras apunta (estados 3 y 1)
 execute if score @s dke.crv matches 1 unless score @s dke.crs matches 1 unless score @s dke.crs matches 3 run data modify entity @s Health set value 1000f
-execute store result score @s dke.crh run data get entity @s Health 1
+execute store result score @s dke.crh run dpbhook dget health 1
 # v272: necesita 2 golpes: cada golpe baja la vida, se cuenta y se restaura
 execute if score @s dke.crh matches ..999 run return run function dke:cr/sh_hit
 scoreboard players add @s dke.crw 1

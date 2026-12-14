@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # eye HOLD tick 144
 # DPB mod 1.0.3: la figura la dibuja el mod con particulas propias (emisivas, sobre el suelo) / datos: mod dpb_vfig.txt (tools/gen_vfig.py)
 dpbvfx vfig ea_144 1

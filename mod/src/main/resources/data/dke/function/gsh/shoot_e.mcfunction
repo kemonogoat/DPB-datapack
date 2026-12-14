@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # v102 (ojos de ender, unico ataque de torre): un OJO DE ENDER (el de las torres de la fase 1: teledirigido, 10 de dano magico) de una torre al azar contra un jugador al azar en el aire. Cada 30 ticks (el mismo ritmo medio que antes).
 tag @a remove dke.gs.t
 tag @a[tag=dke.gs.up,gamemode=!spectator,predicate=dke:dragon_lair,nbt={OnGround:0b},sort=random,limit=1] add dke.gs.t

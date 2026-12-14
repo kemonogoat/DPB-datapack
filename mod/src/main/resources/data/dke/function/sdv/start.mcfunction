@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE SUPER DIVE | Prime (fase 3) | id -
+# DPB mod 1.0.69: ATAQUE que hace: carga y dive de TRU.E; al impactar, onda vertical y horizontal y 3 beacons hacia el jugador (tambien lo lanza DragonBrain) / ejecutor: dragon / forzar: /dpb attack super_dive
 # SUPER DIVE (v189): sonido de carga y luego el dive de TRU.E (bosstime 1001); al impactar, onda expansiva vertical (la de la fase 3) + horizontal y 3 beacons en secuencia hacia el jugador (sin rastro de fuego). Ejecutor: dragon.
 tag @s add dke.sdv
 scoreboard players set @s trueEnding_bosstime 1001

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # Ultimate v118: marca de impacto: anillo del radio del fuego que se dibuja cada 3 ticks y una cruz en el centro; dura hasta que cae la carga (max 10 s). Ejecutor: marcador dke.chg.w. Forzar: /function dke:p2/chg_go (como dragon: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:p2/chg_go)
 scoreboard players add @s dke.cgt 1
 execute if score @s dke.cgt matches 200.. run return run kill @s

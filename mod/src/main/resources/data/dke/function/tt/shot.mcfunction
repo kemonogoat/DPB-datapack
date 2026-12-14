@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # elige torre al azar (los 10 pilares de la isla) y un jugador al azar; la torre dispara. Ejecutor: global.
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 tag @a remove dke.tt.pt

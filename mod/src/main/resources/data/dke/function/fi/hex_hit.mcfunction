@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # ejecutor: jugador dentro de la caja que contiene al hexagono. $cx/$cz = centro (centesimas). Hexagono: |x| <= apotema y |x/2 +- z*0,866| <= apotema
 execute store result score $px dke.fi run data get entity @s Pos[0] 100
 execute store result score $pz dke.fi run data get entity @s Pos[2] 100

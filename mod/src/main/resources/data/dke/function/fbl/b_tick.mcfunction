@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.23: sin polvo morado (lo cubre el VFX de grietas). Ejecutor: marcador dke.fbl.b. Forzar: /dpb attack furious_blast
 # Ultimate v129: bloque de obsidiana: dura 7 s y vuelve a end stone de fuera adentro (anillo 3 -> 0 cada 4 ticks). Ejecutor: marcador dke.fbl.b (compat/phase_tick). Forzar: /function dke:force/furious_blast
 scoreboard players add @s dke.fbl 1

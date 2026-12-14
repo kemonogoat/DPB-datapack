@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v132: golpe del rayo: 20 de dano y prende fuego al jugador (fuego temporal a sus pies). Ejecutor: jugador. Forzar: /function dke:force/soul_drill
 damage @s 20 minecraft:in_fire

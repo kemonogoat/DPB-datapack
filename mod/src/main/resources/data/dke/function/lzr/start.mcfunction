@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE BLAST | Prime (fase 3) | id 6
+# DPB mod 1.0.69: ATAQUE que hace: el dragon carga un sello y dispara un rayo de energia que estalla en el suelo con onda / ejecutor: dragon / forzar: /dpb attack blast
 # Ultimate v100: la segunda capa de blast.charge suena un poco mas grave (efecto coro). Ejecutor: dragon. Forzar: /function dke:force/blast
 # Ejecutor: dragon real de fase 2, en su posicion. Tambien se puede forzar: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:lzr/start
 # v72: el ataque se repite 3 veces seguidas ($rep 1..3); cada ronda elige zona nueva. Rondas 1 y 2: creeper SIN cargar y sin fuego; ronda 3: creeper cargado + magic_fire.

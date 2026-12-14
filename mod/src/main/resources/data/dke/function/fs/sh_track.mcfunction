@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 # ejecutor: shulker. Apunta la vara (0,9 bloques delante) al centro del cuerpo del jugador mas cercano
 kill @e[type=minecraft:marker,tag=dke.cr.t]
 execute as @p[gamemode=!spectator,predicate=dke:dragon_lair] at @s run function dke:cr/body

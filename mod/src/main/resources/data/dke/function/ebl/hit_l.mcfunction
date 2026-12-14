@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ejecutor: marcador de la espada, en C (suelo/pies del jugador marcado). Impacto: puntos sobre la media luna; cualquier entidad (jugador o no; v117) a <=1,6 del punto (medido a sus pies, punto a y-0,3: saltar con salto 2 lo esquiva) sin etiqueta de impacto recibe 15.
 execute positioned ~-4.03 ~-0.3 ~-3.57 as @e[distance=..1.6,type=!#true_ending:misc,type=!minecraft:ender_dragon,type=!minecraft:end_crystal,tag=!dke.ebl.cre,tag=!dke.eb.hit] run function dke:ebl/hit_do
 execute positioned ~-4.03 ~-0.3 ~-2.07 as @e[distance=..1.6,type=!#true_ending:misc,type=!minecraft:ender_dragon,type=!minecraft:end_crystal,tag=!dke.ebl.cre,tag=!dke.eb.hit] run function dke:ebl/hit_do

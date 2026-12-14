@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v227: $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
 # Ultimate v221: destello y chispas del mod; ejecutor: breeze/Chimera / forzar: Crystal Raid o Chimera
 # una bala de la rafaga de hielo: sonido, particulas y rayo desde la vara (sin quitarla)

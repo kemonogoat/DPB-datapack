@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 tp @s ^ ^ ^0.8
 tag @s remove dke.omt.f
 tag @s add dke.omt.st

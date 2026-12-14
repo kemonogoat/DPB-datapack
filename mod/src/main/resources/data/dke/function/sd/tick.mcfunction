@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v136: $ph 1 = esfera en vuelo, 4 = los bloques llegan de fuera y forman el taladro (24 ticks). Antes v133: tick de SOUL DRILL. $ph: 1 vuela desde la boca | 2 cae en diagonal (75 grados) | 3 taladra 400 ticks (20 s). Giro por fotogramas ($f +1 en vuelo, +3 al taladrar; $fa horario, $fb antihorario). Propulsor morado en la base. Ejecutor: global (p2/tick). Forzar: /function dke:force/soul_drill
 scoreboard players add $t dke.sd 1
 execute unless entity @e[type=minecraft:marker,tag=dke.sd.c,limit=1] run return run function dke:sd/stop

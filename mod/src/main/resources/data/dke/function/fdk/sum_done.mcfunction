@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: TRIANGULO: punta 0 (dke.fdk.v0) = torre mas cercana al jugador mas cercano al dragon; puntas 1 y 2 = torres a 120/240 grados alrededor de 0,0; el disco i va a la punta i-1 ($v1..$v3) / ejecutor: global (fdk/p_sum) / forzar: /function dke:force/furious_disk
 tag @e[type=minecraft:marker,tag=dke.crystal] remove dke.fdk.v0
 tag @e[type=minecraft:marker,tag=dke.crystal] remove dke.fdk.v1

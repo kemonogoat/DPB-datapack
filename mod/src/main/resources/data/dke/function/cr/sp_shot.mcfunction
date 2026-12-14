@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: el tridente lleva estela amarilla del mod / forzar: breeze SPARK de Crystal Raid
 # ejecutor: breeze. Lanza un tridente (item_display 2D de 1 px, el mismo modelo que Omnitrident) hacia el pecho del jugador objetivo, sin seguirlo
 scoreboard players operation $t dke.cr = @s dke.crp

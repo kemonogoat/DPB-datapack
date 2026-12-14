@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ejecutor: dragon, en su posicion. Una amatista hacia un jugador al azar; siguiente en 2 s
 scoreboard players set $crhit dke.cr 0
 scoreboard players set $crcd dke.cr 40

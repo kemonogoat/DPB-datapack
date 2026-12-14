@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: estela en la punta inclinada. Antes v132: caida recta acelerada (1 a 4 pasos de 0,5 por tick) hasta que la punta toca el suelo. Ejecutor: global. Forzar: /function dke:force/soul_drill
 scoreboard players set $ok dke.sd 0

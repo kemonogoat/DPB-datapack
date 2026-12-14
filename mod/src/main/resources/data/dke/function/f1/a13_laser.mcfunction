@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de HYPERCHARGE (CP) (Chaos Prison)
 scoreboard players add $hl dke.f1 1
 function dke:f1/hc_skull
 function dke:f1/hc_sonic

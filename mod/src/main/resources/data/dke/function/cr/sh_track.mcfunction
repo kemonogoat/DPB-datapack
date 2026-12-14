@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # apunta la amatista (0,9 bloques delante del shulker) al centro del cuerpo del jugador objetivo
 scoreboard players operation $t dke.cr = @s dke.crp
 kill @e[type=minecraft:marker,tag=dke.cr.t]

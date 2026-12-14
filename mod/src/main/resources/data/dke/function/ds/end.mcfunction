@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 stopsound @a hostile dke:deathstrike.charge
 # DPB mod 1.0.30: tambien corta el laser nuevo dke:fx.ds.beam / ejecutor: global / forzar: /function dke:force/deathstrike
 stopsound @a hostile dke:deathstrike.laser

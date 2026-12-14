@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GOLDEN SPEAR (Prime)
 # Cae al instante hasta el suelo y se clava (punta 1,6 bajo la superficie, ligeramente inclinada)
 tag @s remove dke.gsp.w
 # Ultimate v122: rastro de luz e impacto dorado. Forzar: /function dke:force/golden_spear

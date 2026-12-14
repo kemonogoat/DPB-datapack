@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # ejecutor: brazo (marker en el CENTRO, ya girado este tick), en su posicion y rotacion. Desde el tick 102 aumenta el radio (centesimas de bloque) sin dejar de girar; luego coloca su beacon.
 scoreboard players operation $mid dke.ev = @s dke.evid
 scoreboard players operation @s dke.evr += @s dke.evs

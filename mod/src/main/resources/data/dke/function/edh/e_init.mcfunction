@@ -1,8 +1,9 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # Ultimate v214: el ojo del dragon forma la rueda grande (nivel 1) / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 # Ultimate v212: el ojo se lanza HACIA el jugador mas cercano (tambien en creativo): parabola calculada (edh/e_sim) para caer en el suelo bajo el jugador; sin jugador cae recto / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH: ojo: posicion en centesimas (dke.fmx/fmy/fmz) y pequeno salto inicial / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 execute store result score @s dke.fmx run data get entity @s Pos[0] 100
-execute store result score @s dke.fmy run data get entity @s Pos[1] 100
+execute store result score @s dke.fmy run dpbhook dget y 100
 execute store result score @s dke.fmz run data get entity @s Pos[2] 100
 scoreboard players set @s dke.fmvx 0
 scoreboard players set @s dke.fmvz 0

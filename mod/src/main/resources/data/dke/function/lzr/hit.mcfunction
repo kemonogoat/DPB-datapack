@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # Ultimate v100: anade dke:lzr/impact en la zona. Ejecutor: dragon (punta del rayo). Forzar: /function dke:force/blast
 # Ejecutor: dragon, en la punta del rayo. Explosion de creeper CARGADO en el suelo marcado.
 # Etiqueta propia dke.lzr.cre: f1/off (que corre CADA TICK fuera de la fase 1) mata a todo creeper con dke.f1cre y por eso el creeper anterior moria antes de explotar.

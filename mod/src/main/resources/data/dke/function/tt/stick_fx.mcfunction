@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # Ultimate v119: el tridente se clava: chispas, estallido y 6 grietas electricas. Ejecutor: tridente. Forzar: /function dke:force/towertrident
 playsound minecraft:block.copper_bulb.turn_on hostile @a[distance=..48] ~ ~ ~ 1.5 1.3
 $function dke:vfx/burst {r:2,c:"$(c)"}

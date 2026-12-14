@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE BLACK HOLE (TORNADO) | Prime (fase 3) | id 12
+# DPB mod 1.0.69: ATAQUE que hace: dispara una carga de viento; donde cae nace un agujero negro (aviso 2 s + 15 s activo) que atrae (Java BlackHole) / ejecutor: dragon / forzar: /dpb attack blackhole
 # TORNADO (v194, tornado 4). Ejecutor: dragon. v276: el dragon dispara una WIND CHARGE hacia un jugador al azar; el tornado (aviso 2 s + 15 s activo) aparece donde impacta (suelo o jugador) - ver trn/flight
 execute if score $tn dke.sq matches 1.. run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0

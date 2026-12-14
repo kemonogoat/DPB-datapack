@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # linea 3D hasta la torre: wax_off (1 por bloque, solo en los ticks de renovacion $pr=1) y dano 2 (dke:cable) cada 10 ticks por jugador
 scoreboard players add $n dke.tt 1

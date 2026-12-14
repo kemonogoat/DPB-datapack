@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v132: borra restos de un SOUL DRILL anterior (suelo vuelve a end stone ya). Ejecutor: cualquiera. Forzar: /function dke:force/soul_drill
 execute as @e[type=minecraft:marker,tag=dke.sd.fb] at @s run function dke:sd/rv
 kill @e[type=minecraft:block_display,tag=dke.sd.b]

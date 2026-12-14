@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 scoreboard players add $t dke.ds 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.ds.mark,scores={dke.phase=3},limit=1] run return run function dke:ds/end
 execute unless entity @e[type=minecraft:marker,tag=dke.ds.top,limit=1] run return run function dke:ds/end

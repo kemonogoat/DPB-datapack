@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v1: grieta grande que sigue el relieve, aparece con la onda (radio = t-160) y se difumina (color/tamano/densidad) hacia fuera y al final. $cw = t-160, $cp = paridad de frame
 execute if score $cw dke.ebl matches 4..129 run function dke:ebl/crack_b0a
 execute if score $cw dke.ebl matches 4..129 run function dke:ebl/crack_b0b

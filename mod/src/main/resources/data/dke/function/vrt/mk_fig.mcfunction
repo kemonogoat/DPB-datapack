@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # t=1: aparece la figura donde esta el jugador objetivo, A SU ALTURA (centro 1 bloque sobre sus pies = pecho), horizontal, de frente al dragon: la direccion dragon -> jugador es la del laser (cualquier direccion horizontal). Ejecutor: global.
 kill @e[type=minecraft:marker,tag=dke.vrt.fig]
 execute as @a[tag=dke.vrt.t,limit=1] at @s positioned ~ ~1 ~ run summon minecraft:marker ~ ~ ~ {Tags:["dke.vrt.fig"]}
@@ -12,7 +13,7 @@ execute store result score $h dke.vrt run random value 3..9
 execute store result score $dg dke.vrt run random value 0..1
 execute if score $dg dke.vrt matches 1 store result score $h dke.vrt run random value 9..12
 scoreboard players operation $h dke.vrt *= $c100 dke.vrt
-execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result score $py dke.vrt run data get entity @s Pos[1] 100
+execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result score $py dke.vrt run dpbhook dget y 100
 scoreboard players operation $py dke.vrt += $h dke.vrt
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] store result entity @s Pos[1] double 0.01 run scoreboard players get $py dke.vrt
 execute as @e[type=minecraft:marker,tag=dke.vrt.fig,limit=1] at @s facing entity @a[tag=dke.vrt.t,limit=1] eyes run tp @s ~ ~ ~ ~ ~

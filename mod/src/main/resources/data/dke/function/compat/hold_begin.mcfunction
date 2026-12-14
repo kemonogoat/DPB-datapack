@@ -1,4 +1,4 @@
 data modify entity @s Invisible set value 1b
-data modify entity @s Silent set value 1b
-data modify entity @s Invulnerable set value 1b
+dpbhook dset silent 1
+dpbhook dset invul 1
 function dke:compat/intro_mobs

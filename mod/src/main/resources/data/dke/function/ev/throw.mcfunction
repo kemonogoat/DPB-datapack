@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # ejecutor: dragon. Lanza el tridente (glow negro) hacia un jugador al azar (a sus pies).
 scoreboard players add $cyc dke.ev 1
 tag @a remove dke.ev.pt

@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE ENDER BLADE | Prime (fase 3) | id 2
+# DPB mod 1.0.69: ATAQUE que hace: espadas de ender que cortan en X alrededor del jugador; QTE propio (/dpbqte, W 12 veces en 60 ticks) para bloquearlas / ejecutor: dragon / forzar: /dpb attack ender_blade
 # DPB mod 1.0.31: QTE propio del mod (/dpbqte) en vez de qte_engine; ya no hace falta crear los QTE al empezar (se borro qte/ebl_setup). Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
 # Ejecutor: dragon real de fase 2. Forzar: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:ebl/start
 # v112: el ataque afecta a TODOS los jugadores del lair (no espectadores): cada uno tiene su propia espada (marcador dke.ebl.c enlazado por la puntuacion dke.ebl = id del jugador)

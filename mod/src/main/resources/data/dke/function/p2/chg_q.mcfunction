@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # ejecutor: marcador de la rafaga (cada tick)
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,limit=1] run return run kill @s
 scoreboard players add @s dke.cgt 1

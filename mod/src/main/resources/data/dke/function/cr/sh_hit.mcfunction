@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ejecutor: blaze/breeze golpeado (solo llega aqui cuando es vulnerable). Cuenta el golpe y restaura la vida; al 2.o golpe se destruye
 scoreboard players add @s dke.crhit 1
 data modify entity @s Health set value 1000f

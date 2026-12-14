@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # ejecutor: charge en su posicion. Explota en el suelo
 playsound minecraft:entity.generic.explode hostile @a[distance=..64] ~ ~ ~ 1.6 0.8
 playsound minecraft:block.fire.ambient hostile @a[distance=..48] ~ ~ ~ 1.5 0.6

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # hook de dke:grid/finished (cayo la ultima cuadricula): dive final
 execute unless score $hcb dke.hc matches 2 run return 0
 scoreboard players set $hcb dke.hc 3

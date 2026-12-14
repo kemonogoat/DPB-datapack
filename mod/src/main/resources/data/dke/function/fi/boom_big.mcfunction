@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # v28: solo UNA explosion de creeper en el centro (sin explosion/explosion_emitter repartidas); se mantiene lo que se aleja.
 # v343: explosion extra de la 3a FURIOUS FISSION (ejecutor: dragon). Usa las particulas VANILLA de la explosion de creeper (explosion_emitter / explosion): solo textura, sin dano ni bloques, para que Enhanced Explosions las pueda sustituir

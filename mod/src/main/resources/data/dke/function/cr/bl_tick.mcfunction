@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: carga de la explosion con destellos y chispas del mod cada 4 ticks; ejecutor: blaze BLAST / forzar: Crystal Raid o Chimera
 # v30 BLAST (blaze, crv 3): 503 ticks = recarga 1 (con explosion) + 5 rafagas x 5 cargas + recarga 2 + 5 rafagas x 5 cargas. Ejecutor: el blaze. Contador propio dke.crw (se incrementa al final del tick).
 function dke:cr/sh_track
@@ -7,7 +8,7 @@ execute if score @s dke.crw matches 251..358 run data modify entity @s Health se
 # recarga 1 + explosion sin cargar (t=107)
 execute if score @s dke.crw matches 0 run function dke:cr/sh_new
 execute if score @s dke.crw matches 0 run data modify entity @s Glowing set value 1b
-execute if score @s dke.crw matches 0 run data modify entity @s Invulnerable set value 1b
+execute if score @s dke.crw matches 0 run dpbhook dset invul 1
 execute if score @s dke.crw matches 0 run playsound dke:cr.blast_charging hostile @a[distance=..80] ~ ~ ~ 2 1
 scoreboard players operation $blk dke.cr = @s dke.crw
 scoreboard players operation $blk dke.cr %= $4 dke.cr
@@ -15,13 +16,13 @@ execute if score @s dke.crw matches 80..106 if score $blk dke.cr matches 0 run f
 execute if score @s dke.crw matches 80..106 if score $blk dke.cr matches 0 run function dke:dv/c {c:"sparks ~ ~0.9 ~ ffa020 4 0.2 10"}
 execute if score @s dke.crw matches 107 run function dke:cr/bl_boom
 execute if score @s dke.crw matches 108 run data modify entity @s Glowing set value 0b
-execute if score @s dke.crw matches 110 run data modify entity @s Invulnerable set value 0b
+execute if score @s dke.crw matches 110 run dpbhook dset invul 0
 # recarga 2 (sin explosion)
 execute if score @s dke.crw matches 251 run data modify entity @s Glowing set value 1b
-execute if score @s dke.crw matches 251 run data modify entity @s Invulnerable set value 1b
+execute if score @s dke.crw matches 251 run dpbhook dset invul 1
 execute if score @s dke.crw matches 251 run playsound dke:cr.blast_charging hostile @a[distance=..80] ~ ~ ~ 2 1
 execute if score @s dke.crw matches 359 run data modify entity @s Glowing set value 0b
-execute if score @s dke.crw matches 359 run data modify entity @s Invulnerable set value 0b
+execute if score @s dke.crw matches 359 run dpbhook dset invul 0
 # rafagas
 execute if score @s dke.crw matches 108 run playsound dke:cr.blast_shot_1 hostile @a[distance=..80] ~ ~ ~ 2 1
 execute if score @s dke.crw matches 108 run function dke:cr/bl_shot
@@ -84,6 +85,6 @@ execute if score @s dke.crw matches 478 run function dke:cr/bl_shot
 execute if score @s dke.crw matches 481 run function dke:cr/bl_shot
 execute if score @s dke.crw matches 483 run function dke:cr/bl_shot
 scoreboard players add @s dke.crw 1
-execute store result score @s dke.crh run data get entity @s Health 1
+execute store result score @s dke.crh run dpbhook dget health 1
 execute if score @s dke.crh matches ..999 run return run function dke:cr/sh_hit
 execute if score @s dke.crw matches 503.. run function dke:cr/bl_end

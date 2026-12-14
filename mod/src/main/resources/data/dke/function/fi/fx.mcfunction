@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v121: efectos de la cuenta atras: anillo en el suelo que se cierra (16 -> 2) cada 2 ticks con color que cambia (lila -> naranja -> rojo parpadeando), implosion en el centro los ultimos 10 %. Ejecutor: centro (dke.fi.c). Forzar: /function dke:force/ender_fission (o furious_fission)
 scoreboard players set $fr dke.fi 100

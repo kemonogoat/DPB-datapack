@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v136: el taladro formado empieza a caer en diagonal. Ejecutor: global. Forzar: /function dke:force/soul_drill
 scoreboard players set $ph dke.sd 2
 scoreboard players set $t dke.sd 0

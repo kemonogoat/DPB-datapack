@@ -20,9 +20,9 @@ execute if score @s trueEnding_bosstime matches 2200..2240 if score 10tick trueE
 execute if score @s trueEnding_bosstime matches 2200..2240 if score 10tick trueEnding_clock matches 1 run playsound minecraft:entity.illusioner.prepare_blindness hostile @a[distance=..256] ~ ~ ~ 5.6 1.1
 
 execute if score @s trueEnding_bosstime matches 2248..2253 rotated ~ 0 positioned ^ ^ ^-5 rotated ~-180 ~ run particle minecraft:dragon_breath ~ ~ ~ 0 0 0 .15 10 force @a[distance=..128]
-execute if score @s trueEnding_bosstime matches 2240 rotated ~ 0 positioned ^-3.5 ^ ^-5 rotated ~-180 ~ run data modify entity @s NoAI set value 1b
+execute if score @s trueEnding_bosstime matches 2240 rotated ~ 0 positioned ^-3.5 ^ ^-5 rotated ~-180 ~ run dpbhook dset noai 1
 
-execute if score @s trueEnding_bosstime matches 2251 rotated ~ 0 positioned ^-3.5 ^ ^-5 rotated ~-180 ~ run data modify entity @s NoAI set value 0b
+execute if score @s trueEnding_bosstime matches 2251 rotated ~ 0 positioned ^-3.5 ^ ^-5 rotated ~-180 ~ run dpbhook dset noai 0
 
 # release
 execute if score @s trueEnding_bosstime matches 2251 run playsound minecraft:entity.evoker.prepare_summon hostile @a[distance=..256] ~ ~ ~ 5.6 .5

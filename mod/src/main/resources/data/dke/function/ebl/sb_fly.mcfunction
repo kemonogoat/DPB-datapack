@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v146: espada bloqueada expulsada: avanza hacia fuera (0,3 en X y Z por tick, lado segun dke.ebl.sbl/sbr), sube y cae en arco (dy +0,5 que baja 0,12 por tick) y gira 60 grados por tick en su plano. Al tocar el suelo (o en el tick 22) se clava (ebl/sb_land). Ejecutor: item_display dke.ebl.sbf. Forzar: /function dke:force/ender_blade y acertar el QTE

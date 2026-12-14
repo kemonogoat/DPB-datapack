@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # t=60 (3.0 s exactos): FRAME 4 listo -> dispara el hook #end_magic:rune_ready
 playsound minecraft:entity.generic.explode master @a ~ ~ ~ 2.8 0.6
 playsound minecraft:entity.generic.explode master @a ~ ~ ~ 2.8 0.9

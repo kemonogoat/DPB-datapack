@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWER BEACONS (Chaos Prison)
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 # Rafaga: fila de 6 huecos (separacion 12 bloques) perpendicular a la linea dragon->jugador mas lejano. Rosados fijos en los extremos; 3 morados oscuros en los 4 huecos interiores dejando 1 libre al azar (el hueco para esquivar; 24 bloques entre centros)
 function dke:fx/cp/beacon

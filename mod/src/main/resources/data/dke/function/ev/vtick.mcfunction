@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: centro del vortice (donde cayo el tridente), en su posicion. Edad en ticks desde la caida. Ciclo de 160 ticks, 2 veces: a los 3 s columna de humo + circulo de 5 beacons; 2 s despues se sueltan.
 scoreboard players add @s dke.evt 1

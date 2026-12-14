@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLACK HOLE (Prime)
 # v276: wind charge del dragon en vuelo ($twc=1). Se sigue su posicion con un marcador; cuando desaparece (impacto en suelo/bloque/jugador) o pasan 6 s, nace el tornado en el ultimo punto conocido
 scoreboard players add $twt dke.sq 1
 execute if entity @e[type=minecraft:wind_charge,tag=dke.trn.wc,limit=1] run tp @e[type=minecraft:marker,tag=dke.trn.wm,limit=1] @e[type=minecraft:wind_charge,tag=dke.trn.wc,limit=1]

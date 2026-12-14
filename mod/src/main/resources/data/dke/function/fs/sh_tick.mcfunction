@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 # ejecutor: shulker de FURIOUS SHOT, en su posicion. dke.crw = ticks de vida, dke.crt = indice (0,1,2) -> retraso de 10 ticks (0,5 s) por indice, dke.crv = variante (0 fuego, 1 hielo). Invulnerable (vida restaurada para creativo).
 # $fx = ticks de vida - retraso. FUEGO: marca hasta fx 16, 1 disparo en fx 20, desaparece en fx 40. HIELO (v287, como el breeze de Crystal Raid): marca hasta fx 16, rafaga de 3 balas en fx 20, 30 y 40 con 0,4 s de rastreo tras cada bala (21-28 y 31-38), desaparece en fx 60.
 data modify entity @s Health set value 1000f

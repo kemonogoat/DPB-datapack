@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: destello rojo del mod; ejecutor: blaze LIFE STEAL / forzar: Crystal Raid o Chimera
 # el blaze recibe 10 hp: suena la bruja bebiendo pociones
 scoreboard players add @s dke.lsh 10

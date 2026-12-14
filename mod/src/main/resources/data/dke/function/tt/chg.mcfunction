@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # Ultimate v119: particulas de la carga en la cima de la torre. Ejecutor: cima de la torre. Forzar: /function dke:force/towertrident
 $function dke:vfx/conv {c:"$(c)"}
 particle minecraft:electric_spark ~ ~ ~ 1.2 1.2 1.2 0.2 6 force @a[distance=..160]

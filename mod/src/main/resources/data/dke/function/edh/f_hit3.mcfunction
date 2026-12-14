@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.37: arreglada (no cargaba: "fire" no es un comando; ahora dpbhook ignite 120 = 6 s ardiendo). DPB mod 1.0.34: tercer choque de la rueda FURIOSA: erupcion de fuego (VFX lines flare, sin volcan de bloques) que quema y empuja, y
 # la rueda se rompe / ejecutor: rueda dke.edh.f / forzar: /dpbhook chest feye y dejarse golpear 3 veces
 tag @s add dke.edh.h3

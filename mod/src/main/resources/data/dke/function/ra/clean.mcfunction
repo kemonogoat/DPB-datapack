@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de RAIN AMETHYST (Prime)
 # Ultimate v91 RAIN AMETHYST (Prime, id 29): borra las entidades del ataque. Ejecutor: cualquiera. Forzar: /function dke:force/rain_amethyst
 kill @e[type=minecraft:block_display,tag=dke.ra.p]
 kill @e[type=minecraft:block_display,tag=dke.ra.pn]

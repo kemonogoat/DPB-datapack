@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # DPB mod 1.0.22: fogonazo mas grande (1.6 -> 2.6), a juego con el cometa doble (cr/pj_init) / ejecutor: blaze / forzar: /function dke:force/crystal_raid_mob_v {v:3}
 # Ultimate v228: BLAST: fogonazo 3D del mod en el blaze (/dpbvfx muzzle) y proyectil sin item (la bola, la cola, el humo negro y las rayitas los dibuja el mod: comet en cr/pj_init) / ejecutor: blaze / forzar: /function dke:force/crystal_raid_mob_v {v:3}
 # ejecutor: blaze. Una carga hacia el jugador mas cercano (<=48), sin homing

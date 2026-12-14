@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 # Ultimate v227: $n dke.cr a 0 antes de cr/ray (el rayo se calcula y dibuja al final con cr/ray_end) / ejecutor: igual que antes / forzar: igual que antes
 # disparo instantaneo (mismo rayo de fuego que los blaze de Crystal Raid, cr/ray: 20 de dano player_attack + ceguera + veneno). La vara desaparece
 scoreboard players set $cv dke.cr 0

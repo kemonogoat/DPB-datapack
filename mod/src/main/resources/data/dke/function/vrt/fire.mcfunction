@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # DPB mod 1.0.44: ondas de VIRTUE (planewave y sigil) del mismo color que la figura (c68cff) / ejecutor: el de VIRTUE / forzar: /dpb attack virtue_v
 # DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # t=41: sale el laser. Sonido, rafaga de particulas witch dispersadas en medio de la figura y primer flash. Ejecutor: marcador de la figura.

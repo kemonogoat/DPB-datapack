@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: jugador objetivo (posicion de contexto = breeze). $bgv = 1 si hay linea de vision
 execute if score $bgv dke.cr matches 0 run return run function dke:cr/bg_reset
 scoreboard players add @s dke.cgc 1

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v222: esfera de hielo = orbe azul con nucleo blanco cada 2 ticks (continuo) + chispas cada 4; ejecutor: proyectil de hielo detenido / forzar: Crystal Raid o Chimera
 # esfera pequena de las particulas del proyectil durante 20 ticks (1 s); se puede tocar. Al acabar vuelve a salir hacia el jugador
 scoreboard players add @s dke.lst 1

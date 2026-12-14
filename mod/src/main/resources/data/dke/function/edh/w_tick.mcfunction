@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # Ultimate v216: estado 6 = salto tras el choque furioso (edh/f_air) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/furious_eye_dash
 # Ultimate v211: EYE DASH: tick de una rueda: estado 1 formacion / 2 carga y marca / 4 carrera / 5 caida; giro ($v fotogramas por tick) y cuadrados / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 scoreboard players add @s dke.edht 1

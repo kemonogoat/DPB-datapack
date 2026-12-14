@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # t=60 (3.0 s exactos): FRAME 4 listo -> dispara el hook #end_magic:eye_ready
 execute unless score $act dke.ds matches 1 run playsound minecraft:block.beacon.activate master @a ~ ~ ~ 2.8 2.0
 execute if score $act dke.ds matches 1 run playsound minecraft:block.beacon.activate master @a ~ ~ ~ 2.1 2.0

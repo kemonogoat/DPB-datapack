@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/init  (idempotente; lo llaman start y test)
 scoreboard objectives add ender_grid dummy
 # constantes

@@ -5,6 +5,6 @@ execute if score @s dke.phase matches 0 if score $rd dke.raid matches 1 store re
 execute if score @s dke.phase matches 0 if score $rd dke.raid matches 1 store result bossbar dke:phase value run scoreboard players get #bv dke.raid
 execute if score @s dke.phase matches 0 unless score $rd dke.raid matches 1 run bossbar set dke:phase max 4
 execute if score @s dke.phase matches 0 unless score $rd dke.raid matches 1 store result bossbar dke:phase value if entity @e[type=minecraft:end_crystal,tag=dke.p1c]
-execute unless score @s dke.phase matches 0 store result bossbar dke:phase value run data get entity @s Health
+execute unless score @s dke.phase matches 0 store result bossbar dke:phase value run dpbhook dget health
 execute if score 20tick trueEnding_clock matches 1 run function dke:compat/phase_name
 execute if score $bars dke.compat matches 1 if score 20tick trueEnding_clock matches 1 run function dke:compat/bar_show

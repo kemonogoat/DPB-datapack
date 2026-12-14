@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v204: guarda donde esta el jugador mas cercano al taladro (suelo, marcador dke.fdr.rt) y empieza la espera de 3 s antes del salto ($jw 60) / ejecutor: global / forzar: /function dke:force/furious_drill
 kill @e[type=minecraft:marker,tag=dke.fdr.rt]

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 # v296: ronda 1: marca 1 s (hasta $skm=20) + espera 1 s, disparo en $skf=40. Rondas 2-5: marca 0,1 s ($skm=2) tras el disparo anterior + espera 1 s, disparo en $skf=22.
 # SHOCKTRAIN en curso ($ska >= 1), cada tick desde p2/sched. $skc = reloj de la ronda: 0 marca, 1-20 el dragon MARCA al jugador (la marca lo sigue 1 s), 21-39 espera de 1 s con la marca fija, 40 disparo. $skr = ronda 1-5 (6 = acabando)
 scoreboard players add $skc dke.sk 1

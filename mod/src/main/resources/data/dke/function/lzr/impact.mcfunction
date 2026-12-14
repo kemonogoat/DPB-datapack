@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: impacto del laser con VFX (destello, onda por el suelo, explosion, chispas y humo) en vez de particulas; ronda 3: explosion de fuego y segunda onda naranja. Ejecutor: marcador dke.lzr.zone. Forzar: /dpb attack blast
 dpbvfx flash ~ ~1 ~ 77BEFF 7 6

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: explosion del mod; ejecutor: mina / forzar: Crystal Raid o Chimera
 summon minecraft:creeper ~ ~0.3 ~ {Fuse:0,ignited:1b,ExplosionRadius:3b}
 function dke:dv/c {c:"burst ~ ~0.5 ~ ff5020 3"}

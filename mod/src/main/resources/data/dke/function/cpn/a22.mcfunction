@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE GROUND SWORDS | Chaos Prison (fase 1) | id a22
+# DPB mod 1.0.69: ATAQUE que hace: 20 veces se marca el suelo bajo cada jugador y 1 s despues sale una espada / ejecutor: dragon / forzar: /dpb attack cp/a22
 # Ultimate v198: a22 ESPADAS DEL SUELO: 20 veces (cada 15 ticks) se marca el suelo bajo cada jugador; 1 s despues sale una espada del suelo (dano 10, f1/cph) / ejecutor: dragon / forzar: /function dke:force/cp/a22
 execute if score $t dke.f1 matches 1 run scoreboard players set $n dke.f1 0
 execute if score $t dke.f1 matches 1 run scoreboard players set $15 dke.f1 15

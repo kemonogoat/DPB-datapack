@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # v112: ejecutor = un jugador (en su posicion). Crea su marcador C y los enlaza con el mismo id.
 scoreboard players add $n dke.ebl 1
 scoreboard players operation @s dke.ebl = $n dke.ebl

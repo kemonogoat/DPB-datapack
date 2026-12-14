@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # Ultimate v211: EYE DASH: un cuadrado: tp al centro (rotacion de la rueda) y fotograma ($k + desfase) % 64 / ejecutor: block_display dke.edh.d / forzar: /function dke:force/eye_dash
 tp @s ~ ~ ~ ~ 0
 scoreboard players operation $f dke.edh = $k dke.edh

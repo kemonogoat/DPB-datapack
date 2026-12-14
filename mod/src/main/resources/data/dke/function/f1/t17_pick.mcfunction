@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SCULK VERTICAL x5 (torres)
 # DPB mod 1.0.5: la marca del sonic boom vertical salta a un punto al azar (radio 6, sobre el suelo) junto a un jugador al azar / ejecutor: cristal torre (f1/t17_mark) / forzar: /function dke:force/cp/t17
 tag @a remove dke.f1ts
 tag @r[gamemode=!spectator,predicate=dke:dragon_lair] add dke.f1ts

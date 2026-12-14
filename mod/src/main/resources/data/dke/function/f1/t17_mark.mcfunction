@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SCULK VERTICAL x5 (torres)
 # DPB mod 1.0.5: punteria del sonic boom vertical: ya no sigue al jugador: cada 10 ticks la marca salta a un punto al azar
 # (hasta 6 bloques) junto a un jugador al azar; el ultimo salto es en el tick 40 del ciclo y se queda quieta 20 ticks hasta
 # el disparo (tick 60) / ejecutor: cristal torre (f1/t17) / forzar: /function dke:force/cp/t17

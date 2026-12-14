@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWER BEACONS (Chaos Prison)
 # DPB mod 1.0.51: carga de las torres al dragon con el rayo violeta con textura (lines cbeam: 1, 2 y 3 hebras) en vez de lineas de end_rod / ejecutor: dragon (as marcadores dke.f1bpos) / forzar: /dpb attack cp/a11
 scoreboard players operation $m2 dke.f1 = $t dke.f1
 scoreboard players operation $m2 dke.f1 %= $2 dke.f1

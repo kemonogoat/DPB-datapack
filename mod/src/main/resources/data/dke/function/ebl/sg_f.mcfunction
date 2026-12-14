@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v152: elige el fotograma $f dke.ebx (1..9) de la espada que crece. Ejecutor: item_display dke.ebl.sg. Forzar: /function dke:force/ender_blade
 execute if score $f dke.ebx matches 1 if entity @s[tag=dke.ebl.sgl] run return run function dke:ebl/sg_l_1
 execute if score $f dke.ebx matches 2 if entity @s[tag=dke.ebl.sgl] run return run function dke:ebl/sg_l_2

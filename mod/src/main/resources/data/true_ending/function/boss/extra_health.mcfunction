@@ -1,6 +1,6 @@
 
 #get current health
-execute store result score temp_health trueEnding_health_extra run data get entity @s Health
+execute store result score temp_health trueEnding_health_extra run dpbhook dget health
 
 #subtract 1024 (temp_damageDealt) by current health to get the difference (the amount of damage dealt to the dragon)
 execute store result score temp_damageDealt trueEnding_health_extra run scoreboard players get @s trueEnding_health_max

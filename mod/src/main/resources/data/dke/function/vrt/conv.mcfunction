@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # VIRTUE v86: particulas que convergen hacia el centro de la figura (anillos que se cierran, como las de los cristales del Better End Island). Ciclo de 20 ticks mientras sale el laser. Ejecutor: marcador de la figura.
 scoreboard players operation $mc dke.vrt = $t dke.vrt
 scoreboard players remove $mc dke.vrt 41

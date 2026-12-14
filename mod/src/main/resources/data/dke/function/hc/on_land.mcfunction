@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # hook de dke:grid/wave_land (una cuadricula acaba de caer)
 execute unless score $hcb dke.hc matches 2 run return 0
 # v41: cuadros con flash: golden spear instantanea a quien este dentro al caer

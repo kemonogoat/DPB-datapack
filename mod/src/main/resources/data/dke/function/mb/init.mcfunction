@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de METEOR BURST (Prime)
 # Ultimate v92: sin aviso en la barra de accion. Ejecutor: dragon. Forzar: /function dke:force/meteor_burst
 # Ultimate v90: crea 6 magical fire charges de Illager Invasion (sprite 2D, item_display) alrededor del dragon, en vez de bloques de obsidiana. Ejecutor: dragon (mb/tick, tick 1). Forzar: /function dke:force/meteor_burst
 kill @e[type=minecraft:item_display,tag=dke.mbfrag]

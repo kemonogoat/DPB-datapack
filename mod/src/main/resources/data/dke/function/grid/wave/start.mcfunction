@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/wave/start   Nueva oleada: variante (cuadrados / girada 45 = X) y posicion distintas de la anterior
 tag @a remove eg_hit
 scoreboard players operation #oldvar ender_grid = #variant ender_grid

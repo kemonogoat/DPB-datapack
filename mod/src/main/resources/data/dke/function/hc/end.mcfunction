@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # fin / cancelacion de FURIOUS HYPERCHARGE (tambien desde sq_reset)
 execute if score $hcb dke.hc matches 2 run function dke:grid/stop
 scoreboard players set $hca dke.hc 0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v235: cada robo hace 1 de dano (player_attack) al jugador / ejecutor: blaze LIFE STEAL / forzar: /function dke:force/crystal_raid_mob_v {v:7}
 # sale una particula de redstone del jugador objetivo (o el mas cercano si no esta)
 scoreboard players add @s dke.lsn 1

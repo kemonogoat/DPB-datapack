@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DODGE (Prime)
 # DODGE pasivo (v195). Cada intervalo aleatorio de 6, 12 o 10 s (120/240/200 ticks, se vuelve a sortear tras cada dodge) el dragon real de Prime se mueve 200 % mas rapido durante 0,5 s (10 ticks) y suena dke:dodge. No se activa durante DEATHSTRIKE ni FISSION (queda quieto).
 execute unless score $dgt dke.dg matches 0.. run scoreboard players set $dgt dke.dg 0
 execute unless score $dgc dke.dg matches 0.. run scoreboard players set $dgc dke.dg 0

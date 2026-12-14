@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.42: la rueda normal que explota contra una pared se parte en 2 (edh/split) / ejecutor: rueda dke.edh.w / forzar: /dpbhook chest eye cerca de una pared
 # DPB mod 1.0.22: la rueda explota contra una pared de 3 o mas bloques: estallido del mod, polvo morado y 20 de dano (la mediana 14, la pequena 8) a los jugadores cerca; desaparece sin partirse / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 function dke:edh/split_fx

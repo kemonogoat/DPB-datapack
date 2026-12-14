@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # eye tick 36
 playsound minecraft:block.beacon.power_select master @a ~ ~ ~ 2.1 1.2
 playsound minecraft:entity.evoker.prepare_attack master @a ~ ~ ~ 2.1 1.1

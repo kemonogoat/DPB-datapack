@@ -16,7 +16,7 @@ tag @e[type=minecraft:end_crystal,tag=dke.sof1] remove dke.sof1
 tag @e[type=minecraft:end_crystal,tag=dke.sof2] remove dke.sof2
 tag @e[type=minecraft:end_crystal,tag=dke.sof3] remove dke.sof3
 execute as @e[type=minecraft:ender_dragon,tag=dke.p1pre] run data modify entity @s Invisible set value 0b
-execute as @e[type=minecraft:ender_dragon,tag=dke.p1pre] run data modify entity @s Silent set value 0b
+execute as @e[type=minecraft:ender_dragon,tag=dke.p1pre] run dpbhook dset silent 0
 tag @e[type=minecraft:ender_dragon,tag=dke.p1pre] remove dke.p1pre
 # Ultimate v155: quita la marca de bajada por el portal / ejecutor: servidor / forzar: function dke:p1s/reset
 tag @e[type=minecraft:ender_dragon] remove dke.p1dsc

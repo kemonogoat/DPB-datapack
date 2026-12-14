@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # v126 VIRTUE-V: animacion de particulas hacia abajo en las esquinas del cuadrado grande (t=41..100, mientras el beacon y la zona de dano estan activos). Ejecutor: global (llamado desde beam_v).
 scoreboard players operation $mp dke.vrt = $t dke.vrt
 scoreboard players remove $mp dke.vrt 41

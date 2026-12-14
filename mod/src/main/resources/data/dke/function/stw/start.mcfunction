@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE SNIPER TOWER | Prime (fase 3) | id 21
+# DPB mod 1.0.69: ATAQUE que hace: una torre genera un blaze (fuego) o breeze (hielo) que dispara 10 veces y muere / ejecutor: dragon / forzar: /dpb attack sniper_tower
 # SNIPER TOWER (v283). Ejecutor: dragon. Una torre (de las 10 del End, al azar) genera un BLAZE (fuego) o BREEZE (hielo) al 50 %, con la misma mecanica de disparo y recarga que los de Crystal Raid, pero tras 10 disparos seguidos muere. El ataque dura mientras exista (stw/tick)
 execute if score $sta dke.stw matches 1.. run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0

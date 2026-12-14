@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/wave/height_fall   gy = floor + (top-floor) * (T^2 - k^2) / T^2     (k = ticks de caida, T = #fall)
 scoreboard players operation #k2 ender_grid = #k ender_grid
 scoreboard players operation #k2 ender_grid *= #k ender_grid

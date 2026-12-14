@@ -320,7 +320,7 @@ execute unless score $test dke.compat matches 1 if score $alfi dke.sq matches 1 
 # kanji en curso
 execute if score $dsp dke.sq matches 1.. run function dke:ds/pre_tick
 # DEATHSTRIKE por umbral de vida (66 % = 676, 33 % = 338 sobre 1024), una vez cada uno
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] store result score $hp dke.sq run data get entity @s Health 1
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},limit=1] store result score $hp dke.sq run dpbhook dget health 1
 # v28: DEATHSTRIKE ya NO espera el cooldown ($gap): arranca en cuanto ningun ataque esta activo tras bajar la vida a 66 % / 33 % (antes solo salia si $gap=0 justo cuando no habia ataque, y la tirada normal de ataques se lo comia)
 execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 0 if score $hp dke.sq matches ..676 run function dke:ds/pre_66
 execute unless score $test dke.compat matches 1 if score $p2ds dke.compat matches 1 unless score $seq dke.compat matches 1 if score $busy dke.sq matches 0 if score $ds66 dke.sq matches 1 if score $ds33 dke.sq matches 0 if score $hp dke.sq matches ..338 run function dke:ds/pre_33

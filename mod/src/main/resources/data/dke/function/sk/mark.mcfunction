@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 # marca la posicion actual (pecho) del jugador objetivo (dke.sk.t). Si ya no esta, elige otro. Global.
 kill @e[type=minecraft:marker,tag=dke.sk.m]
 execute as @a[tag=dke.sk.t,gamemode=!spectator,limit=1] at @s positioned ~ ~1 ~ run summon minecraft:marker ~ ~ ~ {Tags:["dke.sk.m"]}

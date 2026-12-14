@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 # aviso: misma franja que el disparo pero solo bordes blancos (modo 0)
 scoreboard players set $mode dke.sk 0
 scoreboard players set $sn dke.sk 0

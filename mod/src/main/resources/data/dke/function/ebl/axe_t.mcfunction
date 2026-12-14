@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v152: crea el hacha lanzada (dke.ebl.ath) aqui, mirando al marcador dke.ebl.tg, y guarda su salida (dke.ebsx/sy/sz) y el id dke.ebl. Ejecutor: marcador C, en el punto de salida. Forzar: /function dke:force/ender_blade
@@ -6,7 +7,7 @@ execute as @e[type=minecraft:item_display,tag=dke.ebl.atn] at @s facing entity @
 scoreboard players operation @e[type=minecraft:item_display,tag=dke.ebl.atn] dke.ebl = @s dke.ebl
 scoreboard players set @e[type=minecraft:item_display,tag=dke.ebl.atn] dke.eblL 45
 execute as @e[type=minecraft:item_display,tag=dke.ebl.atn] store result score @s dke.ebsx run data get entity @s Pos[0] 1000
-execute as @e[type=minecraft:item_display,tag=dke.ebl.atn] store result score @s dke.ebsy run data get entity @s Pos[1] 1000
+execute as @e[type=minecraft:item_display,tag=dke.ebl.atn] store result score @s dke.ebsy run dpbhook dget y 1000
 execute as @e[type=minecraft:item_display,tag=dke.ebl.atn] store result score @s dke.ebsz run data get entity @s Pos[2] 1000
 tag @e[type=minecraft:item_display,tag=dke.ebl.atn] remove dke.ebl.atn
 playsound minecraft:item.trident.throw hostile @a[distance=..128] ~ ~ ~ 4 0.5

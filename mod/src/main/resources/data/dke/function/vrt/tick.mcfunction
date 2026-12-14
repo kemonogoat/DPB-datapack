@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # Llamada cada tick desde dke:p2/tick. Interruptor: $p2vrt dke.compat (1 = activo). Cooldown de 1 s ($cd) entre ataques, sin probabilidad.
 execute unless score $cd dke.vrt matches 0.. run scoreboard players set $cd dke.vrt 0
 execute if score $cd dke.vrt matches 1.. run scoreboard players remove $cd dke.vrt 1

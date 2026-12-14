@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: el disco $(i) se clava en su torre ($ar$(i) 1) / ejecutor: global / forzar: /function dke:force/furious_disk
 $scoreboard players set $ar$(i) dke.fdk 1
 $execute at @e[type=minecraft:marker,tag=dke.fdk.c$(i),limit=1] run playsound minecraft:item.mace.smash_ground_heavy hostile @a[distance=..96] ~ ~ ~ 3 0.7

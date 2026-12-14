@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # eye tick 40
 playsound minecraft:block.conduit.activate master @a ~ ~ ~ 2.1 1.4
 playsound minecraft:block.amethyst_block.chime master @a ~ ~ ~ 2.1 1.335

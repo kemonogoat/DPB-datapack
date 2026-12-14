@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # ejecutor: jugador cercano al marcador. Alineada: |dx|,|dz| <= 1.7; girada: |dx|+|dz| <= 2.4
 execute store result score #px ender_grid run data get entity @s Pos[0] 100
 execute store result score #pz ender_grid run data get entity @s Pos[2] 100

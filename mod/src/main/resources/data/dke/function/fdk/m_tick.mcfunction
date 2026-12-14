@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # DPB mod 1.0.16: estela de fuego del mod / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
 # Ultimate v207: vuelo del bloque de magma: parabola (gravedad 6 centesimas/tick, tope -120); al entrar en un bloque solido (no #dke:osl_soft) hace el agujero de lava (fdk/m_land) / ejecutor: block_display dke.fdk.m (compat/phase_tick) / forzar: /function dke:force/furious_disk
 scoreboard players add @s dke.fdk 1

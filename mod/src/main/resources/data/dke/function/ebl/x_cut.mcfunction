@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v148: tajo sorpresa fallado: quita la inmunidad (ebl/q_done), espada 3D del tajo, 15 de dano y empujon lejos del hacha (2 cargas de viento entre el jugador y el hacha); el hacha ya no se puede lanzar (dke.ebx.nt). Ejecutor: jugador del QTE, en su posicion (el hacha lleva dke.ebx.cur). Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse

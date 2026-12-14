@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # Ultimate v214: el ojo forma la rueda de su nivel (dke.edhl: centro a 3.1 / 2.33 / 0.78 del suelo) y queda enlazado a ella por dke.edhi / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 # Ultimate v212: apunta tambien a jugadores en creativo (el dano sigue sin afectarles) / ejecutor: igual que abajo / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH: el ojo se detiene: sube al centro de la rueda (3.1 bloques) y se crea la rueda grande en formacion (estado 1) / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash

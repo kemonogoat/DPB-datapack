@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: dragon, en su posicion. Dispara 1 amatista al centro del cuerpo del jugador marcado.
 kill @e[type=minecraft:marker,tag=dke.cr.t]
 execute as @a[tag=dke.cr.tg,gamemode=!spectator] at @s run function dke:cr/body

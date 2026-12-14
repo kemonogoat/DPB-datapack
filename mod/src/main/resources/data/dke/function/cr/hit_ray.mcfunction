@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v230: fuego: ademas del impacto 3D, sprite 2D pixelado fire_impact (estrella de 8 puntas, modo dir: fijo de cara al blaze) / ejecutor: jugador / forzar: /function dke:force/crystal_raid_mob_v {v:0}
 # Ultimate v229: impacto de fuego 1 bloque delante del pecho hacia el blaze (con el cono abierto del mod 2.6.0 se ve de frente como estrella) / ejecutor: jugador / forzar: /function dke:force/crystal_raid_mob_v {v:0}
 # Ultimate v227: fuego = impacto 3D del mod (/dpbvfx impact: rayos en cono hacia el tirador desde el pecho) en vez del sprite plano / ejecutor: jugador (giro = disparo) / forzar: /function dke:force/crystal_raid_mob_v {v:0}

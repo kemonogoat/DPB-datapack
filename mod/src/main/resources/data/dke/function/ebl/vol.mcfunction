@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v147: VOLCAN del impacto del hacha: chorro de trozos (particulas item con gravedad, count 0 = velocidad exacta) que suben ~8-12 bloques y caen, lava, llamas moradas y humo. Mas fuerte al principio ($t 160..167) y luego se apaga (168..180). Ejecutor: marcador dke.ebl.c (sin dke.ebl.cb), en C. Forzar: /function dke:force/ender_blade

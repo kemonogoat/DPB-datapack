@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLACK HOLE (Prime)
 function tornado:stop
 kill @e[type=minecraft:wind_charge,tag=dke.trn.wc]
 kill @e[type=minecraft:marker,tag=dke.trn.wm]

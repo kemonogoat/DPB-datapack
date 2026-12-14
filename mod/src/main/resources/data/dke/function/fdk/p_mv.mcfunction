@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v208: los discos que ya llegaron cortan su torre mientras esperan (fdk/wait_cut); las lineas solo salen cuando los 3 estan cortando a la vez (fdk/all_arr) / forzar: /function dke:force/furious_disk
 # Ultimate v207: viaje de los 3 discos (fdk/mv_one); cuando han llegado los 3, fdk/all_arr / ejecutor: global (fdk/tick) / forzar: /function dke:force/furious_disk
 function dke:fdk/mv_one {i:1}

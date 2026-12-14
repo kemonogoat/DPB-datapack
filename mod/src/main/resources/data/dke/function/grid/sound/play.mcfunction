@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/sound/play   (as player, at player, cada tick). Avisos y caida. Tiempos en #t (espera) y #k (caida)
 execute if score #t ender_grid matches 0 run playsound minecraft:entity.warden.sonic_charge master @s ~ ~ ~ 1.0 1.3
 execute if score #t ender_grid matches 0 run playsound minecraft:block.respawn_anchor.charge master @s ~ ~ ~ 1.0 0.7

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.14: beacon lanzado de VIRTUE-V (y los 3 de FURIOUS VIRTUE-V) sin amagos: sale recto hacia el jugador en cuanto
 # aparece (0,45 b/tick; furioso 0,9), como antes de la 1.0.6, con el pilar de luz del mod, rastro de fuego y explosion al

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ejecutor: jugador objetivo, en su posicion. Como a10 de la fase 1: 5 puntos al azar a 3-9 bloques del jugador
 summon minecraft:marker ~ ~ ~ {Tags:["dke.ds","dke.ds.sg"]}
 summon minecraft:marker ~ ~ ~ {Tags:["dke.ds","dke.ds.sg"]}

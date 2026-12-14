@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # rune tick 18
 playsound minecraft:block.beacon.activate master @a ~ ~ ~ 2.1 1.1
 playsound minecraft:block.beacon.power_select master @a ~ ~ ~ 2.1 1.1

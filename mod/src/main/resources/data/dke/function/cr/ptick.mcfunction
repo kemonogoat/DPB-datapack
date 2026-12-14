@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # CRYSTAL RAID del dragon, ahora PASIVO (v260, como omnitrident). Llamado cada tick desde p2/tick. 1 amatista cada 2 s ($crcd, ticks) hacia un jugador al azar. No dispara mientras exista un shulker morado (su ataque dura hasta que acabe o lo destruyan). Si lo destruye el jugador: 10 s de cooldown (cr/sh_die); si acaba solo: vuelve al ritmo normal (cr/st6). Interruptor: $p2cr dke.compat
 # v333: nunca durante la secuencia del huevo / dialogo de interludio (dke.seq=1 / $seq): ahi no debe haber amatistas ni blaze/breeze del Crystal Raid
 execute if score $seq dke.compat matches 1 run return run function dke:cr/reset

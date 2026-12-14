@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de RAIN AMETHYST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v93 RAIN AMETHYST (Prime, id 29): linea de tiempo ($rat): 2 vuelo, 22 impacto, 22-61 ola 1, 62-121 ola 2, 122-181 ola 3, 190 fin; las 3 zonas a la vez. Ejecutor: global, cada tick desde p2/sched. Forzar: /function dke:force/rain_amethyst

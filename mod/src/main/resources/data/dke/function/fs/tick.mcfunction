@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 # FURIOUS SHOT en curso ($fsa >= 1), llamado cada tick desde p2/sched
 scoreboard players add $fst dke.fs 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.fs.mark,limit=1] run return run function dke:fs/end

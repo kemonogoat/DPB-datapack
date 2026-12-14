@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/wave/land   La cuadricula toca el suelo: fin de la oleada; la siguiente empieza en el tick siguiente
 execute as @a[x=-112,y=-64,z=-112,dx=224,dy=420,dz=224] at @s run function dke:grid/sound/land
 execute as @a[x=-112,y=-64,z=-112,dx=224,dy=420,dz=224,gamemode=!spectator] at @s run function dke:grid/fx/player

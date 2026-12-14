@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de REAPER (Prime)
 # tras el impacto del laser: tajos de la ender blade (solo espada) en rs=8,16,24,32,40; alternan IZQ/DER y NO se pueden esquivar (golpean directo al jugador marcado)
 scoreboard players add $rs dke.sq 1
 scoreboard players operation $rm dke.sq = $rs dke.sq

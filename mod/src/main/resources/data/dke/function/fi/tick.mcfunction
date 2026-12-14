@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # cada tick mientras $fa>=1. 1 = tp (ya hecho en start) / carga (100 ticks = 5 s; 300 = 15 s en la 3a de FURIOUS FISSION) / $fb = explosion / $fb+8 = fin
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.fi.mark,limit=1] run return run function dke:fi/cancel
 # v353: todo se ejecuta en el centro del cubo (marcador), con el dragon como ejecutor

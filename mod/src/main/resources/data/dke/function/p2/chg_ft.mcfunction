@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: marcador de fuego. 140 ticks: fuego morado (se repone cada segundo), aliento de dragon y wither
 scoreboard players add @s dke.cgt 1

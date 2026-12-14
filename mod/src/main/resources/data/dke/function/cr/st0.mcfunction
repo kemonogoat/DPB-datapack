@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: chispas del mod cada 4 ticks en los 3 s iniciales; ejecutor: blaze/breeze / forzar: Crystal Raid o Chimera
 # 3 s iniciales
 execute if score @s dke.crw matches 1 run function dke:cr/sh_new
@@ -10,6 +11,6 @@ scoreboard players operation $stk dke.cr %= $4 dke.cr
 execute if score @s dke.crw matches 1..59 if score $stk dke.cr matches 0 run function dke:dv/c {c:"sparks ~ ~0.9 ~ fff2c0 5 0.3 8"}
 execute if score @s dke.crw matches 59 unless entity @s[tag=dke.st] run function dke:cr/boom
 function dke:cr/sh_track
-execute if score @s dke.crw matches 60.. run data modify entity @s Invulnerable set value 0b
+execute if score @s dke.crw matches 60.. run dpbhook dset invul 0
 execute if score @s dke.crw matches 60.. run scoreboard players set @s dke.crs 1
 execute if score @s dke.crw matches 60.. run scoreboard players set @s dke.crw 0

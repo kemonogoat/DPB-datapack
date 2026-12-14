@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v216: ademas mueve el magma (mg_tick), las columnas de fuego (fc_tick), el volcan (v_tick) y la espera de 1 s por jugador (dke.edhc); limpia solo cuando no queda nada / ejecutor: servidor (compat/phase_tick) / forzar: /function dke:force/furious_eye_dash
 # Ultimate v212: solo se limpia si no hay dragon (antes exigia Prime y al forzarlo en Chaos Prison desaparecia al instante) / ejecutor: servidor (compat/phase_tick) / forzar: /function dke:force/eye_dash

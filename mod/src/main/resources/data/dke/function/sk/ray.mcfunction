@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # paso de 1 bloque de la franja (se llama recursivamente hacia ^ ^ ^1; ejecutor global, en la posicion del eje y con la rotacion hacia el lugar marcado). $mode: 0 aviso / 1 disparo. $past: ya sobrepaso el lugar marcado; $sx: pasos desde entonces; $ext: bloques extra

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: jugador alcanzado por una amatista del dragon (la primera). Crea el shulker, borra las demas amatistas del dragon y termina el ataque del dragon.
 scoreboard players set $hit dke.cr 1
 scoreboard players set $crhit dke.cr 1

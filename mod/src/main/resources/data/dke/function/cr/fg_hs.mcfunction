@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: humo y chispas grises del mod cada 3 bloques de la linea; ejecutor: cabeza de la linea de colmillos / forzar: Crystal Raid o Chimera
 # sub-paso de fg_head (0,75 bloques)
 tp @s ^ ^ ^0.75

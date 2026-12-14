@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v200: explosion de creeper cargado en el taladro (fdr/boom) y el taladro salta en arco (24 ticks) hasta encima del jugador mas cercano, apuntandolo a 75 grados; luego cae (sd/to_fall) y se clava otra vez (sd/impact) / ejecutor: global / forzar: /function dke:force/furious_drill
@@ -18,7 +19,7 @@ scoreboard players set $kl dke.sd 0
 scoreboard players set $kt dke.sd 0
 scoreboard players set $kmax dke.sd 999
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jx0 dke.sd run data get entity @s Pos[0] 100
-execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jy0 dke.sd run data get entity @s Pos[1] 100
+execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jy0 dke.sd run dpbhook dget y 100
 execute as @e[type=minecraft:marker,tag=dke.sd.c,limit=1] at @s store result score $jz0 dke.sd run data get entity @s Pos[2] 100
 # Ultimate v203: el taladro salta a un punto al azar de la isla (fdr/rt_pick, marcador dke.fdr.rt, 15-55 bloques del centro); si no encuentra uno valido, al jugador como antes / ejecutor: global / forzar: /function dke:force/furious_drill
 # Ultimate v204: salta a la posicion guardada del jugador (dke.fdr.rt de fdr/rt_mark); solo si falta, punto al azar (fdr/rt_pick) / ejecutor: global / forzar: /function dke:force/furious_drill

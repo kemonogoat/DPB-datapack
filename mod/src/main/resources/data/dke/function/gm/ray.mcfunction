@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GHASTMINE (Prime)
 # laser del raycast de TRUE ENDING (misma forma que true_ending:boss/laser/raycast) pero el dano solo afecta a jugadores.
 # DPB mod 1.0.8: sin particulas: el raycast solo hace el dano y deja el final (marcador dke.gm.end) para el laser violeta del
 # mod (gm/emit, mismo laser que el DEATHSTRIKE, con impacto pixelado y sin marca en el suelo). Ejecutor: ghast. Forzar: /function dke:force/ghastmine

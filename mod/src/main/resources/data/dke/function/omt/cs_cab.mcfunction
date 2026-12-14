@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # los 6 clavados: puntos extremos (cola) y 7 cables al instante. Blancos (fila): 1-2, 2-3, 4-5, 5-6. Azules (columna): 1-4, 2-5, 3-6
 scoreboard players set $ph dke.omt 5
 scoreboard players set $et dke.omt 0

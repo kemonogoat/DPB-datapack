@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # el dorado se clavo: cada tridente azul crea al instante un cable desde su extremo al extremo del dorado
 scoreboard players set $ph dke.omt 5
 scoreboard players set $et dke.omt 0

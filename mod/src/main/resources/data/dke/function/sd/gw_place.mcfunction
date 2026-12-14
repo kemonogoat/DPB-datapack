@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v133: macro de sd/gw_start: guarda el bloque y pone el gateway con su marcador dke.sd.gw. Ejecutor: bloque enterrado. Forzar: /function dke:force/soul_drill
 scoreboard players set $gok dke.sd 0
 $execute if loaded $(i) 2 1 unless block ~ ~ ~ minecraft:end_gateway store success score $gok dke.sd run clone ~ ~ ~ ~ ~ ~ $(i) 2 1 replace

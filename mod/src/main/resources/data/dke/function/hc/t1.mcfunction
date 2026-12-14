@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # fase 1: cuenta atras de 60 s
 scoreboard players add $hct dke.hc 1
 scoreboard players set $hcr dke.hc 1200

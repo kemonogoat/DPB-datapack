@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Tridente azul (color de la imagen). Marcador = punta, cuerpo hacia atras (7 bloques), plano vertical
 particle dust{color:[0.235,0.471,0.463],scale:0.8} ^0 ^0 ^-1.8 0 0 0 0 1 force @a[distance=..96]
 particle dust{color:[0.235,0.471,0.463],scale:0.8} ^0 ^0 ^-2.138 0 0 0 0 1 force @a[distance=..96]

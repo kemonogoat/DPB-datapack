@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # tridente volando (2 b/tick en 8 sub-pasos de 0,25). Ejecutor: el tridente. Cae al chocar con un bloque.
 scoreboard players add @s dke.evf 1
 scoreboard players set $k dke.ev 0

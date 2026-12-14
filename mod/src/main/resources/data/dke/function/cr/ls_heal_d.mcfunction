@@ -1,5 +1,6 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: explosion y anillo rojos del mod; ejecutor: dragon curado / forzar: Crystal Raid o Chimera
-execute store result score $dh dke.cr run data get entity @s Health 1
+execute store result score $dh dke.cr run dpbhook dget health 1
 scoreboard players operation $dh dke.cr += $lsh dke.cr
 execute store result score $dm dke.cr run attribute @s minecraft:generic.max_health get 1
 execute if score $dh dke.cr > $dm dke.cr run scoreboard players operation $dh dke.cr = $dm dke.cr

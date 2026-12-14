@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v224: alcance maximo 70 bloques (140 pasos) / ejecutor: esfera de hielo detenida / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # ejecutor: esfera detenida. Apunta al jugador (la marca lo sigue) y guarda el alcance (dke.lsh = pasos hasta el + 20)
 scoreboard players operation $t dke.cr = @s dke.crp

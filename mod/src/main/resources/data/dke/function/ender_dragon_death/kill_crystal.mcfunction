@@ -1,2 +1,2 @@
-data modify entity @s Invulnerable set value 0b
+dpbhook dset invul 0
 damage @s 1.0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 # marca del disparo anterior (origen po -> marca pm, +$pext bloques): bordes blancos, hasta que se dispare el siguiente
 scoreboard players set $mode dke.sk 0
 scoreboard players set $sn dke.sk 0

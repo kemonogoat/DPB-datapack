@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # DPB mod 1.0.16: la linea roja es una cinta de luz del mod con pulsos (antes polvo de particulas) / ejecutor: igual que antes / forzar: /function dke:force/obsidian_disk
 # Ultimate v203: un punto de la linea (a ras de suelo): particula cada 4 ticks, desde t20 detecta jugador a <=1.6 y pasa al siguiente bloque (osl/ln_next); maximo 200 / ejecutor: punto de la linea, mirando en horizontal a la torre / forzar: /function dke:force/obsidian_disk
 scoreboard players operation $e2 dke.osl = $ls dke.osl

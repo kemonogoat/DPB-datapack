@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ejecutor: dragon. El marcador del kanji queda 7 bloques sobre el dragon (el glifo ocupa 14 de alto) y mirando al jugador mas cercano.
 tag @s add trueEnding_inattack
 summon minecraft:marker ~ ~7 ~ {Tags:["dke.ds.kj"]}

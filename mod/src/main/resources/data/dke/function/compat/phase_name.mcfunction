@@ -16,6 +16,6 @@ execute if score $bars dke.compat matches 1 if score @s dke.phase matches 4 run 
 
 # durante el dialogo (dke.seq>=1) sin nombre -> modelo/textura vanilla
 execute if score @s dke.seq matches 1.. run data modify entity @s CustomName set value '{"text":""}'
-execute unless score @s dke.phase matches 0..1 unless score @s dke.phase matches 3 unless score @s dke.seq matches 1.. run data modify entity @s Silent set value 0b
+execute unless score @s dke.phase matches 0..1 unless score @s dke.phase matches 3 unless score @s dke.seq matches 1.. run dpbhook dset silent 0
 # v212: en Ender Dragon Prime el dragon va Silent (quita el rugido ambiente cliente); p2/ambient lo repone al 40 % de frecuencia y 50 % de volumen
-execute if score @s dke.phase matches 3 run data modify entity @s Silent set value 1b
+execute if score @s dke.phase matches 3 run dpbhook dset silent 1

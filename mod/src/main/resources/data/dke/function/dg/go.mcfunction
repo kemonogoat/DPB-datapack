@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE DODGE | Prime (fase 3) | id -
+# DPB mod 1.0.69: ATAQUE que hace: esquiva rapida con onda sonica (DragonBrain.dodgeFx) / ejecutor: dragon / forzar: /dpb attack dodge
 # ejecutor: dragon. Inicia un dodge (tambien sirve para forzarlo)
 scoreboard players set $dgc dke.dg 0
 scoreboard players set $dgt dke.dg 10

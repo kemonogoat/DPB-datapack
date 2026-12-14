@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de WITHER STREAM (Chaos Prison)
 # Ultimate v99: mejora visual/sonora de Chaos Prison (efectos dke:fx/cp/*, particulas forzadas solo a <=96 bloques, estelas dke.fxt). Ejecutor: igual que abajo. Forzar: /function dke:force/cp/all_a o all_t
 function dke:fx/cp/skull
 scoreboard players set $s dke.f1 4

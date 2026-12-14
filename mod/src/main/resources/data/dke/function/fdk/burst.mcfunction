@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: un disco estalla: 8 bloques de magma (block_display dke.fdk.m) salen en parabola (fdk/m_init) / ejecutor: global (posicion del disco) / forzar: /function dke:force/furious_disk
 playsound minecraft:entity.generic.explode hostile @a[distance=..128] ~ ~ ~ 4 0.6
 playsound minecraft:block.glass.break hostile @a[distance=..96] ~ ~ ~ 3 0.5

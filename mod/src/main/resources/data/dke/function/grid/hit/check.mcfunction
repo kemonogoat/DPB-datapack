@@ -1,5 +1,6 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/hit/check   (as player vivo en la arena, at player, mientras cae). Impacto si el plano cruza su cuerpo en este tick y esta sobre una linea.
-execute store result score #py ender_grid run data get entity @s Pos[1] 100
+execute store result score #py ender_grid run dpbhook dget y 100
 scoreboard players operation #a ender_grid = #py ender_grid
 scoreboard players operation #a ender_grid -= #gy ender_grid
 scoreboard players operation #b ender_grid = #py ender_grid

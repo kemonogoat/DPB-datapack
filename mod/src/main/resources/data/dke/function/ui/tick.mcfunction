@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # Ultimate v126: espadas que llegan girando desde lejos (ui/sw_tick), aviso de runas con parpadeo blanco en t=40..50, sonido de carga en t=40. Ejecutor: global (p2/tick). Forzar: /function dke:force/ugly_impact
 # UGLY IMPACT: cada tick mientras $act dke.ui = 1 (llamado desde p2/tick). Cada repeticion dura 60 ticks: 1-49 espadas esperando con el area marcada, 50 choque instantaneo (explosion + estela + hitbox), 60 siguiente repeticion
 scoreboard players add $t dke.ui 1

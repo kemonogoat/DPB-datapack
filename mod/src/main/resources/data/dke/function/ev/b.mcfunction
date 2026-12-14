@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: beacon, en la posicion y rotacion de su brazo (centro). Se coloca en el centro mirando como el brazo y camina hacia delante el radio ($q bloques + $f decimas), asi orbita alrededor del centro y se aleja a la vez.
 tp @s ~ ~ ~ ~ ~

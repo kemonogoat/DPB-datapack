@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # DPB mod 1.0: solo el contorno del corazon (16 px, linea de 1 pixel cerrada) en rojo brillante aditivo + pixeles sueltos, estela que encoge / ejecutor: marcador viajero / forzar: /function dke:force/crystal_raid_mob_v {v:7}
 # Ultimate v221: orbe rojo del mod que deja rastro de destellos; ejecutor: marcador viajero / forzar: Crystal Raid o Chimera
 # ejecutor: particula viajera (marcador), global cada tick. Avanza 1,5 bloques/tick hacia el blaze; al llegar (o a los 200 ticks) entrega 10 hp

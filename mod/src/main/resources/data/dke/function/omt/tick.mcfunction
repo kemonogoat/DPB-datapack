@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # OMNI-TRIDENT (v156). Llamada cada tick desde dke:p2/tick. Interruptor: $p2omt dke.compat (1 = activo). Espera inicial $ocd, $opm milesimas por tick con el dragon quieto (bosstime 219..220); espera $ocdn tras cada uso
 execute unless score $ocd dke.omt matches 0.. run scoreboard players set $ocd dke.omt 200
 execute unless score $act dke.omt matches 0..1 run scoreboard players set $act dke.omt 0

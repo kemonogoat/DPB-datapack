@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v200: vida del volcan: sube por capas (ticks 1/5/9/13), humo y brasas moradas en el crater, una carga magica cada 3 s (ticks 20..380 = 7) y a los 420 ticks se desmorona (fdr/vol_end) / ejecutor: marcador dke.fdr.v (compat/phase_tick) / forzar: /function dke:force/furious_drill

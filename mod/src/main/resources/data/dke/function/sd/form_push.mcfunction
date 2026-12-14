@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v136: los bloques llegan desde fuera: tras ponerse en su sitio (sd/bt) se alejan del centro 23..0 bloques segun el tick, asi se juntan poco a poco. Ejecutor: global. Forzar: /function dke:force/soul_drill
 execute if score $t dke.sd matches 0 as @e[type=minecraft:block_display,tag=dke.sd.b] at @s facing entity @e[type=minecraft:marker,tag=dke.sd.c,limit=1] feet run tp @s ^ ^ ^-24
 execute if score $t dke.sd matches 1 as @e[type=minecraft:block_display,tag=dke.sd.b] at @s facing entity @e[type=minecraft:marker,tag=dke.sd.c,limit=1] feet run tp @s ^ ^ ^-23

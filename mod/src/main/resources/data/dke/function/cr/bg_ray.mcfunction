@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: sin particulas (la linea la dibuja cr/bg_mark con el mod); ejecutor: breeze guardian / forzar: Crystal Raid o Chimera
 # rayo de 0,5 bloques por paso hasta el marcador del pecho. Un bloque solido (no aire ni reemplazable) corta la linea: $bgv = 0
 scoreboard players add $bgn dke.cr 1

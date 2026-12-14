@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v216: FURIOUS EYE DASH: guarda el bloque en la columna a y=2 (clone), pone magma y crea el marcador dke.edh.mg (dura 400 ticks, edh/mg_rv lo devuelve) / ejecutor: rueda, en el centro del bloque / forzar: /function dke:force/furious_eye_dash
 execute if block ~ ~ ~ #dke:osl_soft run return 0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # Ultimate v122: explosion central de FURIOUS DIVE: estallido rojo, anillos y onda expansiva animada roja. Ejecutor: punto de la explosion. Forzar: /function dke:force/furious_dive
 function dke:vfx/burst {r:5,c:"[1.0,0.1,0.1]"}
 execute positioned ~ ~1 ~ run function dke:vfx/ar_10 {c:"[1.0,0.55,0.1]",s:2.2}

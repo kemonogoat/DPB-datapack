@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # Ultimate v205: invocacion: el disco se abre (t2) mientras baja recto a 0.8 bloques/tick hasta dke.osl.ds; al llegar va a la torre (pilar dke.crystal) mas cercana al jugador, que sera la punta A del triangulo / ejecutor: global / forzar: /function dke:force/obsidian_disk
 execute if score $t dke.osl matches 2 run function dke:osl/grow
 execute at @e[type=minecraft:marker,tag=dke.osl.c,limit=1] run particle minecraft:dragon_breath ~ ~0.3 ~ 2 0.2 2 0.02 6 force @a[distance=..128]

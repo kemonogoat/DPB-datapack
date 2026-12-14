@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: mina (global, cada tick). Se arma a los 40 ticks (2 s); si el jugador la toca explotan todas las minas existentes. Si es huerfana (el blaze acabo) caduca a los 30 s sin explotar
 scoreboard players add @s dke.lst 1
 execute if entity @s[tag=dke.cr.mo] run scoreboard players remove @s dke.lsh 1

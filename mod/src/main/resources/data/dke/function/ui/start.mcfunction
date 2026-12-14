@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE UGLY IMPACT | Prime (fase 3) | id 27
+# DPB mod 1.0.69: ATAQUE que hace: 3 veces: area de radio 10 en un jugador y 2 s despues 2 espadas se cruzan en X con onda (Java UglyBlades) / ejecutor: dragon / forzar: /dpb attack ugly_impact
 # UGLY IMPACT (v361). Ejecutor: dragon, en su posicion. Forzar: /function dke:force/ugly_impact
 # 3 repeticiones: aparece un area (radio 10) en la posicion de un jugador, 2 s despues 2 espadas de ender blade se cruzan (X) en el centro.
 # Las espadas (hitbox pequena) hacen 30 de dano player_attack; quien este dentro del area al impactar recibe nauseas y debilidad 10 s (sin dano).

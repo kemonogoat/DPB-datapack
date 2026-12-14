@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # Global, cada tick mientras $act=1. $ph: 1 = dive normal de TRU.E en curso; 3 = ya impacto (ojos de las torres, fin).
 scoreboard players add $t dke.gs 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.gs.d,limit=1] run return run function dke:gsh/end

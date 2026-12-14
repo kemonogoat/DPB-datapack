@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # Ultimate v112: rayo de luz que baja sobre el impacto (end_gateway temporal, dvx/gw_start). Forzar: /function dke:force/dive_combo
 # DPB mod 1.0.4: sin el anillo de particulas (end_rod y humo) ni la onda: la onda del mod con dano la lanza true_ending:boss/dive/hit / forzar: /function dke:force/dive_combo
 # Ultimate v111: +5 bloques que caen cerca del centro (deb_near) y onda de impacto animada (marcador dke.dvsw, dvx/waves). Ejecutor: dragon/senuelo en el impacto. Forzar: /function dke:force/dive_combo

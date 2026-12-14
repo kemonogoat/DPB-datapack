@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/wave/diag_a   red alineada: 2 bloques en X y 2 en Z (signos aleatorios) = 2.83 bloques en diagonal
 execute store result score #s1 ender_grid run random value 0..1
 execute if score #s1 ender_grid matches 1 run scoreboard players add #o1 ender_grid 200

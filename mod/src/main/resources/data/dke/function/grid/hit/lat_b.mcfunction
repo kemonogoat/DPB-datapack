@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/hit/lat_b   red girada 45: u=(x+z)/r2, v=(x-z)/r2; impacto si u o v esta a <= 0.8 bloques de una linea (u=o1+5k, v=o2+5k)
 scoreboard players operation #u ender_grid = #px ender_grid
 scoreboard players operation #u ender_grid += #pz ender_grid

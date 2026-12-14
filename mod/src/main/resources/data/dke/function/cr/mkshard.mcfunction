@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # en la posicion de origen; $kind dke.cr = 0 (dragon) / 1 (shulker); marcador dke.cr.t ya creado. La amatista mira al objetivo y vuela recta (sin teledireccion).
 summon minecraft:item_display ~ ~ ~ {Tags:["dke.cr.s","dke.cr.n"],teleport_duration:1,item:{id:"minecraft:amethyst_shard",count:1},item_display:"fixed",brightness:{sky:15,block:15},transformation:{left_rotation:[0.2706f,-0.65328f,-0.2706f,0.65328f],right_rotation:[0f,0f,0f,1f],scale:[3.6f,3.6f,3.6f],translation:[0f,0f,0f]}}
 scoreboard players operation @e[type=minecraft:item_display,tag=dke.cr.n] dke.crk = $kind dke.cr

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # Ultimate v100: borra el origen de la estela (dke.lzr.org). Ejecutor: global. Forzar: /function dke:force/blast
 kill @e[type=minecraft:marker,tag=dke.lzr.org]
 stopsound @a hostile dke:blast.charge

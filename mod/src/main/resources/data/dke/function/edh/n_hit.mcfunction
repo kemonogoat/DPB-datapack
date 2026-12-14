@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.42: al tercer choque la rueda se parte en 2 ruedas menores (edh/split) / ejecutor: rueda dke.edh.w / forzar: /dpbhook chest eye y dejarse golpear
 # DPB mod 1.0.34: choque de la rueda NORMAL con un jugador: estalla (VFX lines blast + zap), se para y vuelve a cargar contra el
 # jugador (estado 2, w_chg0); al tercer choque se rompe / ejecutor: rueda dke.edh.w (en su posicion) / forzar: /dpbhook chest eye y dejarse golpear

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # onda expansiva negra de la caida del tridente: misma construccion visual que la del dive (anillo de 270 marcadores que avanzan 1 bloque/tick pegados al relieve, 33 % de particulas por tick) con particulas negras. Radio 20. Sin dano ni sonido. Ejecutor: tridente, en su posicion.
 dpbvfx puff boom ~ ~.2 ~ 6 3 6 0 7 1 FFD0A0

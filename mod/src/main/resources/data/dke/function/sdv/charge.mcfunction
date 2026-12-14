@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SUPER DIVE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # cada tick mientras el dragon con dke.sdv sube/carga (bosstime 1001..1040). Ejecutor: dragon.
 particle minecraft:electric_spark ~ ~ ~ 4 2 4 0.2 6 force @a[distance=..128]

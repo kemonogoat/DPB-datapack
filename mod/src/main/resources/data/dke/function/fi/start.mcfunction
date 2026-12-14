@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE ENDER FISSION | Prime (fase 3) | id 15
+# DPB mod 1.0.69: ATAQUE que hace: teletransporte hacia un jugador, 5 s quieto con un cubo de 30x30x30 marcado y explosion de 100 de dano dentro / ejecutor: dragon / forzar: /dpb attack ender_fission
 # ENDER FISSION (v195). Ejecutor: dragon. TP hacia un jugador, queda quieto 5 s con un cubo de 30x30x30 marcado y explota (100 de dano a quien siga dentro, sin explosion real).
 # v338: con $ffn=3 (3a fision de FURIOUS FISSION) el cubo es de 60x60x60 y la carga dura 10 s ($fb = tick de la explosion, $fbig = 1)
 execute if score $fa dke.fi matches 1.. run return 0

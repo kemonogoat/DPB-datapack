@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v108: efectos del dragon real durante DIVE COMBO segun su bosstime: subida (1001..1039), aviso + silbido (1040), caida (1040..1199) y anillo en el suelo cada 2 ticks. Ejecutor: dragon real. Forzar: /function dke:force/dive_combo
 # DPB mod 1.0.33: sin estelas vanilla (dvx/trail_rise y trail_fall borradas). Ejecutor: dragon. Forzar: /function dke:force/dive_combo

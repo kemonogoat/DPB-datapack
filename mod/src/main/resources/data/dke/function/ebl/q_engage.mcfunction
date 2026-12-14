@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.31: QTE propio del mod (/dpbqte) en vez de qte_engine; W 12 veces en 60 ticks (3 s), quieto mientras dura (freeze). Ejecutor: el de siempre. Forzar: /function dke:force/ender_blade
 # Ultimate v151: empieza la cuenta de 4 s (dke.ebqw 80) para sacar el hacha; si se acaba, castigo (ebl/q_pen). Ejecutor: jugador. Forzar: /function dke:force/ender_blade y clic derecho al hacha
 # Ultimate v150: el jugador toma el id del hacha (ya lo tiene desde que aparece) y se borran el texto y la interaccion. Ejecutor: jugador que hizo clic derecho (el hacha lleva dke.ebq.cur). Forzar: /function dke:force/ender_blade y clic derecho al hacha

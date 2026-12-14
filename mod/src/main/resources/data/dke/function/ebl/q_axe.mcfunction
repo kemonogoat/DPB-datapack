@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v153: el hacha clavada ya esta en C (sin desfase -3,75 -4,74). Ejecutor: ver abajo. Forzar: /function dke:force/ender_blade
 # Ultimate v150: el QTE empieza con clic derecho en la interaccion del hacha (ebl/q_click), no al acercarse; el texto parpadea con el brillo; al borrar el hacha se borran texto e interaccion (ebl/q_rm). Ejecutor: item_display dke.ebq. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave

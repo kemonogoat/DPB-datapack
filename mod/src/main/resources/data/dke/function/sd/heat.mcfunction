@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v136: el calor ya no anade brillo (solo la punta brilla). Antes v135: la piramide se calienta de la punta hacia arriba: cada 50 ticks de taladro otra fila pasa a obsidiana llorosa y brilla. Ejecutor: global (sd/drill). Forzar: /function dke:force/soul_drill
 execute if score $t dke.sd matches 50 as @e[type=minecraft:block_display,tag=dke.sd.l6] run data merge entity @s {block_state:{Name:"minecraft:crying_obsidian"}}
 execute if score $t dke.sd matches 100 as @e[type=minecraft:block_display,tag=dke.sd.l5] run data merge entity @s {block_state:{Name:"minecraft:crying_obsidian"}}

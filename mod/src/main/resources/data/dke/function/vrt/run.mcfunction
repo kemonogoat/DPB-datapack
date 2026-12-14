@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Global, cada tick mientras $act=1. $ai = reloj de la animacion (end_magic): ojo (H) o runa (V). ai=1 aparece la figura; ai=61 (frame 4 = 3,0 s) sale el ataque real. $t = reloj del ataque = $ai-20 (el ataque corre igual que antes: t=41 sale, laser/beacon desde ai=61).
 scoreboard players add $ai dke.vrt 1

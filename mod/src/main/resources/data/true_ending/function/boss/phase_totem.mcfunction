@@ -1,8 +1,8 @@
 tag @s add trueEnding_inattack
 
 execute if score @s trueEnding_bosstime matches 3001 run kill @e[type=marker,tag=trueEnding_shockwave]
-execute if score @s trueEnding_bosstime matches 3001 run data modify entity @s Invulnerable set value 1b
-execute if score @s trueEnding_bosstime matches 3001.. run data modify entity @s DragonPhase set value 5
+execute if score @s trueEnding_bosstime matches 3001 run dpbhook dset invul 1
+execute if score @s trueEnding_bosstime matches 3001.. run dpbhook dset phase 5
 execute if score @s trueEnding_bosstime matches 3001..3030 run tp @s ~ ~.5 ~
 execute if score @s trueEnding_bosstime matches 3031..3040 run tp @s ~ ~.25 ~
 

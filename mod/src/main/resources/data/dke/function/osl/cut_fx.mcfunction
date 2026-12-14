@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.16: el fuego del corte es del mod, en morado / ejecutor: igual que antes / forzar: /function dke:force/obsidian_disk
 # Ultimate v202: chispas, trozos de obsidiana y sonido de sierra donde el disco corta la torre / ejecutor: punto de contacto / forzar: /function dke:force/obsidian_disk

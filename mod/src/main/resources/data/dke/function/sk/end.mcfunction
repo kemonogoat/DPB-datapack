@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SHOCKTRAIN (Prime)
 kill @e[type=minecraft:marker,tag=dke.sk.o]
 kill @e[type=minecraft:marker,tag=dke.sk.m]
 kill @e[type=minecraft:marker,tag=dke.sk.e]

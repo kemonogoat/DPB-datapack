@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # cables: 2 s en silencio; luego sonido de electricidad (dke:omt.electric, a poner en el resourcepack) y 8 s brillando, letales
 scoreboard players add $et dke.omt 1
 execute if score $cs dke.omt matches 0 if score $et dke.omt matches 40 run function dke:omt/to_glow

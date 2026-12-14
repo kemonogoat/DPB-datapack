@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v116: marca en el suelo la espiral por la que pasara el brazo al soltarse (radio 4 a 30), girada $(d) grados mas: lo que girara el brazo hasta soltarse. Ejecutor: marcador del brazo (dke.ev.arm) en el centro. Forzar: /function dke:force/evolved_vortex
 $execute rotated ~-$(d) 0 rotated ~0 0 positioned ^ ^ ^4.00 positioned over motion_blocking run dpbvfx puff glow ~ ~0.2 ~ 0 0 0 0 1 0.9 $(ac)

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFF9B, blanco -> FF2E92; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.16: tras el tercer golpe (volcan, edh/f_hit3) la rueda sigue corriendo / ejecutor: rueda dke.edh.f / forzar: /function dke:force/furious_eye_dash
@@ -18,6 +19,6 @@ scoreboard players set @s dke.edht 0
 scoreboard players set @s dke.fmx 0
 scoreboard players set @s dke.fmz 0
 scoreboard players set @s dke.fmvy 127
-execute store result score @s dke.fmy run data get entity @s Pos[1] 100
+execute store result score @s dke.fmy run dpbhook dget y 100
 playsound minecraft:item.mace.smash_ground_heavy hostile @a[distance=..64] ~ ~ ~ 1.5 0.7
 dpbvfx puff glow ~ ~ ~ 1.5 1.5 1.5 0.3 60 1.2 [0.18,1.0,0.608]

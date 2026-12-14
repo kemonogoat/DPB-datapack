@@ -8,10 +8,10 @@ scoreboard players set @s dke.hp 1024
 scoreboard players set @s dke.intro 210
 scoreboard players set @s dke.phase_t 0
 function dke:compat/phase_apply
-data modify entity @s Invulnerable set value 1b
+dpbhook dset invul 1
 scoreboard players set $p1t dke.compat 0
 data modify entity @s Invisible set value 0b
-data modify entity @s Silent set value 0b
+dpbhook dset silent 0
 execute in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves positioned ~ ~12 ~ run tp @s ~ ~ ~
 scoreboard players set $p1s dke.compat 0
 scoreboard players set $tcv dke.f1 20

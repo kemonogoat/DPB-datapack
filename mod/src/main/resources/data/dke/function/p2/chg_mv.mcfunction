@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2E9BFF, blanco -> FFA62E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: charge en vuelo. Pequena = rapida (1,1 b/tick), mediana 0,7, grande lenta 0,45
 execute if score @s dke.cgr matches 2 run tp @s ^ ^ ^1.1

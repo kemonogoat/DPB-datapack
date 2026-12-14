@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 kill @e[type=minecraft:creeper,tag=dke.vrt.cre]
 kill @e[type=minecraft:marker,tag=dke.vrt.fig]
 kill @e[type=minecraft:item_display,tag=dke.vrv.bc]

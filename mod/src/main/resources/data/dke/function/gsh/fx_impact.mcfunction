@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # Ultimate v113: impacto del dive de GRAVITY-SHOCK: flash, fx.gs.shock, anillos de end_rod que suben (tiron hacia arriba), onda animada, rayo de gateway y 10 rocas flotantes. Ejecutor: dragon en el impacto (desde true_ending:boss/dive/hit). Forzar: /function dke:force/gravity_shock
 execute positioned over motion_blocking run particle minecraft:flash ~ ~0.5 ~ 0 0 0 0 1 force @a[distance=..128]
 playsound dke:fx.gs.shock hostile @a[distance=..128] ~ ~ ~ 5 1

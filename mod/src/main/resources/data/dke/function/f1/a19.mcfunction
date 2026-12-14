@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE ARROW RAIN | Chaos Prison (fase 1) | id a19
+# DPB mod 1.0.69: ATAQUE que hace: marca 6 puntos y cae una lluvia de flechas en cada uno / ejecutor: dragon / forzar: /dpb attack arrow_rain_dragon
 # v299 Dragon (ejecutor: dragon): marca 6 puntos cerca del jugador mas lejano (2 s) y despues caen 9 flechas (poder 4: damage 4.5) en cada punto, una tanda cada 0,1 s (2 ticks)
 execute if score $t dke.f1 matches 1 run function dke:f1/x6d_init
 # DPB mod 1.0.2i: circulo rojo pixelado del mod donde caen las flechas (sigue el relieve; sin particulas vanilla)

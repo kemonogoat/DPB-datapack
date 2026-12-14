@@ -1,6 +1,6 @@
 
 
-execute store result score temp_health trueEnding_health_extra run data get entity @s Health
+execute store result score temp_health trueEnding_health_extra run dpbhook dget health
 execute store result score @s trueEnding_health_extra run scoreboard players get dragonhealth trueEnding_settings
 
 #calculate extra health

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # cada tick mientras $ta>=1 (desde p2/sched). Disparos en ta=20, 40 y 60 (1 s entre ellos).
 scoreboard players add $ta dke.tt 1
 scoreboard players remove @a[scores={dke.ttc=1..}] dke.ttc 1

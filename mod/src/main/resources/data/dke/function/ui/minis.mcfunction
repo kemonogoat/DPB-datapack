@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # Ultimate v127: metralla desde 3,9 de alto. Antes v126: metralla: 16 espadas diminutas salen disparadas del cruce como una explosion (SIN dano, solo efecto). Ejecutor: marcador dke.ui.c (rotado como el eje). Forzar: /function dke:force/ugly_impact
 execute positioned ~ ~3.9 ~ rotated ~22.5 -15 run function dke:ui/mini
 execute positioned ~ ~3.9 ~ rotated ~67.5 -15 run function dke:ui/mini

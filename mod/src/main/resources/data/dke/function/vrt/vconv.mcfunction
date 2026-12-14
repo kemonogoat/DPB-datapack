@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # VIRTUE-V v96: chispas que convergen por las diagonales; ciclo de 20 ticks desde que sale el beacon (t=41). Ejecutor: marcador de la figura.
 scoreboard players operation $mc dke.vrt = $t dke.vrt
 scoreboard players remove $mc dke.vrt 41

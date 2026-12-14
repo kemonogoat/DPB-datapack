@@ -13,8 +13,8 @@ tag @s add dke.p1pre
 scoreboard players set @s dke.phase 0
 function dke:compat/phase_apply
 data modify entity @s Invisible set value 1b
-data modify entity @s Silent set value 1b
-data modify entity @s Invulnerable set value 1b
+dpbhook dset silent 1
+dpbhook dset invul 1
 # se quedan 4 cristales: los mas cercanos a N, E, S y O; los demas se quitan sin explosion
 tag @e[type=minecraft:end_crystal,tag=dke.p1c] remove dke.p1c
 tag @e[type=minecraft:end_crystal,tag=dke.sof0] remove dke.sof0

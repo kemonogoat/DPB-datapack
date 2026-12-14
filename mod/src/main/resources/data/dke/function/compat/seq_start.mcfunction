@@ -21,8 +21,8 @@ scoreboard players set @s trueEnding_bosstime 219
 scoreboard players set @s trueEnding_bosstime2 0
 scoreboard players set @s dke.phase_t 0
 item replace entity @s weapon.mainhand with totem_of_undying
-data modify entity @s Silent set value 1b
-data modify entity @s Invulnerable set value 1b
+dpbhook dset silent 1
+dpbhook dset invul 1
 attribute @s minecraft:generic.max_health base set 1024
 data modify entity @s Health set value 1024.0f
 function dke:compat/bar_hide

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # recta de 1 bloque por paso hasta el extremo con id $id (max 100). Blanco / azul
 scoreboard players add $n dke.omt 1
 # DPB mod 1.0.4: el cable son mini rayos de neon del mod (boltline, un tramo por bloque, se renueva cada 6 ticks) en vez de particulas / forzar: /function dke:force/omnitrident

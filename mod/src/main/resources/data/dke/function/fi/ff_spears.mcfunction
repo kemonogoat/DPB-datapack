@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # ejecutor: dragon. 10 golden spears en puntos al azar dentro del radio (spreadplayers sobre suelo), todas a la vez, 1 solo sonido. Caen 20 ticks despues (todas juntas) y desaparecen al explotar
 kill @e[type=minecraft:marker,tag=dke.ffm]
 summon minecraft:marker ~ ~ ~ {Tags:["dke.ffm"]}

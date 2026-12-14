@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de REAPER (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # cada tick mientras $rp>=1 (desde p2/sched). rp 1..20: marca (1 s, lock de posicion en 14); 20..25: laser (sin dano) con comprobacion de impacto; tras un impacto, 5 tajos cada 8 ticks.
 scoreboard players add $rp dke.sq 1

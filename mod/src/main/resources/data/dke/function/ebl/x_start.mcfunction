@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v148: W completada: borra el hacha clavada y crea el hacha voladora dke.ebx en C+3 (sube y cae girando) con el mismo enlace dke.ebqi. Ejecutor: hacha clavada dke.ebq, en C. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse

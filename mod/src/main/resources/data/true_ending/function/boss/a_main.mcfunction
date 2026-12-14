@@ -3,8 +3,8 @@ execute if entity @s[tag=!trueEnding_dragon_particlechecked] run function true_e
 
 execute if score @s trueEnding_bosstime matches 0.. run scoreboard players add @s trueEnding_bosstime 1
 
-execute store result score @s trueEnding_y run data get entity @s Pos[1]
-execute store result score @s trueEnding_dragonphase run data get entity @s DragonPhase
+execute store result score @s trueEnding_y run dpbhook dget y
+execute store result score @s trueEnding_dragonphase run dpbhook dget phase
 
 # DPB mod 1.0.33: sin la estela de particulas vanilla del dragon (la estela es la del aura VFX del mod). Ejecutor: dragon. Forzar: pelea normal.
 
@@ -19,7 +19,7 @@ execute if score 20tick trueEnding_clock matches 1 if score @s trueEnding_health
 #converts health to a percent
 
     #store health
-    execute store result score @s trueEnding_health_percent run data get entity @s Health
+    execute store result score @s trueEnding_health_percent run dpbhook dget health
 
     #add extra health
     execute if score @s trueEnding_health_extra matches 1.. run scoreboard players operation @s trueEnding_health_percent += @s trueEnding_health_extra
@@ -52,7 +52,7 @@ execute unless score @s[predicate=!true_ending:holding/totem] trueEnding_bosstim
 
 #invulnerabity
 execute unless score @s trueEnding_bosstime matches 3000.. unless score @s dke.phase matches 1 unless entity @s[scores={dke.phase=4,dke.phase_t=..1999}] if score @s trueEnding_health_percent matches ..100 run function true_ending:boss/a_main_final
-execute unless score @s[tag=!trueEnding_inattack] trueEnding_bosstime matches 3000.. unless score @s trueEnding_health_percent matches ..100 run data modify entity @s Invulnerable set value 0b
+execute unless score @s[tag=!trueEnding_inattack] trueEnding_bosstime matches 3000.. unless score @s trueEnding_health_percent matches ..100 run dpbhook dset invul 0
 
 #crystal count
 execute positioned 0 65 0 if loaded ~ ~ ~ if score 5tick trueEnding_clock matches 1 run function true_ending:boss/crystal_count

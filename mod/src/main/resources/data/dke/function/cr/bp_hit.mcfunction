@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: proyectil, en su posicion (rincon de la caja). Marca muerto y llama al impacto del jugador mas cercano de la caja
 scoreboard players set @s dke.cpd 1
 scoreboard players operation $hu dke.cr = @s dke.cpu

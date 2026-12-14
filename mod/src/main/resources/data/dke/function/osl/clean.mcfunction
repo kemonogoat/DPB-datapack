@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # Ultimate v202: quita el disco y sus marcadores / ejecutor: cualquiera / forzar: /function dke:force/obsidian_disk
 kill @e[type=minecraft:block_display,tag=dke.osl.d]
 kill @e[type=minecraft:marker,tag=dke.osl.c]

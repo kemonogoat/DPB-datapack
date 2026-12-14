@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 tag @s remove dke.omt.h
 tag @s add dke.omt.f
 scoreboard players set @s dke.omt 0

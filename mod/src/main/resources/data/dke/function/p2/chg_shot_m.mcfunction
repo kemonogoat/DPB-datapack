@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # ejecutor: dragon. Dispara 1 charge (radio 4) contra un punto al azar a <=7 bloques de un jugador de la guarida
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0
 execute as @a[predicate=dke:dragon_lair,gamemode=!spectator,sort=random,limit=1] at @s run summon minecraft:marker ~ ~ ~ {Tags:["dke.chg.tn"]}

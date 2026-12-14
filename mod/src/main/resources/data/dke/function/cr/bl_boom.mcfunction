@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: explosion del mod; ejecutor: blaze BLAST / forzar: Crystal Raid o Chimera
 # t=107: explosion de creeper SIN cargar (R=2: alcance 4 bloques, ~29 en el centro) simulada por franjas, sin romper bloques ni dañar end crystals/dragon. Ejecutor: blaze.
 function dke:dv/c {c:"burst ~ ~0.9 ~ ff7a1a 3"}

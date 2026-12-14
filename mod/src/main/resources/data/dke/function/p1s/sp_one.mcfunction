@@ -3,6 +3,6 @@ execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] run summon minecraft:ma
 execute at @e[type=minecraft:marker,tag=dke.cpc,limit=1] facing entity @s feet run tp @e[type=minecraft:marker,tag=dke.spm,limit=1] ~ ~ ~ ~ 0
 execute store result score @s dke.sxa run data get entity @e[type=minecraft:marker,tag=dke.spm,limit=1] Rotation[0]
 kill @e[type=minecraft:marker,tag=dke.spm]
-execute store result score @s dke.sxh run data get entity @s Pos[1] 100
+execute store result score @s dke.sxh run dpbhook dget y 100
 execute store result score #ey dke.p1s run data get entity @e[type=minecraft:marker,tag=dke.cpc,limit=1] Pos[1] 100
 scoreboard players operation @s dke.sxh -= #ey dke.p1s

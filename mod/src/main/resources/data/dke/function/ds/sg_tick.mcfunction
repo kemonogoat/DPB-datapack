@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Global. $sg 1.. : 40 ticks marcando los puntos (particulas + linea del dragon, como la fase 1) y en 41 disparan los sonic booms
 scoreboard players add $sg dke.ds 1
 execute at @e[type=minecraft:marker,tag=dke.ds.sg] run particle minecraft:sculk_soul ~ ~0.4 ~ 0.3 0.5 0.3 0.02 2 force

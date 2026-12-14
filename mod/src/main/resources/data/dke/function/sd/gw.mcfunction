@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: usa rayos propios (sd/gw_start, 48 huecos) porque salen muchos. Antes v132: rayo de gateway en la grieta (dvx/gw_start): 20 de dano y quema a quien este en el. Ejecutor: punta de la grieta (en el suelo). Forzar: /function dke:force/soul_drill

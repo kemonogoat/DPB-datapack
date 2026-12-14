@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GOLDEN SPEAR (Prime)
 # cada tick mientras $ga>=1 (llamado desde p2/sched)
 scoreboard players add $ga dke.sq 1
 scoreboard players operation $gm dke.sq = $ga dke.sq

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # reinicia la baraja de variantes
 scoreboard players set $cvu dke.cr 0
 scoreboard players set $u0 dke.cr 0

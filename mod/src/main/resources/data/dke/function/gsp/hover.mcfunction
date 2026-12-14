@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GOLDEN SPEAR (Prime)
 # Ejecutor: lanza en espera, en su posicion. 20 ticks (1 s) flotando y cae
 scoreboard players add @s dke.gsp 1
 # Ultimate v122: marca dorada en el suelo donde caera. Forzar: /function dke:force/golden_spear

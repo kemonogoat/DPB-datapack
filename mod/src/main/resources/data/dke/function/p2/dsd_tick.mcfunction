@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # v320: espera a que acabe el triple dive y entonces ruge y lanza el SUPER DIVE (sdv/start). $tsd dke.sq: 0 = inactivo, n>=1 = ticks desde el inicio.
 execute unless score $tsd dke.sq matches 1.. run return 0
 scoreboard players add $tsd dke.sq 1

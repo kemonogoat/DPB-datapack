@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: corte: chispas en las 3 torres, lineas cada 2 ticks; si alguien cruza una linea se mueven los 3 (fdk/cross); a los 600 ticks estallan (fdk/shatter) / ejecutor: global (fdk/tick) / forzar: /function dke:force/furious_disk
 scoreboard players set $cx dke.fdk 0
 scoreboard players operation $m dke.fdk = $t dke.fdk

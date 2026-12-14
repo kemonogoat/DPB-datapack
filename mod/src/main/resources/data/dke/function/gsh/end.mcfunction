@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 kill @e[type=minecraft:marker,tag=dke.gs.sp]
 kill @e[type=minecraft:marker,tag=dke.gs.c]
 kill @e[type=minecraft:marker,tag=dke.gs.top]

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 scoreboard players add $k dke.tt 1
 execute at @s run tp @s ^ ^ ^0.25
 execute at @s unless block ~ ~ ~ #dke:omt_pass run function dke:tt/stick

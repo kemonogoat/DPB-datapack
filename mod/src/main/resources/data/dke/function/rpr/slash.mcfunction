@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de REAPER (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: jugador marcado. k = rs/8 (1..5): impar = tajo izquierdo, par = derecho

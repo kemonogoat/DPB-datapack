@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v132: sonido de taladro: bloques rompiendose y golpes metalicos al azar. Ejecutor: global. Forzar: /function dke:force/soul_drill
 execute store result score $r dke.sd run random value 1..4
 execute if score $r dke.sd matches 1 at @e[type=minecraft:marker,tag=dke.sd.g,limit=1] run playsound minecraft:block.deepslate.break hostile @a[distance=..48] ~ ~ ~ 1.6 0.6

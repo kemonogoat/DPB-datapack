@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # $hci = 1 si ningun ataque de la cadena sigue activo
 scoreboard players set $hci dke.hc 1
 execute if score $act dke.ebl matches 1 run scoreboard players set $hci dke.hc 0

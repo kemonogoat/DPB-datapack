@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # fuego morado en un disco de radio 4 (ejecutor: marcador de impacto)
 execute positioned ~-4 ~ ~0 positioned over motion_blocking_no_leaves run setblock ~ ~ ~ illagerinvasion:magic_fire keep
 execute positioned ~-3 ~ ~-2 positioned over motion_blocking_no_leaves run setblock ~ ~ ~ illagerinvasion:magic_fire keep

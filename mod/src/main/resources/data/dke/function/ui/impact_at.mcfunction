@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # Ultimate v127: sin particulas amarillas ni rojas (ahora rosa), centro a 3,9 de alto. Forzar: /function dke:force/ugly_impact
 # Ejecutor: marcador central en el suelo. EXPLOSION VISTOSA SIN DANO: solo particulas y sonido. Area (radio 10): nauseas + debilidad 10 s
 playsound dke:ui.impact hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 4 1

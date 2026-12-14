@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE OBSIDIAN DISK | Prime (fase 3) | id 33
+# DPB mod 1.0.69: ATAQUE que hace: disco de obsidiana giratorio de 7 bloques a ras de suelo que sigue solo / ejecutor: dragon / forzar: /dpb attack obsidian_disk
 # Ultimate v202: OBSIDIAN DISK (Prime, id 33): el dragon invoca un disco de obsidiana giratorio de 7 bloques a 1 bloque del suelo bajo el ($osa 30 ticks de invocacion; luego el ataque del dragon termina y el disco sigue solo) / ejecutor: dragon / forzar: /function dke:force/obsidian_disk
 function dke:osl/clean
 scoreboard players set $osa dke.osl 30

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # Ultimate v110: el bloque toco el suelo: el structure_void que dejo el falling_block se cambia por magic fire de 1 bloque (si no lo dejo, se pone donde esta el bloque) + sonido fx.dive.ignite. Ejecutor: el item_display dke.dvid. Forzar: /function dke:force/dive_combo
 scoreboard players set $lf dke.dva 0
 execute store success score $lf dke.dva run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 illagerinvasion:magic_fire replace minecraft:structure_void

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: limpia FURIOUS DISK (discos, centros y marcadores; los bloques de magma y agujeros de lava siguen solos) / ejecutor: global / forzar: /function dke:force/furious_disk
 kill @e[type=minecraft:block_display,tag=dke.fdk.d]
 kill @e[type=minecraft:marker,tag=dke.fdk.c]

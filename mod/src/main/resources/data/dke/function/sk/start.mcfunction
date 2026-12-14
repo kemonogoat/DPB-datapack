@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE SHOCKTRAIN | Prime (fase 3) | id 23
+# DPB mod 1.0.69: ATAQUE que hace: marca a un jugador y 1 s despues una franja de laser de 2 bloques que pasa 10 bloques del punto y se ramifica / ejecutor: dragon / forzar: /dpb attack shocktrain
 # SHOCKTRAIN (v294). Ejecutor: dragon, en su posicion. Marca a un jugador y 1 s despues dispara una franja de laser de 2 bloques de ancho desde el dragon (alcance infinito) hacia el lugar marcado; la franja sobrepasa ese punto 10 bloques y se detiene; desde ahi se marca de nuevo al jugador, 1 s despues se dispara hacia el nuevo lugar marcado (alcance infinito, +20 bloques), etc. 5 disparos (+10, +20, +30, +40, +50)
 execute if score $ska dke.sk matches 1.. run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0

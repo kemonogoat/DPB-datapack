@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE SCULK VERTICAL x5 | Set of Fools (fase 0) | id t17
+# DPB mod 1.0.69: ATAQUE que hace: 5 ciclos de SCULK VERTICAL con marca que salta / ejecutor: cristal torre / forzar: /dpb attack cp/t17
 # DPB mod 1.0.17: SCULK VERTICAL repetido: 5 ciclos de 60 ticks; la marca salta 2 s entre puntos del suelo al azar junto a los jugadores (f1/t17_mark), en el 41 se traza el circulo y en el 54 (antes 60) sale el laser hacia arriba / ejecutor: cristal torre / forzar: /function dke:force/cp/t17
 scoreboard players set $60 dke.f1 60
 scoreboard players operation $c17 dke.f1 = $tt dke.f1

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SUPER DIVE (Prime)
 # ejecutor/posicion: suelo del impacto, rotacion hacia el jugador. Igual que vrt/launch_go pero con tag dke.sdv.mv (sin rastro de fuego)
 scoreboard players set $lf dke.sq 1
 summon minecraft:item_display ~ ~ ~ {Tags:["dke.sdv.mv_new"],item:{id:"minecraft:amethyst_shard",count:1,components:{"minecraft:custom_model_data":4210022}},billboard:"vertical",brightness:{block:15,sky:15},transformation:{translation:[0f,48.5f,0f],left_rotation:[0f,0f,0f,1f],scale:[1f,145f,1f],right_rotation:[0f,0f,0f,1f]}}

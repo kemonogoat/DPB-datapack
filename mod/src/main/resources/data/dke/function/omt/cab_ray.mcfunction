@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFC23D, blanco -> 3D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 scoreboard players add $n dke.omt 1
 # cable = una linea de particulas wax_off (no caen), 1 por bloque, solo en los ticks de renovacion ($pr=1)

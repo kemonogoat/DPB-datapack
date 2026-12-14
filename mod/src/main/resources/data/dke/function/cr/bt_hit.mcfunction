@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: chispas y destello del mod; ejecutor: jugador / forzar: Crystal Raid o Chimera
 # ejecutor: jugador alcanzado por una carga igneo, en su posicion. +20 de carga (5 impactos seguidos = 100 = explosion) y temporizador 40; al llegar a 100 explota (sin el daño del impacto)
 function dke:dv/c {c:"sparks ~ ~1 ~ ff6a10 16 0.4 16"}

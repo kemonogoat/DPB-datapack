@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWER BEACONS (Chaos Prison)
 # t101-110: las 3 filas se sustituyen por particulas de critico (cada 2 ticks)
 scoreboard players operation $m2 dke.f1 = $t dke.f1
 scoreboard players operation $m2 dke.f1 %= $2 dke.f1

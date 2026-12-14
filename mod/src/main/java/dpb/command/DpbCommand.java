@@ -229,6 +229,21 @@ public final class DpbCommand {
                     c.getSource().getEntity().igniteForTicks(IntegerArgumentType.getInteger(c, "ticks"));
                     return 1;
                 })))
+                // DPB mod 1.0.69: /dpbhook dget <health|phase|y|silent> [escala]: devuelve floor(valor * escala) del ejecutor sin
+                // pasar por NBT (data get entity serializa la entidad entera; el dragon lo hacia ~30 veces por tick). Igual que
+                // data get: falla si el ejecutor no tiene ese dato. phase = id de DragonPhase (solo dragon), silent = 1/0 /
+                // ejecutor: la entidad / forzar: /execute as @n[type=ender_dragon] run dpbhook dget health
+                .then(Commands.literal("dget").then(Commands.argument("what", StringArgumentType.word())
+                        .suggests((c, sb) -> SharedSuggestionProvider.suggest(List.of("health", "phase", "y", "silent"), sb))
+                        .executes(c -> dget(c, 1.0))
+                        .then(Commands.argument("scale", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg())
+                                .executes(c -> dget(c, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(c, "scale"))))))
+                // DPB mod 1.0.69: /dpbhook dset <invul|silent|phase|noai|nogravity> <n>: lo mismo que data modify entity @s <campo>
+                // set value <n> sin leer ni reescribir el NBT entero (se hacia varias veces por tick). phase = DragonPhase (solo dragon) /
+                // ejecutor: la entidad / forzar: /execute as @n[type=ender_dragon] run dpbhook dset invul 1
+                .then(Commands.literal("dset").then(Commands.argument("what", StringArgumentType.word())
+                        .suggests((c, sb) -> SharedSuggestionProvider.suggest(List.of("invul", "silent", "phase", "noai", "nogravity"), sb))
+                        .then(Commands.argument("v", IntegerArgumentType.integer(0, 99)).executes(DpbCommand::dset))))
                 .then(Commands.literal("fire").then(Commands.argument("pos", BlockPosArgument.blockPos())
                         .then(Commands.argument("ticks", IntegerArgumentType.integer(1, 200)).executes(c -> {
                             FireTrail.put(c.getSource().getLevel(), BlockPosArgument.getBlockPos(c, "pos"), IntegerArgumentType.getInteger(c, "ticks"));
@@ -238,6 +253,42 @@ public final class DpbCommand {
 
     private static net.minecraft.server.level.ServerLevel end(CommandContext<CommandSourceStack> c) {
         return IslandService.end(c.getSource().getServer());
+    }
+
+    private static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType NO_DATA =
+            new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(Component.literal("dget: el ejecutor no tiene ese dato"));
+
+    /** DPB mod 1.0.69: valor de /dpbhook dget (como data get entity: floor(valor * escala)) / ejecutor: la entidad / forzar: ver dget. */
+    private static int dget(CommandContext<CommandSourceStack> c, double scale) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.world.entity.Entity e = c.getSource().getEntity();
+        double v = switch (StringArgumentType.getString(c, "what")) {
+            case "health" -> e instanceof net.minecraft.world.entity.LivingEntity le ? le.getHealth() : Double.NaN;
+            case "phase" -> e instanceof EnderDragon dg ? dg.getPhaseManager().getCurrentPhase().getPhase().getId() : Double.NaN;
+            case "y" -> e != null ? e.getY() : Double.NaN;
+            case "silent" -> e != null ? (e.isSilent() ? 1 : 0) : Double.NaN;
+            default -> Double.NaN;
+        };
+        if (Double.isNaN(v)) throw NO_DATA.create();
+        return net.minecraft.util.Mth.floor(v * scale);
+    }
+
+    /** DPB mod 1.0.69: cambia un campo del ejecutor como data modify (ver /dpbhook dset) / ejecutor: la entidad / forzar: ver dset. */
+    private static int dset(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        net.minecraft.world.entity.Entity e = c.getSource().getEntity();
+        int v = IntegerArgumentType.getInteger(c, "v");
+        if (e == null || e instanceof net.minecraft.world.entity.player.Player) throw NO_DATA.create();
+        switch (StringArgumentType.getString(c, "what")) {
+            case "invul" -> e.setInvulnerable(v != 0);
+            case "silent" -> e.setSilent(v != 0);
+            case "nogravity" -> e.setNoGravity(v != 0);
+            case "noai" -> { if (e instanceof net.minecraft.world.entity.Mob m) m.setNoAi(v != 0); else throw NO_DATA.create(); }
+            case "phase" -> {
+                if (!(e instanceof EnderDragon dg)) throw NO_DATA.create();
+                dg.getPhaseManager().setPhase(net.minecraft.world.entity.boss.enderdragon.phases.EnderDragonPhase.getById(v));
+            }
+            default -> throw NO_DATA.create();
+        }
+        return 1;
     }
 
     /** Ejecuta dke:<path> como lo haria /function. */

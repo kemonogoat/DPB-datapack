@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE FURIOUS SHOT | Prime (fase 3), FURIOUS | id 20
+# DPB mod 1.0.69: ATAQUE que hace: 3 dodges seguidos; en cada uno deja 3 shulkers que apuntan 0,8 s y disparan una vez / ejecutor: dragon / forzar: /dpb attack furious_shot
 # DPB mod 1.0.33: colores complementarios (morado -> FF2E4D, blanco -> 2EFFD9; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # FURIOUS SHOT (v282). Ejecutor: dragon. 3 dodges seguidos (0,5 s cada uno, 0,5 s de cooldown entre ellos: ticks 1, 21 y 41). En cada dodge deja 3 shulkers que apuntan al jugador 0,8 s, esperan 0,2 s y disparan UNA vez (mismo disparo que los blaze de Crystal Raid: rayo instantaneo, 20 de dano player_attack)
 execute if score $fsa dke.fs matches 1.. run return 0

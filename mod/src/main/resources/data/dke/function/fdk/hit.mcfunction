@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: golpe del disco: 40 de dano player_attack (del dragon si esta), una vez por viaje (tag dke.fdk.hit) / ejecutor: jugador / forzar: /function dke:force/furious_disk
 tag @s add dke.fdk.hit
 execute if entity @n[type=minecraft:ender_dragon,tag=!trueEnding_mirrordragon] run damage @s 40 minecraft:player_attack by @n[type=minecraft:ender_dragon,tag=!trueEnding_mirrordragon]

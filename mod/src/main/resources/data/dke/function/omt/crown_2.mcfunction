@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Ultimate v121: corona giratoria, fotograma 2 de 8 (anillo dorado con 6 puntas cian). Ejecutor: encima del dragon. Forzar: /function dke:force/omnitrident (o corona_shotgun)
 particle minecraft:dust{color:[1.0,0.85,0.25],scale:1.6} ~1.55 ~ ~5.80 0 0 0 0 1 force @a[distance=..160]
 particle minecraft:dust{color:[0.333,0.835,1.0],scale:1.3} ~1.55 ~0.8 ~5.80 0 0 0 0 1 force @a[distance=..160]

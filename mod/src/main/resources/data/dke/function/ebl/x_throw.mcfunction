@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v145: teleport_duration 1. Ejecutor: hacha. Forzar: /function dke:ebl/q_t_ok
 # Ultimate v143: lanza el hacha: la pone delante de los ojos del dueno con su rotacion; luego vuela recto (ebl/x_fly). Ejecutor: hacha dke.ebx (el dueno lleva dke.ebl.ow). Forzar: /function dke:ebl/q_t_ok como el jugador
 execute at @p[tag=dke.ebl.ow] anchored eyes positioned ^ ^ ^1.5 rotated as @p[tag=dke.ebl.ow] run tp @s ~ ~ ~ ~ ~

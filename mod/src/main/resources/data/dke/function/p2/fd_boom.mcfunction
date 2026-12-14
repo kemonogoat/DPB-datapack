@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # explosion del dive central (ejecutor: el dive central, en el suelo). Se invoca un creeper mutante (mutantmonsters:mutant_creeper) y se da la explosion de creeper cargado (creeper vanilla powered con fuse 0 y radio grande, porque no se conoce el NBT de carga/explosion del mutante).
 scoreboard players set $fdb dke.sq 1
 scoreboard players set $fdl dke.sq 1

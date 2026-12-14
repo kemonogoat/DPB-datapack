@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # Global, cada tick con $ph=3 ($it = ticks desde el impacto). v102: solo ojos de ender de las torres (cada 30 ticks, it 20..180) a jugadores en el aire; fin a los 200 ticks (10 s). Sin amatistas, sin onda, sin niebla, sin caida lenta.
 scoreboard players add $it dke.gs 1
 scoreboard players operation $me dke.gs = $it dke.gs

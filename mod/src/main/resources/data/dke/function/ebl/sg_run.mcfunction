@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v152: espadas que crecen girando antes de los 3 tajos ($t 50/70/90, corte en 60/80/100). Ejecutor: global (desde ebl/run). Forzar: /function dke:force/ender_blade
 execute if score $t dke.ebl matches 50 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m1] at @s positioned ~ ~1 ~ run function dke:ebl/sg_l
 execute if score $t dke.ebl matches 70 as @e[type=minecraft:marker,tag=dke.ebl.c,tag=!dke.ebl.m2] at @s positioned ~ ~1 ~ run function dke:ebl/sg_r

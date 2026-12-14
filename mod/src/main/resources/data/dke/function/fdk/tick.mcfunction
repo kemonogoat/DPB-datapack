@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: tick de FURIOUS DISK: $ph dke.fdk 1 invocacion / 2 viaje / 3 corte (600 ticks) ; sin dragon en Prime se limpia / ejecutor: global (compat/phase_tick) / forzar: /function dke:force/furious_disk
 execute if score $fka dke.fdk matches 1.. run scoreboard players remove $fka dke.fdk 1
 execute unless entity @e[type=minecraft:marker,tag=dke.fdk.c,limit=1] run return run function dke:fdk/clean

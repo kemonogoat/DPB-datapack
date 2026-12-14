@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v111: colores de la onda (wc, wt). Forzar: /function dke:force/dive_combo
 # Ultimate v108: colores de DIVE COMBO (cambiar aqui [r,g,b]): rc anillo de aviso, tc estelas, wc onda de impacto, wt estela de la onda. Ejecutor: cualquiera. Forzar: /function dke:force/dive_combo

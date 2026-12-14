@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # DPB mod 1.0.5: dibuja el corazon (y sus chispas) desplazado en vertical segun la fase (dke.lst % 8): onda que sube y baja de 0,6 bloques / ejecutor: marcador viajero dke.ls.p / forzar: /function dke:force/crystal_raid_mob_v {v:7}
 scoreboard players operation $lw dke.cr = @s dke.lst
 scoreboard players operation $lw dke.cr %= $8 dke.cr

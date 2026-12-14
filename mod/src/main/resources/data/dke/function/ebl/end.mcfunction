@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 kill @e[type=minecraft:marker,tag=dke.ebl.c]
 kill @e[type=minecraft:item_display,tag=dke.ebl.d,tag=!dke.ebl.bed]
 execute as @e[type=minecraft:ender_dragon,tag=dke.ebl.mark] run function dke:ebl/unmark

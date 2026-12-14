@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # ejecutor: dragon (quieto), en su posicion. $fx = progreso 0-99 (fa*100/fb) para efectos/cubo; $fbig = 1 en la 3a de FURIOUS FISSION
 scoreboard players operation $fx dke.fi = $fa dke.fi
 scoreboard players operation $fx dke.fi *= $100 dke.fi

@@ -11,4 +11,4 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=dke.phase_init,tag
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,trueEnding_bosstime=..2189}] run function dke:f1/mute
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,trueEnding_bosstime=2601..}] run function dke:f1/mute
 # v207: durante el laser TE de Chaos Prison (bosstime 2190..2600) el dragon NO esta silenciado
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,trueEnding_bosstime=2190..2600}] run data modify entity @s Silent set value 0b
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,trueEnding_bosstime=2190..2600}] run dpbhook dset silent 0

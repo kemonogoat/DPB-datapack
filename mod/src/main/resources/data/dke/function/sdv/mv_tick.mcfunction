@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SUPER DIVE (Prime)
 # beacon del SUPER DIVE. Ejecutor: el display. 0,45 b/tick, 223 ticks, SIN rastro de fuego; explosion de creeper cargado (vrt/mv_hit) al tocar a un jugador.
 tp @s ^ ^ ^0.45
 # Ultimate v108: chispas detras del beacon. Ejecutor: el display. Forzar: /function dke:force/super_dive

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v152: borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
 # v230: espada 3D del tajo DERECHO (espejo en X del izquierdo). Ejecutor en C+1.
 kill @e[type=minecraft:item_display,tag=dke.ebl.sg,distance=..10]

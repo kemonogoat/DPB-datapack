@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # v59 baraja: cada variante sale una vez hasta que han salido las 10; entonces se reinicia. Escribe $cvr
 execute if score $cvu dke.cr matches 10.. run scoreboard players add $rs dke.cb 1
 execute if score $cvu dke.cr matches 10.. run function dke:cr/pick_reset

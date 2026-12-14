@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v110: bloques de end stone en vuelo: estela rosa; cuando el falling_block toca el suelo (desaparece y el display queda suelto) se pone magic fire de 1 bloque. Se borran a los 6 s. Ejecutor: global (desde p2/sched si existe algun dke.dvid). Forzar: /function dke:force/dive_combo
 scoreboard players add @e[type=minecraft:item_display,tag=dke.dvid] dke.dva 1

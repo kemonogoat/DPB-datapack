@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # eye tick 0
 playsound minecraft:entity.warden.sonic_charge master @a ~ ~ ~ 2.1 1.0
 execute if predicate dke:chance40 run playsound minecraft:entity.ender_dragon.growl master @a ~ ~ ~ 1.4 1.3

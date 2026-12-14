@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # indice de celda del jugador, red girada 45 (u=(x+z)/r2, v=(x-z)/r2)
 scoreboard players operation #u ender_grid = #px ender_grid
 scoreboard players operation #u ender_grid += #pz ender_grid

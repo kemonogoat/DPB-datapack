@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # ejecutor: global, posicionado sobre la cima del pilar. Marcador-fuente (extremo del cable en la torre) y el tridente, que sale ya apuntando al jugador elegido.
 summon minecraft:marker ~ ~2 ~ {Tags:["dke.tt","dke.tt.s","dke.tt.new"]}
 scoreboard players operation @e[type=minecraft:marker,tag=dke.tt.new] dke.tt = $id dke.tt

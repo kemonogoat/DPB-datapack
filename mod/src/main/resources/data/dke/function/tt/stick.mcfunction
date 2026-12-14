@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # el tridente se clava y crea su cable (7 s = 140 ticks) hacia la torre que lo disparo (mismo id en dke.tt)
 tp @s ^ ^ ^0.8
 tag @s remove dke.tt.f

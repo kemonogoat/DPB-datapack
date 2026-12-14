@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/fx/player   (as player, at player) Al aterrizar la cuadricula: destellos (particula flash) en celdas al azar alrededor del jugador
 execute store result score #px ender_grid run data get entity @s Pos[0] 100
 execute store result score #pz ender_grid run data get entity @s Pos[2] 100

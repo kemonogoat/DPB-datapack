@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE SOUL DRILL | Prime (fase 3) | id 31
+# DPB mod 1.0.69: ATAQUE que hace: dispara una esfera al suelo y alli se forma un taladro de almas / ejecutor: dragon / forzar: /dpb attack soul_drill
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v136: el dragon dispara una esfera (dke.sd.s) al punto donde se formara el taladro (dke.sd.c ya esta alli). Antes v133: taladro x2 inclinado a 75 grados (viene del lado del dragon). Antes v132: SOUL DRILL (id 31): el dragon lanza un taladro-piramide de obsidiana (filas que giran alternando sentido) que vuela sobre el jugador, cae recto, taladra 20 s haciendo grietas hacia el jugador (fuego, gateway cada 3 bloques: 20 de dano + quema) y lanza bloques (5 de dano). Ejecutor: dragon. Forzar: /function dke:force/soul_drill

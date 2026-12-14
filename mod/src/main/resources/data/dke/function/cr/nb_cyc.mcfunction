@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: aura morada del mod (destello cada 4 ticks + humo); ejecutor: breeze NECRO / forzar: Crystal Raid o Chimera
 # aura morada de la carga
 scoreboard players operation $nbk dke.cr = @s dke.crw

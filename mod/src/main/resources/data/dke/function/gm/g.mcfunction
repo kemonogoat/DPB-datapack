@@ -1,10 +1,11 @@
+# DPB mod 1.0.69: parte de GHASTMINE (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 3DFF6E, blanco -> FF3DCF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # ejecutor: cada ghast de GHASTMINE (siempre, aunque el ataque ya haya terminado). dke.gm = ticks de vida
 scoreboard players add @s dke.gm 1
 # DPB mod 1.0.16: aura unica del mod desde que nace hasta que dispara (latidos fluidos cada vez mas seguidos; los ultimos 40 ticks, energia y zona en el suelo): sustituye a gm/fx, gm/pulse y gm/zone / ejecutor: ghast / forzar: /function dke:force/ghastmine
 execute if score @s dke.gm matches 1 positioned over motion_blocking run dpbvfx fx mine ~ ~ ~ ~ ~ ~ 3dff6e 1 340
 # a los 15 s (300): inmortal (y sigue asi hasta que termina el laser), aviso de laser
-execute if score @s dke.gm matches 300 run data modify entity @s Invulnerable set value 1b
+execute if score @s dke.gm matches 300 run dpbhook dset invul 1
 execute if score @s dke.gm matches 300 run tag @s add dke.gm.im
 # apunta al jugador mas cercano
 execute if score @s dke.gm matches 300..340 if entity @p[gamemode=!spectator,predicate=dke:dragon_lair] facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] eyes run tp @s ~ ~ ~ ~ ~

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER FISSION y FURIOUS FISSION (Prime)
 # v28: sin particulas de explosion repartidas (explosion / explosion_emitter): solo una explosion de creeper (explosion_emitter + sonido) en el centro; se mantienen las particulas que se alejan (end_rod, flame, flash).
 # explosion: solo animacion/sonido (sin explosion real, no destruye objetos) + 100 de dano (magic) a quien siga en el cubo 20x20x20
 playsound dke:ender_fission.explosion hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 1

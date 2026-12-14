@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # VIRTUE-V t=41..100 (3 s): reloj de flame, flashes (3 por segundo), anillos que convergen y contacto con TODO el cuadrado grande de la figura (v128: +-4,82 en horizontal, antes radio 3 alrededor del beacon; toda la altura) -> explosion de creeper cargado. Ejecutor: global.
 scoreboard players operation $mf dke.vrt = $t dke.vrt
 scoreboard players remove $mf dke.vrt 41

@@ -14,7 +14,7 @@ scoreboard players set #seen dke.compat 0
 scoreboard players set #cz dke.compat 0
 function dke:compat/phase_apply
 # invulnerable de verdad (NBT Invulnerable; phase_pin lo reafirma cada tick despues de TRU.E) hasta que se rompan todos los cristales
-data modify entity @s Invulnerable set value 1b
+dpbhook dset invul 1
 # v57: el titulo "Chaos Prison" y la regeneracion de cristales se hacen al sonar la 2a pista (phase1_start)
 scoreboard players set $p1t dke.compat 0
 # v176: subfase inicial de 4 cristales (dke:p1s/begin)

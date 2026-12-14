@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: grietas moradas con VFX (fx crack, 152 ticks, se encogen al final), chispas y humo en vez de particulas. Ejecutor: marcador dke.lzr.zone. Forzar: /dpb attack furious_blast
 # Ultimate v131: suelo de 12x12 con linea de magic fire. Antes v130: impacto de FURIOUS BLAST: suelo agrietado de 8x8 (1 de 4 formas al azar) de obsidiana / llorosa con grietas moradas, y 5 minas (3 veces mas lejos en la ultima explosion). Ejecutor: marcador dke.lzr.zone (en el suelo). Forzar: /function dke:force/furious_blast

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v233: nieve (snowto) en el rayo del rebote / ejecutor: proyectil de hielo / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # Ultimate v222: si no impacta, el 1.er tramo se detiene en una esfera: destello grande + anillo azul + chispas del mod; ejecutor: proyectil de hielo / forzar: Crystal Raid o Chimera
 # fin del tramo: el 1.o se detiene 1 s en una esfera; el 2.o desaparece

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Ejecutor: tridente en el aire sobre el dragon (no lo sigue), en su posicion. 30 ticks apuntando al jugador mas cercano y sale
 scoreboard players add @s dke.omt 1
 execute unless entity @s[tag=dke.omt.cs] run tp @s ~ ~ ~ facing entity @p[gamemode=!spectator,predicate=dke:dragon_lair] feet

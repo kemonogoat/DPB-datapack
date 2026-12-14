@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v152: borra la espada que crecia girando (dke.ebl.sg) al aparecer la espada del corte. Ejecutor: marcador C o jugador en ~ ~1 ~. Forzar: /function dke:force/ender_blade
 # Ultimate v145: espada bloqueada (lado r): la misma espada 3D del tajo aparece girada hacia atras (35 grados) y entra hasta el jugador; la anima ebl/sb_one (choque, rebote, temblor). Vive 16 ticks. Ejecutor: marcador bloqueado en C+1. Forzar: /function dke:force/ender_blade y acertar el QTE
 kill @e[type=minecraft:item_display,tag=dke.ebl.sg,distance=..10]

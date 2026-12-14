@@ -12,8 +12,8 @@ tag @s remove trueEnding_inattack_doubledive
 scoreboard players set @s trueEnding_bosstime 219
 scoreboard players set @s trueEnding_bosstime2 0
 scoreboard players set @s dke.phase_t 0
-data modify entity @s Invulnerable set value 0b
-data modify entity @s DragonPhase set value 0
+dpbhook dset invul 0
+dpbhook dset phase 0
 # vida, nombre y barra de la nueva fase
 function dke:compat/phase_apply
 # Fase 4 (The Final Roar): 1 HP, invulnerable 45 s, quieto en el centro

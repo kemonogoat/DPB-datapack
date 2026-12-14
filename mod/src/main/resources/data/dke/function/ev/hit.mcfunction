@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EVOLVED VORTEX (Prime)
 # ejecutor: jugador tocado por un beacon negro. Explosion de creeper (radio 2) con etiqueta PROPIA dke.ev.cre: f1/off (corre cada tick fuera de la fase 1) mata todo creeper dke.f1cre antes de que explote, por eso no se usa f1/hz_hit. Cooldown 20 ticks (dke.hzx).
 execute if score @s dke.hzx matches 1.. run return 0
 scoreboard players set @s dke.hzx 20

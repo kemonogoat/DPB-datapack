@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v209 (dano por jugador con execute as, antes no cargaba): explosion falsa de creeper cargado en el taladro (30 de dano a <=3, 18 a <=5.5, 8 a <=8 bloques), sin romper bloques / ejecutor: marcador dke.sd.g (suelo del taladro) / forzar: /function dke:force/furious_drill

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ABYSSAL CHARGES (Prime)
 # quita el fuego morado del disco de radio 4
 execute positioned ~-4 ~ ~0 positioned over motion_blocking_no_leaves if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air
 execute positioned ~-3 ~ ~-2 positioned over motion_blocking_no_leaves if block ~ ~ ~ illagerinvasion:magic_fire run setblock ~ ~ ~ minecraft:air

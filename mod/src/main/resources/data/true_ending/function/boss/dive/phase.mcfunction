@@ -73,5 +73,5 @@ execute if score @s trueEnding_bosstime matches 1578 run playsound minecraft:ent
 
 execute if score @s trueEnding_bosstime matches 1800 run tag @s remove trueEnding_inattack
 execute if score @s trueEnding_bosstime matches 1800 run tag @s remove trueEnding_inattack_doubledive
-execute if score @s trueEnding_bosstime matches 1500..1600 run data modify entity @s DragonPhase set value 3
+execute if score @s trueEnding_bosstime matches 1500..1600 run dpbhook dset phase 3
 execute if score @s trueEnding_bosstime matches 1800 run scoreboard players set @s trueEnding_bosstime 219

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 00E5FF, blanco -> FF7A1A; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: se hunde a lo largo del eje inclinado; grieta cada tick. Antes v132: taladrado (400 ticks): se hunde 3 bloques, sonido de taladro y bloques rotos, chispas; grieta hacia el jugador cada 4 ticks; lanza bloques cada 8 ticks. Al acabar o con sd/stop (futuro QTE) termina. Ejecutor: global. Forzar: /function dke:force/soul_drill

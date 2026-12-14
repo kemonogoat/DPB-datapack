@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.23: anade hx (color hex de la ronda para los VFX: collapse y laser). Ejecutor: global. Forzar: /dpb attack blast
 # Ultimate v105: el hexagono (ronda 3, ultima figura) es BLANCO. Ejecutor: global. Forzar: /function dke:force/blast

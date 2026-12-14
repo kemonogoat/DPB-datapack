@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ejecutor: dragon, en su posicion. Escopeta de sonic booms dispersados sobre el jugador $dke.ds.t (como la fase 1)
 kill @e[type=minecraft:marker,tag=dke.ds.sg]
 execute as @a[tag=dke.ds.t,limit=1] at @s run function dke:ds/sg_spawn

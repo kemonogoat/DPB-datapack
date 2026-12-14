@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: blaze. Lanza una linea de invoker_fangs hacia el jugador objetivo (dke.crp = pid): una cabeza (marker dke.cr.fh) orientada una sola vez
 scoreboard players operation $t dke.cr = @s dke.crp
 kill @e[type=minecraft:marker,tag=dke.cr.t]

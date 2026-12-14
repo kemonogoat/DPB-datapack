@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ejecutor: dragon, en su posicion. escopeta de sonic booms dispersados (5 puntos al azar cerca del mismo jugador)
 tag @a remove dke.ds.t
 tag @p[gamemode=!spectator,predicate=dke:dragon_lair] add dke.ds.t

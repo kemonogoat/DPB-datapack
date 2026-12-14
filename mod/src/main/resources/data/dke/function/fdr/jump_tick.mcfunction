@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v200: vuelo del salto: posicion = inicio + recorrido*t/24, mas un arco de 8 bloques de alto (3200*t*(24-t)/576 centesimas); a los 24 ticks cae (sd/to_fall) / ejecutor: global / forzar: /function dke:force/furious_drill
 scoreboard players add $t dke.sd 1

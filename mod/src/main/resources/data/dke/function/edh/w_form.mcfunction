@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v214: los cuadrados llegan desde 7 / 5 / 2.5 bloques segun el tamano de la rueda / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH: formacion de la rueda grande: el ojo reune 4 cuadrados de obsidiana (uno cada 5 ticks, llegan volando desde 7 bloques); a los 22 ticks el ojo desaparece y empieza la carga / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v224: alcance maximo 70 bloques (140 pasos) / ejecutor: vara del ice breeze / forzar: /function dke:force/crystal_raid_mob_v {v:1}
 # ejecutor: la vara (en su posicion, orientada a la marca). Crea el proyectil (marcador dke.cr.ib) con la direccion de la vara y calcula cuantos sub-pasos de 0,325 hay hasta el jugador + 10 bloques (31 sub-pasos mas). $t = id del jugador objetivo
 kill @e[type=minecraft:marker,tag=dke.cr.t]

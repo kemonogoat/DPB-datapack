@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.34: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v211: EYE DASH: ojo en el aire: avanza con su velocidad, gravedad 0.06/tick (maximo 1.5), gira; al tocar un bloque rebota (e_bounce); en el vacio se acaba el ataque / ejecutor: ojo dke.edh.e / forzar: /function dke:force/eye_dash
 scoreboard players add @s dke.edht 1

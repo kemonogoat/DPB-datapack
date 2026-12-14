@@ -2,12 +2,12 @@
 # v44: la Fase 1 solo queda fija mientras dke.hp>=206 (>35 % de 1024); al bajar de ahi el dragon se libera (sigue siendo fase 1).
 # Fase 1 (Chaos Prison) y Fase 4 (The Final Roar): el dragon REAL queda totalmente quieto en el centro (sobre el punto de aterrizaje elevado).
 # Los senuelos del dive (trueEnding_mirrordragon) quedan excluidos. En la fase 4 se suelta cuando TRU.E inicia su fase final (bosstime >= 3000).
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!dke.freed,scores={dke.phase=1,dke.hp=513..}] run data modify entity @s DragonPhase set value 10
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!dke.freed,scores={dke.phase=1,dke.hp=513..}] run dpbhook dset phase 10
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!dke.freed,scores={dke.phase=1,dke.hp=513..,dke.intro=206..}] in minecraft:the_end positioned 0 0 0 if loaded 0 64 0 positioned over motion_blocking_no_leaves positioned ~ ~12 ~ run tp @s ~ ~ ~
 # Ultimate v89: dragon del End sin nombre y aun sin iniciar (antes de Set of Fools): nombre invisible para que la barra vanilla no ponga "Ender Dragon"
 execute if score $p1on dke.compat matches 1 in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=!dke.started,tag=!trueEnding_mirrordragon,x=0,y=0,z=0,distance=..400] unless data entity @s CustomName run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
 # v177: fase 1 "¿?" (id 0): el dragon real queda oculto bajo la isla (como en el dialogo del interludio), quieto, invulnerable y con la vida al maximo
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s DragonPhase set value 10
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run dpbhook dset phase 10
 # Ultimate v155: el dragon que baja por el portal (dke.p1dsc, p1s/s4) no se esconde / ejecutor: servidor / forzar: automatico
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0},tag=!dke.p1dsc] in minecraft:the_end run tp @s 0 -50 0
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0},tag=!dke.seqhide,tag=!dke.p1dsc] run data modify entity @s Invisible set value 1b
@@ -15,12 +15,12 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirror
 # DPB mod 1.0.2c: en Set of Fools (cristales dke.p1c) ningun dragon sin iniciar vuela suelto: se esconde bajo la isla, quieto e invisible / ejecutor: servidor / forzar: automatico
 execute if score $p1s dke.compat matches 1 in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=!dke.started,tag=!trueEnding_mirrordragon] run data merge entity @s {Invisible:1b,Silent:1b,Invulnerable:1b,DragonPhase:10}
 execute if score $p1s dke.compat matches 1 in minecraft:the_end as @e[type=minecraft:ender_dragon,tag=!dke.started,tag=!trueEnding_mirrordragon] run tp @s 0 -50 0
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s Silent set value 1b
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run dpbhook dset silent 1
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s CustomName set value '{"font":"dke:blank","text":"Set of Fools"}'
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run data modify entity @s Invulnerable set value 1b
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] run dpbhook dset invul 1
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=0}] store result entity @s Health float 1 run attribute @s minecraft:generic.max_health get
 # v8: reafirma la invulnerabilidad DESPUES de TRU.E (que pone Invulnerable:0b varias veces). Fase 1 mientras dure el escudo (la fase 4 la lleva el mod: dpb.ai.dragon.FinalRoar).
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,dke.shield=1}] run data modify entity @s Invulnerable set value 1b
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,dke.shield=1}] run dpbhook dset invul 1
 # v9: ademas de Invulnerable (que no vale contra creativo / dano que lo ignora), la vida se restablece cada tick mientras dure el escudo de la Fase 1.
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1,dke.shield=1}] store result entity @s Health float 1 run attribute @s minecraft:generic.max_health get
 # v8: rango normal (no bajo tierra / no muy lejos)
@@ -35,11 +35,11 @@ execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirror
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!dke.freed,scores={dke.phase=1,dke.hp=..512,dke.seq=0}] at @s run function dke:compat/phase_free
 
 # v319: el dragon es invulnerable durante DEATHSTRIKE (kanji previo + ataque). Se reafirma aqui, despues de TRU.E (que pone Invulnerable:0b); ds/unmark lo quita al terminar
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.mark] run data modify entity @s Invulnerable set value 1b
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.pm] run data modify entity @s Invulnerable set value 1b
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.mark] run dpbhook dset invul 1
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=dke.ds.pm] run dpbhook dset invul 1
 # Ultimate v110: PERCHING rapido en Prime: al aproximarse (DragonPhase 2) pasa directo a aterrizar (3) y se teletransporta al centro (linea v362); posado (5..7) solo 2 s (40 ticks) y despega (DragonPhase 4). Ejecutor: dragon real. Forzar: esperar a que el dragon se pose
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,trueEnding_dragonphase=2}] run data modify entity @s DragonPhase set value 3
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,trueEnding_dragonphase=2}] run dpbhook dset phase 3
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon] unless score @s trueEnding_dragonphase matches 5..7 run scoreboard players set @s dke.perch 0
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,trueEnding_dragonphase=5..7}] run scoreboard players add @s dke.perch 1
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,dke.perch=40..}] run data modify entity @s DragonPhase set value 4
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,tag=!trueEnding_inattack,scores={dke.phase=3,dke.perch=40..}] run dpbhook dset phase 4
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.perch=40..}] run scoreboard players set @s dke.perch 0

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: linea blanca fina del mod (beamto) si no hay bloque en medio; ejecutor: breeze guardian / forzar: Crystal Raid o Chimera
 # ejecutor: breeze. Marca al jugador objetivo (dke.crp = pid): linea blanca desde los ojos del breeze hasta su pecho; si hay un bloque en medio, la carga se reinicia
 scoreboard players operation $t dke.cr = @s dke.crp

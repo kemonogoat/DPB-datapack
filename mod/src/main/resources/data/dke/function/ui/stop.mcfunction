@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # para UGLY IMPACT (sq_reset / force/stop)
 function dke:ui/end
 # Ultimate v126: tambien quita metralla y grietas. Ejecutor: global (p2/sq_reset, force/stop). Forzar: /function dke:force/ugly_impact

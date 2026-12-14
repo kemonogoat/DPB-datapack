@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # un subpaso de 0,65 bloques de la amatista del dragon. v263: 'at @s' en cada tp (tras un tp la posicion del contexto no se actualiza; antes todos los subpasos partian del inicio del tick y solo avanzaba 0,65 por tick)
 execute if score $hit dke.cr matches 1 run return 0
 execute at @s run tp @s ^ ^ ^0.65

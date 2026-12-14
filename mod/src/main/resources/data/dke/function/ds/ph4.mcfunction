@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # DPB mod 1.0.17: DEATHSTRIKE: rutas simetricas al azar que hace el mod (dpb.ai.dragon.DeathRoutes), nunca cerca de las torres: barrido a 2,2 bloques por tick (antes 2,6-3,3); la pasada acaba al completar la ruta (4-7 s). El mod mueve las cabezas, dibuja los haces y borra la marca recorrida / ejecutor: global / forzar: /function dke:force/deathstrike
 scoreboard players add $pf dke.ds 1
 execute if score $act dke.vrt matches 0 as @e[type=minecraft:ender_dragon,tag=dke.ds.mark,limit=1] at @s run function dke:ds/vsel

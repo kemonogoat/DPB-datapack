@@ -1,6 +1,7 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # Ultimate v206: al salir del volcan la carga elige un jugador al azar del nido, marca el suelo (dke.lng.mk) y calcula su parabola: subida al azar 0.9-1.1 por tick, ticks de vuelo hasta la altura del objetivo (fdr/mc_sim) y velocidad horizontal para caer alli; sin jugador cae cerca del volcan / ejecutor: item_display dke.fdr.mc / forzar: /function dke:force/furious_drill
 execute store result score @s dke.fmx run data get entity @s Pos[0] 100
-execute store result score @s dke.fmy run data get entity @s Pos[1] 100
+execute store result score @s dke.fmy run dpbhook dget y 100
 execute store result score @s dke.fmz run data get entity @s Pos[2] 100
 tag @a[gamemode=!spectator,predicate=dke:dragon_lair,sort=random,limit=1] add dke.fdr.tg
 execute at @a[tag=dke.fdr.tg,limit=1] positioned over motion_blocking run summon minecraft:marker ~ ~ ~ {Tags:["dke.fdr.tp"]}

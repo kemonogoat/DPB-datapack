@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SCULK VERTICAL (torres)
 tag @a remove dke.f1ts
 tag @a[gamemode=!spectator,predicate=dke:dragon_lair,sort=furthest,limit=1] add dke.f1ts
 kill @e[type=minecraft:marker,tag=dke.f1rm]

@@ -13,4 +13,4 @@ playsound ambient.basalt_deltas.mood hostile @a[distance=..128] ~ ~ ~ 4.2 1.3
 #particle dragon_breath ~ ~1.5 ~ 0 0 0 0.2 100 force @a[distance=..128]
 function true_ending:boss/shockwave/summon
 
-data modify entity @s Invulnerable set value 0b
+dpbhook dset invul 0

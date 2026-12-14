@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v234: SONIC: proyectil del mod (bola cian pixelada + linea blanca + ondas sculk) / ejecutor: el que dispara / forzar: /function dke:force/crystal_raid_mob_v {v:4}
 # Ultimate v228: BLAST: cometa del mod (bola por capas, cola, humo negro, rayitas) en vez de la estela naranja / ejecutor: el que dispara / forzar: /function dke:force/crystal_raid_mob_v {v:3}
 # Ultimate v221: estela del mod: naranja en las cargas de BLAST, cian en los fragmentos de SONIC; ejecutor: el que dispara / forzar: Crystal Raid o Chimera

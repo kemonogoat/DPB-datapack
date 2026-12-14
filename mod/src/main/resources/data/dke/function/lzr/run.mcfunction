@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v103: una sola figura por disparo (triangulo, cuadrado, hexagono). Ejecutor: global. Forzar: /function dke:force/blast
 # Ultimate v102: figuras triangulo-cuadrado-hexagono con cierre por fotogramas; explosion mas amplia. Ejecutor: global. Forzar: /function dke:force/blast

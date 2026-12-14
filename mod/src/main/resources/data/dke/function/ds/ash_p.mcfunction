@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ultimate v122: particulas de ceniza sobre el kanji. Ejecutor: marcador dke.ds.kj. Forzar: /function dke:force/deathstrike
 particle minecraft:ash ^0.5 ^6.5 ^ 0.6 0.6 0.3 0 6 force @a[distance=..160]
 particle minecraft:ash ^0.5 ^9 ^ 0.6 0.6 0.3 0 6 force @a[distance=..160]

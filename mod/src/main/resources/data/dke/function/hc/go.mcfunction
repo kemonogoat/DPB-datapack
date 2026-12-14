@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # tiempo agotado: arranca la secuencia (25 caidas de ender grid, ritmo normal sin pausa extra)
 # Ultimate v122: explosion de transicion. Forzar: /function dke:force/furious_hypercharge
 execute as @e[tag=dke.hce,limit=1] at @s run function dke:hc/go_fx

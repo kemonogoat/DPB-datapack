@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS SHOT (Prime)
 kill @e[type=minecraft:shulker,tag=dke.fs.sh]
 kill @e[type=minecraft:item_display,tag=dke.fs.h]
 kill @e[type=minecraft:marker,tag=dke.cr.t]

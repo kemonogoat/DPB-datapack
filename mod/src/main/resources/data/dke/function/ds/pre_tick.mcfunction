@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 scoreboard players remove $dsp dke.sq 1
 scoreboard players operation $dm dke.sq = $dsp dke.sq
 scoreboard players set $4k dke.sq 4

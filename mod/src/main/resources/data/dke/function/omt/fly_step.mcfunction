@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Un sub-paso de 0,325 bloques (v252: antes 0,25; 8 sub-pasos = 2,6 bloques/tick, +30 %). IMPORTANTE: tras un tp la posicion del contexto no se actualiza, por eso cada comprobacion usa 'execute at @s' (posicion actual del tridente)
 scoreboard players add $k dke.omt 1
 execute at @s run tp @s ^ ^ ^0.325

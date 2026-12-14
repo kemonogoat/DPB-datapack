@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # ejecutor: beacon, en la posicion y rotacion de su brazo. Se coloca en el centro mirando como el brazo y camina el radio hacia delante (reutiliza ev/w1 y ev/w2). Explosion de creeper cargado al tocar a un jugador (vrt/mv_hit), como antes.
 scoreboard players set $has dke.ev 1
 tp @s ~ ~ ~ ~ ~

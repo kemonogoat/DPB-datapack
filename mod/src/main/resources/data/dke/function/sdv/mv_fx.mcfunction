@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SUPER DIVE (Prime)
 # Ultimate v118: rayo animado sobre cada "beacon" del SUPER DIVE: columna de dust que late y sube, y chispas. Ejecutor: beacon (item_display dke.sdv.mv). Forzar: /function dke:force/triple_dive (o super_dive)
 scoreboard players operation $bq dke.sq = @s dke.hzang
 scoreboard players set $6 dke.sq 6

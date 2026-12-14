@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: amatista (atraviesa bloques). v261: la del dragon (kind 0) vuela a 2,6 bloques/tick, igual que el tridente de omnitrident (4 subpasos de 0,65 con comprobacion de impacto en cada uno); alcance maximo 125 bloques (48 ticks x 2,6 = 124,8). La del shulker (kind 1) ya no se usa (el shulker dispara con rayo).
 execute if score @s dke.crk matches 0 if score $crhit dke.cr matches 1 run return run kill @s
 scoreboard players add @s dke.crd 1

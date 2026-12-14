@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # ejecutor: brazo (marker en el CENTRO), cada tick (desde p2/sched, aunque FURIOUS DIVE ya haya terminado). Gira -1 grado/tick como los brazos de EVOLVED VORTEX. v343: el beacon se aleja 223 ticks (0,45 b/tick) y VUELVE al centro otros 223 ticks (en espiral) y al llegar EXPLOTA de nuevo (fd_rboom). El viaje de vuelta ya no cuenta como ataque en curso.
 scoreboard players set $45 dke.ev 45
 scoreboard players set $446 dke.ev 446

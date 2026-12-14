@@ -4,10 +4,10 @@ scoreboard players set @s dke.seq 0
 scoreboard players set @s dke.seqshow 0
 tag @s remove dke.seqd
 tag @s remove trueEnding_dragon_noAI
-data modify entity @s Silent set value 0b
+dpbhook dset silent 0
 data modify entity @s Invisible set value 0b
-data modify entity @s Invulnerable set value 0b
-data modify entity @s DragonPhase set value 0
+dpbhook dset invul 0
+dpbhook dset phase 0
 scoreboard players set @s trueEnding_bosstime 219
 scoreboard players set @s trueEnding_bosstime2 0
 scoreboard players set @s dke.phase_t 0

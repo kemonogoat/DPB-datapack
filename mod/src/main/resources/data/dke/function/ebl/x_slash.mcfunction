@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v148: el tajo sorpresa llega al dueno: bloqueado (dke.ebq.b) = espada expulsada (ebl/blk_l) + chispas; fallado = ebl/x_cut. Ejecutor: hacha dke.ebx. Forzar: /function dke:force/ender_blade, dejar que el hacha se clave y acercarse
 scoreboard players operation $k dke.ebx = @s dke.ebqi
 tag @s add dke.ebx.cur

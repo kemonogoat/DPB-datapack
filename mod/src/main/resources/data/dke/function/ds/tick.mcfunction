@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # DEATHSTRIKE (v140). Llamada cada tick desde dke:p2/tick. Interruptor: $p2ds dke.compat (1 = activo). Espera inicial $dcd, $dpm milesimas por tick con el dragon quieto (bosstime 219..220); espera $dcdn tras cada uso. Estado en dke.ds: $act/$t/$ph/$s/$w.
 execute unless score $dcd dke.ds matches 0.. run scoreboard players set $dcd dke.ds 200
 execute unless score $act dke.ds matches 0..1 run scoreboard players set $act dke.ds 0

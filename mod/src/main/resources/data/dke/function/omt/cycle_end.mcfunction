@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 # Pasaron los 5 s de electricidad: desaparecen todos los tridentes (azules y dorado) y cables, y el ciclo vuelve a empezar ($ocyc ciclos en total)
 # efecto de humo al desaparecer (cuerpo del tridente)
 execute if score $cs dke.omt matches 0 as @e[type=minecraft:item_display,tag=dke.omt.b] at @s run particle minecraft:poof ^ ^ ^-1.2 0.3 0.3 0.8 0.05 25 force @a[distance=..96]

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de EYE DASH y FURIOUS EYE DASH (Prime; tambien el cofre de Set of Fools)
 # DPB mod 1.0.22: tras cada paso la rueda sigue el suelo y solo explota contra paredes de 3+ bloques (edh/w_wall) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 # DPB mod 1.0.16: tras cada paso mira si ha chocado con un muro (edh/w_wall) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/eye_dash
 # Ultimate v216: tras un choque furioso no sigue; la rueda furiosa deja un rastro de magma de 1 bloque (edh/mg_try) / ejecutor: rueda dke.edh.w / forzar: /function dke:force/furious_eye_dash

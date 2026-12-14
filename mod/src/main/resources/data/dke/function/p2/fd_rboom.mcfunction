@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # ejecutor: brazo en el centro, el beacon ha vuelto: explosion de creeper cargado (como la explosion central del dive), y desaparecen beacon y brazo
 execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,distance=..16,limit=1] at @s run function dke:p2/fd_guard
 playsound minecraft:entity.generic.explode hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 5 0.6

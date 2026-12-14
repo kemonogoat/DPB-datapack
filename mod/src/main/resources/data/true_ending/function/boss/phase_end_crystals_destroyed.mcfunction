@@ -1,5 +1,5 @@
 tag @s add trueEnding_inattack
-execute if score @s trueEnding_bosstime matches 5000 run data modify entity @s NoAI set value 0b
+execute if score @s trueEnding_bosstime matches 5000 run dpbhook dset noai 0
 execute if score @s trueEnding_bosstime matches 5000 run playsound block.glass.break hostile @a[distance=..128] ~ ~ ~ 4.9 2
 execute if score @s trueEnding_bosstime matches 5000 run playsound block.glass.break hostile @a[distance=..128] ~ ~ ~ 4.9 .5
 execute if score @s trueEnding_bosstime matches 5000 run playsound item.trident.return hostile @a[distance=..128] ~ ~ ~ 4.9 2

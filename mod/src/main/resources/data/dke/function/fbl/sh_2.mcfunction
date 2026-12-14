@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # Ultimate v131: forma 2/4 del suelo de FURIOUS BLAST: impacto agrietado de 12x12 (centro irregular y brazos anchos de obsidiana) con una grieta fina de magic fire encima de la mitad de los brazos. Ejecutor: marcador dke.lzr.zone (fbl/impact). Forzar: /function dke:force/furious_blast
 execute positioned ~-6 ~-1 ~0 align xyz positioned ~0.5 ~0.5 ~0.5 if block ~ ~ ~ minecraft:end_stone run function dke:fbl/blk_3
 execute positioned ~-5 ~-1 ~-2 align xyz positioned ~0.5 ~0.5 ~0.5 if block ~ ~ ~ minecraft:end_stone run function dke:fbl/blk_3

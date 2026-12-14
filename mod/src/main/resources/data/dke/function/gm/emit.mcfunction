@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GHASTMINE (Prime)
 # un rayo por tick desde el ghast con su rotacion actual. DPB mod 1.0.8: el laser lo dibuja el mod en violeta (dslineto
 # violetlaser) hasta donde acaba el raycast. Ejecutor: ghast. Forzar: /function dke:force/ghastmine
 # DPB mod 1.0.17: cuenta los ticks que apunta fuera de la isla (dke.gmo) / ejecutor: ghast / forzar: /function dke:force/ghastmine

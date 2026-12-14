@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # Ultimate v114: el jugador lanzado por GRAVITY-SHOCK toca el suelo: onda expansiva SOLO visual (los 8 primeros fotogramas de dvx/wave, radio 1,5 a 8) + sonido fx.gs.land + polvo. Una vez por jugador. Ejecutor: jugador. Forzar: /function dke:force/gravity_shock
 tag @s add dke.gs.ld
 playsound dke:fx.gs.land hostile @a[distance=..48] ~ ~ ~ 3 1

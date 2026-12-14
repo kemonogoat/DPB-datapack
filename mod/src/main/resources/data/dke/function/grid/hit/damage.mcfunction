@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/hit/damage   (as player) 10 corazones, tipo magic = ignora la armadura. Una vez por oleada (tag eg_hit)
 damage @s 20 minecraft:magic
 tag @s add eg_hit

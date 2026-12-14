@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/stop   Cancela el ataque
 scoreboard players set #run ender_grid 0
 schedule clear dke:grid/loop

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de GRAVITY-SHOCK (Prime)
 # Ejecutor: global. El dragon acaba de golpear el suelo con el dive de TRU.E: TODOS los jugadores del lair reciben levitacion 75 durante 1 s de forma instantanea.
 scoreboard players set $ph dke.gs 3
 scoreboard players set $it dke.gs 0

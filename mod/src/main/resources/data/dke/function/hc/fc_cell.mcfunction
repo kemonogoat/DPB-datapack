@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 # #ca/#cb = celda del jugador, #di/#dj = desplazamiento. 30 % de marcarla
 execute store result score #r ender_grid run random value 0..99
 execute unless score #r ender_grid matches ..29 run return 0

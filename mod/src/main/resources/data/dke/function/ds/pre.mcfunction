@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE DEATHSTRIKE | Prime (fase 3) al 66 % y 33 % | id -
+# DPB mod 1.0.69: ATAQUE que hace: 2 laseres dibujan figuras simetricas en el suelo (Java DeathRoutes); el dragon es invulnerable mientras / ejecutor: dragon / forzar: /dpb attack deathstrike
 # DEATHSTRIKE: aviso de 4 s con el kanji 死 en particulas rojas sobre el dragon (una sola vez por DEATHSTRIKE); al acabar arranca ds/start. Ejecutor: global.
 scoreboard players set $dsp dke.sq 80
 kill @e[type=minecraft:marker,tag=dke.ds.kj]

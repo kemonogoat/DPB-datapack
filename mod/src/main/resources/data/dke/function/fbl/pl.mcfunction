@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v129: quemadura del suelo: 5 de dano cada 1 s al pisar la obsidiana. Ejecutor: jugador (compat/phase_tick). Forzar: /function dke:force/furious_blast
 scoreboard players add @s dke.fblc 0

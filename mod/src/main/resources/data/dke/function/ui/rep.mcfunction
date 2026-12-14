@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # una repeticion: elige jugador al azar, crea el centro en el suelo bajo el y dos espadas a 7,2 bloques a cada lado
 tag @a remove dke.ui.hit
 kill @e[type=minecraft:marker,tag=dke.ui.c]

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # Ultimate v133: bloque 52 (fila 2): posicion en el marco inclinado del taladro segun el fotograma $fa (0..59, 6 grados). Ejecutor: el bloque, en el centro rotado como el (sd/bt). Forzar: /function dke:force/soul_drill
 execute if score $fa dke.sd matches 0 run return run tp @s ^-4.000 ^4.000 ^4
 execute if score $fa dke.sd matches 1 run return run tp @s ^-4.396 ^3.560 ^4

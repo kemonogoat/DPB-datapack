@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # Ultimate v207: los 3 discos salen hacia su eje dke.fdk.ax1..3 ($ph 2) / ejecutor: global / forzar: /function dke:force/furious_disk
 scoreboard players set $ar1 dke.fdk 0
 scoreboard players set $ar2 dke.fdk 0

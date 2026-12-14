@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de RAIN AMETHYST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF3DCF, blanco -> 3DFF6E; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v120: estela de cristal: un marcador avanza 3 bloques por tick del dragon a la zona, con dust lila y destellos. Ejecutor: marcador dke.ra.tr. Forzar: /function dke:force/rain_amethyst

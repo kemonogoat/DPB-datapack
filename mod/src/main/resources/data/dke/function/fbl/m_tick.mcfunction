@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.23: la estela morada de la mina es un VFX trail (fbl/launch). Ejecutor: item_display dke.fbl.m. Forzar: /dpb attack furious_blast
 # Ultimate v130: velocidades s4..s6 (x3) para la ultima explosion. Antes v129: vuelo de la mina: parabola (sube 0,6 y cae 0,06 por tick), estela morada; al tocar suelo se vuelve mina de Mines Blaze (dke:cr/mn_tick, 30 s). Ejecutor: item_display dke.fbl.m (compat/phase_tick). Forzar: /function dke:force/furious_blast
 scoreboard players add @s dke.fbl 1

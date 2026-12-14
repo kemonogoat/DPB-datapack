@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OBSIDIAN DISK (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFE14D, blanco -> 4D6BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v203: el disco son 2 cuadrados (dke.osl.s0 / s1) / ejecutor: global / forzar: /function dke:force/obsidian_disk
 # Ultimate v202: tick del disco: invocacion ($ph 1, 30 ticks), viaje ($ph 2), corte de la torre ($ph 3, 600 ticks) y desaparicion ($ph 4); giro y chispas del borde siempre / ejecutor: global (compat/phase_tick) / forzar: /function dke:force/obsidian_disk

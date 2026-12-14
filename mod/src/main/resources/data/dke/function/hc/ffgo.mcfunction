@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS HYPERCHARGE (Prime)
 scoreboard players set $hcff dke.hc 0
 scoreboard players set $hci dke.hc 0
 scoreboard players set $hcd dke.hc 5

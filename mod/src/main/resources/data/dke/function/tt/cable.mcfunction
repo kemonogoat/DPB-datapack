@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # ejecutor: marcador del cable, en el extremo del tridente, ya orientado a la torre. dke.ttf = ticks de vida (140).
 scoreboard players remove @s dke.ttf 1
 execute if score @s dke.ttf matches 0 run return run function dke:tt/cable_off

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS BLAST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FFA62E, blanco -> 2E9BFF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v129: devuelve el bloque a end stone y borra su marcador. Ejecutor: marcador dke.fbl.b. Forzar: /function dke:force/furious_blast
 execute if block ~ ~ ~ minecraft:obsidian run setblock ~ ~ ~ minecraft:end_stone

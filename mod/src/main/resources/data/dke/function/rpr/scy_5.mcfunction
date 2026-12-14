@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de REAPER (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v115: guadana sobre el jugador marcado, fotograma 5/7 (gira): mango $(bk), hoja $(s0), filo $(hc) (storage dke:rpr fx). Ejecutor: jugador marcado. Forzar: /function dke:force/reaper
 $dpbvfx shape glow 0.8 0 $(bk) 0.16,2.10,0.16 0.12,2.33,0.12 0.08,2.55,0.08 0.04,2.77,0.04 -0.00,3.00,-0.00 -0.04,3.23,-0.04 -0.08,3.45,-0.08 -0.12,3.67,-0.12 -0.16,3.90,-0.16

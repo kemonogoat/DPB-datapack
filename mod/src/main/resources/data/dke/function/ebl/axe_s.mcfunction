@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v153: el hacha clavada queda en C con la misma orientacion (giro) con que la lanzo el dragon: copia el giro del hacha lanzada (dke.ebl.ath, mismo dke.ebl); la cabeza va en C por translation, asi C = posicion del hacha. Ejecutor: marcador C. Forzar: /function dke:force/ender_blade
 # Ultimate v150: el hacha clavada recibe su id (dke.ebqi) al aparecer, con un texto "CLICK DERECHO!" encima (dke.ebq.txt) y una interaccion en C (dke.ebq.int) para empezar el QTE. Ejecutor: marcador en C. Forzar: /function dke:force/ender_blade
 # Ultimate v148: el hacha clavada ya no es dke.ebl.d: es dke.ebq (QTE: brillo negro/rojo, acercarse y pulsar W; ebl/q_axe), vive 7 s si nadie la usa. Ejecutor: marcador en C. Forzar: /function dke:force/ender_blade

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: laser con rayo del mod hasta el pecho (beamto), destello y chispas; ejecutor: jugador objetivo / forzar: Crystal Raid o Chimera
 # ejecutor: jugador objetivo con >= 5 cargas (posicion de contexto = breeze). Laser: dano acumulado (2 hp por carga, 20 hp a 10 cargas) que ignora armadura, y la carga se reinicia
 scoreboard players set $bgn dke.cr 0

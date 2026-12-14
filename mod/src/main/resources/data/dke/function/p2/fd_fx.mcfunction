@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DIVE (Prime)
 # Ultimate v122: efectos de FURIOUS DIVE: estela roja de los dragones espejo, anillo rojo bajo cada ojo objetivo y pulso de los faros. Ejecutor: global (desde p2/fd_tick). Forzar: /function dke:force/furious_dive
 scoreboard players operation $fq dke.sq = $fd dke.sq
 scoreboard players set $4 dke.sq 4

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER BLADE (Prime)
 # Ultimate v145: hacha lanzada: 6 bloques por tick en 3 tramos de 2 (ebl/x_step comprueba el golpe en cada tramo), giro rapido de punta a mango (90 grados por tick, una vuelta cada 4 ticks). Se rompe a los 20 ticks. Ejecutor: hacha dke.ebx.th, en su posicion. Forzar: /function dke:ebl/q_t_ok
 # Ultimate v143: antes 1,8 bloques por tick y 40 ticks
 scoreboard players operation $m dke.ebx = @s dke.ebx

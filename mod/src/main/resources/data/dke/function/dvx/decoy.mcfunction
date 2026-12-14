@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DIVE COMBO (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> 2EFFD9, blanco -> FF2E4D; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v108: senuelo del triple dive: aviso + silbido al aparecer (una vez), estela de caida y anillo en el suelo. Ejecutor: dragon senuelo (trueEnding_mirrordragon). Forzar: /function dke:force/dive_combo
 execute unless entity @s[tag=dke.dvw] run playsound dke:fx.dive.warn hostile @a[predicate=dke:dragon_lair] ~ ~-100 ~ 5 1.1

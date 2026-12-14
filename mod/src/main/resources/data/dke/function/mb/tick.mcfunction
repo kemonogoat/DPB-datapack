@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de METEOR BURST (Prime)
 # DPB mod 1.0.33: colores complementarios (morado -> FF7A1A, blanco -> 00E5FF; kit/tools/gen_colors.py). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v90: ahora son item_display (magical fire charge de Illager Invasion). Ejecutor: igual que abajo. Forzar: /function dke:force/meteor_burst
 # Ultimate v89 METEOR BURST (Prime, antes a23 de Chaos Prison): en curso ($mba >= 1). Ejecutor: global, cada tick desde p2/sched. Termina al explotar los 6 cargas, a los 10 s o si el dragon deja de existir. Forzar: /function dke:force/meteor_burst

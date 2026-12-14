@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE EYE DASH | Prime (fase 3) | id 35
+# DPB mod 1.0.69: ATAQUE que hace: ojo de ender con rueda de engranaje que carga y recorre el suelo, explota y se parte / ejecutor: dragon / forzar: /dpb attack eye_dash
 # Ultimate v216: EYE DASH normal: $fur dke.edh 0 (FURIOUS EYE DASH lo pone a 1 en edh/fstart) / ejecutor: dragon / forzar: /function dke:force/furious_eye_dash
 # Ultimate v212: apunta tambien a jugadores en creativo (el dano sigue sin afectarles) / ejecutor: igual que abajo / forzar: /function dke:force/eye_dash
 # Ultimate v211: EYE DASH (Prime, id 35): el dragon suelta un ojo de ender plano que cae con gravedad y rebota; el dragon queda ocupado 30 ticks ($eha) / ejecutor: dragon / forzar: /function dke:force/eye_dash

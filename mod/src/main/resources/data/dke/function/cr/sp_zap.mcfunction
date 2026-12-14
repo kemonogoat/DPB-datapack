@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: chispas y destello amarillos del mod; ejecutor: jugador electrocutado / forzar: Crystal Raid o Chimera
 tag @s remove dke.cr.zap
 damage @s 10 minecraft:lightning_bolt

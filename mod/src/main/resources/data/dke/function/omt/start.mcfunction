@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE OMNI-TRIDENT / CORONA SHOTGUN | Prime (fase 3) | id -
+# DPB mod 1.0.69: ATAQUE que hace: cada vez que acaba su enfriamiento (aunque haga otro ataque): corona giratoria de tridentes que se lanzan, o (50 %) CORONA SHOTGUN / ejecutor: dragon / forzar: /dpb attack omnitrident
 # OMNI-TRIDENT. Ejecutor: dragon real de fase 2. Forzar: /execute as @e[type=ender_dragon,tag=!trueEnding_mirrordragon,limit=1] at @s run function dke:omt/start
 execute if score $act dke.omt matches 1 run return 0
 kill @e[tag=dke.omt]

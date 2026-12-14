@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # ejecutor: jugador (3 impactos), en su posicion. Jaula electrica 4x4 sin techo y 3 de alto durante 10 s: 4 breeze rod en las esquinas y 2 lineas de cable (alturas 0,8 y 2,2) alrededor. Tocar el cable = 10 hp cada 0,5 s
 scoreboard players set @s dke.spc 0
 summon minecraft:marker ~ ~ ~ {Tags:["dke.cr.cg"]}

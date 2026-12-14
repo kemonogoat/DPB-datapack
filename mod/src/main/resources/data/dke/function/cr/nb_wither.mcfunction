@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: explosion morada del mod; ejecutor: breeze NECRO / forzar: Crystal Raid o Chimera
 # esqueleto wither con armadura de netherite (proteccion, fuego, explosion, proyectil, caida IV) y espada con filo V, invocado en la magic charge
 execute positioned ~ ~4.5 ~ run function dke:dv/c {c:"burst ~ ~ ~ 9933e6 2"}

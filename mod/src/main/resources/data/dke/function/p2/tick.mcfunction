@@ -34,8 +34,9 @@ execute if score $run dke.gate matches 1 as @e[type=minecraft:item_display,tag=d
 # Ultimate v132: SOUL DRILL. Forzar: /function dke:force/soul_drill
 execute if score $act dke.sd matches 1 run function dke:sd/tick
 execute if score $run dke.gate matches 1 unless score $act dke.sd matches 1 as @e[type=minecraft:block_display,tag=dke.sd.p] at @s run function dke:sd/p_tick
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1},nbt={Silent:1b}] at @s run function dke:f1/flap
-execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3},nbt={Silent:1b}] at @s run function dke:f1/flap
+# DPB mod 1.0.69: silencio con compat/is_silent (sin NBT) / ejecutor: global / forzar: pelea normal
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=1}] if function dke:compat/is_silent at @s run function dke:f1/flap
+execute as @e[type=minecraft:ender_dragon,tag=dke.started,tag=!trueEnding_mirrordragon,scores={dke.phase=3}] if function dke:compat/is_silent at @s run function dke:f1/flap
 # v97: GRAVITY-SHOCK (antes que VIRTUE y BLAST)
 function dke:gsh/tick
 # v106: HYPER-SHOCK - ELIMINADO COMPLETAMENTE EN v4

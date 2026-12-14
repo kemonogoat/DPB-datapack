@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE TOWER EYES | Torres (Chaos Prison y Prime) | id t3
+# DPB mod 1.0.69: ATAQUE que hace: ojos lanzados al jugador; al acabar, escopeta de 5 calaveras / ejecutor: cristal torre / forzar: /dpb attack cp/t3
 execute if score $tt dke.f1 matches 1 run playsound minecraft:item.crossbow.shoot hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.1 0.8
 execute if score $tt dke.f1 matches 1 run function dke:f1/t3_fire
 execute if score $tt dke.f1 matches 6 run function dke:f1/t3_fire

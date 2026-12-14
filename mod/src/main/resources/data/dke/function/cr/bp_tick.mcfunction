@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # Ultimate v221: pulso cian del mod en los fragmentos sonic; ejecutor: proyectil / forzar: Crystal Raid o Chimera
 # ejecutor: proyectil (item_display dke.cr.pj), en su posicion. Velocidad v_n=(v_(n-1)+A)*0.95 (x10000): blast A=0.1625 (+30 % en v36, +25 % en v33), sonic A=0.1. Subpasos: 4 (<=0.5 bloques cada uno)
 scoreboard players add @s dke.cpa 1

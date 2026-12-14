@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de REAPER (Prime)
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v115: efectos de la marca de muerte (ticks 2..40): guadana girando, anillo que se cierra bajo el jugador (llega al centro en el disparo), calavera que late, almas. Ejecutor: jugador marcado. Forzar: /function dke:force/reaper
 scoreboard players operation $rq dke.sq = $rp dke.sq

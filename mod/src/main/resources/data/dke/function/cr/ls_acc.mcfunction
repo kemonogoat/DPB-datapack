@@ -1,5 +1,6 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 data modify entity @s Health set value 1000f
-data modify entity @s Invulnerable set value 1b
+dpbhook dset invul 1
 scoreboard players add @s dke.crw 1
 scoreboard players operation $m dke.cr = @s dke.crw
 scoreboard players operation $m dke.cr %= $c20 dke.cr

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/fx/one   una celda al azar (-3..3 celdas del jugador) -> destello
 execute store result score #ci ender_grid run random value -3..3
 execute store result score #cj ender_grid run random value -3..3

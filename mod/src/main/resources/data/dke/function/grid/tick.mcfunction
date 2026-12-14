@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/tick   (as server, in the_end) Una llamada por tick
 # #t: 0 = inicio de oleada | 1..#hold = quieta arriba | #hold+1..#hold+#fall = cayendo | al final: aterriza y empieza la siguiente
 # v34: pausa entre cuadriculas (FURIOUS HYPERCHARGE)

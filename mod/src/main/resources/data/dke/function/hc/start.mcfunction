@@ -1,3 +1,5 @@
+# DPB mod 1.0.69: ATAQUE FURIOUS HYPERCHARGE | Prime (fase 3), FURIOUS | id -
+# DPB mod 1.0.69: ATAQUE que hace: enderman mutante; si no muere en 60 s, cadena de 5 ENDER GRID, 8 ataques, FURIOUS FISSION y dive final / ejecutor: dragon / forzar: /dpb attack furious_hypercharge
 # v34: FURIOUS HYPERCHARGE. Ejecutor: dragon. Fase 1: enderman mutante con glow morado; si no muere en 60 s (1200 ticks) arranca la secuencia (5 ender grid + los 8 ataques en cadena + furious fission + dive final)
 execute if score $hca dke.hc matches 1.. run return 0
 execute unless entity @a[predicate=dke:dragon_lair,gamemode=!spectator,limit=1] run return 0

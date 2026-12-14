@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # DPB mod 1.0.16: sin llamas vanilla: el fuego del borde lo dibuja el mod (SPIN, disco) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
 # Ultimate v207: disco $(i): 3 pasos de 0.18 (10.8 b/s) o 6 entre torres (21.6 b/s, $n >= 1); dano 40 (fdk/hit) a quien toque / ejecutor: global (fdk/p_mv) / forzar: /function dke:force/furious_disk
 $execute if score $ar$(i) dke.fdk matches 1 run return 0

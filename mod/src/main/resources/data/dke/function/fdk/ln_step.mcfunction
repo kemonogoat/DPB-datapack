@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DISK (Prime)
 # DPB mod 1.0.16: la linea es una cinta de luz del mod con pulsos (antes polvo de particulas) / ejecutor: igual que antes / forzar: /function dke:force/furious_disk
 # Ultimate v207: un punto de la linea (naranja, cada 4 ticks); desde t20 marca $cx si hay un jugador a 1.6; sigue con fdk/ln_next 1 bloque adelante / ejecutor: global (recursivo) / forzar: /function dke:force/furious_disk
 scoreboard players operation $e2 dke.fdk = $ls dke.fdk

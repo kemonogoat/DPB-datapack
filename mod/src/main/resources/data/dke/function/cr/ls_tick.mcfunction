@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de CRYSTAL RAID: blazes/breezes de la raid (Set of Fools)
 # v47 LIFE STEAL (blaze, crv 7, glow rojo). 2 rondas. crs 0 inicio | 1 acumulando (invulnerable; cada 20 ticks sale una particula de redstone del jugador al blaze, +10 hp al llegar; 10 = 100 hp) | 2 vulnerable 200 ticks (1 golpe lo mata) y al acabar cura 100 hp al dragon (acumulado en dke.lsh). dke.crn = rondas hechas
 tag @s add dke.ls.b
 # v58: sube lentamente

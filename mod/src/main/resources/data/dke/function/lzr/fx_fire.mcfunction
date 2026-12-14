@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de BLAST y FURIOUS BLAST (Prime)
 # Ultimate v100: disparo del laser: chasquido con eco (dke:fx.blast.shot, 3 variantes) + disparo vanilla del dragon; guarda el origen del rayo para la estela. Ejecutor: dragon. Forzar: /function dke:force/blast
 kill @e[type=minecraft:marker,tag=dke.lzr.org]
 execute rotated ~ 0 positioned ^ ^1 ^-6 run summon minecraft:marker ~ ~ ~ {Tags:["dke.lzr.org"]}

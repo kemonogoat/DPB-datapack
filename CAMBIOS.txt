@@ -1,5 +1,10 @@
-Dragon Prime Battle - DPB mod 1.0.68 (1.21.1 NeoForge)
+Dragon Prime Battle - DPB mod 1.0.69 (1.21.1 NeoForge)
 LOG DE CAMBIOS (ultimos 5)
+
+[DPB mod 1.0.69]
+- Documentacion: docs/DOCS.md (arquitectura, flujo de la pelea, sistemas, comandos, scoreboards, compilar y medir), docs/ATAQUES.md (todos los ataques: nombre, fase, id, como forzarlo y que hacen), docs/FUNCIONES.md (cada funcion: que hace, quien la llama y a quien llama) y docs/JAVA.md (cada clase Java). Se regeneran con tools/gen_attacks.py y tools/gen_docs.py.
+- Cada ataque lleva en su funcion de entrada su nombre, fase, id, que hace y como forzarlo; sus funciones auxiliares dicen de que ataque son.
+- Optimizacion: 136 lecturas/escrituras del NBT del dragon (vida, fase, altura, Silent, Invulnerable, NoAI, NoGravity) cambiadas por /dpbhook dget y dset, que no copian toda la entidad. En Prime las funciones pasan del 11,05 % al 9,36 % del tick.
 
 [DPB mod 1.0.68]
 - Laseres que orbitan el dragon en Chaos Prison: con el laser grueso (color fuego) el rastro crece y toma ese color, saltan chispas de corte mas grandes de ese color y deja pequenas llamaradas detras.
@@ -14,6 +19,3 @@ LOG DE CAMBIOS (ultimos 5)
 
 [DPB mod 1.0.65]
 - Aura de rastro de los rayos de la jaula: textura nueva de mechones de llama finos y curvos (estilo "rastro referencia.png", pixelada y animada), en 3 capas con distinta opacidad, alto y desfase, y resplandor suave del color del laser. Rastro mas corto (28 -> 20).
-
-[DPB mod 1.0.64]
-- Aura de rastro de los rayos de la jaula animada y con textura pixelada (hz_aura: lenguas que suben y motas, 8 fotogramas), con el mismo degradado de color a blanco.

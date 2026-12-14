@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # DPB mod 1.0.32: el movimiento lo hace Java (UglyBlades, curva) y la estela /dpbvfx trail: aqui solo giro, sonido y dano / ejecutor: cada espada dke.ui.sw (ui/tick) / forzar: /dpb attack ugly_impact
 # DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v128: la hoja hace dano durante TODO el giro hacia el impacto (t=11..50). Antes v127: espadas 50% mas grandes: llegan a ^1.8 ^3.9, hoja con radio 3. Antes v126: espada que se acerca: avanza hacia el centro (t=11..50), gira 45 grados/tick (un paso de 90 cada 2 ticks interpolado) y deja estela rosa; t=40..50 su hoja ya hace dano. Ejecutor: item_display dke.ui.sw (ui/tick). Forzar: /function dke:force/ugly_impact

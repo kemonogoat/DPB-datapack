@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWERTRIDENT (Prime)
 # tridente volando (2 b/tick en 8 sub-pasos de 0,25, como OMNI-TRIDENT). Ejecutor: el tridente.
 scoreboard players add @s dke.ttf 1
 scoreboard players set $k dke.tt 0

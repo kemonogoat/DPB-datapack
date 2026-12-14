@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de DEATHSTRIKE (Prime)
 # Ultimate v122: el kanji se dispersa: ceniza, humo y dust rojo. Ejecutor: marcador dke.ds.kj. Forzar: /function dke:force/deathstrike
 particle minecraft:large_smoke ^0.5 ^6.5 ^ 0.5 0.5 0.3 0.05 4 force @a[distance=..160]
 particle minecraft:large_smoke ^0.5 ^9 ^ 0.5 0.5 0.3 0.05 4 force @a[distance=..160]

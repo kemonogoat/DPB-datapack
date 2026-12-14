@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de VIRTUE V/H y FURIOUS VIRTUE (Prime)
 # rune HOLD tick 141
 playsound minecraft:block.beacon.deactivate master @a ~ ~ ~ 2.1 0.7
 playsound minecraft:entity.ender_dragon.flap master @a ~ ~ ~ 1.4 0.6

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de OMNI-TRIDENT / CORONA SHOTGUN (Prime)
 scoreboard players add $t dke.omt 1
 execute unless entity @e[type=minecraft:ender_dragon,tag=dke.omt.mark,scores={dke.phase=3..4},limit=1] run return run function dke:omt/end
 scoreboard players operation $m2 dke.omt = $t dke.omt

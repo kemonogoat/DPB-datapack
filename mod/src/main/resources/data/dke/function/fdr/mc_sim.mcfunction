@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de FURIOUS DRILL (Prime)
 # Ultimate v206: simula la parabola de la carga (sube $sv, gravedad 6, tope -120, centesimas) y cuenta los ticks $sn hasta bajar a la altura del objetivo $ty (maximo 120) / ejecutor: item_display dke.fdr.mc / forzar: /function dke:force/furious_drill
 scoreboard players add $sn dke.sd 1
 scoreboard players operation $sy dke.sd += $sv dke.sd

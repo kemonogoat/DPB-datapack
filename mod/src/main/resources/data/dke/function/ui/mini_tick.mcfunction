@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de UGLY IMPACT (Prime)
 # DPB mod 1.0.33: sin particulas (solo la espada). Ejecutor: espada diminuta. Forzar: /dpb attack ugly_impact
 # Ultimate v126: vuelo de una espada diminuta: rapida 6 ticks, luego frena, encoge a los 10 y desaparece a los 14. Sin dano. Ejecutor: item_display dke.ui.mini (p2/tick). Forzar: /function dke:force/ugly_impact
 scoreboard players add @s dke.ui 1

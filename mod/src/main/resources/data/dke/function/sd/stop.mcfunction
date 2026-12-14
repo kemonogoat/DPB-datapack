@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de SOUL DRILL y FURIOUS DRILL (Prime)
 # DPB mod 1.0.23: particulas vanilla cambiadas por VFX del mod (dpbvfx puff, misma dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
 # Ultimate v133: particulas en cada bloque real. Antes v132: termina SOUL DRILL (fin de los 20 s, o desde fuera: futuro QTE). La piramide se deshace y el suelo vuelve a end stone en 6-8 s. Ejecutor: cualquiera. Forzar el fin: /function dke:sd/stop
 # Ultimate v135: los bloques salen despedidos en espiral hacia fuera y estallan (sd/x_tick); se para el sonido del taladro. Forzar: /function dke:force/soul_drill

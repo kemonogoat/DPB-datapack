@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de ENDER GRID (Prime)
 # dke:grid/wave/diag_b   red girada 45: un desplazamiento mundial de (+-2, +-2) equivale a 2.83 bloques a lo largo de UNO de los ejes (u o v) de la red girada
 execute store result score #ax ender_grid run random value 0..1
 execute store result score #s1 ender_grid run random value 0..1

@@ -1,3 +1,4 @@
+# DPB mod 1.0.69: parte de TOWER EYES (torres)
 # Torre (ejecutor: el cristal): 5 calaveras wither en abanico (-24,-12,0,12,24 grados) hacia el jugador mas lejano
 tag @a[gamemode=!spectator,predicate=dke:dragon_lair,sort=furthest,limit=1] add dke.f1t
 playsound minecraft:entity.wither.shoot hostile @a[predicate=dke:dragon_lair] ~ ~ ~ 2.1 1.2
