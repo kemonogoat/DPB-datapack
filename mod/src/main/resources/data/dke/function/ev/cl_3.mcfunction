@@ -1,0 +1,3 @@
+# DPB mod 1.0.24: particulas vanilla cambiadas por VFX del mod (dpbvfx shape/puff, mismos puntos, dispersion y cantidad). Ejecutor: el de siempre. Forzar: el ataque de esta carpeta
+# Ultimate v116: el circulo se cierra hacia el centro antes de soltar los brazos, fotograma 3/9 (radio 4.6). Ejecutor: marcador dke.ev.c. Forzar: /function dke:force/evolved_vortex
+$dpbvfx shape glow 1.6 1 $(hc) 3.14,0.2,3.37 3.90,0.2,2.44 4.40,0.2,1.35 4.60,0.2,0.16 4.48,0.2,-1.03 4.06,0.2,-2.16 3.37,0.2,-3.14 2.44,0.2,-3.90 1.35,0.2,-4.40 0.16,0.2,-4.60 -1.03,0.2,-4.48 -2.16,0.2,-4.06 -3.14,0.2,-3.37 -3.90,0.2,-2.44 -4.40,0.2,-1.35 -4.60,0.2,-0.16 -4.48,0.2,1.03 -4.06,0.2,2.16 -3.37,0.2,3.14 -2.44,0.2,3.90 -1.35,0.2,4.40 -0.16,0.2,4.60 1.03,0.2,4.48 2.16,0.2,4.06

@@ -1,4 +1,5 @@
-// Dragon Prime Battle: un solo .jar con el codigo Java, la IA, los VFX, la isla y el datapack (../datapack/data).
+// Dragon Prime Battle: un solo .jar con el codigo Java, la IA, los VFX, la isla, las funciones (src/main/resources/data)
+// y los sonidos, la musica, los modelos y las texturas (src/main/resources/assets). DPB mod 1.0.27: sin resourcepack aparte.
 plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.115'
@@ -21,16 +22,9 @@ neoForge {
     }
 }
 
-// El datapack se edita en ../datapack y entra en el .jar tal cual (data/dke, data/true_ending, data/tornado, data/minecraft).
-sourceSets.main.resources.srcDir 'build/generated/datapack'
-tasks.register('syncDatapack', Sync) {
-    from('../datapack') { include 'data/**' }
-    into 'build/generated/datapack'
-}
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 processResources {
-    dependsOn 'syncDatapack'
     inputs.property 'version', version
     filesMatching('META-INF/neoforge.mods.toml') { expand version: version }
 }

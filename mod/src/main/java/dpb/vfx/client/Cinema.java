@@ -30,10 +30,13 @@ public final class Cinema {
 
     private Cinema() {}
 
+    /** DPB mod 1.0.28: corta cualquier camara de cine (seguir, orbita, guion y paneo) / ejecutor: cliente (CineSkip) / forzar: saltar una cinematica */
+    static void stopAll() { target = -1; fEnt = -1; oEnt = -1; sScript = null; }
+
     public static void init() {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, Cinema::onCamera);
-        NeoForge.EVENT_BUS.addListener(Cinema::onTick);
-        NeoForge.EVENT_BUS.addListener(Cinema::onGui);
+        NeoForge.EVENT_BUS.addListener(Cinema::onTick);   // DPB mod 1.0.25: fuera del repartidor: la camara de cine debe acabar aunque se salga del End
+        ClientHub.gui(Cinema::onGui);
         NeoForge.EVENT_BUS.addListener(Cinema::onHand);
         NeoForge.EVENT_BUS.addListener(Cinema::onLayer);
         NeoForge.EVENT_BUS.addListener(Cinema::onInput);
@@ -41,7 +44,40 @@ public final class Cinema {
     }
 
     /** 1.0.2g: hay alguna camara cinematografica en marcha (seguir, mirar o girar alrededor). */
-    public static boolean any() { return following() || active() || orbiting(); }
+    public static boolean any() { return following() || active() || orbiting() || scripting(); }
+
+    // ---------------------------------------------------------------- DPB mod 1.0.27: camara guionizada (muerte del dragon)
+    /** Plano de cine: posicion de la camara, punto al que mira y giro (roll) en grados. */
+    public record Shot(Vec3 pos, Vec3 look, float roll) {}
+    /** Guion: el plano en el tiempo t (ticks con fraccion desde el principio); null = vista normal. */
+    public interface Script { Shot at(float t); }
+    private static Script sScript;
+    private static int sAge, sLife;
+
+    /**
+     * DPB mod 1.0.27: camara movida por un guion durante "life" ticks (posicion, mirada y roll por frame, sin suavizado: cortes
+     * secos entre planos) / ejecutor: cliente (DeathCine) / forzar: matar al dragon
+     */
+    static void script(int life, Script s) {
+        sScript = s; sAge = 0; sLife = life;
+        oEnt = -1; fEnt = -1; target = -1;
+    }
+
+    private static boolean scripting() { return sScript != null && sAge < sLife; }
+
+    private static Shot shotAt(float pt) {
+        if (!scripting()) return null;
+        try { return sScript.at(sAge + pt); } catch (RuntimeException ex) { sScript = null; return null; }
+    }
+
+    private static boolean onScript(ViewportEvent.ComputeCameraAngles e) {
+        Shot s = shotAt((float) e.getPartialTick());
+        if (s == null) return false;
+        Vec3 d = s.look().subtract(s.pos());
+        if (d.lengthSqr() > 1e-6) { e.setYaw(yawTo(d)); e.setPitch(pitchTo(d)); }
+        e.setRoll(s.roll());
+        return true;
+    }
 
     /** 1.0.2g: sin moverse en las camaras cinematograficas. */
     private static void onInput(net.neoforged.neoforge.client.event.MovementInputUpdateEvent e) {
@@ -69,7 +105,17 @@ public final class Cinema {
      * acercandose poco a poco y algo por debajo; los ultimos O_OUT ticks vuelve a los ojos del jugador.
      */
     /** 1.0.2h: como orbit pero con una posicion de respaldo si el cliente aun no tiene la entidad (jugadores lejos). */
+    /** 1.0.18: muerte del dragon: sin entrar ni volver (corta), a la altura del dragon y girando a su alrededor. */
+    private static boolean oCut;
+
+    /** DPB mod 1.0.18: camara de muerte: desde el primer frame junto al dragon; acaba con la pantalla ya en blanco. */
+    static void orbitCut(int ent, int life, Vec3 at) {
+        orbit(ent, life, at);
+        oCut = true;
+    }
+
     static void orbit(int ent, int life, Vec3 at) {
+        oCut = false;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         Entity en = mc.level == null ? null : mc.level.getEntity(ent);
@@ -80,6 +126,7 @@ public final class Cinema {
     }
 
     static void orbit(int ent, int life) {
+        oCut = false;
         Minecraft mc = Minecraft.getInstance();
         Entity en = mc.level == null ? null : mc.level.getEntity(ent);
         if (en == null || mc.player == null) return;
@@ -99,6 +146,14 @@ public final class Cinema {
         if (en != null) oLast = en.getPosition(pt).add(0, 2.5, 0);
         float u = t / oLife;
         double a = oA0 + 2.6 * smooth(u) - 1.3, r = 34 - 12 * u, h = -3 + 9 * Math.sin(u * Math.PI);
+        if (oCut) {   // 1.0.18: vuelta constante desde el primer frame, a la altura del dragon (algo por encima al final)
+            a = oA0 + 4.2 * u; r = 30 - 8 * u; h = 1 + 5 * u;
+            Vec3 cut = oLast.add(Math.cos(a) * r, h, Math.sin(a) * r), dc = oLast.subtract(cut);
+            e.setYaw(yawTo(dc));
+            e.setPitch(pitchTo(dc));
+            oPos = cut;
+            return true;
+        }
         Vec3 cin = oLast.add(Math.cos(a) * r, h, Math.sin(a) * r);
         Vec3 pos;
         if (t < O_IN) pos = eye.lerp(cin, smooth(t / O_IN));
@@ -155,6 +210,12 @@ public final class Cinema {
 
     /** Posicion de la camara cinematografica para este fotograma (null = la normal). */
     public static Vec3 overridePos() { return orbiting() ? oPos : following() ? fPos : null; }
+
+    /** DPB mod 1.0.27: con el tiempo del frame (la camara guionizada se calcula aqui, sin un frame de retraso). */
+    public static Vec3 overridePos(float pt) {
+        Shot s = shotAt(pt);
+        return s != null ? s.pos() : overridePos();
+    }
 
     private static boolean following() { return fEnt >= 0 && fAge < fFocus + fBack; }
 
@@ -235,6 +296,7 @@ public final class Cinema {
         Minecraft mc = Minecraft.getInstance();
         if (fEnt >= 0 && (mc.level == null || ++fAge >= fFocus + fBack)) fEnt = -1;
         if (oEnt >= 0 && (mc.level == null || ++oAge >= oLife)) oEnt = -1;
+        if (sScript != null && (mc.level == null || ++sAge >= sLife)) sScript = null;   // 1.0.27
         if (target < 0) return;
         if (mc.level == null || mc.player == null || ++age >= total) target = -1;
     }
@@ -258,6 +320,7 @@ public final class Cinema {
     }
 
     private static void onCamera(ViewportEvent.ComputeCameraAngles e) {
+        if (onScript(e)) return;   // 1.0.27
         if (onOrbit(e)) return;
         if (onFollow(e)) return;
         if (!active()) return;
@@ -284,7 +347,10 @@ public final class Cinema {
     /** Franjas negras arriba y abajo que entran y salen. */
     private static void onGui(RenderGuiEvent.Post e) {
         float f;
-        if (orbiting()) {
+        if (scripting()) {   // 1.0.27
+            float t = sAge + e.getPartialTick().getGameTimeDeltaPartialTick(false);
+            f = Math.min(1f, Math.min(t / BARS_IN, (sLife - t) / BARS_IN));
+        } else if (orbiting()) {
             float t = oAge + e.getPartialTick().getGameTimeDeltaPartialTick(false);
             f = Math.min(1f, Math.min(t / BARS_IN, (oLife - t) / BARS_IN));
         } else if (following()) {

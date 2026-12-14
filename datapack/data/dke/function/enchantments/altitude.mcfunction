@@ -1,1 +1,0 @@
-execute if entity @s[x_rotation=-90..-30] run function dke:enchantments/propel
